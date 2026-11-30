@@ -432,6 +432,1208 @@ Tree 2:
           { type: `tf`, q: `(X | Y)* is equivalent to X* | Y*`, a: 1, why: `(X|Y)* is any mix of X's and Y's (ε, X, Y, XY, YX, XXY, …), while X* | Y* is all X's or all Y's, never mixed. XY is in (X|Y)* but not in X* | Y*, so they are not equivalent; X* | Y* is only a subset. (A law that does hold: (X|Y)* = (X*Y*)*.) (L2)`, ow: [`True is wrong: XY belongs to (X|Y)* but not to X* | Y*, which never mixes X and Y (L2).`, null] }
         ] }
       ]
+    },
+    // Revision sheet 2026/2027 (Moodle): the 2024 sheet's questions and answers minus two MCQs, numbered as this year's sheet
+    {
+     "title": "Revision sheet 2026/2027 (solved, Moodle)",
+     "meta": "CS321-CS309 Compilers Design and Theory · revision sheet with answers, academic year 2026-2027, posted on Moodle · 16 pages · 51 MCQ, 15 True/False, 17 essay/problems · the answers are underlined in the sheet",
+     "note": "This year's solved revision sheet from the doctors. It is the 2024 sheet with two MCQs removed (\"When the variable is known with certainty to be assigned it is called\" and \"When a variable may or may not be assigned, it is called\"). Every other question and every underlined answer is the same as in 2024, and so are the essay solutions. The numbering follows this year's sheet; its True/False list skips 9 and 13. Flags, as in the 2024 sheet: MCQ 28 wording (\"one or more\" should be \"more than one\"); MCQ 50, a leftmost parsing tree grows from the <b>right</b>, is the key's answer but not stated in the lectures; essay Q4's explanation says it \"saves memory\", but it saves repeated work; in essay Q14 the \"e\" label means ε; essay Q17 has typos (\"A→ε\" should be \"A'→ε\", and the trace should start with stack S$).",
+     "sections": [
+      {
+       "title": "Multiple-choice questions with answers",
+       "marks": "51 questions",
+       "items": [
+        {
+         "type": "mcq",
+         "q": "1- The lexical analyzer takes ____ as input and produces a list of ___ as output",
+         "o": [
+          "Machine code, tokens",
+          "Tokens, source code",
+          "Source code, tokens",
+          "Both a and b"
+         ],
+         "a": 2,
+         "why": "The lexical analyzer (scanner) reads the source program's characters and groups them into tokens, which it passes to the parser (L1, L2).",
+         "ow": [
+          "Machine code is the final output of the code generator, not the scanner's input; the scanner reads source code and outputs tokens (L1, L2).",
+          "This is reversed: tokens are the OUTPUT of lexical analysis and the source code is its input (L2).",
+          null,
+          "Since (a) and (b) are both wrong, 'both' cannot be right; the scanner takes source code and produces tokens (L2)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "2- Lexical analysis is about breaking a sequence of characters into",
+         "o": [
+          "Tokens",
+          "Lines",
+          "Groups",
+          "Packets"
+         ],
+         "a": 0,
+         "why": "Lexical analysis scans the character stream left to right and groups characters into meaningful units called tokens (keywords, identifiers, operators...) (L2).",
+         "ow": [
+          null,
+          "Lines are just the physical layout of the source; the scanner's units are tokens, not lines (L2).",
+          "'Groups' is not the technical term; the character groups the scanner forms are called tokens (lexemes matched to token types) (L2).",
+          "Packets belong to networking, not compilers; lexical analysis breaks characters into tokens (L2)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "3- The phase Syntax Analysis is modeled on the basis of",
+         "o": [
+          "High level language",
+          "Low level language",
+          "Context free grammar",
+          "Regular grammar"
+         ],
+         "a": 2,
+         "why": "Syntax analysis is modeled on a context-free grammar: the parser checks whether the token stream can be derived from the CFG and builds the parse tree (L4).",
+         "ow": [
+          "A high-level language is what is being analyzed, not the formal model; the parser is based on a context-free grammar (L4).",
+          "Low-level language is the target of translation, not a model for parsing; syntax analysis uses a CFG (L4).",
+          null,
+          "Regular grammars/expressions model the LEXICAL phase (tokens); they cannot express nesting, so syntax analysis uses a CFG (L2, L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "4- Compiler is a program that",
+         "o": [
+          "Accepts a program written in a high-level language and produces an object program",
+          "Appears to execute a source program as if it were machine language",
+          "Automates the translation of assembly language into machine language",
+          "Places programs into memory and prepares them for execution"
+         ],
+         "a": 0,
+         "why": "L1 definition. (b) describes an interpreter, (c) an assembler, (d) a loader.",
+         "ow": [
+          null,
+          "Appearing to execute the source program directly describes an interpreter, not a compiler; a compiler produces an object program (L1).",
+          "Translating assembly language into machine language is the job of an assembler; a compiler translates a high-level language (L1).",
+          "Placing programs into memory and preparing them for execution is the loader's job, not the compiler's (L1)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "5- What is the name of the process that determines whether of tokens can be generated by grammar?",
+         "o": [
+          "Analyzing",
+          "Parsing",
+          "Translating",
+          "Recognizing"
+         ],
+         "a": 1,
+         "why": "Parsing decides whether a string of tokens can be generated by the grammar (L4).",
+         "ow": [
+          "'Analyzing' is a vague general word; the specific term for checking that tokens can be generated by the grammar is parsing (L4).",
+          null,
+          "Translating is the overall compiler job (source to target), not the grammar-membership check, which is parsing (L1, L4).",
+          "'Recognizing' is not the name the lecture uses; deciding whether the grammar generates the token string is parsing (L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "6- The process of searching for matched tokens is typically described using ___",
+         "o": [
+          "Finite Automata",
+          "Regular Expressions",
+          "Context Free Grammar",
+          "a and b"
+         ],
+         "a": 3,
+         "why": "Token patterns are written as regular expressions and recognized by finite automata (NFA/DFA built from them), so both (a) and (b) describe token matching (L2, L3).",
+         "ow": [
+          "Finite automata alone is only half the answer; regular expressions also describe the token patterns, so the answer is a and b (L2, L3).",
+          "Regular expressions alone is only half the answer; finite automata recognize them, so the answer is a and b (L2, L3).",
+          "Context-free grammars describe the syntax for the PARSER, not token matching in the scanner (L4).",
+          null
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "7- Which of the following is used for grouping of characters into tokens?",
+         "o": [
+          "Scanner",
+          "Code Generator",
+          "Code Optimizer",
+          "Parser"
+         ],
+         "a": 0,
+         "why": "The scanner (lexical analyzer) collects characters into tokens (L1).",
+         "ow": [
+          null,
+          "The code generator turns intermediate code into target machine code; it does not group characters into tokens (L1).",
+          "The code optimizer improves intermediate/target code; grouping characters into tokens is the scanner's job (L1).",
+          "The parser RECEIVES tokens and builds the syntax tree; the scanner is what forms the tokens (L1, L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "8- Type checking is normally done during",
+         "o": [
+          "Code optimization",
+          "Syntax directed translation",
+          "Lexical analysis",
+          "Syntax analysis"
+         ],
+         "a": 1,
+         "why": "Type checking is static semantics, done with SDT/attribute rules during semantic analysis (L1, L7).",
+         "ow": [
+          "Code optimization works after semantic checks are done; type checking happens earlier, through SDT rules in semantic analysis (L1, L7).",
+          null,
+          "Lexical analysis only forms tokens and knows nothing about types; type checking is done with SDT during semantic analysis (L2, L7).",
+          "Syntax analysis only checks the grammar structure; type compatibility is a semantic check done by SDT (L4, L7)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "9- …… or scanning is the process, where the stream of characters making up the source program is read from left to right and grouped into tokens.",
+         "o": [
+          "Modeling",
+          "Diversion",
+          "Lexical analysis",
+          "All of the mentioned"
+         ],
+         "a": 2,
+         "why": "Lexical analysis (scanning) reads the source characters left to right and groups them into tokens; it is the first phase of the compiler (L1, L2).",
+         "ow": [
+          "'Modeling' is not a compiler phase; reading characters and grouping them into tokens is lexical analysis (L1, L2).",
+          "'Diversion' is not a compiler term at all; the process described is lexical analysis (scanning) (L2).",
+          null,
+          "Only lexical analysis fits; modeling and diversion are not compiler phases, so 'all of the mentioned' is wrong (L1)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "10- Symbol table can be used for",
+         "o": [
+          "Storage allocation",
+          "Checking compatibility type",
+          "Suppressing duplication of error messages",
+          "All of the mentioned"
+         ],
+         "a": 3,
+         "why": "L8/L9: the symbol table supports type checking, scope resolution and storage allocation.",
+         "ow": [
+          "Storage allocation is one use, but the symbol table also supports type checking and error handling, so 'all' is the answer (L8, L9).",
+          "Type compatibility checking is one use, but not the only one; storage allocation and error handling also use it (L8).",
+          "Avoiding duplicate error messages is one use, but storage allocation and type checking use it too, so pick 'all' (L8).",
+          null
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "11- Which of the following is/are the phases of compiler?",
+         "o": [
+          "Code generation",
+          "Syntax analyzer",
+          "Lexical analyzer",
+          "All of the mentioned"
+         ],
+         "a": 3,
+         "why": "Code generation, the syntax analyzer and the lexical analyzer are all phases in the L1 phase chain, so the answer is all of the mentioned.",
+         "ow": [
+          "Code generation is a phase, but so are syntax and lexical analysis, so 'all of the mentioned' is the answer (L1).",
+          "The syntax analyzer is a phase, but so are the other two options, so the answer is 'all of the mentioned' (L1).",
+          "The lexical analyzer is a phase, but so are code generation and syntax analysis, so 'all of the mentioned' is correct (L1).",
+          null
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "12- Compiler translates the source code to",
+         "o": [
+          "Machine code",
+          "Executable code",
+          "Binary code",
+          "Both A and C"
+         ],
+         "a": 3,
+         "why": "A compiler translates the source program into target machine code, which is binary code, so the official key picks both A and C (L1).",
+         "ow": [
+          "Machine code is right but only half of the key; machine code is binary code, so the key picks 'Both A and C' (L1).",
+          "The key does not pick 'executable code': the compiler outputs object (machine) code that still needs linking to become executable (L1).",
+          "Binary code is right but only half of the key; it is the same as machine code, so the answer is 'Both A and C' (L1).",
+          null
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "13- Grammar of the programming is checked at ………… phase of compiler.",
+         "o": [
+          "Syntax analysis",
+          "Semantic analysis",
+          "Code generation",
+          "Code optimization"
+         ],
+         "a": 0,
+         "why": "Syntax analysis (parsing) checks that the token stream follows the grammar of the language, using the CFG, and reports syntax errors (L1, L4).",
+         "ow": [
+          null,
+          "Semantic analysis checks meaning (types, declarations, scope), not grammar; grammar is checked in syntax analysis (L1, L7).",
+          "Code generation produces target code after all checks; grammar is checked earlier, in syntax analysis (L1, L4).",
+          "Code optimization improves already-checked code; grammar checking is done by syntax analysis (L1, L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "14- ……… is a process of finding a parse tree for a string of tokens.",
+         "o": [
+          "Analyzing",
+          "Recognizing",
+          "Parsing",
+          "Tokenizing"
+         ],
+         "a": 2,
+         "why": "Parsing is the process of finding a parse tree for a string of tokens, i.e. showing how the grammar derives it (L4).",
+         "ow": [
+          "'Analyzing' is too general; the process that finds a parse tree for a token string is called parsing (L4).",
+          "'Recognizing' is not the lecture term; finding a parse tree for the tokens is parsing (L4).",
+          null,
+          "Tokenizing (lexical analysis) produces the tokens; finding a parse tree for them is parsing (L2, L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "15- A top-down parser generates",
+         "o": [
+          "Left-most derivation in reverse",
+          "Left-most derivation",
+          "Right-most derivation in reverse",
+          "Right–most derivation"
+         ],
+         "a": 1,
+         "why": "Top-down (LL) parsers produce a leftmost derivation; bottom-up parsers produce a rightmost derivation in reverse (L4, L6).",
+         "ow": [
+          "Leftmost derivation in reverse is not what any lecture parser builds; top-down gives a leftmost derivation (L4, L6).",
+          null,
+          "Rightmost derivation in reverse is what a BOTTOM-UP parser produces, not a top-down one (L4).",
+          "Top-down parsers expand the leftmost non-terminal first, giving a leftmost (not rightmost) derivation (L4, L6)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "16- In which parsing, the parser constructs the parse tree from the start symbol and transforms it into the input symbol.",
+         "o": [
+          "Bottom-up parsing",
+          "Top-down parsing",
+          "None of the mentioned",
+          "Both a and b"
+         ],
+         "a": 1,
+         "why": "Top-down parsing starts at the root (start symbol) and expands toward the input (L4, L6).",
+         "ow": [
+          "Bottom-up parsing starts from the input symbols and reduces them up to the start symbol, the opposite direction (L4).",
+          null,
+          "Top-down parsing exactly matches the description, so 'none of the mentioned' is wrong (L4, L6).",
+          "Only top-down starts at the start symbol; bottom-up goes from the input to the start symbol, so not both (L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "17- Which part of the compiler highly used the grammar concept?",
+         "o": [
+          "Code optimization",
+          "Code generation",
+          "Parser",
+          "Lexical Analysis"
+         ],
+         "a": 2,
+         "why": "The parser is driven by the context-free grammar: it checks whether the tokens can be derived from the grammar and builds the parse tree (L4).",
+         "ow": [
+          "Code optimization improves intermediate code; it does not rely on the grammar the way the parser does (L4, L9).",
+          "Code generation maps intermediate code to target code; the grammar concept is used mainly by the parser (L4).",
+          null,
+          "Lexical analysis uses regular expressions and finite automata, not the CFG; the parser is the grammar-based phase (L2, L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "18- Which phase of the compiler checks the grammar of the programming?",
+         "o": [
+          "Code Optimization",
+          "Semantic Analysis",
+          "Code Generation",
+          "Syntax Analysis"
+         ],
+         "a": 3,
+         "why": "Syntax analysis checks the grammar of the program: the parser verifies the token stream against the CFG and reports syntax errors (L1, L4).",
+         "ow": [
+          "Code optimization works on code that already passed all checks; grammar checking is syntax analysis (L1, L4).",
+          "Semantic analysis checks meaning (types, declarations), not the grammar; that is syntax analysis (L1, L7).",
+          "Code generation is the final phase producing target code; it does not check the grammar (L1).",
+          null
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "19- Keywords are recognized in a compiler during",
+         "o": [
+          "code generation",
+          "data flow analysis",
+          "lexical analysis",
+          "program parsing"
+         ],
+         "a": 2,
+         "why": "Keywords (if, while, int...) are token types, so they are recognized by the scanner during lexical analysis when it groups characters into tokens (L2).",
+         "ow": [
+          "Code generation is the last phase and works on intermediate code; keywords were recognized long before, in lexical analysis (L1, L2).",
+          "Data flow analysis is an optimization technique; keywords are recognized as tokens in lexical analysis (L2).",
+          null,
+          "Parsing receives keywords already recognized as tokens; recognizing them is the scanner's job (L2, L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "20- Which of the following is not a characteristic of the compiler?",
+         "o": [
+          "More execution time",
+          "Debugging process is slow",
+          "The execution takes place after the removal of all syntax errors",
+          "it scans the entire program then transforms it into machine code"
+         ],
+         "a": 0,
+         "why": "'More execution time' is NOT a compiler characteristic: compiled programs execute faster; it is interpreters that have slower execution (L1 table).",
+         "ow": [
+          null,
+          "This IS a compiler trait: errors are reported only after analyzing the whole program, so debugging is slower than with an interpreter (L1).",
+          "This IS a compiler trait: the program can run only after all syntax errors are removed and it compiles (L1).",
+          "This IS a compiler trait: it scans the entire program and translates it as a whole, unlike an interpreter's statement-by-statement (L1)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "21- Which phenomenon happens when a grammar has any non-terminal 'A' whose derivation contains 'A' itself as the left-most symbol.",
+         "o": [
+          "Left-most derivation",
+          "Left recursion",
+          "Left factoring",
+          "Left parsing"
+         ],
+         "a": 1,
+         "why": "Left recursion is when a non-terminal A derives a string starting with A itself (A → Aα); it must be removed for top-down parsing (L4-5).",
+         "ow": [
+          "Leftmost derivation means replacing the leftmost non-terminal at each step; it is not about A deriving itself (L4).",
+          null,
+          "Left factoring removes common prefixes from alternatives (A → αβ1 | αβ2); it is not A deriving A first (L4-5).",
+          "'Left parsing' is not the term; a non-terminal deriving itself as the leftmost symbol is left recursion (L4-5)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "22- In which derivation is the leftmost non-terminal symbol replaced at each step?",
+         "o": [
+          "Left recursion",
+          "Left non-terminal",
+          "Left pushdown",
+          "Leftmost"
+         ],
+         "a": 3,
+         "why": "In a leftmost derivation, the leftmost non-terminal of the sentential form is replaced at every step (L4).",
+         "ow": [
+          "Left recursion is a grammar property (A → Aα), not a derivation order; replacing the leftmost non-terminal is a leftmost derivation (L4).",
+          "'Left non-terminal' is not a derivation type; the correct name is leftmost derivation (L4).",
+          "'Left pushdown' is not a derivation; pushdown automata are a different topic. The answer is leftmost derivation (L4).",
+          null
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "23- Which symbol is not related to context-free grammar?",
+         "o": [
+          "End symbol",
+          "Start symbol",
+          "Non-terminal symbol",
+          "Terminal symbol"
+         ],
+         "a": 0,
+         "why": "A CFG is defined by terminals, non-terminals, productions and a start symbol; there is no 'end symbol' in its definition (L4).",
+         "ow": [
+          null,
+          "The start symbol is one of the four parts of a CFG, so it IS related to it (L4).",
+          "Non-terminals are one of the four parts of a CFG, so they ARE related (L4).",
+          "Terminals (tokens) are one of the four parts of a CFG, so they ARE related (L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "24- Which of the following is used in various stages or phases of the compiler?",
+         "o": [
+          "Records",
+          "Program",
+          "Symbol Table",
+          "Table"
+         ],
+         "a": 2,
+         "why": "L1: the symbol table interacts with almost every phase.",
+         "ow": [
+          "'Records' are entries inside the symbol table, not the structure itself used across the phases (L1, L8).",
+          "The program is what is being compiled, not a structure shared by the phases; that is the symbol table (L1).",
+          null,
+          "'Table' is too vague; the specific structure that all phases use is the symbol table (L1)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "25- .....................is a process of finding a parse tree for a string of tokens.",
+         "o": [
+          "Analyzing",
+          "Recognizing",
+          "Tokenizing",
+          "Parsing"
+         ],
+         "a": 3,
+         "why": "Parsing is the process of finding a parse tree for a string of tokens (L4); this is the same as Q14 with the options reordered.",
+         "ow": [
+          "'Analyzing' is too general; finding a parse tree for a token string is parsing (L4).",
+          "'Recognizing' is not the lecture term; the answer is parsing (L4).",
+          "Tokenizing produces the tokens; building the parse tree for them is parsing (L2, L4).",
+          null
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "26- A parse tree showing the value of attributes at each node",
+         "o": [
+          "Annotated Parse Tree",
+          "Syntax Tree",
+          "Semantic Tree",
+          "None of the mentioned"
+         ],
+         "a": 0,
+         "why": "An annotated parse tree shows the values of the attributes at each node, computed by the semantic rules of the attribute grammar (L7).",
+         "ow": [
+          null,
+          "A syntax tree shows only the structure, with no attribute values; adding them gives the annotated parse tree (L7).",
+          "'Semantic tree' is not a lecture term; a tree with attribute values is an annotated parse tree (L7).",
+          "The annotated parse tree is exactly this, so 'none of the mentioned' is wrong (L7)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "27- What does a syntactic analyzer do?",
+         "o": [
+          "maintain symbol table",
+          "collect data types",
+          "create paring tree",
+          "None of the mentioned"
+         ],
+         "a": 2,
+         "why": "The syntactic analyzer (parser) takes tokens and creates the parse tree (\"paring\" is a typo for parsing) (L4).",
+         "ow": [
+          "Maintaining the symbol table is shared across phases; the parser's own job is to create the parse tree (L1, L4).",
+          "Collecting data types is part of semantic analysis (type checking), not syntax analysis (L7).",
+          null,
+          "The parser does create the parse tree, so 'none of the mentioned' is wrong (L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "28- One or more parse tree for some sentence, that is ………grammar.",
+         "o": [
+          "unambiguous",
+          "ambiguous",
+          "a or b",
+          "None of the mentioned"
+         ],
+         "a": 1,
+         "key": "Official key: (b) ambiguous. Wording issue: a grammar is ambiguous when a sentence has MORE THAN ONE parse tree; \"one or more\" literally includes the unambiguous case.",
+         "why": "Read it as \"more than one parse tree\", which is the definition of ambiguity (L4). Answer ambiguous in the exam, as the 2024/25 (50) paper repeats this exact question.",
+         "ow": [
+          "An unambiguous grammar gives exactly ONE parse tree for every sentence; more than one means ambiguous (L4).",
+          null,
+          "Only one fits: a grammar with more than one parse tree for a sentence is ambiguous, not unambiguous (L4).",
+          "'Ambiguous' fits the definition, so 'none' is wrong (L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "29- A compiler indicates the ………error.",
+         "o": [
+          "syntax",
+          "logic",
+          "runtime",
+          "All of the mentioned"
+         ],
+         "a": 0,
+         "why": "Compile-time errors are syntax errors; logic and runtime errors appear during execution.",
+         "ow": [
+          null,
+          "Logic errors produce wrong results at run time; the compiler cannot detect them, it reports syntax errors (L1).",
+          "Runtime errors happen during execution, after compilation; the compiler reports syntax errors (L1).",
+          "Logic and runtime errors are not reported by the compiler, so not 'all'; only syntax errors (L1)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "30- ………. is not a phase of compiler.",
+         "o": [
+          "Syntax analysis",
+          "Testing",
+          "Lexical analysis",
+          "None of the mentioned"
+         ],
+         "a": 1,
+         "why": "Testing is done by programmers on the finished program; it is not one of the compiler phases (scanner, parser, semantic analysis, optimization, code generation) (L1).",
+         "ow": [
+          "Syntax analysis IS a compiler phase (the parser) (L1).",
+          null,
+          "Lexical analysis IS a compiler phase (the scanner), the first one (L1).",
+          "Testing is not a phase, so one option does fit and 'none' is wrong (L1)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "31- Parsing is also called………analysis",
+         "o": [
+          "semantic",
+          "lexical",
+          "syntax",
+          "None of the mentioned"
+         ],
+         "a": 2,
+         "why": "Parsing is also called syntax analysis: the parser checks the token stream against the grammar and builds the parse tree (L4).",
+         "ow": [
+          "Semantic analysis checks meaning and types after parsing; it is not another name for parsing (L7).",
+          "Lexical analysis is scanning (forming tokens), the phase BEFORE parsing (L2).",
+          null,
+          "Syntax analysis is the right name, so 'none' is wrong (L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "32- Type checking is done during………",
+         "o": [
+          "syntax directed translation",
+          "lexical analysis",
+          "code optimization",
+          "syntax analysis"
+         ],
+         "a": 0,
+         "why": "Type checking is a semantic check carried out by syntax directed translation (SDT) rules attached to the grammar (L7); same as Q8.",
+         "ow": [
+          null,
+          "Lexical analysis only builds tokens and knows nothing of types; type checking is done by SDT (L2, L7).",
+          "Code optimization comes after semantic checks; type checking is done by SDT (L7).",
+          "Syntax analysis checks grammar structure only; type checking is a semantic check done by SDT (L4, L7)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "33- The data structure responsible for the management of information about variables and their attributes is",
+         "o": [
+          "semantic stack",
+          "symbol table",
+          "parser table",
+          "abstract syntax tree"
+         ],
+         "a": 1,
+         "why": "The symbol table stores each identifier with information about it, such as its type, scope level and sometimes location (L1, L8).",
+         "ow": [
+          "A semantic stack holds values during translation; it does not manage identifiers and their attributes (L8).",
+          null,
+          "A parser table (e.g. the LL(1) table) drives parsing decisions; it stores no variable information (L6).",
+          "An abstract syntax tree represents program structure, not a table of variables and their attributes (L1, L8)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "34- Languages that need heap allocation in runtime environment are",
+         "o": [
+          "those that use global variables",
+          "those that use dynamic scoping",
+          "those that support recursion",
+          "those that allow dynamic data structures"
+         ],
+         "a": 3,
+         "why": "L9. Recursion needs the STACK; globals need static storage.",
+         "ow": [
+          "Global variables get fixed addresses in static storage, so they do not need the heap (L9).",
+          "Dynamic scoping is about which declaration a name refers to (L8); the heap is needed for data created at run time (L9).",
+          "Recursion needs the STACK (activation records for each call), not the heap (L9).",
+          null
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "35- Intermediate code generation phase gets input from",
+         "o": [
+          "Lexical analysis",
+          "Syntax Analysis",
+          "Semantic Analysis",
+          "Error handling"
+         ],
+         "a": 2,
+         "why": "The annotated tree from the semantic analyzer goes to the phase that produces intermediate code (the source code optimizer in the L1 figure).",
+         "ow": [
+          "Lexical analysis feeds tokens to the parser, not to intermediate code generation (L1).",
+          "Syntax analysis outputs the syntax tree, which goes to semantic analysis first (L1).",
+          null,
+          "Error handling is not a phase in the chain that feeds intermediate code; it works alongside all phases (L1)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "36- Annotated syntax tree is the output generated from …………phase",
+         "o": [
+          "syntax analysis",
+          "semantic analysis",
+          "lexical analysis",
+          "code optimizer"
+         ],
+         "a": 1,
+         "why": "Semantic analysis takes the syntax tree, adds types and attribute values, and outputs the annotated syntax tree (L1).",
+         "ow": [
+          "Syntax analysis outputs the plain syntax tree; annotation is added by semantic analysis (L1).",
+          null,
+          "Lexical analysis outputs tokens, not a tree (L1, L2).",
+          "The code optimizer TAKES the annotated tree as input; it does not produce it (L1)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "37- Annotated syntax tree is the input to…………phase",
+         "o": [
+          "syntax analysis",
+          "semantic analysis",
+          "lexical analysis",
+          "code optimizer"
+         ],
+         "a": 3,
+         "why": "L1: the source code optimizer takes the annotated tree.",
+         "ow": [
+          "Syntax analysis takes tokens as input, not the annotated tree (L1).",
+          "Semantic analysis PRODUCES the annotated tree; its input is the syntax tree (L1).",
+          "Lexical analysis takes the source code as input (L1, L2).",
+          null
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "38- ………… is not a phase of a compiler",
+         "o": [
+          "Scanner",
+          "Symbol table",
+          "Parser",
+          "Code optimizer"
+         ],
+         "a": 1,
+         "why": "The symbol table is a data structure that all phases use, not a phase itself; scanner, parser and code optimizer are phases (L1).",
+         "ow": [
+          "The scanner (lexical analysis) IS a phase, the very first one, producing tokens (L1).",
+          null,
+          "The parser (syntax analysis) IS a phase; it builds the syntax tree from tokens (L1, L4).",
+          "The code optimizer IS a phase of the compiler (L1)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "39- SDT is an abbreviation of:",
+         "o": [
+          "Syntax Directed Translation",
+          "Semantic Directed Translation",
+          "Syntax Derivation Translation",
+          "Syntax Derivation Transition"
+         ],
+         "a": 0,
+         "why": "SDT stands for Syntax Directed Translation: semantic rules attached to grammar productions drive the translation (L7).",
+         "ow": [
+          null,
+          "It is SYNTAX directed, not semantic directed: the rules are attached to the grammar's productions (L7).",
+          "The D is 'Directed', not 'Derivation': Syntax Directed Translation (L7).",
+          "Both 'Derivation' and 'Transition' are wrong; SDT = Syntax Directed Translation (L7)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "40- The attributes that get values from the attribute values of their child nodes",
+         "o": [
+          "Inherited attributes",
+          "Child attributes",
+          "Synthesized attributes",
+          "None of the mentioned"
+         ],
+         "a": 2,
+         "why": "Synthesized attributes get their values from the attribute values of their child nodes (e.g. S → ABC, S takes values from A, B, C) (L7).",
+         "ow": [
+          "Inherited attributes get values from parent and/or sibling nodes, not from children (L7).",
+          "'Child attributes' is not a lecture term; attributes computed from children are synthesized (L7).",
+          null,
+          "Synthesized attributes fit exactly, so 'none' is wrong (L7)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "41- Inherited attributes get their attribute values from",
+         "o": [
+          "child nodes",
+          "leaves nodes",
+          "parent nodes",
+          "semantic nodes"
+         ],
+         "a": 2,
+         "why": "Inherited attributes take their values from the parent and/or sibling nodes, unlike synthesized attributes which come from children (L7).",
+         "ow": [
+          "Getting values from child nodes describes SYNTHESIZED attributes, not inherited ones (L7).",
+          "Leaf nodes are not the source; inherited attributes come from parent and/or siblings (L7).",
+          null,
+          "'Semantic nodes' is not a lecture term; inherited attributes come from the parent (and siblings) (L7)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "42- The main disadvantage of creating a symbol table for every scope is",
+         "o": [
+          "memory overhead",
+          "large processing time",
+          "redundant code",
+          "none of the mentioned"
+         ],
+         "a": 0,
+         "why": "Each per-scope hash table carries its own memory overhead, so one table per scope is memory inefficient; L8 fixes it with a single table for all scopes.",
+         "ow": [
+          null,
+          "L8 names memory overhead as THE problem (multiple searches is a secondary speed issue), so 'large processing time' is not the key answer.",
+          "Redundant code is removed by the optimizer; it is unrelated to symbol table organization (L8, L9).",
+          "Memory overhead is the stated disadvantage, so 'none' is wrong (L8)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "43- Static object binding is done based on",
+         "o": [
+          "the structure of the syntax tree, i.e., braces",
+          "the structure of the code optimizer",
+          "data types",
+          "none of the mentioned"
+         ],
+         "a": 0,
+         "why": "Static binding (static scope) is based on the structure of the syntax tree, i.e. the program text and its braces, not on runtime behavior (L8).",
+         "ow": [
+          null,
+          "The code optimizer has nothing to do with scoping; static binding follows the syntax tree structure (braces) (L8).",
+          "Data types do not decide which declaration a name binds to; the block structure of the syntax tree does (L8).",
+          "The syntax-tree structure fits, so 'none' is wrong (L8)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "44- A context free grammar is said to be ambiguous when",
+         "o": [
+          "it has a leftmost and a rightmost derivation for the same string",
+          "it can't accept a specific string",
+          "it achieves the same string following more than one path using either leftmost or rightmost derivation",
+          "None"
+         ],
+         "a": 2,
+         "why": "Two different leftmost (or two different rightmost) derivations = ambiguity. One LMD plus one RMD is normal for every string (L4).",
+         "ow": [
+          "Every string has both a leftmost and a rightmost derivation even in unambiguous grammars; that alone is not ambiguity (L4).",
+          "A grammar that cannot derive a string simply does not generate it; ambiguity means more than one parse tree (L4).",
+          null,
+          "Option (c) states ambiguity correctly, so 'none' is wrong (L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "45- Context free grammars are used in ………. phase",
+         "o": [
+          "lexical analysis",
+          "syntax analysis",
+          "semantic analysis",
+          "None"
+         ],
+         "a": 1,
+         "why": "Context-free grammars describe the syntax of the language and are used by the parser in the syntax analysis phase (L4).",
+         "ow": [
+          "Lexical analysis uses regular expressions and finite automata, not CFGs (L2).",
+          null,
+          "Semantic analysis uses attribute grammars/SDT built on the CFG, but the CFG phase itself is syntax analysis (L4, L7).",
+          "Syntax analysis is correct, so 'none' is wrong (L4)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "46- A compiler needs ……... types of storage",
+         "o": [
+          "two",
+          "three",
+          "four",
+          "five"
+         ],
+         "a": 1,
+         "why": "A compiler needs three types of storage: static (fixed globals/code), stack (procedure activations) and heap (dynamic data) (L9).",
+         "ow": [
+          "Two is too few; L9 lists three: static, stack and heap.",
+          null,
+          "Four is too many; L9 lists exactly three: static, stack and heap.",
+          "Five is too many; L9 lists exactly three: static, stack and heap."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "47- Storage used by a compiler can be classified into the following",
+         "o": [
+          "static, stack and heap",
+          "dynamic, stack and heap",
+          "static, queue and heap",
+          "None"
+         ],
+         "a": 0,
+         "why": "L9 classifies storage allocation into static, stack and heap: static for fixed data, stack for procedure calls, heap for dynamic data.",
+         "ow": [
+          null,
+          "'Dynamic' is not a separate type; the first type is STATIC (stack and heap are the dynamic ones) (L9).",
+          "There is no queue storage; procedure calls use the STACK (L9).",
+          "Static, stack and heap is correct, so 'none' is wrong (L9)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "48- ……. and ……. are considered as mechanisms of code optimization",
+         "o": [
+          "constant folding, variable folding",
+          "constant folding, definite assignment",
+          "constant folding, combine operations",
+          "a and b"
+         ],
+         "a": 2,
+         "why": "Constant folding and combine operations are both peephole optimization techniques in L9 (with redundant load/store elimination).",
+         "ow": [
+          "'Variable folding' is not a technique; L9's peephole techniques are redundant load/store elimination, constant folding and combine operations.",
+          "Definite assignment is a semantic analysis concept, not an optimization; pair constant folding with combine operations (L9).",
+          null,
+          "(a) and (b) both contain a non-optimization term, so 'a and b' is wrong (L9)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "49- The purpose of intermediate code generation is to eliminate the need of",
+         "o": [
+          "parsing trees",
+          "a unique compiler for each machine",
+          "context free grammar",
+          "NFA"
+         ],
+         "a": 1,
+         "why": "With intermediate code only the back end changes per target machine, so a full native compiler per machine is not needed.",
+         "ow": [
+          "Parse trees are still needed by the front end; intermediate code removes the need for a full compiler per machine (L1).",
+          null,
+          "The CFG is still needed to parse the source; intermediate code does not replace it (L4).",
+          "NFAs are used in building the scanner; intermediate code has nothing to do with eliminating them (L3)."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "50- A leftmost parsing tree grows from the ……. side",
+         "o": [
+          "left",
+          "equal sides",
+          "right",
+          "the side can not be determined"
+         ],
+         "a": 2,
+         "key": "Official key: (c) right. Not stated anywhere in the lectures; keep the doctors' answer for the exam.",
+         "why": "This exact question is reused in 2023/24 (60) and 2023/24 Summer, and the T/F version in 2024/25. Use \"right\".",
+         "ow": [
+          "The revision-sheet key (repeated in later exams) says a leftmost parsing tree grows from the RIGHT side, not the left.",
+          "The key gives a definite side (right), so 'equal sides' is wrong.",
+          null,
+          "The key says the side CAN be determined: it is the right side."
+         ]
+        },
+        {
+         "type": "mcq",
+         "q": "51- Attribute grammar is generated by",
+         "o": [
+          "attaching attributes to each nonterminal of the CFG",
+          "removing extra code by the CFG",
+          "attaching attributes to the stack storage",
+          "none of the mentioned"
+         ],
+         "a": 0,
+         "why": "An attribute grammar is a CFG with attributes attached to its non-terminals and semantic rules to compute them (L7).",
+         "ow": [
+          null,
+          "Removing extra code is optimization, not how an attribute grammar is built (L7, L9).",
+          "Attributes are attached to the grammar's symbols (non-terminals), not to stack storage (L7).",
+          "Option (a) is the correct definition, so 'none' is wrong (L7)."
+         ]
+        }
+       ]
+      },
+      {
+       "title": "True & False questions with answers",
+       "marks": "15 questions",
+       "items": [
+        {
+         "type": "tf",
+         "q": "1- Loop optimization is necessary to improve cache performance and reduce overheads",
+         "a": 0,
+         "why": "L9: loop optimization plays an important role in improving cache performance and reducing the overheads of executing loops.",
+         "ow": [
+          null,
+          "L9 states exactly this: loop optimization improves cache performance and reduces loop execution overheads, so the statement is True."
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "2- Compilers take long time to execute source code",
+         "a": 1,
+         "why": "Compilers take long to ANALYZE; execution is faster (L1).",
+         "ow": [
+          "Compilers take long to ANALYZE, but the compiled program executes faster than interpreted code (L1 table).",
+          null
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "3- Interpreters do not generate intermediate object code",
+         "a": 0,
+         "why": "In the L1 comparison table, interpreters generate no intermediate object code (so they are memory efficient), while compilers do.",
+         "ow": [
+          null,
+          "The L1 table says interpreters do NOT generate intermediate object code; only compilers do, so the statement is True."
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "4- Lexical analysis receives source code as an input and generates tokens as an output",
+         "a": 0,
+         "why": "Lexical analysis reads the source code as a stream of characters and outputs tokens to the parser (L1, L2).",
+         "ow": [
+          null,
+          "That is exactly the scanner's input and output: source code in, tokens out (L2), so the statement is True."
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "5- Synthesized attributes are attributes that get values from the attribute values of their child nodes",
+         "a": 0,
+         "why": "L7 defines synthesized attributes as those that get values from the attribute values of their child nodes (e.g. E → E + T).",
+         "ow": [
+          null,
+          "This is the L7 definition word for word: synthesized attributes come from child nodes, never from parent or siblings."
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "6- There is only one approach to implement symbol tables",
+         "a": 1,
+         "why": "L8: per-scope tables or one table for all scopes.",
+         "ow": [
+          "L8 gives more than one approach: a table per scope, or a single table for all scopes (with two solutions for that).",
+          null
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "7- The structure of a symbol table is time consuming when an identifier returns a linked list of usages of itself",
+         "a": 1,
+         "why": "L8 solution 2: the front item is always the right one, so it is not time consuming.",
+         "ow": [
+          "In L8 solution 2 the front item of the identifier's linked list is always the right one for the current scope, so lookup is not time consuming.",
+          null
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "8- Interpreters generate intermediate code in order not to create a full interpreter for each machine",
+         "a": 1,
+         "why": "Interpreters generate no intermediate code (L1).",
+         "ow": [
+          "Interpreters generate no intermediate object code (L1); avoiding a full compiler per machine is a reason COMPILERS use intermediate code.",
+          null
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "10- Annotated syntax tree is the output of syntax analysis phase",
+         "a": 1,
+         "why": "Syntax analysis outputs the syntax tree; the annotated tree comes from semantic analysis (L1).",
+         "ow": [
+          "Syntax analysis outputs the plain syntax tree; the annotated syntax tree is the output of semantic analysis (L1).",
+          null
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "11- Tokens are generated by lexical analysis",
+         "a": 0,
+         "why": "Tokens are the output of lexical analysis: the scanner groups the source characters into tokens and passes them to the parser (L2).",
+         "ow": [
+          null,
+          "Generating tokens is exactly what lexical analysis does (L2), so the statement is True."
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "12- Order is not important in concatenation operation",
+         "a": 1,
+         "why": "Concatenation is not commutative: joining L1 then L2 gives different strings than L2 then L1, e.g. {ab, c}{d} ≠ {d}{ab, c} (L2).",
+         "ow": [
+          "Order matters: L1L2 puts L1's strings first, so in general L1L2 ≠ L2L1 (L2).",
+          null
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "14- When we derive a string from a context free grammar, once using leftmost approach and once using rightmost approach, then the grammar must be ambiguous",
+         "a": 1,
+         "why": "Every string has a leftmost and a rightmost derivation; ambiguity needs two different leftmost (or two rightmost) derivations, i.e. two parse trees (L4).",
+         "ow": [
+          "Every string has a leftmost and a rightmost derivation; ambiguity needs more than one parse tree, i.e. two different LMDs or RMDs (L4).",
+          null
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "15- Attribute grammar is used on the syntax tree to generate the annotated syntax tree",
+         "a": 0,
+         "why": "Applying the attribute grammar's semantic rules to the syntax tree computes the attribute values, producing the annotated syntax tree (L7).",
+         "ow": [
+          null,
+          "That is how the annotated tree is made: attribute grammar rules evaluated on the syntax tree (L7), so the statement is True."
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "16- Inherited attributes get values from the attribute values of their child nodes",
+         "a": 1,
+         "why": "That is synthesized; inherited come from parent/siblings (L7).",
+         "ow": [
+          "Getting values from child nodes is the definition of SYNTHESIZED attributes; inherited ones come from parent and/or siblings (L7).",
+          null
+         ]
+        },
+        {
+         "type": "tf",
+         "q": "17- Peephole optimization is a type of code optimization performed on a small part of the code",
+         "a": 0,
+         "why": "L9 defines peephole optimization as optimization performed on a small part of the code, called the peephole or window.",
+         "ow": [
+          null,
+          "This is the L9 definition: peephole optimization works on a small part of the code (the window), so the statement is True."
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Essay and problems questions with answers",
+       "marks": "17 questions",
+       "items": [
+        {
+         "type": "written",
+         "q": "1- What are the phases of the compiler?",
+         "ans": "<pre>Source code\n   ↓\nScanner ─────────────┐\n   ↓ tokens          │\nParser               │     Literal table\n   ↓ syntax tree     │\nSemantic analyzer    ├──── Symbol table\n   ↓ annotated tree  │\nSource code optimizer│     Error handler\n   ↓ intermediate code\nCode generator       │\n   ↓ target code     │\nTarget code optimizer┘\n   ↓\nTarget code</pre>",
+         "why": "The sheet answers with the L1 figure only."
+        },
+        {
+         "type": "written",
+         "q": "2- Consider the grammar S → 0A | 1B, A → 0AA | 1S | 1, B → 1BB | 0S | 0. Derive the string 001101 stating if the grammar is ambiguous or not.",
+         "ans": "<pre>LMD 1: S ⇒ 0A ⇒ 00AA ⇒ 001SA ⇒ 0011BA ⇒ 00110A ⇒ 001101\n        (A→0AA, A→1S, S→1B, B→0, A→1)\nLMD 2: S ⇒ 0A ⇒ 00AA ⇒ 001A ⇒ 0011S ⇒ 00110A ⇒ 001101\n        (A→0AA, A→1, A→1S, S→0A, A→1)</pre>Since there is more than one leftmost derivation for the same string, the grammar is ambiguous.",
+         "why": "Official answer; checked step by step. The parse trees are drawn in the 2021/22 Q2-b answer."
+        },
+        {
+         "type": "written",
+         "q": "3- Show by figure the memory layout allocated by a compiler.",
+         "ans": "<pre>┌──────────────────────┐  ┐\n│  Text memory         │  │ fixed\n├──────────────────────┤  │\n│  Static data         │  ┘\n├──────────────────────┤  ┐\n│  Stack memory   ↓    │  │\n│                      │  │ dynamic\n│  Heap memory    ↑    │  │\n└──────────────────────┘  ┘</pre><b>Static allocation</b>: data is bound to a fixed location that does not change during execution; storage locations are known in advance, so no runtime support package is needed.<br><b>Stack allocation</b>: procedure calls and their activations are managed with a stack (LIFO); very useful for recursive calls.<br><b>Heap allocation</b>: memory is allocated and de-allocated only at run time and claimed back when no longer needed. Stack and heap grow and shrink dynamically, so they cannot be given a fixed amount of memory.",
+         "why": "Official answer (L9)."
+        },
+        {
+         "type": "written",
+         "q": "4- Propose an optimized version of the following loop with explanation:<pre>for (i=0; i &lt; a→length-1 ; i++)\n   swap_elements(a[i],a[ i+1]);</pre>",
+         "ans": "<pre>int x = a→length-1;\nfor (i=0; i &lt; x ; i++)\n   swap_elements(a[i],a[ i+1]);</pre>Instead of computing length-1 as many times as the length of the array, store it once in an integer x and make x the terminating condition. length-1 is evaluated only once, which saves processing and time.",
+         "key": "The official explanation also says it \"saves memory\"; it actually adds one variable. The real gain is processing time.",
+         "why": "Loop optimization / code hoisting (L9 arr.length example)."
+        },
+        {
+         "type": "written",
+         "q": "5- Given the ambiguous CFG S → Ab | aaB, A → a | Aa, B → b. Show that the string aab has two leftmost derivations.",
+         "ans": "<pre>LMD 1: S ⇒ aaB ⇒ aab\nLMD 2: S ⇒ Ab ⇒ Aab ⇒ aab</pre>",
+         "why": "Official answer. In LMD 2, A → Aa then A → a."
+        },
+        {
+         "type": "written",
+         "q": "6- Given the ambiguous CFG S → AB | C, A → aAb | ab, B → cBd | cd, C → aCd | aDd, D → bDc | bc. Show that the string aabbccdd has two leftmost derivations AND draw the two leftmost parsing trees.",
+         "ans": "<pre>LMD 1: S ⇒ AB ⇒ aAbB ⇒ aabbB\n     ⇒ aabbcBd ⇒ aabbccdd\nLMD 2: S ⇒ C ⇒ aCd ⇒ aaDdd\n     ⇒ aabDcdd ⇒ aabbccdd\n\nTree 1:\n        S\n     /     \\\n    A       B\n  / | \\   / | \\\n a  A  b c  B  d\n   / \\     / \\\n  a   b   c   d\n\nTree 2:\n    S\n    |\n    C\n  / | \\\n a  C  d\n  / | \\\n a  D  d\n  / | \\\n b  D  c\n   / \\\n  b   c</pre>",
+         "why": "Official answer. Tree 1 splits the string as (aabb)(ccdd); tree 2 nests from the outside (a…d, a…d, b…c, b…c)."
+        },
+        {
+         "type": "written",
+         "q": "7- Draw a finite automaton for each of the following regular expressions: b*a+(c|d) and (a|b)*(c+|d+).",
+         "ans": "<b>b*a+(c|d)</b>: →0 (loop b) –a→ 1 (loop a); 1 –c→ 2; 1 –d→ 2; 2 final.<br><b>(a|b)*(c+|d+)</b>: →0 (loop a,b); 0 –c→ 2 (final, loop c); 0 –d→ 3 (final, loop d).",
+         "why": "Official figures. In the second, c's and d's need separate final states so they cannot mix."
+        },
+        {
+         "type": "written",
+         "q": "8- Differentiate between synthesized attributes and inherited attributes.",
+         "ans": "Synthesized attributes are passed upwards in the syntax tree, from the leaves up to the root (a node's value is computed from its children). Inherited attributes are passed downwards (from the parent and/or siblings). Information synthesized in one subtree may be inherited by another subtree or, in a later pass, by the same subtree. Example: a symbol table is synthesized by a declaration and inherited by the scope of the declaration.",
+         "why": "Official answer (L7)."
+        },
+        {
+         "type": "written",
+         "q": "9- Consider the C++ code:<pre>void main() {\nint x = 1;\nint y = 2;\n   {\n     int x = 3;\n     y += x;\n     cout&lt;&lt;y;\n   }\n   y += x;\n   cout&lt;&lt; y;\n}</pre>Show the printed output in cases of static and dynamic binding environments. Draw a symbol table with a linked list for all scopes of the above code.",
+         "ans": "Static: inner y = 2 + 3 = 5 → prints <b>5</b>; after the block y = 5 + 1 = 6 → prints <b>6</b>.<br>Dynamic: inner prints <b>5</b>; after the block the most recent x = 3 is used: y = 5 + 3 = 8 → prints <b>8</b>.<pre>x  ->  [ 1 | YES | next ] -> [ 0 | YES | NULL ]\ny  ->  [ 0 | YES | NULL ]</pre>",
+         "why": "Official answer; it defines the course's dynamic-binding convention (L8)."
+        },
+        {
+         "type": "written",
+         "q": "10- Differentiate between compilers and interpreters?",
+         "ans": "<table><tr><th>Interpreter</th><th>Compiler</th></tr><tr><td>Translates the program one statement at a time</td><td>Scans the entire program and translates it as a whole into machine code</td></tr><tr><td>Less time to analyze the source code; overall execution slower</td><td>More time to analyze the source code; overall execution faster</td></tr><tr><td>No intermediate object code, so memory efficient</td><td>Generates intermediate object code that needs linking, so more memory</td></tr><tr><td>JavaScript, Python, Ruby</td><td>C, C++, Java</td></tr></table>",
+         "why": "Official table (L1)."
+        },
+        {
+         "type": "written",
+         "q": "11- Consider the NFA (start 1, final 3; 1 –0→ 3; 3 –0→ 1; 3 –1→ 3 loop; 3 –1→ 2; 2 –0→ 3): (a) State the reason(s) of being non-deterministic. (b) Convert into DFA.",
+         "ans": "(a) State 3 has a loop on 1 and another transition on the same symbol 1 (to 2).<br>(b) <table><tr><th>DFA state</th><th>0</th><th>1</th></tr><tr><td>→ {1}</td><td>{3}</td><td>-</td></tr><tr><td>* {3}</td><td>{1}</td><td>{2,3}</td></tr><tr><td>* {2,3}</td><td>{1,3}</td><td>{2,3}</td></tr><tr><td>* {1,3}</td><td>{1,3}</td><td>{2,3}</td></tr></table>Final states: every set containing 3.",
+         "key": "The sheet gives only the tables and DFA figure for (b); part (a) is not written out. The answer to (a) here is ours.",
+         "why": "Checked: {2,3} on 0 = {3} ∪ {1} = {1,3}; {1,3} on 0 = {3} ∪ {1} = {1,3}; on 1 both give {2,3}."
+        },
+        {
+         "type": "written",
+         "q": "12- Consider the C++ code:<pre>int a[ ]={10,20,30};\nint i=2;\nvoid my_function(int j, int x)\n{  int i=0;\n   j:=j+1;\n   x:=x+3;\n   a[2]:=0;\n   cout&lt;&lt;j; cout&lt;&lt;x; cout&lt;&lt;a[0]; cout&lt;&lt;a[1]; cout&lt;&lt;a[2];\n}\nvoid main()\n{  cout&lt;&lt; i; cout&lt;&lt;a[0]; cout&lt;&lt;a[1]; cout&lt;&lt;a[2];\n   my_function (i, a[i]);\n   cout&lt;&lt; i; cout&lt;&lt;a[0]; cout&lt;&lt;a[1]; cout&lt;&lt;a[2];\n}</pre>a- State the output when parameters are passed by value, result, and value-result. b- Draw a single symbol table with a linked list for all the scopes.",
+         "ans": "<table><tr><th></th><th>By value</th><th>By result</th><th>By value-result</th></tr><tr><td>Before</td><td>2 10 20 30</td><td>2 10 20 30</td><td>2 10 20 30</td></tr><tr><td>Inside</td><td>j=3, x=33: 3 33 10 20 0</td><td>j=0→1, x=0→3: 1 3 10 20 0</td><td>j=3, x=33: 3 33 10 20 0</td></tr><tr><td>After</td><td>2 10 20 0</td><td>1 10 20 3</td><td>3 10 20 33</td></tr></table>b-<pre>i     ->  [ 1 | YES | next ] -> [ 0 | YES | NULL ]\na[3]  ->  [ 0 | YES | NULL ]</pre>",
+         "why": "Official answer. The call is my_function(i, a[2]). By result/value-result copy j back to i and x back to a[2] (address fixed at the call), overwriting the a[2] := 0. The local int i = 0 does not affect anything printed. In the symbol table, the local i (scope 1) is in front of the global i (scope 0)."
+        },
+        {
+         "type": "written",
+         "q": "13- Explain the purpose of SDT?",
+         "ans": "SDT is augmented rules to the grammar that facilitate semantic analysis. It passes information bottom-up and/or top-down the parse tree in the form of attributes attached to the nodes. The general approach is to construct a parse tree or syntax tree and compute the attribute values at its nodes by visiting them in some order. Generalizing, SDT associates (1) a set of attributes with every node of the grammar and (2) a set of translation rules with every production, using attributes, constants and lexical values.",
+         "why": "Official answer (L7)."
+        },
+        {
+         "type": "written",
+         "q": "14- Construct the regular expression of the following FA: start 1, final 5; 1 –e→ 2; 2 –a→ 2 (loop); 2 –a→ 3; 3 –b→ 5; 1 –a→ 4; 4 –b→ 4 (loop); 4 –b→ 5.",
+         "ans": "Official solution: <b>e a+b | ab+</b>, i.e. <b>a+b | ab+</b> when e is ε.",
+         "key": "The edge 1 → 2 is labelled \"e\", which here means ε (the empty string), so \"e a+b\" = a+b. If e were a real input symbol, the answer would be ea+b | ab+.",
+         "why": "Upper path: ε, then a* (loop at 2), then a, then b → a*ab = a+b. Lower path: a, then b* (loop at 4), then b → ab*b = ab+. The two paths are joined with |."
+        },
+        {
+         "type": "written",
+         "q": "15- Consider the grammar E → E + E | E-E | id. Prove that the grammar is ambiguous using leftmost derivations and parsing trees on the string id-id+id.",
+         "ans": "<pre>LMD 1: E ⇒ E+E ⇒ E-E+E\n     ⇒ id-E+E ⇒ id-id+E\n     ⇒ id-id+id\nLMD 2: E ⇒ E-E ⇒ id-E\n     ⇒ id-E+E ⇒ id-id+E\n     ⇒ id-id+id\n\nTree 1:\n        E\n      / | \\\n     E  +  E\n   / | \\   |\n  E  -  E  id\n  |     |\n  id    id\n\nTree 2:\n     E\n   / | \\\n  E  -  E\n  |   / | \\\n  id E  +  E\n     |     |\n     id    id</pre>Two leftmost derivations / parse trees for the same string, so the grammar is ambiguous.",
+         "why": "Official answer. Tree 1 = (id-id)+id, tree 2 = id-(id+id)."
+        },
+        {
+         "type": "written",
+         "q": "16- Convert the following NFA into DFA: start 1 (also final); 1 –b→ 2; 1 –ε→ 3; 2 –a→ 2 (loop); 2 –a,b→ 3; 3 –a→ 1.",
+         "ans": "ε-closures: E(1) = {1,3}, E(2) = {2}, E(3) = {3}.<table><tr><th>DFA state</th><th>a</th><th>b</th></tr><tr><td>→* {1,3}</td><td>{1,3}</td><td>{2}</td></tr><tr><td>{2}</td><td>{2,3}</td><td>{3}</td></tr><tr><td>{2,3}</td><td>{1,2,3}</td><td>{3}</td></tr><tr><td>{3}</td><td>{1,3}</td><td>-</td></tr><tr><td>* {1,2,3}</td><td>{1,2,3}</td><td>{2,3}</td></tr></table>Final states: {1,3} and {1,2,3} (they contain 1).",
+         "why": "Official answer, identical to the 2024/25 (60) Q1-b. Checked: {2,3} on a = {2,3} ∪ E(1) = {1,2,3}; {1,2,3} on b = {2} ∪ {3} = {2,3}."
+        },
+        {
+         "type": "written",
+         "q": "17- Consider the grammar S → A, A → aB | Ad, B → b, C → g. Create LL(1) parser for the string abd.",
+         "ans": "a- Remove left recursion: S → A, A → aBA', A' → dA' | ε, B → b, C → g.<table><tr><th>NT</th><th>FIRST</th><th>FOLLOW</th></tr><tr><td>S</td><td>{a}</td><td>{$}</td></tr><tr><td>A</td><td>{a}</td><td>{$}</td></tr><tr><td>A'</td><td>{d, ε}</td><td>{$}</td></tr><tr><td>B</td><td>{b}</td><td>{d, $}</td></tr><tr><td>C</td><td>{g}</td><td>{ } (C is unreachable)</td></tr></table>Table: M[S,a] = S→A; M[A,a] = A→aBA'; M[A',d] = A'→dA'; M[A',$] = A'→ε; M[B,b] = B→b; M[C,g] = C→g.<table><tr><th>Stack</th><th>Input</th><th>Action</th></tr><tr><td>S$</td><td>abd$</td><td>S→A</td></tr><tr><td>A$</td><td>abd$</td><td>A→aBA'</td></tr><tr><td>aBA'$</td><td>abd$</td><td>match a</td></tr><tr><td>BA'$</td><td>bd$</td><td>B→b</td></tr><tr><td>bA'$</td><td>bd$</td><td>match b</td></tr><tr><td>A'$</td><td>d$</td><td>A'→dA'</td></tr><tr><td>dA'$</td><td>d$</td><td>match d</td></tr><tr><td>A'$</td><td>$</td><td>A'→ε</td></tr><tr><td>$</td><td>$</td><td>accept</td></tr></table>",
+         "key": "Typos in the official solution: the table entry M[A', $] and the trace step are printed as \"A→ε\" (should be A'→ε), and the trace's first stack is printed as \"$\" (should be S$). The FIRST/FOLLOW sets and the moves are otherwise correct.",
+         "why": "FOLLOW(B) = FIRST(A') − ε ∪ FOLLOW(A) = {d, $}. C never appears on a right-hand side, so it has an empty FOLLOW set (the sheet writes {-})."
+        }
+       ]
+      }
+     ]
     }
   ],
   quiz: {

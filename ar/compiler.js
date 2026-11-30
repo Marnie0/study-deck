@@ -6014,3 +6014,652 @@ AR.compiler.lectures["9"].extra = (AR.compiler.lectures["9"].extra || []).concat
   "صح. النسخ في الأول بيحصل في الـ by value والـ by value-result، والـ by result بيرجّع بس."
  ]
 ]);
+// Revision sheet 2026/2027 (papers/compiler.js, after the Midterm): Arabic for its items, in the same order.
+AR.compiler.exams.push({
+ "sections": [
+  {
+   "items": [
+    {
+     "why": "الـ lexical analyzer (الـ scanner) بيقرا الـ characters بتاعة الـ source program ويجمّعها في tokens، وبيبعتها للـ parser (L1 و L2).",
+     "ow": [
+      "الـ machine code ده الـ output النهائي بتاع الـ code generator، مش الـ input بتاع الـ scanner؛ الـ scanner بياخد source code ويطلّع tokens (L1 و L2).",
+      "ده معكوس: الـ tokens هي الـ OUTPUT بتاع الـ lexical analysis، والـ source code هو الـ input بتاعه (L2).",
+      null,
+      "بما إن (a) و (b) الاتنين غلط، فـ 'both' مينفعش تكون صح؛ الـ scanner بياخد source code ويطلّع tokens (L2)."
+     ]
+    },
+    {
+     "why": "الـ lexical analysis بيعمل scan للـ character stream من الشمال لليمين ويجمّع الـ characters في وحدات ليها معنى اسمها tokens (الـ keywords والـ identifiers والـ operators...) <bdi dir=\"ltr\">(L2)</bdi>.",
+     "ow": [
+      null,
+      "الـ lines دي مجرد الشكل الفيزيائي للـ source؛ الوحدات اللي الـ scanner بيطلّعها هي tokens، مش lines (L2).",
+      "كلمة 'Groups' مش المصطلح التقني؛ مجموعات الـ characters اللي الـ scanner بيكوّنها اسمها tokens (lexemes متطابقة مع token types) <bdi dir=\"ltr\">(L2)</bdi>.",
+      "الـ packets دي تبع الـ networking مش الـ compilers؛ الـ lexical analysis بيقسّم الـ characters لـ tokens (L2)."
+     ]
+    },
+    {
+     "why": "الـ syntax analysis مبني على context-free grammar: الـ parser بيشوف هل الـ token stream ممكن يتعمله derive من الـ CFG، وبيبني الـ parse tree (L4).",
+     "ow": [
+      "الـ high-level language ده الحاجة اللي بنحللها، مش الـ formal model؛ الـ parser مبني على context-free grammar (L4).",
+      "الـ low-level language ده الهدف بتاع الترجمة، مش model للـ parsing؛ الـ syntax analysis بيستخدم CFG (L4).",
+      null,
+      "الـ regular grammars والـ regular expressions بتوصف الـ LEXICAL phase (الـ tokens)؛ مبتعرفش تعبّر عن الـ nesting، عشان كده الـ syntax analysis بيستخدم CFG (L2 و L4)."
+     ]
+    },
+    {
+     "why": "تعريف L1. الـ (b) بتوصف interpreter، والـ (c) assembler، والـ (d) loader.",
+     "ow": [
+      null,
+      "إنه يبان كأنه بينفّذ الـ source program على طول ده وصف الـ interpreter، مش الـ compiler؛ الـ compiler بيطلّع object program (L1).",
+      "ترجمة الـ assembly language لـ machine language دي شغلانة الـ assembler؛ الـ compiler بيترجم high-level language (L1).",
+      "إنك تحط البرامج في الـ memory وتجهّزها للتنفيذ دي شغلانة الـ loader، مش الـ compiler (L1)."
+     ]
+    },
+    {
+     "why": "الـ Parsing بيحدد هل string من الـ tokens ممكن الـ grammar تطلّعها ولا لأ (L4).",
+     "ow": [
+      "كلمة 'Analyzing' عامة ومش محددة؛ المصطلح المحدد لإنك تتأكد إن الـ tokens ممكن الـ grammar تطلّعها هو الـ parsing (L4).",
+      null,
+      "الـ translating ده شغل الـ compiler كله (من source لـ target)، مش الـ check بتاع هل الكلام تبع الـ grammar، اللي هو الـ parsing (L1 و L4).",
+      "كلمة 'Recognizing' مش الاسم اللي المحاضرة بتستخدمه؛ إنك تحدد هل الـ grammar بتطلّع الـ token string ده اسمه parsing (L4)."
+     ]
+    },
+    {
+     "why": "الـ token patterns بتتكتب كـ regular expressions وبيتعرف عليها بالـ finite automata (الـ NFA أو الـ DFA اللي مبنيين منها)، فـ (a) و (b) الاتنين بيوصفوا الـ token matching (L2 و L3).",
+     "ow": [
+      "الـ finite automata لوحدها نص الإجابة بس؛ الـ regular expressions كمان بتوصف الـ token patterns، فالإجابة a and b (L2 و L3).",
+      "الـ regular expressions لوحدها نص الإجابة بس؛ الـ finite automata هي اللي بتتعرف عليها، فالإجابة a and b (L2 و L3).",
+      "الـ context-free grammars بتوصف الـ syntax للـ PARSER، مش الـ token matching في الـ scanner (L4).",
+      null
+     ]
+    },
+    {
+     "why": "الـ scanner (الـ lexical analyzer) بيجمّع الـ characters في tokens (L1).",
+     "ow": [
+      null,
+      "الـ code generator بيحوّل الـ intermediate code لـ target machine code؛ مش بيجمّع characters في tokens (L1).",
+      "الـ code optimizer بيحسّن الـ intermediate code أو الـ target code؛ تجميع الـ characters في tokens ده شغل الـ scanner (L1).",
+      "الـ parser بـ<b>يستقبل</b> الـ tokens ويبني الـ syntax tree؛ اللي بيكوّن الـ tokens هو الـ scanner (L1 و L4)."
+     ]
+    },
+    {
+     "why": "الـ Type checking ده static semantics، وبيتعمل بالـ SDT أو الـ attribute rules أثناء الـ semantic analysis (L1 و L7).",
+     "ow": [
+      "الـ code optimization بيشتغل بعد ما الـ semantic checks تخلص؛ الـ type checking بيحصل قبل كده، عن طريق SDT rules في الـ semantic analysis (L1 و L7).",
+      null,
+      "الـ lexical analysis بيكوّن tokens بس ومايعرفش حاجة عن الـ types؛ الـ type checking بيتعمل بالـ SDT أثناء الـ semantic analysis (L2 و L7).",
+      "الـ syntax analysis بيتأكد من structure الـ grammar بس؛ الـ type compatibility ده semantic check بيعمله الـ SDT (L4 و L7)."
+     ]
+    },
+    {
+     "why": "الـ lexical analysis (الـ scanning) بيقرا الـ source characters من الشمال لليمين ويجمّعها في tokens؛ وهو أول phase في الـ compiler (L1 و L2).",
+     "ow": [
+      "الـ 'Modeling' مش phase في الـ compiler؛ قراية الـ characters وتجميعها في tokens ده الـ lexical analysis (L1 و L2).",
+      "الـ 'Diversion' مش مصطلح في الـ compilers أصلًا؛ العملية الموصوفة هي الـ lexical analysis (الـ scanning) <bdi dir=\"ltr\">(L2)</bdi>.",
+      null,
+      "الـ lexical analysis بس هو اللي ينفع؛ الـ modeling والـ diversion مش phases في الـ compiler، فـ <bdi dir=\"ltr\">'all of the mentioned'</bdi> غلط (L1)."
+     ]
+    },
+    {
+     "why": "في L8 و L9: الـ symbol table بتدعم الـ type checking والـ scope resolution والـ storage allocation.",
+     "ow": [
+      "الـ storage allocation استخدام واحد، بس الـ symbol table كمان بتدعم الـ type checking والـ error handling، فالإجابة 'all' (L8 و L9).",
+      "الـ type compatibility checking استخدام واحد بس مش الوحيد؛ الـ storage allocation والـ error handling بيستخدموها كمان (L8).",
+      "منع تكرار رسايل الـ error استخدام واحد، بس الـ storage allocation والـ type checking بيستخدموها برضه، فاختار 'all' (L8).",
+      null
+     ]
+    },
+    {
+     "why": "الـ code generation والـ syntax analyzer والـ lexical analyzer كلهم phases في سلسلة الـ phases بتاعة L1، فالإجابة all of the mentioned.",
+     "ow": [
+      "الـ code generation فعلًا phase، بس الـ syntax والـ lexical analysis كمان phases، فالإجابة <bdi dir=\"ltr\">'all of the mentioned'</bdi> (L1).",
+      "الـ syntax analyzer فعلًا phase، بس الاختيارين التانيين كمان phases، فالإجابة <bdi dir=\"ltr\">'all of the mentioned'</bdi> (L1).",
+      "الـ lexical analyzer فعلًا phase، بس الـ code generation والـ syntax analysis كمان phases، فـ <bdi dir=\"ltr\">'all of the mentioned'</bdi> هي الصح (L1).",
+      null
+     ]
+    },
+    {
+     "why": "الـ compiler بيترجم الـ source program لـ target machine code، والـ machine code ده binary code، فالـ official key بيختار A و C الاتنين (L1).",
+     "ow": [
+      "الـ machine code صح بس ده نص الـ key؛ الـ machine code هو نفسه binary code، فالـ key بيختار <bdi dir=\"ltr\">'Both A and C'</bdi> (L1).",
+      "الـ key مش بيختار <bdi dir=\"ltr\">'executable code'</bdi>: الـ compiler بيطلّع object (machine) code لسه محتاج linking عشان يبقى executable (L1).",
+      "الـ binary code صح بس ده نص الـ key؛ هو نفسه الـ machine code، فالإجابة <bdi dir=\"ltr\">'Both A and C'</bdi> (L1).",
+      null
+     ]
+    },
+    {
+     "why": "الـ syntax analysis (الـ parsing) بيتأكد إن الـ token stream ماشي على الـ grammar بتاعة اللغة، باستخدام الـ CFG، وبيطلّع الـ syntax errors (L1 و L4).",
+     "ow": [
+      null,
+      "الـ semantic analysis بيتأكد من المعنى (الـ types والـ declarations والـ scope)، مش الـ grammar؛ الـ grammar بتتشيك في الـ syntax analysis (L1 و L7).",
+      "الـ code generation بيطلّع الـ target code بعد كل الـ checks؛ الـ grammar بتتشيك قبل كده، في الـ syntax analysis (L1 و L4).",
+      "الـ code optimization بيحسّن كود اتشيك عليه خلاص؛ تشييك الـ grammar بيعمله الـ syntax analysis (L1 و L4)."
+     ]
+    },
+    {
+     "why": "الـ parsing هو عملية إنك تلاقي parse tree لـ string من الـ tokens، يعني توضّح الـ grammar بتطلّعه إزاي (L4).",
+     "ow": [
+      "كلمة 'Analyzing' عامة أوي؛ العملية اللي بتلاقي parse tree لـ token string اسمها parsing (L4).",
+      "كلمة 'Recognizing' مش مصطلح المحاضرة؛ إنك تلاقي parse tree للـ tokens ده parsing (L4).",
+      null,
+      "الـ tokenizing (الـ lexical analysis) هو اللي بيطلّع الـ tokens؛ إنك تلاقي parse tree ليها ده parsing (L2 و L4)."
+     ]
+    },
+    {
+     "why": "الـ Top-down (LL) parsers بتطلّع leftmost derivation؛ والـ bottom-up parsers بتطلّع rightmost derivation in reverse (L4 و L6).",
+     "ow": [
+      "الـ leftmost derivation in reverse مش حاجة أي parser في المحاضرة بيبنيها؛ الـ top-down بيدي leftmost derivation (L4 و L6).",
+      null,
+      "الـ rightmost derivation in reverse ده اللي الـ BOTTOM-UP parser بيطلّعه، مش الـ top-down (L4).",
+      "الـ top-down parsers بتعمل expand لأشمل non-terminal الأول، فبتدي leftmost derivation (مش rightmost) <bdi>(L4 و L6)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ Top-down parsing بيبدأ من الـ root (الـ start symbol) ويعمل expand ناحية الـ input (L4 و L6).",
+     "ow": [
+      "الـ bottom-up parsing بيبدأ من الـ input symbols ويعمل reduce لحد الـ start symbol، يعني الاتجاه العكسي (L4).",
+      null,
+      "الـ top-down parsing بينطبق على الوصف بالظبط، فـ <bdi dir=\"ltr\">'none of the mentioned'</bdi> غلط (L4 و L6).",
+      "الـ top-down بس هو اللي بيبدأ من الـ start symbol؛ الـ bottom-up بيروح من الـ input للـ start symbol، فمش الاتنين (L4)."
+     ]
+    },
+    {
+     "why": "الـ parser بيشتغل بالـ context-free grammar: بيشوف هل الـ tokens ممكن تتعمل derive من الـ grammar وبيبني الـ parse tree (L4).",
+     "ow": [
+      "الـ code optimization بيحسّن الـ intermediate code؛ مش بيعتمد على الـ grammar زي الـ parser (L4 و L9).",
+      "الـ code generation بيحوّل الـ intermediate code لـ target code؛ مفهوم الـ grammar بيستخدمه الـ parser أساسًا (L4).",
+      null,
+      "الـ lexical analysis بيستخدم regular expressions و finite automata، مش الـ CFG؛ الـ parser هو الـ phase المبني على الـ grammar (L2 و L4)."
+     ]
+    },
+    {
+     "why": "الـ syntax analysis هو اللي بيشيك على الـ grammar بتاعة البرنامج: الـ parser بيقارن الـ token stream بالـ CFG وبيطلّع الـ syntax errors (L1 و L4).",
+     "ow": [
+      "الـ code optimization بيشتغل على كود عدّى كل الـ checks خلاص؛ تشييك الـ grammar ده الـ syntax analysis (L1 و L4).",
+      "الـ semantic analysis بيشيك على المعنى (الـ types والـ declarations)، مش الـ grammar؛ ده شغل الـ syntax analysis (L1 و L7).",
+      "الـ code generation هو آخر phase وبيطلّع الـ target code؛ مش بيشيك على الـ grammar (L1).",
+      null
+     ]
+    },
+    {
+     "why": "الـ keywords (if و while و int...) دي token types، فالـ scanner بيتعرف عليها أثناء الـ lexical analysis لما بيجمّع الـ characters في tokens (L2).",
+     "ow": [
+      "الـ code generation آخر phase وبيشتغل على الـ intermediate code؛ الـ keywords اتعرفت من بدري، في الـ lexical analysis (L1 و L2).",
+      "الـ data flow analysis دي optimization technique؛ الـ keywords بيتعرف عليها كـ tokens في الـ lexical analysis (L2).",
+      null,
+      "الـ parsing بيستلم الـ keywords وهي متعرفة كـ tokens خلاص؛ التعرّف عليها شغل الـ scanner (L2 و L4)."
+     ]
+    },
+    {
+     "why": "الـ <bdi dir=\"ltr\">'More execution time'</bdi> مش صفة في الـ compiler: البرامج اللي اتعملها compile بتتنفذ <b>أسرع</b>؛ الـ interpreters هي اللي تنفيذها أبطأ (جدول L1).",
+     "ow": [
+      null,
+      "دي صفة في الـ compiler فعلًا: الـ errors بتظهر بعد ما يحلل البرنامج كله بس، فالـ debugging أبطأ من الـ interpreter (L1).",
+      "دي صفة في الـ compiler فعلًا: البرنامج مايشتغلش غير بعد ما كل الـ syntax errors تتشال ويتعمله compile (L1).",
+      "دي صفة في الـ compiler فعلًا: بيعمل scan للبرنامج كله ويترجمه مرة واحدة، عكس الـ interpreter اللي بيمشي statement by statement (L1)."
+     ]
+    },
+    {
+     "why": "الـ left recursion هو إن non-terminal A يطلّع string بادئ بـ A نفسه (<bdi dir=\"ltr\">A&nbsp;→&nbsp;Aα</bdi>)؛ ولازم يتشال عشان الـ top-down parsing (L4 و L5).",
+     "ow": [
+      "الـ leftmost derivation معناه إنك تبدّل أشمل non-terminal في كل خطوة؛ مالوش علاقة بإن A يطلّع نفسه (L4).",
+      null,
+      "الـ left factoring بيشيل الـ common prefixes من الـ alternatives (<bdi dir=\"ltr\">A&nbsp;→&nbsp;αβ1&nbsp;|&nbsp;αβ2</bdi>)؛ مش إن A يطلّع A في الأول (L4 و L5).",
+      "الـ <bdi dir=\"ltr\">'Left parsing'</bdi> مش هو المصطلح؛ إن non-terminal يطلّع نفسه كأشمل symbol ده اسمه left recursion (L4 و L5)."
+     ]
+    },
+    {
+     "why": "في الـ leftmost derivation، أشمل non-terminal في الـ sentential form هو اللي بيتبدل في كل خطوة (L4).",
+     "ow": [
+      "الـ left recursion ده خاصية في الـ grammar (<bdi dir=\"ltr\">A&nbsp;→&nbsp;Aα</bdi>)، مش ترتيب derivation؛ إنك تبدّل أشمل non-terminal ده leftmost derivation (L4).",
+      "كلمة <bdi dir=\"ltr\">'Left non-terminal'</bdi> مش نوع derivation؛ الاسم الصح leftmost derivation (L4).",
+      "كلمة <bdi dir=\"ltr\">'Left pushdown'</bdi> مش derivation؛ الـ pushdown automata موضوع تاني خالص. الإجابة leftmost derivation (L4).",
+      null
+     ]
+    },
+    {
+     "why": "الـ CFG بيتعرّف بالـ terminals والـ non-terminals والـ productions والـ start symbol؛ مفيش حاجة اسمها <bdi dir=\"ltr\">'end symbol'</bdi> في التعريف بتاعه (L4).",
+     "ow": [
+      null,
+      "الـ start symbol واحد من الأربع أجزاء بتوع الـ CFG، فهو ليه علاقة بيه فعلًا (L4).",
+      "الـ non-terminals واحدة من الأربع أجزاء بتوع الـ CFG، فليها علاقة بيه فعلًا (L4).",
+      "الـ terminals (الـ tokens) واحدة من الأربع أجزاء بتوع الـ CFG، فليها علاقة بيه فعلًا (L4)."
+     ]
+    },
+    {
+     "why": "في L1: الـ symbol table بتتعامل مع تقريبًا كل phase.",
+     "ow": [
+      "الـ 'Records' دي الـ entries اللي جوه الـ symbol table، مش الـ structure نفسه اللي بيتستخدم في كل الـ phases (L1 و L8).",
+      "الـ program ده الحاجة اللي بنعملها compile، مش structure مشترك بين الـ phases؛ ده الـ symbol table (L1).",
+      null,
+      "كلمة 'Table' عامة أوي؛ الـ structure المحدد اللي كل الـ phases بتستخدمه هو الـ symbol table (L1)."
+     ]
+    },
+    {
+     "why": "الـ parsing هو عملية إنك تلاقي parse tree لـ string من الـ tokens (L4)؛ وده نفس Q14 بس الاختيارات مترتبة بشكل تاني.",
+     "ow": [
+      "كلمة 'Analyzing' عامة أوي؛ إنك تلاقي parse tree لـ token string ده parsing (L4).",
+      "كلمة 'Recognizing' مش مصطلح المحاضرة؛ الإجابة parsing (L4).",
+      "الـ tokenizing بيطلّع الـ tokens؛ إنك تبني الـ parse tree ليها ده parsing (L2 و L4).",
+      null
+     ]
+    },
+    {
+     "why": "الـ annotated parse tree بيوضّح قيم الـ attributes عند كل node، واللي بتتحسب بالـ semantic rules بتاعة الـ attribute grammar (L7).",
+     "ow": [
+      null,
+      "الـ syntax tree بيوضّح الـ structure بس، من غير قيم attributes؛ لما تضيفها بيبقى annotated parse tree (L7).",
+      "كلمة <bdi dir=\"ltr\">'Semantic tree'</bdi> مش مصطلح في المحاضرة؛ الشجرة اللي فيها قيم الـ attributes اسمها annotated parse tree (L7).",
+      "الـ annotated parse tree هو ده بالظبط، فـ <bdi dir=\"ltr\">'none of the mentioned'</bdi> غلط (L7)."
+     ]
+    },
+    {
+     "why": "الـ syntactic analyzer (الـ parser) بياخد الـ tokens ويبني الـ parse tree (كلمة \"paring\" غلطة إملائية والمقصود parsing) <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ow": [
+      "الـ symbol table صيانتها شغل مشترك بين الـ phases؛ الشغل الخاص بالـ parser هو إنه يبني الـ parse tree (L1 و L4).",
+      "تجميع الـ data types جزء من الـ semantic analysis (الـ type checking)، مش الـ syntax analysis (L7).",
+      null,
+      "الـ parser فعلًا بيبني الـ parse tree، فـ <bdi dir=\"ltr\">'none of the mentioned'</bdi> غلط (L4)."
+     ]
+    },
+    {
+     "why": "اقراها على إنها \"أكتر من parse tree\"، وده تعريف الـ ambiguity (L4). جاوب ambiguous في الامتحان، لأن ورقة <bdi dir=\"ltr\">2024/25 (50)</bdi> بتكرر نفس السؤال بالظبط.",
+     "ow": [
+      "الـ unambiguous grammar بتدي parse tree <b>واحدة</b> بالظبط لكل sentence؛ لو أكتر من واحدة تبقى ambiguous (L4).",
+      null,
+      "واحد بس اللي ينفع: الـ grammar اللي ليها أكتر من parse tree لـ sentence تبقى ambiguous، مش unambiguous (L4).",
+      "كلمة 'Ambiguous' بتنطبق على التعريف، فـ 'none' غلط (L4)."
+     ]
+    },
+    {
+     "why": "الـ Compile-time errors هي الـ syntax errors؛ أما الـ logic والـ runtime errors فبتظهر أثناء التنفيذ.",
+     "ow": [
+      null,
+      "الـ logic errors بتطلّع نتايج غلط وقت الـ run time؛ الـ compiler مايقدرش يكتشفها، هو بيطلّع الـ syntax errors (L1).",
+      "الـ runtime errors بتحصل أثناء التنفيذ، بعد الـ compilation؛ الـ compiler بيطلّع الـ syntax errors (L1).",
+      "الـ logic والـ runtime errors الـ compiler مش بيطلّعها، فمش 'all'؛ الـ syntax errors بس (L1)."
+     ]
+    },
+    {
+     "why": "الـ testing ده حاجة المبرمجين بيعملوها على البرنامج بعد ما يخلص؛ مش واحد من phases الـ compiler (الـ scanner والـ parser والـ semantic analysis والـ optimization والـ code generation) <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "الـ syntax analysis فعلًا phase في الـ compiler (الـ parser) <bdi dir=\"ltr\">(L1)</bdi>.",
+      null,
+      "الـ lexical analysis فعلًا phase في الـ compiler (الـ scanner)، وهو أول واحد (L1).",
+      "الـ testing مش phase، يعني فيه اختيار بينطبق فعلًا، فـ 'none' غلط (L1)."
+     ]
+    },
+    {
+     "why": "الـ parsing اسمه برضه syntax analysis: الـ parser بيشيك على الـ token stream قصاد الـ grammar وبيبني الـ parse tree (L4).",
+     "ow": [
+      "الـ semantic analysis بيشيك على المعنى والـ types بعد الـ parsing؛ مش اسم تاني للـ parsing (L7).",
+      "الـ lexical analysis هو الـ scanning (تكوين الـ tokens)، الـ phase اللي <b>قبل</b> الـ parsing (L2).",
+      null,
+      "الـ syntax analysis هو الاسم الصح، فـ 'none' غلط (L4)."
+     ]
+    },
+    {
+     "why": "الـ type checking ده semantic check بيتعمل بـ syntax directed translation (SDT) rules متعلّقة على الـ grammar (L7)؛ نفس Q8.",
+     "ow": [
+      null,
+      "الـ lexical analysis بيبني tokens بس ومايعرفش حاجة عن الـ types؛ الـ type checking بيعمله الـ SDT (L2 و L7).",
+      "الـ code optimization بييجي بعد الـ semantic checks؛ الـ type checking بيعمله الـ SDT (L7).",
+      "الـ syntax analysis بيشيك على structure الـ grammar بس؛ الـ type checking ده semantic check بيعمله الـ SDT (L4 و L7)."
+     ]
+    },
+    {
+     "why": "الـ symbol table بيخزّن كل identifier مع معلومات عنه، زي الـ type والـ scope level وأحيانًا الـ location (L1 و L8).",
+     "ow": [
+      "الـ semantic stack بيشيل قيم أثناء الـ translation؛ مش بيدير الـ identifiers والـ attributes بتاعتها (L8).",
+      null,
+      "الـ parser table (زي الـ <bdi dir=\"ltr\">LL(1)</bdi> table) بيوجّه قرارات الـ parsing؛ مش بيخزّن أي معلومات عن الـ variables (L6).",
+      "الـ abstract syntax tree بيمثّل structure البرنامج، مش table للـ variables والـ attributes بتاعتها (L1 و L8)."
+     ]
+    },
+    {
+     "why": "في L9: الـ Recursion محتاج <b>STACK</b>؛ والـ globals محتاجة static storage.",
+     "ow": [
+      "الـ global variables بتاخد addresses ثابتة في الـ static storage، فمش محتاجة الـ heap (L9).",
+      "الـ dynamic scoping بيتكلم عن الاسم بيشاور على أنهي declaration (L8)؛ الـ heap بنحتاجه للداتا اللي بتتعمل وقت الـ run time (L9).",
+      "الـ recursion محتاج الـ <b>STACK</b> (activation records لكل call)، مش الـ heap (L9).",
+      null
+     ]
+    },
+    {
+     "why": "الـ annotated tree اللي طالعة من الـ semantic analyzer بتروح للـ phase اللي بتطلّع الـ intermediate code (الـ source code optimizer في رسمة L1).",
+     "ow": [
+      "الـ lexical analysis بيبعت tokens للـ parser، مش للـ intermediate code generation (L1).",
+      "الـ syntax analysis بيطلّع الـ syntax tree، واللي بتروح للـ semantic analysis الأول (L1).",
+      null,
+      "الـ error handling مش phase في السلسلة اللي بتغذّي الـ intermediate code؛ ده شغال جنب كل الـ phases (L1)."
+     ]
+    },
+    {
+     "why": "الـ semantic analysis بياخد الـ syntax tree، ويضيف الـ types وقيم الـ attributes، ويطلّع الـ annotated syntax tree (L1).",
+     "ow": [
+      "الـ syntax analysis بيطلّع الـ syntax tree العادية؛ الـ annotation بيضيفه الـ semantic analysis (L1).",
+      null,
+      "الـ lexical analysis بيطلّع tokens، مش tree (L1 و L2).",
+      "الـ code optimizer بـ<b>ياخد</b> الـ annotated tree كـ input؛ مش هو اللي بيطلّعها (L1)."
+     ]
+    },
+    {
+     "why": "في L1: الـ source code optimizer هو اللي بياخد الـ annotated tree.",
+     "ow": [
+      "الـ syntax analysis بياخد tokens كـ input، مش الـ annotated tree (L1).",
+      "الـ semantic analysis هو اللي بـ<b>يطلّع</b> الـ annotated tree؛ الـ input بتاعه هو الـ syntax tree (L1).",
+      "الـ lexical analysis بياخد الـ source code كـ input (L1 و L2).",
+      null
+     ]
+    },
+    {
+     "why": "الـ symbol table ده data structure كل الـ phases بتستخدمه، مش phase في حد ذاته؛ الـ scanner والـ parser والـ code optimizer هما الـ phases (L1).",
+     "ow": [
+      "الـ scanner (الـ lexical analysis) فعلًا phase، وهو أول واحد خالص، وبيطلّع الـ tokens (L1).",
+      null,
+      "الـ parser (الـ syntax analysis) فعلًا phase؛ بيبني الـ syntax tree من الـ tokens (L1 و L4).",
+      "الـ code optimizer فعلًا phase من phases الـ compiler (L1)."
+     ]
+    },
+    {
+     "why": "الـ SDT اختصار Syntax Directed Translation: الـ semantic rules المتعلّقة على الـ grammar productions هي اللي بتوجّه الترجمة (L7).",
+     "ow": [
+      null,
+      "هو SYNTAX directed مش semantic directed: الـ rules متعلّقة على الـ productions بتاعة الـ grammar (L7).",
+      "الـ D معناها 'Directed' مش 'Derivation'، يعني Syntax Directed Translation (L7).",
+      "كلمتي 'Derivation' و 'Transition' الاتنين غلط؛ الـ SDT معناها Syntax Directed Translation (L7)."
+     ]
+    },
+    {
+     "why": "الـ synthesized attributes بتاخد قيمها من قيم الـ attributes بتاعة الـ child nodes (زي <bdi dir=\"ltr\">S&nbsp;→&nbsp;ABC</bdi>، الـ S بتاخد قيم من A و B و C) <bdi dir=\"ltr\">(L7)</bdi>.",
+     "ow": [
+      "الـ inherited attributes بتاخد قيمها من الـ parent و/أو الـ sibling nodes، مش من الـ children (L7).",
+      "كلمة <bdi dir=\"ltr\">'Child attributes'</bdi> مش مصطلح في المحاضرة؛ الـ attributes اللي بتتحسب من الـ children اسمها synthesized (L7).",
+      null,
+      "الـ synthesized attributes بتنطبق بالظبط، فـ 'none' غلط (L7)."
+     ]
+    },
+    {
+     "why": "الـ inherited attributes بتاخد قيمها من الـ parent و/أو الـ sibling nodes، عكس الـ synthesized attributes اللي بتيجي من الـ children (L7).",
+     "ow": [
+      "إنها تاخد قيم من الـ child nodes ده وصف الـ <b>SYNTHESIZED</b> attributes، مش الـ inherited (L7).",
+      "الـ leaf nodes مش هي المصدر؛ الـ inherited attributes بتيجي من الـ parent و/أو الـ siblings (L7).",
+      null,
+      "كلمة <bdi dir=\"ltr\">'Semantic nodes'</bdi> مش مصطلح في المحاضرة؛ الـ inherited attributes بتيجي من الـ parent (والـ siblings) <bdi dir=\"ltr\">(L7)</bdi>."
+     ]
+    },
+    {
+     "why": "كل hash table لكل scope ليها memory overhead خاص بيها، فالـ table لكل scope مش كفء في الـ memory؛ و L8 بتحل ده بـ table واحد لكل الـ scopes.",
+     "ow": [
+      null,
+      "محاضرة L8 بتقول إن الـ memory overhead هي <b>المشكلة</b> (والـ multiple searches مشكلة سرعة ثانوية)، فـ <bdi dir=\"ltr\">'large processing time'</bdi> مش إجابة الـ key.",
+      "الـ redundant code ده حاجة الـ optimizer بيشيلها؛ مالوش علاقة بتنظيم الـ symbol table (L8 و L9).",
+      "الـ memory overhead هي العيب المذكور، فـ 'none' غلط (L8)."
+     ]
+    },
+    {
+     "why": "الـ static binding (الـ static scope) مبني على structure الـ syntax tree، يعني نص البرنامج والـ braces بتاعته، مش على سلوكه وقت الـ runtime (L8).",
+     "ow": [
+      null,
+      "الـ code optimizer مالوش أي علاقة بالـ scoping؛ الـ static binding ماشي على structure الـ syntax tree (الـ braces) <bdi dir=\"ltr\">(L8)</bdi>.",
+      "الـ data types مش هي اللي بتحدد الاسم مربوط بأنهي declaration؛ الـ block structure بتاع الـ syntax tree هو اللي بيحدد (L8).",
+      "الـ structure بتاع الـ syntax tree بتنطبق، فـ 'none' غلط (L8)."
+     ]
+    },
+    {
+     "why": "اتنين leftmost derivations مختلفين (أو اتنين rightmost مختلفين) معناهم ambiguity. إن يبقى فيه LMD واحد و RMD واحد ده طبيعي لأي string (L4).",
+     "ow": [
+      "أي string ليها leftmost و rightmost derivation حتى في الـ unambiguous grammars؛ ده لوحده مش ambiguity (L4).",
+      "الـ grammar اللي ماتقدرش تطلّع string يبقى ببساطة مش بتولّده؛ الـ ambiguity معناها أكتر من parse tree (L4).",
+      null,
+      "اختيار (c) بيقول تعريف الـ ambiguity صح، فـ 'none' غلط (L4)."
+     ]
+    },
+    {
+     "why": "الـ context-free grammars بتوصف الـ syntax بتاع اللغة، والـ parser بيستخدمها في الـ syntax analysis phase (L4).",
+     "ow": [
+      "الـ lexical analysis بيستخدم regular expressions و finite automata، مش CFGs (L2).",
+      null,
+      "الـ semantic analysis بيستخدم attribute grammars أو SDT مبنية على الـ CFG، بس الـ phase بتاعة الـ CFG نفسها هي الـ syntax analysis (L4 و L7).",
+      "الـ syntax analysis هي الصح، فـ 'none' غلط (L4)."
+     ]
+    },
+    {
+     "why": "الـ compiler محتاج تلات أنواع storage: الـ static (الـ globals والكود الثابت)، والـ stack (الـ procedure activations)، والـ heap (الـ dynamic data) <bdi dir=\"ltr\">(L9)</bdi>.",
+     "ow": [
+      "اتنين قليل؛ L9 بتذكر تلاتة: static و stack و heap.",
+      null,
+      "أربعة كتير؛ L9 بتذكر تلاتة بالظبط: static و stack و heap.",
+      "خمسة كتير؛ L9 بتذكر تلاتة بالظبط: static و stack و heap."
+     ]
+    },
+    {
+     "why": "محاضرة L9 بتقسّم الـ storage allocation لـ static و stack و heap: الـ static للداتا الثابتة، والـ stack للـ procedure calls، والـ heap للـ dynamic data.",
+     "ow": [
+      null,
+      "كلمة 'Dynamic' مش نوع لوحده؛ النوع الأول هو STATIC (والـ stack والـ heap هما الـ dynamic) <bdi dir=\"ltr\">(L9)</bdi>.",
+      "مفيش حاجة اسمها queue storage؛ الـ procedure calls بتستخدم الـ STACK (L9).",
+      "الـ static والـ stack والـ heap صح، فـ 'none' غلط (L9)."
+     ]
+    },
+    {
+     "why": "الـ constant folding والـ combine operations الاتنين peephole optimization techniques في L9 (ومعاهم الـ redundant <bdi dir=\"ltr\">load/store</bdi> elimination).",
+     "ow": [
+      "كلمة <bdi dir=\"ltr\">'Variable folding'</bdi> مش technique؛ الـ peephole techniques في L9 هي الـ redundant <bdi dir=\"ltr\">load/store</bdi> elimination والـ constant folding والـ combine operations.",
+      "الـ definite assignment مفهوم من الـ semantic analysis، مش optimization؛ الـ constant folding بتيجي مع الـ combine operations (L9).",
+      null,
+      "الاختيارين (a) و (b) كل واحد فيهم فيه مصطلح مش optimization، فـ <bdi dir=\"ltr\">'a and b'</bdi> غلط (L9)."
+     ]
+    },
+    {
+     "why": "مع الـ intermediate code الـ back end بس هو اللي بيتغيّر مع كل target machine، فمش محتاجين compiler native كامل لكل machine.",
+     "ow": [
+      "الـ parse trees لسه الـ front end محتاجها؛ الـ intermediate code بيشيل الحاجة لـ compiler كامل لكل machine (L1).",
+      null,
+      "الـ CFG لسه محتاجينها عشان نعمل parse للـ source؛ الـ intermediate code مش بيستبدلها (L4).",
+      "الـ NFAs بتتستخدم في بناء الـ scanner؛ الـ intermediate code مالوش علاقة بإنه يلغيها (L3)."
+     ]
+    },
+    {
+     "why": "نفس السؤال ده بالظبط اتكرر في <bdi dir=\"ltr\">2023/24 (60)</bdi> و <bdi dir=\"ltr\">2023/24 Summer</bdi>، ونسخة الـ <bdi dir=\"ltr\">T/F</bdi> منه في <bdi dir=\"ltr\">2024/25</bdi>. استخدم \"right\".",
+     "ow": [
+      "الـ key بتاع الـ revision sheet (واتكرر في امتحانات بعد كده) بيقول إن الـ leftmost parsing tree بتكبر من ناحية الـ RIGHT، مش الـ left.",
+      "الـ key بيدي ناحية محددة (الـ right)، فـ <bdi dir=\"ltr\">'equal sides'</bdi> غلط.",
+      null,
+      "الـ key بيقول إن الناحية <b>ممكن</b> تتحدد: هي ناحية الـ right."
+     ]
+    },
+    {
+     "why": "الـ attribute grammar هي CFG متعلّق على الـ non-terminals بتوعها attributes، ومعاها semantic rules عشان تحسبها (L7).",
+     "ow": [
+      null,
+      "شيل الكود الزيادة ده optimization، مش الطريقة اللي بتتبني بيها الـ attribute grammar (L7 و L9).",
+      "الـ attributes بتتعلّق على الـ symbols بتوع الـ grammar (الـ non-terminals)، مش على الـ stack storage (L7).",
+      "اختيار (a) هو التعريف الصح، فـ 'none' غلط (L7)."
+     ]
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "why": "في L9: الـ loop optimization ليه دور مهم في تحسين الـ cache performance وتقليل الـ overheads بتاعة تنفيذ الـ loops.",
+     "ow": [
+      null,
+      "محاضرة L9 بتقول ده بالظبط: الـ loop optimization بيحسّن الـ cache performance وبيقلّل الـ overheads بتاعة تنفيذ الـ loops، فالجملة True."
+     ]
+    },
+    {
+     "why": "الـ compilers بتاخد وقت طويل في الـ <b>ANALYZE</b>؛ لكن التنفيذ أسرع (L1).",
+     "ow": [
+      "الـ compilers بتاخد وقت طويل في الـ <b>ANALYZE</b>، لكن البرنامج المتعمله compile بيتنفذ أسرع من الكود الـ interpreted (جدول L1).",
+      null
+     ]
+    },
+    {
+     "why": "في جدول المقارنة في L1، الـ interpreters مش بتطلّع intermediate object code (عشان كده memory efficient)، أما الـ compilers فبتطلّعه.",
+     "ow": [
+      null,
+      "جدول L1 بيقول إن الـ interpreters <b>مش</b> بتطلّع intermediate object code؛ الـ compilers بس اللي بتطلّعه، فالجملة True."
+     ]
+    },
+    {
+     "why": "الـ lexical analysis بيقرا الـ source code كـ stream من الـ characters ويطلّع tokens للـ parser (L1 و L2).",
+     "ow": [
+      null,
+      "ده بالظبط الـ input والـ output بتوع الـ scanner: الـ source code داخل والـ tokens طالعة (L2)، فالجملة True."
+     ]
+    },
+    {
+     "why": "محاضرة L7 بتعرّف الـ synthesized attributes إنها اللي بتاخد قيمها من قيم الـ attributes بتاعة الـ child nodes (زي <bdi dir=\"ltr\">E&nbsp;→&nbsp;E&nbsp;+&nbsp;T</bdi>).",
+     "ow": [
+      null,
+      "ده تعريف L7 بالحرف: الـ synthesized attributes بتيجي من الـ child nodes، عمرها ما بتيجي من الـ parent أو الـ siblings."
+     ]
+    },
+    {
+     "why": "في L8: يا tables لكل scope يا table واحدة لكل الـ scopes.",
+     "ow": [
+      "محاضرة L8 بتدي أكتر من approach: إما table لكل scope، أو table واحد لكل الـ scopes (وليه حلّين).",
+      null
+     ]
+    },
+    {
+     "why": "الحل التاني في L8: الـ item اللي في الأول هو دايمًا الصح، فمش بياخد وقت.",
+     "ow": [
+      "في solution 2 في L8، أول item في الـ linked list بتاعة الـ identifier هو دايمًا الصح للـ scope الحالي، فالـ lookup مش بياخد وقت.",
+      null
+     ]
+    },
+    {
+     "why": "الـ interpreters مش بتطلّع أي intermediate code (L1).",
+     "ow": [
+      "الـ interpreters مش بتطلّع أي intermediate object code (L1)؛ إنك تتجنب compiler كامل لكل machine ده سبب بيخلي الـ <b>COMPILERS</b> تستخدم intermediate code.",
+      null
+     ]
+    },
+    {
+     "why": "الـ syntax analysis بيطلّع الـ syntax tree؛ والـ annotated tree بتيجي من الـ semantic analysis (L1).",
+     "ow": [
+      "الـ syntax analysis بيطلّع الـ syntax tree العادية؛ الـ annotated syntax tree هي output الـ semantic analysis (L1).",
+      null
+     ]
+    },
+    {
+     "why": "الـ tokens هي output الـ lexical analysis: الـ scanner بيجمّع الـ source characters في tokens ويبعتها للـ parser (L2).",
+     "ow": [
+      null,
+      "إنه يطلّع tokens ده بالظبط شغل الـ lexical analysis (L2)، فالجملة True."
+     ]
+    },
+    {
+     "why": "الـ concatenation مش commutative (L2): إنك تحط L1 وبعدين L2 بيدي strings غير لما تحط L2 وبعدين L1، زي:<span class=\"ltr\">{ab, c}{d} ≠ {d}{ab, c}</span>",
+     "ow": [
+      "الترتيب مهم: L1L2 بتحط strings الـ L1 الأول، فبشكل عام L1L2 ≠ L2L1 (L2).",
+      null
+     ]
+    },
+    {
+     "why": "أي string ليها leftmost و rightmost derivation؛ الـ ambiguity محتاجة اتنين leftmost مختلفين (أو اتنين rightmost)، يعني two parse trees (L4).",
+     "ow": [
+      "أي string ليها leftmost و rightmost derivation؛ الـ ambiguity محتاجة أكتر من parse tree، يعني اتنين LMDs أو RMDs مختلفين (L4).",
+      null
+     ]
+    },
+    {
+     "why": "لما تطبّق الـ semantic rules بتاعة الـ attribute grammar على الـ syntax tree، بتحسب قيم الـ attributes، وده بيطلّع الـ annotated syntax tree (L7).",
+     "ow": [
+      null,
+      "هي دي طريقة عمل الـ annotated tree: الـ rules بتاعة الـ attribute grammar بتتحسب على الـ syntax tree (L7)، فالجملة True."
+     ]
+    },
+    {
+     "why": "ده الـ synthesized؛ أما الـ inherited فبتيجي من الـ parent والـ siblings (L7).",
+     "ow": [
+      "إنها تاخد قيم من الـ child nodes ده تعريف الـ <b>SYNTHESIZED</b> attributes؛ الـ inherited بتيجي من الـ parent و/أو الـ siblings (L7).",
+      null
+     ]
+    },
+    {
+     "why": "محاضرة L9 بتعرّف الـ peephole optimization إنه optimization بيتعمل على جزء صغير من الكود، اسمه الـ peephole أو الـ window.",
+     "ow": [
+      null,
+      "ده تعريف L9: الـ peephole optimization بيشتغل على جزء صغير من الكود (الـ window)، فالجملة True."
+     ]
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "why": "الـ sheet بتجاوب برسمة L1 بس.",
+     "ans": "<pre>Source code\n   ↓\nScanner ─────────────┐\n   ↓ tokens          │\nParser               │     Literal table\n   ↓ syntax tree     │\nSemantic analyzer    ├──── Symbol table\n   ↓ annotated tree  │\nSource code optimizer│     Error handler\n   ↓ intermediate code\nCode generator       │\n   ↓ target code     │\nTarget code optimizer┘\n   ↓\nTarget code</pre>"
+    },
+    {
+     "why": "الإجابة الرسمية؛ واتراجعت خطوة خطوة. الـ parse trees مرسومة في إجابة Q2-b بتاعة <bdi dir=\"ltr\">2021/22</bdi>.",
+     "ans": "<pre>LMD 1: S ⇒ 0A ⇒ 00AA ⇒ 001SA ⇒ 0011BA ⇒ 00110A ⇒ 001101\n        (A→0AA, A→1S, S→1B, B→0, A→1)\nLMD 2: S ⇒ 0A ⇒ 00AA ⇒ 001A ⇒ 0011S ⇒ 00110A ⇒ 001101\n        (A→0AA, A→1, A→1S, S→0A, A→1)</pre>بما إن فيه أكتر من leftmost derivation لنفس الـ string، يبقى الـ grammar دي ambiguous."
+    },
+    {
+     "why": "الإجابة الرسمية (L9).",
+     "ans": "<pre>┌──────────────────────┐  ┐\n│  Text memory         │  │ fixed\n├──────────────────────┤  │\n│  Static data         │  ┘\n├──────────────────────┤  ┐\n│  Stack memory   ↓    │  │\n│                      │  │ dynamic\n│  Heap memory    ↑    │  │\n└──────────────────────┘  ┘</pre><b>الـ Static allocation</b>: الـ data بتتربط بمكان ثابت مش بيتغيّر أثناء التنفيذ؛ أماكن الـ storage معروفة من الأول، فمش محتاجين runtime support package.<br><b>الـ Stack allocation</b>: الـ procedure calls والـ activations بتاعتها بتتدار بـ stack (LIFO)؛ ومفيدة جدًا للـ recursive calls.<br><b>الـ Heap allocation</b>: الميموري بتتعمل allocate و de-allocate وقت الـ run بس، وبترجع تاني لما مانحتاجهاش. الـ Stack والـ heap بيكبروا ويصغروا dynamically، فمينفعش نديهم مساحة ميموري ثابتة."
+    },
+    {
+     "why": "الـ Loop optimization أو الـ code hoisting (مثال الـ arr.length في L9).",
+     "ans": "<pre>int x = a→length-1;\nfor (i=0; i &lt; x ; i++)\n   swap_elements(a[i],a[ i+1]);</pre>بدل ما نحسب length-1 عدد مرات قد طول الـ array، نخزّنها مرة واحدة في integer x ونخلّي الـ x هي الـ terminating condition. كده الـ length-1 بتتحسب مرة واحدة بس، وده بيوفّر processing ووقت."
+    },
+    {
+     "why": "الإجابة الرسمية. في LMD 2 بنطبّق <bdi dir=\"ltr\">A&nbsp;→&nbsp;Aa</bdi> وبعدين <bdi dir=\"ltr\">A&nbsp;→&nbsp;a</bdi>.",
+     "ans": "<pre>LMD 1: S ⇒ aaB ⇒ aab\nLMD 2: S ⇒ Ab ⇒ Aab ⇒ aab</pre>"
+    },
+    {
+     "why": "الإجابة الرسمية. الـ Tree 1 بتقسم الـ string كده <bdi dir=\"ltr\">(aabb)(ccdd)</bdi>؛ والـ tree 2 بتتداخل من برا لجوّه (<bdi dir=\"ltr\">a…d</bdi> و <bdi dir=\"ltr\">a…d</bdi> و <bdi dir=\"ltr\">b…c</bdi> و <bdi dir=\"ltr\">b…c</bdi>).",
+     "ans": "<pre>LMD 1: S ⇒ AB ⇒ aAbB ⇒ aabbB\n     ⇒ aabbcBd ⇒ aabbccdd\nLMD 2: S ⇒ C ⇒ aCd ⇒ aaDdd\n     ⇒ aabDcdd ⇒ aabbccdd\n\nTree 1:\n        S\n     /     \\\n    A       B\n  / | \\   / | \\\n a  A  b c  B  d\n   / \\     / \\\n  a   b   c   d\n\nTree 2:\n    S\n    |\n    C\n  / | \\\n a  C  d\n  / | \\\n a  D  d\n  / | \\\n b  D  c\n   / \\\n  b   c</pre>"
+    },
+    {
+     "why": "الرسومات الرسمية. في التانية، الـ c's والـ d's محتاجين final states منفصلة عشان مايتخلطوش.",
+     "ans": "الـ <b><bdi dir=\"ltr\">b*a+(c|d)</bdi></b> بيبقى:<span class=\"ltr\">→0 (loop b) –a→ 1 (loop a)</span><span class=\"ltr\">1 –c→ 2, 1 –d→ 2</span>والـ 2 final.<br>والـ <b><bdi dir=\"ltr\">(a|b)*(c+|d+)</bdi></b> بيبقى:<span class=\"ltr\">→0 (loop a,b)</span><span class=\"ltr\">0 –c→ 2 (final, loop c)</span><span class=\"ltr\">0 –d→ 3 (final, loop d)</span>"
+    },
+    {
+     "why": "الإجابة الرسمية (L7).",
+     "ans": "الـ Synthesized attributes بتتعدّى لفوق في الـ syntax tree، من الـ leaves لحد الـ root (قيمة الـ node بتتحسب من الـ children بتوعها). الـ Inherited attributes بتتعدّى لتحت (من الـ parent و/أو الـ siblings). المعلومة اللي اتعملها synthesize في subtree ممكن تتعمل inherit في subtree تانية، أو في pass بعد كده في نفس الـ subtree. مثال: الـ symbol table بتتعمل synthesize من الـ declaration وبتتعمل inherit في الـ scope بتاع الـ declaration."
+    },
+    {
+     "why": "الإجابة الرسمية؛ وهي اللي بتحدد convention الكورس في الـ dynamic binding (L8).",
+     "ans": "الـ Static: جوّه الـ block:<span class=\"ltr\">y = 2 + 3 = 5</span>فبتطبع <b>5</b>؛ وبعد الـ block:<span class=\"ltr\">y = 5 + 1 = 6</span>فبتطبع <b>6</b>.<br>الـ Dynamic: جوّه بتطبع <b>5</b>؛ وبعد الـ block بنستخدم آخر <bdi dir=\"ltr\">x&nbsp;=&nbsp;3</bdi> فبيبقى:<span class=\"ltr\">y = 5 + 3 = 8</span>فبتطبع <b>8</b>.<pre>x -> [ 1 | YES | next ]\n     -> [ 0 | YES | NULL ]\ny -> [ 0 | YES | NULL ]</pre>"
+    },
+    {
+     "why": "الجدول الرسمي (L1).",
+     "ans": "<table><tr><th dir=\"ltr\">Interpreter</th><th dir=\"ltr\">Compiler</th></tr><tr><td>بيترجم البرنامج statement واحدة في المرة</td><td>بيعمل scan للبرنامج كله ويترجمه مرة واحدة لـ machine code</td></tr><tr><td>وقت أقل في الـ analysis للـ source code؛ والتنفيذ في المجمل أبطأ</td><td>وقت أكتر في الـ analysis للـ source code؛ والتنفيذ في المجمل أسرع</td></tr><tr><td>مفيش intermediate object code، فبيبقى موفّر في الميموري</td><td>بيطلّع intermediate object code محتاج linking، فبياخد ميموري أكتر</td></tr><tr><td dir=\"ltr\">JavaScript, Python, Ruby</td><td dir=\"ltr\">C, C++, Java</td></tr></table>"
+    },
+    {
+     "why": "اتراجعت: الـ <bdi dir=\"ltr\">{2,3}</bdi> على 0:<span class=\"ltr\">{3} ∪ {1} = {1,3}</span>والـ <bdi dir=\"ltr\">{1,3}</bdi> على 0:<span class=\"ltr\">{3} ∪ {1} = {1,3}</span>وعلى 1 الاتنين بيدّوا <bdi dir=\"ltr\">{2,3}</bdi>.",
+     "ans": "الجزء (a): الـ State 3 عندها loop على 1 و transition تانية على نفس الـ symbol 1 (لـ 2).<br>الجزء (b):<table><tr><th dir=\"ltr\">DFA state</th><th>0</th><th>1</th></tr><tr><td dir=\"ltr\">→ {1}</td><td dir=\"ltr\">{3}</td><td dir=\"ltr\">-</td></tr><tr><td dir=\"ltr\">* {3}</td><td dir=\"ltr\">{1}</td><td dir=\"ltr\">{2,3}</td></tr><tr><td dir=\"ltr\">* {2,3}</td><td dir=\"ltr\">{1,3}</td><td dir=\"ltr\">{2,3}</td></tr><tr><td dir=\"ltr\">* {1,3}</td><td dir=\"ltr\">{1,3}</td><td dir=\"ltr\">{2,3}</td></tr></table>الـ Final states: أي set فيها 3."
+    },
+    {
+     "why": "الإجابة الرسمية. الـ call هو:<span class=\"ltr\">my_function(i, a[2])</span>الـ by result والـ value-result بينسخوا الـ j تاني لـ i والـ x تاني لـ <bdi dir=\"ltr\">a[2]</bdi> (الـ address اللي اتحدد وقت الـ call)، فبيكتبوا فوق الـ <bdi dir=\"ltr\">a[2]&nbsp;:=&nbsp;0</bdi>. الـ local <bdi dir=\"ltr\">int&nbsp;i&nbsp;=&nbsp;0</bdi> مش بتأثر على أي حاجة بتتطبع. في الـ symbol table، الـ local i (scope 1) قدّام الـ global i (scope 0).",
+     "ans": "<table><tr><th></th><th dir=\"ltr\">By value</th><th dir=\"ltr\">By result</th><th dir=\"ltr\">By value-result</th></tr><tr><td>قبل</td><td>2 10 20 30</td><td>2 10 20 30</td><td>2 10 20 30</td></tr><tr><td>جوّه</td><td dir=\"ltr\">j=3, x=33: 3 33 10 20 0</td><td dir=\"ltr\">j=0→1, x=0→3: 1 3 10 20 0</td><td dir=\"ltr\">j=3, x=33: 3 33 10 20 0</td></tr><tr><td>بعد</td><td>2 10 20 0</td><td>1 10 20 3</td><td>3 10 20 33</td></tr></table>الجزء (b):<pre>i    -> [ 1 | YES | next ]\n        -> [ 0 | YES | NULL ]\na[3] -> [ 0 | YES | NULL ]</pre>"
+    },
+    {
+     "why": "الإجابة الرسمية (L7).",
+     "ans": "الـ SDT هي augmented rules بتتضاف على الـ grammar عشان تسهّل الـ semantic analysis. بتعدّي المعلومات bottom-up و/أو top-down في الـ parse tree على شكل attributes متعلّقة في الـ nodes. الطريقة العامة إننا نبني parse tree أو syntax tree ونحسب قيم الـ attributes عند الـ nodes بتاعتها وإحنا بنزورهم بترتيب معيّن. وبشكل عام، الـ SDT بتربط (1) مجموعة attributes بكل node في الـ grammar و (2) مجموعة translation rules بكل production، باستخدام attributes و constants و lexical values."
+    },
+    {
+     "why": "الـ path الفوقاني: ε، بعدين <bdi dir=\"ltr\">a*</bdi> (الـ loop عند 2)، بعدين a، بعدين b، فبيطلع:<span class=\"ltr\">a*ab = a+b</span>الـ path التحتاني: a، بعدين <bdi dir=\"ltr\">b*</bdi> (الـ loop عند 4)، بعدين b، فبيطلع:<span class=\"ltr\">ab*b = ab+</span>والاتنين بيتجمعوا بـ |.",
+     "ans": "الحل الرسمي:<span class=\"ltr\"><b>e a+b | ab+</b></span>يعني <b><bdi dir=\"ltr\">a+b&nbsp;|&nbsp;ab+</bdi></b> لما الـ e تبقى ε."
+    },
+    {
+     "why": "الإجابة الرسمية. الـ Tree 1 هي <bdi dir=\"ltr\">(id-id)+id</bdi>، والـ tree 2 هي <bdi dir=\"ltr\">id-(id+id)</bdi>.",
+     "ans": "<pre>LMD 1: E ⇒ E+E ⇒ E-E+E\n     ⇒ id-E+E ⇒ id-id+E\n     ⇒ id-id+id\nLMD 2: E ⇒ E-E ⇒ id-E\n     ⇒ id-E+E ⇒ id-id+E\n     ⇒ id-id+id\n\nTree 1:\n        E\n      / | \\\n     E  +  E\n   / | \\   |\n  E  -  E  id\n  |     |\n  id    id\n\nTree 2:\n     E\n   / | \\\n  E  -  E\n  |   / | \\\n  id E  +  E\n     |     |\n     id    id</pre>اتنين leftmost derivations (واتنين parse trees) لنفس الـ string، يبقى الـ grammar دي ambiguous."
+    },
+    {
+     "why": "الإجابة الرسمية، وهي نفس Q1-b بتاع <bdi dir=\"ltr\">2024/25 (60)</bdi>. اتراجعت: الـ <bdi dir=\"ltr\">{2,3}</bdi> على a:<span class=\"ltr\">{2,3} ∪ E(1) = {1,2,3}</span>والـ <bdi dir=\"ltr\">{1,2,3}</bdi> على b:<span class=\"ltr\">{2} ∪ {3} = {2,3}</span>",
+     "ans": "الـ <bdi dir=\"ltr\">ε-closures</bdi> هي:<span class=\"ltr\">E(1) = {1,3}, E(2) = {2}, E(3) = {3}</span><table><tr><th dir=\"ltr\">DFA state</th><th dir=\"ltr\">a</th><th dir=\"ltr\">b</th></tr><tr><td dir=\"ltr\">→* {1,3}</td><td dir=\"ltr\">{1,3}</td><td dir=\"ltr\">{2}</td></tr><tr><td dir=\"ltr\">{2}</td><td dir=\"ltr\">{2,3}</td><td dir=\"ltr\">{3}</td></tr><tr><td dir=\"ltr\">{2,3}</td><td dir=\"ltr\">{1,2,3}</td><td dir=\"ltr\">{3}</td></tr><tr><td dir=\"ltr\">{3}</td><td dir=\"ltr\">{1,3}</td><td dir=\"ltr\">-</td></tr><tr><td dir=\"ltr\">* {1,2,3}</td><td dir=\"ltr\">{1,2,3}</td><td dir=\"ltr\">{2,3}</td></tr></table>الـ Final states: <bdi dir=\"ltr\">{1,3}</bdi> و <bdi dir=\"ltr\">{1,2,3}</bdi> (عشان فيهم 1)."
+    },
+    {
+     "why": "الـ FOLLOW بتاع B:<span class=\"ltr\">FOLLOW(B) = FIRST(A') − ε ∪ FOLLOW(A) = {d, $}</span>الـ C عمرها ما بتظهر في أي right-hand side، فالـ FOLLOW set بتاعها فاضية (الـ sheet كاتبة {-}).",
+     "ans": "الجزء (a): نشيل الـ left recursion:<span class=\"ltr\">S → A</span><span class=\"ltr\">A → aBA'</span><span class=\"ltr\">A' → dA' | ε</span><span class=\"ltr\">B → b</span><span class=\"ltr\">C → g</span><table><tr><th dir=\"ltr\">NT</th><th dir=\"ltr\">FIRST</th><th dir=\"ltr\">FOLLOW</th></tr><tr><td dir=\"ltr\">S</td><td dir=\"ltr\">{a}</td><td dir=\"ltr\">{$}</td></tr><tr><td dir=\"ltr\">A</td><td dir=\"ltr\">{a}</td><td dir=\"ltr\">{$}</td></tr><tr><td dir=\"ltr\">A'</td><td dir=\"ltr\">{d, ε}</td><td dir=\"ltr\">{$}</td></tr><tr><td dir=\"ltr\">B</td><td dir=\"ltr\">{b}</td><td dir=\"ltr\">{d, $}</td></tr><tr><td dir=\"ltr\">C</td><td dir=\"ltr\">{g}</td><td>{ } (الـ C مش reachable)</td></tr></table>الـ Table:<span class=\"ltr\">M[S,a] = S→A</span><span class=\"ltr\">M[A,a] = A→aBA'</span><span class=\"ltr\">M[A',d] = A'→dA'</span><span class=\"ltr\">M[A',$] = A'→ε</span><span class=\"ltr\">M[B,b] = B→b</span><span class=\"ltr\">M[C,g] = C→g</span><table><tr><th dir=\"ltr\">Stack</th><th dir=\"ltr\">Input</th><th dir=\"ltr\">Action</th></tr><tr><td dir=\"ltr\">S$</td><td dir=\"ltr\">abd$</td><td dir=\"ltr\">S→A</td></tr><tr><td dir=\"ltr\">A$</td><td dir=\"ltr\">abd$</td><td dir=\"ltr\">A→aBA'</td></tr><tr><td dir=\"ltr\">aBA'$</td><td dir=\"ltr\">abd$</td><td dir=\"ltr\">match a</td></tr><tr><td dir=\"ltr\">BA'$</td><td dir=\"ltr\">bd$</td><td dir=\"ltr\">B→b</td></tr><tr><td dir=\"ltr\">bA'$</td><td dir=\"ltr\">bd$</td><td dir=\"ltr\">match b</td></tr><tr><td dir=\"ltr\">A'$</td><td dir=\"ltr\">d$</td><td dir=\"ltr\">A'→dA'</td></tr><tr><td dir=\"ltr\">dA'$</td><td dir=\"ltr\">d$</td><td dir=\"ltr\">match d</td></tr><tr><td dir=\"ltr\">A'$</td><td dir=\"ltr\">$</td><td dir=\"ltr\">A'→ε</td></tr><tr><td dir=\"ltr\">$</td><td dir=\"ltr\">$</td><td dir=\"ltr\">accept</td></tr></table>"
+    }
+   ]
+  }
+ ]
+});
