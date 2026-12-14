@@ -1132,6 +1132,67 @@ html.vt-theme::view-transition-old(topbar), html.vt-theme::view-transition-new(t
 @media (max-width:520px){ .hfs-list{ grid-template-columns:repeat(2, 1fr); gap:12px; } .hfc-t{ font-size:1rem; } .hfc-n{ font-size:2.1rem; } }
 @media (prefers-reduced-motion: reduce){ .hfcover{ transition:none; } .hfcover:not(:disabled):hover{ transform:none; } }
 
+/* ───── Exam focus: essay chapters (stamped amber) and topics the doctors called important ───── */
+:root{ --ess:#B45309; --ess-2:#DC2626; --ess-soft:#FFF7E6; --ess-line:#F59E0B; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --ess:#FBBF24; --ess-2:#F87171; --ess-soft:#2A2113; --ess-line:#D97706; } }
+:root[data-theme="dark"]{ --ess:#FBBF24; --ess-2:#F87171; --ess-soft:#2A2113; --ess-line:#D97706; }
+.ess-stamp{ display:inline-flex; align-items:center; gap:4px; vertical-align:middle; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--ess); border:2px solid currentColor; border-radius:6px; padding:2px 8px; transform:rotate(-3deg); background:var(--ess-soft); white-space:nowrap; line-height:1.3; }
+.ess-stamp::before{ content:"✎"; font-size:.9em; letter-spacing:0; }
+.ess-stamp.sm{ font-size:.6rem; padding:1px 5px; border-width:1.5px; letter-spacing:.06em; }
+h2 .ess-stamp, h3 .ess-stamp{ margin-left:8px; }
+.focus-panel{ margin:0 0 20px; padding:18px 20px; border-radius:18px; background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow-sm); }
+.fp-head h3{ margin:2px 0 12px; font-size:1.25rem; font-weight:800; letter-spacing:-.01em; }
+.fp-ess{ padding:14px 16px; border-radius:14px; background:linear-gradient(135deg, var(--ess-soft), color-mix(in srgb, var(--ess-2) 8%, var(--paper))); border:2px dashed var(--ess-line); }
+.fp-ess > p{ margin:8px 0 10px; line-height:1.5; color:var(--ink); }
+.fp-ess > p .ar, .fp-src .ar, .ess-banner p .ar{ display:block; margin-top:4px; }
+.fp-chaps{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+.fp-chap{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:10px 12px; border-radius:12px; background:var(--paper); border:1px solid color-mix(in srgb, var(--ess-line) 50%, var(--line)); }
+.fp-chap b{ flex:1; min-width:120px; }
+.fp-n{ display:grid; place-items:center; width:34px; height:34px; border-radius:50%; font-weight:800; color:#fff; background:linear-gradient(135deg, #F59E0B, #DC2626); flex:none; }
+.fp-acts{ display:flex; flex-wrap:wrap; gap:6px; }
+.fp-drill{ margin-top:12px; width:100%; justify-content:center; }
+.fp-hot{ margin-top:16px; }
+.fp-hot-h{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.fp-hot-h h4{ margin:0; font-size:1.05rem; }
+.fp-count{ font-size:.85rem; font-weight:600; color:var(--ok); }
+.fp-src{ margin:4px 0 10px; font-size:.85rem; color:var(--graphite); line-height:1.45; }
+.fp-hot ol{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.fp-hot li{ display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:10px; background:var(--paper-2); flex-wrap:wrap; }
+.fp-hot li.done .fp-t > span:first-child{ text-decoration:line-through; text-decoration-color:color-mix(in srgb, var(--ok) 60%, transparent); color:var(--graphite); }
+.fp-t{ flex:1; min-width:180px; line-height:1.35; }
+.fp-t .ar{ display:block; font-size:.9em; }
+.fp-tick{ flex:none; width:26px; height:26px; border-radius:7px; border:2px solid var(--line); background:var(--paper); color:#fff; font-weight:800; cursor:pointer; display:grid; place-items:center; padding:0; }
+.fp-tick[aria-pressed="true"]{ background:var(--ok); border-color:var(--ok); }
+.fp-links{ display:flex; gap:5px; flex-wrap:wrap; }
+.fp-link{ border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:99px; font:inherit; font-size:.78rem; font-weight:600; padding:3px 10px; cursor:pointer; min-height:28px; }
+.fp-link:hover{ border-color:var(--ess-line); color:var(--ess); }
+.fp-wrap{ margin-bottom:8px; }
+.fp-course{ margin:0 0 6px; font-weight:700; color:var(--graphite); font-size:.9rem; }
+/* essay chapters wherever lectures are listed */
+.node.ess .dot{ border-color:var(--ess-line); box-shadow:0 0 0 4px color-mix(in srgb, var(--ess-line) 35%, transparent); }
+.node.ess .ess-stamp{ margin-top:-2px; }
+.vnode.ess{ background:var(--ess-soft); }
+.vnode.ess .dot{ border-color:var(--ess-line); }
+.stop.ess{ box-shadow:inset 0 0 0 2px var(--ess-line); border-radius:18px; }
+.mc-lecs li.ess{ font-weight:600; }
+.mc-lecs li .ess-stamp{ color:var(--ess); background:var(--ess-soft); border:1.5px solid currentColor; border-radius:6px; padding:1px 5px; font-size:.6rem; font-weight:800; transform:rotate(-3deg); }
+.mc-lecs li.ess span:first-child{ color:#fff; background:linear-gradient(135deg, #F59E0B, #DC2626); }
+.revsheet .rev-lec.ess{ background:linear-gradient(180deg, var(--ess-soft), transparent 220px); border-left:4px solid var(--ess-line); padding-left:14px; border-radius:6px; }
+.ess-banner{ margin:6px 0 18px; padding:14px 16px; border-radius:14px; background:var(--ess-soft); border:2px dashed var(--ess-line); }
+.ess-banner p{ margin:8px 0; line-height:1.5; }
+.ess-banner .row{ gap:8px; flex-wrap:wrap; }
+.hfcover.ess{ background:linear-gradient(150deg, #F59E0B 0%, #DC2626 55%, #7F1D1D 100%); outline:3px solid #FDE68A; outline-offset:-6px; }
+.hfc-ess{ align-self:flex-start; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#7F1D1D; background:#FDE68A; padding:3px 8px; border-radius:4px; transform:rotate(-3deg); }
+.hfc-ess[dir="rtl"]{ font-family:"IBM Plex Sans Arabic", var(--body); letter-spacing:0; }
+.pitem.ess{ border-color:var(--ess-line); background:var(--ess-soft); color:var(--ink); font-weight:600; }
+.fchip .ess-stamp{ margin-left:4px; transform:none; }
+/* note sections the doctors called important */
+.note.hot{ position:relative; }
+.note.hot::before{ content:""; position:absolute; left:-14px; top:4px; bottom:4px; width:4px; border-radius:4px; background:linear-gradient(#F59E0B, #DC2626); }
+.hotrow{ display:flex; flex-wrap:wrap; gap:6px; margin:-4px 0 10px; }
+.hotbadge{ display:inline-flex; align-items:center; vertical-align:middle; font-size:.72rem; font-weight:700; color:var(--ess-2); background:color-mix(in srgb, var(--ess-2) 10%, transparent); border:1px solid color-mix(in srgb, var(--ess-2) 35%, transparent); border-radius:99px; padding:3px 10px; white-space:normal; line-height:1.3; }
+@media (max-width:600px){ .focus-panel{ padding:14px; } .note.hot::before{ left:-8px; } }
+
 /* ───── Egyptian Arabic explanations (under the English) ───── */
 .ar{ display:block; direction:rtl; text-align:right; unicode-bidi:isolate; font-family:"IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; font-weight:400; font-size:.95em; line-height:1.85; color:var(--ink);
   margin-top:.35em; padding:.15em .75em .15em 0; border-right:2px solid color-mix(in srgb, var(--c) 45%, transparent); letter-spacing:0; text-transform:none; }

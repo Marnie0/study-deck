@@ -1906,8 +1906,9 @@ AR.os = {
       "هات الـ page للـ memory <b>بس لما تحتاجها</b>: <bdi dir=\"ltr\">I/O</bdi> أقل (مفيش <bdi dir=\"ltr\">I/O</bdi> ملوش لازمة)، والـ memory أقل، والـ response أسرع، والـ users أكتر. شبه paging system مع swapping.",
       "لما الـ page تبقى مطلوبة بنعملها reference:<br>• لو <b>الـ reference مش valid</b> بنعمل abort.<br>• لو <b>الـ page مش في الـ memory</b> بنجيبها للـ memory.",
       "الـ <b>Lazy swapper</b>: عمره ما بيعمل swap لـ page للـ memory إلا لو هتتحتاج. والـ swapper اللي بيتعامل مع pages اسمه <b>pager</b>.",
-      "لو الـ pages المطلوبة موجودة أصلًا في الـ memory، مفيش فرق عن الـ paging العادي؛ غير كده لازم الـ page تتكشف وتتحمّل من غير ما سلوك البرنامج يتغير أو نحتاج نغير الكود. وده محتاج وظايف جديدة في الـ MMU.",
-      "الـ <b>Valid–invalid bit</b> لكل page-table entry:<br>• الـ <b>v</b> معناها إن الـ page في الـ memory (memory resident).<br>• الـ <b>i</b> معناها إنها مش في الـ memory.<br> في الأول كل الـ entries بتبقى <b>i</b>. لو الـ MMU لقى <b>i</b> وقت الترجمة، بيحصل <b>page fault</b>."
+      "لو الـ pages المطلوبة موجودة أصلًا في الـ memory، مفيش فرق عن الـ paging العادي؛ غير كده لازم الـ page تتكشف وتتحمّل من غير ما سلوك البرنامج يتغير أو نحتاج نغير الكود. وده محتاج وظايف جديدة في الـ MMU.<br><b>الفكرة الأساسية</b> (سلايد 7): مع الـ swapping، الـ <b>pager بيخمّن</b> أنهي pages هتستخدم قبل ما الـ process تطلع تاني، ويدخّل <b>الـ pages دي بس</b> في الـ memory. طب نحدد المجموعة دي إزاي؟ هو ده اللي محتاج الوظايف الجديدة في الـ MMU.",
+      "الـ <b>Valid–invalid bit</b> لكل page-table entry:<br>• الـ <b>v</b> معناها إن الـ page في الـ memory (memory resident).<br>• الـ <b>i</b> معناها إنها مش في الـ memory.<br> في الأول كل الـ entries بتبقى <b>i</b>. لو الـ MMU لقى <b>i</b> وقت الترجمة، بيحصل <b>page fault</b>.",
+      "مثال السلايد (page table وفيه pages مش في الـ memory): الـ logical pages من <b>A لـ H</b> (0 لـ 7)، والموجود في الـ memory بس <b>A وC وF</b> في الـ frames <b>4 و6 و9</b> (الـ bit بتاعهم <b>v</b>)، وباقي الـ entries كلها <b>i</b>، والـ 8 pages كلهم موجودين على الـ backing store (الـ disk)."
      ],
      "figH": {
       "os-demand-paging": "جرّب الـ demand paging: اعمل reference للـ pages وشوف الـ valid–invalid bits"
@@ -1921,7 +1922,8 @@ AR.os = {
       "2) دوّر على <b>free frame</b>.",
       "3) اعمل swap للـ page جوة الـ frame عن طريق disk operation متعملها schedule.",
       "4) عدّل الـ tables عشان توضح إن الـ page بقت في الـ memory: <b>خلّي قيمة الـ validation bit هي v</b>.",
-      "5) <b>اعمل restart للـ instruction</b> اللي عملت الـ page fault."
+      "5) <b>اعمل restart للـ instruction</b> اللي عملت الـ page fault.",
+      "الرسمة اللي في السلايد بتقسّم نفس الخطوات لـ <b>6</b>: (1) <b>reference</b> (load M)، (2) <b>trap</b> للـ OS (الـ entry قيمته i)، (3) الـ page موجودة على الـ <b>backing store</b>، (4) <b>نجيب</b> الـ page الناقصة في free frame، (5) <b>نعمل reset للـ page table</b>، (6) <b>نعيد تنفيذ الـ instruction</b>. لو السؤال قال \"ارسم / سمّي الرسمة\" استخدم الـ 6 دول."
      ],
      "figH": {
       "os-page-fault": "التعامل مع الـ page fault خطوة بخطوة"
@@ -1949,7 +1951,7 @@ AR.os = {
     {
      "h": "الـ Page replacement",
      "pts": [
-      "<b>مفيش free frame؟</b> الـ Page replacement: دوّر على page في الـ memory مش مستخدمة فعلًا وطلّعها (page out). عايزين algorithm يدّي <b>أقل عدد page faults</b>. ونفس الـ page ممكن تدخل كذا مرة.",
+      "<b>مفيش free frame؟</b> يعني كل الـ frames مستخدمة. الـ OS محتاج <b>algorithm</b>: يعمل <b>terminate</b> للـ process؟ يعمل <b>swap out</b> لـ process كاملة؟ ولا <b>يستبدل page</b>؟ الـ Page replacement: دوّر على page في الـ memory مش مستخدمة فعلًا وطلّعها (page out). عايزين algorithm يدّي <b>أقل عدد page faults</b>. ونفس الـ page ممكن تدخل كذا مرة.",
       "الـ page replacement الأساسي: (1) لاقي مكان الـ page المطلوبة على الـ disk<br>(2) لاقي free frame: لو فيه واحد استخدمه، غير كده استخدم page-replacement algorithm يختار <b>victim frame</b> و<b>اكتبه على الـ disk لو dirty</b><br>(3) هات الـ page المطلوبة في الـ frame اللي فضي وحدّث الـ page والـ frame tables<br>(4) اعمل restart للـ instruction اللي عملت الـ trap.",
       "لاحظ إن دلوقتي ممكن يبقى فيه <b>2 page transfers</b> لكل page fault (out + in).",
       "الـ <b>Frame-allocation</b> algorithm بيقرر كل process تاخد كام frame وأنهي frames تتبدل؛ والـ <b>page-replacement</b> algorithm عايز أقل page-fault rate في أول access وفي الـ re-access.",
@@ -1965,7 +1967,7 @@ AR.os = {
       "الـ Reference string:<span class=\"ltr\">7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1</span>الجدول بيوضح الـ <b>FIFO</b>؛ الـ bold معناه page لسه متحمّلة، وحرف F معناه fault.",
       "الـ <b>FIFO</b>: استبدل الـ page اللي قعدت في الـ memory <b>أطول وقت</b> (بتتابعها بـ FIFO queue)، والنتيجة <b>15 faults</b>.",
       "الـ <b>Optimal (OPT)</b>: استبدل الـ page اللي <b>مش هتتستخدم لأطول فترة جاية</b>، والنتيجة <b>9 faults</b> (أقل حاجة ممكنة). ماتقدرش تعرف المستقبل، فالـ OPT بيستخدم عشان <b>نقيس</b> الـ algorithms التانية كويسة قد إيه.",
-      "الـ <b>LRU (Least Recently Used)</b>: استخدم الماضي: استبدل الـ page اللي <b>ماتستخدمتش من أطول وقت</b>، والنتيجة <b>12 faults</b>: أحسن من الـ FIFO، وأوحش من الـ OPT؛ وهو algorithm كويس عمومًا وبيستخدم كتير.",
+      "الـ <b>LRU (Least Recently Used)</b>: استخدم <b>الماضي مش المستقبل</b>: <b>اربط بكل page آخر وقت اتستخدمت فيه</b>، واستبدل الـ page اللي <b>ماتستخدمتش من أطول وقت</b>، والنتيجة <b>12 faults</b>: أحسن من الـ FIFO، وأوحش من الـ OPT؛ وهو algorithm كويس عمومًا وبيستخدم كتير.",
       "الـ <b>Belady's anomaly</b> (FIFO): مع الـ reference string ده:<span class=\"ltr\">1,2,3,4,1,2,5,1,2,3,4,5</span>الـ 3 frames بيدّوا 9 faults بس الـ 4 frames بيدّوا 10. <b>زيادة الـ frames ممكن تعمل page faults أكتر.</b> الـ LRU والـ OPT دول <b>stack algorithms</b> وعمرهم ما بيعانوا منها."
      ],
      "figH": {
@@ -2186,7 +2188,7 @@ AR.os = {
      "pts": [
       "الـ Vertices V متقسمة لنوعين. الأول الـ processes، وبتترسم دواير:<span class=\"ltr\"><b>P</b> = {P1…Pn}</span>والتاني الـ resource types، وبتترسم مربعات فيها نقطة لكل instance:<span class=\"ltr\"><b>R</b> = {R1…Rm}</span>",
       "الـ <b>Request edge</b> بيروح من الـ process للـ resource:<span class=\"ltr\">Pi → Rj</span>والـ <b>Assignment edge</b> بيروح من الـ resource للـ process (من نقطة الـ instance للـ process):<span class=\"ltr\">Rj → Pi</span>",
-      "مثال الـ slide (مفيش deadlock):<br>• الـ assignments:<span class=\"ltr\">R1 → P2, R2 → P1, R2 → P2, R3 → P3</span>• الـ requests:<span class=\"ltr\">P1 → R1, P2 → R3</span>يعني P3 تقدر تخلص، وبعدين P2، وبعدين P1.",
+      "مثال الـ slide (مفيش deadlock، والـ instances: <span class=\"ltr\">R1 = 1, R2 = 2, R3 = 1, R4 = 3</span>والـ R4 مالهاش edges):<br>• الـ assignments:<span class=\"ltr\">R1 → P2, R2 → P1, R2 → P2, R3 → P3</span>• الـ requests:<span class=\"ltr\">P1 → R1, P2 → R3</span>يعني P3 تقدر تخلص، وبعدين P2، وبعدين P1.",
       "الـ graph اللي فيه deadlock: نفس اللي فات، وزيادة عليه<span class=\"ltr\">P3 → R2</span>وكده فيه two cycles:<span class=\"ltr\">P1 → R1 → P2 → R3 → P3 → R2 → P1</span><span class=\"ltr\">P2 → R3 → P3 → R2 → P2</span>والـ P1 وP2 وP3 كلهم في deadlock.",
       "الـ graph اللي فيه cycle بس <b>مفيش deadlock</b>:<span class=\"ltr\">P1 → R1 → P3 → R2 → P1</span>بس الـ instance التاني من R1 ماسكاه P2، والتاني من R2 ماسكاه P4. والـ P2 والـ P4 يقدروا يسيبوا، فالـ cycle بتتكسر.",
       "<b>حقائق أساسية</b>:<br>• لو مفيش cycle يبقى <b>مفيش deadlock</b>.<br>• لو فيه cycle و<b>instance واحد بس لكل resource type</b> يبقى <b>فيه deadlock</b>.<br>• لو فيه cycle وكذا instance لكل نوع يبقى فيه <b>احتمال</b> deadlock."
@@ -2226,7 +2228,8 @@ AR.os = {
      "pts": [
       "الـ n هو عدد الـ processes، والـ m هو عدد الـ resource types.",
       "• الـ <b>Available</b> [m]: لو <bdi dir=\"ltr\">available[j] = k</bdi> يبقى فيه k instances من Rj متاحين.<br>• الـ <b>Max</b> [n×m]: الـ Pi ممكن تطلب بالكتير k من Rj.<br>• الـ <b>Allocation</b> [n×m]: الـ Pi ماسكة دلوقتي k من Rj.<br>• الـ <b>Need</b> [n×m]: الـ Pi ممكن تحتاج k زيادة من Rj.<span class=\"ltr\"><b>Need = Max − Allocation</b></span>",
-      "تشيك: الـ Available بيساوي إجمالي الـ instances ناقص مجموع كل column في الـ Allocation. استخدمه عشان تتأكد من أي snapshot."
+      "تشيك: الـ Available بيساوي إجمالي الـ instances ناقص مجموع كل column في الـ Allocation. استخدمه عشان تتأكد من أي snapshot.",
+      "مقاسات الـ vectors: الـ <b>Work</b> طوله <b>m</b> (خانة لكل resource type، وبيبدأ = Available)، والـ <b>Finish</b> طوله <b>n</b> (خانة لكل process، وFinish[i] = false لكل i من 0 لـ n−1). والـ <b>Request_i</b> هو الـ request vector بتاع Pi: لو <b>Request_i[j] = k</b> يبقى Pi <b>عايز k instances من Rj</b>. الـ Resource-request algorithm: هل Request_i ≤ Need_i؟ (لأ → error لأنه عدّى الـ maximum claim بتاعه)، هل Request_i ≤ Available؟ (لأ → Pi يستنى)، بعدين نعمل كأننا اديناله (Available −= Request و Allocation_i += Request و Need_i −= Request) وندّيله بجد بس لو الـ state الجديدة <b>safe</b>، غير كده Pi يستنى ونرجّع الـ state القديمة."
      ]
     },
     {
@@ -2255,7 +2258,8 @@ AR.os = {
       "في الآخر، لو:<span class=\"ltr\">Finish[i] == false</span>لأي i، السيستم في <b>deadlock</b>، وكل Pi الـ <bdi dir=\"ltr\">Finish[i]</bdi> بتاعها بـ false تبقى في deadlock.",
       "مثال:<span class=\"ltr\">A = 7, B = 2, C = 6; Available (0,0,0)</span>• الـ Allocation:<span class=\"ltr\">P0 010, P1 200, P2 303, P3 211, P4 002</span>• الـ Request:<span class=\"ltr\">P0 000, P1 202, P2 000, P3 100, P4 002</span>• الـ Work:<span class=\"ltr\">P0 → (0,1,0), P2 → (3,1,3), P3 → (5,2,4), P1 → (7,2,4), P4 → (7,2,6)</span>يعني الـ sequence هي:<span class=\"ltr\"><b>&lt;P0, P2, P3, P1, P4&gt;</b></span>ومفيش deadlock.",
       "لو P2 طلبت دلوقتي C كمان واحد:<span class=\"ltr\">Request P2 = 001</span>الـ P0 تقدر تخلص:<span class=\"ltr\">Work = 0,1,0</span>بس مفيش أي request تاني ينفع يتلبى. <b>فيه deadlock، فيه P1 وP2 وP3 وP4.</b>",
-      "إمتى ونشغّل الـ detection كل قد إيه بيعتمد على الـ deadlock بيحصل قد إيه، وكام process لازم تتعملها roll back (واحدة لكل disjoint cycle). لو شغّلناه بشكل عشوائي ممكن يلاقي cycles كتير ومايقولش أنهي process هي اللي \"سببت\" الـ deadlock."
+      "إمتى ونشغّل الـ detection كل قد إيه بيعتمد على الـ deadlock بيحصل قد إيه، وكام process لازم تتعملها roll back (واحدة لكل disjoint cycle). لو شغّلناه بشكل عشوائي ممكن يلاقي cycles كتير ومايقولش أنهي process هي اللي \"سببت\" الـ deadlock.",
+      "مثال السلايد (من الـ RAG للـ wait-for graph): الـ edges في الـ RAG هي P1 → R1 → P2، وP2 → R3 → P5، وP2 → R4 → P3، وP2 → R5، وP3 → R5 → P4، وP4 → R2 → P1. لما نشيل الـ resource nodes ونوصّل الـ processes ببعض يطلع الـ <b>wait-for graph</b>: <b>P1 → P2</b>، و<b>P2 → P3 وP4 وP5</b>، و<b>P3 → P4</b>، و<b>P4 → P1</b>. فيه cycles: P1 → P2 → P4 → P1 وP1 → P2 → P3 → P4 → P1، يبقى <b>P1 وP2 وP3 وP4 عاملين deadlock</b>، وP5 مش مستني حد. (كل resource ليه instance واحد، فالـ cycle = deadlock.)"
      ],
      "figH": {
       "os-dl-detect": "الـ detection algorithm على مثال الـ notes، قبل وبعد ما الـ P2 تطلب C زيادة"
@@ -2431,7 +2435,9 @@ AR.os = {
       "الـ file هو <b>contiguous logical address space</b>.<br>• أنواعه: <b>data</b> (numeric و character و binary) و<b>program</b>.<br>• المحتوى بيحدده اللي عمل الـ file، زي الـ text file والـ source file والـ executable file وغيرهم.",
       "الـ <b>Attributes</b>:<br>• الـ <b>Name</b>: المعلومة الوحيدة اللي بتتحفظ بشكل البني آدم يقدر يقراه.<br>• الـ <b>Identifier</b>: هو tag أو رقم مميز جوة الـ file system.<br>• الـ <b>Type</b>.<br>• الـ <b>Location</b>: هو pointer لمكان الـ file على الجهاز.<br>• الـ <b>Size</b>.<br>• الـ <b>Protection</b>: مين يقدر يقرا ويكتب وينفذ.<br>• الـ <b>Time والـ date والـ user identification</b>: للـ protection والـ security ومتابعة الاستخدام.<br>والـ extended attributes فيها حاجات زي الـ file checksum.",
       "المعلومات عن الـ files بتتحفظ في الـ <b>directory structure</b>، اللي متخزن على الـ disk.",
-      "الـ <b>Operations</b>:<br>• الـ create.<br>• الـ write عند الـ write pointer.<br>• الـ read عند الـ read pointer.<br>• الـ reposition جوة الـ file (<b>seek</b>).<br>• الـ delete والـ truncate.<br>• الـ <b><bdi dir=\"ltr\">open(Fi)</bdi></b>: دوّر في الـ directory على الـ disk على الـ entry Fi وانقل محتواه للـ memory.<br>• الـ <b><bdi dir=\"ltr\">close(Fi)</bdi></b>: انقل محتوى الـ entry Fi اللي في الـ memory ورجّعه للـ directory على الـ disk."
+      "الـ <b>Operations</b>:<br>• الـ create.<br>• الـ write عند الـ write pointer.<br>• الـ read عند الـ read pointer.<br>• الـ reposition جوة الـ file (<b>seek</b>).<br>• الـ delete والـ truncate.<br>• الـ <b><bdi dir=\"ltr\">open(Fi)</bdi></b>: دوّر في الـ directory على الـ disk على الـ entry Fi وانقل محتواه للـ memory.<br>• الـ <b><bdi dir=\"ltr\">close(Fi)</bdi></b>: انقل محتوى الـ entry Fi اللي في الـ memory ورجّعه للـ directory على الـ disk.",
+      "<b>خريطة الشابتر</b> (سلايد 1، مفيدة تبدأ بيها أي سؤال مقالي): الـ <b>File-System Interface</b> = الـ file concept، والـ access methods، والـ directory structure، والـ file sharing، والـ protection. والـ <b>File-System Implementation</b> = الـ file-system structure، والـ directory implementation، والـ allocation methods.",
+      "مثال سلايد 4: شباك الـ <b>Properties</b> بتاع أي file في الـ Windows بيعرض الـ attributes دي: الـ type، والـ location، والـ size (والـ size on disk)، ووقت الـ created والـ modified والـ accessed، وحاجات زي read-only وhidden."
      ],
      "figH": {
       "os-file-open": "الـ file operations: الـ open والـ close بينقلوا الـ directory entry بين الـ disk والـ memory إزاي"
@@ -2441,8 +2447,9 @@ AR.os = {
      "h": "الـ Open files، أنواع الـ files وهيكل الـ file",
      "pts": [
       "الداتا المطلوبة عشان ندير الـ open files: الـ <b>open-file table</b> (بتتابع الـ files المفتوحة)؛ الـ <b>file pointer</b> (آخر مكان <bdi dir=\"ltr\">read/write</bdi>، لكل process)؛ الـ <b>file-open count</b> (عدد مرات فتح الـ file، عشان الـ entry بتاعه يتشال لما آخر process تقفله)؛ الـ <b>access rights</b> (معلومات الـ access-mode لكل process).",
-      "أنواع الـ files حسب الـ extension:<br>• الـ executable زي exe و com و bin.<br>• الـ object زي obj و o.<br>• الـ source code زي c و cc و java و asm وغيرهم.<br>• الـ batch زي bat و sh.<br>• الـ text زي txt و doc.<br>• الـ word processor زي wp و tex و rtf و doc.<br>• الـ library زي lib و a و so و dll.<br>• الـ print or view زي ps و pdf و jpg.<br>• الـ archive زي arc و zip و tar.<br>• الـ multimedia زي mpeg و mov و mp3 و mp4 و avi.",
-      "الـ <b>File structure</b>:<br>• مفيش structure (none)، يعني سلسلة words أو bytes.<br>• الـ simple record structure، زي الـ lines أو الـ fixed length أو الـ variable length.<br>• الـ complex structures، زي الـ formatted document أو الـ relocatable load file.<br>واللي بيحدده يا الـ <b>operating system</b> يا الـ <b>program</b>."
+      "أنواع الـ files حسب الـ extension:<br>• الـ executable زي exe و com و bin أو من غير extension: برنامج machine language جاهز يشتغل.<br>• الـ object زي obj و o: متعمله compile، machine language، بس مش linked.<br>• الـ source code زي c و cc و java و pas و asm و a: كود بلغات مختلفة.<br>• الـ batch زي bat و sh: أوامر للـ command interpreter.<br>• الـ text زي txt و doc: داتا نصية ومستندات.<br>• الـ word processor زي wp و tex و rtf و doc: فورمات الـ word processors المختلفة.<br>• الـ library زي lib و a و so و dll: مكتبات routines للمبرمجين.<br>• الـ print or view زي ps و pdf و jpg: file (ASCII أو binary) بفورمات للطباعة أو العرض.<br>• الـ archive زي arc و zip و tar: files مرتبطة متجمعة في file واحد، وساعات مضغوطة، للأرشفة أو التخزين.<br>• الـ multimedia زي mpeg و mov و rm و mp3 و avi: binary file فيه audio أو A/V.",
+      "الـ <b>File structure</b>:<br>• مفيش structure (none)، يعني سلسلة words أو bytes.<br>• الـ simple record structure، زي الـ lines أو الـ fixed length أو الـ variable length.<br>• الـ complex structures، زي الـ formatted document أو الـ relocatable load file.<br>واللي بيحدده يا الـ <b>operating system</b> يا الـ <b>program</b>.",
+      "الـ <b>Open-file locking</b> (سؤال المراجعة رقم 3؛ مفيش سلايد شارحه، فده من الكتاب): بعض الـ OSs والـ network file systems بتخلّي الـ process تعمل <b>lock</b> على file مفتوح (أو جزء منه) عشان تمنع processes تانية تدخل عليه في نفس الوقت، وده بيمنع إن الداتا تبوظ لو برنامجين كتبوا في نفس المكان. الـ <b>shared lock</b> ممكن كذا process ياخدوه مع بعض (زي الـ reader lock: كتير يقروا)، والـ <b>exclusive lock</b> process واحدة بس تمسكه (زي الـ writer lock). والباقيين يستنوا لحد ما الـ lock يتفك. الـ <b>Mandatory</b> locking: الـ OS بيفرض الـ lock على كل access (الـ Windows). الـ <b>Advisory</b> locking: الـ processes هي اللي لازم تتشيك على الـ lock بنفسها والـ OS مش بيمنعها (الـ UNIX)."
      ],
      "figH": {
       "os-open-count": "الـ open files: الـ open-file table والـ file-open count والـ file pointer بتاع كل process"
@@ -2451,7 +2458,7 @@ AR.os = {
     {
      "h": "الـ Access methods",
      "pts": [
-      "الـ <b>Sequential access</b> ماشي على موديل الـ tape (البداية، والمكان الحالي، والنهاية).<br>• الـ operations هي read next و write next و reset.<br>• مفيش read بعد آخر write (rewrite).",
+      "الـ <b>Sequential access</b> ماشي على موديل الـ tape (البداية، والمكان الحالي، والنهاية).<br>• الـ operations هي read next و write next و reset.<br>• مفيش read بعد آخر write (rewrite).<br>• في رسمة السلايد: الـ <b>read or write</b> بيحرّك الـ current position لقدام، والـ <b>rewind</b> (reset) بيرجّعه للبداية.",
       "الـ <b>Direct access</b>: الـ file عبارة عن logical records ثابتة الطول.<br>• الـ operations هي read n و write n و position to n و read next و write next و rewrite n.<br>• الـ <b>n</b> هنا هو الـ <b>relative block number</b>.<br>• الـ relative block numbers بتخلي الـ OS يقرر الـ file يتحط فين.",
       "محاكاة الـ sequential access على direct-access file بـ current position <b>cp</b>:<span class=\"ltr\">reset → cp = 0</span><span class=\"ltr\">read next → read cp; cp = cp + 1</span><span class=\"ltr\">write next → write cp; cp = cp + 1</span>"
      ],
@@ -2463,9 +2470,10 @@ AR.os = {
      "h": "الـ Directory structure",
      "pts": [
       "الـ directory مجموعة nodes فيها معلومات عن كل الـ files. <b>الـ directory structure والـ files الاتنين موجودين على الـ disk.</b>",
-      "الـ operations هي الـ search عن file، والـ create file، والـ delete file، والـ list directory، والـ rename file، والـ traverse للـ file system.",
+      "الـ operations هي الـ search عن file، والـ create file، والـ delete file، والـ list directory، والـ rename file، والـ <b>traverse</b> للـ file system (يعني تعدّي على كل directory وكل file جوه الـ directory structure).",
       "أهداف التنظيم: الـ <b>Efficiency</b> (تلاقي الـ file بسرعة)؛ الـ <b>Naming</b> (مريح للـ users: اتنين users ممكن يستخدموا نفس الاسم لـ files مختلفة، والـ file الواحد ممكن يبقى ليه كذا اسم)؛ الـ <b>Grouping</b> (تجميع منطقي حسب الخصائص، زي كل برامج الـ Java، كل الـ games).",
-      "الـ <b>Tree-structured</b>:<br>• الـ search efficient، وفيه إمكانية grouping.<br>• فيه current (working) directory، زي:<pre>cd /spell/mail/prog</pre>• الـ path names يا absolute يا relative.<br>• الـ files والـ subdirectories الجديدة بتتعمل في الـ current directory بالأوامر دي:<pre>rm &lt;file-name&gt;\nmkdir &lt;dir-name&gt;</pre>• زي لما تكون في <bdi dir=\"ltr\">/mail</bdi> وتعمل:<pre>mkdir count</pre>• مسح \"mail\" بيمسح الـ subtree كله اللي جذره mail."
+      "الـ <b>Tree-structured</b>:<br>• الـ search efficient، وفيه إمكانية grouping.<br>• فيه current (working) directory، زي:<pre>cd /spell/mail/prog\ntype list</pre>وبعد الـ cd، الـ <code>type list</code> بيستخدم الاسم النسبي list، يعني /spell/mail/prog/list.<br>• الـ path names يا absolute يا relative.<br>• الـ files والـ subdirectories الجديدة بتتعمل في الـ current directory بالأوامر دي:<pre>rm &lt;file-name&gt;\nmkdir &lt;dir-name&gt;</pre>• زي لما تكون في <bdi dir=\"ltr\">/mail</bdi> وتعمل:<pre>mkdir count</pre>• مسح \"mail\" بيمسح الـ subtree كله اللي جذره mail.",
+      "مصطلحات: في الـ <b>two-level directory</b> كل user ليه <b>UFD (user file directory)</b>، وكل الـ UFDs تحت الـ <b>MFD (master file directory)</b>. الـ Single-level: directory واحد لكل الـ users → <b>naming problem</b> (كل الأسامي لازم تبقى unique) و<b>grouping problem</b>. الـ Two-level: directory منفصل لكل user → نفس الاسم ينفع لـ users مختلفين، والـ search efficient، بس مفيش grouping؛ والـ file بيتسمّى بـ <b>path name</b>."
      ],
      "figH": {
       "os-dir-structures": "أنواع الـ directory structure: الـ single-level والـ two-level والـ tree"
@@ -2477,7 +2485,7 @@ AR.os = {
       "المشاركة في الـ multi-user systems حاجة مرغوبة وممكن تتعمل عن طريق <b>protection scheme</b>. في الـ distributed systems الـ files بتتشارك على network؛ والـ <b>NFS (Network File System)</b> طريقة مشهورة للـ distributed file-sharing.",
       "الـ <b>User IDs</b> بتعرّف الـ users، فينفع نحط permissions لكل user؛ الـ <b>group IDs</b> بتحط الـ users في groups ليها group access rights. كل file أو directory ليه <b>owner</b> و<b>group</b>.",
       "الـ <bdi dir=\"ltr\">owner/creator</bdi> بيتحكم في <b>إيه اللي يتعمل ومين يعمله</b>. وأنواع الـ access هي <b>read و write و execute و append و delete و list</b>.",
-      "في <bdi dir=\"ltr\">UNIX/Linux</bdi>، الـ modes هي read و write و execute لـ 3 classes هما <b>owner</b> و<b>group</b> و<b>public</b>.<br>مثال:<span class=\"ltr\">owner 7 = RWX 111</span><span class=\"ltr\">group 6 = RW- 110</span><span class=\"ltr\">public 1 = --X 001</span>يعني الأمر:<pre>chmod 761 game</pre>اطلب من الـ manager يعمل group (زي G) ويضيف الـ users، وبعدين ظبط الـ access بتاع الـ file.<br>والـ Windows بيستخدم access-control lists، زي الـ full control والـ modify والـ read &amp; execute والـ read والـ write."
+      "في <bdi dir=\"ltr\">UNIX/Linux</bdi>، الـ modes هي read و write و execute لـ 3 classes هما <b>owner</b> و<b>group</b> و<b>public</b>.<br>مثال:<span class=\"ltr\">owner 7 = RWX 111</span><span class=\"ltr\">group 6 = RW- 110</span><span class=\"ltr\">public 1 = --X 001</span>يعني الأمر:<pre>chmod 761 game</pre>اطلب من الـ manager يعمل group (زي G) ويضيف الـ users، وبعدين ظبط الـ access بتاع الـ file.<br>والـ Windows بيستخدم access-control lists، زي الـ full control والـ modify والـ read &amp; execute والـ read والـ write.<br>وفي شاشة الـ Windows 7 اللي في السلايد، كل <b>user أو group</b> (زي SYSTEM وAdministrators وGuest) ليه entry خاصة بيه، وكل permission (ومعاهم الـ <b>special permissions</b>) بيتظبط <b>Allow</b> أو <b>Deny</b>."
      ],
      "figH": {
       "os-chmod": "الـ protection في الـ UNIX/Linux: الـ read والـ write والـ execute للـ owner والـ group والـ public"
@@ -2501,9 +2509,9 @@ AR.os = {
      "pts": [
       "الـ allocation method هي إزاي الـ disk blocks بتتخصص للـ files، وأنواعها <b>contiguous و linked و indexed</b>.",
       "الـ <b>Contiguous</b>: كل file بياخد مجموعة blocks ورا بعض.<br>• أحسن performance في أغلب الحالات.<br>• بسيط، لأننا محتاجين بس <b>الـ starting block والـ length</b>.<br>• مثال directory (الـ start والـ length):<span class=\"ltr\">count 0/2, tr 14/3, mail 19/6, list 28/4, f 6/2</span>• المشاكل: إيجاد مساحة، ومعرفة حجم الـ file مقدمًا، والـ <b>external fragmentation</b>، والحاجة لـ compaction سواء off-line أو on-line.",
-      "الـ <b>Linked</b>: كل file عبارة عن linked list من blocks متفرقة في أي حتة على الـ disk.<br>• كل block فيه pointer للي بعده، والـ file بيخلص عند null pointer.<br>• الـ directory فيه البداية والنهاية، زي jeep اللي بيبدأ (start) عند 9 وبيخلص (end) عند 25، والـ chain بتاعته:<span class=\"ltr\">9 → 16 → 1 → 10 → 25</span><b>المميزات</b>: مفيش external fragmentation، ومفيش compaction، ومش محتاج تعلن الحجم وقت الإنشاء.<br><b>العيوب</b>: الـ reliability (الـ pointers ممكن تضيع أو تبوظ)؛ والوصول لـ block ممكن ياخد <bdi dir=\"ltr\">I/Os</bdi> و seeks كتير (مفيش direct access efficient)؛ ومحتاجين مساحة للـ pointers.",
-      "الـ <b>FAT (File-Allocation Table)</b>: نوع من الـ linked allocation بيحط الـ links في table في أول الـ volume.<br>الـ directory entry \"test\" فيه start block 217، والسلسلة:<span class=\"ltr\">FAT[217] = 618, FAT[618] = 339, FAT[339] = −1</span>والـ <bdi dir=\"ltr\">−1</bdi> معناها نهاية الـ file.",
-      "الـ <b>Indexed</b>: كل file ليه <b><bdi dir=\"ltr\">index block(s)</bdi></b> خاص بيه فيه pointers للـ data blocks بتاعته، زي الـ index block 19 بتاع jeep اللي فيه:<span class=\"ltr\">9, 16, 1, 10, 25, −1, …</span>• بيدعم <b>random (direct) access</b> و dynamic access <b>من غير external fragmentation</b>، بس فيه <b>overhead الـ index block</b>.<br>• لو الـ file أقصاه 256 KB والـ blocks حجمها 512 byte، يبقى عندنا 512 block، ومحتاجين <b>index block واحد</b> بس.<br>• لو طول الـ file مش محدود استخدم <b>linked scheme</b>: اربط blocks الـ index table ببعض، من غير حد للحجم."
+      "الـ <b>Linked</b>: كل file عبارة عن linked list من blocks متفرقة في أي حتة على الـ disk.<br>• كل block فيه pointer للي بعده، والـ file بيخلص عند null pointer.<br>• لما الـ file يحتاج block جديد بننادي الـ <b>free-space management system</b>.<br>• الـ directory فيه البداية والنهاية، زي jeep اللي بيبدأ (start) عند 9 وبيخلص (end) عند 25، والـ chain بتاعته:<span class=\"ltr\">9 → 16 → 1 → 10 → 25</span><b>المميزات</b>: مفيش external fragmentation، ومفيش compaction، ومش محتاج تعلن الحجم وقت الإنشاء.<br><b>العيوب</b>: الـ reliability (الـ pointers ممكن تضيع أو تبوظ)؛ والوصول لـ block ممكن ياخد <bdi dir=\"ltr\">I/Os</bdi> و seeks كتير (مفيش direct access efficient)؛ ومحتاجين مساحة للـ pointers.",
+      "الـ <b>FAT (File-Allocation Table)</b>: نوع من الـ linked allocation بيحط الـ links في table في أول الـ volume.<br>الـ directory entry \"test\" فيه start block 217، والسلسلة:<span class=\"ltr\">FAT[217] = 618, FAT[618] = 339</span>والـ 339 هو <b>آخر block</b>: الـ entry بتاعته فيها علامة نهاية الـ file (فاضية في السلايد، وإحنا بنكتبها <bdi dir=\"ltr\">−1</bdi> زي الـ <bdi dir=\"ltr\">−1</bdi> اللي بتنهي chain الـ jeep). والـ <bdi dir=\"ltr\">−1</bdi> اللي تحت في الرسمة دي جزء من اسم الصف <b><bdi dir=\"ltr\">no. of disk blocks − 1</bdi></b>: يعني الـ FAT فيه entry لكل disk block، مترقمة من 0 لـ (عدد الـ disk blocks − 1).",
+      "الـ <b>Indexed</b>: كل file ليه <b><bdi dir=\"ltr\">index block(s)</bdi></b> خاص بيه فيه pointers للـ data blocks بتاعته، زي الـ index block 19 بتاع jeep اللي فيه:<span class=\"ltr\">9, 16, 1, 10, 25, −1, …</span>• بيدعم <b>random (direct) access</b> و dynamic access <b>من غير external fragmentation</b>، بس فيه <b>overhead الـ index block</b>.<br>• لو الـ file أقصاه 256 KB والـ blocks حجمها 512 byte، يبقى عندنا 512 block، ومحتاجين <b>index block واحد</b> بس.<br>• (السلايد بيقول bytes، والكتاب بيحسبها بالـ <b>words</b>: 512 pointer كل واحد word بيملوا block واحد حجمه 512 word.)<br>• لو طول الـ file مش محدود (والـ block حجمه 512 words) استخدم <b>linked scheme</b>: اربط blocks الـ index table ببعض، من غير حد للحجم."
      ],
      "figH": {
       "os-fat": "الـ FAT: بنمشي ورا الـ file اللي اسمه test في الـ File-Allocation Table",
@@ -2536,7 +2544,9 @@ AR.os = {
     "الـ operations:<br>• الـ create.<br>• الـ write عند الـ write pointer.<br>• الـ read عند الـ read pointer.<br>• الـ reposition جوة الـ file (seek).<br>• الـ delete والـ truncate.<br>• الـ <bdi dir=\"ltr\">open(Fi)</bdi>: دوّر في الـ directory على الـ disk وانقل الـ entry للـ memory.<br>• الـ <bdi dir=\"ltr\">close(Fi)</bdi>: رجّع الـ entry للـ directory على الـ disk.",
     "الـ single-level فيه directory واحد لكل الـ users. بسيط، بس فيه مشكلة naming (كل أسامي الـ files لازم تبقى unique) ومشكلة grouping.<br>الـ two-level فيه directory منفصل لكل user. الـ users المختلفين يقدروا يستخدموا نفس اسم الـ file (الـ path name هو اللي بيحدد الـ file) والـ search efficient، بس لسه مفيش إمكانية grouping.",
     "الـ Linked: كل file عبارة عن linked list من disk blocks ممكن تبقى متفرقة في أي حتة. كل block بيشاور على اللي بعده، والـ directory فيه أول (وآخر) block، والـ file بيخلص عند null pointer. مافيهوش external fragmentation، ومش محتاج compaction ولا حجم معلن، بس مش reliable لو pointer ضاع، والـ direct access بطيء (<bdi dir=\"ltr\">I/Os</bdi> وseeks كتير)، والـ pointers بتاخد مساحة. الـ FAT نوع منه والـ links محفوظة في table. الـ Indexed: كل file ليه index block خاص بيه فيه pointers لكل الـ data blocks بتاعته، والـ directory بيشاور على الـ index block. بيدعم random access من غير external fragmentation، بس كل file عليه overhead الـ index block. الـ files الكبيرة بتستخدم linked scheme من الـ index blocks.",
-    "كل file بياخد مجموعة disk blocks ورا بعض، والـ directory بيخزن بس الـ starting block والـ length. بسيط وبيدّي أحسن performance (sequential وdirect access سريعين). مشاكله: إيجاد مساحة لـ file جديد، معرفة حجم الـ file مقدمًا، والـ external fragmentation، اللي محتاجة compaction يا off-line يا on-line."
+    "كل file بياخد مجموعة disk blocks ورا بعض، والـ directory بيخزن بس الـ starting block والـ length. بسيط وبيدّي أحسن performance (sequential وdirect access سريعين). مشاكله: إيجاد مساحة لـ file جديد، معرفة حجم الـ file مقدمًا، والـ external fragmentation، اللي محتاجة compaction يا off-line يا on-line.",
+    "بعض الـ OSs والـ network file systems بتخلّي الـ process تعمل lock على file مفتوح (أو جزء منه) عشان processes تانية ماتدخلش عليه في نفس الوقت، وده بيمنع إن الداتا تبوظ. الـ shared lock ممكن كذا process ياخدوه مع بعض (زي الـ reader lock)، والـ exclusive lock واحدة بس (زي الـ writer lock)، والباقي يستنى لحد ما يتفك. الـ Mandatory: الـ OS بيفرضه (الـ Windows). الـ Advisory: الـ processes تتشيك بنفسها (الـ UNIX). (سؤال مراجعة في Topic 7؛ مفيش سلايد شارحه، فده من الكتاب.)",
+    "الـ Sequential access (موديل الـ tape): read next و write next و reset، ومفيش read بعد آخر write؛ الـ read أو الـ write بيمشّي المكان الحالي لقدام والـ rewind بيرجّعه للأول. الـ Direct access: الـ file عبارة عن records طولها ثابت: read n و write n و position to n و read next و write next و rewrite n، والـ n هو الـ relative block number. وممكن نعمل sequential على direct بالـ cp: reset → cp = 0؛ read next → read cp وبعدين cp = cp + 1؛ write next → write cp وبعدين cp = cp + 1."
    ],
    "quiz": [
     [
@@ -2664,11 +2674,11 @@ AR.os = {
     {
      "h": "نظرة عامة والـ <bdi dir=\"ltr\">I/O&nbsp;hardware</bdi>",
      "pts": [
-      "إدارة الـ <bdi dir=\"ltr\">I/O</bdi> <b>جزء أساسي</b> من تصميم وتشغيل الـ OS: الـ <bdi dir=\"ltr\">I/O&nbsp;devices</bdi> مختلفة جدًا عن بعض، فيه طرق كتير للتحكم فيها، الـ performance لازم يتدار، وأنواع أجهزة جديدة بتظهر كتير.",
-      "الـ Ports والـ buses والـ device controllers هي اللي بتوصّل الأجهزة. الـ <b>Device drivers</b> بتخبي تفاصيل الجهاز وبتدّي interface موحد للـ <bdi dir=\"ltr\">I/O&nbsp;subsystem</bdi> عشان يوصل للأجهزة.",
+      "إدارة الـ <bdi dir=\"ltr\">I/O</bdi> <b>جزء أساسي</b> من تصميم وتشغيل الـ OS، و<b>جانب مهم من تشغيل الكمبيوتر</b>: الـ <bdi dir=\"ltr\">I/O&nbsp;devices</bdi> مختلفة جدًا عن بعض، فيه طرق كتير للتحكم فيها، الـ performance لازم يتدار، وأنواع أجهزة جديدة بتظهر كتير.",
+      "<b>المفاهيم المشتركة</b>: الأجهزة بتتعامل مع الكمبيوتر بـ <b>signals</b> بتعدّي على <b>port</b> و<b>bus</b> و<b>controller</b>. الـ Ports والـ buses والـ device controllers هي اللي بتوصّل الأجهزة. الـ <b>Device drivers</b> بتخبي تفاصيل الجهاز وبتدّي interface موحد للـ <bdi dir=\"ltr\">I/O&nbsp;subsystem</bdi> عشان يوصل للأجهزة.",
       "أنواع الأجهزة: الـ <b>storage</b> والـ <b>transmission</b> والـ <b>human-interface</b>.",
       "• الـ <b>Port</b> هو نقطة توصيل للجهاز.<br>• الـ <b>Bus</b> هو shared direct access، زي الـ <b>PCI</b> المنتشر في الـ PCs والـ servers، والـ PCI Express (PCIe)، والـ <b>expansion bus</b> اللي بيوصّل أجهزة بطيئة نسبيًا زي الـ keyboard والـ <bdi dir=\"ltr\">serial/parallel&nbsp;ports</bdi>.<br>• الـ <b>Controller (host adapter)</b> هو إلكترونيات بتشغّل الـ port أو الـ bus أو الجهاز؛ ساعات بيبقى integrated، وساعات circuit board منفصلة؛ وفيه processor و microcode و private memory و bus controller وغيرهم.",
-      "رسمة الـ PC bus النموذجية:<span class=\"ltr\">processor + cache → bridge/memory controller → memory</span>والـ PCI bus بيوصّل الـ graphics controller (للـ monitor)، والـ SCSI controller (للـ disks)، والـ IDE disk controller (للـ disks)، والـ expansion bus interface (للـ keyboard والـ parallel والـ serial ports)."
+      "رسمة الـ PC bus النموذجية:<span class=\"ltr\">processor + cache → bridge/memory controller → memory</span>والـ PCI bus بيوصّل الـ graphics controller (للـ monitor)، والـ SCSI controller (وليه <b>SCSI bus</b> خاص بيه عليه الـ disks)، والـ IDE disk controller (للـ disks)، والـ expansion bus interface (للـ keyboard والـ parallel والـ serial ports)."
      ],
      "figH": {
       "os-io-pc-bus": "شكل الـ bus في الـ PC: الـ ports والـ buses والـ controllers بيوصّلوا الـ devices إزاي"
@@ -2677,7 +2687,7 @@ AR.os = {
     {
      "h": "الـ Device registers، الـ addressing والـ polling",
      "pts": [
-      "الـ <bdi dir=\"ltr\">I/O&nbsp;instructions</bdi> بتتحكم في الأجهزة. الأجهزة ليها registers الـ driver بيحط فيها commands وaddresses وdata، وهي الـ registers دي: الـ <b>data-in</b> والـ <b>data-out</b> والـ <b>status</b> والـ <b>control</b> (غالبًا <bdi dir=\"ltr\">1–4</bdi> bytes، أو FIFO buffer).",
+      "الـ <bdi dir=\"ltr\">I/O&nbsp;instructions</bdi> بتتحكم في الأجهزة. الأجهزة ليها registers الـ driver بيحط فيها commands وaddresses و<b>data هيكتبها</b>، أو <b>يقرا منها الداتا</b> <b>بعد ما الـ command يتنفذ</b>، وهي الـ registers دي: الـ <b>data-in</b> والـ <b>data-out</b> والـ <b>status</b> والـ <b>control</b> (غالبًا <bdi dir=\"ltr\">1–4</bdi> bytes، أو FIFO buffer).",
       "الأجهزة ليها addresses، بتستخدمها <b><bdi dir=\"ltr\">direct&nbsp;I/O&nbsp;instructions</bdi></b> أو <b><bdi dir=\"ltr\">memory-mapped&nbsp;I/O</bdi></b> (الـ data والـ command registers بتاعة الجهاز بتتعمل mapping في الـ address space بتاع الـ processor، خصوصًا للـ address spaces الكبيرة زي الـ graphics).",
       "الـ <bdi dir=\"ltr\">PC&nbsp;I/O&nbsp;port&nbsp;ranges</bdi> (جزء منها):<pre>000–00F DMA controller\n020–021 interrupt controller\n040–043 timer\n200–20F game controller\n2F8–2FF serial port (secondary)\n320–32F hard-disk controller\n378–37F parallel port\n3D0–3DF graphics controller\n3F0–3F7 diskette-drive controller\n3F8–3FF serial port (primary)</pre>",
       "<b>الـ Polling (handshaking) لكل byte</b> بيمشي كده:<br>(1) الـ host بيقرا الـ <b>busy bit</b> من الـ status register لحد ما يبقى 0.<br>(2) الـ host بيظبط الـ read أو الـ write bit، ولو write بينسخ الداتا في الـ data-out.<br>(3) الـ host بيظبط <b>command-ready</b>.<br>(4) الـ controller بيظبط الـ busy وينفذ النقل.<br>(5) الـ controller بيمسح الـ busy والـ error والـ command-ready لما النقل يخلص.",
@@ -2694,8 +2704,8 @@ AR.os = {
       "ساعات بيبقى أكفأ إن الـ controller <b>يبلّغ الـ CPU</b> لما الجهاز يبقى جاهز. الـ Interrupts بتخلي الجهاز يبلّغ الـ CPU بأي event.",
       "الـ CPU فيه سلك، اسمه <b>Interrupt Request Line (IRL)</b>، بيحس بيه <b>بعد تنفيذ كل instruction</b>. لما controller يبعت signal عليه، الـ CPU بيعمل <b>state save</b> وينط للـ <b>interrupt-handler routine</b> عند address ثابت.",
       "الـ interrupt handler بيحدد السبب، يعمل الـ processing المطلوب، يعمل <b>state restore</b>، وينفذ return-from-interrupt instruction عشان يرجّع الـ CPU لحالته اللي كان فيها.",
-      "الـ <b><bdi dir=\"ltr\">Interrupt-driven&nbsp;I/O&nbsp;cycle</bdi></b> بيمشي كده:<br>(1) الـ device driver بيبدأ الـ <bdi dir=\"ltr\">I/O</bdi>.<br>(2) الـ <bdi dir=\"ltr\">I/O&nbsp;controller</bdi> بيبدأ الـ <bdi dir=\"ltr\">I/O</bdi>.<br>(3) الـ input جاهز، الـ output خلص أو حصل error: الـ controller بيطلّع interrupt signal.<br>(4) الـ CPU، وهو بيتشيك بين الـ instructions، بيستلم الـ interrupt وينقل التحكم للـ handler.<br>(5) الـ handler بيعالج الداتا ويرجع من الـ interrupt.<br>(6) الـ CPU بيكمّل الـ task اللي اتقاطعت.<br>(7) بيلف تاني والـ CPU شغال.",
-      "<b>الـ Intel Pentium event-vector table</b>:<pre>0 divide error\n1 debug exception\n2 null interrupt\n3 breakpoint\n4 INTO-detected overflow\n5 bound range exception\n6 invalid opcode\n7 device not available\n8 double fault\n9 coprocessor segment overrun\n10 invalid task state segment\n11 segment not present\n12 stack fault\n13 general protection\n14 <b>page fault</b>\n15 reserved\n16 floating-point error\n17 alignment check\n18 machine check\n19–31 reserved\n<b>32–255 maskable interrupts</b></pre>"
+      "الـ <b><bdi dir=\"ltr\">Interrupt-driven&nbsp;I/O&nbsp;cycle</bdi></b> بيمشي كده:<br>(1) الـ device driver بيبدأ الـ <bdi dir=\"ltr\">I/O</bdi>.<br>(2) الـ <bdi dir=\"ltr\">I/O&nbsp;controller</bdi> بيبدأ الـ <bdi dir=\"ltr\">I/O</bdi>.<br>(3) الـ input جاهز، الـ output خلص أو حصل error: الـ controller بيطلّع interrupt signal.<br>(4) الـ CPU، وهو بيتشيك بين الـ instructions، بيستلم الـ interrupt وينقل التحكم للـ handler.<br>(5) الـ handler بيعالج الداتا ويرجع من الـ interrupt.<br>(6) الـ CPU بيكمّل الـ task اللي اتقاطعت.<br>(7) نرجع لخطوة 1: الـ device driver يبدأ الـ <bdi dir=\"ltr\">I/O</bdi> اللي بعده.<br>وفيه loop متقطّع ناحية الـ CPU معناه إن <b>الـ CPU وهو شغال بيتشيك على الـ interrupts بين كل instruction والتانية</b>.<br><b>للامتحان (سؤال المراجعة 2)</b>: لازم تعرف <b>ترسمها</b> عمودين، <b>CPU</b> | <b><bdi dir=\"ltr\">I/O&nbsp;controller</bdi></b>، بالـ 7 أسهم مترقمين (الرسمة موجودة في الـ Q&A بتاع المحاضرة دي).",
+      "<b>الـ Intel Pentium event-vector table</b>:<pre>0 divide error\n1 debug exception\n2 null interrupt\n3 breakpoint\n4 INTO-detected overflow\n5 bound range exception\n6 invalid opcode\n7 device not available\n8 double fault\n9 coprocessor segment overrun (reserved)\n10 invalid task state segment\n11 segment not present\n12 stack fault\n13 general protection\n14 <b>page fault</b>\n15 reserved\n16 floating-point error\n17 alignment check\n18 machine check\n19–31 reserved\n<b>32–255 maskable interrupts</b></pre>"
      ],
      "figH": {
       "os-io-irq-cycle": "الـ interrupt-driven I/O cycle خطوة بخطوة",
@@ -2707,7 +2717,8 @@ AR.os = {
      "pts": [
       "الـ DMA بيتجنب الـ <b><bdi dir=\"ltr\">programmed&nbsp;I/O</bdi></b> (byte واحد في المرة) في نقل الداتا الكبيرة. محتاج <b>DMA controller</b> و<b>بيعدّي على الـ CPU (bypass)</b> عشان ينقل الداتا مباشرة بين الـ <bdi dir=\"ltr\">I/O&nbsp;device</bdi> والـ memory.",
       "الـ OS بيكتب <b>DMA command block</b> في الـ memory:<br>(1) الـ source والـ destination addresses.<br>(2) الـ read أو write mode.<br>(3) عدد الـ bytes.<br>(4) بيكتب مكان الـ command block للـ DMA controller.<br>(5) الـ <b>bus mastering</b>: الـ DMA controller بياخد الـ bus من الـ CPU (<b>cycle stealing</b>، بس برضه أكفأ بكتير).<br>(6) لما يخلص، بيعمل <b>interrupt</b> عشان يقول إنه خلص.",
-      "<b>مميزات الـ DMA</b>: الـ CPU بيفضى من النقل byte byte ويقدر يعمل شغل تاني؛ <b>interrupt واحد بس لكل block</b> بدل لكل byte؛ الأجهزة السريعة بتنقل بسرعة قريبة من سرعة الـ memory؛ و interrupts وcontext switches أقل بتحسّن الـ performance عمومًا."
+      "<b>مميزات الـ DMA</b>: الـ CPU بيفضى من النقل byte byte ويقدر يعمل شغل تاني؛ <b>interrupt واحد بس لكل block</b> بدل لكل byte؛ الأجهزة السريعة بتنقل بسرعة قريبة من سرعة الـ memory؛ و interrupts وcontext switches أقل بتحسّن الـ performance عمومًا.",
+      "شكل رسمة الـ 6 steps: الـ <b>CPU</b> (ومعاه الـ <b>cache</b>) والـ <b>memory</b> (وفيها الـ <b>buffer عند X</b>) على الـ <b>CPU memory bus</b>، والـ <b>DMA / bus / interrupt controller</b> بيوصّل الـ CPU memory bus بالـ <b>PCI bus</b>، والـ <b>IDE disk controller</b> والـ disks بتوعه متعلّقين على الـ PCI bus. الخطوات 1 و2 عند الـ CPU (الـ device driver)، و3 و4 عند الـ disk controller، و5 و6 عند الـ DMA controller."
      ],
      "figH": {
       "os-io-dma-six": "الـ DMA transfer في 6 خطوات: الـ C بتقل لحد 0، وبعدين interrupt واحد"
@@ -2717,7 +2728,7 @@ AR.os = {
      "h": "الـ <bdi dir=\"ltr\">Application&nbsp;I/O&nbsp;interface</bdi>؛ الـ block والـ character devices",
      "pts": [
       "الـ <bdi dir=\"ltr\">I/O&nbsp;system&nbsp;calls</bdi> بتجمّع تصرفات الأجهزة في classes عامة. <b>الـ device-driver layer بيخبي الفروق بين الـ <bdi dir=\"ltr\">I/O&nbsp;controllers</bdi> عن الـ kernel</b>؛ والأجهزة الجديدة اللي بتستخدم protocols متنفذة أصلًا مش محتاجة شغل زيادة. وكل OS ليه الـ <bdi dir=\"ltr\">I/O&nbsp;subsystem&nbsp;structures</bdi> والـ driver frameworks بتوعه.",
-      "هيكل الـ <bdi dir=\"ltr\">kernel&nbsp;I/O</bdi> بيمشي من فوق لتحت:<span class=\"ltr\">kernel → kernel I/O subsystem → device drivers → device controllers → devices</span>والـ device drivers فيها drivers للـ SCSI والـ keyboard والـ mouse والـ PCI bus والـ floppy والـ ATAPI.",
+      "هيكل الـ <bdi dir=\"ltr\">kernel&nbsp;I/O</bdi> بيمشي من فوق لتحت:<span class=\"ltr\">kernel → kernel I/O subsystem → device drivers → device controllers → devices</span>والـ device drivers فيها drivers للـ SCSI والـ keyboard والـ mouse والـ PCI bus والـ floppy والـ ATAPI.<br>الجزء الـ <b>software</b> هو الـ kernel والـ <bdi dir=\"ltr\">kernel&nbsp;I/O</bdi> subsystem والـ <b>device drivers</b>، والجزء الـ <b>hardware</b> هو الـ <b>device controllers</b> والأجهزة نفسها (SCSI devices والـ keyboard والـ mouse والـ PCI bus والـ floppy-disk drives والـ ATAPI devices زي الـ disks والـ tapes والـ drives). والخط بين الـ drivers والـ controllers هو <b>الحد بين الـ software والـ hardware</b>.",
       "الأجهزة بتختلف في أبعاد كتير: <b>الـ character-stream أو الـ block</b>؛ و<b>الـ sequential أو الـ random-access</b>؛ و<b>الـ synchronous أو الـ asynchronous</b>؛ و<b>الـ sharable أو الـ dedicated</b>؛ و<b>سرعة التشغيل</b>؛ و<b>الـ read-write أو الـ read-only أو الـ write-only</b>.",
       "الـ <b>Block devices</b> زي الـ disk drives: الـ commands هي read و write و seek؛ والوصول بيبقى <bdi dir=\"ltr\">raw&nbsp;I/O</bdi> أو <bdi dir=\"ltr\">direct&nbsp;I/O</bdi> أو file-system access؛ والـ memory-mapped file access ممكن (الـ file بيتعمله mapping على الـ virtual memory والـ clusters بتيجي عن طريق الـ demand paging)؛ والـ DMA.",
       "الـ <b>Character devices</b> زي الـ keyboards والـ mice والـ serial ports: الـ commands هي <code>get()</code> و<code>put()</code>؛ وفيه libraries فوقيهم بتسمح بالـ line editing."
@@ -2732,7 +2743,8 @@ AR.os = {
      "pts": [
       "الـ <bdi dir=\"ltr\">I/O</bdi> عامل كبير في performance السيستم: بيطلب من الـ CPU ينفذ كود الـ device-driver، وبيعمل <b>context switches بسبب الـ interrupts</b>، وبيعمل <b>نسخ للداتا (data copying)</b>.",
       "<b>الـ overheads بتاعة خدمة الـ interrupt</b>: لما interrupt يحصل، الـ process الشغالة بتتقاطع و<b>الـ state بتاعتها بتتحفظ في الـ PCB بتاعها</b>؛ وبعدين الـ interrupt service routine بتشتغل عشان تتعامل مع الـ interrupt؛ ولما تخلص، <b>الـ state بتاعة الـ process بترجع</b> وبتكمّل. فالـ overheads فيها تكلفة <b>حفظ واسترجاع الـ process state</b> (وكمان تنفيذ الـ ISR والـ context switches اللي فيها).",
-      "<b>إزاي نحسّن الـ performance</b>: قلل عدد الـ context switches؛ قلل نسخ الداتا؛ قلل الـ interrupts باستخدام transfers كبيرة وsmart controllers وpolling؛ استخدم DMA؛ استخدم hardware devices أذكى؛ ووازن بين performance الـ CPU والـ memory والـ bus والـ <bdi dir=\"ltr\">I/O</bdi> عشان أعلى throughput."
+      "<b>إزاي نحسّن الـ performance</b>: قلل عدد الـ context switches؛ قلل نسخ الداتا؛ قلل الـ interrupts باستخدام transfers كبيرة وsmart controllers وpolling؛ استخدم DMA؛ استخدم hardware devices أذكى؛ ووازن بين performance الـ CPU والـ memory والـ bus والـ <bdi dir=\"ltr\">I/O</bdi> عشان أعلى throughput.",
+      "<b>أسئلة المراجعة بتاعة الدكاترة للشابتر ده</b> (سلايد 18): (1) مميزات الـ <b>DMA</b>، (2) <b>ارسم</b> الـ <bdi dir=\"ltr\">interrupt-driven I/O cycle</bdi>، (3) الـ <b>6 steps</b> بتوع الـ DMA transfer، (4) الـ <b>overheads بتاعة خدمة الـ interrupt</b>، (5) إزاي <b>نحسّن الـ performance</b>. الـ DMA جه في 4 امتحانات final: الـ 6 steps في 2023/24 و2025/26، والمميزات في 2021/22 و2024/25، والـ interrupt overheads في 2022/23."
      ],
      "figH": {
       "os-io-isr-cost": "الـ overheads بتاعة خدمة الـ interrupt، وليه الـ interrupts الأقل أحسن"
@@ -4426,3 +4438,133 @@ AR.os.lectures["8"].extra = (AR.os.lectures["8"].extra || []).concat([
   "الـ polling ينفع مع أي جهاز؛ بس بيبقى تضييع مع الأجهزة البطيئة."
  ]
 ]);
+
+// Essay drill (papers/os.js, last exam): Arabic, item by item.
+AR.os.exams.push({
+ "sections": [
+  {
+   "items": [
+    {
+     "why": "سؤال المراجعة 1 في Topic 7 (سلايد 3). 7 attributes، واكتب معنى قصير لكل واحد.",
+     "ans": "<b>Name</b>: المعلومة الوحيدة اللي متخزنة بشكل يقراه البني آدم.<br><b>Identifier</b>: tag (رقم) unique بيميّز الـ file جوه الـ file system.<br><b>Type</b>: محتاجينه في الأنظمة اللي بتدعم أنواع مختلفة.<br><b>Location</b>: pointer لمكان الـ file على الجهاز.<br><b>Size</b>: حجم الـ file الحالي.<br><b>Protection</b>: بيحدد مين يقرا ومين يكتب ومين ينفّذ.<br><b>Time, date and user identification</b>: داتا للـ protection والـ security ومتابعة الاستخدام.<br>والمعلومات دي متخزنة في الـ <b>directory structure</b> اللي على الـ disk."
+    },
+    {
+     "why": "سؤال المراجعة 2 في Topic 7 (سلايد 5 و6). الـ open والـ close هما اللي لازم تشرحهم.",
+     "ans": "الـ file عبارة عن abstract data type وليه الـ operations دي:<br>• <b>Create</b><br>• <b>Write</b>: عند مكان الـ <b>write pointer</b><br>• <b>Read</b>: عند مكان الـ <b>read pointer</b><br>• <b>Reposition within the file</b>: الـ <b>seek</b><br>• <b>Delete</b><br>• <b>Truncate</b><br>• <b>Open(Fi)</b>: يدوّر في الـ directory structure اللي على الـ disk على الـ entry بتاعة Fi وينقل محتواها للـ memory<br>• <b>Close(Fi)</b>: ينقل محتوى الـ entry بتاعة Fi من الـ memory ويرجّعه للـ directory structure على الـ disk<br>وعشان يدير الـ open files، الـ OS بيحتفظ بالـ <b>open-file table</b>، والـ <b>file pointer</b> لكل process، والـ <b>file-open count</b>، والـ <b>access rights</b>."
+    },
+    {
+     "why": "سؤال المراجعة 3 في Topic 7. <b>مفيش سلايد شارحه</b>: الإجابة دي من الكتاب (Silberschatz)، ومتراجعة على ملخص الطلبة \"OS (to final)\". لو جه، اكتب الفكرة والـ shared/exclusive وإن الباقي بيستنى.",
+     "ans": "الـ Open-file locking بيخلّي الـ process تعمل <b>lock على file مفتوح (أو جزء منه)</b> عشان processes تانية ماتدخلش عليه في نفس الوقت، وده بيمنع إن الداتا تبوظ لو برنامجين كتبوا في نفس المكان.<br>• <b>Shared lock</b>: كذا process ممكن ياخدوه مع بعض (زي الـ reader lock).<br>• <b>Exclusive lock</b>: process واحدة بس تمسكه (زي الـ writer lock).<br>• طول ما الـ lock ممسوك، الـ processes التانية <b>تستنى لحد ما يتفك</b>.<br>• <b>Mandatory</b>: الـ OS بيفرض الـ lock على كل access (الـ Windows).<br>• <b>Advisory</b>: الـ processes هي اللي تتشيك بنفسها والـ OS مش بيمنعها (الـ UNIX)."
+    },
+    {
+     "why": "سؤال المراجعة 4 في Topic 7 (سلايد 9 لـ 11). ارسم جدول الـ cp، دي درجات سهلة.",
+     "ans": "الـ <b>Sequential access</b> (موديل الـ tape: البداية، المكان الحالي، النهاية؛ الـ read أو الـ write بيمشي لقدام والـ rewind بيرجع):<br>• read next و write next و reset<br>• مفيش read بعد آخر write (rewrite)<br>الـ <b>Direct access</b>: الـ file عبارة عن logical records طولها ثابت:<br>• read n و write n و position to n و read next و write next و rewrite n<br>• الـ n هو الـ <b>relative block number</b> (بيخلّي الـ OS يقرر يحط الـ file فين)<br>ومحاكاة الـ sequential على direct-access file بالـ cp (الـ current position) زي الجدول."
+    },
+    {
+     "why": "سؤال المراجعة 5 في Topic 7 (سلايد 14 لـ 16). الجدول بالـ naming والـ grouping والـ search هو اللي بيجيب الدرجة.",
+     "ans": "<table><tr><th></th><th>Single-level</th><th>Two-level</th></tr><tr><td>الشكل</td><td>directory واحد لـ <b>كل الـ users</b></td><td><b>directory منفصل لكل user</b> (الـ UFD تحت الـ MFD)</td></tr><tr><td>الأسامي</td><td><b>Naming problem</b>: كل الـ files لازم أساميها unique</td><td>users مختلفين ينفع يبقى عندهم <b>نفس الاسم</b>؛ والـ file بيتسمّى بـ <b>path name</b></td></tr><tr><td>الـ Grouping</td><td><b>Grouping problem</b>: مفيش تجميع منطقي</td><td><b>مفيش grouping</b> برضه</td></tr><tr><td>الـ Search</td><td>بيبطأ لما الـ directory يكبر</td><td><b>Search efficient</b></td></tr></table>والخطوة اللي بعدها: الـ <b>tree-structured</b> بيضيف الـ grouping والـ current directory والـ paths."
+    },
+    {
+     "why": "جه في 4 امتحانات final: 2021/22 و2022/23 و2023/24 (الـ indexed بالتفصيل) و2024/25 (الـ linked والـ indexed)، وكمان أسئلة المراجعة 6 و7. ارسم رسمة صغيرة لكل method لو الوقت يسمح.",
+     "ans": "الـ allocation method هي إزاي الـ disk blocks بتتوزع على الـ files.<br><b>1. Contiguous</b>: كل file واخد blocks ورا بعض.<br>• أحسن performance في أغلب الحالات.<br>• بسيط: محتاجين بس <b>الـ start والـ length</b> (زي mail: يبدأ 19 وطوله 6).<br>• المشاكل: نلاقي مكان، لازم نعرف الحجم مقدمًا، <b>external fragmentation</b>، ومحتاجين compaction (off-line أو on-line).<br><b>2. Linked</b>: كل file عبارة عن linked list من blocks متفرقة.<br>• كل block فيه pointer للي بعده، والـ file بيخلص عند null pointer، ولما نحتاج block جديد بننادي الـ free-space management.<br>• المميزات: مفيش external fragmentation ولا compaction، ومش لازم نعلن الحجم.<br>• العيوب: الـ reliability (pointer يضيع أو يبوظ)، والوصول لـ block محتاج I/Os وseeks كتير، والـ pointers واخدة مساحة.<br>• الـ <b>FAT</b>: نفس الفكرة بس الـ links في table في أول الـ volume (test: 217 → 618 → 339).<br><b>3. Indexed</b>: كل file ليه <b>index block</b> فيه pointers لكل الـ data blocks (jeep → index block 19).<br>• <b>random access</b>، ومن غير external fragmentation، بس فيه <b>overhead الـ index block</b>.<br>• 256 KB و block = 512 byte → index block واحد. ولو الطول مش محدود → <b>linked scheme</b> نربط blocks الـ index ببعض."
+    },
+    {
+     "why": "Final 2025/2026 سؤال 2-b. Topic 7 سلايد 28 لـ 33. جدول فيه الفكرة والـ directory entry والـ access والـ fragmentation والـ overhead.",
+     "ans": "<table><tr><th></th><th dir=\"ltr\">Linked allocation</th><th dir=\"ltr\">Indexed allocation</th></tr><tr><td>الفكرة</td><td>كل file عبارة عن linked list من disk blocks؛ كل block فيه pointer للي بعده؛ والـ file بيخلص عند null pointer</td><td>كل file ليه index block خاص بيه فيه pointers لكل الـ data blocks بتاعته</td></tr><tr><td>الـ Directory فيه</td><td>الـ start (والـ end) block</td><td>عنوان الـ index block</td></tr><tr><td>الـ Access</td><td>Sequential بس؛ الوصول لـ block محتاج I/Os وseeks كتير</td><td>Random (direct) access عن طريق الـ index</td></tr><tr><td>الـ Fragmentation</td><td>مفيش external fragmentation، مفيش compaction</td><td>مفيش external fragmentation</td></tr><tr><td>الحجم وقت الإنشاء</td><td>مش مطلوب</td><td>مش مطلوب</td></tr><tr><td>الـ Overhead / المشاكل</td><td>مساحة للـ pointers في كل block؛ الـ reliability (pointer يضيع أو يبوظ)</td><td>الـ overhead بتاع الـ index block؛ الـ files الكبيرة محتاجة linked index blocks</td></tr><tr><td dir=\"ltr\">Variant</td><td>الـ FAT بيحط الـ links في table</td><td>Linked scheme من الـ index blocks للحجم اللي مش محدود</td></tr></table>"
+    },
+    {
+     "why": "Topic 7 سلايد 30. خلي بالك: الـ \"−1\" المكتوبة تحت الـ FAT في السلايد جزء من اسم الصف \"no. of disk blocks − 1\"، والـ entry بتاعة 339 فاضية في السلايد.",
+     "ans": "الـ FAT نوع من الـ <b>linked allocation</b>: بدل ما الـ pointer يبقى جوه كل data block، الـ links بتتحط في <b>table في أول الـ volume</b>، فيه <b>entry لكل disk block</b> (من 0 لـ عدد الـ blocks − 1).<br>مثال السلايد: الـ directory entry اسمه <b>test</b> وفيه <b>start block 217</b>، والسلسلة 217 → 618 → 339، والـ 339 آخر block (الـ entry بتاعته علامة نهاية الـ file؛ فاضية في السلايد وبنكتبها −1).<br>عشان توصل لأي block بتمشي في الـ FAT بدل ما تقرا كل الـ data blocks اللي قبله."
+    },
+    {
+     "why": "Topic 7 سلايد 20 لـ 23.",
+     "ans": "الـ <b>Sharing</b> في الأنظمة اللي عليها كذا user مطلوب، وبيتعمل عن طريق <b>protection scheme</b>، وفي الأنظمة الـ distributed الـ files بتتشارك على الشبكة (<b>NFS</b>). الـ <b>User IDs</b> بتميّز الـ users، والـ <b>group IDs</b> بتدّي صلاحيات لمجموعة، وكل file ليه <b>owner</b> و<b>group</b>.<br>الـ <b>Protection</b>: صاحب الـ file يتحكم <b>مين يعمل إيه</b>. أنواع الـ access: <b>read و write و execute و append و delete و list</b>.<br>في الـ <b>UNIX</b>: الـ RWX لـ 3 classes: owner = 7 (111)، group = 6 (110)، public = 1 (001) → <code>chmod 761 game</code>. والـ Windows بيستخدم <b>access-control lists</b> فيها Allow / Deny لكل user أو group."
+    },
+    {
+     "why": "Topic 7 سلايد 12 لـ 14 و25.",
+     "ans": "الـ <b>directory</b> مجموعة nodes فيها معلومات عن كل الـ files، و<b>الـ directory structure والـ files الاتنين على الـ disk</b>.<br><b>الـ Operations</b>: search و create و delete و list و rename و traverse للـ file system.<br><b>أهداف التنظيم</b>: الـ <b>Efficiency</b> (نلاقي الـ file بسرعة)، والـ <b>Naming</b> (اتنين users ينفع يستخدموا نفس الاسم، ونفس الـ file ممكن يبقى ليه كذا اسم)، والـ <b>Grouping</b> (تجميع منطقي زي كل برامج الـ Java أو كل الـ games).<br><b>التنفيذ</b>: الـ <b>Linear list</b> (سهل في البرمجة بس بطيء عشان الـ linear search، وممكن نرتبها بـ linked list أو B+ tree)، أو الـ <b>Hash table</b> (بيقلل وقت الـ search، بس فيه <b>collisions</b>، وكويس بس لو الـ entries حجمها ثابت أو نستخدم chained overflow)."
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "why": "جه في Final 2021/22 وFinal 2024/25؛ وسؤال المراجعة 1 في Topic 8 (سلايد 11).",
+     "ans": "• بيستخدم مع الـ <bdi dir=\"ltr\">I/O&nbsp;devices</bdi> السريعة اللي بتنقل بسرعة قريبة من سرعة الـ memory.<br>• بيتجنب الـ <bdi dir=\"ltr\">programmed&nbsp;I/O</bdi> (byte واحد في المرة) في نقل الداتا الكبيرة: الـ controller بينقل <b>blocks</b> مباشرة بين الجهاز والـ main memory <b>من غير تدخل الـ CPU</b> (bypasses the CPU).<br>• <b>فيه interrupt واحد بس لكل block</b> بدل واحد لكل byte، فـ interrupts وcontext switches أقل.<br>• الـ CPU بيبقى فاضي يعمل شغل تاني وقت النقل. الـ cycle stealing ليه تمن بسيط، بس برضه أكفأ بكتير."
+    },
+    {
+     "why": "جه في Final 2023/24 وFinal 2025/26؛ وسؤال المراجعة 3 في Topic 8 (سلايد 12). احفظ الـ 6 steps بالنص، بالـ X والـ C.",
+     "ans": "(1) الـ Device driver بيتقاله ينقل داتا الـ disk لـ buffer عند address X.<br>(2) الـ Device driver بيقول للـ disk controller ينقل C bytes من الـ disk للـ buffer عند address X.<br>(3) الـ Disk controller بيبدأ الـ DMA transfer.<br>(4) الـ Disk controller بيبعت كل byte للـ DMA controller.<br>(5) الـ DMA controller بينقل الـ bytes للـ buffer X، وبيزوّد الـ memory address ويقلل C لحد ما <bdi dir=\"ltr\">C&nbsp;=&nbsp;0</bdi>.<br>(6) لما <bdi dir=\"ltr\">C&nbsp;=&nbsp;0</bdi>، الـ DMA بيعمل interrupt للـ CPU عشان يقول إن النقل خلص."
+    },
+    {
+     "why": "سؤال المراجعة 2 في Topic 8 (سلايد 9). ملخص الطلبة سايب الإجابة دي فاضية، فاتمرّن ترسمها هنا.",
+     "ans": "ارسمها عمودين: الـ <b>CPU</b> على الشمال والـ <b><bdi dir=\"ltr\">I/O&nbsp;controller</bdi></b> على اليمين، وبـ 7 أسهم مترقمين: (1) الـ device driver يبدأ الـ I/O → (2) الـ controller يبدأ الـ I/O → (3) الـ input جاهز أو الـ output خلص أو error: الـ controller يطلّع interrupt signal → (4) الـ CPU (اللي بيتشيك على الـ interrupts بين الـ instructions) يستلمه وينقل التحكم للـ handler → (5) الـ handler يعالج الداتا ويرجع من الـ interrupt → (6) الـ CPU يكمّل الـ task اللي اتقاطعت → (7) نرجع لـ 1."
+    },
+    {
+     "why": "جه في Final 2022/23؛ وسؤال المراجعة 4 في Topic 8 (سلايد 16).",
+     "ans": "لما interrupt يحصل، الـ process الشغالة بتتقاطع و<b>الـ state بتاعتها بتتحفظ في الـ PCB بتاعها</b>. وبعدين الـ <b>interrupt service routine</b> بتشتغل عشان تتعامل مع الـ interrupt. لما تخلص، <b>الـ state بتاعة الـ process بترجع</b> والـ process بتكمّل. فالـ overheads هي تكلفة <b>حفظ واسترجاع الـ process state</b> (context switches) وكمان تنفيذ الـ handler (ونسخ الداتا)."
+    },
+    {
+     "why": "سؤال المراجعة 5 في Topic 8 (سلايد 17)، وكمان في لستة شروق \"Performance\". 6 نقط بترتيب السلايد.",
+     "ans": "الـ I/O عامل كبير في الـ performance: بيشغّل الـ CPU في كود الـ drivers، وبيعمل <b>context switches بسبب الـ interrupts</b>، وبيعمل <b>data copying</b>. وعشان نحسّن:<br>• <b>نقلل الـ context switches</b><br>• <b>نقلل الـ data copying</b><br>• <b>نقلل الـ interrupts</b> بـ transfers كبيرة وsmart controllers وpolling<br>• <b>نستخدم DMA</b><br>• <b>نستخدم hardware أذكى</b><br>• <b>نوازن</b> بين الـ CPU والـ memory والـ bus والـ I/O عشان أعلى throughput"
+    },
+    {
+     "why": "Topic 8 سلايد 7 و8.",
+     "ans": "الـ <b>Polling</b> لكل byte:<br>1. الـ host يقرا الـ <b>busy bit</b> لحد ما يبقى 0.<br>2. يظبط الـ read أو الـ write bit، ولو write ينسخ الداتا في الـ data-out.<br>3. يظبط الـ <b>command-ready</b>.<br>4. الـ controller يظبط الـ busy وينفّذ.<br>5. الـ controller يمسح الـ busy والـ error والـ command-ready لما يخلص.<br>الخطوة 1 <b>busy-wait</b>: معقولة لو الجهاز سريع، بس <b>مش efficient لو الجهاز بطيء</b>.<br>الـ <b>Interrupts</b>: أحسن إن الـ controller <b>يبلّغ الـ CPU</b> لما الجهاز يجهز؛ الـ CPU بيبص على الـ interrupt-request line بعد كل instruction، ولو اتشغل يعمل save للـ state ويروح للـ handler."
+    },
+    {
+     "why": "Topic 8 سلايد 11. ماتخلطش اللستة دي (الـ command block) بالـ 6 steps بتوع الـ transfer (سلايد 12).",
+     "ans": "الـ DMA بيستخدم عشان <b>نتجنب الـ programmed I/O</b> (byte ورا byte) لما الداتا كبيرة. محتاج <b>DMA controller</b> و<b>بيعدّي من غير الـ CPU</b> وينقل الداتا مباشرة بين الجهاز والـ memory.<br>الـ OS بيكتب <b>DMA command block</b> في الـ memory: (1) الـ source والـ destination، (2) read أو write، (3) عدد الـ bytes، (4) يكتب مكان الـ command block للـ DMA controller، (5) <b>bus mastering</b>: الـ DMA controller ياخد الـ bus من الـ CPU (<b>cycle stealing</b> بس لسه أكفأ بكتير)، (6) لما يخلص يعمل <b>interrupt</b>."
+    },
+    {
+     "why": "Topic 8 سلايد 2 لـ 5.",
+     "ans": "الأجهزة بتتعامل مع الكمبيوتر بـ signals: الـ <b>port</b> نقطة توصيل الجهاز، والـ <b>bus</b> وصول مشترك (PCI وPCIe، والـ <b>expansion bus</b> للأجهزة البطيئة)، والـ <b>controller (host adapter)</b> الإلكترونيات اللي بتشغّل الـ port أو الـ bus أو الجهاز.<br>الـ <b>Device registers</b>: الـ <b>data-in</b> والـ <b>data-out</b> والـ <b>status</b> والـ <b>control</b> (1 لـ 4 bytes أو FIFO buffer).<br>الأجهزة ليها <b>addresses</b> بتتستخدم بـ <b>direct I/O instructions</b> أو بـ <b>memory-mapped I/O</b> (الـ registers متحطوطة في الـ address space بتاع الـ processor، زي الـ graphics)."
+    },
+    {
+     "why": "Topic 8 سلايد 13 و15.",
+     "ans": "الـ <b>Block devices</b> زي الـ disks: الأوامر read وwrite وseek، والـ access يا raw يا direct يا عن طريق الـ file system، وممكن memory-mapped، وبتستخدم DMA. الـ <b>Character devices</b> زي الـ keyboard والـ mouse والـ serial ports: الأوامر get() وput()، وفوقيها libraries بتسمح بالـ line editing.<br><b>الخصائص</b>: character-stream أو block، sequential أو random-access، synchronous أو asynchronous، sharable أو dedicated، السرعة، read-write أو read-only أو write-only."
+    },
+    {
+     "why": "Topic 8 سلايد 14.",
+     "ans": "الـ system calls بتاعة الـ I/O بتجمع سلوك الأجهزة في classes عامة، و<b>طبقة الـ device drivers بتخبي الفروق بين الـ controllers عن الـ kernel</b>. الترتيب: kernel → kernel I/O subsystem → device drivers (SCSI وkeyboard وmouse وPCI وfloppy وATAPI) [ده الـ software] → device controllers → الأجهزة [ده الـ hardware]."
+    }
+   ]
+  },
+  {
+   "items": [
+    {
+     "why": "Topic 2، الـ process termination. موجود في لستة شروق.",
+     "ans": "<table><tr><th></th><th>Zombie</th><th>Orphan</th></tr><tr><td>اللي حصل</td><td>الـ <b>child خلص</b>، بس <b>مفيش parent مستنيه</b>: الـ parent لسه ماعملش <code>wait()</code></td><td>الـ <b>parent خلص من غير ما يعمل</b> <code>wait()</code>، فالـ child فضل من غير parent</td></tr><tr><td>لسه شغال؟</td><td>لأ: خلص، والـ status بتاعه بس محفوظ لحد ما الـ parent ياخده</td><td>أيوه، ممكن يكون لسه شغال</td></tr></table>وبعض الـ OSs مش بتسمح للـ child يفضل بعد الـ parent (<b>cascading termination</b>)."
+    },
+    {
+     "why": "جه في Final 2021/22 وFinal 2024/25. وده \"Process cycle\" اللي في لستة شروق؛ ولو قصده الـ CPU–I/O burst cycle يبقى Topic 3 سلايد 2.",
+     "ans": "<pre>        admitted            interrupt            exit\n  new ─────────► ready ◄──────────── running ─────────► terminated\n                   ▲   ───────────────►  │\n                   │   scheduler dispatch│\n   I/O or event    │                     │ I/O or event wait\n   completion      └────── waiting ◄─────┘</pre>• الـ <b>new</b>: الـ process بتتعمل.<br>• الـ <b>ready</b>: مستنية تاخد processor.<br>• الـ <b>running</b>: الـ instructions بتتنفذ.<br>• الـ <b>waiting</b>: مستنية event (إن الـ <bdi dir=\"ltr\">I/O</bdi> يخلص، أو signal).<br>• الـ <b>terminated</b>: خلصت تنفيذ."
+    },
+    {
+     "why": "جه في Final 2022/23 (وكمان 2021/22 و2024/25). موجود في لستة شروق.",
+     "ans": "<b>الشروط</b>: الـ mutual exclusion والـ hold and wait والـ no preemption والـ circular wait (الأربعة مع بعض في نفس الوقت).<br><b>الـ Prevention</b> (امنع شرط واحد):<br>• الـ Mutual exclusion: مش مطلوب للـ resources اللي ينفع تتشارك (read-only files)، بس لازم يتحقق للـ resources اللي ماينفعش تتشارك.<br>• الـ Hold and wait: اطلب كل الـ resources قبل التنفيذ، أو اطلب بس وإنت مش ماسك حاجة (utilization واطي، starvation).<br>• الـ No preemption: الـ process اللي مش قادرة تاخد resource طلبته بتسيب كل الـ resources اللي ماسكاها.<br>• الـ Circular wait: ترتيب كامل (total ordering) للـ resource types؛ والطلب بترتيب تصاعدي."
+    },
+    {
+     "why": "جه في Final 2022/23 و2025/26 (التعريف) وFinal 2023/24 (الأهداف). موجود في لستة شروق.",
+     "ans": "الـ operating system هو برنامج بيقف <b>وسيط بين الـ user بتاع الكمبيوتر والـ hardware</b>. مفيش تعريف واحد متفق عليه، بس:<br>• <b>الـ OS هو resource allocator</b>: بيدير كل الـ resources وبيحكم بين الطلبات المتعارضة عشان الاستخدام يبقى efficient وعادل.<br>• <b>الـ OS هو control program</b>: بيتحكم في تنفيذ البرامج عشان يمنع الأخطاء والاستخدام الغلط للكمبيوتر.<br>• \"كل حاجة الـ vendor بيبعتهالك لما تطلب operating system\" تقريب كويس (بس بيختلف جدًا).<br>• \"البرنامج الوحيد اللي شغال طول الوقت على الكمبيوتر\" هو الـ <b>kernel</b>. وأي حاجة تانية يا system program (جاي مع الـ OS) يا application program.<br><br><b>الأهداف</b>: (1) <b>تشغيل برامج الـ user</b> وتسهيل حل مشاكل الـ user.<br>(2) إن الـ computer system يبقى <b>مريح (convenient)</b> في الاستخدام.<br>(3) استخدام الـ hardware بطريقة <b>efficient</b>."
+    },
+    {
+     "why": "Topic 4 سلايد 17 لـ 20، والمسألة دي جت في 2023/24 و2025/26. \"Allocation method\" في لستة شروق غالبًا قصدها الـ <b>file allocation</b> (الجزء A سؤال 6 و7)، وده بتاع الـ memory احتياطي.",
+     "ans": "الـ <b>Dynamic storage-allocation problem</b>: إزاي نلبّي طلب حجمه n من لستة holes فاضية؟<br>• <b>First-fit</b>: أول hole يكفي.<br>• <b>Best-fit</b>: أصغر hole يكفي (لازم ندوّر في اللستة كلها إلا لو مترتبة بالحجم)، وبيسيب أصغر باقي.<br>• <b>Worst-fit</b>: أكبر hole (ندوّر في اللستة كلها)، وبيسيب أكبر باقي.<br>الـ first-fit والـ best-fit أحسن من الـ worst-fit في السرعة والاستغلال. وفي مثال السلايد الـ <b>best-fit</b> بس هو اللي حط الـ 4 processes."
+    },
+    {
+     "why": "جه في Midterm 2021/22. ده \"Scheduling criteria\" وغالبًا \"Optimisation\" اللي في لستة شروق (إيه نكبّره وإيه نصغّره). والـ SJF هو الـ optimal لأقل average waiting time.",
+     "ans": "الـ CPU utilization (max)، الـ throughput (max: الـ processes اللي بتخلص في وحدة الزمن)، الـ turnaround time (min: وقت تنفيذ الـ process)، الـ waiting time (min: الوقت في الـ ready queue)، الـ response time (min: الوقت من الـ request لأول response).<br><b>الـ Optimization criteria</b>: <b>أعلى</b> CPU utilization و<b>أعلى</b> throughput، و<b>أقل</b> turnaround و<b>أقل</b> waiting و<b>أقل</b> response time."
+    },
+    {
+     "why": "Topic 3 سلايد 3 لـ 6. \"CPU Scheduler\" في لستة شروق.",
+     "ans": "الـ <b>CPU scheduler</b> (الـ short-term) بيختار process من الـ <b>ready queue</b> ويدّيها CPU core.<br>القرار بيتاخد لما الـ process: (1) تروح من <b>running لـ waiting</b>، (2) من <b>running لـ ready</b>، (3) من <b>waiting لـ ready</b>، (4) <b>تخلص</b>. في 1 و4 مفيش اختيار (<b>non-preemptive</b>)، وفي 2 و3 فيه اختيار (<b>preemptive</b>، وممكن يعمل race conditions).<br>الـ <b>dispatcher</b> بيسلّم الـ CPU للـ process اللي اتختارت: context switch، والتحويل لـ user mode، والقفز للمكان الصح في البرنامج. والـ <b>dispatch latency</b> = وقت إيقاف process وتشغيل التانية."
+    },
+    {
+     "why": "جه في 2022/23 و2023/24 و2025/26 وMidterm 2021/22. موجود في لستة شروق.",
+     "ans": "الـ Short-term (CPU scheduler): بيختار الـ ready process الجاية للـ CPU؛ بيشتغل كل كام ms، فلازم يبقى سريع.<br>الـ Medium-term: بيعمل swap للـ processes من الـ memory للـ disk ويرجّعها تاني، عشان يقلل الـ degree of multiprogramming.<br>الـ Long-term (job scheduler): بيختار أنهي processes تدخل الـ ready queue؛ بيشتغل قليل (ثواني، دقايق)؛ وبيتحكم في الـ degree of multiprogramming."
+    }
+   ]
+  }
+ ]
+});

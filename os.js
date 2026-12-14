@@ -3081,8 +3081,9 @@ COURSES.os = {
       "Bring a page into memory <b>only when it is needed</b>: less I/O (no unnecessary I/O), less memory needed, faster response, more users. It is similar to a paging system with swapping.",
       "Page needed → reference it: an <b>invalid reference → abort</b>; <b>not in memory → bring it into memory</b>.",
       "<b>Lazy swapper</b>: never swaps a page into memory unless it will be needed. A swapper that deals with pages is a <b>pager</b>.",
-      "If the needed pages are already memory-resident, there is no difference from ordinary paging; otherwise the page must be detected and loaded without changing program behaviour or requiring code changes. This needs new MMU functionality.",
-      "<b>Valid–invalid bit</b> per page-table entry: <b>v</b> = in memory (memory resident), <b>i</b> = not in memory. Initially all entries are <b>i</b>. If the MMU finds <b>i</b> during translation, a <b>page fault</b> occurs."
+      "If the needed pages are already memory-resident, there is no difference from ordinary paging; otherwise the page must be detected and loaded without changing program behaviour or requiring code changes. This needs new MMU functionality.<br><b>Basic concept</b> (slide 7): with swapping, the <b>pager guesses</b> which pages will be used before the process is swapped out again, and brings <b>only those pages</b> into memory. How to determine that set of pages? That is what needs the new MMU functionality.",
+      "<b>Valid–invalid bit</b> per page-table entry: <b>v</b> = in memory (memory resident), <b>i</b> = not in memory. Initially all entries are <b>i</b>. If the MMU finds <b>i</b> during translation, a <b>page fault</b> occurs.",
+      "Slide example (page table when some pages are not in memory): logical pages <b>A–H</b> (0–7); only <b>A, C, F</b> are resident, in frames <b>4, 6, 9</b> (bit <b>v</b>); every other entry is <b>i</b>, and all eight pages live on the backing store (disk)."
      ],
      "fig": [
       "os-demand-paging"
@@ -3099,7 +3100,8 @@ COURSES.os = {
       "2) Find a <b>free frame</b>.",
       "3) Swap the page into the frame via a scheduled disk operation.",
       "4) Reset the tables to show the page is now in memory: <b>set the validation bit = v</b>.",
-      "5) <b>Restart the instruction</b> that caused the page fault."
+      "5) <b>Restart the instruction</b> that caused the page fault.",
+      "The slide's figure numbers the same handling in <b>6 steps</b>: (1) <b>reference</b> (load M); (2) <b>trap</b> to the OS (the entry is i); (3) the page is on the <b>backing store</b>; (4) <b>bring in</b> the missing page into a free frame; (5) <b>reset the page table</b>; (6) <b>restart the instruction</b>. If a question says \"draw / label the figure\", use these 6 labels."
      ],
      "fig": [
       "os-page-fault"
@@ -3133,7 +3135,7 @@ COURSES.os = {
     {
      "h": "Page replacement",
      "pts": [
-      "<b>No free frame?</b> Page replacement: find some page in memory that is not really in use and page it out. We want an algorithm with the <b>minimum number of page faults</b>. The same page may be brought in several times.",
+      "<b>No free frame?</b> All frames are in use by processes. The OS needs an <b>algorithm</b>: <b>terminate</b> the process? <b>swap out</b> a whole process? or <b>replace the page</b>? Page replacement: find some page in memory that is not really in use and page it out. We want an algorithm with the <b>minimum number of page faults</b>. The same page may be brought in several times.",
       "Basic page replacement: (1) find the location of the desired page on disk; (2) find a free frame: use it if there is one, otherwise use a page-replacement algorithm to select a <b>victim frame</b> and <b>write it to disk if dirty</b>; (3) bring the desired page into the freed frame and update the page and frame tables; (4) restart the instruction that caused the trap.",
       "Note there are now potentially <b>2 page transfers</b> per page fault (out + in).",
       "<b>Frame-allocation</b> algorithm decides how many frames each process gets and which frames to replace; <b>page-replacement</b> algorithm wants the lowest page-fault rate on both first access and re-access.",
@@ -3155,7 +3157,7 @@ COURSES.os = {
       "Reference string: <code>7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1</code>. The table shows <b>FIFO</b> (bold = page just loaded; F = fault).",
       "<b>FIFO</b>: replace the page that has been in memory the <b>longest</b> (track with a FIFO queue) → <b>15 faults</b>.",
       "<b>Optimal (OPT)</b>: replace the page that <b>will not be used for the longest period of time</b> → <b>9 faults</b> (the minimum possible). You can't read the future, so OPT is used to <b>measure</b> how well other algorithms perform.",
-      "<b>LRU (Least Recently Used)</b>: use the past: replace the page that <b>has not been used for the longest time</b> → <b>12 faults</b>: better than FIFO, worse than OPT; a generally good and frequently used algorithm.",
+      "<b>LRU (Least Recently Used)</b>: use <b>past knowledge rather than the future</b>: <b>associate the time of last use with each page</b>, and replace the page that <b>has not been used for the longest time</b> → <b>12 faults</b>: better than FIFO, worse than OPT; a generally good and frequently used algorithm.",
       "<b>Belady's anomaly</b> (FIFO): with <code>1,2,3,4,1,2,5,1,2,3,4,5</code>, 3 frames give 9 faults but 4 frames give 10. <b>Adding more frames can cause more page faults.</b> LRU and OPT are <b>stack algorithms</b> and never suffer from it."
      ],
      "table": [
@@ -3985,7 +3987,7 @@ COURSES.os = {
      "pts": [
       "Vertices V split into <b>P</b> = {P1…Pn} (processes, drawn as circles) and <b>R</b> = {R1…Rm} (resource types, drawn as boxes with one dot per instance).",
       "<b>Request edge</b>: Pi → Rj. <b>Assignment edge</b>: Rj → Pi (from an instance dot to the process).",
-      "Slide example (no deadlock): R1 → P2, R2 → P1 and P2, R3 → P3 (assignments); P1 → R1, P2 → R3 (requests). P3 can finish, then P2, then P1.",
+      "Slide example (no deadlock; instances <b>R1 = 1, R2 = 2, R3 = 1, R4 = 3</b>, R4 has no edges): R1 → P2, R2 → P1 and P2, R3 → P3 (assignments); P1 → R1, P2 → R3 (requests). P3 can finish, then P2, then P1.",
       "Graph with a deadlock: the same, plus P3 → R2. There are two cycles: P1 → R1 → P2 → R3 → P3 → R2 → P1 and P2 → R3 → P3 → R2 → P2, and all of P1, P2, P3 are deadlocked.",
       "Graph with a cycle but <b>no deadlock</b>: P1 → R1 → P3 → R2 → P1, but R1's other instance is held by P2 and R2's by P4. P2 and P4 can release, breaking the cycle.",
       "<b>Basic facts</b>: no cycle → <b>no deadlock</b>. Cycle and <b>only one instance per resource type → deadlock</b>. Cycle and several instances per type → <b>possibility</b> of deadlock."
@@ -4062,7 +4064,8 @@ COURSES.os = {
      "pts": [
       "n = number of processes, m = number of resource types.",
       "<b>Available</b> [m]: available[j] = k means k instances of Rj are available. <b>Max</b> [n×m]: Pi may request at most k of Rj. <b>Allocation</b> [n×m]: Pi currently holds k of Rj. <b>Need</b> [n×m]: Pi may need k more of Rj. <b>Need = Max − Allocation.</b>",
-      "Check: Available = Total instances − sum of each Allocation column. Use it to verify a given snapshot."
+      "Check: Available = Total instances − sum of each Allocation column. Use it to verify a given snapshot.",
+      "Vector sizes: <b>Work</b> has length <b>m</b> (one entry per resource type, starts as Available); <b>Finish</b> has length <b>n</b> (one per process, Finish[i] = false for i = 0, 1, …, n−1). <b>Request_i</b> is Pi's request vector: <b>Request_i[j] = k</b> means Pi <b>wants k instances of Rj</b>. Resource-request algorithm: Request_i ≤ Need_i? (no → error: it exceeded its maximum claim); Request_i ≤ Available? (no → Pi must wait); then pretend to allocate (Available −= Request; Allocation_i += Request; Need_i −= Request) and grant only if the new state is <b>safe</b>, otherwise Pi waits and the old state is restored."
      ],
      "code": "SAFETY ALGORITHM\n1. Work = Available;  Finish[i] = false for all i\n2. Find an i such that  Finish[i] == false  AND  Need_i <= Work\n   If no such i exists, go to step 4\n3. Work = Work + Allocation_i;  Finish[i] = true;  go to step 2\n4. If Finish[i] == true for all i  ->  the system is in a SAFE state\n\nRESOURCE-REQUEST ALGORITHM (process Pi, vector Request_i)\n1. If Request_i <= Need_i go to 2, else ERROR (exceeded maximum claim)\n2. If Request_i <= Available go to 3, else Pi must WAIT\n3. Pretend to allocate:\n      Available    = Available    - Request_i\n      Allocation_i = Allocation_i + Request_i\n      Need_i       = Need_i       - Request_i\n   Run the safety algorithm: safe -> grant; unsafe -> Pi waits, old state restored"
     },
@@ -4134,11 +4137,12 @@ COURSES.os = {
      "pts": [
       "Allow the system to enter a deadlock state, then run a <b>detection algorithm</b> and a <b>recovery scheme</b>.",
       "<b>Single instance of each resource type</b>: maintain a <b>wait-for graph</b> (nodes are processes; Pi → Pj if Pi waits for Pj; obtained from the RAG by collapsing resource nodes). Periodically search for a cycle: <b>a cycle means a deadlock exists</b>. Cycle detection costs <b>O(n²)</b> operations for n vertices.",
-      "<b>Several instances</b>: use Available [m], Allocation [n×m] and <b>Request</b> [n×m] (current requests). Same as the safety algorithm with two differences: Finish[i] starts true if Allocation_i = 0, and it uses <b>Request_i ≤ Work</b> instead of Need.",
+      "<b>Several instances</b>: use Available [m], Allocation [n×m] and <b>Request</b> [n×m] (current requests). Same as the safety algorithm (Work: length m, Finish: length n) with two differences: Finish[i] starts true if Allocation_i = 0, and it uses <b>Request_i ≤ Work</b> instead of Need.",
       "At the end, if Finish[i] == false for some i, the system is <b>deadlocked</b>, and every Pi with Finish[i] == false is deadlocked.",
       "Example: A = 7, B = 2, C = 6; Available (0,0,0); Allocation P0 010, P1 200, P2 303, P3 211, P4 002; Request P0 000, P1 202, P2 000, P3 100, P4 002. Work: P0 → (0,1,0), P2 → (3,1,3), P3 → (5,2,4), P1 → (7,2,4), P4 → (7,2,6) → sequence <b>&lt;P0, P2, P3, P1, P4&gt;</b>, no deadlock.",
       "If P2 now requests one more C (Request P2 = 001): P0 can finish (Work = 0,1,0), but no other request can be met. <b>Deadlock exists, consisting of P1, P2, P3 and P4.</b>",
-      "When and how often to invoke detection depends on how often deadlock is likely and how many processes must be rolled back (one per disjoint cycle). Invoking it arbitrarily may find many cycles and not tell which process \"caused\" the deadlock."
+      "When and how often to invoke detection depends on how often deadlock is likely and how many processes must be rolled back (one per disjoint cycle). Invoking it arbitrarily may find many cycles and not tell which process \"caused\" the deadlock.",
+      "Slide example (RAG → wait-for graph): RAG edges P1 → R1 → P2, P2 → R3 → P5, P2 → R4 → P3, P2 → R5, P3 → R5 → P4, P4 → R2 → P1. Collapsing the resource nodes gives the <b>wait-for graph</b>: <b>P1 → P2</b>; <b>P2 → P3, P4, P5</b>; <b>P3 → P4</b>; <b>P4 → P1</b>. It has the cycles P1 → P2 → P4 → P1 and P1 → P2 → P3 → P4 → P1, so <b>P1, P2, P3 and P4 are deadlocked</b>; P5 waits for nothing. (Single instance per resource, so a cycle = deadlock.)"
      ],
      "fig": [
       "os-dl-detect"
@@ -4506,7 +4510,9 @@ COURSES.os = {
       "A file is a <b>contiguous logical address space</b>. Types: <b>data</b> (numeric, character, binary) and <b>program</b>. Contents are defined by the file's creator (text file, source file, executable file…).",
       "<b>Attributes</b>: <b>Name</b> (the only information kept in human-readable form); <b>Identifier</b> (unique tag/number within the file system); <b>Type</b>; <b>Location</b> (pointer to the file's location on the device); <b>Size</b>; <b>Protection</b> (who can read, write, execute); <b>Time, date and user identification</b> (for protection, security and usage monitoring). Extended attributes include file checksum.",
       "Information about files is kept in the <b>directory structure</b>, which is maintained on the disk.",
-      "<b>Operations</b>: create; write (at the write pointer); read (at the read pointer); reposition within the file (<b>seek</b>); delete; truncate; <b>open(Fi)</b>: search the directory on disk for entry Fi and move its content to memory; <b>close(Fi)</b>: move the content of entry Fi in memory back to the directory on disk."
+      "<b>Operations</b>: create; write (at the write pointer); read (at the read pointer); reposition within the file (<b>seek</b>); delete; truncate; <b>open(Fi)</b>: search the directory on disk for entry Fi and move its content to memory; <b>close(Fi)</b>: move the content of entry Fi in memory back to the directory on disk.",
+      "<b>Map of the chapter</b> (slide 1, useful to open an essay): <b>File-System Interface</b> = file concept, access methods, directory structure, file sharing, protection. <b>File-System Implementation</b> = file-system structure, directory implementation, allocation methods.",
+      "Slide 4 example: a file's <b>Properties</b> window in Windows shows these attributes: type, location, size (and size on disk), created / modified / accessed times, and flags such as read-only and hidden."
      ],
      "fig": [
       "os-file-open"
@@ -4522,8 +4528,9 @@ COURSES.os = {
      "h": "Open files, file types and file structure",
      "pts": [
       "Data needed to manage open files: <b>open-file table</b> (tracks open files); <b>file pointer</b> (last read/write location, per process); <b>file-open count</b> (number of times the file is open, so its entry can be removed when the last process closes it); <b>access rights</b> (per-process access-mode information).",
-      "File types by extension: executable (exe, com, bin); object (obj, o); source code (c, cc, java, asm…); batch (bat, sh); text (txt, doc); word processor (wp, tex, rtf, doc); library (lib, a, so, dll); print or view (ps, pdf, jpg); archive (arc, zip, tar); multimedia (mpeg, mov, mp3, mp4, avi).",
-      "<b>File structure</b>: none (sequence of words or bytes); simple record structure (lines, fixed length, variable length); complex structures (formatted document, relocatable load file). Decided by the <b>operating system</b> or the <b>program</b>."
+      "File types (name.extension), with the slide's <i>function</i> column: <b>executable</b> (exe, com, bin or none: ready-to-run machine-language program); <b>object</b> (obj, o: compiled, machine language, not linked); <b>source code</b> (c, cc, java, pas, asm, a: source code in various languages); <b>batch</b> (bat, sh: commands to the command interpreter); <b>text</b> (txt, doc: textual data, documents); <b>word processor</b> (wp, tex, rtf, doc: various word-processor formats); <b>library</b> (lib, a, so, dll: libraries of routines for programmers); <b>print or view</b> (ps, pdf, jpg: ASCII or binary file in a format for printing or viewing); <b>archive</b> (arc, zip, tar: related files grouped into one file, sometimes compressed, for archiving or storage); <b>multimedia</b> (mpeg, mov, rm, mp3, avi: binary file containing audio or A/V information).",
+      "<b>File structure</b>: none (sequence of words or bytes); simple record structure (lines, fixed length, variable length); complex structures (formatted document, relocatable load file). Decided by the <b>operating system</b> or the <b>program</b>.",
+      "<b>Open-file locking</b> (review question 3; no content slide covers it, so this is from the textbook): some OSs and network file systems let a process <b>lock</b> an open file (or a region of it) to restrict access by other processes at the same time, which prevents corruption when two programs write the same place. A <b>shared lock</b> lets several processes acquire it together (like a reader lock: many can read); an <b>exclusive lock</b> can be held by only one process (like a writer lock). Others must wait until the lock is released. <b>Mandatory</b> locking: the OS enforces the lock on every access (Windows). <b>Advisory</b> locking: processes must check the lock themselves; the OS doesn't stop them (UNIX)."
      ],
      "fig": [
       "os-open-count"
@@ -4538,7 +4545,7 @@ COURSES.os = {
     {
      "h": "Access methods",
      "pts": [
-      "<b>Sequential access</b> (tape model: beginning, current position, end): read next, write next, reset, no read after last write (rewrite).",
+      "<b>Sequential access</b> (tape model: beginning, current position, end): read next, write next, reset, no read after last write (rewrite). In the slide's figure, <b>read or write</b> moves the current position forward, and <b>rewind</b> (reset) moves it back to the beginning.",
       "<b>Direct access</b>: the file is fixed-length logical records: read n, write n, position to n, read next, write next, rewrite n, where <b>n = relative block number</b>. Relative block numbers let the OS decide where the file is placed.",
       "Simulating sequential access on a direct-access file with a current position <b>cp</b>: reset → cp = 0; read next → read cp; cp = cp + 1; write next → write cp; cp = cp + 1."
      ],
@@ -4556,9 +4563,10 @@ COURSES.os = {
      "h": "Directory structure",
      "pts": [
       "A directory is a collection of nodes containing information about all files. <b>Both the directory structure and the files reside on disk.</b>",
-      "Operations: search for a file, create a file, delete a file, list a directory, rename a file, traverse the file system.",
+      "Operations: search for a file, create a file, delete a file, list a directory, rename a file, <b>traverse the file system</b> (access every directory and every file within a directory structure).",
       "Organization goals: <b>Efficiency</b> (locate a file quickly); <b>Naming</b> (convenient to users: two users can use the same name for different files, and one file can have several names); <b>Grouping</b> (logical grouping by properties, e.g. all Java programs, all games).",
-      "<b>Tree-structured</b>: efficient searching, grouping capability, a current (working) directory (e.g. <code>cd /spell/mail/prog</code>); absolute or relative path names; new files and subdirectories are created in the current directory (<code>rm &lt;file-name&gt;</code>, <code>mkdir &lt;dir-name&gt;</code>; e.g. in /mail: <code>mkdir count</code>). Deleting \"mail\" deletes the entire subtree rooted at mail."
+      "<b>Tree-structured</b>: efficient searching, grouping capability, a current (working) directory (e.g. <code>cd /spell/mail/prog</code>, then <code>type list</code> uses the relative name list, i.e. /spell/mail/prog/list); absolute or relative path names; new files and subdirectories are created in the current directory (<code>rm &lt;file-name&gt;</code>, <code>mkdir &lt;dir-name&gt;</code>; e.g. in /mail: <code>mkdir count</code>). Deleting \"mail\" deletes the entire subtree rooted at mail.",
+      "Terms: in the <b>two-level directory</b>, each user has a <b>UFD (user file directory)</b>, and all UFDs hang under the <b>MFD (master file directory)</b>. Single-level: one directory for all users → <b>naming problem</b> (all names unique) and <b>grouping problem</b>. Two-level: separate directory per user → same name for different users, efficient searching, no grouping capability; files are named by a <b>path name</b>."
      ],
      "table": [
       [
@@ -4603,7 +4611,7 @@ COURSES.os = {
       "Sharing on multi-user systems is desirable and may be done through a <b>protection scheme</b>. On distributed systems files are shared across a network; <b>NFS (Network File System)</b> is a common distributed file-sharing method.",
       "<b>User IDs</b> identify users, allowing per-user permissions; <b>group IDs</b> put users in groups with group access rights. Each file or directory has an <b>owner</b> and a <b>group</b>.",
       "The owner/creator controls <b>what can be done and by whom</b>. Types of access: <b>read, write, execute, append, delete, list</b>.",
-      "UNIX/Linux: modes read, write, execute for 3 classes: <b>owner</b>, <b>group</b>, <b>public</b>. Example: owner 7 = RWX 111, group 6 = RW- 110, public 1 = --X 001 → <code>chmod 761 game</code>. Ask the manager to create a group (e.g. G), add users, then set the file's access. Windows uses access-control lists (full control, modify, read &amp; execute, read, write)."
+      "UNIX/Linux: modes read, write, execute for 3 classes: <b>owner</b>, <b>group</b>, <b>public</b>. Example: owner 7 = RWX 111, group 6 = RW- 110, public 1 = --X 001 → <code>chmod 761 game</code>. Ask the manager to create a group (e.g. G), add users, then set the file's access. Windows uses access-control lists (full control, modify, read &amp; execute, read, write). In the slide's Windows 7 screen, each <b>user or group</b> (e.g. SYSTEM, Administrators, Guest) has its own entry, and each permission (including <b>special permissions</b>) is set to <b>Allow</b> or <b>Deny</b>."
      ],
      "fig": [
       "os-chmod"
@@ -4639,9 +4647,9 @@ COURSES.os = {
      "pts": [
       "An allocation method is how disk blocks are allocated for files: <b>contiguous, linked, indexed</b>.",
       "<b>Contiguous</b>: each file occupies a set of contiguous blocks. Best performance in most cases; simple, since only the <b>starting block and length</b> are needed (directory example: count 0/2, tr 14/3, mail 19/6, list 28/4, f 6/2). Problems: finding space, knowing the file size in advance, <b>external fragmentation</b>, need for compaction (off-line or on-line).",
-      "<b>Linked</b>: each file is a linked list of blocks scattered anywhere on the disk; each block has a pointer to the next; the file ends at a null pointer; the directory holds start and end (e.g. jeep: start 9, end 25, chain 9 → 16 → 1 → 10 → 25). <b>Advantages</b>: no external fragmentation, no compaction, no need to declare the size at creation. <b>Disadvantages</b>: reliability (pointers lost or damaged); locating a block can take many I/Os and seeks (no efficient direct access); space is needed for pointers.",
-      "<b>FAT (File-Allocation Table)</b>: a variation of linked allocation that keeps the links in a table at the start of the volume. The directory entry \"test\" holds start block 217; FAT[217] = 618, FAT[618] = 339, FAT[339] = −1 (end of file).",
-      "<b>Indexed</b>: each file has its own <b>index block(s)</b> of pointers to its data blocks (e.g. jeep's index block 19 lists 9, 16, 1, 10, 25, −1…). Supports <b>random (direct) access</b> and dynamic access <b>without external fragmentation</b>, but has the <b>overhead of the index block</b>. A file of max 256 KB with 512-byte blocks → 512 blocks → only <b>1 index block</b> is needed. For unbounded file length use a <b>linked scheme</b> (link blocks of the index table, no size limit)."
+      "<b>Linked</b>: each file is a linked list of blocks scattered anywhere on the disk; each block has a pointer to the next; the file ends at a null pointer; the <b>free-space management system is called when a new block is needed</b>; the directory holds start and end (e.g. jeep: start 9, end 25, chain 9 → 16 → 1 → 10 → 25). <b>Advantages</b>: no external fragmentation, no compaction, no need to declare the size at creation. <b>Disadvantages</b>: reliability (pointers lost or damaged); locating a block can take many I/Os and seeks (no efficient direct access); space is needed for pointers.",
+      "<b>FAT (File-Allocation Table)</b>: a variation of linked allocation that keeps the links in a table at the start of the volume. The directory entry \"test\" holds start block 217; FAT[217] = 618, FAT[618] = 339, and 339 is the <b>last block</b>: its entry is the end-of-file mark (blank on the slide; we write it as −1, like the −1 that ends jeep's chain). The \"−1\" at the bottom of the slide's figure is part of the row label <b>no. of disk blocks − 1</b>: the FAT has one entry per disk block, numbered 0 … (no. of disk blocks − 1).",
+      "<b>Indexed</b>: each file has its own <b>index block(s)</b> of pointers to its data blocks (e.g. jeep's index block 19 lists 9, 16, 1, 10, 25, −1…). Supports <b>random (direct) access</b> and dynamic access <b>without external fragmentation</b>, but has the <b>overhead of the index block</b>. A file of max 256 KB with 512-byte blocks → 512 blocks → only <b>1 index block</b> is needed. (The slide says bytes; the textbook counts in <b>words</b>: 512 one-word pointers fill one 512-word block.) For a file of <b>unbounded length</b> (block size of 512 words) use a <b>linked scheme</b> (link blocks of the index table, no size limit)."
      ],
      "table": [
       [
@@ -4789,6 +4797,16 @@ COURSES.os = {
     [
      "Describe contiguous allocation.",
      "Each file occupies a set of contiguous disk blocks, and the directory stores only the starting block and the length. It is simple and gives the best performance (fast sequential and direct access). Its problems are finding space for a new file, knowing the file size in advance, and external fragmentation, which requires off-line or on-line compaction."
+    ],
+    [
+     "Describe the open-file locking.",
+     "Some OSs and network file systems let a process lock an open file (or a region of it) so other processes cannot access it at the same time, which prevents corruption when two programs write the same place. A shared lock can be held by several processes together (like a reader lock); an exclusive lock by only one (like a writer lock). Others wait until the lock is released. Mandatory locking: the OS enforces it on every access (Windows). Advisory locking: processes must check it themselves (UNIX). (Topic 7 review question 3; no content slide covers it, so this is from the textbook.)",
+     "Topic 7 review question"
+    ],
+    [
+     "What are the file access methods?",
+     "Sequential access (tape model): read next, write next, reset, no read after last write (rewrite); read or write moves the current position forward and rewind goes back to the beginning. Direct access: the file is fixed-length logical records: read n, write n, position to n, read next, write next, rewrite n, where n is the relative block number. Sequential access can be simulated on direct access with a current position cp: reset → cp = 0; read next → read cp, cp = cp + 1; write next → write cp, cp = cp + 1.",
+     "Topic 7 review question"
     ]
    ],
    "quiz": [
@@ -4871,7 +4889,7 @@ COURSES.os = {
       ],
       [
        "Block 339 is bad",
-       "−1 does not mark a bad block; in the lecture's FAT example it is the end-of-file marker at the end of the chain (Topic 7)."
+       "−1 does not mark a bad block; it is the end-of-file marker at the end of the chain 217 → 618 → 339 (the slide leaves 339's entry blank and we write the end mark as −1; the \"−1\" printed under the FAT belongs to the label \"no. of disk blocks − 1\") (Topic 7)."
       ],
       [
        "The file starts at 339",
@@ -4995,7 +5013,7 @@ COURSES.os = {
      "o": [
       [
        "1",
-       "Correct. 256 KB / 512 B = 512 data blocks, whose pointers fit in one index block."
+       "Correct. 256 KB / 512 B = 512 data blocks, whose pointers fit in one index block (the slide's answer; the textbook counts the block size in words, so 512 one-word pointers fill one 512-word block)."
       ],
       [
        "2",
@@ -5021,11 +5039,11 @@ COURSES.os = {
     {
      "h": "Overview and I/O hardware",
      "pts": [
-      "I/O management is a <b>major component</b> of OS design and operation: I/O devices vary greatly, there are various methods to control them, performance must be managed, and new device types appear frequently.",
-      "Ports, buses and device controllers connect devices. <b>Device drivers</b> encapsulate device details and present a uniform device-access interface to the I/O subsystem.",
+      "I/O management is a <b>major component</b> of OS design and operation and an <b>important aspect of computer operation</b>: I/O devices vary greatly, there are various methods to control them, performance must be managed, and new device types appear frequently.",
+      "<b>Common concepts</b>: devices interface with the computer through <b>signals</b> sent over a <b>port</b>, a <b>bus</b> and a <b>controller</b>. Ports, buses and device controllers connect devices. <b>Device drivers</b> encapsulate device details and present a uniform device-access interface to the I/O subsystem.",
       "Device categories: <b>storage, transmission, human-interface</b>.",
       "<b>Port</b>: connection point for a device. <b>Bus</b>: shared direct access (<b>PCI</b>, common in PCs and servers; PCI Express, PCIe; an <b>expansion bus</b> connects relatively slow devices such as keyboard and serial/parallel ports). <b>Controller (host adapter)</b>: electronics that operate the port, bus or device; sometimes integrated, sometimes a separate circuit board; contains a processor, microcode, private memory, bus controller, etc.",
-      "Typical PC bus figure: processor + cache → bridge/memory controller → memory; PCI bus connects the graphics controller (monitor), SCSI controller (disks), IDE disk controller (disks) and the expansion bus interface (keyboard, parallel and serial ports)."
+      "Typical PC bus figure: processor + cache → bridge/memory controller → memory; PCI bus connects the graphics controller (monitor), SCSI controller, which drives its own <b>SCSI bus</b> of disks, the IDE disk controller (disks) and the expansion bus interface (keyboard, parallel and serial ports)."
      ],
      "fig": [
       "os-io-pc-bus"
@@ -5040,7 +5058,7 @@ COURSES.os = {
     {
      "h": "Device registers, addressing and polling",
      "pts": [
-      "I/O instructions control devices. Devices have registers where the driver places commands, addresses and data: <b>data-in, data-out, status, control</b> registers (typically 1–4 bytes, or a FIFO buffer).",
+      "I/O instructions control devices. Devices have registers where the driver places commands, addresses and <b>data to write</b>, or <b>reads data</b> from them <b>after the command executes</b>: <b>data-in, data-out, status, control</b> registers (typically 1–4 bytes, or a FIFO buffer).",
       "Devices have addresses, used by <b>direct I/O instructions</b> or <b>memory-mapped I/O</b> (device data and command registers mapped into the processor address space, especially for large address spaces such as graphics).",
       "PC I/O port ranges (partial): 000–00F DMA controller; 020–021 interrupt controller; 040–043 timer; 200–20F game controller; 2F8–2FF serial port (secondary); 320–32F hard-disk controller; 378–37F parallel port; 3D0–3DF graphics controller; 3F0–3F7 diskette-drive controller; 3F8–3FF serial port (primary).",
       "<b>Polling (handshaking) for each byte</b>: (1) the host reads the <b>busy bit</b> from the status register until 0; (2) the host sets the read or write bit, and for a write copies the data into data-out; (3) the host sets <b>command-ready</b>; (4) the controller sets busy and executes the transfer; (5) the controller clears busy, error and command-ready when the transfer is done.",
@@ -5065,8 +5083,8 @@ COURSES.os = {
       "Sometimes it is more efficient for the controller to <b>notify the CPU</b> when the device is ready. Interrupts let a device notify the CPU of any event.",
       "The CPU has a wire, the <b>Interrupt Request Line (IRL)</b>, that it senses <b>after executing every instruction</b>. When a controller asserts a signal on it, the CPU performs a <b>state save</b> and jumps to the <b>interrupt-handler routine</b> at a fixed address.",
       "The interrupt handler determines the cause, performs the necessary processing, performs a <b>state restore</b>, and executes a return-from-interrupt instruction to return the CPU to its previous state.",
-      "<b>Interrupt-driven I/O cycle</b>: 1 the device driver initiates I/O → 2 the I/O controller initiates I/O → 3 input ready, output complete or error: the controller generates an interrupt signal → 4 the CPU, checking between instructions, receives the interrupt and transfers control to the handler → 5 the handler processes the data and returns from interrupt → 6 the CPU resumes the interrupted task → 7 (loop back while the CPU executes).",
-      "<b>Intel Pentium event-vector table</b>: 0 divide error, 1 debug exception, 2 null interrupt, 3 breakpoint, 4 INTO-detected overflow, 5 bound range exception, 6 invalid opcode, 7 device not available, 8 double fault, 9 coprocessor segment overrun, 10 invalid task state segment, 11 segment not present, 12 stack fault, 13 general protection, 14 <b>page fault</b>, 15 reserved, 16 floating-point error, 17 alignment check, 18 machine check, 19–31 reserved, <b>32–255 maskable interrupts</b>."
+      "<b>Interrupt-driven I/O cycle</b>: 1 the device driver initiates I/O → 2 the I/O controller initiates I/O → 3 input ready, output complete or error: the controller generates an interrupt signal → 4 the CPU, checking between instructions, receives the interrupt and transfers control to the handler → 5 the handler processes the data and returns from interrupt → 6 the CPU <b>resumes processing of the interrupted task</b> → 7 back to step 1: the device driver initiates the next I/O. A dashed loop on the CPU side shows that the <b>CPU, while executing, checks for interrupts between instructions</b>. <b>Exam (review Q2)</b>: be able to <b>draw</b> it as two columns, <b>CPU</b> | <b>I/O controller</b>, with the 7 numbered arrows (see the drawing in this lecture's Q&A).",
+      "<b>Intel Pentium event-vector table</b>: 0 divide error, 1 debug exception, 2 null interrupt, 3 breakpoint, 4 INTO-detected overflow, 5 bound range exception, 6 invalid opcode, 7 device not available, 8 double fault, 9 coprocessor segment overrun (reserved), 10 invalid task state segment, 11 segment not present, 12 stack fault, 13 general protection, 14 <b>page fault</b>, 15 reserved, 16 floating-point error, 17 alignment check, 18 machine check, 19–31 reserved, <b>32–255 maskable interrupts</b>."
      ],
      "fig": [
       "os-io-irq-cycle",
@@ -5086,7 +5104,8 @@ COURSES.os = {
      "pts": [
       "DMA avoids <b>programmed I/O</b> (one byte at a time) for large data movement. It requires a <b>DMA controller</b> and <b>bypasses the CPU</b> to transfer data directly between the I/O device and memory.",
       "The OS writes a <b>DMA command block</b> into memory: (1) source and destination addresses; (2) read or write mode; (3) count of bytes; (4) it writes the location of the command block to the DMA controller; (5) <b>bus mastering</b>: the DMA controller grabs the bus from the CPU (<b>cycle stealing</b>, but still much more efficient); (6) when done, it <b>interrupts</b> to signal completion.",
-      "<b>Advantages of DMA</b>: the CPU is freed from byte-by-byte transfer and can do other work; only <b>one interrupt per block</b> instead of per byte; high-speed devices transfer at close to memory speed; fewer interrupts and context switches improve overall performance."
+      "<b>Advantages of DMA</b>: the CPU is freed from byte-by-byte transfer and can do other work; only <b>one interrupt per block</b> instead of per byte; high-speed devices transfer at close to memory speed; fewer interrupts and context switches improve overall performance.",
+      "The six-step figure's layout: the <b>CPU</b> (with its <b>cache</b>) and <b>memory</b> (holding the <b>buffer at X</b>) sit on the <b>CPU memory bus</b>; the <b>DMA / bus / interrupt controller</b> links the CPU memory bus to the <b>PCI bus</b>; the <b>IDE disk controller</b> and its disks hang off the PCI bus. Steps 1–2 happen at the CPU (device driver), 3–4 at the disk controller, 5–6 at the DMA controller."
      ],
      "table": [
       [
@@ -5129,7 +5148,7 @@ COURSES.os = {
      "h": "Application I/O interface; block and character devices",
      "pts": [
       "I/O system calls encapsulate device behaviours in generic classes. The <b>device-driver layer hides differences among I/O controllers from the kernel</b>; new devices using already-implemented protocols need no extra work. Each OS has its own I/O subsystem structures and driver frameworks.",
-      "Kernel I/O structure: kernel → kernel I/O subsystem → device drivers (SCSI, keyboard, mouse, PCI bus, floppy, ATAPI) → device controllers → devices.",
+      "Kernel I/O structure: kernel → kernel I/O subsystem → device drivers (SCSI, keyboard, mouse, PCI bus, floppy, ATAPI) → device controllers → devices. The <b>software</b> part is the kernel, the kernel I/O subsystem and the <b>device drivers</b>; the <b>hardware</b> part is the <b>device controllers</b> and the devices (SCSI devices, keyboard, mouse, PCI bus, floppy-disk drives, ATAPI devices: disks, tapes, drives). The line between drivers and controllers is the <b>software–hardware boundary</b>.",
       "Devices vary in many dimensions: <b>character-stream or block</b>; <b>sequential or random-access</b>; <b>synchronous or asynchronous</b>; <b>sharable or dedicated</b>; <b>speed of operation</b>; <b>read-write, read-only or write-only</b>.",
       "<b>Block devices</b> include disk drives: commands read, write, seek; raw I/O, direct I/O or file-system access; memory-mapped file access possible (the file is mapped to virtual memory and clusters are brought in via demand paging); DMA.",
       "<b>Character devices</b> include keyboards, mice and serial ports: commands <code>get()</code>, <code>put()</code>; libraries layered on top allow line editing."
@@ -5152,7 +5171,8 @@ COURSES.os = {
      "pts": [
       "I/O is a major factor in system performance: it demands the CPU to execute device-driver code, causes <b>context switches due to interrupts</b>, and causes <b>data copying</b>.",
       "<b>Performance overheads of servicing an interrupt</b>: when an interrupt occurs, the currently executing process is interrupted and its <b>state is stored in its PCB</b>; the interrupt service routine is then run to deal with the interrupt; on completion, the <b>state of the process is restored</b> and it resumes. So the overheads include the cost of <b>saving and restoring process state</b> (plus executing the ISR and the context switches involved).",
-      "<b>How to improve performance</b>: reduce the number of context switches; reduce data copying; reduce interrupts by using large transfers, smart controllers and polling; use DMA; use smarter hardware devices; balance CPU, memory, bus and I/O performance for the highest throughput."
+      "<b>How to improve performance</b>: reduce the number of context switches; reduce data copying; reduce interrupts by using large transfers, smart controllers and polling; use DMA; use smarter hardware devices; balance CPU, memory, bus and I/O performance for the highest throughput.",
+      "<b>The doctors' review questions for this chapter</b> (slide 18): (1) advantages of <b>DMA</b>; (2) <b>draw</b> the interrupt-driven I/O cycle; (3) the <b>six steps</b> of a DMA transfer; (4) the <b>overheads of servicing an interrupt</b>; (5) how to <b>improve performance</b>. DMA has come in four finals: six steps in 2023/24 and 2025/26, advantages in 2021/22 and 2024/25; interrupt overheads in 2022/23."
      ],
      "fig": [
       "os-io-isr-cost"
@@ -5241,8 +5261,8 @@ COURSES.os = {
      "Reduce the number of context switches; reduce data copying; reduce interrupts by using large transfers, smart controllers and polling; use DMA; use smarter hardware devices; and balance CPU, memory, bus and I/O performance for the highest throughput."
     ],
     [
-     "Draw/describe the interrupt-driven I/O cycle.",
-     "The CPU (device driver) initiates I/O. The I/O controller starts the operation. When input is ready, output is complete or an error occurs, the controller generates an interrupt signal. The CPU checks for interrupts between instructions, receives it and transfers control to the interrupt handler. The handler processes the data and returns from the interrupt. The CPU resumes processing the interrupted task."
+     "Draw the block diagram of the interrupt-driven I/O cycle.",
+     "The CPU (device driver) initiates I/O. The I/O controller starts the operation. When input is ready, output is complete or an error occurs, the controller generates an interrupt signal. The CPU checks for interrupts between instructions, receives it and transfers control to the interrupt handler. The handler processes the data and returns from the interrupt. The CPU resumes processing the interrupted task, then back to step 1.\n\nDraw it as two columns:\nCPU                                     I/O controller\n1 device driver initiates I/O  ──────►  2 initiates I/O\n                                        3 input ready / output complete / error → generates interrupt signal\n4 CPU (checking for interrupts between instructions) receives it, transfers control to the interrupt handler  ◄──────\n5 interrupt handler processes data, returns from interrupt\n6 CPU resumes processing of interrupted task\n7 → back to 1"
     ]
    ],
    "quiz": [
@@ -6249,4 +6269,35 @@ COURSES.os = {
    ]
   }
  ]
+};
+
+// Exam focus for the 2026/2027 final, shown on the course page, the Final page and the Final summary (copied to the manifest by build.mjs).
+// essay: what the doctor told the class in December 2026. hot: topics he called important during the lectures, from Shrouk's
+// message to the class (she said they are important, not that they are the exam). at = [lecture, note-section index]. drill = index of the
+// "Essay drill" paper in the combined exams list (os.js exams, then papers/os.js).
+COURSES.os.focus = {
+ "updated": "December 2026",
+ "essay": {
+  "lecs": [7, 8],
+  "en": "The doctor said the <b>essay questions will focus on Chapters 7 and 8</b> (File-System and I/O Systems). Learn every review question of these two chapters well enough to write it without notes.",
+  "ar": "الدكتور قال إن <b>أسئلة المقالي هتركّز على شابتر 7 و8</b> (الـ File-System والـ I/O Systems). ذاكر كل أسئلة المراجعة بتاعة الشابترين دول لحد ما تقدر تكتبها من غير ما تبص في الملخص."
+ },
+ "hot": {
+  "en": "From Shrouk's message to the class: topics the doctor called important during the lectures. She stressed he did not say they are the exam or the essay, only that they are important. Tick each one when you can explain it without notes.",
+  "ar": "من رسالة شروق للدفعة: مواضيع الدكتور قال عليها مهمة أثناء المحاضرات. هي أكدت إنه ماقالش إنها الامتحان أو المقالي، بس قال إنها مهمة. علّم على كل واحد لما تعرف تشرحه من غير ما تبص.",
+  "items": [
+   {"t": "Difference between zombie and orphan", "ar": "الفرق بين الـ zombie والـ orphan", "at": [[2, 4]]},
+   {"t": "Process cycle (process states)", "ar": "الـ Process cycle (حالات الـ process)", "at": [[2, 1], [3, 0]]},
+   {"t": "Deadlock: the four necessary conditions and how to prevent it", "ar": "الـ Deadlock: الـ 4 شروط وإزاي نمنعه", "at": [[6, 0], [6, 2]]},
+   {"t": "Definition of the OS and its objectives", "ar": "تعريف الـ OS وأهدافه", "at": [[1, 0], [1, 1]]},
+   {"t": "Allocation methods", "ar": "الـ Allocation methods", "at": [[7, 6], [4, 3]]},
+   {"t": "Optimisation (scheduling optimization criteria)", "ar": "الـ Optimisation (الـ optimization criteria بتاعة الـ scheduling)", "at": [[3, 1]]},
+   {"t": "Performance: how to improve it", "ar": "الـ Performance: إزاي نحسّنه", "at": [[8, 5]]},
+   {"t": "Short-term vs long-term vs medium-term scheduler", "ar": "الـ Short-term والـ long-term والـ medium-term", "at": [[2, 2]]},
+   {"t": "Scheduling criteria", "ar": "الـ Scheduling criteria", "at": [[3, 1]]},
+   {"t": "CPU scheduler", "ar": "الـ CPU scheduler", "at": [[3, 0]]}
+  ]
+ },
+ "drill": 7,
+ "drillN": 28
 };

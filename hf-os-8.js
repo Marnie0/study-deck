@@ -1,8 +1,8 @@
 // Head First chapter for Operating Systems Lecture 8 (built on hf.js), English + Egyptian Arabic, same pages in both.
 // I/O systems: hardware, registers and port addresses, polling, interrupts and the event-vector table, DMA, the application
 // I/O interface, block and character devices, and performance. The course's last lecture. Every fact comes from the lecture's
-// notes; analogies and jokes are marked as ours. The lecture has no doctor's questions, so the exam corner uses the site's own
-// practice questions and says so.
+// notes; analogies and jokes are marked as ours. The finals ask this lecture only as written questions (DMA, interrupt overheads),
+// so the MCQ corner uses the site's own practice questions and names the finals' essays.
 // lectures: [8]
 (function () {
   const H = window.HF; H.chapters.os = H.chapters.os || {};
@@ -565,9 +565,9 @@
             'الـ polling كان "مش efficient مع الأجهزة البطيئة"، وأهو موجود في اللستة. حط السلايدين جنب بعض: إمتى الـ polling <i>بيوفّر</i> شغل بدل ما يضيّعه؟')}</p></${Box}>
         `),
 
-        // 32–36 · practice questions (this lecture has none from the doctor's papers)
+        // 32–36 · practice questions (the doctors' papers ask this lecture only as essays)
         page(html`
-          <${Box} kind="exam" title=${t('Practice questions', 'أسئلة تدريب')}><p className="hf-p small">${t("This lecture has no questions from the doctors' papers yet, so these are the site's own practice questions. Tap an answer to see why it's right or wrong.", 'المحاضرة دي ملهاش أسئلة من امتحانات الدكاترة لسه، فدي أسئلة تدريب من الموقع. دوس على إجابة عشان تعرف ليه صح أو غلط.')}</p></${Box}>
+          <${Box} kind="exam" title=${t('Practice questions', 'أسئلة تدريب')}><p className="hf-p small">${t("The finals ask this lecture as essays: DMA's six steps (2023/24, 2025/26), DMA's advantages (2021/22, 2024/25), interrupt overheads (2022/23). These MCQs are the site's own practice.", 'الـ finals بتسأل المحاضرة دي مقالي: الـ 6 steps بتوع الـ DMA (2023/24 و2025/26)، ومميزات الـ DMA (2021/22 و2024/25)، والـ interrupt overheads (2022/23). والـ MCQs دي تدريب من الموقع.')}</p></${Box}>
           ${mq('m1', /senses the Interrupt Request Line/)}
           <${Grow} />
           <${Talk} who="cpu" flip=${true}>${t('You know how often I look at that wire.', 'إنت عارف أنا ببص على السلك ده كل قد إيه.')}</${Talk}>

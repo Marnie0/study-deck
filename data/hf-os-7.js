@@ -2,7 +2,7 @@
 // File-System: the file concept, attributes, operations, open files, types and structure, access methods, directory structures,
 // sharing and protection (chmod), implementation (FCB, linear list vs hash table) and allocation (contiguous, linked, FAT, indexed).
 // Every fact comes from the lecture's notes; our own analogies and extra examples are marked as ours.
-// This lecture has none of the doctor's questions, so the exam corner uses the site's practice questions and says so.
+// The finals ask this lecture only as written questions (allocation methods every year), so the MCQ corner uses the site's practice questions and names the essays.
 (function () {
   const H = window.HF; H.chapters.os = H.chapters.os || {};
   const { html } = H.K; const { useState } = React; const calm = H.K.calm;
@@ -578,10 +578,10 @@
         // 27 · FAT
         page(html`
           <${H2}>${t('FAT: all the links in one table', 'الـ FAT: كل الـ links في table واحد')}</${H2}>
-          <${Def}>${X('The <b>FAT (File-Allocation Table)</b> is a <b>variation of linked allocation</b> that keeps the links in a <b>table at the start of the volume</b>. FAT[b] holds the block that comes after b; <b>−1</b> marks the end of the file.',
-            'الـ <b>FAT (File-Allocation Table)</b> هو <b>نوع من الـ linked allocation</b> بيحط الـ links في <b>table في أول الـ volume</b>. الـ <bdi dir="ltr">FAT[b]</bdi> فيه الـ block اللي بعد b، والـ <bdi dir="ltr">−1</bdi> معناها آخر الـ file.')}</${Def}>
+          <${Def}>${X('The <b>FAT (File-Allocation Table)</b> is a <b>variation of linked allocation</b> that keeps the links in a <b>table at the start of the volume</b>. FAT[b] holds the block that comes after b; the last block holds an <b>end-of-file</b> mark (blank on the slide; we write −1).',
+            'الـ <b>FAT (File-Allocation Table)</b> هو <b>نوع من الـ linked allocation</b> بيحط الـ links في <b>table في أول الـ volume</b>. الـ <bdi dir="ltr">FAT[b]</bdi> فيه الـ block اللي بعد b، وآخر block فيه علامة <b>نهاية الـ file</b> (فاضية في السلايد، وبنكتبها <bdi dir="ltr">−1</bdi>).')}</${Def}>
           <${P} small=${true}>${X('The lecture\'s file <code>test</code>: its directory entry holds start block <b>217</b>.', 'الـ file بتاع المحاضرة اسمه <code>test</code>، والـ directory entry بتاعه فيه start block <b>217</b>.')}</${P}>
-          <${Code} lines=${[['FAT[217] = 618', t('← next is 618', 'اللي بعده 618')], ['FAT[618] = 339', t('← next is 339', 'اللي بعده 339')], ['FAT[339] = −1', t('← end of file', 'آخر الـ file')]]} />
+          <${Code} lines=${[['FAT[217] = 618', t('← next is 618', 'اللي بعده 618')], ['FAT[618] = 339', t('← next is 339', 'اللي بعده 339')], ['FAT[339] = end (−1)', t('← end of file (blank on the slide)', 'آخر الـ file (فاضية في السلايد)')]]} />
           <div className="hf-os7-chain hf-in"><span>217</span><em>→</em><span>618</span><em>→</em><span>339</span><em>→</em><span className="end">−1</span></div>
           <${Grow} />
           <${Talk} who="table">${X("I'm the same chain as linked allocation, only the pointers live <b>with me</b>, not inside the blocks.", 'أنا نفس الـ chain بتاعة الـ linked allocation، بس الـ pointers عايشة <b>عندي</b>، مش جوّه الـ blocks.')}</${Talk}>
@@ -684,7 +684,7 @@
 
         // 35–37 · exam corner: the site's practice questions (the lecture has none of the doctor's)
         page(html`
-          <${Box} kind="exam" title=${t('Practice questions', 'أسئلة تدريب')}><p className="hf-p small">${t("These are the site's own practice questions: there are no questions from the doctors' papers on this lecture yet. Tap an answer to see why.", 'دي أسئلة تدريب من الموقع، لأن لسه مفيش أسئلة من امتحانات الدكاترة على المحاضرة دي. دوس على إجابة عشان تعرف السبب.')}</p></${Box}>
+          <${Box} kind="exam" title=${t('Practice questions', 'أسئلة تدريب')}><p className="hf-p small">${t("The finals ask this lecture as essays: the allocation methods came in every final from 2021/22 to 2025/26. These MCQs are the site's own practice.", 'الـ finals بتسأل المحاضرة دي مقالي: الـ allocation methods جت في كل final من 2021/22 لـ 2025/26. والـ MCQs دي تدريب من الموقع.')}</p></${Box}>
           ${mq('m1', /chmod 761 game gives the group/i)}
           <${Grow} />
           <${Talk} who="os" flip=${true}>${t('Owner, group, public. Always in that order.', 'الـ owner، وبعده الـ group، وبعده الـ public. دايمًا بالترتيب ده.')}</${Talk}>

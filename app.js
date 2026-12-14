@@ -248,6 +248,13 @@ function start() {
   const arQ = (k, q, j) => { const m = q && q.id && /^(x?)(\d+)-(\d+)$/.exec(q.id); const L = m && arLec(k, m[2]); const arr = L && (m[1] ? L.extra : L.quiz); return (arr && arr[+m[3]] && arr[+m[3]][j]) || null; };
   const arCard = (k, id) => { const m = /^(\d+)-(\d+)$/.exec(id || ''); const L = m && arLec(k, m[1]); return (L && L.cards && L.cards[+m[2]]) || null; };
   const Ar = ({ t, cls }) => t ? html`<span className=${'ar' + (cls ? ' ' + cls : '')} dir="rtl" lang="ar" dangerouslySetInnerHTML=${{ __html: t }}></span>` : null;
+  /* exam focus (a course's `focus`, copied to the manifest): the chapters the doctors said the essay questions focus on,
+     and topics they called important in the lectures, each pointing at its note sections ([lecture, section index]) */
+  const focusOf = k => (M[k] && M[k].focus) || null;
+  const FAr = ({ t }) => LANG === 'ar' ? html`<${Ar} t=${t} />` : null;   // the focus texts carry their own Arabic, shown only with the Arabic switch on
+  const isEss = (k, n) => { const f = focusOf(k); return !!(f && f.essay && f.essay.lecs.includes(n)); };
+  const hotAt = (k, n, i) => { const f = focusOf(k); return f && f.hot ? f.hot.items.filter(h => h.at.some(a => a[0] === n && a[1] === i)) : []; };
+  const EssStamp = ({ small }) => html`<span className=${'ess-stamp' + (small ? ' sm' : '')} title="The doctor said the essay questions focus on this chapter">${small ? 'Essay' : 'Essay focus'}</span>`;
   const scriptOnce = {};
   const loadScript = src => scriptOnce[src] || (scriptOnce[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = () => { s.remove(); res(); }; s.onerror = () => { delete scriptOnce[src]; s.remove(); rej(); }; document.head.appendChild(s); }));
   const loadAr = k => (M[k] && M[k].ar && !(window.AR && window.AR[k])) ? loadScript(dataUrl('ar-' + k)) : Promise.resolve();
@@ -604,6 +611,7 @@ function start() {
             <li><b>4</b><span>Sit a timed mock ${kd.name}</span></li>
           </ol>
         </div>
+        ${kd.key === 'fin' && rows.filter(r => focusOf(r.k)).map(r => html`<div key=${'fp-' + r.k} className=${'fp-wrap sp-' + r.k}><p className="fp-course">${M[r.k].name}</p><${FocusPanel} k=${r.k} to=${x => open(r.k, x)} /></div>`)}
         <div className="mid-grid">
           ${rows.map(({ k, m, acc, seen, total, rev }) => html`<article key=${k} className=${'mid-card sp-' + k}>
             <header className="mc-head">
@@ -613,7 +621,7 @@ function start() {
               <p className="mc-scope">${m.scope}${lang === 'ar' && m.scope_ar ? html` <span className="ar" dir="rtl" lang="ar">${m.scope_ar}</span>` : null}</p>
             </header>
             <div className="mc-body">
-              <ol className="mc-lecs">${M[k].lectures.filter(l => m.lecs.includes(l.n)).map(l => html`<li key=${l.n}><span>L${l.n}</span>${shortTitle(cleanTitle(l.title), 60)}</li>`)}</ol>
+              <ol className="mc-lecs">${M[k].lectures.filter(l => m.lecs.includes(l.n)).map(l => html`<li key=${l.n} className=${kd.key === 'fin' && isEss(k, l.n) ? 'ess' : ''}><span>L${l.n}</span>${shortTitle(cleanTitle(l.title), 60)}${kd.key === 'fin' && isEss(k, l.n) ? html` <${EssStamp} small />` : null}</li>`)}</ol>
               <div className="mc-nums">
                 <div><b>${m.prof}</b><span>doctor’s</span></div>
                 <div><b>${m.mine}</b><span>more practice</span></div>
@@ -709,8 +717,9 @@ function start() {
               <button className="btn ghost" onClick=${() => go({ view: kd.view })}>All ${kd.name} courses</button>
             </div>
           </header>
-          ${lecs.map(l => html`<section key=${l.n} className="rev-lec" id=${kd.key + '-' + l.n}>
-            <h3><span className="sec">L${l.n}</span>${l.title}</h3>
+          ${kd.key === 'fin' && focusOf(k) && html`<${FocusPanel} k=${k} to=${x => { go(x); window.scrollTo(0, 0); }} />`}
+          ${lecs.map(l => html`<section key=${l.n} className=${'rev-lec' + (kd.key === 'fin' && isEss(k, l.n) ? ' ess' : '')} id=${kd.key + '-' + l.n}>
+            <h3><span className="sec">L${l.n}</span>${l.title}${kd.key === 'fin' && isEss(k, l.n) ? html` <${EssStamp} />` : null}</h3>
             ${secs.filter(s => s.lec === l.n).map(s => html`<div key=${s.i} className=${'mid-sec' + (/doctors? ask|likely questions/i.test(s.h) ? ' asks' : '')}>
               <h4><${H} h=${s.h} />${s.ar && s.ar.h ? html`<${Ar} t=${s.ar.h} cls="arh" />` : null}</h4>
               <ul>${s.pts.map((p, j) => html`<li key=${j}><${H} h=${p} /><${Ar} t=${s.ar && s.ar.pts[j]} /></li>`)}</ul>
@@ -790,6 +799,46 @@ function start() {
     </div>`;
   }
 
+  /* ════════════ EXAM FOCUS: the essay chapters and the topics the doctors called important ════════════ */
+  // to(extra) opens the course with extra nav (mode, lec, anchor…), so the panel works on the course page and on the Final page
+  function FocusPanel({ k, to }) {
+    const f = focusOf(k);
+    const [ok, setOk] = usePersist('focus:' + k, []);
+    if (!f) return null;
+    const c = M[k], tick = i => setOk(o => o.includes(i) ? o.filter(x => x !== i) : o.concat(i));
+    const lecT = n => (c.lectures.find(l => l.n === n) || {}).title || '';
+    const drill = f.drill != null && c.exams > f.drill;
+    const openDrill = () => { store.set('paper:' + k, f.drill); to({ mode: 'papers' }); };
+    return html`<section className="focus-panel" aria-label="Exam focus">
+      <header className="fp-head">
+        <p className="eyebrow">Exam focus · ${c.short} final${f.updated ? ' · ' + f.updated : ''}</p>
+        <h3>What the doctors pointed at</h3>
+      </header>
+      ${f.essay && html`<div className="fp-ess">
+        <${EssStamp} />
+        <p><${H} h=${f.essay.en} /><${FAr} t=${f.essay.ar} /></p>
+        <div className="fp-chaps">${f.essay.lecs.map(n => html`<div key=${n} className="fp-chap">
+          <span className="fp-n">${n}</span><b>${cleanTitle(lecT(n))}</b>
+          <span className="fp-acts">
+            <button className="btn small solid" onClick=${() => to({ mode: 'read', lec: n, anchor: null })}>Notes</button>
+            ${c.hf && c.hf.includes(n) && html`<button className="btn small" onClick=${() => to({ mode: 'hf', hf: n })}><span className="hfmark" aria-hidden="true">HF</span>Head First</button>`}
+            <button className="btn small" onClick=${() => to({ mode: 'ask', askLec: n })}>Essay Q&A</button>
+          </span></div>`)}</div>
+        ${drill && html`<button className="btn solid fp-drill" onClick=${openDrill}>✎ Essay drill: ${f.drillN || ''} written questions with model answers →</button>`}
+      </div>`}
+      ${f.hot && html`<div className="fp-hot">
+        <div className="fp-hot-h"><h4>Called important in the lectures</h4><span className="fp-count">${ok.filter(i => i < f.hot.items.length).length} of ${f.hot.items.length} ready</span></div>
+        <p className="fp-src"><${H} h=${f.hot.en} /><${FAr} t=${f.hot.ar} /></p>
+        <ol>${f.hot.items.map((h, i) => html`<li key=${i} className=${ok.includes(i) ? 'done' : ''}>
+          <button className="fp-tick" aria-pressed=${String(ok.includes(i))} title="I can explain this without notes" onClick=${() => tick(i)}>${ok.includes(i) ? '✓' : ''}</button>
+          <span className="fp-t"><${H} h=${h.t} />${isEssTopic(k, h) ? html` <${EssStamp} small />` : null}<${FAr} t=${h.ar} /></span>
+          <span className="fp-links">${h.at.map(([n, si], j) => html`<button key=${j} className="fp-link" onClick=${() => to({ mode: 'read', lec: n, anchor: 'sec-' + n + '-' + si })}>L${n} §${si + 1}</button>`)}</span>
+        </li>`)}</ol>
+      </div>`}
+    </section>`;
+  }
+  const isEssTopic = (k, h) => h.at.some(a => isEss(k, a[0]));
+
   /* ════════════ PATH: each lecture is a stop ════════════ */
   function PathView({ k, lecN, go, read, known }) {
     const c = C[k], stats = store.get('stats:' + k, {}), knownSet = new Set(known);
@@ -820,25 +869,26 @@ function start() {
         ['Flip the cards', kn + ' of ' + cardIds.length + ' known', cardsDone ? '✓ All known' : 'Open →', () => go({ mode: 'cards', cardLec: l.n, cardFocus: null })],
         ['Take the quiz', qs.length + ' questions' + (acc != null ? ' · ' + acc + '% so far' : ''), quizDone ? '✓ Passed' : '70% to pass →', () => go({ mode: 'quiz', quizPreset: { lecs: [l.n], t: Date.now(), from: 'path' } })]
       ];
-      detail = html`<div className="stop">
-        <div className="st-info"><p className="eyebrow">Lecture ${l.n} of ${c.lectures.length}${isRead ? ' · read' : ''}</p><h2>${cleanTitle(l.title)}</h2>
+      detail = html`<div className=${'stop' + (isEss(k, l.n) ? ' ess' : '')}>
+        <div className="st-info"><p className="eyebrow">Lecture ${l.n} of ${c.lectures.length}${isRead ? ' · read' : ''}</p><h2>${cleanTitle(l.title)}${isEss(k, l.n) ? html` <${EssStamp} />` : null}</h2>
           <p>${examQs ? examQs + ' past-exam question' + (examQs > 1 ? 's come' : ' comes') + ' from this lecture. ' : ''}${l.qa.length ? html`<button className="linkbtn" onClick=${() => go({ mode: 'ask', askLec: l.n })}>Practise its ${l.qa.length} Q&A →</button>` : null}</p></div>
         ${steps.map(([t, sub, st, fn], i) => html`<button key=${i} className=${'step' + (i === nextStep ? ' go' : '') + ([isRead, cardsDone, quizDone][i] ? ' done' : '')} onClick=${fn}>
           <span className="sn">${[isRead, cardsDone, quizDone][i] ? '✓' : i + 1}</span><b>${t}</b><span>${sub}</span><em>${st}</em></button>`)}
       </div>`;
     }
     return html`<section className="path" aria-label="Lecture path">
+      ${focusOf(k) && html`<${FocusPanel} k=${k} to=${x => { go(x); window.scrollTo(0, 0); }} />`}
       <div className="map">
         <svg className="map-line" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
           <path d=${line(pts)} className="mp-todo" />
           ${lastDone >= 0 && html`<path d=${line(pts.slice(0, lastDone + 1))} className="mp-done" />`}
         </svg>
-        ${stops.map((s, i) => html`<button key=${s.n} className=${'node' + (s.done ? ' done' : '') + (s.n === lecN ? ' cur' : '') + (i % 2 ? ' up' : '')} style=${{ left: pts[i].x + '%', top: (pts[i].y) + '%' }}
+        ${stops.map((s, i) => html`<button key=${s.n} className=${'node' + (s.done ? ' done' : '') + (s.n === lecN ? ' cur' : '') + (i % 2 ? ' up' : '') + (isEss(k, s.n) ? ' ess' : '')} style=${{ left: pts[i].x + '%', top: (pts[i].y) + '%' }}
           onClick=${() => sel(i, s)} aria-current=${s.n === lecN ? 'step' : null} title=${s.t}>
-          <span className="dot">${s.last ? '★' : s.done ? '✓' : s.n}</span><span className="nl">${s.last ? 'Revision' : shortTitle(cleanTitle(s.t), 24)}</span></button>`)}
+          <span className="dot">${s.last ? '★' : s.done ? '✓' : s.n}</span><span className="nl">${s.last ? 'Revision' : shortTitle(cleanTitle(s.t), 24)}</span>${isEss(k, s.n) ? html`<${EssStamp} small />` : null}</button>`)}
       </div>
-      <ol className="map-v">${stops.map((s, i) => html`<li key=${s.n}><button className=${'vnode' + (s.done ? ' done' : '') + (s.n === lecN ? ' cur' : '')} onClick=${() => sel(i, s)} aria-current=${s.n === lecN ? 'step' : null}>
-        <span className="dot">${s.last ? '★' : s.done ? '✓' : s.n}</span><span>${s.last ? 'Revision sheet' : cleanTitle(s.t)}</span></button></li>`)}</ol>
+      <ol className="map-v">${stops.map((s, i) => html`<li key=${s.n}><button className=${'vnode' + (s.done ? ' done' : '') + (s.n === lecN ? ' cur' : '') + (isEss(k, s.n) ? ' ess' : '')} onClick=${() => sel(i, s)} aria-current=${s.n === lecN ? 'step' : null}>
+        <span className="dot">${s.last ? '★' : s.done ? '✓' : s.n}</span><span>${s.last ? 'Revision sheet' : cleanTitle(s.t)}</span>${isEss(k, s.n) ? html`<${EssStamp} small />` : null}</button></li>`)}</ol>
       ${detail}
     </section>`;
   }
@@ -873,7 +923,7 @@ function start() {
     return html`<div className=${'filters' + (scroll ? ' scroller' : '')} role="group" aria-label="Filter by lecture">
       <button className="fchip" aria-pressed=${String(value === 'all')} onClick=${() => onChange('all')}>All lectures</button>
       ${c.lectures.map(l => html`<button key=${l.n} className="fchip" aria-pressed=${String(isOn(l.n))} title=${l.title} onClick=${() => toggle(l.n)}>
-        <span className="l">L${l.n}</span>${shortTitle(l.title, 28)}</button>`)}
+        <span className="l">L${l.n}</span>${shortTitle(l.title, 28)}${isEss(k, l.n) ? html` <${EssStamp} small />` : null}</button>`)}
     </div>`;
   }
 
@@ -1000,8 +1050,9 @@ function start() {
     const mins = useMemo(() => minutesFor(lec), [k, lec.n]);
     const isRead = read.includes(lec.n);
     const arL = arLec(k, lec.n);
-    const notesBody = useMemo(() => lec.notes.map((s, i) => { const an = arL && arL.notes && arL.notes[i]; return html`<section key=${i} className="note" id=${'sec-' + lec.n + '-' + i} data-i=${i}>
+    const notesBody = useMemo(() => lec.notes.map((s, i) => { const an = arL && arL.notes && arL.notes[i]; return html`<section key=${i} className=${'note' + (hotAt(k, lec.n, i).length ? ' hot' : '')} id=${'sec-' + lec.n + '-' + i} data-i=${i}>
             <h3><span className="sec">§${i + 1}</span><${H} h=${s.h} />${s.ly && html` <span className="srcbadge summary" title="This part is from last year's slides and is not in this term's slides">Last year's slides</span>`}</h3>
+            ${hotAt(k, lec.n, i).length > 0 && html`<p className="hotrow">${hotAt(k, lec.n, i).map((t, j) => html`<span key=${j} className="hotbadge" title="The doctor called this important in the lecture (from Shrouk's message to the class)">★ Doctor said important: ${strip(t.t)}</span>`)}</p>`}
             <${Ar} t=${an && an.h} cls="arh" />
             ${s.formula && html`<div className="formula">${s.formula.join('\n')}</div>`}
             ${s.table && html`<div className="tbl"><table>
@@ -1154,6 +1205,9 @@ function start() {
             <h2>${lec.title}</h2>
             <p className="meta">${mins} min read · ${lec.notes.length} sections · ${lec.cards.length} cards · ${lec.quiz.length} quiz questions</p>
           </header>
+          ${isEss(k, lec.n) && html`<div className="ess-banner"><${EssStamp} /><p><${H} h=${focusOf(k).essay.en} /><${FAr} t=${focusOf(k).essay.ar} /></p>
+            <div className="row"><button className="btn small" onClick=${() => go({ mode: 'ask', askLec: lec.n })}>Essay Q&A for this chapter</button>
+            ${focusOf(k).drill != null && html`<button className="btn small solid" onClick=${() => { store.set('paper:' + k, focusOf(k).drill); go({ mode: 'papers' }); window.scrollTo(0, 0); }}>✎ Essay drill</button>`}</div></div>`}
           ${notesBody}
           <${ExtraQuestions} k=${k} lec=${lec} go=${go} ar=${arL} />
           <footer className="page-foot">
@@ -1783,7 +1837,7 @@ function start() {
 
     return html`<div className="papers">
       <nav className="plist" aria-label="Past papers">
-        ${c.exams.map((e, i) => html`<button key=${i} className="pitem" aria-current=${String(e === ex)} onClick=${() => { setIx(i); window.scrollTo(0, 0); }}>
+        ${c.exams.map((e, i) => html`<button key=${i} className=${'pitem' + (e.focus ? ' ess' : '')} aria-current=${String(e === ex)} onClick=${() => { setIx(i); window.scrollTo(0, 0); }}>
           ${e.title}<small>${e.sections.reduce((a, s) => a + s.items.length, 0)} questions</small></button>`)}
       </nav>
       <article className="paper">
@@ -1934,9 +1988,10 @@ function start() {
         <span className="hfc-foot" lang=${ar ? 'ar' : 'en'} dir=${ar ? 'rtl' : 'ltr'}>${ar ? 'افتح المراجعة ←' : 'Open the revision →'}</span>
       </button>`}
       <ol className="hfs-list">${c.lectures.map(l => { const on = have.has(l.n);
-        return html`<li key=${l.n}><button className=${'hfcover' + (on ? '' : ' soon')} disabled=${!on} onClick=${() => go({ hf: l.n })} onPointerEnter=${on ? () => warm(l.n) : null} onFocus=${on ? () => warm(l.n) : null}>
+        return html`<li key=${l.n}><button className=${'hfcover' + (on ? '' : ' soon') + (isEss(k, l.n) ? ' ess' : '')} disabled=${!on} onClick=${() => go({ hf: l.n })} onPointerEnter=${on ? () => warm(l.n) : null} onFocus=${on ? () => warm(l.n) : null}>
           <span className="hfc-top"><span className="hfc-hf">Head First</span><span className="hfc-n">${l.n}</span></span>
           <span className="hfc-t">${cleanTitle(l.title)}</span>
+          ${isEss(k, l.n) && html`<span className="hfc-ess" lang=${ar ? 'ar' : 'en'} dir=${ar ? 'rtl' : 'ltr'}>${ar ? 'تركيز المقالي' : 'Essay focus'}</span>`}
           <span className="hfc-foot" lang=${ar ? 'ar' : 'en'} dir=${ar ? 'rtl' : 'ltr'}>${on ? (ar ? 'افتح الفصل بالعربي ←' : 'Open the chapter →') : (ar ? 'قريبًا' : 'Coming soon')}</span>
         </button></li>`; })}</ol>
     </section>`;

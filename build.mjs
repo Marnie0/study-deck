@@ -80,7 +80,8 @@ for (const [id, c] of Object.entries(COURSES)) {
     extra: c.lectures.reduce((a, l) => a + l.quiz.filter(q => originOf(q) === 'extra').length + l.extra.length, 0),
     exams: c.exams.length,
     qa: c.lectures.reduce((a, l) => a + l.qa.length, 0),
-    examQs: c.lectures.reduce((a, l) => a + l.quiz.filter(q => q.src && /^(exam|midterm)\b/i.test(q.src)).length, 0)
+    examQs: c.lectures.reduce((a, l) => a + l.quiz.filter(q => q.src && /^(exam|midterm)\b/i.test(q.src)).length, 0),
+    focus: c.focus   // exam focus (essay chapters, topics called important); undefined for most courses, so JSON drops it
   };
   for (const [key, R, SRC] of [['mid', c.midterm, MIDTERM], ['fin', c.final, FINAL]]) {
     if (!R) continue;

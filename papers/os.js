@@ -291,3 +291,199 @@ PAPERS.os = {
     ]
   }
 };
+
+// Essay drill for the 2026/2027 final (Chapters 7 and 8 are the essay focus; Part C = topics called important in the lectures). Arabic in ar/os.js, same order.
+PAPERS.os.exams.push({
+ "title": "Essay drill · Ch 7 & 8 + the doctors' list",
+ "meta": "Operating Systems final, written part · The doctor said the essay questions focus on Chapters 7 and 8; Part C covers the topics he called important in the lectures (from Shrouk's message to the class). Draft each answer before opening the model answer.",
+ "note": "Made for the 2026/2027 final (December 2026), not a real paper. Every model answer comes from this term's slides (Topics 1–8); where the slides do not cover a question (open-file locking), it is marked as the textbook's. Each question says where it was asked before.",
+ "focus": true,
+ "sections": [
+  {
+   "title": "Part A · Chapter 7 · File-System",
+   "marks": "Essay focus · 10 questions",
+   "items": [
+    {
+     "type": "written",
+     "q": "1. State the file attributes.",
+     "ans": "<b>Name</b>: the only information kept in human-readable form.<br><b>Identifier</b>: unique tag (number) that identifies the file within the file system.<br><b>Type</b>: needed for systems that support different types.<br><b>Location</b>: pointer to the file's location on the device.<br><b>Size</b>: current file size.<br><b>Protection</b>: controls who can do reading, writing, executing.<br><b>Time, date and user identification</b>: data for protection, security and usage monitoring.<br>Information about files is kept in the <b>directory structure</b>, which is maintained on the disk. Extended attributes include the file checksum.",
+     "why": "Topic 7 review question 1 (slide 3). Seven attributes; give each a short meaning."
+    },
+    {
+     "type": "written",
+     "q": "2. State the file operations.",
+     "ans": "A file is an abstract data type with these operations:<br>• <b>Create</b><br>• <b>Write</b>: at the <b>write pointer</b> location<br>• <b>Read</b>: at the <b>read pointer</b> location<br>• <b>Reposition within the file</b>: <b>seek</b><br>• <b>Delete</b><br>• <b>Truncate</b><br>• <b>Open(F<sub>i</sub>)</b>: search the directory structure on disk for entry F<sub>i</sub>, and move the content of the entry to memory<br>• <b>Close(F<sub>i</sub>)</b>: move the content of entry F<sub>i</sub> in memory to the directory structure on disk<br>To manage open files the OS keeps the <b>open-file table</b>, a per-process <b>file pointer</b>, the <b>file-open count</b> and the <b>access rights</b>.",
+     "why": "Topic 7 review question 2 (slides 5–6). Open and close are the two the doctors expect you to explain."
+    },
+    {
+     "type": "written",
+     "q": "3. Describe the open-file locking.",
+     "ans": "Open-file locking lets a process <b>lock an open file (or a region of it)</b> so that other processes cannot access it at the same time. It prevents data corruption when two programs write the same place.<br>• <b>Shared lock</b>: several processes can hold it together (like a reader lock: many readers).<br>• <b>Exclusive lock</b>: only one process can hold it (like a writer lock).<br>• While a lock is held, other processes that need it <b>wait until it is released</b>.<br>• <b>Mandatory locking</b>: the OS enforces the lock on every access (Windows).<br>• <b>Advisory locking</b>: processes must check the lock themselves; the OS does not stop them (UNIX).",
+     "why": "Topic 7 review question 3. <b>No content slide teaches it</b>: this answer is from the textbook (Silberschatz, file locking), checked against the student summary \"OS (to final)\". If it comes, write the idea + shared/exclusive + wait."
+    },
+    {
+     "type": "written",
+     "q": "4. What are the file access methods?",
+     "ans": "<b>Sequential access</b> (tape model: beginning, current position, end; read or write moves forward, rewind goes back):<br>• read next, write next, reset<br>• no read after last write (rewrite)<br><b>Direct access</b>: the file is fixed-length logical records:<br>• read n, write n, position to n, read next, write next, rewrite n<br>• n = <b>relative block number</b> (lets the OS decide where to place the file)<br><b>Simulating sequential access on a direct-access file</b> (cp = current position):<pre>reset       →  cp = 0;\nread next   →  read cp;  cp = cp + 1;\nwrite next  →  write cp; cp = cp + 1;</pre>",
+     "why": "Topic 7 review question 4 (slides 9–11). Draw the cp table: it is the easy marks."
+    },
+    {
+     "type": "written",
+     "q": "5. Differentiate between single-level and two-level directory.",
+     "ans": "<table><tr><th></th><th>Single-level</th><th>Two-level</th></tr><tr><td>Structure</td><td>A single directory for <b>all users</b></td><td>A <b>separate directory for each user</b> (UFD, user file directory, under the MFD, master file directory)</td></tr><tr><td>Naming</td><td><b>Naming problem</b>: all files must have unique names</td><td>Different users can have the <b>same file name</b>; files are named by a <b>path name</b></td></tr><tr><td>Grouping</td><td><b>Grouping problem</b>: no logical grouping</td><td><b>No grouping capability</b></td></tr><tr><td>Searching</td><td>Slow as the directory grows</td><td><b>Efficient searching</b></td></tr></table>Next step: <b>tree-structured</b> directories add grouping, a current (working) directory and absolute or relative path names.",
+     "why": "Topic 7 review question 5 (slides 14–16). A table with naming, grouping and searching is what earns the marks."
+    },
+    {
+     "type": "written",
+     "q": "6. Describe in detail the three allocation methods.",
+     "ans": "An allocation method refers to how disk blocks are allocated for files.<br><b>1. Contiguous allocation</b>: each file occupies a set of contiguous blocks.<br>• Best performance in most cases.<br>• Simple: only the <b>starting location (block #) and length</b> (number of blocks) are required (e.g. mail: start 19, length 6).<br>• Problems: finding space for the file, knowing the file size, <b>external fragmentation</b>, need for compaction off-line (downtime) or on-line.<br><b>2. Linked allocation</b>: each file is a linked list of blocks scattered anywhere on the disk.<br>• Each block contains a pointer to the next block; the file ends at a null pointer; the free-space management system is called when a new block is needed.<br>• Advantages: no external fragmentation, no compaction, no need to declare the size at creation.<br>• Disadvantages: reliability (pointers lost or damaged), locating a block can take many I/Os and disk seeks, space is required for pointers.<br>• <b>FAT</b> variation: the links are kept in a table at the start of the volume (test: 217 → 618 → 339).<br><b>3. Indexed allocation</b>: each file has its own <b>index block(s)</b> of pointers to its data blocks (jeep → index block 19: 9, 16, 1, 10, 25, −1 …).<br>• Needs an index table; <b>random access</b>; dynamic access <b>without external fragmentation</b>, but has the <b>overhead of the index block</b>.<br>• Max 256 KB with 512-byte blocks → only 1 index block. Unbounded length (512-word blocks) → <b>linked scheme</b>: link the blocks of the index table (no limit on size).",
+     "why": "Asked in four finals: 2021/22 Q1-7, 2022/23 Q2-f, 2023/24 Q2-c (indexed in detail), 2024/25 Q1-5 (linked and indexed); also Topic 7 review questions 6–7 (slides 26–33). Draw a small figure for each method if you have time."
+    },
+    {
+     "type": "written",
+     "q": "7. Differentiate between linked allocation and indexed allocation.",
+     "ans": "<table><tr><th></th><th>Linked allocation</th><th>Indexed allocation</th></tr><tr><td>Idea</td><td>Each file is a linked list of disk blocks; each block holds a pointer to the next; the file ends at a null pointer</td><td>Each file has its own index block containing pointers to all its data blocks</td></tr><tr><td>Directory holds</td><td>Start (and end) block</td><td>Address of the index block</td></tr><tr><td>Access</td><td>Sequential only; locating a block needs many I/Os and seeks</td><td>Random (direct) access through the index</td></tr><tr><td>Fragmentation</td><td>No external fragmentation, no compaction</td><td>No external fragmentation</td></tr><tr><td>Size at creation</td><td>Not needed</td><td>Not needed</td></tr><tr><td>Overhead / problems</td><td>Space for pointers in each block; reliability (lost or damaged pointer)</td><td>Overhead of the index block; large files need linked index blocks</td></tr><tr><td>Variant</td><td>FAT keeps the links in a table</td><td>Linked scheme of index blocks for unbounded size</td></tr></table>",
+     "why": "Final 2025/2026 Q2-b. Topic 7, slides 28–33. A table with idea, directory entry, access, fragmentation and overhead."
+    },
+    {
+     "type": "written",
+     "q": "8. Explain the File-Allocation Table (FAT) using the lecture's example.",
+     "ans": "FAT is a variation of <b>linked allocation</b>: instead of a pointer inside each data block, the links are kept in a <b>table at the beginning of the volume</b>, with <b>one entry per disk block</b> (indexed 0 … no. of disk blocks − 1).<br>Slide example: the directory entry <b>test</b> holds <b>start block 217</b>.<pre>directory: test ... start 217\nFAT[217] = 618\nFAT[618] = 339\nFAT[339] = end of file (blank on the slide; written −1)\nchain: 217 → 618 → 339</pre>To read block i of the file, follow the chain in the FAT (which can be cached in memory) instead of reading every data block on the way.",
+     "why": "Topic 7 slide 30. Careful: the \"−1\" printed under the slide's FAT is part of the row label \"no. of disk blocks − 1\"; the slide leaves 339's entry blank."
+    },
+    {
+     "type": "written",
+     "q": "9. Describe file sharing and protection. How is a file protected in UNIX?",
+     "ans": "<b>Sharing</b> on multi-user systems is desirable and may be done through a <b>protection scheme</b>; on distributed systems files are shared across a network (<b>NFS</b>). <b>User IDs</b> identify users (per-user permissions); <b>group IDs</b> give group access rights; each file has an <b>owner</b> and a <b>group</b>.<br><b>Protection</b>: the file owner/creator should be able to control <b>what can be done and by whom</b>. Types of access: <b>read, write, execute, append, delete, list</b>.<br><b>UNIX</b>: modes of access read, write, execute (RWX) for three classes of users:<pre>owner  access  7  →  1 1 1   (RWX)\ngroup  access  6  →  1 1 0   (RW-)\npublic access  1  →  0 0 1   (--X)\n\nchmod 761 game</pre>Ask the manager to create a group (say G) and add users, then attach the group to the file. Windows uses <b>access-control lists</b>: each user or group gets Allow / Deny for full control, modify, read &amp; execute, read, write and special permissions.",
+     "why": "Topic 7 slides 20–23 (sharing, protection, access lists and groups)."
+    },
+    {
+     "type": "written",
+     "q": "10. Describe the directory structure: its operations, its organization goals, and how a directory is implemented.",
+     "ans": "A <b>directory</b> is a collection of nodes containing information about all files; <b>both the directory structure and the files reside on disk</b>.<br><b>Operations</b>: search for a file, create a file, delete a file, list a directory, rename a file, traverse the file system.<br><b>Organize the directory to obtain</b>: <b>Efficiency</b> (locating a file quickly); <b>Naming</b> (convenient to users: two users can have the same name for different files, the same file can have several different names); <b>Grouping</b> (logical grouping of files by properties, e.g. all Java programs, all games).<br><b>Directory implementation</b>:<br>• <b>Linear list</b> of file names with pointers to the data blocks: simple to program, but time-consuming to execute (linear search); could keep it ordered alphabetically via a linked list or a B+ tree.<br>• <b>Hash table</b>: linear list with a hash data structure: decreases directory search time; <b>collisions</b> (two file names hash to the same location); only good if entries are fixed size, or use the chained-overflow method.",
+     "why": "Topic 7 slides 12–14 and 25."
+    }
+   ]
+  },
+  {
+   "title": "Part B · Chapter 8 · I/O Systems",
+   "marks": "Essay focus · 10 questions",
+   "items": [
+    {
+     "type": "written",
+     "q": "1. State the advantages of using DMA (Direct Memory Access).",
+     "ans": "• Used for high-speed I/O devices able to transmit at close to memory speeds.<br>• Avoids programmed I/O (one byte at a time) for large data movement: the controller transfers <b>blocks</b> directly between the device and main memory <b>without CPU intervention</b> (bypasses the CPU).<br>• <b>Only one interrupt per block</b> rather than one per byte, so fewer interrupts and context switches.<br>• The CPU is free to do other work during the transfer. Cycle stealing costs a little, but it is still much more efficient.",
+     "why": "Final 2021/22 Q1-8 and Final 2024/25 Q1-6; Topic 8 review question 1 (slide 11)."
+    },
+    {
+     "type": "written",
+     "q": "2. State the six-step process to perform DMA transfer.",
+     "ans": "1. Device driver is told to transfer disk data to a buffer at address X.<br>2. Device driver tells the disk controller to transfer C bytes from disk to the buffer at address X.<br>3. Disk controller initiates the DMA transfer.<br>4. Disk controller sends each byte to the DMA controller.<br>5. DMA controller transfers bytes to buffer X, increasing the memory address and decreasing C until C = 0.<br>6. When C = 0, DMA interrupts the CPU to signal transfer completion.",
+     "why": "Final 2023/24 Q2-d and Final 2025/26 Q3-b; Topic 8 review question 3 (slide 12). Learn the six steps word for word, with X and C."
+    },
+    {
+     "type": "written",
+     "q": "3. Draw the block diagram of the interrupt-driven I/O cycle.",
+     "ans": "<pre>          CPU                                 I/O controller\n\n 1  device driver initiates I/O  ───────►  2  initiates I/O\n  ┊                                              │\n  ┊ CPU executing checks for                     ▼\n  ┊ interrupts between instructions          3  input ready, output\n  ▼                                             complete, or error:\n 4  CPU receiving interrupt,      ◄───────     generates interrupt signal\n    transfers control to\n    interrupt handler\n  ▼\n 5  interrupt handler processes data,\n    returns from interrupt\n  ▼\n 6  CPU resumes processing of\n    interrupted task\n  │\n  └──── 7 ────►  back to 1</pre>Two columns (CPU on the left, I/O controller on the right), seven numbered arrows; the CPU checks the <b>interrupt-request line</b> after every instruction, saves state, runs the handler at a fixed address, then restores state.",
+     "why": "Topic 8 review question 2 (slide 9). The student summary leaves this answer blank, so practise drawing it here."
+    },
+    {
+     "type": "written",
+     "q": "4. What are the various kinds of performance overheads associated with servicing an interrupt?",
+     "ans": "When an interrupt occurs, the currently executing process is interrupted and its <b>state is stored in its PCB</b>. The <b>interrupt service routine</b> is then run to deal with the interrupt. On completion, the <b>state of the process is restored</b> and the process resumes. So the overheads are the cost of <b>saving and restoring process state</b> (context switches) plus executing the handler (and data copying).",
+     "why": "Final 2022/23 Q2-g; Topic 8 review question 4 (slide 16)."
+    },
+    {
+     "type": "written",
+     "q": "5. How can I/O performance be improved?",
+     "ans": "I/O is a major factor in system performance: it demands the CPU to execute device-driver and kernel I/O code, causes <b>context switches due to interrupts</b>, and causes <b>data copying</b>. To improve performance:<br>• <b>Reduce the number of context switches</b><br>• <b>Reduce data copying</b><br>• <b>Reduce interrupts</b> by using large transfers, smart controllers, polling<br>• <b>Use DMA</b><br>• <b>Use smarter hardware devices</b><br>• <b>Balance CPU, memory, bus and I/O performance</b> for the highest throughput",
+     "why": "Topic 8 review question 5 (slide 17). Shrouk's list also names \"Performance (how to improve the performance)\". Six bullets, in the slide's order."
+    },
+    {
+     "type": "written",
+     "q": "6. Describe polling (handshaking). Why are interrupts often better?",
+     "ans": "<b>Polling</b>, for each byte of I/O:<br>1. Read the <b>busy bit</b> from the status register until it is 0.<br>2. The host sets the read or write bit, and if writing copies the data into the data-out register.<br>3. The host sets <b>command-ready</b>.<br>4. The controller sets busy, executes the transfer.<br>5. The controller clears busy, error and command-ready when the transfer is done.<br>Step 1 is a <b>busy-wait cycle</b> waiting for I/O from the device: reasonable if the device is fast, but <b>inefficient if the device is slow</b> (the CPU could switch to other tasks).<br><b>Interrupts</b>: it is more efficient for the controller to <b>notify the CPU</b> when the device is ready. The CPU senses the <b>interrupt-request line</b> after every instruction; when it is asserted, it saves state and jumps to the <b>interrupt handler</b>, which finds the cause, processes it, restores state and returns.",
+     "why": "Topic 8 slides 7–8."
+    },
+    {
+     "type": "written",
+     "q": "7. Describe the DMA: why is it used and how does it work?",
+     "ans": "DMA is used to <b>avoid programmed I/O</b> (one byte at a time) for large data movement. It requires a <b>DMA controller</b> and <b>bypasses the CPU</b> to transfer data directly between the I/O device and memory.<br>The OS writes a <b>DMA command block</b> into memory:<br>1. Source and destination addresses<br>2. Read or write mode<br>3. Count of bytes<br>4. Writes the location of the command block to the DMA controller<br>5. <b>Bus mastering</b> of the DMA controller: it grabs the bus from the CPU (<b>cycle stealing</b> from the CPU, but still much more efficient)<br>6. When done, it <b>interrupts</b> to signal completion",
+     "why": "Topic 8 slide 11. Do not mix this list (the command block) with the six steps of a transfer (slide 12)."
+    },
+    {
+     "type": "written",
+     "q": "8. Explain the I/O hardware: ports, buses, controllers, device registers and memory-mapped I/O.",
+     "ans": "Devices interface with the computer through signals: <b>port</b> = connection point for a device; <b>bus</b> = shared direct access (PCI common in PCs and servers, PCI Express; an <b>expansion bus</b> connects relatively slow devices); <b>controller (host adapter)</b> = electronics that operate a port, bus or device (sometimes integrated, sometimes a separate circuit board; contains a processor, microcode, private memory, bus controller).<br><b>Device registers</b>: the driver places commands, addresses and data to write, or reads data after the command executes: <b>data-in</b>, <b>data-out</b>, <b>status</b>, <b>control</b> registers (typically 1–4 bytes, or a FIFO buffer).<br>Devices have <b>addresses</b>, used by <b>direct I/O instructions</b> or <b>memory-mapped I/O</b>: the device data and command registers are mapped into the processor address space (especially for large address spaces, e.g. graphics).<br>Device drivers encapsulate device details and present a device-access interface to the I/O subsystem.",
+     "why": "Topic 8 slides 2–5."
+    },
+    {
+     "type": "written",
+     "q": "9. Differentiate between block and character devices, and state the characteristics of I/O devices.",
+     "ans": "<table><tr><th></th><th>Block devices</th><th>Character devices</th></tr><tr><td>Examples</td><td>Disk drives</td><td>Keyboards, mice, serial ports</td></tr><tr><td>Commands</td><td>read, write, seek</td><td><code>get()</code>, <code>put()</code></td></tr><tr><td>Access</td><td>Raw I/O, direct I/O or file-system access; memory-mapped file access possible (via demand paging); DMA</td><td>Libraries layered on top allow line editing</td></tr></table><b>Characteristics</b> (devices vary in many dimensions): character-stream or block; sequential or random-access; synchronous or asynchronous (or both); sharable or dedicated; speed of operation; read-write, read-only or write-only.",
+     "why": "Topic 8 slides 13 and 15."
+    },
+    {
+     "type": "written",
+     "q": "10. Describe the kernel I/O structure.",
+     "ans": "I/O system calls encapsulate device behaviours in generic classes; the <b>device-driver layer hides differences among I/O controllers from the kernel</b>, so new devices using already-implemented protocols need no extra work.<pre>                 kernel\n         kernel I/O subsystem          ┐\n  SCSI │ keyboard │ mouse │ PCI │ floppy │ ATAPI   device drivers   ┘ software\n ──────────────────────────────────────────────────────────\n  SCSI │ keyboard │ mouse │ PCI │ floppy │ ATAPI   device controllers ┐\n  devices: SCSI devices, keyboard, mouse,                          │ hardware\n  PCI bus, floppy-disk drives, ATAPI (disks, tapes, drives)        ┘</pre>The line between the drivers and the controllers is the software–hardware boundary.",
+     "why": "Topic 8 slide 14."
+    }
+   ]
+  },
+  {
+   "title": "Part C · Called important in the lectures (Chapters 1–6)",
+   "marks": "From Shrouk's list · 8 questions",
+   "items": [
+    {
+     "type": "written",
+     "q": "1. Differentiate between a zombie and an orphan process.",
+     "ans": "<table><tr><th></th><th>Zombie</th><th>Orphan</th></tr><tr><td>What happened</td><td>The <b>child has terminated</b>, but <b>no parent is waiting</b>: the parent has not called <code>wait()</code> yet</td><td>The <b>parent terminated without invoking</b> <code>wait()</code>, so the child is left without a parent</td></tr><tr><td>Still running?</td><td>No: finished, only its entry (status) is kept until the parent collects it</td><td>Yes, it may still be running</td></tr></table><code>pid = wait(&amp;status);</code> returns the status and pid of the terminated child. Related: some OSs do not let a child exist after its parent ends (<b>cascading termination</b>, initiated by the OS).",
+     "why": "Topic 2, process termination (slide on wait()). On Shrouk's list."
+    },
+    {
+     "type": "written",
+     "q": "2. Draw and describe the process states (the process life cycle).",
+     "ans": "<pre>        admitted            interrupt            exit\n  new ─────────► ready ◄──────────── running ─────────► terminated\n                   ▲   ───────────────►  │\n                   │   scheduler dispatch│\n   I/O or event    │                     │ I/O or event wait\n   completion      └────── waiting ◄─────┘</pre><b>new</b>: the process is being created. <b>ready</b>: waiting to be assigned to a processor. <b>running</b>: instructions are being executed. <b>waiting</b>: waiting for some event (I/O completion, signal). <b>terminated</b>: finished execution.",
+     "why": "Final 2021/22 and Final 2024/25; Topic 2 slides 4–5. \"Process cycle\" on Shrouk's list. If it says CPU–I/O burst cycle instead, that is Topic 3 slide 2."
+    },
+    {
+     "type": "written",
+     "q": "3. What are the four necessary conditions for deadlock, and how is deadlock prevented?",
+     "ans": "<b>Conditions</b>: mutual exclusion, hold and wait, no preemption, circular wait (all four simultaneously).<br><b>Prevention</b> (deny one condition):<br>• Mutual exclusion: not required for sharable resources (read-only files), but must hold for non-sharable ones.<br>• Hold and wait: request all resources before execution, or only when holding none (low utilization, starvation).<br>• No preemption: a process that cannot get a requested resource releases all the resources it holds.<br>• Circular wait: total ordering of resource types; request in increasing order.",
+     "why": "Final 2022/23 Q2-e (also 2021/22, 2024/25); Topic 6 slides 3 and 11–13. On Shrouk's list."
+    },
+    {
+     "type": "written",
+     "q": "4. What is the operating-system definition, and what are its objectives (goals)?",
+     "ans": "An operating system is a program that acts as an <b>intermediary between a user of a computer and the computer hardware</b>. There is no universally accepted definition, but:<br>• <b>OS is a resource allocator</b>: manages all resources and decides between conflicting requests for efficient and fair resource use.<br>• <b>OS is a control program</b>: controls execution of programs to prevent errors and improper use of the computer.<br>• \"Everything a vendor ships when you order an operating system\" is a good approximation (but varies wildly).<br>• \"The one program running at all times on the computer\" is the <b>kernel</b>. Everything else is either a system program (ships with the OS) or an application program.<br><br><b>Goals</b>: 1. <b>Execute user programs</b> and make solving user problems easier.<br>2. Make the computer system <b>convenient</b> to use.<br>3. Use the computer hardware in an <b>efficient</b> manner.",
+     "why": "Final 2022/23 and 2025/26 (definition), Final 2023/24 (goals); Topic 1 slides 3 and 7–8. On Shrouk's list."
+    },
+    {
+     "type": "written",
+     "q": "5. Describe the memory allocation strategies for the dynamic storage-allocation problem (first-fit, best-fit, worst-fit).",
+     "ans": "<b>Dynamic storage-allocation problem</b>: how to satisfy a request of size <i>n</i> from a list of free holes?<br>• <b>First-fit</b>: allocate the <b>first</b> hole that is big enough.<br>• <b>Best-fit</b>: allocate the <b>smallest</b> hole that is big enough; must search the entire list, unless ordered by size; produces the smallest leftover hole.<br>• <b>Worst-fit</b>: allocate the <b>largest</b> hole; must also search the entire list; produces the largest leftover hole.<br>First-fit and best-fit are better than worst-fit in terms of speed and storage utilization.<br>Slide example (100, 500, 200, 300, 600 KB; processes 212, 417, 112, 426 KB): first-fit and worst-fit leave 426 K waiting; <b>best-fit places all four</b> (212 → 300, 417 → 500, 112 → 200, 426 → 600).",
+     "why": "Topic 4 slides 17–20; the 100/500/200/300/600 problem came in Finals 2023/24 and 2025/26. \"Allocation method\" on Shrouk's list most likely means the <b>file allocation methods</b> (Part A, Q6–7); this is the memory one, in case."
+    },
+    {
+     "type": "written",
+     "q": "6. Discuss the scheduling criteria (the optimization criteria).",
+     "ans": "CPU utilization (max), throughput (max: processes completed per time unit), turnaround time (min: time to execute a process), waiting time (min: time in the ready queue), response time (min: time from request to first response).<br><b>Optimization criteria</b>: <b>max</b> CPU utilization, <b>max</b> throughput, <b>min</b> turnaround time, <b>min</b> waiting time, <b>min</b> response time.",
+     "why": "Midterm 2021/22 A-d; Topic 3 slides 7–8. \"Scheduling criteria\" and most likely \"Optimisation\" on Shrouk's list (which to maximize, which to minimize). SJF is the optimal algorithm for minimum average waiting time."
+    },
+    {
+     "type": "written",
+     "q": "7. What is the CPU scheduler? When do scheduling decisions take place, and what does the dispatcher do?",
+     "ans": "The <b>CPU scheduler</b> (short-term scheduler) selects a process from the processes in the <b>ready queue</b> and allocates a CPU core to it (the queue may be ordered in various ways).<br>CPU-scheduling decisions may take place when a process:<br>1. switches from <b>running to waiting</b><br>2. switches from <b>running to ready</b><br>3. switches from <b>waiting to ready</b><br>4. <b>terminates</b><br>For 1 and 4 there is no choice (a new process must be selected): <b>non-preemptive</b>. For 2 and 3 there is a choice: <b>preemptive</b> (can cause race conditions when data is shared).<br>The <b>dispatcher</b> gives control of the CPU to the process selected by the scheduler: switching context, switching to user mode, jumping to the proper location in the user program to restart it. <b>Dispatch latency</b> = time to stop one process and start another.",
+     "why": "Topic 3 slides 3–6. \"CPU Scheduler\" on Shrouk's list."
+    },
+    {
+     "type": "written",
+     "q": "8. Describe the differences among short-term, medium-term and long-term scheduling.",
+     "ans": "Short-term (CPU scheduler): selects the next ready process for the CPU; runs every few ms, so it must be fast.<br>Medium-term: swaps processes out of memory to disk and back in, to decrease the degree of multiprogramming.<br>Long-term (job scheduler): selects which processes enter the ready queue; runs infrequently (seconds, minutes); controls the degree of multiprogramming.",
+     "why": "Finals 2022/23, 2023/24 and 2025/26 (short vs long), Midterm 2021/22; Topic 2 slides 11–12. On Shrouk's list."
+    }
+   ]
+  }
+ ]
+});
