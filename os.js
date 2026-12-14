@@ -6272,8 +6272,8 @@ COURSES.os = {
 };
 
 // Exam focus for the 2026/2027 final, shown on the course page, the Final page and the Final summary (copied to the manifest by build.mjs).
-// essay: what the doctor told the class in December 2026. hot: topics he called important during the lectures, from Shrouk's
-// message to the class (she said they are important, not that they are the exam). at = [lecture, note-section index]. drill = index of the
+// essay: what the doctor told the class in December 2026. hot: topics he called important during the lectures, from a classmate's
+// notes (important, not announced as the exam). at = [lecture, note-section index]. drill = index of the
 // "Essay drill" paper in the combined exams list (os.js exams, then papers/os.js).
 COURSES.os.focus = {
  "updated": "December 2026",
@@ -6283,8 +6283,8 @@ COURSES.os.focus = {
   "ar": "الدكتور قال إن <b>أسئلة المقالي هتركّز على شابتر 7 و8</b> (الـ File-System والـ I/O Systems). ذاكر كل أسئلة المراجعة بتاعة الشابترين دول لحد ما تقدر تكتبها من غير ما تبص في الملخص."
  },
  "hot": {
-  "en": "From Shrouk's message to the class: topics the doctor called important during the lectures. She stressed he did not say they are the exam or the essay, only that they are important. Tick each one when you can explain it without notes.",
-  "ar": "من رسالة شروق للدفعة: مواضيع الدكتور قال عليها مهمة أثناء المحاضرات. هي أكدت إنه ماقالش إنها الامتحان أو المقالي، بس قال إنها مهمة. علّم على كل واحد لما تعرف تشرحه من غير ما تبص.",
+  "en": "From a classmate's notes: topics the doctor called important during the lectures. He did not say they are the exam or the essay, only that they are important. Tick each one when you can explain it without notes.",
+  "ar": "من ملاحظات واحد من الدفعة: مواضيع الدكتور قال عليها مهمة أثناء المحاضرات. هو ماقالش إنها الامتحان أو المقالي، بس قال إنها مهمة. علّم على كل واحد لما تعرف تشرحه من غير ما تبص.",
   "items": [
    {"t": "Difference between zombie and orphan", "ar": "الفرق بين الـ zombie والـ orphan", "at": [[2, 4]]},
    {"t": "Process cycle (process states)", "ar": "الـ Process cycle (حالات الـ process)", "at": [[2, 1], [3, 0]]},

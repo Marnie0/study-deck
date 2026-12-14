@@ -1052,7 +1052,7 @@ function start() {
     const arL = arLec(k, lec.n);
     const notesBody = useMemo(() => lec.notes.map((s, i) => { const an = arL && arL.notes && arL.notes[i]; return html`<section key=${i} className=${'note' + (hotAt(k, lec.n, i).length ? ' hot' : '')} id=${'sec-' + lec.n + '-' + i} data-i=${i}>
             <h3><span className="sec">§${i + 1}</span><${H} h=${s.h} />${s.ly && html` <span className="srcbadge summary" title="This part is from last year's slides and is not in this term's slides">Last year's slides</span>`}</h3>
-            ${hotAt(k, lec.n, i).length > 0 && html`<p className="hotrow">${hotAt(k, lec.n, i).map((t, j) => html`<span key=${j} className="hotbadge" title="The doctor called this important in the lecture (from Shrouk's message to the class)">★ Doctor said important: ${strip(t.t)}</span>`)}</p>`}
+            ${hotAt(k, lec.n, i).length > 0 && html`<p className="hotrow">${hotAt(k, lec.n, i).map((t, j) => html`<span key=${j} className="hotbadge" title="The doctor called this important in the lecture (as a classmate noted it)">★ Doctor said important: ${strip(t.t)}</span>`)}</p>`}
             <${Ar} t=${an && an.h} cls="arh" />
             ${s.formula && html`<div className="formula">${s.formula.join('\n')}</div>`}
             ${s.table && html`<div className="tbl"><table>

@@ -4505,7 +4505,7 @@ AR.os.exams.push({
      "ans": "لما interrupt يحصل، الـ process الشغالة بتتقاطع و<b>الـ state بتاعتها بتتحفظ في الـ PCB بتاعها</b>. وبعدين الـ <b>interrupt service routine</b> بتشتغل عشان تتعامل مع الـ interrupt. لما تخلص، <b>الـ state بتاعة الـ process بترجع</b> والـ process بتكمّل. فالـ overheads هي تكلفة <b>حفظ واسترجاع الـ process state</b> (context switches) وكمان تنفيذ الـ handler (ونسخ الداتا)."
     },
     {
-     "why": "سؤال المراجعة 5 في Topic 8 (سلايد 17)، وكمان في لستة شروق \"Performance\". 6 نقط بترتيب السلايد.",
+     "why": "سؤال المراجعة 5 في Topic 8 (سلايد 17)، وكمان في لستة الدكتور \"Performance\". 6 نقط بترتيب السلايد.",
      "ans": "الـ I/O عامل كبير في الـ performance: بيشغّل الـ CPU في كود الـ drivers، وبيعمل <b>context switches بسبب الـ interrupts</b>، وبيعمل <b>data copying</b>. وعشان نحسّن:<br>• <b>نقلل الـ context switches</b><br>• <b>نقلل الـ data copying</b><br>• <b>نقلل الـ interrupts</b> بـ transfers كبيرة وsmart controllers وpolling<br>• <b>نستخدم DMA</b><br>• <b>نستخدم hardware أذكى</b><br>• <b>نوازن</b> بين الـ CPU والـ memory والـ bus والـ I/O عشان أعلى throughput"
     },
     {
@@ -4533,35 +4533,35 @@ AR.os.exams.push({
   {
    "items": [
     {
-     "why": "Topic 2، الـ process termination. موجود في لستة شروق.",
+     "why": "Topic 2، الـ process termination. موجود في لستة الدكتور.",
      "ans": "<table><tr><th></th><th>Zombie</th><th>Orphan</th></tr><tr><td>اللي حصل</td><td>الـ <b>child خلص</b>، بس <b>مفيش parent مستنيه</b>: الـ parent لسه ماعملش <code>wait()</code></td><td>الـ <b>parent خلص من غير ما يعمل</b> <code>wait()</code>، فالـ child فضل من غير parent</td></tr><tr><td>لسه شغال؟</td><td>لأ: خلص، والـ status بتاعه بس محفوظ لحد ما الـ parent ياخده</td><td>أيوه، ممكن يكون لسه شغال</td></tr></table>وبعض الـ OSs مش بتسمح للـ child يفضل بعد الـ parent (<b>cascading termination</b>)."
     },
     {
-     "why": "جه في Final 2021/22 وFinal 2024/25. وده \"Process cycle\" اللي في لستة شروق؛ ولو قصده الـ CPU–I/O burst cycle يبقى Topic 3 سلايد 2.",
+     "why": "جه في Final 2021/22 وFinal 2024/25. وده \"Process cycle\" اللي في لستة الدكتور؛ ولو قصده الـ CPU–I/O burst cycle يبقى Topic 3 سلايد 2.",
      "ans": "<pre>        admitted            interrupt            exit\n  new ─────────► ready ◄──────────── running ─────────► terminated\n                   ▲   ───────────────►  │\n                   │   scheduler dispatch│\n   I/O or event    │                     │ I/O or event wait\n   completion      └────── waiting ◄─────┘</pre>• الـ <b>new</b>: الـ process بتتعمل.<br>• الـ <b>ready</b>: مستنية تاخد processor.<br>• الـ <b>running</b>: الـ instructions بتتنفذ.<br>• الـ <b>waiting</b>: مستنية event (إن الـ <bdi dir=\"ltr\">I/O</bdi> يخلص، أو signal).<br>• الـ <b>terminated</b>: خلصت تنفيذ."
     },
     {
-     "why": "جه في Final 2022/23 (وكمان 2021/22 و2024/25). موجود في لستة شروق.",
+     "why": "جه في Final 2022/23 (وكمان 2021/22 و2024/25). موجود في لستة الدكتور.",
      "ans": "<b>الشروط</b>: الـ mutual exclusion والـ hold and wait والـ no preemption والـ circular wait (الأربعة مع بعض في نفس الوقت).<br><b>الـ Prevention</b> (امنع شرط واحد):<br>• الـ Mutual exclusion: مش مطلوب للـ resources اللي ينفع تتشارك (read-only files)، بس لازم يتحقق للـ resources اللي ماينفعش تتشارك.<br>• الـ Hold and wait: اطلب كل الـ resources قبل التنفيذ، أو اطلب بس وإنت مش ماسك حاجة (utilization واطي، starvation).<br>• الـ No preemption: الـ process اللي مش قادرة تاخد resource طلبته بتسيب كل الـ resources اللي ماسكاها.<br>• الـ Circular wait: ترتيب كامل (total ordering) للـ resource types؛ والطلب بترتيب تصاعدي."
     },
     {
-     "why": "جه في Final 2022/23 و2025/26 (التعريف) وFinal 2023/24 (الأهداف). موجود في لستة شروق.",
+     "why": "جه في Final 2022/23 و2025/26 (التعريف) وFinal 2023/24 (الأهداف). موجود في لستة الدكتور.",
      "ans": "الـ operating system هو برنامج بيقف <b>وسيط بين الـ user بتاع الكمبيوتر والـ hardware</b>. مفيش تعريف واحد متفق عليه، بس:<br>• <b>الـ OS هو resource allocator</b>: بيدير كل الـ resources وبيحكم بين الطلبات المتعارضة عشان الاستخدام يبقى efficient وعادل.<br>• <b>الـ OS هو control program</b>: بيتحكم في تنفيذ البرامج عشان يمنع الأخطاء والاستخدام الغلط للكمبيوتر.<br>• \"كل حاجة الـ vendor بيبعتهالك لما تطلب operating system\" تقريب كويس (بس بيختلف جدًا).<br>• \"البرنامج الوحيد اللي شغال طول الوقت على الكمبيوتر\" هو الـ <b>kernel</b>. وأي حاجة تانية يا system program (جاي مع الـ OS) يا application program.<br><br><b>الأهداف</b>: (1) <b>تشغيل برامج الـ user</b> وتسهيل حل مشاكل الـ user.<br>(2) إن الـ computer system يبقى <b>مريح (convenient)</b> في الاستخدام.<br>(3) استخدام الـ hardware بطريقة <b>efficient</b>."
     },
     {
-     "why": "Topic 4 سلايد 17 لـ 20، والمسألة دي جت في 2023/24 و2025/26. \"Allocation method\" في لستة شروق غالبًا قصدها الـ <b>file allocation</b> (الجزء A سؤال 6 و7)، وده بتاع الـ memory احتياطي.",
+     "why": "Topic 4 سلايد 17 لـ 20، والمسألة دي جت في 2023/24 و2025/26. \"Allocation method\" في لستة الدكتور غالبًا قصدها الـ <b>file allocation</b> (الجزء A سؤال 6 و7)، وده بتاع الـ memory احتياطي.",
      "ans": "الـ <b>Dynamic storage-allocation problem</b>: إزاي نلبّي طلب حجمه n من لستة holes فاضية؟<br>• <b>First-fit</b>: أول hole يكفي.<br>• <b>Best-fit</b>: أصغر hole يكفي (لازم ندوّر في اللستة كلها إلا لو مترتبة بالحجم)، وبيسيب أصغر باقي.<br>• <b>Worst-fit</b>: أكبر hole (ندوّر في اللستة كلها)، وبيسيب أكبر باقي.<br>الـ first-fit والـ best-fit أحسن من الـ worst-fit في السرعة والاستغلال. وفي مثال السلايد الـ <b>best-fit</b> بس هو اللي حط الـ 4 processes."
     },
     {
-     "why": "جه في Midterm 2021/22. ده \"Scheduling criteria\" وغالبًا \"Optimisation\" اللي في لستة شروق (إيه نكبّره وإيه نصغّره). والـ SJF هو الـ optimal لأقل average waiting time.",
+     "why": "جه في Midterm 2021/22. ده \"Scheduling criteria\" وغالبًا \"Optimisation\" اللي في لستة الدكتور (إيه نكبّره وإيه نصغّره). والـ SJF هو الـ optimal لأقل average waiting time.",
      "ans": "الـ CPU utilization (max)، الـ throughput (max: الـ processes اللي بتخلص في وحدة الزمن)، الـ turnaround time (min: وقت تنفيذ الـ process)، الـ waiting time (min: الوقت في الـ ready queue)، الـ response time (min: الوقت من الـ request لأول response).<br><b>الـ Optimization criteria</b>: <b>أعلى</b> CPU utilization و<b>أعلى</b> throughput، و<b>أقل</b> turnaround و<b>أقل</b> waiting و<b>أقل</b> response time."
     },
     {
-     "why": "Topic 3 سلايد 3 لـ 6. \"CPU Scheduler\" في لستة شروق.",
+     "why": "Topic 3 سلايد 3 لـ 6. \"CPU Scheduler\" في لستة الدكتور.",
      "ans": "الـ <b>CPU scheduler</b> (الـ short-term) بيختار process من الـ <b>ready queue</b> ويدّيها CPU core.<br>القرار بيتاخد لما الـ process: (1) تروح من <b>running لـ waiting</b>، (2) من <b>running لـ ready</b>، (3) من <b>waiting لـ ready</b>، (4) <b>تخلص</b>. في 1 و4 مفيش اختيار (<b>non-preemptive</b>)، وفي 2 و3 فيه اختيار (<b>preemptive</b>، وممكن يعمل race conditions).<br>الـ <b>dispatcher</b> بيسلّم الـ CPU للـ process اللي اتختارت: context switch، والتحويل لـ user mode، والقفز للمكان الصح في البرنامج. والـ <b>dispatch latency</b> = وقت إيقاف process وتشغيل التانية."
     },
     {
-     "why": "جه في 2022/23 و2023/24 و2025/26 وMidterm 2021/22. موجود في لستة شروق.",
+     "why": "جه في 2022/23 و2023/24 و2025/26 وMidterm 2021/22. موجود في لستة الدكتور.",
      "ans": "الـ Short-term (CPU scheduler): بيختار الـ ready process الجاية للـ CPU؛ بيشتغل كل كام ms، فلازم يبقى سريع.<br>الـ Medium-term: بيعمل swap للـ processes من الـ memory للـ disk ويرجّعها تاني، عشان يقلل الـ degree of multiprogramming.<br>الـ Long-term (job scheduler): بيختار أنهي processes تدخل الـ ready queue؛ بيشتغل قليل (ثواني، دقايق)؛ وبيتحكم في الـ degree of multiprogramming."
     }
    ]

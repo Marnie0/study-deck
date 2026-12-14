@@ -295,7 +295,7 @@ PAPERS.os = {
 // Essay drill for the 2026/2027 final (Chapters 7 and 8 are the essay focus; Part C = topics called important in the lectures). Arabic in ar/os.js, same order.
 PAPERS.os.exams.push({
  "title": "Essay drill · Ch 7 & 8 + the doctors' list",
- "meta": "Operating Systems final, written part · The doctor said the essay questions focus on Chapters 7 and 8; Part C covers the topics he called important in the lectures (from Shrouk's message to the class). Draft each answer before opening the model answer.",
+ "meta": "Operating Systems final, written part · The doctor said the essay questions focus on Chapters 7 and 8; Part C covers the topics he called important in the lectures (as a classmate noted them). Draft each answer before opening the model answer.",
  "note": "Made for the 2026/2027 final (December 2026), not a real paper. Every model answer comes from this term's slides (Topics 1–8); where the slides do not cover a question (open-file locking), it is marked as the textbook's. Each question says where it was asked before.",
  "focus": true,
  "sections": [
@@ -397,7 +397,7 @@ PAPERS.os.exams.push({
      "type": "written",
      "q": "5. How can I/O performance be improved?",
      "ans": "I/O is a major factor in system performance: it demands the CPU to execute device-driver and kernel I/O code, causes <b>context switches due to interrupts</b>, and causes <b>data copying</b>. To improve performance:<br>• <b>Reduce the number of context switches</b><br>• <b>Reduce data copying</b><br>• <b>Reduce interrupts</b> by using large transfers, smart controllers, polling<br>• <b>Use DMA</b><br>• <b>Use smarter hardware devices</b><br>• <b>Balance CPU, memory, bus and I/O performance</b> for the highest throughput",
-     "why": "Topic 8 review question 5 (slide 17). Shrouk's list also names \"Performance (how to improve the performance)\". Six bullets, in the slide's order."
+     "why": "Topic 8 review question 5 (slide 17). The doctor's list also names \"Performance (how to improve the performance)\". Six bullets, in the slide's order."
     },
     {
      "type": "written",
@@ -433,55 +433,55 @@ PAPERS.os.exams.push({
   },
   {
    "title": "Part C · Called important in the lectures (Chapters 1–6)",
-   "marks": "From Shrouk's list · 8 questions",
+   "marks": "The doctor's list · 8 questions",
    "items": [
     {
      "type": "written",
      "q": "1. Differentiate between a zombie and an orphan process.",
      "ans": "<table><tr><th></th><th>Zombie</th><th>Orphan</th></tr><tr><td>What happened</td><td>The <b>child has terminated</b>, but <b>no parent is waiting</b>: the parent has not called <code>wait()</code> yet</td><td>The <b>parent terminated without invoking</b> <code>wait()</code>, so the child is left without a parent</td></tr><tr><td>Still running?</td><td>No: finished, only its entry (status) is kept until the parent collects it</td><td>Yes, it may still be running</td></tr></table><code>pid = wait(&amp;status);</code> returns the status and pid of the terminated child. Related: some OSs do not let a child exist after its parent ends (<b>cascading termination</b>, initiated by the OS).",
-     "why": "Topic 2, process termination (slide on wait()). On Shrouk's list."
+     "why": "Topic 2, process termination (slide on wait()). On the doctor's list."
     },
     {
      "type": "written",
      "q": "2. Draw and describe the process states (the process life cycle).",
      "ans": "<pre>        admitted            interrupt            exit\n  new ─────────► ready ◄──────────── running ─────────► terminated\n                   ▲   ───────────────►  │\n                   │   scheduler dispatch│\n   I/O or event    │                     │ I/O or event wait\n   completion      └────── waiting ◄─────┘</pre><b>new</b>: the process is being created. <b>ready</b>: waiting to be assigned to a processor. <b>running</b>: instructions are being executed. <b>waiting</b>: waiting for some event (I/O completion, signal). <b>terminated</b>: finished execution.",
-     "why": "Final 2021/22 and Final 2024/25; Topic 2 slides 4–5. \"Process cycle\" on Shrouk's list. If it says CPU–I/O burst cycle instead, that is Topic 3 slide 2."
+     "why": "Final 2021/22 and Final 2024/25; Topic 2 slides 4–5. \"Process cycle\" on the doctor's list. If it says CPU–I/O burst cycle instead, that is Topic 3 slide 2."
     },
     {
      "type": "written",
      "q": "3. What are the four necessary conditions for deadlock, and how is deadlock prevented?",
      "ans": "<b>Conditions</b>: mutual exclusion, hold and wait, no preemption, circular wait (all four simultaneously).<br><b>Prevention</b> (deny one condition):<br>• Mutual exclusion: not required for sharable resources (read-only files), but must hold for non-sharable ones.<br>• Hold and wait: request all resources before execution, or only when holding none (low utilization, starvation).<br>• No preemption: a process that cannot get a requested resource releases all the resources it holds.<br>• Circular wait: total ordering of resource types; request in increasing order.",
-     "why": "Final 2022/23 Q2-e (also 2021/22, 2024/25); Topic 6 slides 3 and 11–13. On Shrouk's list."
+     "why": "Final 2022/23 Q2-e (also 2021/22, 2024/25); Topic 6 slides 3 and 11–13. On the doctor's list."
     },
     {
      "type": "written",
      "q": "4. What is the operating-system definition, and what are its objectives (goals)?",
      "ans": "An operating system is a program that acts as an <b>intermediary between a user of a computer and the computer hardware</b>. There is no universally accepted definition, but:<br>• <b>OS is a resource allocator</b>: manages all resources and decides between conflicting requests for efficient and fair resource use.<br>• <b>OS is a control program</b>: controls execution of programs to prevent errors and improper use of the computer.<br>• \"Everything a vendor ships when you order an operating system\" is a good approximation (but varies wildly).<br>• \"The one program running at all times on the computer\" is the <b>kernel</b>. Everything else is either a system program (ships with the OS) or an application program.<br><br><b>Goals</b>: 1. <b>Execute user programs</b> and make solving user problems easier.<br>2. Make the computer system <b>convenient</b> to use.<br>3. Use the computer hardware in an <b>efficient</b> manner.",
-     "why": "Final 2022/23 and 2025/26 (definition), Final 2023/24 (goals); Topic 1 slides 3 and 7–8. On Shrouk's list."
+     "why": "Final 2022/23 and 2025/26 (definition), Final 2023/24 (goals); Topic 1 slides 3 and 7–8. On the doctor's list."
     },
     {
      "type": "written",
      "q": "5. Describe the memory allocation strategies for the dynamic storage-allocation problem (first-fit, best-fit, worst-fit).",
      "ans": "<b>Dynamic storage-allocation problem</b>: how to satisfy a request of size <i>n</i> from a list of free holes?<br>• <b>First-fit</b>: allocate the <b>first</b> hole that is big enough.<br>• <b>Best-fit</b>: allocate the <b>smallest</b> hole that is big enough; must search the entire list, unless ordered by size; produces the smallest leftover hole.<br>• <b>Worst-fit</b>: allocate the <b>largest</b> hole; must also search the entire list; produces the largest leftover hole.<br>First-fit and best-fit are better than worst-fit in terms of speed and storage utilization.<br>Slide example (100, 500, 200, 300, 600 KB; processes 212, 417, 112, 426 KB): first-fit and worst-fit leave 426 K waiting; <b>best-fit places all four</b> (212 → 300, 417 → 500, 112 → 200, 426 → 600).",
-     "why": "Topic 4 slides 17–20; the 100/500/200/300/600 problem came in Finals 2023/24 and 2025/26. \"Allocation method\" on Shrouk's list most likely means the <b>file allocation methods</b> (Part A, Q6–7); this is the memory one, in case."
+     "why": "Topic 4 slides 17–20; the 100/500/200/300/600 problem came in Finals 2023/24 and 2025/26. \"Allocation method\" on the doctor's list most likely means the <b>file allocation methods</b> (Part A, Q6–7); this is the memory one, in case."
     },
     {
      "type": "written",
      "q": "6. Discuss the scheduling criteria (the optimization criteria).",
      "ans": "CPU utilization (max), throughput (max: processes completed per time unit), turnaround time (min: time to execute a process), waiting time (min: time in the ready queue), response time (min: time from request to first response).<br><b>Optimization criteria</b>: <b>max</b> CPU utilization, <b>max</b> throughput, <b>min</b> turnaround time, <b>min</b> waiting time, <b>min</b> response time.",
-     "why": "Midterm 2021/22 A-d; Topic 3 slides 7–8. \"Scheduling criteria\" and most likely \"Optimisation\" on Shrouk's list (which to maximize, which to minimize). SJF is the optimal algorithm for minimum average waiting time."
+     "why": "Midterm 2021/22 A-d; Topic 3 slides 7–8. \"Scheduling criteria\" and most likely \"Optimisation\" on the doctor's list (which to maximize, which to minimize). SJF is the optimal algorithm for minimum average waiting time."
     },
     {
      "type": "written",
      "q": "7. What is the CPU scheduler? When do scheduling decisions take place, and what does the dispatcher do?",
      "ans": "The <b>CPU scheduler</b> (short-term scheduler) selects a process from the processes in the <b>ready queue</b> and allocates a CPU core to it (the queue may be ordered in various ways).<br>CPU-scheduling decisions may take place when a process:<br>1. switches from <b>running to waiting</b><br>2. switches from <b>running to ready</b><br>3. switches from <b>waiting to ready</b><br>4. <b>terminates</b><br>For 1 and 4 there is no choice (a new process must be selected): <b>non-preemptive</b>. For 2 and 3 there is a choice: <b>preemptive</b> (can cause race conditions when data is shared).<br>The <b>dispatcher</b> gives control of the CPU to the process selected by the scheduler: switching context, switching to user mode, jumping to the proper location in the user program to restart it. <b>Dispatch latency</b> = time to stop one process and start another.",
-     "why": "Topic 3 slides 3–6. \"CPU Scheduler\" on Shrouk's list."
+     "why": "Topic 3 slides 3–6. \"CPU Scheduler\" on the doctor's list."
     },
     {
      "type": "written",
      "q": "8. Describe the differences among short-term, medium-term and long-term scheduling.",
      "ans": "Short-term (CPU scheduler): selects the next ready process for the CPU; runs every few ms, so it must be fast.<br>Medium-term: swaps processes out of memory to disk and back in, to decrease the degree of multiprogramming.<br>Long-term (job scheduler): selects which processes enter the ready queue; runs infrequently (seconds, minutes); controls the degree of multiprogramming.",
-     "why": "Finals 2022/23, 2023/24 and 2025/26 (short vs long), Midterm 2021/22; Topic 2 slides 11–12. On Shrouk's list."
+     "why": "Finals 2022/23, 2023/24 and 2025/26 (short vs long), Midterm 2021/22; Topic 2 slides 11–12. On the doctor's list."
     }
    ]
   }
