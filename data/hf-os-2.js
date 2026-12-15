@@ -350,14 +350,14 @@
             ['مساحة اتحجزت بـ <code>malloc()</code> وقت التشغيل', 1],
             ['عدّاد global متعرّف برة الـ main', 2],
             ['كود البرنامج نفسه (الـ instructions)', 3],
-            ['الـ return address بتاع function call', 0]
+            ['الـ return address بتاع function call', 0],
             ['حاجة اتعملت بـ <code>new</code>', 1],
           ] : [
             ['A local variable inside a function', 0],
             ['Space from <code>malloc()</code> at run time', 1],
             ['A global counter declared outside main', 2],
             ['The program code (its instructions)', 3],
-            ['The return address of a function call', 0]
+            ['The return address of a function call', 0],
             ['An object made with <code>new</code>', 1],
           ]} />
           <${Grow} />
