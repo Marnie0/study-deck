@@ -75,6 +75,8 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "img-src 'self' data:",
+  // lecture videos live on Cloudflare R2 (videos.json)
+  "media-src 'self' https://pub-e41a1a6691854a578e513f23d6f94a4c.r2.dev",
   "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",

@@ -1,0 +1,9 @@
+{
+  "base": "https://pub-e41a1a6691854a578e513f23d6f94a4c.r2.dev/",
+  "courses": {
+    "os": [
+      { "file": "OS-L1-L2-final.mp4", "title": "Review of Lectures 1 & 2", "ar": "مراجعة المحاضرة 1 و 2", "lecs": [1, 2], "min": 10 },
+      { "file": "OS-L1-pages-16to21.mp4", "title": "Lecture 1 · Head First pages 16–21", "ar": "المحاضرة 1 · Head First صفحة 16–21", "lecs": [1], "hf": [1, 16, 21], "min": 6 }
+    ]
+  }
+}

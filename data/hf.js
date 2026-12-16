@@ -532,7 +532,9 @@
     };
 
     const keys = useRef(null);
+    const vidRef = useRef(null), setVidOpenRef = useRef(null);
     keys.current = e => {
+      if (vidRef.current) { if (e.key === 'Escape') { setVidOpenRef.current(null); e.preventDefault(); } return; }
       if (e.target.matches && e.target.matches('input[type="text"], textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
       const kk = e.key;
       // an Arabic book reads from right to left, so the left arrow goes forward
@@ -626,6 +628,12 @@
     const secs = pages.map((pg, i) => [pg.sec, i]).filter(x => x[0]);
     let secNow = 0; secs.forEach(([, i], j) => { if (i <= shown[shown.length - 1]) secNow = j; });
     const kitV = useMemo(() => Object.assign({}, kit, { lang, leave: to => kit.go(Object.assign({ hf: null }, to)) }), [kit, lang]);
+    // a video that explains these pages (videos.json hf: [chapter, firstPage, lastPage], page numbers as printed)
+    const vids = ((window.MANIFEST || {})[k] || {}).videos || [];
+    const vidHere = vids.find(v => v.hf && v.hf[0] === n && shown.some(i => i + 1 >= v.hf[1] && i + 1 <= v.hf[2]));
+    const [vidOpen, setVidOpen] = useState(null);
+    vidRef.current = vidOpen; setVidOpenRef.current = setVidOpen;
+    const vidSeen = v => { if (v) kit.store.set('vid:' + v.file, true); };
 
     return html`<${Kit.Provider} value=${kitV}><${Slots.Provider} value=${slotApi}>
       <div className=${'bookmode hfb' + (ar ? ' hf-ar' : '')} dir=${ar ? 'rtl' : 'ltr'} lang=${ar ? 'ar' : 'en'} style=${{ '--hf-k': 'var(--k-' + k + ', var(--k-compiler))' }} role="dialog" aria-modal="true" aria-label=${'Head First: ' + chapter.title}>
@@ -636,6 +644,7 @@
         <select className="secpick bsel" aria-label="Go to a part of the chapter" value=${secNow} onChange=${e => turnTo(secs[+e.target.value][1])}>
           ${secs.map(([t], j) => html`<option key=${j} value=${j}>${t}</option>`)}
         </select>
+        ${vidHere && html`<button className="btn small hfvid" onClick=${() => setVidOpen(vidHere)} title=${vidHere.title}>▶<span className="hide-s">${ar ? ' فيديو' : ' Video'}</span></button>`}
         <div className="bzoom" role="group" aria-label="Zoom">
           <button onClick=${() => zoomAt(zRef.current - 0.25)} disabled=${z <= 1} aria-label="Zoom out">−</button>
           <button className="zv" onClick=${() => zoomAt(1)} title="Fit the page (0)">${Math.round(z * 100)}%</button>
@@ -662,6 +671,12 @@
         <span className="bplabel" aria-label=${label}><span className="lf">${label}</span><span className="ls" dir="ltr">${shortLabel}</span></span>
         <button className="bturn" onClick=${next} disabled=${atEnd} aria-label=${ar ? 'الصفحة الجاية' : 'Next page'}>${ar ? '‹' : '›'}</button>
       </footer>
+      ${vidOpen && html`<div className="vidmodal" role="dialog" aria-modal="true" aria-label=${vidOpen.title} onClick=${e => { if (e.target === e.currentTarget) setVidOpen(null); }}>
+        <div className="vidbox">
+          <div className="vidbar"><b>${ar ? vidOpen.ar : vidOpen.title}</b><button className="btn ghost small" onClick=${() => setVidOpen(null)} aria-label=${ar ? 'اقفل الفيديو' : 'Close the video'}>✕</button></div>
+          <video className="vidplayer" src=${vidOpen.src} controls playsInline autoPlay preload="metadata" onEnded=${() => vidSeen(vidOpen)} onTimeUpdate=${e => { const el = e.target; if (el.duration && el.currentTime / el.duration > 0.9) vidSeen(vidOpen); }}></video>
+        </div>
+      </div>`}
     </div></${Slots.Provider}></${Kit.Provider}>`;
   }
 

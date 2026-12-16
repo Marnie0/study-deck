@@ -1036,6 +1036,34 @@ function start() {
     return stop;
   }
 
+  /* ── Lecture videos (videos.json → manifest videos; files on Cloudflare R2). Nothing downloads until you press play. ── */
+  const vidKey = v => 'vid:' + v.file;
+  function VideoCard({ v, go, k }) {
+    const [open, setOpen] = useState(false);
+    const [seen, setSeen] = useState(() => !!store.get(vidKey(v), false));
+    const mark = on => { store.set(vidKey(v), on); setSeen(on); };
+    const onTime = e => { const el = e.target; if (!seen && el.duration && el.currentTime / el.duration > 0.9) mark(true); };
+    return html`<div className=${'vidcard' + (open ? ' open' : '') + (seen ? ' seen' : '')}>
+      <div className="vidhead">
+        <button className="vidplay" onClick=${() => setOpen(o => !o)} aria-expanded=${String(open)}>
+          <span className="vidicon" aria-hidden="true">${open ? '✕' : '▶'}</span>
+          <span className="vidtext"><b>${v.title}</b><span className="ar" dir="rtl" lang="ar">${v.ar}</span><small>${v.min} min video${v.hf ? ' · goes with Head First pages ' + v.hf[1] + '–' + v.hf[2] : ''}</small></span>
+        </button>
+        <button className=${'btn small readmark' + (seen ? ' on' : '')} aria-pressed=${String(seen)} onClick=${() => mark(!seen)}>${seen ? '✓ Watched' : 'Mark watched'}</button>
+      </div>
+      ${open && html`<video className="vidplayer" src=${v.src} controls playsInline preload="metadata" autoPlay onTimeUpdate=${onTime} onEnded=${() => mark(true)}></video>
+        ${v.hf && go && html`<button className="linkbtn" onClick=${() => go({ hf: v.hf[0] })}>Open the Head First chapter to follow along →</button>`}`}
+    </div>`;
+  }
+  function LecVideos({ k, lecN, go }) {
+    const vs = (M[k] && M[k].videos || []).filter(v => v.lecs.includes(lecN));
+    if (!vs.length) return null;
+    return html`<div className="vidblock" aria-label="Videos for this lecture">
+      <p className="kicker">Watch · ${vs.length} video${vs.length > 1 ? 's' : ''}</p>
+      ${vs.map(v => html`<${VideoCard} key=${v.file} v=${v} go=${go} k=${k} />`)}
+    </div>`;
+  }
+
   function Read({ k, lecN, anchor, go, read, setRead, barRef, onSection }) {
     const c = C[k];
     const idx = c.lectures.findIndex(l => l.n === lecN);
@@ -1162,7 +1190,7 @@ function start() {
 
     useEffect(() => {
       const onKey = e => {
-        if (e.target.matches && e.target.matches('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.scrim, .bookmode, .fmode')) return;
+        if (e.target.matches && e.target.matches('input, textarea, select, video') || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.scrim, .bookmode, .fmode')) return;
         const key = e.key;
         if (key === 'b') setBook(true);
         else if (key === 'j') jump(active + 1);
@@ -1208,6 +1236,7 @@ function start() {
           ${isEss(k, lec.n) && html`<div className="ess-banner"><${EssStamp} /><p><${H} h=${focusOf(k).essay.en} /><${FAr} t=${focusOf(k).essay.ar} /></p>
             <div className="row"><button className="btn small" onClick=${() => go({ mode: 'ask', askLec: lec.n })}>Essay Q&A for this chapter</button>
             ${focusOf(k).drill != null && html`<button className="btn small solid" onClick=${() => { store.set('paper:' + k, focusOf(k).drill); go({ mode: 'papers' }); window.scrollTo(0, 0); }}>✎ Essay drill</button>`}</div></div>`}
+          <${LecVideos} k=${k} lecN=${lec.n} go=${go} />
           ${notesBody}
           <${ExtraQuestions} k=${k} lec=${lec} go=${go} ar=${arL} />
           <footer className="page-foot">

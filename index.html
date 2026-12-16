@@ -1181,6 +1181,23 @@ h2 .ess-stamp, h3 .ess-stamp{ margin-left:8px; }
 .ess-banner{ margin:6px 0 18px; padding:14px 16px; border-radius:14px; background:var(--ess-soft); border:2px dashed var(--ess-line); }
 .ess-banner p{ margin:8px 0; line-height:1.5; }
 .ess-banner .row{ gap:8px; flex-wrap:wrap; }
+/* lecture videos (notes: .vidblock cards; Head First book: .vidmodal over the book) */
+.vidblock{ margin:6px 0 18px; display:flex; flex-direction:column; gap:10px; }
+.vidblock > .kicker{ margin:0; color:var(--c); }
+.vidcard{ border:1.5px solid var(--line); border-radius:14px; background:var(--paper-2); padding:10px 12px; }
+.vidcard.seen{ border-color:var(--ok); }
+.vidhead{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.vidplay{ flex:1 1 240px; display:flex; gap:12px; align-items:center; text-align:left; background:none; border:0; padding:2px; color:var(--ink); cursor:pointer; font:inherit; }
+.vidicon{ flex:none; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:var(--c); color:#fff; font-size:16px; }
+.vidtext{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.vidtext .ar{ display:block; text-align:left; color:var(--graphite); border:0; padding:0; margin:0; background:none; }
+.vidtext small{ color:var(--graphite); }
+.vidplayer{ display:block; width:100%; max-height:70vh; margin-top:10px; border-radius:10px; background:#000; aspect-ratio:16/9; }
+.vidcard .linkbtn{ margin-top:8px; }
+.vidmodal{ position:fixed; inset:0; z-index:90; background:rgba(9,9,11,.75); display:flex; align-items:center; justify-content:center; padding:16px; }
+.vidbox{ width:min(1100px, 100%); background:var(--paper); border-radius:14px; padding:10px; box-shadow:var(--shadow); }
+.vidbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--ink); padding:0 4px; }
+.vidbox .vidplayer{ margin-top:8px; max-height:calc(100vh - 110px); }
 .hfcover.ess{ background:linear-gradient(150deg, #F59E0B 0%, #DC2626 55%, #7F1D1D 100%); outline:3px solid #FDE68A; outline-offset:-6px; }
 .hfc-ess{ align-self:flex-start; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#7F1D1D; background:#FDE68A; padding:3px 8px; border-radius:4px; transform:rotate(-3deg); }
 .hfc-ess[dir="rtl"]{ font-family:"IBM Plex Sans Arabic", var(--body); letter-spacing:0; }
