@@ -1232,6 +1232,8 @@ h2 .ess-stamp, h3 .ess-stamp{ margin-left:8px; }
 .vid-course h3 .ar{ border:0; padding:0; margin:0; background:none; font-weight:500; color:var(--graphite); }
 .vid-lec{ display:flex; flex-direction:column; gap:4px; align-items:flex-start; }
 .vid-lec > .vidcard{ width:100%; }
+/* the site's .ar has overflow-x:auto, which also makes a one-line Arabic box scroll by the 1-2 px its letters reach past the line: not here */
+.vid-ann .ar, .vidcard .ar, .vid-hero .ar, .vid-course .ar{ overflow:visible; }
 .vid-page .vidicon{ background:#0E7490; } .vid-page .vidcard.exam .vidicon{ background:#7C3AED; }
 .hfcover.ess{ background:linear-gradient(150deg, #F59E0B 0%, #DC2626 55%, #7F1D1D 100%); outline:3px solid #FDE68A; outline-offset:-6px; }
 .hfc-ess{ align-self:flex-start; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#7F1D1D; background:#FDE68A; padding:3px 8px; border-radius:4px; transform:rotate(-3deg); }
