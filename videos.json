@@ -4,7 +4,7 @@
     "os": [
       { "file": "OS-L1-L2-final.mp4", "title": "Review of Lectures 1 & 2", "ar": "مراجعة المحاضرة 1 و 2", "lecs": [1, 2], "min": 10 },
       { "file": "OS-L1-pages-16to21.mp4", "title": "Lecture 1 · Head First pages 16–21", "ar": "المحاضرة 1 · Head First صفحة 16–21", "lecs": [1], "hf": [1, 16, 21], "min": 6 },
-      { "file": "OS-L3-final.mp4", "title": "Lecture 3 · CPU Scheduling, with the past-paper problems", "ar": "المحاضرة 3 · جدولة الـ CPU، مع مسائل الامتحانات", "lecs": [3], "min": 17 }
+      { "file": "OS-L3-final.mp4", "title": "Lecture 3 · CPU Scheduling, with the past-paper problems", "ar": "المحاضرة 3 · جدولة الـ CPU، مع مسائل الامتحانات", "lecs": [3], "hf": [3], "min": 17 }
     ]
   }
 }

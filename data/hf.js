@@ -628,9 +628,9 @@
     const secs = pages.map((pg, i) => [pg.sec, i]).filter(x => x[0]);
     let secNow = 0; secs.forEach(([, i], j) => { if (i <= shown[shown.length - 1]) secNow = j; });
     const kitV = useMemo(() => Object.assign({}, kit, { lang, leave: to => kit.go(Object.assign({ hf: null }, to)) }), [kit, lang]);
-    // a video that explains these pages (videos.json hf: [chapter, firstPage, lastPage], page numbers as printed)
+    // a video that explains these pages (videos.json hf: [chapter, firstPage, lastPage], page numbers as printed; hf: [chapter] = every page)
     const vids = ((window.MANIFEST || {})[k] || {}).videos || [];
-    const vidHere = vids.find(v => v.hf && v.hf[0] === n && shown.some(i => i + 1 >= v.hf[1] && i + 1 <= v.hf[2]));
+    const vidHere = vids.find(v => v.hf && v.hf[0] === n && (v.hf.length === 1 || shown.some(i => i + 1 >= v.hf[1] && i + 1 <= v.hf[2])));
     const [vidOpen, setVidOpen] = useState(null);
     vidRef.current = vidOpen; setVidOpenRef.current = setVidOpen;
     const vidSeen = v => { if (v) kit.store.set('vid:' + v.file, true); };

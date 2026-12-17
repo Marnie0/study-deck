@@ -1047,7 +1047,7 @@ function start() {
       <div className="vidhead">
         <button className="vidplay" onClick=${() => setOpen(o => !o)} aria-expanded=${String(open)}>
           <span className="vidicon" aria-hidden="true">${open ? '✕' : '▶'}</span>
-          <span className="vidtext"><b>${v.title}</b><span className="ar" dir="rtl" lang="ar">${v.ar}</span><small>${v.min} min video${v.hf ? ' · goes with Head First pages ' + v.hf[1] + '–' + v.hf[2] : ''}</small></span>
+          <span className="vidtext"><b>${v.title}</b><span className="ar" dir="rtl" lang="ar">${v.ar}</span><small>${v.min} min video${v.hf ? (v.hf.length > 1 ? ' · goes with Head First pages ' + v.hf[1] + '–' + v.hf[2] : ' · also in the Head First chapter') : ''}</small></span>
         </button>
         <button className=${'btn small readmark' + (seen ? ' on' : '')} aria-pressed=${String(seen)} onClick=${() => mark(!seen)}>${seen ? '✓ Watched' : 'Mark watched'}</button>
       </div>
