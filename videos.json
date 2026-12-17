@@ -179,6 +179,75 @@
             "الخلاصة"
           ]
         ]
+      },
+      {
+        "file": "OS-L5-final.mp4",
+        "title": "Lecture 5 · Virtual Memory",
+        "ar": "المحاضرة 5 · Virtual Memory",
+        "lecs": [
+          5
+        ],
+        "hf": [
+          5
+        ],
+        "min": 15,
+        "chapters": [
+          [
+            0,
+            "Virtual memory: what this lecture is about",
+            "Virtual memory"
+          ],
+          [
+            27.3,
+            "Why virtual memory, and what it is",
+            "ليه virtual memory؟"
+          ],
+          [
+            113.6,
+            "Demand paging and the valid–invalid bit",
+            "Demand paging والـ valid–invalid bit"
+          ],
+          [
+            186.8,
+            "Handling a page fault, and the stages in demand paging",
+            "Page fault ومراحل الـ demand paging"
+          ],
+          [
+            296.2,
+            "Page replacement, and how to solve the problem",
+            "Page replacement · إزاي نحل المسألة"
+          ],
+          [
+            374.1,
+            "The lecture's example: FIFO, Optimal, LRU, compared",
+            "مثال المحاضرة · FIFO · Optimal · LRU"
+          ],
+          [
+            583.1,
+            "Belady's anomaly",
+            "Belady's anomaly"
+          ],
+          [
+            607.7,
+            "Final 2024/2025: FIFO, Optimal and LRU with 4 frames",
+            "فاينال 2024/2025 · 4 frames"
+          ],
+          [
+            720.7,
+            "Implementing LRU, second chance, LFU and MFU",
+            "Implementing LRU · second chance · LFU و MFU"
+          ],
+          [
+            814.8,
+            "Quiz and answers",
+            "Quiz والإجابات"
+          ],
+          [
+            866.7,
+            "Summary",
+            "الخلاصة"
+          ]
+        ]
       }
     ]
   }
