@@ -110,6 +110,75 @@
           3
         ],
         "min": 17
+      },
+      {
+        "file": "OS-L4-final.mp4",
+        "title": "Lecture 4 · Main Memory",
+        "ar": "المحاضرة 4 · Main Memory",
+        "lecs": [
+          4
+        ],
+        "hf": [
+          4
+        ],
+        "min": 15,
+        "chapters": [
+          [
+            0,
+            "Main memory: what this lecture is about",
+            "Main memory"
+          ],
+          [
+            31.5,
+            "Base and limit registers, hardware address protection",
+            "Base و limit"
+          ],
+          [
+            103.8,
+            "Address binding, logical vs physical addresses, the MMU",
+            "Address binding والـ MMU"
+          ],
+          [
+            222.1,
+            "Swapping",
+            "Swapping"
+          ],
+          [
+            277.7,
+            "Contiguous allocation: first, best and worst fit, with the slide's example",
+            "Contiguous allocation · first · best · worst fit"
+          ],
+          [
+            487.6,
+            "Fragmentation",
+            "Fragmentation"
+          ],
+          [
+            532.6,
+            "Segmentation, with an example",
+            "Segmentation · مثال"
+          ],
+          [
+            630.9,
+            "Paging: (p, d), translating an address, internal fragmentation",
+            "Paging · ترجمة العنوان"
+          ],
+          [
+            782.5,
+            "Paging vs segmentation (asked as an essay twice)",
+            "Paging vs segmentation · مقالي مرتين"
+          ],
+          [
+            822.8,
+            "Quiz and answers",
+            "Quiz والإجابات"
+          ],
+          [
+            869.2,
+            "Summary",
+            "الخلاصة"
+          ]
+        ]
       }
     ]
   }

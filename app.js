@@ -1081,7 +1081,7 @@ function start() {
       ${open && html`<video ref=${vref} className="vidplayer" src=${v.src} controls playsInline preload="metadata" autoPlay onLoadedMetadata=${onMeta} onTimeUpdate=${onTime} onEnded=${() => mark(true)}></video>`}
       ${chs.length > 0 && html`<details className="vidchs" open=${open}>
         <summary>Parts of this video</summary>
-        <ol>${chs.map(c => html`<li key=${c[0]} className=${lecN != null && c[3] === lecN ? 'here' : ''}><button className="linkbtn" onClick=${() => seek(c[0])}><span className="vt">${mmss(c[0])}</span><span>${c[1]}${c[3] ? html` <em>L${c[3]}</em>` : ''}</span><span className="ar" dir="rtl" lang="ar">${c[2]}</span></button></li>`)}</ol>
+        <ol>${chs.map(c => html`<li key=${c[0]} className=${lecN != null && c[3] === lecN ? 'here' : ''}><button className="linkbtn" onClick=${() => seek(c[0])}><span className="vt">${mmss(c[0])}</span><span>${c[1]}${c[3] ? html` <em>L${c[3]}</em>` : ''}</span>${c[2] && c[2] !== c[1] && html`<span className="ar" dir="rtl" lang="ar">${c[2]}</span>`}</button></li>`)}</ol>
       </details>`}
       ${open && v.hf && go && html`<button className="linkbtn" onClick=${() => go({ view: 'course', course: k, mode: 'read', lec: v.lecs[0], hf: v.hf[0] })}>Open the Head First chapter to follow along →</button>`}
     </div>`;
