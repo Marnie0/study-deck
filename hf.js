@@ -535,7 +535,9 @@
     const vidRef = useRef(null), setVidOpenRef = useRef(null);
     keys.current = e => {
       if (vidRef.current) { if (e.key === 'Escape') { setVidOpenRef.current(null); e.preventDefault(); } return; }
-      if (e.target.matches && e.target.matches('input[type="text"], textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
+      // typing in an answer box (any input, whatever its type) must reach the box: 0, +, -, arrows and Home/End are shortcuts only outside it
+      const tg = e.target, typing = tg && tg.closest && tg.closest('input:not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select, [contenteditable=""], [contenteditable="true"]');
+      if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
       const kk = e.key;
       // an Arabic book reads from right to left, so the left arrow goes forward
       if (kk === (ar ? 'ArrowLeft' : 'ArrowRight') || kk === 'PageDown') next();
