@@ -374,7 +374,7 @@ function start() {
       const hash = decodeURIComponent(location.hash.slice(1));
       if (M[hash]) return { view: 'course', course: hash, mode: 'path' };
       const saved = store.get('nav2', null);
-      if (saved && (saved.view === 'shelf' || (saved.view === 'midterm' && MIDS.length) || (saved.view === 'final' && FINS.length) || (saved.view === 'course' && M[saved.course]))) return saved;
+      if (saved && (saved.view === 'shelf' || (saved.view === 'midterm' && MIDS.length) || (saved.view === 'final' && FINS.length) || saved.view === 'videos' || (saved.view === 'course' && M[saved.course]))) return saved;
       return { view: 'shelf' };
     });
     const [searching, setSearching] = useState(false);
@@ -440,6 +440,7 @@ function start() {
           ? html`<${CourseView} key=${nav.course} nav=${nav} bar=${bar} />`
           : nav.view === 'midterm' && MIDS.length ? html`<${RevPage} key="mid" bar=${bar} kd=${KD.mid} />`
           : nav.view === 'final' && FINS.length ? html`<${RevPage} key="fin" bar=${bar} kd=${KD.fin} />`
+          : nav.view === 'videos' && levelVideos().length ? html`<${VideosPage} key="videos" bar=${bar} />`
           : html`<${Home} bar=${bar} />`}
       </div>
       ${searching && html`<${Search} key="search" close=${() => setSearching(false)} go=${p => { setSearching(false); navigate(p); }} />`}
@@ -497,6 +498,7 @@ function start() {
     const modeName = { path: 'Path', read: 'Notes', cards: 'Cards', ask: 'Q&A', quiz: 'Quiz', papers: 'Past papers', progress: 'Progress', miss: 'Progress' };
     const openCourse = (k, extra) => { go(Object.assign({ view: 'course', course: k, mode: 'path', lec: lastLec(k), anchor: null, quizPreset: null, cardFocus: null, cardLec: null }, extra || {})); window.scrollTo(0, 0); };
     const dayLetter = d => 'SMTWTFS'[new Date(d * 86400000).getUTCDay()];
+    const vids = levelVideos(), seenV = store.get('seen:videos', []), newVids = vids.some(v => !seenV.includes(v.file));
     return html`<div className="page home-page">
       <${Topbar} bar=${bar} cur=${null} />
       <main className="content home">
@@ -510,6 +512,14 @@ function start() {
           </div>
           <button className="hsearch" onClick=${openSearch}>${Icon.search}<span>Search notes, cards, past papers…</span><kbd>/</kbd></button>
         </div>
+        ${vids.length > 0 && html`<button className="vid-ann" onClick=${() => { go({ view: 'videos' }); window.scrollTo(0, 0); }}>
+          <span className="va-badge" aria-hidden="true">▶</span>
+          <span className="va-text"><span className="va-k">${newVids ? html`<i>New</i> ` : ''}Videos are here</span>
+            <b>Watch the lectures explained, and the final exam's calculation problems (المسائل) solved step by step</b>
+            <span className="ar" dir="rtl" lang="ar">نزّلنا فيديوهات بالعربي: شرح المحاضرات، وحل مسائل الفاينال خطوة بخطوة.</span>
+            <span className="va-sub">${vids.length} video${vids.length === 1 ? '' : 's'} · ${[...new Set(vids.map(v => M[v.k].short))].join(', ')}${vids.some(v => v.kind === 'exam') ? ' · exam problems + lectures' : ''}</span></span>
+          <span className="tgo">Watch →</span>
+        </button>`}
         <div className="bento">
           ${ORDER.some(([k]) => M[k].fin) && html`<button className="tile t-mid t-fin" onClick=${() => { go({ view: 'final' }); window.scrollTo(0, 0); }}>
             <span className="tm-badge" aria-hidden="true">★</span>
@@ -1038,29 +1048,83 @@ function start() {
 
   /* ── Lecture videos (videos.json → manifest videos; files on Cloudflare R2). Nothing downloads until you press play. ── */
   const vidKey = v => 'vid:' + v.file;
-  function VideoCard({ v, go, k }) {
+  const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  // every video of the open level, for the Videos page and the home announcement
+  const levelVideos = () => ORDER.flatMap(([k]) => (M[k].videos || []).map(v => Object.assign({ k }, v)));
+  // one video: press to open the player (nothing downloads before that); chapters jump to a part.
+  // In a lecture's notes (lecN), that lecture's chapters are marked and offered first.
+  function VideoCard({ v, go, k, lecN, showLec }) {
     const [open, setOpen] = useState(false);
     const [seen, setSeen] = useState(() => !!store.get(vidKey(v), false));
+    const vref = useRef(null), pending = useRef(null);
     const mark = on => { store.set(vidKey(v), on); setSeen(on); };
     const onTime = e => { const el = e.target; if (!seen && el.duration && el.currentTime / el.duration > 0.9) mark(true); };
-    return html`<div className=${'vidcard' + (open ? ' open' : '') + (seen ? ' seen' : '')}>
+    const seek = t => {
+      const el = vref.current;
+      if (el && open) { el.currentTime = t; el.play().catch(() => {}); }
+      else { pending.current = t; setOpen(true); }
+    };
+    const onMeta = e => { if (pending.current != null) { e.target.currentTime = pending.current; pending.current = null; } };
+    const chs = v.chapters || [];
+    const mine = lecN != null ? chs.filter(c => c[3] === lecN) : [];
+    const lecs = v.lecs.length > 1 ? 'Lectures ' + v.lecs.join(', ') : 'Lecture ' + v.lecs[0];
+    return html`<div className=${'vidcard' + (open ? ' open' : '') + (seen ? ' seen' : '') + (v.kind === 'exam' ? ' exam' : '')}>
       <div className="vidhead">
-        <button className="vidplay" onClick=${() => setOpen(o => !o)} aria-expanded=${String(open)}>
+        <button className="vidplay" onClick=${() => { pending.current = null; setOpen(o => !o); }} aria-expanded=${String(open)}>
           <span className="vidicon" aria-hidden="true">${open ? '✕' : '▶'}</span>
-          <span className="vidtext"><b>${v.title}</b><span className="ar" dir="rtl" lang="ar">${v.ar}</span><small>${v.min} min video${v.hf ? (v.hf.length > 1 ? ' · goes with Head First pages ' + v.hf[1] + '–' + v.hf[2] : ' · also in the Head First chapter') : ''}</small></span>
+          <span className="vidtext"><b>${v.title}</b><span className="ar" dir="rtl" lang="ar">${v.ar}</span>
+            <small>${v.min} min video${showLec ? ' · ' + (showLec === true ? '' : showLec + ' · ') + lecs : ''}${v.hf ? (v.hf.length > 1 ? ' · goes with Head First pages ' + v.hf[1] + '–' + v.hf[2] : ' · also in the Head First chapter') : ''}${chs.length ? ' · ' + chs.length + ' parts' : ''}</small></span>
         </button>
         <button className=${'btn small readmark' + (seen ? ' on' : '')} aria-pressed=${String(seen)} onClick=${() => mark(!seen)}>${seen ? '✓ Watched' : 'Mark watched'}</button>
       </div>
-      ${open && html`<video className="vidplayer" src=${v.src} controls playsInline preload="metadata" autoPlay onTimeUpdate=${onTime} onEnded=${() => mark(true)}></video>
-        ${v.hf && go && html`<button className="linkbtn" onClick=${() => go({ hf: v.hf[0] })}>Open the Head First chapter to follow along →</button>`}`}
+      ${mine.length > 0 && html`<div className="vidmine">${mine.map(c => html`<button key=${c[0]} className="btn small solid" onClick=${() => seek(c[0])}>▶ ${mmss(c[0])} · ${c[1]}</button>`)}</div>`}
+      ${open && html`<video ref=${vref} className="vidplayer" src=${v.src} controls playsInline preload="metadata" autoPlay onLoadedMetadata=${onMeta} onTimeUpdate=${onTime} onEnded=${() => mark(true)}></video>`}
+      ${chs.length > 0 && html`<details className="vidchs" open=${open}>
+        <summary>Parts of this video</summary>
+        <ol>${chs.map(c => html`<li key=${c[0]} className=${lecN != null && c[3] === lecN ? 'here' : ''}><button className="linkbtn" onClick=${() => seek(c[0])}><span className="vt">${mmss(c[0])}</span><span>${c[1]}${c[3] ? html` <em>L${c[3]}</em>` : ''}</span><span className="ar" dir="rtl" lang="ar">${c[2]}</span></button></li>`)}</ol>
+      </details>`}
+      ${open && v.hf && go && html`<button className="linkbtn" onClick=${() => go({ view: 'course', course: k, mode: 'read', lec: v.lecs[0], hf: v.hf[0] })}>Open the Head First chapter to follow along →</button>`}
     </div>`;
   }
   function LecVideos({ k, lecN, go }) {
-    const vs = (M[k] && M[k].videos || []).filter(v => v.lecs.includes(lecN));
+    const vs = (M[k] && M[k].videos || []).filter(v => v.lecs.includes(lecN)).sort((a, b) => (a.kind === 'exam') - (b.kind === 'exam'));
     if (!vs.length) return null;
     return html`<div className="vidblock" aria-label="Videos for this lecture">
       <p className="kicker">Watch · ${vs.length} video${vs.length > 1 ? 's' : ''}</p>
-      ${vs.map(v => html`<${VideoCard} key=${v.file} v=${v} go=${go} k=${k} />`)}
+      ${vs.map(v => html`<${VideoCard} key=${v.file} v=${v} go=${go} k=${k} lecN=${lecN} />`)}
+    </div>`;
+  }
+
+  /* ════════════ VIDEOS: every video of the level, exam problems first, then by lecture ════════════ */
+  function VideosPage({ bar }) {
+    const { go } = bar;
+    const all = levelVideos();
+    useEffect(() => { store.set('seen:videos', all.map(v => v.file)); }, []);
+    const ks = [...new Set(all.map(v => v.k))];
+    const mins = all.reduce((a, v) => a + v.min, 0);
+    const openLec = (k, n) => { go({ view: 'course', course: k, mode: 'read', lec: n, anchor: null }); window.scrollTo(0, 0); };
+    return html`<div className="page home-page mid-page vid-page">
+      <${Topbar} bar=${bar} cur=${null} />
+      <main className="content home mid">
+        <div className="mid-hero vid-hero">
+          <div className="row mid-links"><button className="linkbtn mid-back" onClick=${() => go({ view: 'shelf' })}>← Home</button></div>
+          <p className="hello-k">${LEVEL.name} · ${LEVEL.sem}</p>
+          <h1>Videos</h1>
+          <p>${all.length} video${all.length === 1 ? '' : 's'} · ${mins} minutes · explained in Egyptian Arabic. The lectures, and the final exam's calculation problems solved step by step.</p>
+          <p className="ar" dir="rtl" lang="ar">فيديوهات بالعربي: شرح المحاضرات، وحل مسائل الفاينال خطوة بخطوة.</p>
+        </div>
+        ${ks.map(k => {
+          const vs = all.filter(v => v.k === k), ex = vs.filter(v => v.kind === 'exam'), lv = vs.filter(v => v.kind !== 'exam').sort((a, b) => a.lecs[0] - b.lecs[0]);
+          return html`<section key=${k} className=${'vid-course sp-' + k}>
+            <h2>${M[k].name}</h2>
+            ${ex.length > 0 && html`<h3>Final exam problems <span className="ar" lang="ar" dir="rtl">مسائل الفاينال</span></h3>
+              <div className="vidblock">${ex.map(v => html`<${VideoCard} key=${v.file} v=${v} go=${go} k=${k} showLec=${'covers'} />`)}</div>`}
+            ${lv.length > 0 && html`<h3>Lectures <span className="ar" lang="ar" dir="rtl">المحاضرات</span></h3>
+              <div className="vidblock">${lv.map(v => html`<div key=${v.file} className="vid-lec"><${VideoCard} v=${v} go=${go} k=${k} showLec=${true} />
+                <button className="linkbtn" onClick=${() => openLec(k, v.lecs[0])}>Open the Lecture ${v.lecs[0]} notes →</button></div>`)}</div>`}
+          </section>`;
+        })}
+      </main>
     </div>`;
   }
 

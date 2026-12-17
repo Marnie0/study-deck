@@ -1198,6 +1198,41 @@ h2 .ess-stamp, h3 .ess-stamp{ margin-left:8px; }
 .vidbox{ width:min(1100px, 100%); background:var(--paper); border-radius:14px; padding:10px; box-shadow:var(--shadow); }
 .vidbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--ink); padding:0 4px; }
 .vidbox .vidplayer{ margin-top:8px; max-height:calc(100vh - 110px); }
+.vidcard.exam{ border-color:#7C3AED; background:linear-gradient(180deg, rgba(124,58,237,.08), transparent 70%), var(--paper-2); }
+.vidmine{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.vidmine .btn{ text-align:left; white-space:normal; }
+.vidchs{ margin-top:10px; }
+.vidchs summary{ cursor:pointer; font-weight:700; font-size:.9rem; color:var(--graphite); }
+.vidchs ol{ list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:2px; }
+.vidchs li .linkbtn{ display:grid; grid-template-columns:3.2em 1fr; column-gap:8px; width:100%; text-align:left; padding:6px 8px; border-radius:8px; color:var(--ink); text-decoration:none; }
+.vidchs li .linkbtn:hover{ background:var(--paper); }
+.vidchs li .ar{ grid-column:2; display:block; text-align:left; color:var(--graphite); font-size:.88rem; border:0; padding:0; margin:0; background:none; }
+.vidchs .vt{ font-variant-numeric:tabular-nums; font-weight:700; color:var(--c, #7C3AED); }
+.vidchs em{ font-style:normal; font-size:.74rem; font-weight:700; padding:1px 7px; border-radius:99px; background:var(--line); color:var(--graphite); }
+.vidchs li.here .linkbtn{ background:rgba(124,58,237,.1); }
+/* home announcement → the Videos page */
+.vid-ann{ position:relative; overflow:hidden; display:flex; align-items:center; gap:18px; width:100%; margin:0 0 16px; padding:16px 22px; border:0; border-radius:22px; cursor:pointer; text-align:left; font:inherit; color:#fff; background:linear-gradient(120deg,#0F766E 0%,#0E7490 45%,#7C3AED 100%); box-shadow:0 18px 40px -22px rgba(14,116,144,.8); }
+.vid-ann::after{ content:""; position:absolute; right:10%; top:-70px; width:190px; height:190px; border-radius:50%; background:rgba(255,255,255,.1); pointer-events:none; }
+.vid-ann:hover{ filter:brightness(1.06); }
+.va-badge{ flex:none; width:52px; height:52px; border-radius:16px; display:grid; place-items:center; font-size:1.4rem; background:rgba(255,255,255,.2); }
+.va-text{ display:flex; flex-direction:column; gap:3px; min-width:0; flex:1; }
+.va-k{ font-weight:600; opacity:.95; font-size:.9rem; }
+.va-k i{ font-style:normal; font-weight:800; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:99px; background:#FDE047; color:#713F12; margin-right:4px; }
+.va-text b{ font-size:1.12rem; line-height:1.3; }
+.va-text .ar{ display:block; border:0; padding:0; margin:0; background:none; color:#fff; opacity:.95; text-align:left; }
+.va-sub{ font-size:.86rem; opacity:.9; }
+.vid-ann .tgo{ flex:none; margin:0; padding:8px 16px; border-radius:99px; background:#fff; color:#0E7490; font-weight:700; }
+@media (max-width:640px){ .vid-ann{ flex-wrap:wrap; } .vid-ann .tgo{ width:100%; text-align:center; } }
+/* the Videos page */
+.vid-hero{ background:linear-gradient(120deg,#0F766E 0%,#0E7490 45%,#7C3AED 100%); box-shadow:0 22px 48px -26px rgba(14,116,144,.85); }
+.vid-hero .ar{ display:block; border:0; padding:0; margin:4px 0 0; background:none; color:#fff; text-align:left; }
+.vid-course{ margin:0 0 24px; }
+.vid-course h2{ margin:8px 0 4px; }
+.vid-course h3{ margin:18px 0 8px; font-size:1.05rem; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+.vid-course h3 .ar{ border:0; padding:0; margin:0; background:none; font-weight:500; color:var(--graphite); }
+.vid-lec{ display:flex; flex-direction:column; gap:4px; align-items:flex-start; }
+.vid-lec > .vidcard{ width:100%; }
+.vid-page .vidicon{ background:#0E7490; } .vid-page .vidcard.exam .vidicon{ background:#7C3AED; }
 .hfcover.ess{ background:linear-gradient(150deg, #F59E0B 0%, #DC2626 55%, #7F1D1D 100%); outline:3px solid #FDE68A; outline-offset:-6px; }
 .hfc-ess{ align-self:flex-start; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#7F1D1D; background:#FDE68A; padding:3px 8px; border-radius:4px; transform:rotate(-3deg); }
 .hfc-ess[dir="rtl"]{ font-family:"IBM Plex Sans Arabic", var(--body); letter-spacing:0; }

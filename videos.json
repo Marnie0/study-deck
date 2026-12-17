@@ -2,9 +2,115 @@
   "base": "https://pub-e41a1a6691854a578e513f23d6f94a4c.r2.dev/",
   "courses": {
     "os": [
-      { "file": "OS-L1-L2-final.mp4", "title": "Review of Lectures 1 & 2", "ar": "مراجعة المحاضرة 1 و 2", "lecs": [1, 2], "min": 10 },
-      { "file": "OS-L1-pages-16to21.mp4", "title": "Lecture 1 · Head First pages 16–21", "ar": "المحاضرة 1 · Head First صفحة 16–21", "lecs": [1], "hf": [1, 16, 21], "min": 6 },
-      { "file": "OS-L3-final.mp4", "title": "Lecture 3 · CPU Scheduling, with the past-paper problems", "ar": "المحاضرة 3 · جدولة الـ CPU، مع مسائل الامتحانات", "lecs": [3], "hf": [3], "min": 17 }
+      {
+        "file": "OS-Exam-Problems-final.mp4",
+        "kind": "exam",
+        "title": "Final exam calculation problems, solved",
+        "ar": "حل مسائل الفاينال خطوة بخطوة",
+        "lecs": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "min": 18,
+        "chapters": [
+          [
+            0,
+            "The problems that come in the final",
+            "المسائل اللي بتيجي في الفاينال"
+          ],
+          [
+            42.2,
+            "Problem 1 · CPU scheduling: FCFS, SJF, Priority, RR (Final 2022/23)",
+            "المسألة 1 · CPU scheduling",
+            3
+          ],
+          [
+            253.9,
+            "Problem 2 · Memory allocation: first, best and worst fit (Final 2022/23)",
+            "المسألة 2 · first · best · worst fit",
+            4
+          ],
+          [
+            438.3,
+            "Problem 3 · Page replacement: FIFO, Optimal, LRU, Belady (Final 2025/26)",
+            "المسألة 3 · page replacement",
+            5
+          ],
+          [
+            679.2,
+            "Problem 4 · Banker's algorithm: Need and the safety algorithm (Final 2024/25)",
+            "المسألة 4 · Banker's algorithm",
+            6
+          ],
+          [
+            878.0,
+            "Segmentation: (s, d) → physical address",
+            "Segmentation: (s, d)",
+            4
+          ],
+          [
+            943.0,
+            "Base, limit and the MMU",
+            "Base و limit والـ MMU",
+            4
+          ],
+          [
+            969.4,
+            "Internal fragmentation (paging)",
+            "Internal fragmentation",
+            4
+          ],
+          [
+            999.0,
+            "Deadlock from the resource-allocation graph",
+            "Deadlock من الـ graph",
+            6
+          ],
+          [
+            1046.3,
+            "How to write the answer in the exam",
+            "إزاي تكتب الإجابة في الامتحان"
+          ]
+        ]
+      },
+      {
+        "file": "OS-L1-L2-final.mp4",
+        "title": "Review of Lectures 1 & 2",
+        "ar": "مراجعة المحاضرة 1 و 2",
+        "lecs": [
+          1,
+          2
+        ],
+        "min": 10
+      },
+      {
+        "file": "OS-L1-pages-16to21.mp4",
+        "title": "Lecture 1 · Head First pages 16–21",
+        "ar": "المحاضرة 1 · Head First صفحة 16–21",
+        "lecs": [
+          1
+        ],
+        "hf": [
+          1,
+          16,
+          21
+        ],
+        "min": 6
+      },
+      {
+        "file": "OS-L3-final.mp4",
+        "title": "Lecture 3 · CPU Scheduling, with the past-paper problems",
+        "ar": "المحاضرة 3 · جدولة الـ CPU، مع مسائل الامتحانات",
+        "lecs": [
+          3
+        ],
+        "hf": [
+          3
+        ],
+        "min": 17
+      }
     ]
   }
 }
