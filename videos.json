@@ -406,6 +406,95 @@
             "الخلاصة · أسئلة المقالي"
           ]
         ]
+      },
+      {
+        "file": "OS-L8-final.mp4",
+        "title": "Lecture 8 · I/O Systems",
+        "ar": "المحاضرة 8 · I/O Systems",
+        "lecs": [
+          8
+        ],
+        "hf": [
+          8
+        ],
+        "min": 12,
+        "chapters": [
+          [
+            0,
+            "I/O systems: what this lecture is about",
+            "I/O Systems"
+          ],
+          [
+            28.3,
+            "I/O hardware and the PC bus structure",
+            "I/O hardware والـ PC bus"
+          ],
+          [
+            91.8,
+            "Device registers, polling and busy-wait",
+            "Device registers · polling · busy-wait"
+          ],
+          [
+            173.3,
+            "Interrupts",
+            "Interrupts"
+          ],
+          [
+            199.7,
+            "Interrupt-driven I/O cycle: draw the diagram (essay question)",
+            "Interrupt-driven I/O cycle · مقالي · ارسمها"
+          ],
+          [
+            278.1,
+            "Intel Pentium event-vector table",
+            "Event-vector table"
+          ],
+          [
+            298.5,
+            "DMA: direct memory access",
+            "DMA"
+          ],
+          [
+            336.0,
+            "Advantages of using DMA (Finals 2021/22 and 2024/25)",
+            "مميزات الـ DMA"
+          ],
+          [
+            376.8,
+            "DMA command block",
+            "DMA command block"
+          ],
+          [
+            397.2,
+            "The six steps of a DMA transfer (Finals 2023/24 and 2025/26)",
+            "الست خطوات بتوع الـ DMA"
+          ],
+          [
+            494.4,
+            "Kernel I/O structure, block and character devices",
+            "Kernel I/O structure · block و character"
+          ],
+          [
+            561.1,
+            "Performance and interrupt overheads (Final 2022/23)",
+            "Performance · interrupt overheads"
+          ],
+          [
+            605.6,
+            "How to improve the performance (essay question)",
+            "Improve the performance · سؤال مقالي"
+          ],
+          [
+            638.5,
+            "Quiz and answers",
+            "Quiz والإجابات"
+          ],
+          [
+            681.1,
+            "Summary: the five essay questions",
+            "الخلاصة · أسئلة المقالي الخمسة"
+          ]
+        ]
       }
     ]
   }
