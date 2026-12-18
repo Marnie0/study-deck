@@ -1066,6 +1066,8 @@ function start() {
     };
     const onMeta = e => { if (pending.current != null) { e.target.currentTime = pending.current; pending.current = null; } };
     const chs = v.chapters || [];
+    // the Head First chapters it goes with: [chapter] or [chapter, firstPage, lastPage]
+    const hfs = v.hf || [], hfPages = hfs.find(h => h.length > 1), hfHere = hfs.filter(h => h[0] === lecN);
     const mine = lecN != null ? chs.filter(c => c[3] === lecN) : [];
     const lecs = v.lecs.length > 1 ? 'Lectures ' + v.lecs.join(', ') : 'Lecture ' + v.lecs[0];
     return html`<div className=${'vidcard' + (open ? ' open' : '') + (seen ? ' seen' : '') + (v.kind === 'exam' ? ' exam' : '')}>
@@ -1073,7 +1075,7 @@ function start() {
         <button className="vidplay" onClick=${() => { pending.current = null; setOpen(o => !o); }} aria-expanded=${String(open)}>
           <span className="vidicon" aria-hidden="true">${open ? '✕' : '▶'}</span>
           <span className="vidtext"><b>${v.title}</b><span className="ar" dir="rtl" lang="ar">${v.ar}</span>
-            <small>${v.min} min video${showLec ? ' · ' + (showLec === true ? '' : showLec + ' · ') + lecs : ''}${v.hf ? (v.hf.length > 1 ? ' · goes with Head First pages ' + v.hf[1] + '–' + v.hf[2] : ' · also in the Head First chapter') : ''}${chs.length ? ' · ' + chs.length + ' parts' : ''}</small></span>
+            <small>${v.min} min video${showLec ? ' · ' + (showLec === true ? '' : showLec + ' · ') + lecs : ''}${hfPages ? ' · goes with Head First pages ' + hfPages[1] + '–' + hfPages[2] : hfs.length ? ' · also in the Head First chapter' + (hfs.length > 1 ? 's' : '') : ''}${chs.length ? ' · ' + chs.length + ' parts' : ''}</small></span>
         </button>
         <button className=${'btn small readmark' + (seen ? ' on' : '')} aria-pressed=${String(seen)} onClick=${() => mark(!seen)}>${seen ? '✓ Watched' : 'Mark watched'}</button>
       </div>
@@ -1083,7 +1085,7 @@ function start() {
         <summary>Parts of this video</summary>
         <ol>${chs.map(c => html`<li key=${c[0]} className=${lecN != null && c[3] === lecN ? 'here' : ''}><button className="linkbtn" onClick=${() => seek(c[0])}><span className="vt">${mmss(c[0])}</span><span>${c[1]}${c[3] ? html` <em>L${c[3]}</em>` : ''}</span>${c[2] && c[2] !== c[1] && html`<span className="ar" dir="rtl" lang="ar">${c[2]}</span>`}</button></li>`)}</ol>
       </details>`}
-      ${open && v.hf && go && html`<button className="linkbtn" onClick=${() => go({ view: 'course', course: k, mode: 'read', lec: v.lecs[0], hf: v.hf[0] })}>Open the Head First chapter to follow along →</button>`}
+      ${open && go && (hfHere.length ? hfHere : hfs).map((h, i, a) => html`<button key=${h[0]} className="linkbtn" onClick=${() => go({ view: 'course', course: k, mode: 'read', lec: h[0], hf: h[0] })}>Open ${a.length > 1 ? 'Head First chapter ' + h[0] : 'the Head First chapter'} to follow along →</button>`)}
     </div>`;
   }
   function LecVideos({ k, lecN, go }) {

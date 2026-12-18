@@ -132,13 +132,13 @@ for (const id of Object.keys(COURSES)) {
   if (fin) manifest[id].hfin = true;
 }
 // lecture videos (hosted on Cloudflare R2, not in the repo): videos.json lists them per course; each gets its full URL here
-// { file, title, ar, lecs: [lecture numbers], min, hf?: [chapter, firstPage, lastPage] or [chapter] for the whole chapter,
+// { file, title, ar, lecs: [lecture numbers], min, hf?: [chapter, firstPage, lastPage] or [chapter] for the whole chapter, or a list of those,
 //   kind?: 'exam' (exam problems, listed first), chapters?: [[startSeconds, en, ar, lecture?]] }
 if (existsSync('videos.json')) {
   const V = JSON.parse(readFileSync('videos.json', 'utf8'));
   for (const [id, list] of Object.entries(V.courses)) {
     if (!manifest[id]) throw new Error('videos.json: no course ' + id);
-    manifest[id].videos = list.map(v => Object.assign({ src: V.base + encodeURIComponent(v.file) }, v));
+    manifest[id].videos = list.map(v => Object.assign({ src: V.base + encodeURIComponent(v.file) }, v, v.hf && { hf: Array.isArray(v.hf[0]) ? v.hf : [v.hf] })); // the page always gets a list
   }
 }
 writeFileSync('manifest.js', `window.MANIFEST=${JSON.stringify(manifest)};\n`);

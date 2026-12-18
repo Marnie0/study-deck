@@ -630,9 +630,12 @@
     const secs = pages.map((pg, i) => [pg.sec, i]).filter(x => x[0]);
     let secNow = 0; secs.forEach(([, i], j) => { if (i <= shown[shown.length - 1]) secNow = j; });
     const kitV = useMemo(() => Object.assign({}, kit, { lang, leave: to => kit.go(Object.assign({ hf: null }, to)) }), [kit, lang]);
-    // a video that explains these pages (videos.json hf: [chapter, firstPage, lastPage], page numbers as printed; hf: [chapter] = every page)
+    // the videos for these pages (manifest hf: a list of [chapter, firstPage, lastPage], page numbers as printed, or [chapter] = every page); one made for these pages comes first
     const vids = ((window.MANIFEST || {})[k] || {}).videos || [];
-    const vidHere = vids.find(v => v.hf && v.hf[0] === n && (v.hf.length === 1 || shown.some(i => i + 1 >= v.hf[1] && i + 1 <= v.hf[2])));
+    const vidRank = v => Math.max(0, ...(v.hf || []).map(h => h[0] !== n ? 0 : h.length === 1 ? 1 : shown.some(i => i + 1 >= h[1] && i + 1 <= h[2]) ? 2 : 0));
+    const vidsHere = vids.filter(vidRank).sort((a, b) => vidRank(b) - vidRank(a)), vidHere = vidsHere[0];
+    // a video shared by several lectures starts at this lecture's part
+    const vidStart = v => { const c = v.lecs.length > 1 && (v.chapters || []).find(c => c[3] === n); return c ? c[0] : 0; };
     const [vidOpen, setVidOpen] = useState(null);
     vidRef.current = vidOpen; setVidOpenRef.current = setVidOpen;
     const vidSeen = v => { if (v) kit.store.set('vid:' + v.file, true); };
@@ -676,7 +679,8 @@
       ${vidOpen && html`<div className="vidmodal" role="dialog" aria-modal="true" aria-label=${vidOpen.title} onClick=${e => { if (e.target === e.currentTarget) setVidOpen(null); }}>
         <div className="vidbox">
           <div className="vidbar"><b>${ar ? vidOpen.ar : vidOpen.title}</b><button className="btn ghost small" onClick=${() => setVidOpen(null)} aria-label=${ar ? 'اقفل الفيديو' : 'Close the video'}>✕</button></div>
-          <video className="vidplayer" src=${vidOpen.src} controls playsInline autoPlay preload="metadata" onEnded=${() => vidSeen(vidOpen)} onTimeUpdate=${e => { const el = e.target; if (el.duration && el.currentTime / el.duration > 0.9) vidSeen(vidOpen); }}></video>
+          ${vidsHere.length > 1 && html`<div className="vidtabs" role="group" aria-label=${ar ? 'فيديوهات الصفحة دي' : 'Videos for this page'}>${vidsHere.map(v => html`<button key=${v.file} className=${'btn small' + (v.file === vidOpen.file ? ' solid' : '')} aria-pressed=${String(v.file === vidOpen.file)} onClick=${() => setVidOpen(v)}>${ar ? v.ar : v.title}</button>`)}</div>`}
+          <video key=${vidOpen.file} className="vidplayer" src=${vidOpen.src} onLoadedMetadata=${e => { const t = vidStart(vidOpen); if (t) e.target.currentTime = t; }} controls playsInline autoPlay preload="metadata" onEnded=${() => vidSeen(vidOpen)} onTimeUpdate=${e => { const el = e.target; if (el.duration && el.currentTime / el.duration > 0.9) vidSeen(vidOpen); }}></video>
         </div>
       </div>`}
     </div></${Slots.Provider}></${Kit.Provider}>`;
