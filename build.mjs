@@ -4,6 +4,7 @@
 // Run: node build.mjs
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 
 // Level 3 then Level 2
 const SOURCES = ['compiler', 'os', 'multimedia', 'qa', 'hci', 'fp', 'ms', 'dm', 'or', 'ds', 'web', 'micro', 'sa'];
@@ -134,11 +135,13 @@ for (const id of Object.keys(COURSES)) {
 // lecture videos (hosted on Cloudflare R2, not in the repo): videos.json lists them per course; each gets its full URL here
 // { file, title, ar, lecs: [lecture numbers], min, hf?: [chapter, firstPage, lastPage] or [chapter] for the whole chapter, or a list of those,
 //   kind?: 'essay' or 'exam' (final exam essays / problems, listed first, essays on top), chapters?: [[startSeconds, en, ar, lecture?]] }
+// its thumbnail is public/vid/<file name>.webp (2:1, a frame of the video's title card); without one the page shows the title
+const posterOf = f => { const p = 'vid/' + f.replace(/\.mp4$/, '.webp'); return existsSync('public/' + p) ? { poster: p + '?v=' + createHash('sha256').update(readFileSync('public/' + p)).digest('hex').slice(0, 8) } : null; };
 if (existsSync('videos.json')) {
   const V = JSON.parse(readFileSync('videos.json', 'utf8'));
   for (const [id, list] of Object.entries(V.courses)) {
     if (!manifest[id]) throw new Error('videos.json: no course ' + id);
-    manifest[id].videos = list.map(v => Object.assign({ src: V.base + encodeURIComponent(v.file) }, v, v.hf && { hf: Array.isArray(v.hf[0]) ? v.hf : [v.hf] })); // the page always gets a list
+    manifest[id].videos = list.map(v => Object.assign({ src: V.base + encodeURIComponent(v.file) }, posterOf(v.file), v, v.hf && { hf: Array.isArray(v.hf[0]) ? v.hf : [v.hf] })); // the page always gets a list
   }
 }
 writeFileSync('manifest.js', `window.MANIFEST=${JSON.stringify(manifest)};\n`);

@@ -495,7 +495,7 @@ function start() {
     const contPct = !cont ? 0 : posf != null ? Math.round(posf * 100)
       : Math.round(progressOf(cont.course).read / Math.max(1, M[cont.course].lectures.length) * 100);
     const contWhat = !cont ? '' : cont.mode === 'read' && typeof cont.lec === 'number' ? 'of this lecture read' : 'of the course read';
-    const modeName = { path: 'Path', read: 'Notes', cards: 'Cards', ask: 'Q&A', quiz: 'Quiz', papers: 'Past papers', progress: 'Progress', miss: 'Progress' };
+    const modeName = { path: 'Path', read: 'Notes', videos: 'Videos', hf: 'Head First', cards: 'Cards', ask: 'Q&A', quiz: 'Quiz', papers: 'Past papers', progress: 'Progress', miss: 'Progress' };
     const openCourse = (k, extra) => { go(Object.assign({ view: 'course', course: k, mode: 'path', lec: lastLec(k), anchor: null, quizPreset: null, cardFocus: null, cardLec: null }, extra || {})); window.scrollTo(0, 0); };
     const dayLetter = d => 'SMTWTFS'[new Date(d * 86400000).getUTCDay()];
     const vids = levelVideos(), seenV = store.get('seen:videos', []), newVids = vids.some(v => !seenV.includes(v.file));
@@ -760,7 +760,7 @@ function start() {
     const [best, setBest] = usePersist('best:' + k, null);
     const [read, setRead] = usePersist('read:' + k, []);
     const barRef = useRef(null);
-    const mode = nav.mode === 'miss' ? 'progress' : (nav.mode || 'path');
+    const mode = nav.mode === 'miss' ? 'progress' : nav.mode === 'videos' && !c.videos ? 'path' : (nav.mode || 'path');
     // with no lecture chosen, the path points at the first lecture you haven't read
     const lecN = nav.lec === 'rev' ? 'rev' : (nav.lec === 'mid' || nav.lec === 'midviz') && c.mid ? nav.lec : (nav.lec === 'fin' || nav.lec === 'finviz') && c.fin ? nav.lec : c.lectures.some(l => l.n === nav.lec) ? nav.lec : ((c.lectures.find(l => !read.includes(l.n)) || c.lectures[0]).n);
 
@@ -769,7 +769,7 @@ function start() {
     const modes = [
       ['path', 'Path', null],
       ['read', 'Notes', c.lectures.length]
-    ].concat(c.hf ? [['hf', 'Head First', c.hf.length]] : []).concat([
+    ].concat(c.videos ? [['videos', 'Videos', c.videos.length]] : [], c.hf ? [['hf', 'Head First', c.hf.length]] : []).concat([
       ['cards', 'Cards', c.cards],
       ['ask', 'Q&A', c.qa],
       ['quiz', 'Quiz', c.quiz],
@@ -914,6 +914,7 @@ function start() {
         ${mode === 'read' && lecN === 'finviz' && html`<${RevViz} key="finviz" k=${k} go=${go} lecStart=${nav.vizLec} kd=${KD.fin} />`}
         ${mode === 'read' && lecN !== 'rev' && lecN !== 'mid' && lecN !== 'midviz' && lecN !== 'fin' && lecN !== 'finviz' && html`<${Read} key="read" k=${k} lecN=${lecN} anchor=${nav.anchor} go=${go} read=${read} setRead=${setRead} barRef=${barRef} onSection=${onSection} />`}
         ${mode === 'hf' && html`<${HeadFirstShelf} key="hf" k=${k} go=${go} />`}
+        ${mode === 'videos' && html`<${CourseVideos} key="videos" k=${k} go=${go} />`}
         ${mode === 'cards' && html`<${Cards} key="cards" k=${k} focus=${nav.cardFocus} startLec=${nav.cardLec} auto=${nav.cardsAuto} go=${go} known=${known} setKnown=${setKnown} />`}
         ${mode === 'ask' && html`<${Ask} key="ask" k=${k} startLec=${nav.askLec} />`}
         ${mode === 'quiz' && html`<${Quiz} key="quiz" k=${k} preset=${nav.quizPreset} go=${go} miss=${miss} setMiss=${setMiss} setFixed=${setFixed} best=${best} setBest=${setBest} />`}
@@ -1055,7 +1056,7 @@ function start() {
   const levelVideos = () => ORDER.flatMap(([k]) => (M[k].videos || []).map(v => Object.assign({ k }, v)));
   // one video: press to open the player (nothing downloads before that); chapters jump to a part.
   // In a lecture's notes (lecN), that lecture's chapters are marked and offered first.
-  function VideoCard({ v, go, k, lecN, showLec }) {
+  function VideoCard({ v, go, k, lecN }) {
     const [open, setOpen] = useState(false);
     const [seen, setSeen] = useState(() => !!store.get(vidKey(v), false));
     const vref = useRef(null), pending = useRef(null);
@@ -1071,13 +1072,12 @@ function start() {
     // the Head First chapters it goes with: [chapter] or [chapter, firstPage, lastPage]
     const hfs = v.hf || [], hfPages = hfs.find(h => h.length > 1), hfHere = hfs.filter(h => h[0] === lecN);
     const mine = lecN != null ? chs.filter(c => c[3] === lecN) : [];
-    const lecs = v.lecs.length > 1 ? 'Lectures ' + v.lecs.join(', ') : 'Lecture ' + v.lecs[0];
     return html`<div className=${'vidcard' + (open ? ' open' : '') + (seen ? ' seen' : '') + (v.kind ? ' exam' : '')}>
       <div className="vidhead">
         <button className="vidplay" onClick=${() => { pending.current = null; setOpen(o => !o); }} aria-expanded=${String(open)}>
           <span className="vidicon" aria-hidden="true">${open ? '✕' : '▶'}</span>
           <span className="vidtext">${v.kind === 'essay' && html`<i className="vidstar">★ Watch before the final</i>`}<b>${v.title}</b><span className="ar" dir="rtl" lang="ar">${v.ar}</span>
-            <small>${v.min} min video${showLec ? ' · ' + (showLec === true ? '' : showLec + ' · ') + lecs : ''}${hfPages ? ' · goes with Head First pages ' + hfPages[1] + '–' + hfPages[2] : hfs.length ? ' · also in the Head First chapter' + (hfs.length > 1 ? 's' : '') : ''}${chs.length ? ' · ' + chs.length + ' parts' : ''}</small></span>
+            <small>${v.min} min video${hfPages ? ' · goes with Head First pages ' + hfPages[1] + '–' + hfPages[2] : hfs.length ? ' · also in the Head First chapter' + (hfs.length > 1 ? 's' : '') : ''}${chs.length ? ' · ' + chs.length + ' parts' : ''}</small></span>
         </button>
         <button className=${'btn small readmark' + (seen ? ' on' : '')} aria-pressed=${String(seen)} onClick=${() => mark(!seen)}>${seen ? '✓ Watched' : 'Mark watched'}</button>
       </div>
@@ -1099,14 +1099,82 @@ function start() {
     </div>`;
   }
 
+  /* ════════════ VIDEOS of a course: a stage (featured video, or the player with its parts), then the thumbnails ════════════ */
+  function CourseVideos({ k, go }) {
+    const all = M[k].videos || [];
+    const ex = all.filter(v => v.kind).sort((a, b) => vidRank(a) - vidRank(b)), lv = all.filter(v => !v.kind).sort((a, b) => a.lecs[0] - b.lecs[0]), order = ex.concat(lv);
+    const [cur, setCur] = useState(null);      // the file being played
+    const [act, setAct] = useState(0);         // the part playing now
+    const [, setTick] = useState(0);
+    const vref = useRef(null), stage = useRef(null), list = useRef(null), pending = useRef(0);
+    useEffect(() => { arFont(); store.set('seen:videos', [...new Set(store.get('seen:videos', []).concat(all.map(v => v.file)))]); }, [k]);
+    const seen = v => !!store.get(vidKey(v), false);
+    const mark = (v, on) => { if (seen(v) !== on) { store.set(vidKey(v), on); setTick(t => t + 1); } };
+    const partAt = (v, t) => { let i = 0; (v.chapters || []).forEach((c, j) => { if (c[0] <= t + 0.3) i = j; }); return i; };
+    const play = (v, t) => {
+      setAct(partAt(v, t));
+      if (cur === v.file && vref.current) { vref.current.currentTime = t; vref.current.play().catch(() => {}); }
+      else { pending.current = t; setCur(v.file); }
+    };
+    useEffect(() => { if (cur && stage.current) stage.current.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); }, [cur]);
+    // keep the playing part in view inside its own list, without moving the page
+    useEffect(() => { const l = list.current, li = l && l.children[act]; if (li) l.scrollTo({ top: li.offsetTop - l.clientHeight / 3, behavior: calm() ? 'auto' : 'smooth' }); }, [act, cur]);
+    const leave = to => { if (vref.current) vref.current.pause(); go(Object.assign({ view: 'course', course: k, anchor: null }, to)); if (to.hf == null) window.scrollTo(0, 0); };
+    const name = v => v.title.replace(/^Lecture \d+ · /, ''), lecs = v => (v.lecs.length > 1 ? 'Lectures ' : 'Lecture ') + v.lecs.join(', ');
+    const done = order.filter(seen).length, mins = all.reduce((a, v) => a + v.min, 0);
+    const v = cur && order.find(x => x.file === cur), feat = order.find(x => !seen(x)) || order[0];
+    const next = v && order[order.indexOf(v) + 1];
+    const thumb = (x, eager) => html`<span className="vt-img">${x.poster ? html`<img src=${x.poster} alt="" width="880" height="440" loading=${eager ? 'eager' : 'lazy'} decoding="async" />` : html`<b>${name(x)}</b>`}</span>`;
+    const card = x => html`<li key=${x.file}><button className=${'vt-card' + (seen(x) ? ' seen' : '') + (cur === x.file ? ' now' : '')} aria-current=${cur === x.file ? 'true' : null} onClick=${() => play(x, 0)}>
+        <span className="vt-thumb">${thumb(x)}<span className="vt-go" aria-hidden="true">▶</span><span className="vt-min">${x.min} min</span>${cur === x.file ? html`<span className="vt-flag">Now playing</span>` : seen(x) ? html`<span className="vt-flag ok">✓ Watched</span>` : null}</span>
+        <span className="vt-k">${x.kind ? 'Final exam · ' + lecs(x) : lecs(x)}</span>
+        <b>${name(x)}</b><span className="vt-ar" dir="rtl" lang="ar">${x.ar}</span>
+      </button></li>`;
+    const part = (x, c, i, on) => html`<li key=${c[0]}><button className=${on ? 'on' : ''} aria-current=${on ? 'true' : null} onClick=${() => play(x, c[0])}><span className="vt-t">${mmss(c[0])}</span><span>${c[1]}</span></button></li>`;
+    const chs = (v && v.chapters) || [];
+    const hfs = v ? (v.hf || []) : [], hot = (feat.chapters || []).filter((c, i) => feat.kind ? c[3] : i > 0).slice(0, 5);
+    return html`<section className="vt" aria-label=${'Videos of ' + M[k].name}>
+      <div className="vt-head">
+        <div><p className="eyebrow">Videos</p><h2>Watch ${M[k].name}</h2>
+          <p>${all.length} video${all.length === 1 ? '' : 's'}, ${mins} minutes, explained in Egyptian Arabic. Pick a part to jump straight to it.</p></div>
+        <div className="vt-prog" role="img" aria-label=${done + ' of ' + all.length + ' watched'}><b>${done}<em>/${all.length}</em></b><span>watched</span><i>${order.map(x => html`<u key=${x.file} className=${seen(x) ? 'f' : ''}></u>`)}</i></div>
+      </div>
+
+      <div className=${'vt-stage' + (v ? ' playing' : '')} ref=${stage}>
+        ${!v ? html`
+          <button className="vt-poster" onClick=${() => play(feat, 0)} aria-label=${'Play: ' + feat.title}>${thumb(feat, true)}<span className="vt-big" aria-hidden="true">▶</span></button>
+          <div className="vt-info">
+            <p className="vt-tag">${feat.kind === 'essay' ? '★ Watch before the final' : done ? 'Up next' : 'Start here'}</p>
+            <h3>${feat.title}</h3><p className="vt-ar" dir="rtl" lang="ar">${feat.ar}</p>
+            ${hot.length > 0 && html`<ol className="vt-parts">${hot.map((c, i) => part(feat, c, i, false))}</ol>`}
+            <button className="vt-btn main" onClick=${() => play(feat, 0)}>▶ Play · ${feat.min} min</button>
+          </div>`
+        : html`
+          <div className="vt-screen"><video key=${v.file} ref=${vref} src=${v.src} poster=${v.poster} controls playsInline autoPlay preload="metadata"
+            onLoadedMetadata=${e => { if (pending.current) e.target.currentTime = pending.current; pending.current = 0; }}
+            onTimeUpdate=${e => { const el = e.target; if (!el.seeking) setAct(partAt(v, el.currentTime)); if (el.duration && el.currentTime / el.duration > 0.9) mark(v, true); }} onEnded=${() => mark(v, true)}></video></div>
+          ${chs.length > 0 && html`<div className="vt-side"><p>Parts <span>${act + 1} of ${chs.length}</span></p><ol className="vt-parts" ref=${list}>${chs.map((c, i) => part(v, c, i, i === act))}</ol></div>`}
+          <div className="vt-bar">
+            <div className="vt-now"><h3>${v.title}</h3><p className="vt-ar" dir="rtl" lang="ar">${v.ar}</p></div>
+            <button className=${'vt-btn' + (seen(v) ? ' ok' : '')} aria-pressed=${String(seen(v))} onClick=${() => mark(v, !seen(v))}>${seen(v) ? '✓ Watched' : 'Mark watched'}</button>
+            ${!v.kind && v.lecs.map(n => html`<button key=${n} className="vt-btn" onClick=${() => leave({ mode: 'read', lec: n })}>Lecture ${n} notes</button>`)}
+            ${hfs.map(h => html`<button key=${'h' + h[0]} className="vt-btn" onClick=${() => leave({ mode: 'videos', hf: h[0] })}>Head First ${h[0]}</button>`)}
+            ${next && html`<button className="vt-btn main" onClick=${() => play(next, 0)}>Next: ${name(next)} →</button>`}
+            <button className="vt-btn" onClick=${() => setCur(null)}>✕ Close</button>
+          </div>`}
+      </div>
+
+      ${ex.length > 0 && html`<div className="vt-sec"><h3>The final exam</h3><span className="vt-ar" dir="rtl" lang="ar">المقالي والمسائل</span></div><ol className="vt-grid two">${ex.map(card)}</ol>`}
+      ${lv.length > 0 && html`<div className="vt-sec"><h3>Lecture by lecture</h3><span className="vt-ar" dir="rtl" lang="ar">شرح المحاضرات</span></div><ol className="vt-grid">${lv.map(card)}</ol>`}
+    </section>`;
+  }
+
   /* ════════════ VIDEOS: every video of the level, exam problems first, then by lecture ════════════ */
   function VideosPage({ bar }) {
     const { go } = bar;
     const all = levelVideos();
-    useEffect(() => { store.set('seen:videos', all.map(v => v.file)); }, []);
     const ks = [...new Set(all.map(v => v.k))];
     const mins = all.reduce((a, v) => a + v.min, 0);
-    const openLec = (k, n) => { go({ view: 'course', course: k, mode: 'read', lec: n, anchor: null }); window.scrollTo(0, 0); };
     return html`<div className="page home-page mid-page vid-page">
       <${Topbar} bar=${bar} cur=${null} />
       <main className="content home mid">
@@ -1117,17 +1185,7 @@ function start() {
           <p>${all.length} video${all.length === 1 ? '' : 's'} · ${mins} minutes · explained in Egyptian Arabic. The final exam's essay questions with the answers to write, its calculation problems solved step by step, and the lectures.</p>
           <p className="ar" dir="rtl" lang="ar">فيديوهات بالعربي: إجابات أسئلة المقالي، وحل مسائل الفاينال خطوة بخطوة، وشرح المحاضرات.</p>
         </div>
-        ${ks.map(k => {
-          const vs = all.filter(v => v.k === k), ex = vs.filter(v => v.kind).sort((a, b) => vidRank(a) - vidRank(b)), lv = vs.filter(v => !v.kind).sort((a, b) => a.lecs[0] - b.lecs[0]);
-          return html`<section key=${k} className=${'vid-course sp-' + k}>
-            <h2>${M[k].name}</h2>
-            ${ex.length > 0 && html`<h3>The final exam <span className="ar" lang="ar" dir="rtl">الفاينال: المقالي والمسائل</span></h3>
-              <div className="vidblock">${ex.map(v => html`<${VideoCard} key=${v.file} v=${v} go=${go} k=${k} showLec=${'covers'} />`)}</div>`}
-            ${lv.length > 0 && html`<h3>Lectures <span className="ar" lang="ar" dir="rtl">المحاضرات</span></h3>
-              <div className="vidblock">${lv.map(v => html`<div key=${v.file} className="vid-lec"><${VideoCard} v=${v} go=${go} k=${k} showLec=${true} />
-                <button className="linkbtn" onClick=${() => openLec(k, v.lecs[0])}>Open the Lecture ${v.lecs[0]} notes →</button></div>`)}</div>`}
-          </section>`;
-        })}
+        ${ks.map(k => html`<section key=${k} className=${'vid-course sp-' + k}><${CourseVideos} k=${k} go=${go} /></section>`)}
       </main>
     </div>`;
   }

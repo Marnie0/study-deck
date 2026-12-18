@@ -1213,6 +1213,56 @@ h2 .ess-stamp, h3 .ess-stamp{ margin-left:8px; }
 .vidchs .vt{ font-variant-numeric:tabular-nums; font-weight:700; color:var(--c, #7C3AED); }
 .vidchs em{ font-style:normal; font-size:.74rem; font-weight:700; padding:1px 7px; border-radius:99px; background:var(--line); color:var(--graphite); }
 .vidchs li.here .linkbtn{ background:rgba(124,58,237,.1); }
+/* ───── a course's Videos tab (and the Videos page): stage, parts, thumbnails ───── */
+.vt{ display:grid; gap:20px; }
+.vt-head{ display:flex; gap:18px 32px; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; }
+.vt-head > div:first-child{ flex:1 1 380px; max-width:720px; }
+.vt-head h2{ font-size:clamp(1.5rem, 3.6vw, 2.1rem); font-weight:800; letter-spacing:-.02em; line-height:1.1; margin:6px 0 8px; }
+.vt-head p:last-child{ color:var(--graphite); line-height:1.55; margin:0; }
+.vt-ar{ font-family:"IBM Plex Sans Arabic", var(--body); line-height:1.7; text-align:left; }
+.vt-prog{ display:grid; grid-template-columns:auto 1fr; align-items:baseline; column-gap:8px; }
+.vt-prog b{ font-size:1.7rem; font-weight:800; letter-spacing:-.02em; } .vt-prog em{ font-style:normal; font-size:1rem; font-weight:600; color:var(--graphite); }
+.vt-prog span{ color:var(--graphite); }
+.vt-prog i{ grid-column:1 / -1; display:flex; gap:4px; margin-top:6px; } .vt-prog u{ width:20px; height:6px; border-radius:99px; background:var(--line); transition:background .3s; } .vt-prog u.f{ background:var(--s); }
+/* the stage is dark in both themes, in the videos' own colours */
+.vt-stage{ scroll-margin-top:84px; position:relative; overflow:hidden; border-radius:26px; color:#fff; display:grid; grid-template-columns:minmax(0, 1.55fr) minmax(0, 1fr); background:radial-gradient(60% 110% at 78% -10%, #3A2E9E 0, transparent 70%), radial-gradient(50% 90% at 104% 108%, #0B6474 0, transparent 70%), #070A1C; box-shadow:0 30px 60px -34px rgba(37,28,120,.9); }
+.vt-poster{ position:relative; display:block; margin:18px 0 18px 18px; padding:0; border:0; border-radius:16px; overflow:hidden; cursor:pointer; background:#0B0E26; align-self:center; box-shadow:0 0 0 1px rgba(255,255,255,.12), 0 24px 50px -24px #000; }
+.vt-img{ display:grid; place-items:center; aspect-ratio:2 / 1; background:radial-gradient(70% 120% at 75% 0, #37309A, transparent 70%), #0A0D24; color:#fff; } .vt-img b{ padding:16px; font-size:1.2rem; text-align:center; }
+.vt-img img{ display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+.vt-big{ position:absolute; right:18px; bottom:18px; width:68px; height:68px; padding-left:5px; border-radius:50%; display:grid; place-items:center; font-size:1.5rem; color:#1E1B4B; background:#fff; box-shadow:0 10px 30px rgba(0,0,0,.5); transition:transform .25s; }
+.vt-poster:hover .vt-big{ transform:scale(1.08); }
+.vt-info{ padding:22px 24px; display:flex; flex-direction:column; justify-content:center; gap:8px; min-width:0; }
+.vt-tag{ align-self:flex-start; margin:0; padding:3px 11px; border-radius:99px; font-size:.8rem; font-weight:800; background:#FDE047; color:#713F12; }
+.vt-stage h3{ margin:0; font-size:1.4rem; line-height:1.2; letter-spacing:-.01em; color:#fff; } .vt-stage .vt-ar{ margin:0; color:#CFD3F5; }
+.vt-parts{ list-style:none; margin:4px -10px; padding:0; }
+.vt-parts button{ display:grid; grid-template-columns:3.1em 1fr; gap:8px; width:100%; padding:7px 10px; border:0; border-radius:10px; background:none; color:#E6E8FB; font:inherit; font-size:.92rem; line-height:1.35; text-align:left; cursor:pointer; }
+.vt-parts button:hover{ background:rgba(255,255,255,.1); } .vt-parts button.on{ background:rgba(255,255,255,.17); color:#fff; font-weight:600; }
+.vt-t{ font-variant-numeric:tabular-nums; font-weight:700; color:#67E8F9; }
+.vt-btn{ min-height:40px; padding:8px 16px; border:1px solid rgba(255,255,255,.28); border-radius:99px; background:rgba(255,255,255,.08); color:#fff; font:inherit; font-size:.92rem; font-weight:600; cursor:pointer; }
+.vt-btn:hover{ background:rgba(255,255,255,.18); } .vt-btn.main{ background:#fff; border-color:#fff; color:#1E1B4B; } .vt-btn.main:hover{ background:#E0E7FF; } .vt-btn.ok{ background:#34D399; border-color:#34D399; color:#052E1C; }
+.vt-info .vt-btn{ align-self:flex-start; margin-top:4px; }
+.vt-stage.playing{ grid-template-columns:minmax(0, 1fr) 340px; }
+.vt-screen{ background:#000; } .vt-screen video{ display:block; width:100%; aspect-ratio:16 / 9; max-height:76vh; }
+.vt-side{ position:relative; display:flex; flex-direction:column; min-height:0; contain:size; }
+.vt-side p{ margin:0; padding:16px 18px 8px; font-weight:700; } .vt-side p span{ margin-left:6px; font-weight:500; color:#B9BEE8; }
+.vt-side .vt-parts{ position:relative; flex:1; min-height:0; overflow-y:auto; margin:0; padding:0 8px 12px; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.3) transparent; }
+.vt-bar{ grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:16px 18px; border-top:1px solid rgba(255,255,255,.12); } .vt-now{ flex:1 1 300px; } .vt-now h3{ font-size:1.15rem; }
+.vt-sec{ display:flex; align-items:baseline; gap:12px; margin:10px 0 -6px; } .vt-sec h3{ margin:0; font-size:1.25rem; letter-spacing:-.01em; } .vt-sec .vt-ar{ color:var(--graphite); }
+.vt-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:22px 18px; } .vt-grid.two{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+.vt-card{ display:flex; flex-direction:column; gap:3px; width:100%; height:100%; padding:0; border:0; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.vt-thumb{ position:relative; display:block; overflow:hidden; border-radius:16px; margin-bottom:7px; box-shadow:0 0 0 1px var(--line), 0 16px 30px -20px rgba(30,27,75,.7); transition:transform .25s, box-shadow .25s; }
+.vt-card:hover .vt-thumb{ transform:translateY(-3px); box-shadow:0 0 0 2px var(--s), 0 22px 36px -20px rgba(30,27,75,.8); } .vt-card:hover img, .vt-poster:hover img{ transform:scale(1.03); }
+.vt-card.now .vt-thumb{ box-shadow:0 0 0 3px var(--s); }
+.vt-go{ position:absolute; left:10px; bottom:10px; width:34px; height:34px; padding-left:3px; border-radius:50%; display:grid; place-items:center; font-size:.82rem; color:#1E1B4B; background:rgba(255,255,255,.94); }
+.vt-min{ position:absolute; right:10px; bottom:10px; padding:2px 8px; border-radius:8px; font-size:.78rem; font-weight:700; color:#fff; background:rgba(4,6,20,.82); }
+.vt-flag{ position:absolute; left:10px; top:10px; padding:2px 10px; border-radius:99px; font-size:.78rem; font-weight:700; color:#1E1B4B; background:#fff; } .vt-flag.ok{ background:#34D399; color:#052E1C; }
+.vt-k{ font-size:.84rem; font-weight:600; color:var(--c); } .vt-card b{ font-size:1.04rem; line-height:1.3; } .vt-card .vt-ar{ font-size:.92rem; color:var(--graphite); }
+.vt button:focus-visible{ outline:3px solid var(--s); outline-offset:3px; } .vt-stage button:focus-visible{ outline-color:#67E8F9; outline-offset:1px; }
+.vid-page .vid-course + .vid-course{ margin-top:40px; } .vid-page .vt-head .eyebrow{ display:none; }
+@media (max-width:1080px){ .vt-grid{ grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+@media (max-width:900px){ .vt-stage, .vt-stage.playing{ grid-template-columns:minmax(0, 1fr); } .vt-poster{ margin:14px 14px 0; } .vt-info{ padding:16px 18px 20px; } .vt-side{ contain:none; } .vt-side .vt-parts{ flex:none; max-height:264px; } .vt-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width:560px){ .vt-stage{ border-radius:20px; scroll-margin-top:112px; } .vt-big{ width:52px; height:52px; right:12px; bottom:12px; font-size:1.2rem; } .vt-info .vt-btn{ align-self:stretch; } .vt-now{ flex-basis:100%; } .vt-grid, .vt-grid.two{ grid-template-columns:minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce){ .vt-img img, .vt-big, .vt-thumb, .vt-prog u{ transition:none; } .vt-card:hover .vt-thumb, .vt-card:hover img, .vt-poster:hover img, .vt-poster:hover .vt-big{ transform:none; } }
 /* home announcement → the Videos page */
 .vid-ann{ position:relative; overflow:hidden; display:flex; align-items:center; gap:18px; width:100%; margin:0 0 16px; padding:16px 22px; border:0; border-radius:22px; cursor:pointer; text-align:left; font:inherit; color:#fff; background:linear-gradient(120deg,#0F766E 0%,#0E7490 45%,#7C3AED 100%); box-shadow:0 18px 40px -22px rgba(14,116,144,.8); }
 .vid-ann::after{ content:""; position:absolute; right:10%; top:-70px; width:190px; height:190px; border-radius:50%; background:rgba(255,255,255,.1); pointer-events:none; }
@@ -1230,14 +1280,8 @@ h2 .ess-stamp, h3 .ess-stamp{ margin-left:8px; }
 .vid-hero{ background:linear-gradient(120deg,#0F766E 0%,#0E7490 45%,#7C3AED 100%); box-shadow:0 22px 48px -26px rgba(14,116,144,.85); }
 .vid-hero .ar{ display:block; border:0; padding:0; margin:4px 0 0; background:none; color:#fff; text-align:left; }
 .vid-course{ margin:0 0 24px; }
-.vid-course h2{ margin:8px 0 4px; }
-.vid-course h3{ margin:18px 0 8px; font-size:1.05rem; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
-.vid-course h3 .ar{ border:0; padding:0; margin:0; background:none; font-weight:500; color:var(--graphite); }
-.vid-lec{ display:flex; flex-direction:column; gap:4px; align-items:flex-start; }
-.vid-lec > .vidcard{ width:100%; }
 /* the site's .ar has overflow-x:auto, which also makes a one-line Arabic box scroll by the 1-2 px its letters reach past the line: not here */
-.vid-ann .ar, .vidcard .ar, .vid-hero .ar, .vid-course .ar{ overflow:visible; }
-.vid-page .vidicon{ background:#0E7490; } .vid-page .vidcard.exam .vidicon{ background:#7C3AED; }
+.vid-ann .ar, .vidcard .ar, .vid-hero .ar{ overflow:visible; }
 .hfcover.ess{ background:linear-gradient(150deg, #F59E0B 0%, #DC2626 55%, #7F1D1D 100%); outline:3px solid #FDE68A; outline-offset:-6px; }
 .hfc-ess{ align-self:flex-start; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#7F1D1D; background:#FDE68A; padding:3px 8px; border-radius:4px; transform:rotate(-3deg); }
 .hfc-ess[dir="rtl"]{ font-family:"IBM Plex Sans Arabic", var(--body); letter-spacing:0; }
