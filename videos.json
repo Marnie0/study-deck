@@ -248,6 +248,80 @@
             "الخلاصة"
           ]
         ]
+      },
+      {
+        "file": "OS-L6-final.mp4",
+        "title": "Lecture 6 · Deadlocks",
+        "ar": "المحاضرة 6 · Deadlocks",
+        "lecs": [
+          6
+        ],
+        "hf": [
+          6
+        ],
+        "min": 15,
+        "chapters": [
+          [
+            0,
+            "Deadlocks: what this lecture is about",
+            "Deadlocks"
+          ],
+          [
+            22.7,
+            "System model and the four necessary conditions",
+            "System model والأربع شروط"
+          ],
+          [
+            97.3,
+            "Resource-allocation graph, and a cycle without a deadlock",
+            "Resource-allocation graph · cycle من غير deadlock"
+          ],
+          [
+            200.2,
+            "Handling deadlocks: prevention and resource ordering",
+            "Handling deadlocks · prevention"
+          ],
+          [
+            296.1,
+            "Deadlock avoidance: the safe state",
+            "Deadlock avoidance · safe state"
+          ],
+          [
+            344.8,
+            "Banker's algorithm: the lecture's example, Need and the safety algorithm",
+            "Banker's algorithm · مثال المحاضرة"
+          ],
+          [
+            507.5,
+            "Resource-request algorithm",
+            "Resource-request algorithm"
+          ],
+          [
+            557.5,
+            "Final 2025/2026 solved, and the other finals compared",
+            "فاينال 2025/2026 وباقي الفاينالات"
+          ],
+          [
+            649.2,
+            "Deadlock detection: wait-for graph and several instances",
+            "Detection · wait-for graph · several instances"
+          ],
+          [
+            774.9,
+            "Recovery from deadlock",
+            "Recovery"
+          ],
+          [
+            817.0,
+            "Quiz and answers",
+            "Quiz والإجابات"
+          ],
+          [
+            860.6,
+            "Summary",
+            "الخلاصة"
+          ]
+        ]
       }
     ]
   }
