@@ -322,6 +322,90 @@
             "الخلاصة"
           ]
         ]
+      },
+      {
+        "file": "OS-L7-final.mp4",
+        "title": "Lecture 7 · File-System",
+        "ar": "المحاضرة 7 · File-System",
+        "lecs": [
+          7
+        ],
+        "hf": [
+          7
+        ],
+        "min": 15,
+        "chapters": [
+          [
+            0,
+            "File-system: what this lecture is about",
+            "File-System"
+          ],
+          [
+            25.5,
+            "File attributes and file operations",
+            "File attributes والـ operations"
+          ],
+          [
+            114.9,
+            "Managing open files, and open-file locking",
+            "Open files والـ locking"
+          ],
+          [
+            186.3,
+            "File types and structure",
+            "File types and structure"
+          ],
+          [
+            208.1,
+            "Access methods: sequential and direct (essay question)",
+            "Sequential و direct access · سؤال مقالي"
+          ],
+          [
+            303.1,
+            "Directory structure: single-level, two-level and tree",
+            "Directory structure · single-level و two-level و tree"
+          ],
+          [
+            432.8,
+            "File sharing and protection, with chmod 761",
+            "File sharing and protection · chmod 761"
+          ],
+          [
+            530.0,
+            "Directory implementation",
+            "Directory implementation"
+          ],
+          [
+            565.3,
+            "Allocation methods (asked every year), and contiguous allocation",
+            "Allocation methods · كل سنة · contiguous"
+          ],
+          [
+            633.4,
+            "Linked allocation and the FAT (Final 2024/25)",
+            "Linked allocation والـ FAT"
+          ],
+          [
+            713.1,
+            "Indexed allocation, and how many index blocks (Final 2023/24)",
+            "Indexed allocation · كام index block؟"
+          ],
+          [
+            778.0,
+            "Linked vs indexed (Final 2025/26), and the full model answer",
+            "Linked و indexed · الإجابة الكاملة"
+          ],
+          [
+            832.2,
+            "Quiz and answers",
+            "Quiz والإجابات"
+          ],
+          [
+            872.5,
+            "Summary: the essay questions",
+            "الخلاصة · أسئلة المقالي"
+          ]
+        ]
       }
     ]
   }
