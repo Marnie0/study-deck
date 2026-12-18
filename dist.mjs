@@ -64,7 +64,10 @@ const share = `<meta name="description" content="${DESC}">
 <meta name="twitter:title" content="${TITLE}">
 <meta name="twitter:description" content="${DESC}">
 <meta name="twitter:image" content="${SITE}/${OG}">`;
-const body = page.replace(/(<meta name="viewport"[^>]*>)/, '$1\n' + share).replace('</style>', '</style>\n</head>\n<body>');
+// Vercel Web Analytics (visitor counts, no cookies): Vercel serves this path itself once Analytics is enabled for the project, so it is
+// not a file in dist/ and the CSP's 'self' already covers the script and the counts it sends
+const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
+const body = page.replace(/(<meta name="viewport"[^>]*>)/, '$1\n' + share + '\n' + ANALYTICS).replace('</style>', '</style>\n</head>\n<body>');
 // Content Security Policy: the browser runs only this site's scripts, the CDN mirrors app.js falls back to, and the three inline
 // scripts below (allowed by their exact hash, so an injected script would not run). The parts a <meta> tag can't set
 // (frame-ancestors, the other security headers) are in vercel.json.
