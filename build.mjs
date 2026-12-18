@@ -133,7 +133,7 @@ for (const id of Object.keys(COURSES)) {
 }
 // lecture videos (hosted on Cloudflare R2, not in the repo): videos.json lists them per course; each gets its full URL here
 // { file, title, ar, lecs: [lecture numbers], min, hf?: [chapter, firstPage, lastPage] or [chapter] for the whole chapter, or a list of those,
-//   kind?: 'exam' (exam problems, listed first), chapters?: [[startSeconds, en, ar, lecture?]] }
+//   kind?: 'essay' or 'exam' (final exam essays / problems, listed first, essays on top), chapters?: [[startSeconds, en, ar, lecture?]] }
 if (existsSync('videos.json')) {
   const V = JSON.parse(readFileSync('videos.json', 'utf8'));
   for (const [id, list] of Object.entries(V.courses)) {

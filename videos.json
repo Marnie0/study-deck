@@ -3,6 +3,145 @@
   "courses": {
     "os": [
       {
+        "file": "OS-Essay-final.mp4",
+        "kind": "essay",
+        "title": "Final exam essay questions, with the answers to write",
+        "ar": "إجابات أسئلة المقالي في الفاينال",
+        "lecs": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8
+        ],
+        "min": 18,
+        "chapters": [
+          [
+            0,
+            "The essay questions of the last five finals",
+            "إجابات المقالي"
+          ],
+          [
+            29.2,
+            "Three rules for any essay question",
+            "إزاي تجاوب · تلات قواعد"
+          ],
+          [
+            54.2,
+            "Question 1 · File allocation methods (all five finals)",
+            "سؤال 1 · File allocation",
+            7
+          ],
+          [
+            163.7,
+            "Question 2 · DMA: the six steps and the advantages (four finals)",
+            "سؤال 2 · DMA",
+            8
+          ],
+          [
+            297.6,
+            "Question 3 · The three schedulers (three finals)",
+            "سؤال 3 · Schedulers",
+            2
+          ],
+          [
+            383.4,
+            "Question 4 · Deadlock: the four conditions and prevention (three finals)",
+            "سؤال 4 · Deadlock",
+            6
+          ],
+          [
+            497.4,
+            "Question 5 · What is an operating system, and its goals (three finals)",
+            "سؤال 5 · OS definition",
+            1
+          ],
+          [
+            565.9,
+            "Question 6 · Paging vs segmentation, and fragmentation (three finals)",
+            "سؤال 6 · Paging و segmentation",
+            4
+          ],
+          [
+            676.3,
+            "Question 7 · Process states: draw and describe (two finals)",
+            "سؤال 7 · Process states",
+            2
+          ],
+          [
+            746.4,
+            "Program vs process (Final 2024/25)",
+            "Process و program",
+            2
+          ],
+          [
+            782.6,
+            "Preemptive vs non-preemptive scheduling",
+            "Preemptive و non-preemptive",
+            3
+          ],
+          [
+            815.5,
+            "Trap vs interrupt",
+            "Trap و interrupt",
+            1
+          ],
+          [
+            848.8,
+            "Three services that protect processes from each other",
+            "Protection services",
+            1
+          ],
+          [
+            873.8,
+            "Shared memory vs message passing",
+            "Shared memory و messages",
+            2
+          ],
+          [
+            900.2,
+            "Interrupt overheads (Final 2022/23)",
+            "Interrupt overheads",
+            8
+          ],
+          [
+            931.7,
+            "How to improve the performance (not asked yet)",
+            "Improve performance",
+            8
+          ],
+          [
+            960.5,
+            "File attributes (not asked yet)",
+            "File attributes",
+            7
+          ],
+          [
+            980.8,
+            "Single-level vs two-level directory (not asked yet)",
+            "Single-level و two-level",
+            7
+          ],
+          [
+            1005.8,
+            "What else to review in chapters 7 and 8",
+            "راجع كمان"
+          ],
+          [
+            1020.1,
+            "Quiz: which question is this trick for?",
+            "Quiz والإجابات"
+          ],
+          [
+            1061.1,
+            "The night before the exam",
+            "ليلة الامتحان"
+          ]
+        ]
+      },
+      {
         "file": "OS-Exam-Problems-final.mp4",
         "kind": "exam",
         "title": "Final exam calculation problems, solved",
