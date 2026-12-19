@@ -657,6 +657,49 @@
           ]
         ]
       }
+    ],
+    "qa": [
+      { "file": "QA-L1-final.mp4", "title": "Lecture 1 · Introduction to Software Testing", "ar": "المحاضرة 1 · Introduction to Software Testing", "lecs": [1], "hf": [1], "min": 16,
+        "chapters": [
+          [0, "Software testing: what this lecture is about", "مقدمة المحاضرة"],
+          [27.8, "What testing is, and its six objectives", "يعني إيه testing · الـ 6 objectives"],
+          [96.8, "Evolution of testing: the five periods", "Evolution of testing · الخمس فترات"],
+          [152.4, "What is a bug? The five conditions", "يعني إيه bug · الخمس حالات"],
+          [235.8, "The six types of bugs", "أنواع الـ bugs"],
+          [281.7, "Why bugs occur: seven reasons", "أسباب الـ bugs السبعة"],
+          [329, "The cost of a bug, and the Patriot missile", "تكلفة الـ bug · Patriot missile"],
+          [396.6, "Waterfall model", "Waterfall"],
+          [452.7, "Spiral model", "Spiral"],
+          [489.3, "Waterfall vs spiral (an essay question in the book)", "Waterfall vs Spiral · سؤال مقالي"],
+          [525.9, "V-model, with a drawing exercise", "V-model · جرّب بنفسك"],
+          [619.5, "RAD model", "RAD"],
+          [650.7, "Agile, XP and test-driven development", "Agile · XP · TDD"],
+          [714.9, "Where testing comes in every model", "الـ testing في كل model"],
+          [739.5, "The book's questions: multiple choice, true/false, complete", "أسئلة الكتاب: اختياري · صح وغلط · أكمل"],
+          [869.4, "The book's ten essay questions", "أسئلة المقالي في الكتاب"],
+          [906.4, "Summary in numbers", "الخلاصة بالأرقام"]
+        ] },
+      { "file": "QA-L2-final.mp4", "title": "Lecture 2 · Black Box Testing", "ar": "المحاضرة 2 · Black Box Testing", "lecs": [2], "hf": [2], "min": 17,
+        "chapters": [
+          [0, "Black box testing: what this lecture is about", "مقدمة المحاضرة"],
+          [25.9, "Verification vs validation, QA vs QC", "Verification / Validation · QA / QC"],
+          [86.6, "Testing levels", "Testing levels"],
+          [112.1, "Black box testing, its advantages and disadvantages", "Black box · المميزات والعيوب"],
+          [173.7, "Static vs dynamic, static and dynamic black box", "Static / Dynamic black box"],
+          [251, "Test-to-pass and test-to-fail, error messages", "Test-to-pass / Test-to-fail"],
+          [298.7, "Equivalence partitioning, with examples and an exercise", "Equivalence partitioning · أمثلة وتمرين"],
+          [438.3, "Boundary conditions", "Boundary conditions"],
+          [480.1, "Data testing", "Data testing"],
+          [506, "Exercise 1: boundary tests of a date field, solved", "تمرين: حقل التاريخ · محلول"],
+          [573.5, "State testing and the state transition map", "State testing · State transition map"],
+          [623, "Five ways to reduce states and transitions", "5 طرق نقلل الـ transitions"],
+          [646.1, "The media player problem, solved", "مسألة الـ media player · محلولة"],
+          [742.7, "Final 2025/2026 questions", "أسئلة فاينال 2025/2026"],
+          [777.2, "Midterm questions", "أسئلة الـ midterm"],
+          [818.2, "The book's questions: true/false, complete, multiple choice", "أسئلة الكتاب: صح وغلط · أكمل · اختياري"],
+          [933, "The book's seven essay questions", "أسئلة المقالي في الكتاب"],
+          [965.9, "Summary", "الخلاصة"]
+        ] }
     ]
   }
 }
