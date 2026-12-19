@@ -43,6 +43,15 @@ for (const [id, c] of Object.entries(COURSES)) {
     if (S.qa && S.qa[l.n]) l.qa = l.qa.concat(S.qa[l.n]);
   }
 }
+// book/<id>.js: the course book's own questions, solved (papers with kind 'book', one per unit, and quiz questions with src "Book · Unit n")
+for (const id of Object.keys(COURSES)) {
+  const f = `book/${id}.js`;
+  if (existsSync(f)) vm.runInContext(readFileSync(f, 'utf8'), ctx, { filename: f });
+}
+for (const [id, B] of Object.entries(ctx.window.BOOK || {})) {
+  COURSES[id].exams = COURSES[id].exams.concat(B.exams);
+  for (const l of COURSES[id].lectures) if (B.quiz[l.n]) l.quiz = l.quiz.concat(B.quiz[l.n]);
+}
 for (const [id, c] of Object.entries(COURSES)) for (const l of c.lectures) l.extra = (EXTRA[id] && EXTRA[id][l.n]) || [];
 // midterm/<id>.js: the midterm scope (which lectures) and an exam-focused summary, English in the course, Arabic in AR
 for (const id of Object.keys(COURSES)) {
@@ -65,7 +74,7 @@ for (const [id, c] of Object.entries(COURSES)) {
   c.final = { lecs: F.lecs, scope: F.scope, sections: F.sections.map(s => ({ lec: s.lec, h: s.h, pts: s.pts.map(p => p[0]) })) };
 }
 // where a quiz question came from: the professor (exam, sheet, lecture example), a student summary, or the site itself
-const originOf = q => !q.src ? 'extra' : /^(exam|midterm)\b/i.test(q.src) ? 'exam' : /sheet|revision/i.test(q.src) ? 'sheet' : /^lecture\b/i.test(q.src) ? 'lecture' : /summary/i.test(q.src) ? 'summary' : 'extra';
+const originOf = q => !q.src ? 'extra' : /^(exam|midterm)\b/i.test(q.src) ? 'exam' : /sheet|revision/i.test(q.src) ? 'sheet' : /^lecture\b/i.test(q.src) ? 'lecture' : /summary/i.test(q.src) ? 'summary' : /^book\b/i.test(q.src) ? 'book' : 'extra';
 
 mkdirSync('data', { recursive: true });
 const manifest = {};
@@ -79,7 +88,8 @@ for (const [id, c] of Object.entries(COURSES)) {
     quiz: c.lectures.reduce((a, l) => a + l.quiz.length + l.extra.length, 0),
     prof: c.lectures.reduce((a, l) => a + l.quiz.filter(q => ['exam', 'sheet', 'lecture'].includes(originOf(q))).length, 0),
     extra: c.lectures.reduce((a, l) => a + l.quiz.filter(q => originOf(q) === 'extra').length + l.extra.length, 0),
-    exams: c.exams.length,
+    exams: c.exams.filter(e => e.kind !== 'book').length,
+    book: c.exams.filter(e => e.kind === 'book').length || undefined, // units of the course book, solved (JSON drops it when there are none)
     qa: c.lectures.reduce((a, l) => a + l.qa.length, 0),
     examQs: c.lectures.reduce((a, l) => a + l.quiz.filter(q => q.src && /^(exam|midterm)\b/i.test(q.src)).length, 0),
     focus: c.focus   // exam focus (essay chapters, topics called important); undefined for most courses, so JSON drops it

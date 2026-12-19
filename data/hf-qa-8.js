@@ -177,9 +177,11 @@
       const lec = kit.course.lectures.find(l => l.n === 8);
       const arL = (window.AR && window.AR.qa && window.AR.qa.lectures && window.AR.qa.lectures[8]) || {};
       const arQuiz = arL.quiz || [], arExtra = arL.extra || [];
+      const arQ = n => (window.AR && window.AR.qa && window.AR.qa.lectures && window.AR.qa.lectures[n] && window.AR.qa.lectures[n].quiz) || [];
       const strip = s => String(s).replace(/<[^>]+>/g, '');
       // the doctors' own questions (quiz items with src), with the site's Arabic why for each choice
-      const q = re => { const i = lec.quiz.findIndex(x => x.src && re.test(strip(x.q))); return i < 0 ? {} : { q: lec.quiz[i], why: arQuiz[i] }; };
+      // this lecture first, then the rest of the course (the two Lean Six Sigma questions live in Lecture 10)
+      const q = re => { for (const l of [lec].concat(kit.course.lectures)) { const i = l.quiz.findIndex(x => x.src && re.test(strip(x.q))); if (i >= 0) return { q: l.quiz[i], why: arQ(l.n)[i] }; } return {}; };
       const mq = (id, re) => { const r = q(re); return html`<${MCQ} id=${id} q=${r.q} why=${r.why} />`; };
       // the site's practice questions (no src), from quiz or extra
       const pfind = re => {
@@ -343,7 +345,7 @@
           <p className="hf-qa8-eq hf-in" dir="ltr">DPMO = defects ÷ (units × opportunities per unit) × 1,000,000</p>
           <${P} small=${true}>${X('<b>Worked example</b>: 25 defects in 500 units, each with 10 defect opportunities.', '<b>مثال محلول</b>: 25 defects في 500 unit، وكل unit فيها 10 opportunities.')}</${P}>
           <${Code} lines=${[['500 × 10 = 5,000', t('opportunities', 'الـ opportunities')], ['25 ÷ 5,000 = 0.005', t('defects per opportunity', 'لكل opportunity')], ['0.005 × 1,000,000 = 5,000', 'DPMO']]} />
-          <${Hand} arrow="up">${t('yield 99.5%, about 4.1σ with the 1.5σ shift. At 6σ, DPMO = 3.4.', 'الـ yield كده <bdi dir="ltr">99.5%</bdi>، يعني حوالي <bdi dir="ltr">4.1σ</bdi> مع الـ shift. وعند <bdi dir="ltr">6σ</bdi> الـ DPMO بيبقى 3.4.')}</${Hand}>
+          <${Hand} arrow="up">${X('yield 99.5%, about 4.1σ with the 1.5σ shift. At 6σ, DPMO = 3.4.', 'الـ yield كده <bdi dir="ltr">99.5%</bdi>، يعني حوالي <bdi dir="ltr">4.1σ</bdi> مع الـ shift. وعند <bdi dir="ltr">6σ</bdi> الـ DPMO بيبقى 3.4.')}</${Hand}>
           <${Box} kind="watch"><p className="hf-p small">${X('The classic slip: forgetting the opportunities. 25 ÷ 500 × 10⁶ = 50,000 is <b>wrong</b>; divide by units <b>×</b> opportunities.', 'الغلطة المشهورة: تنسى الـ opportunities وتقسم على 500 بس، فيطلع 50,000 وده <b>غلط</b>.')}</p></${Box}>
         `),
 
@@ -465,7 +467,7 @@
           ] : [
             ['Forms a team to solve the problem', 0],
             ["States the problem's level, location, financial impact", 0],
-            ["Measures performance against customers' requirements", 1],
+            ['Measures performance against customer needs', 1],
             ['Sets the baseline before anything changes', 1],
             ['Ranks the failure causes by their impact', 2],
             ['Tests the solutions on a sample of products', 3],
@@ -696,13 +698,13 @@
           <div className="hf-qa8-chips hf-in" dir="ltr">${['5S', 'Seven Wastes', 'Value stream mapping', 'Visual workspace', 'Voice of Customer (VOC)', 'Kaizen', 'Kanban', 'Regression analysis'].map(x => html`<span key=${x}>${x}</span>`)}</div>
           <${Box} kind="watch"><p className="hf-p small">${X('"Which is NOT a Six Sigma tool?" The odd one out comes from another lecture, e.g. <b>cyclomatic complexity</b> (a software metric) or contract review.',
             'في سؤال "أنهي واحدة مش Six Sigma tool؟" الغريب بييجي من محاضرة تانية، زي <b>cyclomatic complexity</b> (ده software metric) أو contract review.')}</p></${Box}>
-          <${Box} kind="relax"><p className="hf-p small">${X('The midterm says <b>Lean Six Sigma</b>. The lecture doesn\'t define it; the notes treat it as Six Sigma plus Lean\'s waste-cutting, for <b>repeatable processes</b>.',
-            'الميدترم بيقول <b>Lean Six Sigma</b>. المحاضرة مبتعرّفوش؛ والنوتس بتعامله على إنه Six Sigma زائد تقليل الهدر بتاع الـ Lean، للـ <b>processes اللي بتتكرر</b>.')}</p></${Box}>
+          <${Box} kind="relax"><p className="hf-p small">${X("The midterm 2026/27 says <b>Lean Six Sigma</b>. <b>Lecture 10</b> (chapter 10) defines it: Lean's <b>waste elimination</b> together with Six Sigma's <b>defect reduction</b>.",
+            'ميدترم <bdi dir="ltr">2026/27</bdi> بيقول <b>Lean Six Sigma</b>. و<b>محاضرة 10</b> (الفصل 10) بتعرّفه: الـ <b>waste elimination</b> بتاع الـ Lean مع الـ <b>defect reduction</b> بتاع الـ Six Sigma.')}</p></${Box}>
         `, { sec: t('Tools and techniques', 'الـ Tools والـ techniques') }),
 
         // 37–42 · exam corner: the doctors' questions
         page(html`
-          <${Box} kind="exam" title=${exam}><p className="hf-p small">${t("Real questions from the doctors' exam and this year's midterm. Tap an answer to see why it's right or wrong.", 'أسئلة حقيقية من امتحان الدكاترة وميدترم السنة دي. دوس على إجابة عشان تعرف ليه صح أو غلط.')}</p></${Box}>
+          <${Box} kind="exam" title=${exam}><p className="hf-p small">${t("Real questions from the doctors' exam and the midterm 2026/27. Tap an answer to see why it's right or wrong.", 'أسئلة حقيقية من امتحان الدكاترة وميدترم 2026/27. دوس على إجابة عشان تعرف ليه صح أو غلط.')}</p></${Box}>
           ${mq('m-zero', /reduce process variation to reach zero default/i)}
           <${Grow} />
           <${Talk} who="bug">${t('CMM, SPICE, ISO 9000… none promised to squeeze me to zero.', 'الـ CMM والـ SPICE والـ ISO 9000… ولا واحد فيهم وعد إنه يعصرني لحد الصفر.')}</${Talk}>
@@ -724,6 +726,8 @@
         `),
         page(html`
           ${mq('m-lean', /Lean Six Sigma process not applicable/i)}
+          <${Grow} />
+          <${Hand}>${t('more on Lean Six Sigma in chapter 10', 'تفاصيل أكتر عن الـ Lean Six Sigma في الفصل 10')}</${Hand}>
         `),
         page(html`
           ${mq('m-adv', /not an advantage of using Lean Six Sigma/i)}
@@ -764,6 +768,7 @@
           <div className="hf-end">
             <${H1}>${t('You made it through Chapter 8!', 'خلّصت الفصل التامن!')}</${H1}>
             <${Talk} who="bug">${t('3.4 per million. I will be back, but only 3.4 of me.', '3.4 في المليون. هرجع، بس 3.4 مني بس.')}</${Talk}>
+            <${Talk} who="lens" flip=${true}>${t('Next time: Software Maintenance, fixing and changing software after delivery.', 'المرة الجاية: الـ Software Maintenance، يعني نصلّح ونغيّر الـ software بعد التسليم.')}</${Talk}>
             <${P}>${t("Lock it in while it's fresh:", 'ثبّت المعلومة وهي لسه طازة:')}</${P}>
             <div className="hf-row" style=${{ justifyContent: 'center' }}>
               <${K.Go} solid=${true} to=${{ mode: 'quiz', quizPreset: { lecs: [8], t: Date.now() } }}>${t('Quiz me on Lecture 8', 'امتحنّي في محاضرة 8')}</${K.Go}>

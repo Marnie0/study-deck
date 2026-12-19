@@ -9,10 +9,12 @@ MIDTERM.qa = {
   5,
   6,
   7,
-  8
+  8,
+  9,
+  10
  ],
- "scope": "Up to Six Sigma (L1–L8)",
- "scope_ar": "لحد الـ Six Sigma، من المحاضرة 1 لـ 8",
+ "scope": "Testing to Lean Six Sigma (L1–L10)",
+ "scope_ar": "من الـ testing لحد الـ Lean Six Sigma، من المحاضرة 1 لـ 10",
  "sections": [
   {
    "lec": 1,
@@ -183,6 +185,10 @@ MIDTERM.qa = {
     [
      "Exam 2025/26 boundary: \"accept an integer &gt; 9000, determine the test case\" with options 9000, 9001, 9999 → <b>All answers</b> (boundary, just inside, and a valid value). Summary MCQs: Day boundary tests in DD/MM/YYYY → all the above (28, 29, 30, 31); which technique pushes limits → test-to-fail; exposes ambiguities in specs → black box.",
      "وفي نفس الامتحان سأل عن الـ boundary: البرنامج بيقبل integer أكبر من 9000، حدد الـ test case، والاختيارات 9000 و 9001 و 9999، والإجابة <b>All answers</b> (الـ boundary نفسه، واللي جوه بواحد، وقيمة valid). وأسئلة الـ summary سألت عن الـ boundary tests لليوم في <bdi dir=\"ltr\">DD/MM/YYYY</bdi> (الإجابة كلهم، يعني 28 و 29 و 30 و 31)، وعن الـ technique اللي بتضغط على الحدود (الـ test-to-fail)، واللي بتكشف الغموض في الـ specs (الـ black box)."
+    ],
+    [
+     "Exercise 1, date field: day boundaries per month class are 0, 1, last, last + 1 (28/29/30/31) with years 0, 2000, 9999, 10000 and a leap year.",
+     "الـ Exercise 1، حقل التاريخ: الـ boundaries بتاعة اليوم لكل class هي 0 و1 وآخر يوم واللي بعده (28 أو 29 أو 30 أو 31) مع السنين <bdi dir=\"ltr\">0, 2000, 9999, 10000</bdi> وسنة كبيسة."
     ]
    ]
   },
@@ -359,6 +365,10 @@ MIDTERM.qa = {
     [
      "The doctor's only Lecture 4 question is the MM one above, but the lecture is calculation-heavy, so expect: V(G) from E, N (and P), from predicate nodes or regions; tracing foo() and the triangle code for a given input; minimal test sets for statement/branch coverage.",
      "سؤال الدكتور الوحيد في Lecture 4 هو سؤال الـ MM اللي فوق، بس المحاضرة كلها حسابات، فاستنى مسائل زي: الـ <bdi dir=\"ltr\">V(G)</bdi> من الـ E والـ N (والـ P)، أو من الـ predicate nodes أو الـ regions، وتتبع <code>foo()</code> والـ triangle code لـ input معين، وأقل test set للـ statement أو الـ branch coverage."
+    ],
+    [
+     "<b>Triangle path coverage = 8 tests</b>: 3,4,5 · 3,4,8 · 0,5,6 · 5,8,5 · 3,8,3 · 0,4,0 · 3,3,3 · 0,0,0 (statement 2 and branch 3 from the slide's table).",
+     "الـ <b>path coverage بتاع الـ triangle = 8 tests</b>:<span class=\"ltr\">3,4,5 · 3,4,8 · 0,5,6 · 5,8,5 · 3,8,3 · 0,4,0 · 3,3,3 · 0,0,0</span>(والـ statement 2 والـ branch 3 من جدول السلايد)."
     ]
    ]
   },
@@ -447,6 +457,10 @@ MIDTERM.qa = {
     [
      "Student-summary questions on the site ask: <i>which strategy checks the site across hardware/software environments</i> → <b>Compatibility testing</b>; T/F <i>dynamic content varies with conditions</i> → True; T/F <i>a navigational map takes the user straight to the information</i> → True.",
      "أسئلة الـ student summaries اللي على الـ site بتسأل: أنهي strategy بتختبر الـ site على environments مختلفة من hardware و software؟ الإجابة <b>Compatibility testing</b>. وصح ولا غلط إن الـ dynamic content بيتغير حسب الظروف؟ صح. وصح ولا غلط إن الـ navigational map بيودّي الـ user للمعلومة على طول؟ صح."
+    ],
+    [
+     "Tools named on the slide: <b>Jest / JUnit</b> for unit testing, <b>Selenium</b> and <b>Cypress</b> for web testing.",
+     "الأدوات اللي في السلايد: الـ <b>Jest والـ JUnit</b> للـ unit testing، والـ <b>Selenium والـ Cypress</b> للـ web testing."
     ]
    ]
   },
@@ -604,6 +618,10 @@ MIDTERM.qa = {
     [
      "Numbers: \"……… are maturity levels in the CMM\" → <b>5</b>. Know every count: 5 levels, 6 components, 5 KPA aspects, 20 ISO elements, 8 ISO principles, 3 SPICE objectives, years 1976 (IEEE) and 1993 (SPICE). (Exam 2025/26)",
      "أسئلة الأرقام: عدد الـ maturity levels في الـ CMM هو <b>5</b>. احفظ كل الأعداد: 5 levels، و 6 components، و 5 KPA aspects، و 20 ISO elements، و 8 ISO principles، و 3 SPICE objectives، وسنة 1976 للـ IEEE وسنة 1993 للـ SPICE. (امتحان <bdi dir=\"ltr\">2025/26</bdi>)"
+    ],
+    [
+     "<b>CMMI vs ISO 9001</b>: level 1–5 vs pass/fail; SEI vs ISO; detailed practices vs what-not-how (PDCA, risk-based thinking); software/IT vs any industry; high vs moderate cost; both valid 3 years.",
+     "الـ <b>CMMI قصاد الـ ISO 9001</b>: level من 1 لـ 5 قصاد pass/fail؛ والـ SEI قصاد الـ ISO؛ وpractices بالتفصيل قصاد \"إيه مش إزاي\" (PDCA وrisk-based thinking)؛ وsoftware وIT قصاد أي مجال؛ وتكلفة عالية قصاد متوسطة؛ والاتنين 3 سنين."
     ]
    ]
   },
@@ -684,6 +702,105 @@ MIDTERM.qa = {
     [
      "Fill the blank choosing among CMM, ISO 9000, 6 Sigma, SPICE: \"……… reduce process variation to reach zero default\" → <b>6 Sigma</b>. (Exam 2025/26) Link each model to its keyword: 3.4 per million / zero defects / DMAIC → Six Sigma.",
      "اختار من الـ CMM والـ ISO 9000 والـ 6 Sigma والـ SPICE: اللي بيقلل الـ process variation لحد الـ zero default هو الـ <b>6 Sigma</b>. (امتحان <bdi dir=\"ltr\">2025/26</bdi>) اربط كل model بالكلمة المميزة بتاعته، فالـ 3.4 per million والـ zero defects والـ DMAIC كلهم بتوع الـ Six Sigma."
+    ]
+   ]
+  },
+  {
+   "lec": 9,
+   "h": "Software maintenance: definition, cost, reasons, aims",
+   "ar_h": "الـ Software maintenance: التعريف والتكلفة والأسباب والأهداف",
+   "pts": [
+    [
+     "<b>Maintenance</b> = modification of a software product <b>after delivery</b> to correct faults, improve performance or other attributes. Last stage of the life cycle.",
+     "الـ <b>Maintenance</b> هي تعديل الـ software product <b>بعد التسليم</b> عشان نصلّح faults أو نحسّن الـ performance أو صفات تانية. وهي آخر مرحلة في الـ life cycle."
+    ],
+    [
+     "<b>Cost</b>: 40–70% of the life cycle; pie chart: <b>maintenance 67%</b>, requirements 2, specifications 5, design 6, coding 5, unit testing 7, integration 8.",
+     "في <b>التكلفة</b>: 40–70% من الـ life cycle. والـ pie chart: الـ <b>maintenance 67%</b>، والـ requirements 2، والـ specifications 5، والـ design 6، والـ coding 5، والـ unit testing 7، والـ integration 8."
+    ],
+    [
+     "<b>3 reasons</b>: requirements change, undetected errors appear in use, new technologies. <b>4 aims</b>: correct, enhance, update, adapt.",
+     "فيه <b>3 أسباب</b>: الـ requirements بتتغير، وerrors بتظهر وقت الاستخدام، وتكنولوجيا جديدة. و<b>4 أهداف</b>: correct وenhance وupdate وadapt."
+    ]
+   ]
+  },
+  {
+   "lec": 9,
+   "h": "The four maintenance types and the process",
+   "ar_h": "أنواع الـ maintenance الأربعة والـ process",
+   "pts": [
+    [
+     "<b>Corrective</b> (reactive, bug fixing) · <b>Adaptive</b> (reactive, new environment: OS, hardware) · <b>Perfective</b> (proactive, new features and quality) · <b>Preventive</b> (proactive, future problems, re-engineering).",
+     "الـ <b>Corrective</b> (reactive، تصليح bugs). والـ <b>Adaptive</b> (reactive، بيئة جديدة زي OS أو hardware). والـ <b>Perfective</b> (proactive، features جديدة وجودة). والـ <b>Preventive</b> (proactive، مشاكل جاية وre-engineering)."
+    ],
+    [
+     "<b>Effort</b>: perfective 50%, adaptive 25%, corrective 21%, preventive 4%. A fix has a 20–50% chance of introducing another fault.",
+     "في <b>المجهود</b>: الـ perfective 50%، والـ adaptive 25%، والـ corrective 21%، والـ preventive 4%. والتصليح فيه احتمال <bdi dir=\"ltr\">20–50%</bdi> يدخّل fault تاني."
+    ],
+    [
+     "<b>Process (draw it)</b>: determine objective → (1) program understanding → (2) maintenance proposal [extensibility] → (3) ripple effect [stability] → (4) testing [testability] → pass? No: back to the objective.",
+     "الـ <b>process (ارسمها)</b>:<span class=\"ltr\">Determine objective → (1) program understanding → (2) maintenance proposal [extensibility] → (3) ripple effect [stability] → (4) testing [testability] → pass?</span>ولو No نرجع للـ objective."
+    ],
+    [
+     "<b>3 solutions</b> to maintenance problems: budget and effort reallocation, complete replacement, maintenance of the existing system.",
+     "فيه <b>3 حلول</b> لمشاكل الـ maintenance: إعادة توزيع الـ budget والـ effort، والاستبدال الكامل، والـ maintenance للـ system الموجود."
+    ]
+   ]
+  },
+  {
+   "lec": 9,
+   "h": "What the doctors ask",
+   "ar_h": "الدكاترة بيسألوا في إيه",
+   "pts": [
+    [
+     "<b>Midterm 2026/27 had 6 questions</b> on this lecture: main focus of preventive, OS upgrade → adaptive, primary purpose of maintenance, the costliest type, perfective's concern, fixing released bugs → corrective.",
+     "في <bdi dir=\"ltr\"><b>Midterm 2026/27</b></bdi> جه <b>6 أسئلة</b> من المحاضرة دي: الـ main focus بتاع الـ preventive، والـ OS upgrade يبقى adaptive، والـ primary purpose بتاع الـ maintenance، وأغلى نوع، والـ perfective بيهتم بإيه، وتصليح bugs بعد الـ release يبقى corrective."
+    ],
+    [
+     "\"Maximum cost and effort\" with the four types as choices: the slide's figure gives <b>perfective (50%)</b>; the quiz's key said preventive (4% on the slide).",
+     "سؤال \"Maximum cost and effort\" لما الاختيارات تبقى الأربع أنواع: رسمة السلايد بتقول <b>perfective (50%)</b>؛ والـ key بتاع الكويز كان preventive (اللي هو 4% في السلايد)."
+    ],
+    [
+     "<b>Sheet 1</b> is the likeliest written source: the exception is <b>perfective</b> (it changes the functional specification), define + reasons, <b>draw the process</b>, aims, cost distribution.",
+     "الـ <b>Sheet 1</b> أقرب مصدر للأسئلة المقالية: الاستثناء هو الـ <b>perfective</b> (لأنه بيغيّر الـ functional specification)، والتعريف مع الأسباب، و<b>ارسم الـ process</b>، والأهداف، وتوزيع التكلفة."
+    ]
+   ]
+  },
+  {
+   "lec": 10,
+   "h": "Lean, Six Sigma and the 8 wastes",
+   "ar_h": "الـ Lean والـ Six Sigma والـ 8 wastes",
+   "pts": [
+    [
+     "<b>Lean</b>: eliminate waste · speed and flow · workflow optimization · faster delivery (Toyota Production System). <b>Six Sigma</b>: reduce variation and defects · quality and accuracy · statistical analysis, DMAIC · process stability. <b>Lean Six Sigma</b> joins both.",
+     "الـ <b>Lean</b>: التخلص من الـ waste، وspeed وflow، وworkflow optimization، وتسليم أسرع (أصله الـ Toyota Production System). والـ <b>Six Sigma</b>: تقليل الـ variation والـ defects، وquality وaccuracy، وstatistical analysis بالـ DMAIC، وprocess stability. والـ <b>Lean Six Sigma</b> بيجمعهم."
+    ],
+    [
+     "<b>TIMWOODS</b>: Transportation (hand-offs), Inventory (unfinished features), Motion (multitasking, meetings), Waiting, Overproduction (unrequested features), Over-processing (too complex), Defects, Skills (underutilized).",
+     "الـ <b>TIMWOODS</b>: الـ Transportation (hand-offs)، والـ Inventory (features مش مخلّصة)، والـ Motion (multitasking واجتماعات)، والـ Waiting، والـ Overproduction (features محدش طلبها)، والـ Over-processing (تعقيد زيادة)، والـ Defects، والـ Skills (مهارات مش مستغلة)."
+    ],
+    [
+     "<b>DMAIC tools</b>: Define → VOC; Measure → flowcharts, sigma level; Analyze → fishbone, 5 Whys; Improve → brainstorming, 5S; Control → SPC charts, control plan.",
+     "أدوات الـ <b>DMAIC</b>:<span class=\"ltr\">Define → VOC<br>Measure → flowcharts, sigma level<br>Analyze → fishbone, 5 Whys<br>Improve → brainstorming, 5S<br>Control → SPC charts, control plan</span>"
+    ],
+    [
+     "<b>Examples</b>: waste 45% → 15%; defect rate 15% → 4.5%. <b>Applications</b>: engineering, manufacturing, supply chain, sales and marketing, customer service.",
+     "من <b>الأمثلة</b>: الـ waste من 45% لـ 15%؛ والـ defect rate من 15% لـ 4.5%. و<b>التطبيقات</b>: engineering وmanufacturing وsupply chain وsales وmarketing وcustomer service."
+    ]
+   ]
+  },
+  {
+   "lec": 10,
+   "h": "What the doctors ask",
+   "ar_h": "الدكاترة بيسألوا في إيه",
+   "pts": [
+    [
+     "<b>Midterm 2026/27</b>: Lean Six Sigma is <b>not applicable</b> to selecting the best employee of the year; <b>not an advantage</b> → a decrease in customer satisfaction; variation is <b>not</b> one of the 8 wastes.",
+     "في <bdi dir=\"ltr\"><b>Midterm 2026/27</b></bdi>: الـ Lean Six Sigma <b>مش بيتطبق</b> على اختيار أحسن موظف في السنة؛ و<b>اللي مش ميزة</b> هو إن رضا العميل يقل؛ والـ variation <b>مش</b> واحدة من الـ 8 wastes."
+    ],
+    [
+     "The final 2025/26 asked \"briefly discuss 6 sigma methodology\" (10 marks shared by two parts): give the definition, 3.4 per million, then <b>DMAIC with the goal and a tool for each stage</b>.",
+     "الـ <bdi dir=\"ltr\">final 2025/26</bdi> سأل \"briefly discuss 6 sigma methodology\": اكتب التعريف والـ 3.4 في المليون، وبعدين الـ <b>DMAIC بهدف وtool لكل stage</b>."
     ]
    ]
   }

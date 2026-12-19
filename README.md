@@ -24,11 +24,11 @@ Notes, flashcards, Q&amp;A, quizzes with an explanation for every choice, and so
 <table>
 <tr>
 <td align="center"><h2>13</h2>courses</td>
-<td align="center"><h2>110</h2>lectures</td>
-<td align="center"><h2>1,835</h2>flashcards</td>
-<td align="center"><h2>2,958</h2>quiz questions</td>
-<td align="center"><h2>688</h2>Q&amp;A pairs</td>
-<td align="center"><h2>75</h2>solved past papers</td>
+<td align="center"><h2>112</h2>lectures</td>
+<td align="center"><h2>1,902</h2>flashcards</td>
+<td align="center"><h2>4,622</h2>quiz questions</td>
+<td align="center"><h2>712</h2>Q&amp;A pairs</td>
+<td align="center"><h2>84</h2>solved past papers</td>
 </tr>
 </table>
 <!-- stats:end -->

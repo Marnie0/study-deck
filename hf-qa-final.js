@@ -14,7 +14,12 @@
 //  · Six Sigma: 6 × 1.22 = 7.32, 6 × 1.07 = 6.42, 6 × 1.27 = 7.62; √0.25 × 6 = 3, √0.36 × 6 = 3.6; (100 − 99.73) × 10,000 = 2,700 ppm;
 //    100 − 3.4/10⁶ × 100 = 99.99966%; DPMO 25/(500 × 10) × 10⁶ = 5,000, ours 18/(1200 × 5) × 10⁶ = 3,000.
 //  · Indicators: 40 found, 30 resolved → removal rate 30, age profile 10; ours 55, 41 → 41 and 14.
-//  · Hot list: 68 questions (28 in the final counting each written part once, 40 in the midterm); per lecture 6, 11, 23, 8, 1, 5, 6, 8.
+//  · Hot list: 68 questions (28 in the final counting each written part once, 40 in the midterm); per lecture 0, 11, 23, 8, 1, 5, 6, 6, 6, 2
+//    (the midterm's 6 maintenance questions belong to Lecture 9 and its 2 Lean questions to Lecture 10).
+//  · Lecture 9: 2 + 5 + 6 + 5 + 7 + 8 + 67 = 100; effort 50 + 25 + 21 + 4 = 100. Lecture 10: (45 − 15)/45 = 66.7%, (15 − 4.5)/15 = 70%.
+//  · Sheets: the 8 triangle paths and the elapsed times were run through the code (1:43, 18:15, 1:50, 4:24, 0:40, 11:00, 23:20);
+//    eval(): (2,0,4) runs both lines, and so does (3,0,6) (6/3 = 2 > 1).
+//  · The course book: the final's #1, #9 and #10 are word for word in its self assessments (Units 14, 4, 4); #2, #3 and #17 nearly.
 //    11 of the final's 20 MCQs came back in the midterm almost word for word, 2 more with a twist (#12 invalid case, #19 queue).
 (function () {
   const H = window.HF; H.chapters.qa = H.chapters.qa || {};
@@ -60,28 +65,33 @@
 .hfb .hf-qaF-tabs button{ flex:1 1 0; min-width:0; font:700 13px/1.1 var(--body); min-height:30px; padding:2px 4px; border-radius:6px; border:1.5px solid var(--faint); background:var(--paper); color:var(--graphite); cursor:pointer; }
 .hfb .hf-qaF-tabs button[aria-pressed="true"]{ background:var(--hf-line); border-color:var(--hf-line); color:var(--paper); }
 /* how ready am I */
-.hfb .hf-qaF-ready{ display:grid; gap:3px; }
-.hfb .hf-qaF-ready .row{ display:flex; align-items:center; gap:6px; border-bottom:1px dotted var(--faint); padding-bottom:3px; }
-.hfb .hf-qaF-ready .no{ flex:none; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font:800 13px/1 var(--body); background:var(--hf-k); color:var(--paper); }
-.hfb .hf-qaF-ready .nm{ flex:1 1 auto; min-width:0; font:600 13.5px/1.2 var(--body); color:var(--ink); }
-.hfb .hf-qaF-ready .bt{ flex:none; display:flex; gap:3px; }
-.hfb .hf-qaF-ready .bt button{ font:700 13px/1 var(--body); height:28px; min-width:46px; padding:0 5px; border-radius:6px; border:1.5px solid var(--faint); background:var(--paper); color:var(--graphite); cursor:pointer; }
-.hfb .hf-qaF-ready .bt button.v0[aria-pressed="true"]{ background:var(--hf-red); border-color:var(--hf-red); color:var(--paper); }
-.hfb .hf-qaF-ready .bt button.v1[aria-pressed="true"]{ background:var(--hf-hand); border-color:var(--hf-hand); color:var(--paper); }
-.hfb .hf-qaF-ready .bt button.v2[aria-pressed="true"]{ background:var(--ok); border-color:var(--ok); color:var(--paper); }
+.hfb .hf-qaF-ready{ display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.hfb .hf-qaF-ready button{ display:flex; align-items:center; gap:6px; min-height:43px; padding:2px 6px; text-align:start; border-radius:8px; border:1.5px solid var(--faint); background:var(--paper); color:var(--ink); cursor:pointer; }
+.hfb .hf-qaF-ready .no{ flex:none; width:23px; height:23px; border-radius:50%; display:grid; place-items:center; font:800 13px/1 var(--body); background:var(--graphite); color:var(--paper); }
+.hfb .hf-qaF-ready .nm{ flex:1 1 auto; min-width:0; font:600 13px/1.15 var(--body); }
+.hfb .hf-qaF-ready small{ display:block; font:700 13px/1.15 var(--body); color:var(--graphite); }
+.hfb .hf-qaF-ready .v0{ border-color:var(--hf-red); } .hfb .hf-qaF-ready .v0 .no{ background:var(--hf-red); } .hfb .hf-qaF-ready .v0 small{ color:var(--hf-red); }
+.hfb .hf-qaF-ready .v1{ border-color:var(--hf-hand); } .hfb .hf-qaF-ready .v1 .no{ background:var(--hf-hand); } .hfb .hf-qaF-ready .v1 small{ color:var(--hf-hand); }
+.hfb .hf-qaF-ready .v2{ border-color:var(--ok); } .hfb .hf-qaF-ready .v2 .no{ background:var(--ok); } .hfb .hf-qaF-ready .v2 small{ color:var(--ok); }
+/* two questions on one page */
+.hfb .hf-qaF-two{ display:grid; gap:9px; }
+.hfb .hf-qaF-two .hf-mcq .q{ font-size:14px; margin-bottom:4px; }
+.hfb .hf-qaF-two .hf-mcq .hf-opts{ gap:3px; }
+.hfb .hf-qaF-two .hf-mcq .hf-opts button{ min-height:28px; padding:3px 8px; }
+.hfb .hf-qaF-two .hf-mcq .hf-why{ font-size:13px; line-height:1.28; margin-top:4px; }
 /* course map */
-.hfb .hf-qaF-map{ position:relative; display:grid; gap:2px; padding-left:34px; }
+.hfb .hf-qaF-map{ position:relative; display:grid; gap:1px; padding-left:34px; }
 .hfb .hf-qaF-map .rail{ position:absolute; left:13px; top:12px; bottom:12px; width:3px; background:var(--hf-grey2); border-radius:2px; }
 .hfb .hf-qaF-map .run{ position:absolute; left:9px; top:6px; width:11px; height:11px; border-radius:50%; background:var(--hf-red); animation:hf-qaF-run 9s linear infinite; }
 @keyframes hf-qaF-run{ 0%{ top:6px; opacity:0; } 6%{ opacity:1; } 94%{ opacity:1; } 100%{ top:calc(100% - 17px); opacity:0; } }
-.hfb .hf-qaF-map .st{ position:relative; padding:3px 0 4px; transition:opacity .3s; }
+.hfb .hf-qaF-map .st{ position:relative; padding:1px 0 2px; transition:opacity .3s; }
 .hfb .hf-qaF-map .st.dim{ opacity:.28; }
 .hfb .hf-qaF-map .st .dot{ position:absolute; left:-30px; top:4px; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font:800 13px/1 var(--body); border:2px solid var(--hf-line); background:var(--paper); color:var(--ink); }
 .hfb .hf-qaF-map .st.t1 .dot{ background:var(--hf-k); border-color:var(--hf-k); color:var(--paper); }
 .hfb .hf-qaF-map .st.t2 .dot{ background:var(--hf-hand); border-color:var(--hf-hand); color:var(--paper); }
 .hfb .hf-qaF-map .st b{ display:block; font:800 14px/1.15 var(--body); color:var(--ink); }
-.hfb .hf-qaF-map .st span{ display:block; font:500 13px/1.25 var(--body); color:var(--graphite); }
-.hfb .hf-qaF-link{ display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:start; padding:4px 0; border-bottom:1px dotted var(--faint); }
+.hfb .hf-qaF-map .st span{ display:block; font:500 13px/1.2 var(--body); color:var(--graphite); }
+.hfb .hf-qaF-link{ display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:start; padding:2px 0 3px; border-bottom:1px dotted var(--faint); }
 .hfb .hf-qaF-link .ns{ display:flex; gap:2px; align-items:center; font:800 13px/1 var(--body); color:var(--graphite); }
 .hfb .hf-qaF-link .ns i{ font-style:normal; width:21px; height:21px; border-radius:50%; display:grid; place-items:center; background:var(--hf-k); color:var(--paper); font:800 13px/1 var(--body); }
 .hfb .hf-qaF-link .ns i.q{ background:var(--hf-hand); }
@@ -95,12 +105,12 @@
 .hfb .hf-qaF-pleg{ display:grid; grid-template-columns:auto 1fr; gap:2px 8px; margin:0; }
 .hfb .hf-qaF-pleg dt{ font:800 13px/1.3 var(--body); color:var(--ink); margin:0; }
 .hfb .hf-qaF-pleg dd{ font:500 13px/1.3 var(--body); color:var(--ink); margin:0; }
-.hfb .hf-qaF-cols{ display:grid; grid-template-columns:repeat(8, 1fr); gap:5px; align-items:end; height:104px; border-bottom:2px solid var(--hf-line); padding:0 2px; }
+.hfb .hf-qaF-cols{ display:grid; grid-template-columns:repeat(10, 1fr); gap:4px; align-items:end; height:104px; border-bottom:2px solid var(--hf-line); padding:0 2px; }
 .hfb .hf-qaF-cols > div{ display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
 .hfb .hf-qaF-cols i{ display:block; width:100%; background:var(--hf-k); border-radius:3px 3px 0 0; transform-origin:bottom; animation:hf-qaF-up .8s cubic-bezier(.2,.7,.2,1) both; }
 .hfb .hf-qaF-cols b{ font:800 13px/1 var(--body); color:var(--ink); margin-bottom:2px; }
 @keyframes hf-qaF-up{ from{ transform:scaleY(0); } }
-.hfb .hf-qaF-colx{ display:grid; grid-template-columns:repeat(8, 1fr); gap:5px; padding:3px 2px 0; text-align:center; font:700 13px/1 var(--body); color:var(--graphite); }
+.hfb .hf-qaF-colx{ display:grid; grid-template-columns:repeat(10, 1fr); gap:4px; padding:3px 2px 0; text-align:center; font:700 13px/1 var(--body); color:var(--graphite); }
 .hfb .hf-qaF-hot{ display:grid; grid-template-columns:minmax(0, 1fr) 90px 44px; gap:3px 6px; align-items:center; }
 .hfb .hf-qaF-hot .nm{ font:600 13px/1.2 var(--body); color:var(--ink); }
 .hfb .hf-qaF-hot .nm em{ font-style:normal; color:var(--hf-red); font-weight:800; }
@@ -178,8 +188,13 @@
 .hfb .hf-qaF-svg{ display:block; color:var(--ink); }
 .hfb .hf-qaF-svg text{ fill:currentColor; font-family:var(--body); }
 .hfb .hf-qaF-svg .er{ fill:var(--hf-red); }
+.hfb .hf-qaF-tbl td.t{ text-align:start; font-weight:500; }
+.hfb .hf-qaF-tbl td.t b{ font-weight:800; }
+.hfb .hf-qaF-sh{ display:flex; height:40px; border:2px solid var(--hf-line); border-radius:6px; overflow:hidden; }
+.hfb .hf-qaF-sh > div{ display:grid; place-items:center; align-content:center; text-align:center; font:800 13px/1.1 var(--body); color:var(--paper); border-right:2px solid var(--paper); }
+.hfb .hf-qaF-sh > div:last-child{ border-right:0; }
 /* Arabic */
-.hf-ar .hf-qaF-kn dt, .hf-ar .hf-qaF-kn dd, .hf-ar .hf-qaF-meth li, .hf-ar .hf-qaF-msg, .hf-ar .hf-qaF-ready .nm, .hf-ar .hf-qaF-ready .bt button, .hf-ar .hf-qaF-map .st b, .hf-ar .hf-qaF-map .st span, .hf-ar .hf-qaF-link p, .hf-ar .hf-qaF-pleg dt, .hf-ar .hf-qaF-pleg dd, .hf-ar .hf-qaF-hot .nm, .hf-ar .hf-qaF-key, .hf-ar .hf-qaF-ask, .hf-ar .hf-qaF-tabs button, .hf-ar .hf-qaF-fields label, .hf-ar .hf-qaF-nums button, .hf-ar .hf-qaF-who .cl, .hf-ar .hf-qaF-who .op button, .hf-ar .hf-qaF-who .lt, .hf-ar .hf-qaF-ck li, .hf-ar .hf-qaF-plan > div, .hf-ar .hf-qaF-tag, .hf-ar .hf-qaF-meth > p:first-child, .hf-ar .hf-qaF-tbl, .hf-ar .hf-qaF-cell.w, .hf-ar .hf-qaF-fp .r .two button, .hf-ar .hf-qaF-colx, .hf-ar .hf-qaF-pbar > div, .hf-ar .hf-qaF-seq, .hf-ar .hf-qaF-chips button{ font-family:"IBM Plex Sans Arabic", var(--body); letter-spacing:0; text-transform:none; }
+.hf-ar .hf-qaF-kn dt, .hf-ar .hf-qaF-kn dd, .hf-ar .hf-qaF-meth li, .hf-ar .hf-qaF-msg, .hf-ar .hf-qaF-ready .nm, .hf-ar .hf-qaF-ready small, .hf-ar .hf-qaF-map .st b, .hf-ar .hf-qaF-map .st span, .hf-ar .hf-qaF-link p, .hf-ar .hf-qaF-pleg dt, .hf-ar .hf-qaF-pleg dd, .hf-ar .hf-qaF-hot .nm, .hf-ar .hf-qaF-key, .hf-ar .hf-qaF-ask, .hf-ar .hf-qaF-tabs button, .hf-ar .hf-qaF-fields label, .hf-ar .hf-qaF-nums button, .hf-ar .hf-qaF-who .cl, .hf-ar .hf-qaF-who .op button, .hf-ar .hf-qaF-who .lt, .hf-ar .hf-qaF-ck li, .hf-ar .hf-qaF-plan > div, .hf-ar .hf-qaF-tag, .hf-ar .hf-qaF-meth > p:first-child, .hf-ar .hf-qaF-tbl, .hf-ar .hf-qaF-cell.w, .hf-ar .hf-qaF-fp .r .two button, .hf-ar .hf-qaF-colx, .hf-ar .hf-qaF-pbar > div, .hf-ar .hf-qaF-seq, .hf-ar .hf-qaF-chips button{ font-family:"IBM Plex Sans Arabic", var(--body); letter-spacing:0; text-transform:none; }
 .hf-ar .hf-qaF-kn dd, .hf-ar .hf-qaF-meth li, .hf-ar .hf-qaF-link p, .hf-ar .hf-qaF-ck li, .hf-ar .hf-qaF-msg{ font-size:13px; line-height:1.55; }
 .hf-ar .hf-qaF-kn dt{ max-width:90px; line-height:1.45; }
 .hf-ar .hf-qaF-who .cl{ font-style:normal; font-size:15px; line-height:1.6; }
@@ -193,8 +208,10 @@
 .hf-ar .hf-qaF-pbar > div{ transform-origin:right; } .hf-ar .hf-qaF-hot .br i{ transform-origin:right; }
 .hf-ar .hf-qaF-pbar > div{ border-right:0; border-left:2px solid var(--paper); } .hf-ar .hf-qaF-pbar > div:last-child{ border-left:0; }
 .hf-ar .hf-qaF-plan > div{ border-right:0; border-left:2px solid var(--paper); } .hf-ar .hf-qaF-plan > div:last-child{ border-left:0; }
+.hf-ar .hf-qaF-map .st b, .hf-ar .hf-qaF-map .st span{ line-height:1.2; } .hf-ar .hf-qaF-hot{ row-gap:2px; } .hf-ar .hf-qaF-hot .nm{ line-height:1.15; }
 .hf-ar .hf-qaF-key i{ margin-right:0; margin-left:4px; }
 .hf-ar .hf-qaF-tbl td.l{ text-align:right; }
+.hf-ar .hf-qaF-tbl td.t{ line-height:1.4; }
 .hf-ar .hf-qaF-code, .hf-ar .hf-qaF-sol{ direction:ltr; text-align:left; }
 .hf-ar .hf-qaF-tag{ letter-spacing:0; }
 `;
@@ -202,39 +219,43 @@
   }
 
   /* ── page 0: how ready am I? one row per lecture ── */
-  const LECS = [[1, 'Introduction to testing', 'مقدمة الـ testing'], [2, 'Black box testing', 'الـ Black box testing'], [3, 'White box testing', 'الـ White box testing'],
-    [4, 'V(G), triangle and OOP', 'الـ V(G) والمثلث والـ OOP'], [5, 'Web site testing', 'الـ Web site testing'], [6, 'SQA, metrics, indicators', 'الـ SQA والـ metrics'],
-    [7, 'CMM, ISO 9000, SPICE', 'الـ CMM والـ ISO والـ SPICE'], [8, 'Six Sigma', 'الـ Six Sigma']];
+  const LECS = [[1, 'Intro to testing', 'مقدمة الـ testing'], [2, 'Black box testing', 'الـ Black box testing'], [3, 'White box testing', 'الـ White box testing'],
+    [4, 'V(G) and OOP', 'الـ V(G) والـ OOP'], [5, 'Web site testing', 'الـ Web site testing'], [6, 'SQA and metrics', 'الـ SQA والـ metrics'],
+    [7, 'CMM and ISO', 'الـ CMM والـ ISO'], [8, 'Six Sigma', 'الـ Six Sigma'],
+    [9, 'Maintenance', 'الـ Maintenance'], [10, 'Lean Six Sigma', 'الـ Lean Six Sigma']];
   function Ready() {
     const ar = useAr();
     const [r, setR] = H.K.useSlot('ready', {});
     const lv = ar ? ['مهزوز', 'نص نص', 'تمام'] : ['shaky', 'OK', 'solid'];
     const shaky = LECS.filter(l => r[l[0]] === 0).map(l => l[0]);
     const done = LECS.filter(l => r[l[0]] != null).length;
-    return html`<div className="hf-qaF-ready hf-in">
-      ${LECS.map(([n, en, a]) => html`<div key=${n} className="row"><span className="no">${n}</span><span className="nm">${ar ? a : en}</span>
-        <span className="bt" role="group" aria-label=${'Lecture ' + n}>${lv.map((x, j) => html`<button key=${j} className=${'v' + j} aria-pressed=${String(r[n] === j)} onClick=${() => setR(Object.assign({}, r, { [n]: j }))}>${x}</button>`)}</span></div>`)}
+    const lab = n => r[n] == null ? (ar ? 'دوس' : 'tap') : lv[r[n]];
+    const tap = n => setR(Object.assign({}, r, { [n]: r[n] == null ? 0 : r[n] === 2 ? null : r[n] + 1 }));
+    return html`<div className="hf-in" style=${{ display: 'grid', gap: '6px' }}>
+      <div className="hf-qaF-ready">${LECS.map(([n, en, a]) => html`<button key=${n} className=${r[n] == null ? '' : 'v' + r[n]} aria-label=${'Lecture ' + n + ', ' + en + ': ' + lab(n)} onClick=${() => tap(n)}><span className="no">${n}</span><span className="nm">${ar ? a : en}<small>${lab(n)}</small></span></button>`)}</div>
       ${done > 0 && html`<p className="hf-qaF-msg">${shaky.length
-        ? (ar ? html`ابدأ بالمحاضرات دي: <bdi>${shaky.join('، ')}</bdi>. كل محاضرة ليها صفحات في الجزء 4، ومسائلها في الجزء 5.` : `Start with lecture${shaky.length > 1 ? 's' : ''} ${shaky.join(', ')}: each has its pages in part 4 and its problems in part 5.`)
+        ? (ar ? html`ابدأ بالمحاضرات دي: <bdi>${shaky.join('، ')}</bdi>. صفحاتها الأول، وبعدين مسائلها.` : `Start with lecture${shaky.length > 1 ? 's' : ''} ${shaky.join(', ')}: pages first, then problems.`)
         : (ar ? 'مفيش حاجة مهزوزة لحد دلوقتي. روح على المسائل على طول.' : 'Nothing shaky so far: go straight to the problems.')}</p>`}
     </div>`;
   }
 
-  /* ── the course map: eight stops on one rail, two threads ── */
+  /* ── the course map: ten stops on one rail, two threads ── */
   const STOPS = [
     [1, 'Introduction to testing', 'مقدمة الـ testing', 'Name the eras, bug types, reasons and models', 'تسمّي العصور وأنواع الـ bugs وأسبابها والـ models', 1],
-    [2, 'Black box testing', 'الـ Black box testing', 'Pick boundary values; tell verification from validation', 'تختار الـ boundary values وتفرّق الـ verification عن الـ validation', 1],
+    [2, 'Black box testing', 'الـ Black box testing', 'Pick boundary values; verify or validate?', 'تختار الـ boundary values، و verify ولا validate', 1],
     [3, 'White box testing', 'الـ White box testing', 'Write statement, branch and condition test cases', 'تكتب test cases للـ statement والـ branch والـ condition', 1],
     [4, 'V(G), triangle, OOP', 'الـ V(G) والمثلث والـ OOP', 'Compute V(G), trace the triangle, list MM and FP', 'تحسب الـ V(G) وتتتبع المثلث وتطلّع الـ MM والـ FP', 1],
     [5, 'Web site testing', 'الـ Web site testing', 'Sort web elements into black, white and gray box', 'تقسّم عناصر الـ web على الـ black والـ white والـ gray box', 1],
     [6, 'Software quality assurance', 'الـ Software quality assurance', 'Tell SQA from SQC; list the 9 metrics', 'تفرّق الـ SQA عن الـ SQC وتعدّ الـ 9 metrics', 2],
-    [7, 'CMM, ISO 9000, SPICE', 'الـ CMM والـ ISO 9000 والـ SPICE', 'Climb the 5 CMM levels; list ISO\'s 20 elements', 'تطلع الـ 5 levels بتوع الـ CMM وتكتب الـ 20 element بتوع الـ ISO', 2],
-    [8, 'Six Sigma', 'الـ Six Sigma', 'Explain DMAIC, 3.4 per million and 6 × σ', 'تشرح الـ DMAIC والـ 3.4 في المليون والـ 6 × σ', 2]
+    [7, 'CMM, ISO 9000, SPICE', 'الـ CMM والـ ISO 9000 والـ SPICE', 'Climb the 5 CMM levels; list ISO\'s 20 elements', 'الـ 5 levels بتوع الـ CMM والـ 20 element', 2],
+    [8, 'Six Sigma', 'الـ Six Sigma', 'Explain DMAIC, 3.4 per million and 6 × σ', 'تشرح الـ DMAIC والـ 3.4 في المليون والـ 6 × σ', 2],
+    [9, 'Software maintenance', 'الـ Software maintenance', 'Tell the 4 types apart; draw the process', 'تفرّق الـ 4 أنواع وترسم الـ process', 2],
+    [10, 'Lean Six Sigma', 'الـ Lean Six Sigma', 'Name the 8 wastes; give each DMAIC stage its tools', 'تسمّي الـ 8 wastes وأدوات كل stage في الـ DMAIC', 2]
   ];
   function CourseMap() {
     const ar = useAr();
     const [th, setTh] = H.K.useSlot('map', 0);
-    const names = ar ? ['الكل', 'إزاي نختبر', 'إزاي ندير الـ quality'] : ['All', 'How to test', 'How to manage quality'];
+    const names = ar ? ['الكل', 'الـ testing', 'إدارة الـ quality'] : ['All', 'Testing', 'Managing quality'];
     return html`<div className="hf-in" style=${{ display: 'grid', gap: '7px' }}>
       <div className="hf-qaF-tabs" role="group" aria-label="Threads">${names.map((n, j) => html`<button key=${j} aria-pressed=${String(th === j)} onClick=${() => setTh(j)}>${n}</button>`)}</div>
       <div className="hf-qaF-map"><span className="rail"></span>${!calm() && html`<span className="run" aria-hidden="true"></span>`}
@@ -248,7 +269,7 @@
     const seg = [['Q1', 20, ar ? '20 MCQ' : '20 MCQs', 'var(--hf-line)'], ['Q2', 10, '', 'var(--hf-k)'], ['Q3', 10, '', 'var(--hf-hand)'], ['Q4', 10, '', '#0E7490'], ['Q5', 10, '', '#B45309']];
     return html`<div className="hf-qaF-pbar hf-in" dir="ltr">${seg.map(([q, m, s, c], i) => html`<div key=${q} style=${{ flex: m + ' 1 0', background: c, animationDelay: calm() ? '0s' : (i * 0.12) + 's', animationDuration: calm() ? '0s' : null }}>${q} · ${m}${s && html`<small>${s}</small>`}</div>`)}</div>`;
   }
-  const LW = [6, 11, 23, 8, 1, 5, 6, 8];
+  const LW = [0, 11, 23, 8, 1, 5, 6, 6, 6, 2];
   function LecCols() {
     const mx = Math.max(...LW);
     return html`<div className="hf-in" dir="ltr"><div className="hf-qaF-cols">${LW.map((v, i) => html`<div key=${i}><b>${v}</b><i style=${{ height: (v / mx * 78) + 'px', animationDelay: calm() ? '0s' : (i * 0.06) + 's', animationDuration: calm() ? '0s' : null }}></i></div>`)}</div>
@@ -256,9 +277,9 @@
   }
   // [en, ar, questions in the final, questions in the midterm, written in the final?] counted by hand from COURSES.qa.exams
   const HOT = [
-    ['Six Sigma, DMAIC', 'الـ Six Sigma والـ DMAIC', 2, 6, 1],
     ['Standards, guidelines', 'الـ standards والـ guidelines', 3, 3, 0],
-    ['Maintenance types ‡', 'أنواع الـ maintenance ‡', 0, 6, 0],
+    ['Six Sigma, DMAIC', 'الـ Six Sigma والـ DMAIC', 2, 4, 1],
+    ['Maintenance (L9)', 'الـ maintenance (م9)', 0, 6, 0],
     ['Statement coverage', 'الـ statement coverage', 3, 2, 0],
     ['Formal review', 'الـ formal review', 2, 3, 0],
     ['MM, function pairs', 'الـ MM والـ function pairs', 2, 3, 1],
@@ -271,6 +292,7 @@
     ['ISO 9000', 'الـ ISO 9000', 3, 0, 1],
     ['Cyclomatic complexity', 'الـ cyclomatic complexity', 0, 2, 0],
     ['Checklist errors', 'أخطاء الـ checklist', 0, 2, 0],
+    ['Lean Six Sigma (L10)', 'الـ Lean Six Sigma (م10)', 0, 2, 0],
     ['Branch, condition', 'الـ branch والـ condition', 1, 0, 1],
     ['Triangle tests', 'اختبارات المثلث', 1, 0, 1],
     ['Web boxes', 'صناديق الـ web', 1, 0, 1],
@@ -617,6 +639,33 @@
     return html`<div className="hf-qaF-plan hf-in" dir="ltr">${seg.map(([q, m, c]) => html`<div key=${q} style=${{ flex: m + ' 1 0', background: c }}>${q}<small>${m}′</small></div>`)}</div>`;
   }
 
+  /* ── Lecture 9: the maintenance process as on the slide, with the No arrow; the quality attributes stay covered until asked for ── */
+  const MP = [['Determine maintenance', 'objective'], ['Program', 'understanding'], ['Generate maintenance', 'proposal'], ['Account for', 'ripple effect'], ['Testing', '']];
+  const MPA = [['correct error,', 'add capabilities,', 'delete obsolete,', 'optimize'], ['complexity,', 'documentation,', 'self-descriptiveness'], ['extensibility'], ['stability'], ['testability']];
+  function Process() {
+    const ar = useAr();
+    const [o, setO] = H.K.useSlot('mproc', false);
+    const L = 'var(--hf-line)', Y = i => 4 + i * 61;
+    return html`<div className="hf-in" style=${{ display: 'grid', gap: '6px' }}>
+      <svg className="hf-qaF-svg" viewBox="10 -6 330 394" style=${{ direction: 'ltr' }} width="100%" role="img" aria-label="Maintenance process: determine the objective, program understanding, maintenance proposal, ripple effect, testing, then Pass testing? Yes: finished. No: back to the objective">
+        <defs><marker id="hf-qaF-mp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill=${L} /></marker>
+          <marker id="hf-qaF-mpr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--hf-red)" /></marker></defs>
+        ${MP.map(([a, b], i) => html`<g key=${i}><rect x="42" y=${Y(i)} width="160" height="43" rx="5" fill="var(--paper)" stroke=${L} strokeWidth="2" />
+          <text x="122" y=${Y(i) + (b ? 18 : 26)} textAnchor="middle" fontSize="13.5" fontWeight="700">${a}</text>${b && html`<text x="122" y=${Y(i) + 35} textAnchor="middle" fontSize="13.5" fontWeight="700">${b}</text>`}
+          <path d=${`M122 ${Y(i) + 43} V${Y(i) + 59}`} stroke=${L} strokeWidth="2" fill="none" markerEnd="url(#hf-qaF-mp)" />
+          ${o ? MPA[i].map((x, j) => html`<text key=${j} x="212" y=${Y(i) + 26 - (MPA[i].length - 1) * 7.5 + j * 15} fontSize="13" fontWeight="600" style=${{ fill: 'var(--hf-k)' }}>${x}</text>`) : html`<text x="212" y=${Y(i) + 26} fontSize="15" fontWeight="800" style=${{ fill: 'var(--hf-hand)' }}>?</text>`}</g>`)}
+        <path d="M122 309 L196 334 L122 359 L48 334 Z" fill="var(--paper)" stroke=${L} strokeWidth="2" /><text x="122" y="339" textAnchor="middle" fontSize="13.5" fontWeight="700">Pass testing?</text>
+        <path d="M48 334 H16 V25 H40" stroke="var(--hf-red)" strokeWidth="2.2" fill="none" markerEnd="url(#hf-qaF-mpr)" /><text className="er" x="30" y="327" textAnchor="middle" fontSize="13" fontWeight="800">No</text>
+        <path d="M122 359 V376" stroke=${L} strokeWidth="2" fill="none" markerEnd="url(#hf-qaF-mp)" /><text x="132" y="375" fontSize="13" fontWeight="800">Yes: finished</text>
+      </svg>
+      <div className="hf-row"><button className="hf-btn solid" onClick=${() => setO(!o)}>${o ? (ar ? 'غطّي الصفات' : 'Cover the attributes') : (ar ? 'اعرض الصفات' : 'Show the attributes')}</button></div></div>`;
+  }
+  // how the maintenance effort is shared
+  function Effort() {
+    const seg = [['Perfective', 50, 'var(--hf-k)'], ['Adaptive', 25, 'var(--hf-hand)'], ['Corrective', 21, '#B45309'], ['', 4, 'var(--hf-red)']];
+    return html`<div className="hf-qaF-sh hf-in" dir="ltr" role="img" aria-label="Maintenance effort: perfective 50%, adaptive 25%, corrective 21%, preventive 4%">${seg.map(([n, v, c]) => html`<div key=${v} style=${{ flex: v + ' 1 0', background: c, minWidth: 0 }}>${n && html`<span>${n}</span>`}<span>${v === 4 ? '4' : v + '%'}</span></div>`)}</div>`;
+  }
+
   /* ── data for the problems ── */
   const NY = [['01-01-2025', '11:11:11', false], ['01-01-2025', '00:00:00', false], ['01-01-2026', '11:11:11', false], ['01-01-2026', '00:00:00', true]];
   const SC = [['40', '60', false], ['40', '80', false], ['65', '60', false], ['65', '80', true]];
@@ -636,11 +685,12 @@
       const X = (en, ar) => T(A ? ar : en);
       const strip = s => String(s).replace(/<[^>]+>/g, '');
       const arL = n => (window.AR && window.AR.qa && window.AR.qa.lectures && window.AR.qa.lectures[n]) || {};
-      // the doctors' questions: quiz items from the papers (Final 2025/26, Midterm 2026/27), searched in every lecture
+      // the doctors' questions: quiz items from the papers (Final 2025/26, Midterm 2026/27), searched in every lecture;
+      // with src, any other source too (the lecture sheets, the course book's self assessments)
       const DOC = /Exam|Midterm/;
       const q = (re, src) => {
         for (const l of kit.course.lectures) {
-          const i = (l.quiz || []).findIndex(x => x.src && DOC.test(x.src) && (!src || src.test(x.src)) && re.test(strip(x.q)));
+          const i = (l.quiz || []).findIndex(x => x.src && (src || DOC).test(x.src) && re.test(strip(x.q)));
           if (i >= 0) return { q: l.quiz[i], why: (arL(l.n).quiz || [])[i] };
         }
         return {};
@@ -649,7 +699,7 @@
       // the site's own practice questions (not from the papers)
       const pq = (id, n, re) => {
         const l = kit.course.lectures.find(x => x.n === n), a = arL(n);
-        let i = l.quiz.findIndex(x => !(x.src && DOC.test(x.src)) && re.test(strip(x.q)));
+        let i = l.quiz.findIndex(x => !x.src && re.test(strip(x.q)));
         if (i >= 0) return html`<${MCQ} id=${id} q=${l.quiz[i]} why=${(a.quiz || [])[i]} />`;
         i = (l.extra || []).findIndex(x => re.test(strip(x.q)));
         return i < 0 ? null : html`<${MCQ} id=${id} q=${l.extra[i]} why=${(a.extra || [])[i]} />`;
@@ -660,14 +710,18 @@
       const Meth = ({ items, title }) => html`<div className="hf-qaF-meth hf-in"><p>${title || t('The method', 'الطريقة')}</p><ol>${items.map((x, i) => html`<li key=${i}>${T(x)}</li>`)}</ol></div>`;
       const Code = ({ lines }) => html`<pre className="hf-qaF-code hf-in" dir="ltr">${lines.map((l, i) => html`<div key=${i}>${T(l)}</div>`)}</pre>`;
       const Know = n => t('Lecture ' + n + ' · you must know', 'محاضرة ' + n + ' · لازم تعرف');
+      // a small table: heads, rows of ready strings; cells read in the page's language
+      const Tbl = ({ heads, rows, w, hot }) => html`<table className="hf-qaF-tbl hf-in" dir=${A ? 'rtl' : 'ltr'}>${w && html`<colgroup>${w.map((x, i) => html`<col key=${i} style=${{ width: x }} />`)}</colgroup>`}<thead><tr>${heads.map((h, i) => html`<th key=${i}>${T(h)}</th>`)}</tr></thead>
+        <tbody>${rows.map((r, i) => html`<tr key=${i} className=${hot === i ? 'hot' : ''}>${r.map((c, j) => html`<td key=${j} className="t">${T(c)}</td>`)}</tr>`)}</tbody></table>`;
+      const Ask = ({ children }) => html`<p className="hf-qaF-ask hf-in">${children}</p>`;
       const PRACT = t('Practice questions', 'أسئلة تدريب');
 
       return [
-        // ═════ 0 · how to use this book (faces the opener)
+        // ═════ how to use this book (faces the opener)
         page(html`
           <${H2}>${t('How to use this book', 'إزاي تستخدم الكتاب ده')}</${H2}>
           <div className="hf-howto hf-in">
-            <div className="row"><span className="mk">1</span><span>${X('<b>Rate yourself</b> below, then start with your shaky lectures.', '<b>قيّم نفسك</b> وابدأ بالأضعف.')}</span></div>
+            <div className="row"><span className="mk">1</span><span>${X('<b>Rate yourself</b> below (tap again to change), then start with the shaky ones.', '<b>قيّم نفسك</b> (دوس تاني عشان تغيّر) وابدأ بالأضعف.')}</span></div>
             <div className="row"><span className="mk">2</span><span>${X('Read each lecture\'s <b>you must know</b> page and do its quick check.', 'اقرا <b>لازم تعرف</b> لكل محاضرة وحل الـ check بتاعها.')}</span></div>
             <div className="row"><span className="mk">3</span><span>${X('Work every <b>problem that always comes up</b> with a pencil, then its fresh variant.', 'حل <b>المسائل المتكررة</b> بالقلم، وبعدين نسختها الجديدة.')}</span></div>
             <div className="row"><span className="mk">4</span><span>${X('Finish with the <b>exam corner</b>, the <b>exam-day</b> page and the <b>bullet points</b>.', 'اختم بـ <b>ركن الامتحان</b> و<b>يوم الامتحان</b> و<b>الخلاصة</b>.')}</span></div>
@@ -676,64 +730,66 @@
           <${Ready} />
         `, { sec: t('How to use this book', 'إزاي تستخدم الكتاب') }),
 
-        // ═════ 1 · opener
+        // ═════ opener
         page(html`
           <div className="hf-open hf-in"><div className="hf-chap"><span className="hf-qaF-star">★</span><span className="t">${A ? html`المراجعة النهائية<br/>Software Quality` : html`Final revision<br/>Software Quality`}</span></div>
             <${Gap} h=${8} /><${H1}>${t('Catch Every Mark Before It Escapes', 'امسك كل درجة قبل ما تهرب')}</${H1}>
             <p className="hf-hand" style=${{ marginTop: '4px' }}>${t('The whole course in one sitting, built around what the final asks', 'الكورس كله في قعدة واحدة، ومبني على اللي الفاينل بيسأله')}</p></div>
-          <${Talk} who="bug">${X('Eight lectures, one exam, and I hide in all of them. Good luck finding me in <b>two hours</b>.', 'تمن محاضرات وامتحان واحد، وأنا مستخبي فيهم كلهم. ربنا معاك تلاقيني في <b>ساعتين</b>.')}</${Talk}>
+          <${Talk} who="bug">${X('Ten lectures, one exam, and I hide in all of them. Good luck finding me in <b>two hours</b>.', 'عشر محاضرات وامتحان واحد، وأنا مستخبي فيهم كلهم. ربنا معاك تلاقيني في <b>ساعتين</b>.')}</${Talk}>
           <${Talk} who="lens" flip=${true}>${X('I have the past papers. <b>11</b> of the final\'s 20 MCQs came back in the midterm almost word for word. You are more predictable than you think.', 'معايا الامتحانات اللي فاتت. <b>11</b> من الـ 20 MCQ بتوع الفاينل رجعوا في الميدترم تقريبًا بالحرف. إنت متوقَّع أكتر ما إنت فاكر.')}</${Talk}>
           <${P} small=${true}>${X('This book follows the papers: what each lecture must leave in your head, the written problems worked cell by cell, the questions the doctors repeat, and a plan for exam day.',
             'الكتاب ده ماشي ورا الامتحانات: كل محاضرة لازم تسيب إيه في دماغك، والمسائل المقالي محلولة خانة خانة، والأسئلة اللي الدكاترة بيكرروها، وخطة ليوم الامتحان.')}</${P}>
         `),
 
-        // ═════ 2 · the course map
+        // ═════ the course map
         page(html`
           <${H2}>${t('The course on one map', 'الكورس كله في خريطة واحدة')}</${H2}>
-          <${P} small=${true}>${X('Eight stops. Under each one: what you must be able to <b>do</b> when you leave it. Tap a thread to light up the stops that belong together.', 'تمن محطات. تحت كل واحدة: لازم تبقى <b>بتعرف تعمل</b> إيه لما تسيبها. دوس على خيط عشان تنوّر المحطات اللي مع بعض.')}</${P}>
+          <${P} small=${true}>${X('Ten stops, and what you must be able to <b>do</b> at each. Tap a thread to light it up.', 'عشر محطات، ولازم <b>تعرف تعمل</b> إيه في كل واحدة. دوس على خيط عشان ينوّر.')}</${P}>
           <${CourseMap} />
         `, { sec: t('The big picture', 'الصورة الكبيرة') }),
 
-        // ═════ 3 · where the lectures touch
+        // ═════ where the lectures touch
         page(html`
           <${H2}>${t('Where the lectures touch', 'المحاضرات بتتقابل فين')}</${H2}>
           ${[
-            [['1', '4'], 'The <b>V-model</b> comes twice: Lecture 1 pairs each stage with its test plan; Lecture 4 adds <b>verification</b> down the left, <b>validation</b> up the right.', 'الـ <b>V-model</b> جاي مرتين: محاضرة 1 بتربط كل stage بالـ test plan بتاعها، ومحاضرة 4 بتزوّد إن الشمال النازل <b>verification</b> واليمين الطالع <b>validation</b>.'],
+            [['1', '4'], 'The <b>V-model</b>: test plans in L1; L4 adds <b>verification</b> on the left side, <b>validation</b> on the right.', 'الـ <b>V-model</b>: الـ test plans في م1، وم4 بتزوّد إن الشمال <b>verification</b> واليمين <b>validation</b>.'],
             [['2', '3', '5'], '<b>Black box</b> (L2) plus <b>white box</b> (L3) gives <b>gray box</b>, the web site\'s mix (L5).', 'الـ <b>black box</b> (م2) مع الـ <b>white box</b> (م3) بيدّونا الـ <b>gray box</b>، وده خليط الـ web site (م5).'],
-            [['3', '4'], '<b>Code coverage</b> (L3) meets <b>basis paths</b> (L4): V(G) counts the paths, but branch coverage can need fewer tests.', 'الـ <b>code coverage</b> (م3) بيقابل الـ <b>basis paths</b> (م4): الـ V(G) بتعدّ الـ paths، بس الـ branch coverage ممكن يحتاج tests أقل.'],
+            [['3', '4'], '<b>Code coverage</b> (L3) meets <b>basis paths</b> (L4): branch can need fewer tests than V(G).', 'الـ <b>code coverage</b> (م3) بيقابل الـ <b>basis paths</b> (م4): الـ branch ممكن يحتاج tests أقل من الـ V(G).'],
             [['4', '6'], '<b>Cyclomatic complexity</b> (L4) is one of the <b>9 common metrics</b> (L6).', 'الـ <b>cyclomatic complexity</b> (م4) واحدة من الـ <b>9 common metrics</b> (م6).'],
             [['2', '6'], '<b>QA vs QC</b> (L2) grows into <b>SQA vs SQC</b> (L6): process and prevention, product and detection.', 'الـ <b>QA والـ QC</b> (م2) بيكبروا ويبقوا <b>SQA و SQC</b> (م6): process و prevention، و product و detection.'],
-            [['6', '7', '8'], 'QA uses <b>ISO and CMM</b> (L6). The final\'s fill-the-blank mixes <b>CMM, ISO 9000, SPICE</b> (L7) and <b>6 Sigma</b> (L8).', 'الـ QA بيستخدم <b>الـ ISO والـ CMM</b> (م6)، والفاينل بيخلط في أسئلة التكميل <b>الـ CMM والـ ISO 9000 والـ SPICE</b> (م7) مع <b>الـ 6 Sigma</b> (م8).']
+            [['6', '7', '8'], 'QA uses <b>ISO and CMM</b> (L6); the final mixes them with <b>SPICE</b> (L7) and <b>6 Sigma</b> (L8).', 'الـ QA بيستخدم <b>الـ ISO والـ CMM</b> (م6)، والفاينل بيخلطهم مع <b>الـ SPICE</b> (م7) و<b>الـ 6 Sigma</b> (م8).'],
+            [['6', '9'], '<b>Maintainability</b> is a quality factor (L6); the 4 phases of the maintenance process build it (L9).', 'الـ <b>maintainability</b> من الـ quality factors (م6)، والـ 4 phases بتوع الـ maintenance بيبنوها (م9).'],
+            [['8', '10'], '<b>DMAIC</b> and 3.4 per million (L8) return with tools, joined to <b>Lean</b> (L10).', 'الـ <b>DMAIC</b> والـ 3.4 في المليون (م8) راجعين بأدواتهم ومعاهم الـ <b>Lean</b> (م10).']
           ].map(([ns, en, a], i) => html`<div key=${i} className="hf-qaF-link hf-in"><span className="ns">${ns.map((n, j) => html`<i key=${j} className=${+n >= 6 ? 'q' : ''}>${n}</i>`)}</span><p>${T(A ? a : en)}</p></div>`)}
           <${Grow} />
           
         `),
 
-        // ═════ 4 · anatomy of the final
+        // ═════ anatomy of the final
         page(html`
           <${H2}>${t('Anatomy of the final', 'تشريح الفاينل')}</${H2}>
           <${Tag}>${t('Final 2025/26 · 2 hours · 60 marks', 'فاينل 2025/26 · ساعتين · 60 درجة')}</${Tag}>
           <${PaperBar} />
           <dl className="hf-qaF-pleg hf-in">
-            <dt>Q1</dt><dd>${X('20 MCQs, 1 mark each, from every lecture but 5', 'فيه 20 MCQ بدرجة لكل واحد، من كل المحاضرات ما عدا 5')}</dd>
+            <dt>Q1</dt><dd>${X('20 MCQs, 1 mark each, from Lectures 2, 3, 4, 6, 7, 8', 'فيه 20 MCQ بدرجة لكل واحد، من محاضرات 2 و 3 و 4 و 6 و 7 و 8')}</dd>
             <dt>Q2</dt><dd>${X('(a) the CMM levels · (b) the 6 sigma methodology', 'الـ CMM levels، والـ 6 sigma methodology')}</dd>
             <dt>Q3</dt><dd>${X('(a) the 20 ISO 9000 elements · (b) the common metrics', 'الـ 20 element بتوع الـ ISO 9000، والـ common metrics')}</dd>
             <dt>Q4</dt><dd>${X('(a) MM and function pairs of a queue · (b) web boxes', 'الـ MM والـ function pairs لـ queue، وصناديق الـ web')}</dd>
             <dt>Q5</dt><dd>${X('(a) branch and condition coverage · (c) the triangle', 'الـ branch والـ condition coverage، والمثلث')}</dd>
           </dl>
-          <${Box} kind="relax" title=${t('The midterm 2026/27', 'الميدترم 2026/27')}><p className="hf-p small">${X('Online, <b>40 MCQs</b> on all 8 lectures; keys confirmed but one.', 'أونلاين، <b>40 MCQ</b> على الـ 8 محاضرات، والإجابات متأكدة ما عدا سؤال.')}</p></${Box}>
+          <${Box} kind="relax" title=${t('The midterm 2026/27', 'الميدترم 2026/27')}><p className="hf-p small">${X('Online, <b>40 MCQs</b>; 6 on maintenance (L9), 2 on Lean (L10). Keys confirmed but one.', 'أونلاين، <b>40 MCQ</b>، منهم 6 على الـ maintenance (م9) و 2 على الـ Lean (م10). الإجابات متأكدة ما عدا سؤال.')}</p></${Box}>
           <p className="hf-qaF-ask hf-in" style=${{ fontSize: '13px' }}>${t('Questions per lecture, both papers (each written part counts once):', 'عدد الأسئلة لكل محاضرة في الورقتين (كل جزء مقالي بواحد):')}</p>
           <${LecCols} />
         `, { sec: t('Anatomy of the final', 'تشريح الفاينل') }),
 
-        // ═════ 5 · the hot list
+        // ═════ the hot list
         page(html`
           <${H2}>${t('The hot list', 'الـ hot list')}</${H2}>
           <${P} small=${true}>${X('Questions per topic in both papers, counted by us: <b>68</b> (28 final, 40 midterm).', 'عدد الأسئلة لكل موضوع في الورقتين، عدّيناها بنفسنا: <b>68</b> (28 فاينل و 40 ميدترم).')}</${P}>
           <${HotList} />
         `),
 
-        // ═════ 6–9 · Lecture 1
+        // ═════ Lecture 1
         page(html`
           <${Tag} lec=${true}>${Know(1)}</${Tag}>
           <${H2}>${t('Testing, bugs and what they cost', 'الـ Testing والـ bugs وتمنها')}</${H2}>
@@ -774,16 +830,11 @@
           <${Fig} name="qa-vmodel" />
         `),
         page(html`
-          <${Box} kind="pencil" title=${t('Match the maintenance type', 'وصّل نوع الـ maintenance')}><p className="hf-p small">${X('The midterm asked <b>six</b> questions on these.', 'الميدترم سأل <b>6</b> أسئلة عليهم.')}</p></${Box}>
-          <${Match} id="mnt" left=${['Corrective', 'Adaptive', 'Perfective', 'Preventive']}
-            right=${A ? ['يخليه يشتغل مع نسخة OS جديدة', 'يكتشف الـ latent faults ويصلحها قبل ما تبقى errors', 'يصلّح bugs اتلاقت بعد الـ release', 'يحسّن الـ performance والسرعة أو يزوّد features']
-              : ['Make it work with a new OS version', 'Detect and correct latent faults before they become errors', 'Fix bugs found after the release', 'Improve performance or speed, add new features']}
-            answer=${[2, 0, 3, 1]} />
-          <${Grow} />
-          <${Box} kind="watch"><p className="hf-p small">${X('‡ Not on the slides. "Maximum cost and effort?": the site says <b>Perfective</b>; the quiz key said <b>Preventive</b> (not confirmed). Know both.', 'مش على الـ slides ‡. وسؤال «أكبر cost و effort؟» الموقع بيقول <b>Perfective</b> والـ key قال <b>Preventive</b> (مش متأكد). اعرف الاتنين.')}</p></${Box}>
+          <${Box} kind="exam" title=${t('Quick check from the course book', 'اختبار سريع من كتاب المادة')}><p className="hf-p small">${X('No exam question on this lecture yet, but the exams copy from the book.', 'مفيش سؤال امتحان على المحاضرة دي لحد دلوقتي، بس الامتحانات بتنقل من الكتاب.')}</p></${Box}>
+          ${mq('l1a', /^Demonstration oriented testing was followed during/, /Book/)}
         `),
 
-        // ═════ 10–13 · Lecture 2
+        // ═════ Lecture 2
         page(html`
           <${Tag} lec=${true}>${Know(2)}</${Tag}>
           <${H2}>${t('Terms, black box, static and dynamic', 'المصطلحات والـ black box والـ static والـ dynamic')}</${H2}>
@@ -836,7 +887,23 @@
           ]} />
         `),
 
-        // ═════ 14–17 · Lecture 3
+        page(html`
+          <${Tag} lec=${true}>${t('Sheet · Exercise 1', 'الشيت · Exercise 1')}</${Tag}>
+          <${H2}>${t('Boundary tests of a date field', 'الـ boundary tests لحقل تاريخ')}</${H2}>
+          <${P} small=${true}>${X('A field has the form <b>MM/DD/YYYY</b>. The last valid day depends on the month, so there are <b>4 classes</b>. Test 0, 1, the last day and one more.', 'فيه حقل شكله <bdi dir="ltr"><b>MM/DD/YYYY</b></bdi>. آخر يوم valid بيعتمد على الشهر، فعندنا <b>4 classes</b>. جرّب 0 و 1 وآخر يوم واللي بعده.')}</${P}>
+          <${Tbl} w=${['46%', '54%']} heads=${[t('Month class', 'الشهر'), t('Days to test', 'الأيام اللي تتجرّب')]} rows=${[28, 29, 30, 31].map(d => [t(d + ' days' + (d === 29 ? ' (leap Feb)' : ''), '<bdi>' + d + '</bdi> يوم' + (d === 29 ? ' (كبيسة)' : '')), '<bdi dir="ltr">0, <b>1</b>, <b>' + d + '</b>, ' + (d + 1) + '</bdi>'])} />
+          <${Kn} rows=${A ? [
+            ['السنين', 'ركّب كل يوم مع سنة: <bdi dir="ltr">0, 2000, 9999, 10000</bdi> وسنة كبيسة.'],
+            ['الشهور', 'الـ valid من 1 لـ 12، فجرّب كمان 0 و 13.']
+          ] : [
+            ['Years', 'Combine each day with 0, 2000, 9999, 10000 and a leap year.'],
+            ['Months', 'Valid 1–12, so test 0 and 13 too.']
+          ]} />
+          <${Grow} />
+          <${Box} kind="brain"><p className="hf-p small">${X('Why is 30 both a valid and an invalid day?', 'ليه يوم 30 ممكن يبقى valid وممكن يبقى invalid؟')}</p></${Box}>
+        `),
+
+        // ═════ Lecture 3
         page(html`
           <${Tag} lec=${true}>${Know(3)}</${Tag}>
           <${H2}>${t('White box, static side', 'الـ White box من الناحية الـ static')}</${H2}>
@@ -888,7 +955,21 @@
             'الـ slide بتقول ‡ إن في C الصفر true وغير الصفر false. الحقيقة العكس، بس لو جملة الـ slide جت اختار <b>C</b>. والـ «Bing Bang» مش على الـ slides، فالـ integration strategy اللي تختارها هي <b>Bottom-up</b>.')}</p></${Box}>
         `),
 
-        // ═════ 18–21 · Lecture 4
+        page(html`
+          <${Tag} lec=${true}>${t('Sheet · Exercise 1', 'الشيت · Exercise 1')}</${Tag}>
+          <${H2}>${t('Statement coverage of eval()', 'الـ statement coverage لـ eval()')}</${H2}>
+          <${Code} lines=${['void eval(int X, int Y, int A) {', ' if (X>1) and (Y=0) then <b>A=A/X</b>;', ' if (X=2) or (A>1)  then <b>A=A+1</b>;', '}']} />
+          <${P} small=${true}>${X('How few tests run every statement? The sheet\'s code came back in the final 2025/26 and in the midterm 2026/27.', 'أقل عدد tests يشغّل كل statement كام؟ كود الشيت ده رجع في فاينل 2025/26 وفي ميدترم 2026/27.')}</${P}>
+          <${Reveal} id="ev1" label=${t('Show the answer', 'اعرض الحل')}>
+            <${Def}>${X('<b>One</b>: X = 2, Y = 0, A = 4. First IF true: A = 4/2 = 2. Second IF true because X = 2: A = 3. A can be any value.', 'الإجابة <b>test واحد</b>:<span class="ltr">X = 2, Y = 0, A = 4</span>أول IF بـ true فالـ A بقت 2، والتاني بـ true لأن <bdi dir="ltr">X = 2</bdi> فالـ A بقت 3. والـ A ممكن تبقى أي قيمة.')}</${Def}>
+          </${Reveal}>
+          <${Box} kind="brain"><p className="hf-p small">${X('Ours: does X = 3, Y = 0, A = 6 also run both?', 'من عندنا: هل <bdi dir="ltr">X = 3, Y = 0, A = 6</bdi> بتشغّل الاتنين برضه؟')}</p></${Box}>
+          <${Reveal} id="ev2" label=${t('Show: does it?', 'اعرض: بتشغّلهم؟')}>
+            <${P} small=${true}>${X('Yes: A = 6/3 = 2, and 2 &gt; 1, so A = 3. With X = 3 you need A &gt; 3; with X = 2 you need nothing.', 'أيوه، الـ A بقت <bdi dir="ltr">6/3 = 2</bdi> وده أكبر من 1 فبقت 3. مع <bdi dir="ltr">X = 3</bdi> لازم <bdi dir="ltr">A &gt; 3</bdi>، ومع <bdi dir="ltr">X = 2</bdi> مش محتاج حاجة.')}</${P}>
+          </${Reveal}>
+        `),
+
+        // ═════ Lecture 4
         page(html`
           <${Tag} lec=${true}>${Know(4)}</${Tag}>
           <${H2}>${t('Cyclomatic complexity', 'الـ Cyclomatic complexity')}</${H2}>
@@ -936,11 +1017,38 @@
           <${Box} kind="exam" title=${t('Quick check from the papers', 'اختبار سريع من الامتحانات')}><p className="hf-p small">${t('A midterm definition people mix up.', 'تعريف من الميدترم الناس بتلخبطه.')}</p></${Box}>
           ${mq('l4a', /^Cyclomatic Complexity is used to determine$/)}
           <${Grow} />
-          <${Box} kind="watch"><p className="hf-p small">${X('Stack → <b>create, push, pop</b> (Final). Queue → <b>create, insert, delete</b> (Midterm and written Q4). Never push and pop on a queue.',
-            'الـ stack ليه <b>create و push و pop</b> (الفاينل)، والـ queue ليه <b>create و insert و delete</b> (الميدترم وسؤال Q4 المقالي). أوعى تكتب push و pop للـ queue.')}</p></${Box}>
+          <${Box} kind="watch"><p className="hf-p small">${X('Stack → <b>create, push, pop</b> (Final). Queue → <b>create, insert, delete</b> (the homework, the midterm and written Q4): the same 14 pairs and 3 errors with the new names.',
+            'الـ stack ليه <b>create و push و pop</b>، والـ queue ليه <b>create و insert و delete</b> (الـ homework والميدترم و Q4): نفس الـ 14 pair والـ 3 errors.')}</p></${Box}>
         `),
 
-        // ═════ 22–24 · Lecture 5
+        page(html`
+          <${H2}>${t('The triangle\'s 8 paths', 'الـ 8 paths بتوع المثلث')}</${H2}>
+          <${P} small=${true}>${X('Path coverage: the four IFs are <b>C</b> two sides equal, <b>E</b> all equal, <b>G</b> not a triangle, <b>I</b> bad inputs.', 'الـ path coverage: الأربع IFs هما <b>C</b> ضلعين متساويين، و <b>E</b> كلهم، و <b>G</b> مش مثلث، و <b>I</b> الـ bad inputs.')}</${P}>
+          <table className="hf-qaF-tbl hf-in" dir="ltr"><thead><tr><th>C E G I</th><th>test</th><th>output</th></tr></thead><tbody>${[
+            ['F F F F', '3,4,5', 'scalene'], ['F F T F', '3,4,8', 'not a triangle'], ['F F T T', '0,5,6', 'bad inputs'], ['T F F F', '5,8,5', 'isosceles'],
+            ['T F T F', '3,8,3', 'not a triangle'], ['T F T T', '0,4,0', 'bad inputs'], ['T T F F', '3,3,3', 'equilateral'], ['T T T T', '0,0,0', 'bad inputs']
+          ].map((x, i) => html`<tr key=${i}><td className="m">${x[0]}</td><td className="m">${x[1]}</td><td style=${{ textAlign: 'left' }}>${x[2]}</td></tr>`)}</tbody></table>
+          <${Kn} rows=${A ? [
+            ['ليه مش 16؟ ‡', 'لو الـ E بـ true يبقى الـ C لازم true، ولو الـ I بـ true يبقى الـ G كمان true.'],
+            ['المقارنة', 'من جدول المحاضرة الـ statement محتاج 2، والـ branch محتاج 3، والـ path محتاج <b>8</b>.']
+          ] : [
+            ['Not 16? ‡', 'If E is true, C must be; if I is true, so is G. The other combinations are impossible.'],
+            ['Compare', 'From the lecture\'s table: statement 2, branch 3, path <b>8</b>.']
+          ]} />
+        `),
+        page(html`
+          <${Tag} lec=${true}>${t('Sheet · Exercise 1 · Elapsed time', 'الشيت · Exercise 1 · الـ elapsed time')}</${Tag}>
+          <${Code} lines=${['if (hr1==12) hr1=0;  if (hr2==12) hr2=0', 'if (AmOrPm1==pm) hr1 = hr1+12', 'if (AmOrPm2==pm) hr2 = hr2+12', 'if (min2&lt;min1)', '   min2 = min2+60;  hr2 = hr2-1', 'if (hr2&lt;hr1) hr2 = hr2+24', 'elapsed = min2-min1 + 60*(hr2-hr1)']} />
+          <${Tbl} w=${['32%', '50%', '18%']} heads=${[t('Functional test', 'الـ functional test'), t('Start → stop', 'من → لـ'), t('Result', 'الناتج')]} rows=${[
+            [t('under 1 hour', 'أقل من ساعة'), '10:00 am → 10:40 am', '0:40'], [t('over 1 hour', 'أكتر من ساعة'), '3:00 am → 7:24 am', '4:24'], [t('over 12 hours', 'أكتر من 12 ساعة'), '3:00 am → 9:15 pm', '18:15'],
+            [t('carry of hours', 'استلاف ساعة'), '9:57 pm → 11:40 pm', '1:43'], [t('reversed', 'معكوسين'), '5:00 pm → 4:00 am', t('error', 'error')]
+          ].map(x => [x[0], '<bdi dir="ltr">' + x[1] + '</bdi>', x[2]])} />
+          <${P} small=${true}>${X('<b>Statement coverage</b>, under 24 hours: 12:00 pm → 12:40 pm, 9:57 pm → 11:40 pm, 5:00 pm → 4:00 am (now 11:00).', 'الـ <b>statement coverage</b> لأقل من 24 ساعة:<span class="ltr">12:00 pm → 12:40 pm · 9:57 pm → 11:40 pm · 5:00 pm → 4:00 am (now 11:00)</span>')}</${P}>
+          <${Grow} />
+          <${Hand} red=${true}>${t('‡ The sheet prints min2+1 and 12:00: both are slips (+60, 11:00).', 'الشيت كاتب min2+1 و 12:00 ‡، والصح 60 و 11:00.')}</${Hand}>
+        `),
+
+        // ═════ Lecture 5
         page(html`
           <${Tag} lec=${true}>${Know(5)}</${Tag}>
           <${H2}>${t('Testing a web site', 'اختبار الـ web site')}</${H2}>
@@ -973,7 +1081,7 @@
           ]} />
         `),
 
-        // ═════ 25–28 · Lecture 6
+        // ═════ Lecture 6
         page(html`
           <${Tag} lec=${true}>${Know(6)}</${Tag}>
           <${H2}>${t('Quality, SQA and SQC', 'الـ Quality والـ SQA والـ SQC')}</${H2}>
@@ -1021,7 +1129,7 @@
           <${Box} kind="watch"><p className="hf-p small">${X('Both papers: the tester finds bugs <b>and makes sure they get fixed</b>; the best product or services → <b>Quality Assurance</b>.', 'في الورقتين: الـ tester بيلاقي الـ bugs <b>ويتأكد إنها اتصلحت</b>، وأحسن product أو services هي <b>Quality Assurance</b>.')}</p></${Box}>
         `),
 
-        // ═════ 29–32 · Lecture 7
+        // ═════ Lecture 7
         page(html`
           <${Tag} lec=${true}>${Know(7)}</${Tag}>
           <${H2}>${t('The Capability Maturity Model', 'الـ Capability Maturity Model')}</${H2}>
@@ -1067,7 +1175,32 @@
           <${Box} kind="watch"><p className="hf-p small">${X('Fill the blank: "preferred software method of evaluation" → <b>CMM</b>; "20 crucial elements" → <b>ISO 9000</b>.', 'كمّل الفراغ: «طريقة التقييم المفضلة» هي الـ <b>CMM</b>، و«20 element» هي الـ <b>ISO 9000</b>.')}</p></${Box}>
         `),
 
-        // ═════ 33–36 · Lecture 8
+        page(html`
+          <${H2}>${t('CMMI vs ISO 9001', 'الـ CMMI قصاد الـ ISO 9001')}</${H2}>
+          <${Tbl} w=${['23%', '39%', '38%']} heads=${['', 'CMMI', 'ISO 9001']} rows=${A ? [
+            ['<b>التركيز</b>', 'الـ process improvement والـ maturity', 'نظام QMS لاحتياجات العميل والـ regulations'],
+            ['<b>اللي عمله</b>', 'الـ SEI في Carnegie Mellon', 'منظمة الـ ISO'],
+            ['<b>الشكل</b>', 'فيه 5 levels، staged أو continuous', 'الـ PDCA cycle مع risk-based thinking'],
+            ['<b>الـ scope</b>', 'الـ practices بالتفصيل', 'بيقول إيه، مش إزاي'],
+            ['<b>النتيجة</b>', 'الـ appraisal بيدي <b>level من 1 لـ 5</b>', 'الـ audit بيدي <b>pass أو fail</b>'],
+            ['<b>المدة</b>', '3 سنين وبعدها re-appraisal', '3 سنين و audit كل سنة'],
+            ['<b>لمين</b>', 'الـ software والـ IT والـ defense', 'أي industry'],
+            ['<b>التكلفة</b>', 'عالية', 'متوسطة وأسرع']
+          ] : [
+            ['<b>Focus</b>', 'Process improvement, maturity', 'A QMS for customer and regulatory needs'],
+            ['<b>Made by</b>', 'SEI, Carnegie Mellon', 'ISO'],
+            ['<b>Structure</b>', '5 levels, staged or continuous', 'PDCA cycle, risk-based thinking'],
+            ['<b>Scope</b>', 'Detailed practices', 'What to do, not how'],
+            ['<b>Result</b>', 'Appraisal: <b>level 1–5</b>', 'Audit: <b>pass / fail</b>'],
+            ['<b>Validity</b>', '3 years, then re-appraisal', '3 years, yearly audits'],
+            ['<b>Industry</b>', 'Software, IT, defense', 'Any'],
+            ['<b>Cost</b>', 'High', 'Moderate, faster']
+          ]} />
+          <${Grow} />
+          <${Hand}>${t('CMMI gives you a grade; ISO 9001 gives you a yes or a no.', 'الـ CMMI بيديك تقدير، والـ ISO 9001 بيقولك آه أو لأ.')}</${Hand}>
+        `),
+
+        // ═════ Lecture 8
         page(html`
           <${Tag} lec=${true}>${Know(8)}</${Tag}>
           <${H2}>${t('Six Sigma and σ', 'الـ Six Sigma والـ σ')}</${H2}>
@@ -1091,14 +1224,14 @@
           <${H2}>${t('DMAIC, belts and tools', 'الـ DMAIC والـ belts والأدوات')}</${H2}>
           <${Kn} rows=${A ? [
             ['الـ DMAIC', 'الـ <b>Define</b> (المشكلة بالـ level والمكان والفلوس، و team)، وبعدين الـ <b>Measure</b> (مقارنة باحتياج العميل)، وبعدين الـ <b>Analyze</b> (الـ root causes)، وبعدين الـ <b>Improve</b> (نغيّر ونجرب على sample)، وبعدين الـ <b>Control</b> (نراقب ومنبطلش).'],
-            ['الـ DMADV', 'هو Define و Measure و Analyze و Design و Verify، للـ processes الجديدة (‡ مش على الـ slides).'],
+            ['الـ DMADV', 'هو Define و Measure و Analyze و Design و Verify، وبيتستخدم للـ processes <b>الجديدة</b> ‡.'],
             ['المبادئ', 'العملاء، والحقايق والـ data، والعمليات الداخلية، والتخطيط المسبق، و teamwork من غير منافسة.'],
             ['المراحل', 'نختار المشاريع، ونحط ناس عندهم خبرة، ونكتب document، ونعمل training، وننفذ، ونقدّم الحلول.'],
             ['الـ Belts', 'من الـ White للـ Yellow (كل الموظفين) للـ Green (الـ executives) للـ Black (الإدارة الوسطى والعليا) للـ Master Black (الإدارة العليا).'],
             ['الأدوات', 'الـ 5S والـ Seven Wastes والـ value stream mapping والـ visual workspace والـ VOC والـ Kaizen والـ Kanban والـ regression analysis.']
           ] : [
             ['DMAIC', '<b>Define</b> (problem: level, location, money; a team) → <b>Measure</b> (vs customer needs) → <b>Analyze</b> (root causes) → <b>Improve</b> (change, test on a sample) → <b>Control</b> (monitor, never stop).'],
-            ['DMADV', 'Define, Measure, Analyze, Design, Verify: for new processes (‡ not on the slides).'],
+            ['DMADV', 'Define, Measure, Analyze, Design, Verify (on both slides); used for <b>new</b> processes ‡.'],
             ['Principles', 'Customers, facts and data, internal operations, advance planning, teamwork without competition.'],
             ['Phases', 'Select projects · assign experienced staff · written document · training · implement · submit solutions.'],
             ['Belts', 'White → Yellow (all employees) → Green (executives) → Black (middle and senior) → Master Black (senior management).'],
@@ -1117,10 +1250,163 @@
             ['Kaizen', 0], ['Selenium (L5)', 1], ['Kanban', 0], ['Peer review (L3)', 1], ['Voice of Customer', 0], ['Function pair (L4)', 1], ['5S', 0], ['SPICE (L7)', 1]
           ]} />
           <${Grow} />
-          <${Hand} red=${true}>${t('‡ The lecture says Seven Wastes, not 8.', 'الأداة اسمها Seven Wastes مش 8 ‡.')}</${Hand}>
+          <${Hand} red=${true}>${t('The Lecture 8 list says Seven Wastes; Lecture 10 teaches eight (TIMWOODS).', 'قايمة محاضرة 8 بتقول Seven Wastes، ومحاضرة 10 بتشرح 8 (TIMWOODS).')}</${Hand}>
         `),
 
-        // ═════ 37 · the problems that always come up
+        // ═════ Lecture 9
+        page(html`
+          <${Tag} lec=${true}>${Know(9)}</${Tag}>
+          <${H2}>${t('Software maintenance', 'الـ Software maintenance')}</${H2}>
+          <${Kn} rows=${A ? [
+            ['التعريف', 'تعديل الـ software product <b>بعد التسليم</b> عشان نصلّح faults أو نحسّن الـ performance أو صفات تانية. وهي آخر مرحلة في الـ life cycle.'],
+            ['التكلفة', 'بتاخد <b><bdi dir="ltr">40–70%</bdi></b> من تكلفة الـ life cycle، وفي الـ pie chart <b>67%</b>.'],
+            ['الـ 3 أسباب', 'الـ requirements بتتغير، و errors بتظهر وقت الاستخدام، وتكنولوجيا جديدة (hardware أو OS).'],
+            ['الـ 4 aims', 'الـ <b>correct</b> والـ <b>enhance</b> والـ <b>update</b> والـ <b>adapt</b>.'],
+            ['المشاكل', 'برنامج كاتبه حد تاني، وتغييرات مش متوثقة، والموظفين بيتغيروا كتير، وكل تغيير ممكن يدخّل faults جديدة.'],
+            ['الـ 3 حلول', 'نعيد توزيع الـ budget والـ effort، أو نستبدل الـ system كله، أو نعمل maintenance للموجود.']
+          ] : [
+            ['Definition', 'Modification of a software product <b>after delivery</b> to correct faults, improve performance or other attributes. The last stage of the life cycle.'],
+            ['Cost', '<b>40–70%</b> of the life-cycle cost; the pie chart says <b>67%</b>.'],
+            ['3 reasons', 'Requirements change · undetected errors appear in use · new technologies (hardware, OS).'],
+            ['4 aims', '<b>Correct</b> errors, <b>enhance</b>, <b>update</b> and <b>adapt</b> the software.'],
+            ['Problems', 'Written by someone else, undocumented changes, high staff turnover; changes cause new faults.'],
+            ['3 solutions', 'Budget and effort reallocation · complete replacement of the system · maintenance of the existing one.']
+          ]} />
+        `, { sec: t('Lecture 9: maintenance', 'محاضرة 9: الـ maintenance') }),
+        page(html`
+          <${H2}>${t('Where the money goes', 'الفلوس بتروح فين')}</${H2}>
+          <${Fig} name="qa-mt-cost" />
+        `),
+        page(html`
+          <${H2}>${t('The four types of maintenance', 'الأنواع الأربعة للـ maintenance')}</${H2}>
+          <${Tbl} w=${['28%', '38%', '34%']} heads=${[t('Type', 'النوع'), t('Goal', 'الهدف'), t('Examples', 'أمثلة')]} rows=${A ? [
+            ['<b>Corrective</b><br>reactive', 'نصلّح defects بعد ما تحصل', 'الـ login failure والـ broken link'],
+            ['<b>Adaptive</b><br>reactive', 'نفضل compatible لما البيئة تتغير', 'الـ OS update والـ hardware upgrade'],
+            ['<b>Perfective</b><br>proactive', 'نحسّن الـ features والـ performance', 'الـ dark mode وكذا لغة'],
+            ['<b>Preventive</b><br>proactive', 'نقلل risks المستقبل، واسمه <bdi dir="ltr">re-engineering</bdi>', 'الـ performance monitoring والـ security audits']
+          ] : [
+            ['<b>Corrective</b><br>reactive', 'Fix defects after they occur', 'Login failure, broken link'],
+            ['<b>Adaptive</b><br>reactive', 'Stay compatible when the environment changes', 'OS update, hardware upgrade'],
+            ['<b>Perfective</b><br>proactive', 'Improve features and performance', 'Dark mode, more languages'],
+            ['<b>Preventive</b><br>proactive', 'Reduce future risks; also called re-engineering', 'Performance monitoring, security audits']
+          ]} />
+          <${H3}>${t('Share of the maintenance effort', 'نصيب كل نوع من المجهود')}</${H3}>
+          <${Effort} />
+          <${P} small=${true}>${X('The thin red strip is <b>preventive, 4%</b>.', 'الشريط الأحمر الرفيع ده الـ <b>preventive</b>، وهو 4%.')}</${P}>
+          <${Grow} />
+          <${Talk} who="bug">${X('Fix me, and there is a <b>20–50%</b> chance you let another bug in.', 'صلّحني، وفيه احتمال <b><bdi dir="ltr">20–50%</bdi></b> تدخّل bug غيري.')}</${Talk}>
+        `),
+        page(html`
+          <${Box} kind="pencil" title=${t('Match the maintenance type', 'وصّل نوع الـ maintenance')}><p className="hf-p small">${X('The midterm asked <b>six</b> questions on these.', 'الميدترم سأل <b>6</b> أسئلة عليهم.')}</p></${Box}>
+          <${Match} id="mnt" left=${['Corrective', 'Adaptive', 'Perfective', 'Preventive']}
+            right=${A ? ['يخليه يشتغل مع نسخة OS جديدة', 'يكتشف الـ latent faults ويصلحها قبل ما تبقى errors', 'يصلّح bugs اتلاقت بعد الـ release', 'يحسّن الـ performance والسرعة أو يزوّد features']
+              : ['Make it work with a new OS version', 'Detect and correct latent faults before they become errors', 'Fix bugs found after the release', 'Improve performance or speed, add new features']}
+            answer=${[2, 0, 3, 1]} />
+          <${Grow} />
+          <${Box} kind="watch"><p className="hf-p small">${X('"Maximum cost and effort?" → <b>Perfective</b>: the figure in the lecture gives it 50%. The quiz key said Preventive, which is only 4% there.', 'سؤال «أكبر cost و effort؟» إجابته <b>Perfective</b>، لأن رسمة المحاضرة نفسها مدياه 50%. الـ key بتاع الـ quiz قال Preventive، وده 4% بس هناك.')}</p></${Box}>
+        `),
+
+        page(html`
+          <${H2}>${t('Draw the maintenance process', 'ارسم الـ maintenance process')}</${H2}>
+          <${P} small=${true}>${X('Sheet 1 asks you to draw it. Which quality attributes sit beside each box?', 'الشيت 1 بيطلب منك ترسمها. إيه الصفات اللي جنب كل box؟')}</${P}>
+          <${Process} />
+        `),
+        page(html`
+          <${Box} kind="exam" title=${t('Essay answers, Sheet 1', 'إجابات مقالية من الشيت 1')}><p className="hf-p small">${t('Write yours on paper first.', 'اكتب إجابتك على ورقة الأول.')}</p></${Box}>
+          <${Ask}>${t('Explain the phases of the maintenance process.', 'اشرح الـ phases بتوع الـ maintenance process.')}</${Ask}>
+          <${Reveal} id="mes1" label=${t('Show the phases', 'اعرض الـ phases')}><${UL} items=${A ? [
+            'الـ <b>Program understanding</b>: نحلل البرنامج عشان نفهمه.', 'الـ <b>Maintenance proposal</b>: نطلّع proposal محدد ينفذ الـ objective.', 'الـ <b>Ripple effect</b>: نحسب حساب كل نتايج التعديل.', 'الـ <b>Testing</b>: على الأقل نفس الـ reliability اللي كانت. ولو فشل نرجع للـ objective.'
+          ] : [
+            '<b>Program understanding</b>: analyze the program to understand it.', '<b>Maintenance proposal</b>: generate one that implements the objective.', '<b>Ripple effect</b>: account for every consequence of the change.', '<b>Testing</b>: at least the same reliability as before. Fail: back to the objective.'
+          ]} /></${Reveal}>
+          <${Ask}>${t('In simple words, describe the cost distribution of the SDLC.', 'اشرح بكلام بسيط توزيع تكلفة الـ SDLC.')}</${Ask}>
+          <${Reveal} id="mes2" label=${t('Show the cost answer', 'اعرض إجابة التكلفة')}><${P} small=${true}>${X('Most money is spent after delivery: <b>maintenance 67%</b>. Building takes 33%: requirements 2, specifications 5, design 6, coding 5, unit testing 7, integration 8. So about one third to build, two thirds to keep it useful.', 'أغلب الفلوس بعد التسليم: الـ <b>maintenance 67%</b>. والبناء 33%: الـ requirements 2 والـ specifications 5 والـ design 6 والـ coding 5 والـ unit testing 7 والـ integration 8. يعني حوالي التلت للبناء، والتلتين عشان يفضل مفيد.')}</${P}></${Reveal}>
+        `),
+        page(html`
+          ${mq('m9', /leaves the functional specification of a system unchanged/, /Sheet/)}
+          <${Grow} />
+          <${Hand} red=${true}>${t('New environment: adaptive. New user requirement: perfective.', 'بيئة جديدة تبقى adaptive، و requirement جديد من الـ user يبقى perfective.')}</${Hand}>
+        `),
+
+        // ═════ Lecture 10
+        page(html`
+          <${Tag} lec=${true}>${Know(10)}</${Tag}>
+          <${H2}>${t('Lean and Lean Six Sigma', 'الـ Lean والـ Lean Six Sigma')}</${H2}>
+          <${Kn} rows=${A ? [
+            ['الـ Lean', 'هي methodology بتركز على <b>تقليل الـ waste</b> عشان تسرّع الـ processes وتزوّد المرونة والقيمة اللي بتوصل للعميل.'],
+            ['الهدف', 'الهدف الأساسي <b>رضا العميل</b>: جودة عالية بأقل موارد وتكلفة أقل وسرعة أحسن.'],
+            ['الأصل', 'من الـ <b>Toyota Production System (TPS)</b>، والسلايد بتقول الـ 1980s.'],
+            ['الاتنين سوا', 'الـ <b>Lean Six Sigma</b> بيجمع التخلص من الـ waste مع تقليل الـ defects.'],
+            ['بيتطبق في', 'الـ engineering والـ manufacturing والـ supply chain والـ sales والـ marketing والـ customer service.'],
+            ['الأمثلة', 'الـ waste من 45% لـ <b>15%</b>، والـ defect rate من 15% لـ <b>4.5%</b>.']
+          ] : [
+            ['Lean', 'A methodology that focuses on <b>reducing waste</b> to speed up processes, increase flexibility and maximize the value the customer receives.'],
+            ['Goal', '<b>Customer satisfaction</b>: high quality with minimal resources, reduced costs and improved speed.'],
+            ['Origin', 'The <b>Toyota Production System (TPS)</b>; the slide says the 1980s.'],
+            ['Together', '<b>Lean Six Sigma</b> = Lean\'s waste elimination + Six Sigma\'s defect reduction.'],
+            ['Used in', 'Engineering, manufacturing, supply chain, sales and marketing, customer service.'],
+            ['Examples', 'Waste 45% → <b>15%</b>; defect rate 15% → <b>4.5%</b>.']
+          ]} />
+        `, { sec: t('Lecture 10: Lean Six Sigma', 'محاضرة 10: الـ Lean') }),
+        page(html`
+          <${H2}>${t('The 8 wastes: TIMWOODS', 'الـ 8 wastes: الـ TIMWOODS')}</${H2}>
+          <${Tbl} w=${['40%', '60%']} heads=${[t('Waste', 'الـ waste'), t('In software', 'في الـ software')]} rows=${[
+            ['T', 'ransportation', 'The task is handed between many people', 'الـ task بتتنقل بين ناس كتير'],
+            ['I', 'nventory', 'Half-finished features stuck in a branch', 'الـ features نص المخلصة الواقفة في branch'],
+            ['M', 'otion', 'Multitasking, needless meetings', 'الـ multitasking واجتماعات ملهاش لازمة'],
+            ['W', 'aiting', 'For replies, approvals, slow builds', 'نستنى رد أو موافقة أو build بطيء'],
+            ['O', 'verproduction', 'Features the client never asked for', 'الـ features اللي العميل ما طلبهاش'],
+            ['O', 'ver-processing', 'Overly complex code, unread documents', 'كود معقد زيادة و documents محدش بيقراها'],
+            ['D', 'efects', 'Bugs from a lack of automated testing', 'الـ bugs من قلة الـ automated testing'],
+            ['S', 'kills', 'Skilled programmers on routine tasks', 'مبرمجين شاطرين في شغل روتيني']
+          ].map(x => ['<bdi dir="ltr"><b style="color:var(--hf-k)">' + x[0] + '</b>' + x[1] + '</bdi>', A ? x[3] : x[2]])} />
+          <${Grow} />
+          <${Box} kind="watch"><p className="hf-p small">${X('<b>Variation</b> is not one of the 8: it is what Six Sigma reduces (midterm trap).', 'الـ <b>variation</b> مش من الـ 8، ده اللي الـ Six Sigma بيقلله (فخ في الميدترم).')}</p></${Box}>
+        `),
+        page(html`
+          <${Box} kind="pencil"><p className="hf-p small">${t('Name that waste. Our scenarios.', 'ده أنهي waste؟ المواقف من عندنا.')}</p></${Box}>
+          <${Match} id="wst" left=${['Transportation', 'Motion', 'Overproduction', 'Over-processing', 'Inventory']}
+            right=${A ? ['صفحة login بسيطة مكتوبة في 12 class', 'الـ developer بيتنقل بين 4 tasks كل ساعة', 'الـ chat اللي محدش طلبه', 'الـ ticket بيعدّي على 5 أشخاص', '9 branches لسه ما اتعملهمش merge']
+              : ['A simple login page built with 12 classes', 'A developer jumps between 4 tasks every hour', 'A chat nobody requested', 'A ticket passes through 5 people', '9 branches not merged yet']}
+            answer=${[3, 1, 2, 0, 4]} />
+          <${Grow} />
+          <${Hand}>${t('Transportation moves the work; motion moves the person.', 'الـ transportation الشغل بيتنقل، والـ motion الشخص هو اللي بيتنقل.')}</${Hand}>
+        `),
+        page(html`
+          <${H2}>${t('DMAIC with goals and tools', 'الـ DMAIC بالأهداف والأدوات')}</${H2}>
+          <${Tbl} w=${['23%', '42%', '35%']} heads=${[t('Stage', 'الـ stage'), t('Goal', 'الهدف'), t('Tools', 'الأدوات')]} rows=${[
+            ['Define', 'The problem, what the customer wants, a team', 'نحدد المشكلة والعميل عايز إيه ونكوّن team', 'Project requirements, <b>VOC</b>'],
+            ['Measure', 'Data on the current state: the real size', 'نجمع data عن الوضع الحالي: الحجم الحقيقي', '<b>Flowcharts</b>, data sheets, sigma level'],
+            ['Analyze', 'The root cause, not the symptoms', 'الـ root cause مش الأعراض', '<b>Fishbone</b>, <b>5 Whys</b>'],
+            ['Improve', 'Solutions that remove the root causes', 'حلول تشيل الـ root causes', '<b>Brainstorming</b>, <b>5S</b>, Agile'],
+            ['Control', 'Keep the solutions, monitor the process', 'نحافظ على الحلول ونراقب', '<b>SPC charts</b>, control plan']
+          ].map(x => ['<b>' + x[0] + '</b>', A ? x[2] : x[1], '<bdi dir="ltr">' + x[3] + '</bdi>'])} />
+          <${H3}>${t('Lean vs Six Sigma', 'الـ Lean قصاد الـ Six Sigma')}</${H3}>
+          <${Tbl} w=${['23%', '35%', '42%']} heads=${['', 'Lean', 'Six Sigma']} rows=${[
+            [t('Goal', 'الهدف'), 'Eliminate waste', 'Reduce variation, defects'], [t('Focus', 'التركيز'), 'Speed and flow', 'Quality and accuracy'], [t('Method', 'الطريقة'), 'Workflow optimization', 'Statistical analysis'], [t('Outcome', 'النتيجة'), 'Faster delivery', 'Process stability']
+          ].map(x => ['<b>' + x[0] + '</b>', '<bdi dir="ltr">' + x[1] + '</bdi>', '<bdi dir="ltr">' + x[2] + '</bdi>'])} />
+        `),
+        page(html`
+          <${Box} kind="exam" title=${t('Essay answer', 'إجابة مقالية')}><p className="hf-p small">${X('Written Q2(b) of the final 2025/26: "Briefly discuss 6 sigma methodology."', 'سؤال Q2(b) في فاينل 2025/26:<span class="ltr">"Briefly discuss 6 sigma methodology."</span>')}</p></${Box}>
+          <${Reveal} id="les1" label=${t('Show a full answer', 'اعرض إجابة كاملة')}><${UL} items=${A ? [
+            '<b>التعريف</b>: methodology بتعتمد على الـ data والـ statistics عشان <b>تقلل الـ variation</b>.', '<b>الهدف</b>: 3.4 defects في المليون opportunity، والـ aim هو zero defects.',
+            'الـ <b>Define</b>: المشكلة والعميل والـ team (VOC).', 'الـ <b>Measure</b>: data عن الوضع الحالي (flowcharts).', 'الـ <b>Analyze</b>: الـ root cause (fishbone و 5 Whys).', 'الـ <b>Improve</b>: ننفذ حلول (brainstorming و 5S).', 'الـ <b>Control</b>: نراقب ونحافظ (SPC charts).',
+            'مع الـ <b>Lean</b> بنشيل كمان الـ 8 wastes.'
+          ] : [
+            '<b>What</b>: a methodology that relies on data and statistics to <b>reduce variation</b>.', '<b>Goal</b>: 3.4 defects per million opportunities; the aim is zero defects.',
+            '<b>Define</b>: the problem, the customer, a team (VOC).', '<b>Measure</b>: data on the current state (flowcharts).', '<b>Analyze</b>: the root cause (fishbone, 5 Whys).', '<b>Improve</b>: implement solutions (brainstorming, 5S).', '<b>Control</b>: monitor, sustain (SPC charts).',
+            'Joined with <b>Lean</b>, it also removes the 8 wastes.'
+          ]} /></${Reveal}>
+          <${Grow} />
+          <${Hand}>${t('One goal and one tool per stage is enough.', 'هدف واحد وأداة واحدة لكل stage كفاية.')}</${Hand}>
+        `),
+        page(html`
+          ${mq('l10a', /Lean Six Sigma process not applicable\?$/)}
+          <${Grow} />
+          <${Hand} red=${true}>${t('The midterm also asked what is NOT an advantage: a decrease in customer satisfaction.', 'الميدترم سأل كمان: إيه اللي مش ميزة؟ إن رضا العميل يقل.')}</${Hand}>
+        `),
+
+        // ═════ the problems that always come up
         page(html`
           <${H1}>${t('The problems that always come up', 'المسائل اللي بتيجي كل مرة')}</${H1}>
           <${P} small=${true}>${X('Every written question of the Final 2025/26, plus the MCQs you have to calculate. Each one: the paper\'s numbers first, then a fresh variant of ours.', 'كل سؤال مقالي في فاينل 2025/26، ومعاهم الـ MCQ اللي محتاجة حساب. كل واحدة: أرقام الورقة الأول، وبعدين نسخة جديدة من عندنا.')}</${P}>
@@ -1141,7 +1427,7 @@
           <${Talk} who="lens" flip=${true}>${X('Pencil out. Fill each table <b>before</b> you press Show.', 'طلّع القلم. املا كل جدول <b>قبل</b> ما تدوس اعرض الحل.')}</${Talk}>
         `, { sec: t('The problems', 'المسائل') }),
 
-        // ═════ 38–40 · Q5(a)
+        // ═════ Q5(a)
         page(html`
           <${Tag}>${t('Final 2025/26 · Q5(a) · Q5 = 10 marks', 'فاينل 2025/26 · Q5(a) · السؤال بـ 10 درجات')}</${Tag}>
           <${H2}>${t('Branch and condition coverage', 'الـ Branch والـ condition coverage')}</${H2}>
@@ -1171,7 +1457,7 @@
           <${Suite} id="sc" rows=${SC} heads=${['Score', 'Att']} cond="Score >= 50 AND Att >= 75" />
         `),
 
-        // ═════ 41–43 · Q1 #13–15 statement coverage
+        // ═════ Q1 #13–15 statement coverage
         page(html`
           <${Tag}>${t('Final 2025/26 · Q1 #13–15 · Midterm 2026/27', 'فاينل 2025/26 · Q1 من 13 لـ 15 · ميدترم 2026/27')}</${Tag}>
           <${Code} lines=${['if (X>1) and (Y=0) then <b>A=A/X</b>;', 'if (X=2) or (A>1) then <b>A=A+1</b>;']} />
@@ -1198,7 +1484,7 @@
           <${Cpu} id="cpu2" rows=${CPU_OURS} heads=${['B=B*2', 'B=B-1']} />
         `),
 
-        // ═════ 44–47 · Q5(c) triangle
+        // ═════ Q5(c) triangle
         page(html`
           <${Tag}>${t('Final 2025/26 · Q5(c)', 'فاينل 2025/26 · Q5(c)')}</${Tag}>
           <${H2}>${t('The triangle: function tests and statement coverage', 'المثلث: الـ function tests والـ statement coverage')}</${H2}>
@@ -1233,7 +1519,7 @@
             branch=${t('Right, and a bonus: <b>(7,7,7) + (0,4,5)</b> also give <b>branch</b> coverage. Every IF is true in one of them and false in the other.', 'صح، وكمان: <bdi dir="ltr"><b>(7,7,7) + (0,4,5)</b></bdi> بيعملوا <b>branch</b> coverage برضه، لأن كل IF بيبقى true في واحدة و false في التانية.')} />
         `),
 
-        // ═════ 48–51 · Q4(a) the queue
+        // ═════ Q4(a) the queue
         page(html`
           <${Tag}>${t('Final 2025/26 · Q4(a) · Q4 = 10 marks', 'فاينل 2025/26 · Q4(a) · السؤال بـ 10 درجات')}</${Tag}>
           <${H2}>${t('Method message and function pairs of the Queue', 'الـ Method message والـ function pairs للـ Queue')}</${H2}>
@@ -1255,7 +1541,7 @@
           <${Hand} red=${true}>${t('Queue: create, insert, delete. Stack: create, push, pop.', 'الـ queue ليه create و insert و delete، والـ stack ليه create و push و pop.')}</${Hand}>
         `),
 
-        // ═════ 52–53 · Q4(b) the web
+        // ═════ Q4(b) the web
         page(html`
           <${Tag}>${t('Final 2025/26 · Q4(b)', 'فاينل 2025/26 · Q4(b)')}</${Tag}>
           <${P} small=${true}>${t('Which box tests each element most easily?', 'أنهي box بيختبر كل element بسهولة؟')}</${P}>
@@ -1280,7 +1566,7 @@
           ]} />
         `),
 
-        // ═════ 54–55 · Q2(a) CMM
+        // ═════ Q2(a) CMM
         page(html`
           <${Tag}>${t('Final 2025/26 · Q2(a) · Q2 = 10 marks', 'فاينل 2025/26 · Q2(a) · السؤال بـ 10 درجات')}</${Tag}>
           <${H2}>${t('Briefly discuss the levels of CMM', 'اشرح باختصار الـ levels بتوع الـ CMM')}</${H2}>
@@ -1300,7 +1586,7 @@
           ]} />
         `),
 
-        // ═════ 56–57 · Q2(b) Six Sigma
+        // ═════ Q2(b) Six Sigma
         page(html`
           <${Tag}>${t('Final 2025/26 · Q2(b)', 'فاينل 2025/26 · Q2(b)')}</${Tag}>
           <${H2}>${t('Discuss 6 sigma methodology', 'اشرح الـ 6 sigma methodology')}</${H2}>
@@ -1324,7 +1610,7 @@
             'لو معاك variance خد <b>الجذر الأول</b>، وبعدين اضرب في 6. والصف الكلي في جدول المحاضرة:<span class="ltr">6 × 1.07 = 6.42</span>')}</p></${Box}>
         `),
 
-        // ═════ 58–59 · Q3(a) ISO 9000
+        // ═════ Q3(a) ISO 9000
         page(html`
           <${Tag}>${t('Final 2025/26 · Q3(a) · Q3 = 10 marks', 'فاينل 2025/26 · Q3(a) · السؤال بـ 10 درجات')}</${Tag}>
           <${H2}>${t('List the 20 elements of ISO 9000', 'اكتب الـ 20 element بتوع الـ ISO 9000')}</${H2}>
@@ -1337,7 +1623,7 @@
             answer=${[4, 1, 3, 2, 0]} />
         `),
 
-        // ═════ 60–61 · Q3(b) metrics
+        // ═════ Q3(b) metrics
         page(html`
           <${Tag}>${t('Final 2025/26 · Q3(b)', 'فاينل 2025/26 · Q3(b)')}</${Tag}>
           <${H2}>${t('Metric or indicator?', 'دي metric ولا indicator؟')}</${H2}>
@@ -1358,7 +1644,7 @@
           ]} />
         `),
 
-        // ═════ 62 · boundary values
+        // ═════ boundary values
         page(html`
           <${H2}>${t('Boundary values: valid or invalid?', 'قيم الحدود: valid ولا invalid؟')}</${H2}>
           <${EP} id="ep" specs=${[
@@ -1373,7 +1659,7 @@
           <${Hand}>${t('Midterm: the Day boundaries are 28, 29, 30, 31 (all answers): the month ends.', 'الميدترم: حدود اليوم هي 28 و 29 و 30 و 31 لأنها نهايات الشهور، والإجابة all answers.')}</${Hand}>
         `, { sec: t('Boundary values', 'الـ Boundary values') }),
 
-        // ═════ 63–64 · cyclomatic complexity
+        // ═════ cyclomatic complexity
         page(html`
           <${Tag}>${t('Midterm 2026/27 · Lecture 4', 'ميدترم 2026/27 · محاضرة 4')}</${Tag}>
           <${H2}>${t('V(G) three ways', 'الـ V(G) بتلات طرق')}</${H2}>
@@ -1386,10 +1672,10 @@
             { tab: 'branch', en: 'How many tests give <b>branch</b> coverage?', ar: 'كام test بيعملوا <b>branch</b> coverage؟', ans: 2, tol: 0, sol: '(1,1,1) makes every IF true, (0,0,0) every IF false: <b>2</b>' },
             { tab: t('all paths', 'كل الـ paths'), en: 'How many <b>complete paths</b> from 1 to 7?', ar: 'فيه كام <b>path كامل</b> من 1 لـ 7؟', ans: 8, tol: 0, sol: 'each IF doubles the routes: 2 × 2 × 2 = <b>8</b>, more than V(G)' }
           ]} />
-          ${mq('vg1', /^Cyclomatic Complexity equals$/)}
+          <div className="hf-qaF-two">${mq('vg1', /^Cyclomatic Complexity equals$/)}</div>
         `),
 
-        // ═════ 65–68 · showdowns
+        // ═════ showdowns
         page(html`
           <${Fireside} sub=${t('Tonight: Black Box (Lecture 2) and White Box (Lecture 3)', 'الليلة: الـ Black Box (م2) والـ White Box (م3)')} />
           <${Chat} names=${A ? ['الـ Black Box', 'الـ White Box'] : ['Black Box', 'White Box']} lines=${A ? [
@@ -1457,7 +1743,7 @@
         `),
         page(html`
           <${H2}>${t('Who am I? The whole course', 'أنا مين؟ الكورس كله')}</${H2}>
-          <${P} small=${true}>${t('Eight clues from eight lectures. Pick the speaker.', 'تمن ألغاز من تمن محاضرات. اختار مين اللي بيتكلم.')}</${P}>
+          <${P} small=${true}>${t('Ten clues from ten lectures. Pick the speaker.', 'عشر ألغاز من عشر محاضرات. اختار مين اللي بيتكلم.')}</${P}>
           <${WhoAmI} items=${[
             { en: 'I am the oldest model and I go strictly in sequence; my early errors carry over.', ar: 'أنا أقدم model وماشي بالترتيب بالظبط، والـ errors بتاعتي اللي بدري بتنتقل لقدام.', o: ['Spiral', 'Waterfall', 'V-model', 'Agile'], a: 1, l: 1 },
             { en: 'I ask: are we building the right product? I check the user\'s requirement.', ar: 'أنا بسأل: هل بنبني المنتج الصح؟ وبتأكد من احتياج الـ user.', o: ['Verification', 'Validation', 'Static testing', 'Debugging'], a: 1, l: 2 },
@@ -1466,7 +1752,9 @@
             { en: 'I mix the outside and the inside to isolate bad design or bad implementation of a web site.', ar: 'أنا بخلط البرة مع الجوة عشان أعزل الـ design أو الـ implementation الوحش في الـ web site.', o: ['Black box', 'Gray box', 'White box', 'Compatibility testing'], a: 1, l: 5 },
             { en: 'I count the defects that were detected and resolved.', ar: 'أنا بعدّ الـ defects اللي اتكشفت واتحلت.', o: ['Defect age profile', 'Defect density', 'Defect removal rate', 'Stability'], a: 2, l: 6 },
             { en: 'At my level, processes are controlled with statistics and capability baselines.', ar: 'في الـ level بتاعي الـ processes بتتحكم بالإحصاء والـ capability baselines.', o: ['Defined', 'Repeatable', 'Optimizing', 'Quantitatively Managed'], a: 3, l: 7 },
-            { en: 'I am the last phase: I monitor the solution for long-term stability and never stop.', ar: 'أنا آخر phase: بتابع الحل عشان يفضل stable على المدى الطويل ومبطلش.', o: ['Improve', 'Measure', 'Control', 'Define'], a: 2, l: 8 }
+            { en: 'I am the last phase: I monitor the solution for long-term stability and never stop.', ar: 'أنا آخر phase: بتابع الحل عشان يفضل stable على المدى الطويل ومبطلش.', o: ['Improve', 'Measure', 'Control', 'Define'], a: 2, l: 8 },
+            { en: 'The operating system changed under me; I keep the same software working.', ar: 'الـ operating system اتغير، وأنا بخلّي نفس الـ software يفضل شغال.', o: ['Corrective', 'Adaptive', 'Perfective', 'Preventive'], a: 1, l: 9 },
+            { en: 'I am a complex feature the client never asked for and nobody will use.', ar: 'أنا feature معقدة العميل ما طلبهاش ومحدش هيستخدمها.', o: ['Over-processing', 'Inventory', 'Overproduction', 'Motion'], a: 2, l: 10 }
           ]} />
           <${Grow} />
           <${Talk} who="lens" flip=${true}>${X('Missed one? The lecture number tells you which pages to reread.', 'غلطت في واحد؟ رقم المحاضرة بيقولك ترجع لأنهي صفحات.')}</${Talk}>
@@ -1477,15 +1765,19 @@
           <${Box} kind="exam" title=${t("The doctors' questions", 'أسئلة الدكاترة')}><p className="hf-p small">${t('From the Final 2025/26 and the Midterm 2026/27, mixed from every lecture. The paper is above each question.', 'من فاينل 2025/26 وميدترم 2026/27، من كل المحاضرات. اسم الورقة فوق كل سؤال.')}</p></${Box}>
           ${mq('e1', /^Which stage of SDLC typically consumes the maximum cost and effort\?$/)}
           <${Grow} />
-          <${Hand} red=${true}>${t('‡ The site answers Perfective; the quiz\'s key said Preventive (not confirmed by the doctors). Know both.', 'الموقع بيجاوب Perfective، والـ key بتاع الـ quiz قال Preventive (والدكاترة ما أكدوهوش) ‡. اعرف الاتنين.')}</${Hand}>
+          <${Hand} red=${true}>${t('The slide\'s figure backs Perfective (50%). The quiz\'s key, Preventive, has only 4%.', 'رسمة السلايد مع الـ Perfective (50%). والـ key بتاع الـ quiz قال Preventive، وده 4% بس.')}</${Hand}>
         `, { sec: t('Exam corner', 'ركن الامتحان') }),
         page(html`
+          <div className="hf-qaF-two">
           ${mq('e2', /^Identify the boundary tests in order to test the field Day/)}
           ${mq('e3', /^Document with test objectives and scope is called$/)}
+          </div>
         `),
         page(html`
+          <div className="hf-qaF-two">
           ${mq('e4', /^Formal review, coding standards and guidelines, and code review are phases of:$/)}
           ${mq('e5', /^From the following, select the choice which is appropriate to standards and guidelines\.$/)}
+          </div>
         `),
         page(html`
           ${mq('e6', /^The reason for adhering to standards and guidelines are$/)}
@@ -1494,17 +1786,21 @@
           ${mq('e8', /^The errors that caused due to the variables, constants, and strings/)}
         `),
         page(html`
+          <div className="hf-qaF-two">
           ${mq('e10', /achieves method-message coverage in stack/)}
           ${mq('e11', /^The goal of a software tester is to find:$/)}
+          </div>
         `),
         page(html`
+          <div className="hf-qaF-two">
           ${mq('e12', /is the widely used and preferred software method of evaluation/)}
           ${mq('e13', /There are 20 crucial elements in the/)}
+          </div>
         `),
         page(html`
           ${mq('e14', /baseline of the problem determined/)}
           <${Grow} />
-          <${Hand} red=${true}>${t('‡ "Baseline" is not a word the lecture uses: Measure is where the problem is first measured.', 'كلمة «baseline» مش في المحاضرة، والـ Measure هي اللي بنقيس فيها المشكلة أول مرة ‡.')}</${Hand}>
+          <${Hand} red=${true}>${t('Lecture 10: Measure collects data on the current state. That is the baseline ‡.', 'محاضرة 10: الـ Measure بتجمع data عن الوضع الحالي، وده هو الـ baseline ‡.')}</${Hand}>
         `),
         page(html`
           ${mq('e15', /solution monitored for long-term stability/)}
@@ -1512,16 +1808,48 @@
         page(html`
           ${mq('e16', /^Which of the following is true about variation\?$/)}
         `),
+        // ═════ the course book's self assessments
+        page(html`
+          <${Box} kind="exam" title=${t("The course book's questions", 'أسئلة كتاب المادة')}><p className="hf-p small">${X('The final\'s #1, #9 and #10 are <b>word for word</b> in the book\'s self assessments. These are the ones most like exam questions. The rest are in Past papers under <b>Course book, solved</b>.', 'أسئلة الفاينل رقم 1 و 9 و 10 منقولة <b>بالحرف</b> من الـ self assessment بتاع الكتاب. دي أقرب أسئلة لشكل الامتحان، والباقي في الامتحانات اللي فاتت تحت <b>Course book, solved</b>.')}</p></${Box}>
+          ${mq('b1', /^The three phases of static white box testing are/, /Book/)}
+        `, { sec: t("The course book's questions", 'أسئلة كتاب المادة') }),
+        page(html`
+          <div className="hf-qaF-two">
+          ${mq('b2', /^Which of the following testing will help to expose any ambiguities/, /Book/)}
+          ${mq('b5', /^The testing that can be performed in inter-operability/, /Book/)}
+          </div>
+        `),
+        page(html`
+          <div className="hf-qaF-two">
+          ${mq('b4', /^Which of the following refer to data declaration errors/, /Book/)}
+          ${mq('b3', /^Walkthrough is the \.+ step of formal review/, /Book/)}
+          </div>
+        `),
+        page(html`
+          <div className="hf-qaF-two">
+          ${mq('b6', /^Which of the following measures the total number of defects detected and resolved/, /Book/)}
+          <${Grow} />
+          <${Hand} red=${true}>${t('Detected but not resolved yet? That is the defect age profile.', 'اتكشف ولسه ماتحلش؟ ده الـ defect age profile.')}</${Hand}>
+          </div>
+        `),
+        page(html`
+          <div className="hf-qaF-two">
+          ${mq('b8', /is an international initiative for supporting the development/, /Book/)}
+          ${mq('b9', /is a written set of standards published by an international/, /Book/)}
+          </div>
+        `),
         page(html`
           <${Box} kind="exam" title=${PRACT}><p className="hf-p small">${t("Lecture 5 has no doctors' MCQ yet, so these three are the site's own practice questions, not the doctors'.", 'محاضرة 5 مالهاش MCQ من الدكاترة لحد دلوقتي، فالـ 3 دول تدريب من الموقع، مش من امتحانات الدكاترة.')}</p></${Box}>
           ${pq('p1', 5, /^The purpose of gray-box web site testing is to:$/)}
         `, { sec: PRACT }),
         page(html`
+          <div className="hf-qaF-two">
           ${pq('p2', 5, /^Which of the following is NOT one of the white-box elements of a web site\?$/)}
           ${pq('p3', 5, /^Which is NOT in the lecture's compatibility testing list\?$/)}
+          </div>
         `),
 
-        // ═════ 79 · exam day
+        // ═════ exam day
         page(html`
           <${H2}>${t('Exam day', 'يوم الامتحان')}</${H2}>
           <${Tag} ours=${true}>${t('Our time plan, not the doctors\' · 120 minutes', 'خطة وقت من عندنا، مش من الدكاترة · 120 دقيقة')}</${Tag}>
@@ -1532,20 +1860,22 @@
             'الـ statement coverage: امشي على الـ IFs بالترتيب.',
             'الـ condition coverage هي كل التوافيق، في جدول.',
             'المثلث: آخر IF يطلع true بيكسب، والـ <bdi dir="ltr">(1,2,4)</bdi> بتطبع not a triangle.',
-            'الـ queue ليه create و insert و delete (مش push و pop)، و 14 pair منهم 3 errors.',
-            'الـ CMM: الـ 5 levels بالترتيب من غير نط، والرابع اسمه Quantitatively Managed.',
-            'الـ DMAIC بالترتيب بسطر لكل phase، و 3.4 في المليون، والهدف zero defects.',
+            'الـ queue ليه create و insert و delete، و 14 pair.',
+            'الـ CMM بالترتيب، والرابع Quantitatively Managed.',
+            'الـ DMAIC بالترتيب، سطر لكل phase، و 3.4 في المليون.',
             'الـ σ هي جذر الـ variance الأول، وبعدين اضرب في 6.',
-            'اكتب الـ 20 element بتوع الـ ISO والـ 9 metrics كاملين، من غير indicators.'
+            'الـ 20 element بتوع الـ ISO والـ 9 metrics، من غير indicators.',
+            'الـ maintenance process: ارسم سهم الـ No راجع للـ objective.'
           ] : [
-            'Statement coverage: trace both IFs in order; A changes after the first.',
-            'Condition coverage = every combination (2 × 2 = 4), in a table with the lines run.',
+            'Statement coverage: trace the IFs in order.',
+            'Condition coverage = all 4 combinations, in a table.',
             'Triangle: the last true IF wins; (1,2,4) prints not a triangle.',
             'Queue: create, insert, delete (never push and pop); 14 pairs, 3 errors.',
-            'CMM: 5 levels in order, no skipping; Level 4 is Quantitatively Managed.',
-            'DMAIC in order, one line each; 3.4 per million, aim zero defects.',
+            'CMM in order; Level 4 is Quantitatively Managed.',
+            'DMAIC in order, one line each; 3.4 per million.',
             'σ = √variance first, then × 6.',
-            'All 20 ISO elements and all 9 metrics, no indicators mixed in.'
+            'All 20 ISO elements; all 9 metrics, no indicators.',
+            'Maintenance process: draw the No arrow back to the top.'
           ]).map((x, i) => html`<li key=${i}>${T(x)}</li>`)}</ul>
         `, { sec: t('Exam day', 'يوم الامتحان') }),
 
@@ -1573,13 +1903,15 @@
         `, { sec: t('Bullet points', 'الخلاصة') }),
         page(html`
           <${Bullets} items=${A ? [
-            'الـ web: الـ black للـ text والـ links، والـ white للـ dynamic والـ DB، والـ gray بيعزل الـ design الوحش.',
+            'الـ web: الـ black للـ text والـ links، والـ white للـ dynamic والـ DB، والـ gray خليط.',
             'الـ <b>SQA</b> process و prevention، والـ <b>SQC</b> product و detection.',
-            'الـ 9 metrics غير الـ 9 indicators. والـ removal rate للي اتحل، والـ age profile للي ماتحلش.',
+            'الـ removal rate للي اتحل، والـ age profile للي ماتحلش.',
             'الـ <b>CMM</b>: Initial ثم Repeatable ثم Defined ثم Quantitatively Managed ثم Optimizing.',
             'الـ <b>ISO 9000</b> فيه 20 element و 8 principles، والـ <b>SPICE</b> هو <bdi dir="ltr">ISO/IEC 15504</bdi>.',
             'الـ <b>Six Sigma</b>: 3.4 في المليون، و<span class="ltr">six sigma = 6 × √variance</span>',
-            'الـ <b>DMAIC</b>: Define ثم Measure ثم Analyze ثم Improve ثم Control.'
+            'الـ <b>DMAIC</b>: Define ثم Measure ثم Analyze ثم Improve ثم Control.',
+            'الـ <b>maintenance</b> 67% من التكلفة، ونصها perfective، والـ preventive 4% بس.',
+            'الـ <b>Lean</b> بيشيل 8 wastes (TIMWOODS)، والـ Six Sigma بيقلل الـ variation.'
           ] : [
             'Web: black = text, links, graphics, forms; white = dynamic, DB, load, security; gray isolates bad design.',
             '<b>SQA</b> = process, prevention; <b>SQC</b> = product, detection.',
@@ -1587,19 +1919,21 @@
             '<b>CMM</b>: Initial, Repeatable, Defined, Quantitatively Managed, Optimizing; no skipping.',
             '<b>ISO 9000</b>: 20 elements, 8 principles. <b>SPICE</b> = ISO/IEC 15504.',
             '<b>Six Sigma</b>: 3.4 per million; six sigma value = 6 × √variance.',
-            '<b>DMAIC</b>: Define, Measure, Analyze, Improve, Control.'
+            '<b>DMAIC</b>: Define, Measure, Analyze, Improve, Control.',
+            '<b>Maintenance</b>: 67% of the cost. Perfective 50%, adaptive 25%, corrective 21%, preventive 4%.',
+            '<b>Lean</b> removes 8 wastes (TIMWOODS); Six Sigma reduces variation.'
           ]} />
         `),
 
-        // ═════ 82 · the end
+        // ═════ the end
         page(html`
           <div className="hf-end">
             <${H1}>${t('You covered the whole course!', 'خلّصت الكورس كله!')}</${H1}>
             <${Talk} who="bug">${t('Fine. You found me. See you in the exam hall.', 'ماشي، لقيتني. نتقابل في لجنة الامتحان.')}</${Talk}>
             <${P}>${t('One last push before the final:', 'آخر دفعة قبل الفاينل:')}</${P}>
             <div className="hf-qaF-go">
-              <${Go} solid=${true} to=${{ mode: 'quiz', quizPreset: { lecs: [1, 2, 3, 4, 5, 6, 7, 8], mock: 40, t: Date.now() } }}>${t('Take a timed mock final (40 questions)', 'امتحان تجريبي بوقت (40 سؤال)')}</${Go}>
-              <${Go} to=${{ mode: 'quiz', quizPreset: { lecs: [1, 2, 3, 4, 5, 6, 7, 8], only: 'prof', t: Date.now() } }}>${t("All the doctors' questions", 'كل أسئلة الدكاترة')}</${Go}>
+              <${Go} solid=${true} to=${{ mode: 'quiz', quizPreset: { lecs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], mock: 40, t: Date.now() } }}>${t('Take a timed mock final (40 questions)', 'امتحان تجريبي بوقت (40 سؤال)')}</${Go}>
+              <${Go} to=${{ mode: 'quiz', quizPreset: { lecs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], only: 'prof', t: Date.now() } }}>${t("All the doctors' questions", 'كل أسئلة الدكاترة')}</${Go}>
               <${Go} to=${{ mode: 'read', lec: 'fin', anchor: null }}>${t('Read the final summary', 'اقرا ملخص الفاينل')}</${Go}>
               <${Go} to=${{ mode: 'papers' }}>${t('The past papers', 'الامتحانات اللي فاتت')}</${Go}>
             </div>

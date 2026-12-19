@@ -752,12 +752,14 @@ code, pre, kbd, .formula{ font-variant-ligatures:none; font-feature-settings:"li
 
 /* ───── past papers ───── */
 .papers{ display:grid; grid-template-columns:220px minmax(0, 1fr); gap:20px; align-items:start; }
-.plist{ display:flex; flex-direction:column; gap:4px; position:sticky; top:72px; }
+.plist{ position:sticky; top:72px; max-height:calc(100vh - 88px); overflow-y:auto; scrollbar-width:thin; }
+.prow{ display:flex; flex-direction:column; gap:4px; }
 .pitem{ text-align:left; border:1px solid transparent; background:none; border-radius:var(--radius-sm); padding:8px 10px; cursor:pointer; font-size:.86rem; line-height:1.3; color:var(--graphite); }
 .pitem small{ display:block; font-size:.75rem; color:var(--faint); margin-top:2px; }
+.plist-h{ margin:14px 10px 2px; font-size:.78rem; font-weight:600; color:var(--ink); }
 .pitem:hover{ background:var(--paper-2); color:var(--ink); }
 .pitem[aria-current="true"]{ background:var(--paper); border-color:var(--line); color:var(--ink); font-weight:500; box-shadow:var(--shadow-sm); }
-@media (max-width:900px){ .papers{ grid-template-columns:1fr; } .plist{ position:static; flex-direction:row; overflow-x:auto; scrollbar-width:none; } .pitem{ flex:none; } }
+@media (max-width:900px){ .papers{ grid-template-columns:1fr; } .plist{ position:static; max-height:none; overflow:visible; min-width:0; } .prow{ flex-direction:row; align-items:center; overflow-x:auto; scrollbar-width:none; } .prow + .prow{ margin-top:6px; } .plist-h{ flex:none; margin:0 4px 0 0; } .pitem{ flex:none; } }
 .exhead{ padding-bottom:14px; border-bottom:1px solid var(--line); }
 .exhead h2{ font-size:1.4rem; margin:6px 0 4px; }
 .exhead p{ margin:0; color:var(--graphite); font-size:.88rem; }

@@ -753,6 +753,42 @@ COURSES.qa = {
      }
     },
     {
+     "h": "Exercise 1: boundary tests of a date field",
+     "pts": [
+      "<b>Question</b>: a date field has the form <b>MM/DD/YYYY</b>. Identify the boundary tests you would run.",
+      "<b>Valid days</b> depend on the month, so there are <b>4 equivalence classes</b>: months of <b>28</b> days, <b>29</b> days (February in a leap year), <b>30</b> days and <b>31</b> days.<br><b>Valid months</b>: 1–12. <b>Years</b>: 0–9999 or another plausible range.",
+      "<b>How to read the table</b>: pick a month of that class, then combine one day from the second column with one year from the third. The days are just outside, on, and just past the edge: 0 and 1 at the bottom, the last day and one more at the top.",
+      "The midterm 2026/27 asked the short form, the boundary tests for the field <b>Day</b> alone, with the choices 28, 29 and \"30, 31\". The answer is <b>All answers</b>, because the last day depends on the month. ‡ For the month itself, test 0, 1, 12, 13."
+     ],
+     "table": [
+      [
+       "Month class",
+       "Days to test",
+       "Years to test"
+      ],
+      [
+       "28-day month",
+       "0, 1, 28, 29",
+       "0, 2000, 9999, 10000, a leap year"
+      ],
+      [
+       "29-day month (leap)",
+       "0, 1, 29, 30",
+       "0, 2000, 9999, 10000, a leap year"
+      ],
+      [
+       "30-day month",
+       "0, 1, 30, 31",
+       "0, 2000, 9999, 10000, a leap year"
+      ],
+      [
+       "31-day month",
+       "0, 1, 31, 32",
+       "0, 2000, 9999, 10000, a leap year"
+      ]
+     ]
+    },
+    {
      "h": "State testing",
      "pts": [
       "<b>Software state</b>: the condition or mode the software is currently in (e.g. Paint's pencil state vs airbrush state). <b>State testing</b> verifies the program's logic through its states and the <b>transitions</b> between them.",
@@ -903,6 +939,10 @@ COURSES.qa = {
     [
      "State transition map contains",
      "Each unique state, the input that moves between states, conditions/output on entry or exit."
+    ],
+    [
+     "Boundary days for each month class",
+     "28-day: 0, 1, 28, 29 · 29-day: 0, 1, 29, 30 · 30-day: 0, 1, 30, 31 · 31-day: 0, 1, 31, 32."
     ]
    ],
    "qa": [
@@ -925,6 +965,11 @@ COURSES.qa = {
     [
      "Does equivalence partitioning reduce test cases without compromising quality? Explain.",
      "Yes. Inputs in one class are processed the same way, so one test per class detects the same bugs as testing every value. This greatly reduces the number of cases and saves time while keeping good coverage."
+    ],
+    [
+     "A date field has the form MM/DD/YYYY. Identify the boundary tests for it.",
+     "The last valid day depends on the month, so there are <b>4 classes</b>:<br>• 28-day month: days 0, 1, 28, 29<br>• 29-day month (leap year): 0, 1, 29, 30<br>• 30-day month: 0, 1, 30, 31<br>• 31-day month: 0, 1, 31, 32<br>Each is combined with the years 0, 2000, 9999, 10000 and a leap year. Months: valid 1–12, so also test 0 and 13.",
+     "Sheet: Exercise 1"
     ]
    ],
    "quiz": [
@@ -1376,6 +1421,14 @@ COURSES.qa = {
      ]
     },
     {
+     "h": "Exercise 1: statement coverage of eval()",
+     "pts": [
+      "<b>Question</b>: write the statement coverage test cases for:<br><code>void eval(int X, int Y, int A) {</code><br><code>  if (X&gt;1) and (Y=0) then A = A/X;</code><br><code>  if (X=2) or (A&gt;1) then A = A+1;</code><br><code>}</code>",
+      "<b>Answer</b>: <b>one</b> test case is enough: <b>X = 2, Y = 0, A = 4</b> (A can be any value). It makes both conditions true, so both assignments run: A = 4/2 = 2, then A = 3.",
+      "The trick: to reach <b>A = A/X</b> you need X &gt; 1 <b>and</b> Y = 0; choosing <b>X = 2</b> also satisfies the second IF by itself. This question came in the <b>final 2025/26</b> and the <b>midterm 2026/27</b>."
+     ]
+    },
+    {
      "h": "Exercise: triangle problem",
      "pts": [
       "Exercise: Apply black box and white box on the triangle problem.",
@@ -1444,6 +1497,10 @@ COURSES.qa = {
     [
      "Types of code coverage",
      "Statement, path (branch), condition coverage."
+    ],
+    [
+     "Statement coverage of eval(): one test case",
+     "<b>X = 2, Y = 0, A = 4</b> (A any value)."
     ]
    ],
    "qa": [
@@ -2072,6 +2129,70 @@ COURSES.qa = {
      }
     },
     {
+     "h": "Triangle: path coverage (8 paths)",
+     "pts": [
+      "The letters are the nodes of the statement-coverage table. T/F shows the result of the four IFs: <b>C</b> (any two sides equal), <b>E</b> (all equal), <b>G</b> (not a triangle), <b>I</b> (bad inputs).",
+      "‡ <b>Why 8 and not 2⁴ = 16?</b> Some combinations are impossible: if E is true then C must be true, and if I is true (a side ≤ 0) then G is true too. So path coverage of this program needs <b>8 test cases</b>.",
+      "Compare the three: statement coverage <b>2</b> tests from the slide's table, branch <b>3</b>, path <b>8</b>. Each is stronger than the one before."
+     ],
+     "table": [
+      [
+       "Path",
+       "Conditions C E G I",
+       "Test case",
+       "Output"
+      ],
+      [
+       "ABCEGIK",
+       "F F F F",
+       "3,4,5",
+       "Scalene"
+      ],
+      [
+       "ABCEGHIK",
+       "F F T F",
+       "3,4,8",
+       "Not a triangle"
+      ],
+      [
+       "ABCEGHIJK",
+       "F F T T",
+       "0,5,6",
+       "Bad inputs"
+      ],
+      [
+       "ABCDEGIK",
+       "T F F F",
+       "5,8,5",
+       "Isosceles"
+      ],
+      [
+       "ABCDEGHIK",
+       "T F T F",
+       "3,8,3",
+       "Not a triangle"
+      ],
+      [
+       "ABCDEGHIJK",
+       "T F T T",
+       "0,4,0",
+       "Bad inputs"
+      ],
+      [
+       "ABCDEFGIK",
+       "T T F F",
+       "3,3,3",
+       "Equilateral"
+      ],
+      [
+       "ABCDEFGHIJK",
+       "T T T T",
+       "0,0,0",
+       "Bad inputs"
+      ]
+     ]
+    },
+    {
      "h": "Functional tests: area of a triangle from 3 points",
      "table": [
       [
@@ -2110,6 +2231,65 @@ COURSES.qa = {
      ]
     },
     {
+     "h": "Exercise 1: elapsed time (functional tests and statement coverage)",
+     "pts": [
+      "<b>Question</b>: a program accepts two times (12-hour format) and prints the elapsed minutes. (1) Construct functional tests. (2) If the elapsed time is less than 24 hours, select tests until every statement is covered.<br><code>read hr1 min1 AmOrPm1</code><br><code>read hr2 min2 AmOrPm2</code><br><code>if (hr1 == 12) hr1 = 0</code><br><code>if (hr2 == 12) hr2 = 0</code><br><code>if (AmOrPm1 == pm) hr1 = hr1 + 12</code><br><code>if (AmOrPm2 == pm) hr2 = hr2 + 12</code><br><code>if (min2 &lt; min1)</code><br><code>   min2 = min2 + 60</code><br><code>   hr2 = hr2 - 1</code><br><code>if (hr2 &lt; hr1) hr2 = hr2 + 24</code><br><code>elapsed = min2 - min1 + 60 * (hr2 - hr1)</code><br><code>print elapsed</code>",
+      "<b>(1) Functional tests</b> should include: less than 1 hour, more than 1 hour, more than 12 hours, one that <b>requires a carry of hours</b>, and one with the <b>times reversed</b> (the first six rows).",
+      "<b>(2) Statement coverage</b>: the sheet uses three tests: 12:00 p.m.→12:40 p.m. (both hr == 12 lines and both pm lines), 9:57 p.m.→11:40 p.m. (the borrow), 5:00 p.m.→4:00 a.m. (the + 24). ‡ One test covers all of them: <b>12:50 p.m.→12:10 p.m.</b> = 23:20.",
+      "‡ <b>Two mistakes in the sheet</b>, corrected here: it prints <b>min2 = min2 + 1</b>, but borrowing an hour adds <b>60</b> minutes (with + 1, 9:57→11:40 gives 0:44, not 1:43); and it gives 5:00 p.m.→4:00 a.m. as 12:00, but it is <b>11:00</b>."
+     ],
+     "table": [
+      [
+       "Start",
+       "Stop",
+       "Expected elapsed",
+       "Why this test"
+      ],
+      [
+       "10:00 a.m.",
+       "10:40 a.m.",
+       "0:40",
+       "Less than 1 hour"
+      ],
+      [
+       "9:57 p.m.",
+       "11:40 p.m.",
+       "1:43",
+       "Carry of hours"
+      ],
+      [
+       "3:00 a.m.",
+       "9:15 p.m.",
+       "18:15",
+       "More than 12 hours"
+      ],
+      [
+       "1:50 a.m.",
+       "3:40 a.m.",
+       "1:50",
+       "Carry of hours"
+      ],
+      [
+       "3:00 a.m.",
+       "7:24 a.m.",
+       "4:24",
+       "More than 1 hour"
+      ],
+      [
+       "5:00 p.m.",
+       "4:00 a.m.",
+       "Error (part 1); 11:00 next day (part 2)",
+       "Times reversed"
+      ],
+      [
+       "12:00 p.m.",
+       "12:40 p.m.",
+       "0:40",
+       "Statement coverage of the hr == 12 lines"
+      ]
+     ]
+    },
+    {
      "h": "OOP testing",
      "pts": [
       "Testing object-oriented software presents <b>some new challenges</b>. <b>Many conventional techniques are still appropriate</b>.",
@@ -2135,6 +2315,14 @@ COURSES.qa = {
      "figH": {
       "qa-stack-fp": "Try it: push and pop the stack and collect the 14 function pairs"
      }
+    },
+    {
+     "h": "Homework: MM and FP of the Queue (solved)",
+     "pts": [
+      "The queue's state machine is the stack's with other names: <b>insert</b> for push, <b>delete</b> for pop; states <b>Empty, Normal, Full</b>. Insert on Full and delete on Empty are errors. It came in the <b>final 2025/26</b>.",
+      "<b>MM</b>: the sequence <b>create (new), insert, delete</b> calls every method once.",
+      "<b>FP (14 pairs)</b>:<br>(1) new-delete (on empty, error)<br>(2) new-insert<br>(3) insert (from empty)-insert<br>(4) insert (from empty)-delete<br>(5) insert (normal→normal)-insert (still normal)<br>(6) insert (normal→normal)-insert (into full)<br>(7) insert (normal→normal)-delete<br>(8) insert (normal→full)-insert (error)<br>(9) insert (normal→full)-delete<br>(10) delete (normal→normal)-insert (still normal)<br>(11) delete (normal→normal)-delete (still normal)<br>(12) delete (normal→normal)-delete (into empty)<br>(13) delete (into empty)-insert<br>(14) delete (into empty)-delete (error)"
+     ]
     },
     {
      "h": "Lecture questions (answers)",
@@ -2202,6 +2390,14 @@ COURSES.qa = {
     [
      "Number of function pairs for the stack",
      "14."
+    ],
+    [
+     "Path coverage of the triangle",
+     "<b>8</b> paths, so 8 test cases (statement 2, branch 3 from the slide's table)."
+    ],
+    [
+     "MM sequence for a queue",
+     "<b>create (new), insert, delete</b>."
     ]
    ],
    "qa": [
@@ -2220,6 +2416,20 @@ COURSES.qa = {
     [
      "List the function pairs for the stack.",
      "new-pop (error), new-push, push(from empty)-push, push(from empty)-pop, push(normal)-push (still normal), push(normal)-push (into full), push(normal)-pop, push(to full)-push (error), push(to full)-pop, pop(normal)-push (still in normal), pop(normal)-pop (still normal), pop(normal)-pop (into empty), pop(into empty)-push, pop(into empty)-pop (error)."
+    ],
+    [
+     "Give the path coverage test cases of the triangle program.",
+     "There are <b>8</b> feasible paths:<br>• 3,4,5 → scalene<br>• 3,4,8 → not a triangle<br>• 0,5,6 → bad inputs<br>• 5,8,5 → isosceles<br>• 3,8,3 → not a triangle<br>• 0,4,0 → bad inputs<br>• 3,3,3 → equilateral<br>• 0,0,0 → bad inputs"
+    ],
+    [
+     "Find the MM and the function pairs of the Queue.",
+     "<b>MM</b>: create (new), insert, delete.<br><b>FP</b>: the 14 pairs of the stack with insert for push and delete for pop: new-delete (error), new-insert, insert-insert and insert-delete from empty, the three after insert (normal→normal), the two after insert (normal→full), the three after delete (normal→normal), and the two after delete (into empty). The full list is in the notes.",
+     "Lecture sheet (homework)"
+    ],
+    [
+     "Construct functional tests for the elapsed time program.",
+     "• Less than 1 hour: 10:00 a.m.→10:40 a.m. = 0:40<br>• More than 1 hour: 3:00 a.m.→7:24 a.m. = 4:24<br>• More than 12 hours: 3:00 a.m.→9:15 p.m. = 18:15<br>• Requires a carry: 1:50 a.m.→3:40 a.m. = 1:50, and 9:57 p.m.→11:40 p.m. = 1:43<br>• Times reversed: 5:00 p.m.→4:00 a.m. = error (or 11:00 if it means the next day)",
+     "Sheet: Exercise 1"
     ]
    ],
    "quiz": [
@@ -2687,7 +2897,8 @@ COURSES.qa = {
     {
      "h": "Automatic web testing tools",
      "pts": [
-      "<b>Automatic web testing tools</b> check:<br>• browser compatibility<br>• load, stress and performance<br>• broken hyperlinks<br>• web functional/GUI testing<br>• spelling<br>• security<br>• database<br>• OOP<br>• network<br>• web applications (<b>Selenium</b> and <b>Cypress</b>)."
+      "<b>Automatic web testing tools</b> check:<br>• browser compatibility<br>• load, stress and performance<br>• broken hyperlinks<br>• web functional/GUI testing<br>• spelling<br>• security<br>• database<br>• OOP<br>• network<br>• web applications (<b>Selenium</b> and <b>Cypress</b>).",
+      "The same slide separates the two kinds: <b>Jest</b> or <b>JUnit</b> for <b>unit testing</b>, and <b>Selenium</b> and <b>Cypress</b> for <b>web site testing</b>."
      ],
      "fig": [
       "qa-web-tools"
@@ -2752,6 +2963,10 @@ COURSES.qa = {
     [
      "Web application test tools",
      "Selenium and Cypress."
+    ],
+    [
+     "Tools: unit testing vs web testing",
+     "Unit testing: <b>Jest, JUnit</b>. Web testing: <b>Selenium, Cypress</b>."
     ]
    ],
    "qa": [
@@ -3822,6 +4037,60 @@ COURSES.qa = {
      }
     },
     {
+     "h": "CMMI vs ISO 9001",
+     "pts": [
+      "<b>The four differences to remember</b>: a <b>level 1–5</b> vs <b>pass/fail</b>; <b>detailed practices</b> vs <b>what, not how</b>; <b>software and IT</b> vs <b>any industry</b>; <b>re-appraisal</b> vs <b>annual surveillance audits</b>. Both last <b>3 years</b>.",
+      "‡ PDCA = Plan, Do, Check, Act. CMMI is the successor of the CMM."
+     ],
+     "table": [
+      [
+       "Feature / aspect",
+       "CMMI (Capability Maturity Model Integration)",
+       "ISO 9001 (Quality Management System)"
+      ],
+      [
+       "Primary focus",
+       "Process improvement and organizational maturity, primarily in software engineering and IT",
+       "Establishing a Quality Management System (QMS) to meet customer and regulatory needs"
+      ],
+      [
+       "Origin / developer",
+       "Software Engineering Institute (SEI) at Carnegie Mellon University",
+       "International Organization for Standardization (ISO)"
+      ],
+      [
+       "Structure / approach",
+       "Staged or continuous: 5 maturity levels (Initial to Optimizing)",
+       "Process-based (PDCA cycle) with strong emphasis on risk-based thinking"
+      ],
+      [
+       "Implementation scope",
+       "Deep, detailed practices for engineering, project management and optimization",
+       "High-level, flexible framework: outlines <b>what</b> needs to be done, leaving <b>how</b> to the firm"
+      ],
+      [
+       "Evaluation method",
+       "Appraisal by a Lead Appraiser, yielding a <b>maturity level (1–5)</b>",
+       "Audit by an accredited certification body: <b>pass/fail</b>"
+      ],
+      [
+       "Certification validity",
+       "3 years; requires re-appraisal to maintain the rating",
+       "3 years; subject to mandatory annual surveillance audits"
+      ],
+      [
+       "Target industry",
+       "Software development, IT services, defense, aerospace, systems engineering",
+       "Universal: manufacturing, healthcare, services, IT, construction, etc."
+      ],
+      [
+       "Cost and complexity",
+       "High cost, resource-intensive, longer timeline for higher levels (3–5)",
+       "Moderate cost and faster to implement than high-level CMMI appraisals"
+      ]
+     ]
+    },
+    {
      "h": "Software engineering standards and SPICE",
      "pts": [
       "• Software engineering standards ensure proper development, testing and maintenance of software <b>by following specific guidelines</b>.<br>• <b>Various organizations, including international and national bodies, establish and enforce Software Quality Assurance (SQA) standards.</b><br>• Organizations are increasingly shifting from <b>local to international</b> standards.<br>• The <b>IEEE and IEEE Computer Society</b> are at the forefront of this movement; since <b>1976</b> IEEE has contributed significantly to standardization, leading to the <b>IEEE Software Engineering Standard Collection</b>, which <b>serves as a foundation for many international project process standards</b>.",
@@ -3902,6 +4171,18 @@ COURSES.qa = {
     [
      "IEEE standardization since",
      "1976 (IEEE Software Engineering Standard Collection)."
+    ],
+    [
+     "CMMI vs ISO 9001: evaluation",
+     "CMMI: appraisal giving a <b>maturity level 1–5</b>. ISO 9001: audit with a <b>pass/fail</b> result."
+    ],
+    [
+     "CMMI vs ISO 9001: validity",
+     "Both <b>3 years</b>. CMMI needs a re-appraisal; ISO 9001 has annual surveillance audits."
+    ],
+    [
+     "ISO 9001 approach",
+     "Process-based (<b>PDCA cycle</b>) with risk-based thinking."
     ]
    ],
    "qa": [
@@ -3924,6 +4205,10 @@ COURSES.qa = {
     [
      "What are the benefits of CMM?",
      "Simple and easy to analyze; familiar to executives; explains IT issues to senior executives; helps get funding for key initiatives; used by large companies and governments to benchmark themselves."
+    ],
+    [
+     "Compare CMMI and ISO 9001.",
+     "• <b>Focus</b>: process improvement and maturity in software/IT; a QMS that meets customer and regulatory needs.<br>• <b>Developer</b>: SEI, Carnegie Mellon; ISO.<br>• <b>Structure</b>: 5 maturity levels, staged or continuous; process-based PDCA cycle with risk-based thinking.<br>• <b>Scope</b>: deep, detailed practices; a flexible framework saying what, not how.<br>• <b>Evaluation</b>: appraisal → level 1–5; audit → pass/fail.<br>• <b>Validity</b>: both 3 years; re-appraisal; annual surveillance audits.<br>• <b>Industry</b>: software, defense, aerospace; universal.<br>• <b>Cost</b>: high; moderate and faster."
     ]
    ],
    "quiz": [
@@ -4735,6 +5020,623 @@ COURSES.qa = {
      "a": 1
     }
    ]
+  },
+  {
+   "n": 9,
+   "title": "Software Maintenance",
+   "notes": [
+    {
+     "h": "What is software maintenance?",
+     "pts": [
+      "<b>Software maintenance</b> is the <b>modification of a software product after delivery</b> to <b>correct faults</b>, to <b>improve performance</b> or other attributes.",
+      "It is the general process of <b>changing a system after it has been delivered</b>.",
+      "<b>Common misperception</b>: that maintenance merely involves <b>fixing defects</b>. It also covers new requirements, new environments and improvements.",
+      "It is the <b>last stage of the software life cycle</b>: Requirements analysis and specification → System design → Implementation and unit test → Integration and system test → <b>Operation and maintenance</b>.",
+      "After release, the maintenance phase keeps the software <b>up to date</b> with <b>environment changes</b> and <b>changing user requirements</b>.",
+      "Maintenance can only happen <b>efficiently</b> if the <b>earlier phases are done properly</b>."
+     ]
+    },
+    {
+     "h": "Cost distribution of the SDLC",
+     "pts": [
+      "Maintenance consumes about <b>40–70%</b> of the cost of the entire life cycle.",
+      "The slide's pie chart (Schach 2002) puts it at <b>67%</b>, about <b>two thirds</b>. All the development phases together are only <b>33%</b>."
+     ],
+     "table": [
+      [
+       "Phase",
+       "Share of life-cycle cost"
+      ],
+      [
+       "Requirements",
+       "2%"
+      ],
+      [
+       "Specifications",
+       "5%"
+      ],
+      [
+       "Design",
+       "6%"
+      ],
+      [
+       "Coding",
+       "5%"
+      ],
+      [
+       "Unit testing",
+       "7%"
+      ],
+      [
+       "Integration",
+       "8%"
+      ],
+      [
+       "<b>Maintenance</b>",
+       "<b>67%</b>"
+      ]
+     ],
+     "fig": "qa-mt-cost",
+     "figAt": {
+      "qa-mt-cost": 1
+     },
+     "figH": {
+      "qa-mt-cost": "Where the money goes: the life cycle, then inside maintenance"
+     }
+    },
+    {
+     "h": "Reasons, aims and need for maintenance",
+     "pts": [
+      "<b>3 reasons for maintaining software</b>:<br>• over time the <b>original requirements may change</b> to reflect the customer's needs<br>• <b>errors undetected during development</b> may be found during use and require correction<br>• <b>new technologies</b> are introduced, such as new hardware or a new operating system",
+      "<b>4 aims of software maintenance</b>:<br>• to <b>correct</b> errors<br>• to <b>enhance</b> the software by changing its functions<br>• to <b>update</b> the software<br>• to <b>adapt</b> the software to cope with changes in the environment",
+      "<b>Maintenance is needed to</b>:<br>• correct errors<br>• follow changes in user requirements with time<br>• follow changes in the hardware/software environment<br>• improve system efficiency<br>• optimize the code to run faster<br>• modify the components<br>• eliminate any unwanted side effects",
+      "So maintenance is needed to ensure that <b>the system continues to satisfy user requirements</b>."
+     ]
+    },
+    {
+     "h": "Four types of software maintenance",
+     "pts": [
+      "<b>1. Corrective</b> (bug fixing):<br>• taking existing code and <b>correcting a fault</b> that makes the code deviate from its <b>documented requirements</b><br>• focuses on bug fixing and on fixing reported errors; defects generally need correcting <b>immediately or in the near future</b><br>• <b>fixing a fault has a 20–50% chance of introducing another fault</b><br>• examples: login failure, broken link, calculation errors",
+      "<b>2. Adaptive</b> (porting and migration):<br>• making changes to existing software to <b>accommodate a changing environment</b><br>• the slide also says it adapts existing code to provide new features and functionality, typically as part of a new release and a larger development effort<br>• examples: <b>OS updates</b> and <b>hardware upgrades</b>",
+      "<b>3. Perfective</b> (enhancements and scalability):<br>• implementing <b>new or changed user requirements</b> that concern <b>functional enhancements</b><br>• includes all efforts to improve the <b>quality</b> of the software: reliability, efficiency, and restructuring the code to make it easier to understand<br>• examples: <b>adding new features or dark mode</b>, supporting <b>multiple languages</b>",
+      "<b>4. Preventive</b> (documentation enhancements):<br>• <b>anticipating future problems</b> and improving <b>maintainability</b> using techniques like documenting, commenting or even re-implementing some part<br>• more commonly known as <b>software re-engineering</b>: the old system starts as the specification for the new system<br>• examples: <b>performance monitoring</b>, <b>security audits</b>",
+      "<b>Exam words</b>: bug/fault/failure → <b>corrective</b>; new OS, hardware or platform → <b>adaptive</b>; new feature, speed, quality → <b>perfective</b>; future problems, latent faults, re-engineering → <b>preventive</b>."
+     ],
+     "fig": "qa-mt-types",
+     "figAt": {
+      "qa-mt-types": 4
+     },
+     "figH": {
+      "qa-mt-types": "Try it: which type of maintenance is it?"
+     }
+    },
+    {
+     "h": "Comparing and choosing the type",
+     "pts": [
+      "<b>Reactive</b> = corrective and adaptive (something already happened). <b>Proactive</b> = perfective and preventive (you act first)."
+     ],
+     "table": [
+      [
+       "Type",
+       "Nature",
+       "Primary goal",
+       "Timing",
+       "Choose it when there is"
+      ],
+      [
+       "Corrective",
+       "Reactive",
+       "Fix defects and errors",
+       "After issues occur",
+       "A critical failure"
+      ],
+      [
+       "Adaptive",
+       "Reactive",
+       "Maintain compatibility",
+       "When the environment changes",
+       "An environment change"
+      ],
+      [
+       "Perfective",
+       "Proactive",
+       "Improve features and performance",
+       "Strategic planning cycles",
+       "A growth opportunity"
+      ],
+      [
+       "Preventive",
+       "Proactive",
+       "Reduce future risks",
+       "Before issues emerge",
+       "A future risk"
+      ]
+     ]
+    },
+    {
+     "h": "Distribution of maintenance effort",
+     "pts": [
+      "<b>Half</b> of the maintenance effort is <b>perfective</b>. Fixing bugs (corrective) is only about a <b>fifth</b>, and preventive is the <b>smallest</b> share.",
+      "<b>Watch the midterm question</b> \"Which stage of SDLC typically consumes the maximum cost and effort?\" with the four types as options: by this slide the answer is <b>perfective (50%)</b>, although the online quiz's key said preventive."
+     ],
+     "table": [
+      [
+       "Type",
+       "Share of maintenance effort"
+      ],
+      [
+       "<b>Perfective</b>",
+       "<b>50%</b>"
+      ],
+      [
+       "Adaptive",
+       "25%"
+      ],
+      [
+       "Corrective",
+       "21%"
+      ],
+      [
+       "Preventive",
+       "4%"
+      ]
+     ]
+    },
+    {
+     "h": "Software as an evolutionary entity",
+     "pts": [
+      "Maintenance includes <b>error correction</b>, <b>enhancement of capabilities</b>, <b>deletion of obsolete capabilities</b> and <b>optimization</b>.",
+      "Changes <b>cannot be avoided</b>, so we should develop a mechanism for <b>evaluating, controlling and making modifications</b>.",
+      "Hence <b>any work done to change the software after its operation</b> is considered maintenance work.",
+      "The term <b>\"evolution\"</b> has been used for software since the <b>1960s</b> to signify the <b>growth dynamics</b> of software."
+     ]
+    },
+    {
+     "h": "Maintenance problems and their solutions",
+     "pts": [
+      "<b>Software maintenance problems</b>:<br>• most programs are <b>difficult and expensive</b> to maintain<br>• software changes are <b>poorly designed and implemented</b><br>• repair and enhancement often <b>inject new bugs</b> that must later be repaired<br>• changes are often <b>not documented</b><br>• changes often cause <b>new faults</b> in the system",
+      "<b>Problems during maintenance</b>:<br>• often the program was <b>written by another person</b> or group<br>• often it is <b>changed by someone who did not understand it</b> clearly<br>• program listings are <b>not structured</b><br>• <b>high staff turnover</b><br>• <b>information gap</b><br>• systems are <b>not designed for change</b>",
+      "<b>3 potential solutions</b>:<br>• <b>budget and effort reallocation</b><br>• <b>complete replacement</b> of the system<br>• <b>maintenance of the existing system</b>"
+     ]
+    },
+    {
+     "h": "The maintenance process (draw it!)",
+     "pts": [
+      "<b>Start: determine the maintenance objective</b>: correct a program error, add new capabilities, delete obsolete features, or optimization.",
+      "<b>Phase 1: Program understanding</b>: analyze the program in order to understand it. Attributes: <b>complexity, documentation, self-descriptiveness</b>.",
+      "<b>Phase 2: Generating a particular maintenance proposal</b> to accomplish the implementation of the objective. Attribute: <b>extensibility</b>.",
+      "<b>Phase 3: Ripple effect</b>: account for all the ripple effect that comes as a consequence of the program modifications. Attribute: <b>stability</b>.",
+      "<b>Phase 4: Modified program testing</b>: make sure the modified program has <b>at least the same reliability level as before</b>. Attribute: <b>testability</b>.",
+      "<b>Pass testing?</b> <b>Yes</b> → finished. <b>No</b> → go back to the top, to determining the maintenance objective.",
+      "<b>Maintainability</b>: the four phases and their quality attributes are all critical, and combine to form maintainability. <b>How easy it is to maintain a program depends on how easy it is to understand it.</b>"
+     ],
+     "fig": "qa-mt-process",
+     "figAt": {
+      "qa-mt-process": 5
+     },
+     "figH": {
+      "qa-mt-process": "The maintenance process, phase by phase"
+     }
+    },
+    {
+     "h": "Sheet 1 (solved)",
+     "pts": [
+      "<b>Q1</b> You change a system in a way that leaves its <b>functional specification unchanged</b> but affects the design and source code. This can be any type of maintenance <b>except one</b>. Which?<br><b>Answer: (c) Perfective.</b> Perfective maintenance implements <b>new or changed user requirements</b> (functional enhancements), so the functional specification itself changes. Corrective brings the code back to the existing specification; adaptive keeps the same functions working in a new environment; preventive improves maintainability without changing what the system does.",
+      "‡ The slide's adaptive definition also mentions \"new features and functionality\", so write the reason with your answer: adaptive is triggered by the <b>environment</b>, perfective by the <b>user's requirements</b>.",
+      "<b>Q2–Q5</b> (definition and reasons, draw the process, aims, cost distribution) are solved in this lecture's <b>Q&amp;A</b> tab."
+     ]
+    }
+   ],
+   "cards": [
+    [
+     "Software maintenance (definition)",
+     "Modification of a software product <b>after delivery</b> to correct faults, to improve performance or other attributes."
+    ],
+    [
+     "Share of the life-cycle cost",
+     "<b>40–70%</b>; the slide's pie chart: <b>67%</b>."
+    ],
+    [
+     "4 types of maintenance",
+     "<b>Corrective, adaptive, perfective, preventive</b>."
+    ],
+    [
+     "Corrective maintenance",
+     "Fixing faults that make the code deviate from its documented requirements (login failure, broken link)."
+    ],
+    [
+     "Adaptive maintenance",
+     "Changing software to accommodate a <b>changing environment</b> (OS updates, hardware upgrades); porting and migration."
+    ],
+    [
+     "Perfective maintenance",
+     "Implementing new or changed <b>user requirements</b> and improving quality (new features, dark mode, more languages)."
+    ],
+    [
+     "Preventive maintenance",
+     "Anticipating <b>future problems</b> and improving maintainability; also known as <b>software re-engineering</b>."
+    ],
+    [
+     "Reactive vs proactive types",
+     "<b>Reactive</b>: corrective, adaptive. <b>Proactive</b>: perfective, preventive."
+    ],
+    [
+     "Distribution of maintenance effort",
+     "Perfective <b>50%</b>, adaptive <b>25%</b>, corrective <b>21%</b>, preventive <b>4%</b>."
+    ],
+    [
+     "Chance that a fix introduces another fault",
+     "<b>20–50%</b>."
+    ],
+    [
+     "4 phases of the maintenance process",
+     "(1) program understanding<br>(2) generating a maintenance proposal<br>(3) ripple effect<br>(4) modified program testing"
+    ],
+    [
+     "Attribute of each maintenance phase",
+     "Understanding: complexity, documentation, self-descriptiveness. Proposal: <b>extensibility</b>. Ripple effect: <b>stability</b>. Testing: <b>testability</b>."
+    ],
+    [
+     "3 solutions to maintenance problems",
+     "Budget and effort reallocation; complete replacement of the system; maintenance of the existing system."
+    ],
+    [
+     "Maintainability depends on",
+     "How easy the program is to <b>understand</b>."
+    ],
+    [
+     "\"Evolution\" of software",
+     "Used since the <b>1960s</b> to signify the growth dynamics of software."
+    ]
+   ],
+   "qa": [
+    [
+     "You change a system without changing its functional specification, but the design and source code are affected. This can be any maintenance type except one. Which, and why?",
+     "<b>(c) Perfective maintenance</b> is the exception.<br>• Perfective implements <b>new or changed user requirements</b> (functional enhancements), so the <b>functional specification itself changes</b>.<br>• <b>Corrective</b>: fixes a fault so the code matches the existing documented requirements; specification unchanged.<br>• <b>Adaptive</b>: the same functions, made to work in a changed environment (OS, hardware).<br>• <b>Preventive</b>: improves maintainability (documenting, commenting, re-implementing a part) without changing what the system does.",
+     "Sheet 1"
+    ],
+    [
+     "Define software maintenance and list the reasons for maintaining software.",
+     "<b>Software maintenance</b> is the modification of a software product <b>after delivery</b> to correct faults, to improve performance or other attributes.<br><b>Reasons</b>:<br>• over time the original <b>requirements may change</b> to reflect the customer's needs<br>• <b>errors undetected</b> during development may be found during use and require correction<br>• <b>new technologies</b> are introduced, such as new hardware or a new operating system",
+     "Sheet 1"
+    ],
+    [
+     "Draw the maintenance process and explain its phases.",
+     "<b>Drawing</b> (boxes from top to bottom, joined by arrows):<br><b>Determine maintenance objective</b> → <b>Program understanding</b> → <b>Generate particular maintenance proposal</b> → <b>Account for ripple effect</b> → <b>Testing</b> → diamond <b>Pass testing?</b> → Yes: exit; No: an arrow back to the first box.<br><b>Labels on the right</b>:<br>• objective: correct program error, add new capabilities, delete obsolete features, optimization<br>• understanding: complexity, documentation, self-descriptiveness<br>• proposal: extensibility<br>• ripple effect: stability<br>• testing: testability<br><b>Phases</b>:<br>(1) <b>Program understanding</b>: analyze the program to understand it.<br>(2) <b>Generating a particular maintenance proposal</b> to implement the objective.<br>(3) <b>Ripple effect</b>: account for the consequences of the modifications.<br>(4) <b>Modified program testing</b>: at least the same reliability level as before.<br>Together the phases and their attributes form <b>maintainability</b>.",
+     "Sheet 1"
+    ],
+    [
+     "What are the aims of software maintenance?",
+     "• To <b>correct errors</b>.<br>• To <b>enhance</b> the software by changing its functions.<br>• To <b>update</b> the software.<br>• To <b>adapt</b> the software to cope with changes in the environment.",
+     "Sheet 1"
+    ],
+    [
+     "In simple words, describe the cost distribution of the SDLC.",
+     "Most of the money is spent <b>after delivery</b>: maintenance takes about <b>40–70%</b> of the life-cycle cost, <b>67%</b> in the lecture's chart. The rest is split over development: requirements 2%, specifications 5%, design 6%, coding 5%, unit testing 7%, integration 8% (<b>33%</b> together). So <b>building</b> the system costs about one third, and <b>keeping it working and useful</b> costs about two thirds.",
+     "Sheet 1"
+    ],
+    [
+     "Compare the four types of software maintenance, with an example of each.",
+     "• <b>Corrective</b> (reactive): fix defects after issues occur; e.g. login failure, broken link.<br>• <b>Adaptive</b> (reactive): maintain compatibility when the environment changes; e.g. OS update, hardware upgrade.<br>• <b>Perfective</b> (proactive): improve features and performance, in strategic planning cycles; e.g. dark mode, multiple languages.<br>• <b>Preventive</b> (proactive): reduce future risks before issues emerge; e.g. performance monitoring, security audits; also called software re-engineering.<br>Effort: perfective 50%, adaptive 25%, corrective 21%, preventive 4%."
+    ],
+    [
+     "What problems do we meet during software maintenance, and what are the potential solutions?",
+     "<b>Problems</b>: the program was written by another person or group; it is changed by someone who did not understand it clearly; listings are not structured; high staff turnover; information gap; systems are not designed for change; changes are often undocumented and inject new bugs.<br><b>Potential solutions</b>: (1) budget and effort reallocation, (2) complete replacement of the system, (3) maintenance of the existing system."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "You make a change that leaves the functional specification of a system unchanged but affects its design and source code. It can be any type of maintenance except:",
+     "o": [
+      [
+       "Corrective maintenance",
+       "Corrective fixes a fault so the code matches the existing specification; the specification does not change."
+      ],
+      [
+       "Adaptive maintenance",
+       "Adaptive keeps the same functions working in a changed environment, so the functional specification can stay the same."
+      ],
+      [
+       "Perfective maintenance",
+       "Correct. Perfective implements new or changed user requirements (functional enhancements), so the functional specification itself changes."
+      ],
+      [
+       "Preventive maintenance",
+       "Preventive improves maintainability (documenting, commenting, re-implementing a part) without changing what the system does."
+      ]
+     ],
+     "a": 2,
+     "src": "Sheet 1"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Lean Six Sigma",
+   "notes": [
+    {
+     "h": "Six Sigma and Lean: two definitions",
+     "pts": [
+      "<b>Six Sigma</b>: a methodology that relies heavily on <b>data and statistics</b>; its main mission is <b>reducing variation</b>. Its goal is near perfection in quality by reducing defects to just <b>3.4 defects per million opportunities</b>, using the five-step framework <b>DMAIC</b>.",
+      "<b>Lean</b>: a methodology that focuses on <b>reducing waste</b>, aiming to <b>speed up processes and increase flexibility</b>. Its philosophy is maximizing the <b>value the customer receives</b> by eliminating any steps or activities that do not add real value.",
+      "Six Sigma is also a <b>statistical management system</b> that focuses on customer satisfaction, reducing waste, improving quality, and enhancing financial and time performance. The aim is <b>zero defects</b>.",
+      "<b>Lean Six Sigma</b> integrates Lean's <b>waste elimination</b> with Six Sigma's <b>defect reduction</b> for optimal performance."
+     ]
+    },
+    {
+     "h": "DMAIC: goal, key questions and tools",
+     "pts": [
+      "Link each tool to its stage: <b>VOC → Define</b>, <b>flowcharts → Measure</b>, <b>fishbone and 5 Whys → Analyze</b>, <b>brainstorming and 5S → Improve</b>, <b>SPC charts → Control</b>.",
+      "The same slide shows the <b>DMADV</b> wheel: Define, Measure, Analyze, <b>Design, Verify</b>. The first three steps are shared with DMAIC."
+     ],
+     "table": [
+      [
+       "Stage",
+       "Goal",
+       "Key questions",
+       "Main tools"
+      ],
+      [
+       "<b>Define</b>",
+       "Identify the problem and what the customer wants, and form a team to solve the problem",
+       "What is the problem? Who is the customer? What are their requirements? What are the boundaries of the process?",
+       "Project requirements; <b>Voice of the Customer (VOC)</b>"
+      ],
+      [
+       "<b>Measure</b>",
+       "Collect data on the current state to understand the real size of the problem and its impact on the process",
+       "How do we currently operate? What is the current error or waste rate? Are the data accurate?",
+       "<b>Flowcharts</b>, data collection sheets, calculating the current sigma level"
+      ],
+      [
+       "<b>Analyze</b>",
+       "Study the data to find the <b>root cause</b>, not just surface-level symptoms",
+       "Why is the problem happening? When and where does it occur? What factors cause waste or defects?",
+       "<b>Fishbone diagram (Ishikawa)</b>, <b>5 Whys</b>"
+      ],
+      [
+       "<b>Improve</b>",
+       "Create and implement solutions that eliminate the root causes",
+       "How can we solve the problem? What is the best and most cost-effective solution? How do we test it?",
+       "<b>Brainstorming</b>, <b>5S</b>, applying the Agile model"
+      ],
+      [
+       "<b>Control</b>",
+       "Ensure the sustainability of the solutions and monitor the process so old problems do not come back",
+       "How do we make sure improvements continue? Who will monitor?",
+       "<b>Statistical Process Control (SPC) charts</b>, control plan"
+      ]
+     ],
+     "fig": "qa-lean-dmaic",
+     "figAt": {
+      "qa-lean-dmaic": 0
+     },
+     "figH": {
+      "qa-lean-dmaic": "DMAIC, stage by stage: goal, question, tools"
+     }
+    },
+    {
+     "h": "Six Sigma implementation phases and Lean Six Sigma applications",
+     "pts": [
+      "<b>Implementation phases</b>:<br>(1) identifying and selecting the <b>important projects</b><br>(2) assigning <b>experienced employees</b> to improvement tasks<br>(3) preparing a <b>written document</b> for the project: reasons, objectives, scope<br>(4) <b>training</b>: measurement, analysis, process redesign, planning, problem-solving<br>(5) <b>implementing</b> the process, providing practical solutions and applying them<br>(6) <b>submission</b> of solutions",
+      "<b>Applications of Lean Six Sigma</b>:<br>• engineering and product development<br>• manufacturing and plant operations<br>• supply chain and logistics<br>• sales and marketing<br>• customer service and support operations",
+      "It fits <b>business processes that repeat and can be measured</b>. The midterm's \"not applicable\" answer was <b>selecting the best employee of the year</b>: ‡ a one-off judgement, not a process with defects or waste to measure."
+     ]
+    },
+    {
+     "h": "The Lean model",
+     "pts": [
+      "Focuses on <b>maximizing customer value</b> by eliminating waste and improving operational efficiency. Unlike Six Sigma, which targets process variation and defects, Lean emphasizes <b>streamlining workflows</b> and removing activities that do not add value.",
+      "<b>Origin</b>: the <b>Toyota Production System (TPS)</b>; the slide dates it to the <b>1980s</b>. It became widely known as a philosophy for high operational efficiency.",
+      "<b>Primary objective</b>: <b>customer satisfaction</b>, by delivering high-quality products with <b>minimal resources, reduced costs and improved speed</b>."
+     ]
+    },
+    {
+     "h": "Lean vs Six Sigma",
+     "pts": [
+      "In one line: <b>Lean makes it faster, Six Sigma makes it more accurate</b>, and Lean Six Sigma wants both."
+     ],
+     "table": [
+      [
+       "",
+       "Lean",
+       "Six Sigma"
+      ],
+      [
+       "Goal",
+       "Eliminate waste",
+       "Reduce variation and defects"
+      ],
+      [
+       "Focus",
+       "Speed and flow",
+       "Quality and accuracy"
+      ],
+      [
+       "Method",
+       "Workflow optimization",
+       "Statistical analysis"
+      ],
+      [
+       "Approach",
+       "Waste removal",
+       "DMAIC framework"
+      ],
+      [
+       "Outcome",
+       "Faster delivery",
+       "Process stability"
+      ]
+     ]
+    },
+    {
+     "h": "The eight wastes in software (TIMWOODS)",
+     "pts": [
+      "These wastes <b>reduce efficiency and increase operational costs</b>. First letters: <b>T I M W O O D S</b>.",
+      "<b>1. Transportation</b>: moving a task or code between many people (analyst → designer → programmer → tester → project manager). Each <b>hand-off</b> raises the chance of misunderstanding and losing context.",
+      "<b>2. Excess inventory</b>: a huge amount of code and <b>partially developed features</b> stuck in a branch without being merged, tested or released.",
+      "<b>3. Excess motion</b>: constantly <b>switching between tasks</b> (multitasking), or too many unnecessary meetings that break focus.",
+      "<b>4. Waiting</b>: waiting for the client's reply, for management approval, or for a long build and deployment due to <b>lack of automation</b>.",
+      "<b>5. Overproduction (extra features)</b>: building complex features the client <b>did not ask for</b> and no one will use.",
+      "<b>6. Over-processing</b>: <b>overly complex code</b> for a simple problem, or long documentation that no one will read.",
+      "<b>7. Defects (bugs)</b>: bugs that appear due to a <b>lack of automated testing</b>, so the team spends days or weeks fixing instead of building.",
+      "<b>8. Underutilized skills</b>: forcing skilled programmers into <b>routine tasks</b> like manual data entry, or ignoring their technical ideas.",
+      "<b>Easy to mix up</b>: overproduction = features nobody asked for; over-processing = too much work on something needed. Transportation = the <b>work</b> moves between people; motion = the <b>person</b> moves between tasks."
+     ],
+     "fig": "qa-lean-wastes",
+     "figAt": {
+      "qa-lean-wastes": 0
+     },
+     "figH": {
+      "qa-lean-wastes": "Try it: name that waste"
+     }
+    },
+    {
+     "h": "Two worked examples",
+     "pts": [
+      "<b>Example 1</b>: a mid-sized manufacturing company had a steady input of raw materials, but the <b>output did not match the expected levels</b>: inefficiencies caused waste, lost productivity and higher costs.",
+      "<b>Example 2</b>: a mid-sized company had about <b>15% defective items</b>, raising waste and rework costs and hurting its reputation.",
+      "‡ Worked out from the tables: waste fell by 30 points, which is (45 − 15) ÷ 45 ≈ <b>67%</b> less; the defect rate fell by (15 − 4.5) ÷ 15 = <b>70%</b>."
+     ],
+     "table": [
+      [
+       "Example",
+       "Metric",
+       "Before Lean Six Sigma",
+       "After Lean Six Sigma"
+      ],
+      [
+       "1. Reducing waste in the production line",
+       "Waste (%)",
+       "45%",
+       "15%"
+      ],
+      [
+       "",
+       "Productivity",
+       "Low",
+       "High"
+      ],
+      [
+       "",
+       "Cost savings",
+       "Minimal",
+       "Significant"
+      ],
+      [
+       "2. Improving product quality",
+       "Defect rate",
+       "15%",
+       "4.5%"
+      ],
+      [
+       "",
+       "Cost of waste and rework",
+       "High",
+       "Reduced"
+      ],
+      [
+       "",
+       "Customer satisfaction",
+       "Low",
+       "Improved"
+      ]
+     ]
+    },
+    {
+     "h": "Belts, tools and techniques",
+     "pts": [
+      "<b>Belts</b>: <b>Yellow</b> → all employees; <b>Green</b> → executive employees; <b>Black</b> → middle and senior management; <b>Master Black</b> → senior management. White is the first step of the certification figure. (Same as Lecture 8.)",
+      "<b>Tools and techniques</b>: 5S, seven wastes, value stream mapping, visual workspace, Voice of Customer (VOC), Kaizen, Kanban, regression analysis.",
+      "The tools list says <b>seven</b> wastes; the waste slides list <b>eight</b>. ‡ The classic list has seven; the eighth, underutilized skills, was added later."
+     ]
+    }
+   ],
+   "cards": [
+    [
+     "Lean (definition)",
+     "A methodology that <b>reduces waste</b> to speed up processes, increase flexibility and maximize customer value."
+    ],
+    [
+     "Lean Six Sigma",
+     "Integrates Lean's <b>waste elimination</b> with Six Sigma's <b>defect reduction</b>."
+    ],
+    [
+     "TIMWOODS",
+     "Transportation, Inventory, Motion, Waiting, Overproduction, Over-processing, Defects, Skills (underutilized)."
+    ],
+    [
+     "Where did Lean come from?",
+     "The <b>Toyota Production System (TPS)</b>; the slide says the 1980s."
+    ],
+    [
+     "Lean vs Six Sigma: goal",
+     "Lean: eliminate waste. Six Sigma: reduce variation and defects."
+    ],
+    [
+     "Lean vs Six Sigma: outcome",
+     "Lean: faster delivery. Six Sigma: process stability."
+    ],
+    [
+     "Tools of Define",
+     "Project requirements and <b>Voice of the Customer (VOC)</b>."
+    ],
+    [
+     "Tools of Measure",
+     "<b>Flowcharts</b>, data collection sheets, calculating the current sigma level."
+    ],
+    [
+     "Tools of Analyze",
+     "<b>Fishbone (Ishikawa)</b> diagram and <b>5 Whys</b>."
+    ],
+    [
+     "Tools of Improve",
+     "Brainstorming, <b>5S</b>, applying the Agile model."
+    ],
+    [
+     "Tools of Control",
+     "<b>SPC charts</b> (Statistical Process Control) and a control plan."
+    ],
+    [
+     "Overproduction vs over-processing",
+     "Overproduction: features <b>nobody asked for</b>. Over-processing: <b>too much work</b> (complex code, long documents) on something needed."
+    ],
+    [
+     "Transportation vs motion (in software)",
+     "Transportation: the <b>task</b> is handed between people. Motion: the <b>programmer</b> switches between tasks or sits in needless meetings."
+    ],
+    [
+     "5 applications of Lean Six Sigma",
+     "Engineering and product development; manufacturing; supply chain and logistics; sales and marketing; customer service."
+    ],
+    [
+     "Example results after Lean Six Sigma",
+     "Waste 45% → <b>15%</b>; defect rate 15% → <b>4.5%</b>."
+    ]
+   ],
+   "qa": [
+    [
+     "Compare Lean and Six Sigma. How are they combined?",
+     "• <b>Goal</b>: Lean eliminates waste; Six Sigma reduces variation and defects.<br>• <b>Focus</b>: speed and flow; quality and accuracy.<br>• <b>Method</b>: workflow optimization; statistical analysis.<br>• <b>Approach</b>: waste removal; DMAIC framework.<br>• <b>Outcome</b>: faster delivery; process stability.<br><b>Lean Six Sigma</b> integrates waste elimination with defect reduction for optimal performance."
+    ],
+    [
+     "List the eight wastes of Lean (TIMWOODS) with a software example of each.",
+     "(1) <b>Transportation</b>: a task handed from analyst to designer to programmer to tester.<br>(2) <b>Excess inventory</b>: half-finished features stuck in a branch.<br>(3) <b>Excess motion</b>: multitasking and unnecessary meetings.<br>(4) <b>Waiting</b>: for client replies, approvals or slow builds.<br>(5) <b>Overproduction</b>: features the client did not ask for.<br>(6) <b>Over-processing</b>: overly complex code or documents no one reads.<br>(7) <b>Defects</b>: bugs due to a lack of automated testing.<br>(8) <b>Underutilized skills</b>: skilled programmers doing manual data entry."
+    ],
+    [
+     "Explain the five stages of DMAIC with the goal and main tools of each.",
+     "• <b>Define</b>: identify the problem and what the customer wants, and form a team. Tools: project requirements, Voice of the Customer.<br>• <b>Measure</b>: collect data on the current state to know the real size of the problem. Tools: flowcharts, data collection sheets, current sigma level.<br>• <b>Analyze</b>: find the root cause, not surface symptoms. Tools: fishbone diagram, 5 Whys.<br>• <b>Improve</b>: create and implement solutions that remove the root causes. Tools: brainstorming, 5S, Agile model.<br>• <b>Control</b>: keep the solutions working and monitor the process. Tools: SPC charts, control plan."
+    ],
+    [
+     "A production line turns in 45% waste before Lean Six Sigma and 15% after. What changed for the company?",
+     "Waste fell by 30 points, so about <b>67% of the waste was removed</b> ((45 − 15) ÷ 45). Productivity went from <b>low to high</b> and cost savings from <b>minimal to significant</b>. The gain came from finding the inefficiencies that kept the output below the expected level although raw materials arrived steadily."
+    ],
+    [
+     "Where is Lean Six Sigma applied? Give a case where it does not fit.",
+     "<b>Applied in</b>: engineering and product development; manufacturing and plant operations; supply chain and logistics; sales and marketing; customer service and support.<br><b>Does not fit</b>: selecting the best employee of the year (midterm 2026/27), because it is a one-off judgement and not a repeatable process whose waste or defects can be measured ‡."
+    ]
+   ],
+   "quiz": []
   }
  ],
  "exams": [

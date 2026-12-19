@@ -3,7 +3,7 @@
 // peer review / walkthrough / inspection, coding standards vs guidelines and the 3 reasons, the generic code review checklist and its
 // six error classes, the slide's "zero is true" sentence ‡); dynamic white-box (validation check, vs debugging, testing the pieces and
 // the integration strategies, data coverage, code coverage: statement, path, condition, with the lecture's own examples) and the
-// triangle exercise (solved in Lecture 4). Every coverage answer was worked by hand and checked with a small script.
+// statement coverage Exercise 1 (eval()) and the triangle exercise (solved in Lecture 4). Every coverage answer was worked by hand and checked with a small script.
 // Our own analogies and examples are marked as ours.
 (function () {
   const H = window.HF; H.chapters.qa = H.chapters.qa || {};
@@ -273,7 +273,7 @@
           <div className="hf-howto hf-in">
             <div className="row"><span>${K.ICON.pencil}</span><span>${X('<b>Do the exercises.</b> You answer right on the page, and your answers stay when you turn it.', '<b>حل التمارين.</b> بتجاوب على الصفحة نفسها، وإجاباتك بتفضل لما تقلّب.')}</span></div>
             <div className="row"><span>${K.ICON.brain}</span><span>${X('<b>Brain Power</b>: stop and think before you turn the page.', '<b>شغّل مخك</b>: وقّف فكّر قبل ما تقلّب الصفحة.')}</span></div>
-            <div className="row"><span style=${{ color: 'var(--hf-red)' }}>${K.ICON.watch}</span><span>${X("<b>Watch it!</b> boxes are exam traps from the doctors' papers and this year's midterm.", '<b>خلّي بالك!</b> دي فخاخ الامتحان، من امتحانات الدكاترة وميدترم السنة دي.')}</span></div>
+            <div className="row"><span style=${{ color: 'var(--hf-red)' }}>${K.ICON.watch}</span><span>${X("<b>Watch it!</b> boxes are exam traps from the doctors' papers and the midterm 2026/27.", '<b>خلّي بالك!</b> دي فخاخ الامتحان، من امتحانات الدكاترة وميدترم 2026/27.')}</span></div>
             <div className="row"><span className="mk">‡</span><span>${t('marks a mistake on the slides, and what was meant.', 'معناها فيه غلطة في السلايد، وبنقولك المقصود إيه.')}</span></div>
             <div className="row"><span className="hf-hand" style=${{ fontSize: '20px' }}>${t('ours', 'من عندنا')}</span><span>${t('Notes marked "ours" are our own analogies and examples, not the slides\'.', 'الملاحظات اللي عليها "من عندنا" دي تشبيهات وأمثلة مننا، مش من السلايدز.')}</span></div>
           </div>
@@ -317,7 +317,7 @@
         page(html`
           <${H2}>${t('Two ways to look inside', 'طريقتين تبص بيهم جوّه')}</${H2}>
           <${P} small=${true}>${X('The unit splits white-box testing in two. <b>Static</b>: people examine the design and code. <b>Dynamic</b>: you run test cases, knowing the code.',
-            'الـ unit بتقسم الـ white-box testing نصّين. الـ <b>Static</b>: ناس بتفحص الـ design والـ code. الـ <b>Dynamic</b>: بتشغّل test cases وإنت عارف الـ code.')}</${P}>
+            'الـ unit بتقسمه نصّين. الـ <b>Static</b>: ناس بتفحص الـ design والـ code. الـ <b>Dynamic</b>: بتشغّل test cases وإنت عارف الـ code.')}</${P}>
           <${Map} />
           <${Hand} arrow="up">${t('the rest of the chapter walks down both columns', 'باقي الفصل هيمشي في العمودين دول بالترتيب')}</${Hand}>
           <${Grow} />
@@ -704,17 +704,47 @@
           <${Talk} who="bug" flip=${true}>${t('I liked the black box better.', 'أنا كنت مرتاح أكتر في الـ black box.')}</${Talk}>
         `),
 
-        // 31 · triangle problem
+        // 31 · Exercise 1: statement coverage of eval()
+        page(html`
+          <${H2}>${t('Exercise 1: cover eval()', 'الـ Exercise 1: غطّي \u2066eval()\u2069')}</${H2}>
+          <${P} small=${true}>${X('Write the <b>statement coverage</b> test cases for this program:', 'اكتب الـ <b>statement coverage</b> test cases للبرنامج ده:')}</${P}>
+          <${Code} lines=${['void eval(int X, int Y, int A) {', '  if (X>1) and (Y=0) then A = A/X;', '  if (X=2) or (A>1) then A = A+1;', '}']} />
+          <${P} small=${true}>${X('Work <b>backwards</b> from the two assignments:', 'امشي <b>بالعكس</b> من السطرين اللي بيغيّروا الـ A:')}</${P}>
+          <${UL} items=${A ? [
+            'عشان توصل لـ <code>A = A/X</code> لازم الـ <bdi dir="ltr">X &gt; 1</bdi> <b>و</b> الـ <bdi dir="ltr">Y = 0</bdi>.',
+            'ولو اخترت <bdi dir="ltr"><b>X = 2</b></bdi>، الـ IF التانية بتتحقق لوحدها.',
+            'والـ A ممكن تبقى <b>أي قيمة</b>.'
+          ] : [
+            'To reach <code>A = A/X</code> you need X &gt; 1 <b>and</b> Y = 0.',
+            'Choose <b>X = 2</b> and the second IF is satisfied by itself.',
+            'A can be <b>any value</b>.'
+          ]} />
+          <${Grow} />
+          <${Box} kind="exam" title=${t('Final 2025/26 and midterm 2026/27', 'جه في final 2025/26 وميدترم 2026/27')}><p className="hf-p small">${X('<b>One</b> test case is enough: <b>X = 2, Y = 0, A = 4</b>. First A = 4/2 = 2, then A = 2 + 1 = 3.',
+            '<b>test case واحد</b> كفاية:<span class="ltr"><b>X = 2, Y = 0, A = 4</b><br>A = 4/2 = 2, then A = 2 + 1 = 3</span>')}</p></${Box}>
+        `, { sec: t('Exercise 1: eval()', 'الـ Exercise 1: \u2066eval()\u2069') }),
+
+        // 32 · one test for both lines?
+        page(html`
+          <${Box} kind="pencil" title=${t('One test for both lines?', 'كفاية test واحد؟')}><p className="hf-p small">${X('Does this single test run <b>both</b> assignments of eval()? Tap <b>Y</b> or <b>N</b>. (Our values.)', 'الـ test ده لوحده بينفذ <b>السطرين</b> بتوع <bdi dir="ltr">eval()</bdi>؟ دوس <b>Y</b> أو <b>N</b>. (القيم من عندنا.)')}</p></${Box}>
+          <${Sort} id="eval" bins=${[['Y', t('both run', 'الاتنين بيتنفذوا')], ['N', t('not both', 'مش الاتنين')]]} items=${[
+            ['<code>X=2, Y=0, A=0</code>', 0], ['<code>X=2, Y=1, A=4</code>', 1], ['<code>X=4, Y=0, A=12</code>', 0], ['<code>X=4, Y=0, A=4</code>', 1], ['<code>X=1, Y=0, A=5</code>', 1]
+          ]} />
+          <${Grow} />
+          <${Talk} who="lens" flip=${true}>${X('X = 4 needs help from A: 12/4 = 3 is &gt; 1, but 4/4 = 1 is not. With <b>X = 2</b> you never have to check A.', 'الـ <bdi dir="ltr">X = 4</bdi> محتاجة مساعدة من الـ A: الـ <bdi dir="ltr">12/4 = 3</bdi> أكبر من 1، بس <bdi dir="ltr">4/4 = 1</bdi> لأ. مع <bdi dir="ltr"><b>X = 2</b></bdi> مش محتاج تبص على الـ A.')}</${Talk}>
+        `),
+
+        // 33 · triangle problem
         page(html`
           <${H2}>${t('Coming up: the triangle problem', 'الجاي: الـ triangle problem')}</${H2}>
           <${P} small=${true}>${X('The lecture ends with an exercise: apply black box and white box to the triangle problem, showing <b>function testing</b>, <b>statement</b>, <b>branch or condition</b> and <b>path</b> coverage.',
-            'المحاضرة بتخلص بتمرين: طبّق الـ black box والـ white box على الـ triangle problem، ووضّح الـ <b>function testing</b> والـ <b>statement</b> والـ <b>branch or condition</b> والـ <b>path</b> coverage.')}</${P}>
+            'آخر تمرين: طبّق الـ black box والـ white box على الـ triangle problem، ووضّح الـ <b>function testing</b> والـ <b>statement</b> والـ <b>branch or condition</b> والـ <b>path</b> coverage.')}</${P}>
           <${Code} lines=${['read a,b,c;', 'type = "scalene";', 'if (a == b or a == c or b == c)', '  type = "isosceles";', 'if (a == b and a == c)', '  type = "equilateral";', 'if (a >= b+c or b >= a+c', '    or c >= a+b)', '  type = "not a triangle";', 'if (a <= 0 or b <= 0 or c <= 0)', '  type = "bad inputs";', 'print type']} />
           <${Grow} />
           <${Box} kind="relax"><p className="hf-p small">${X('You don\'t have to solve it now: it is solved in <b>Lecture 4</b>. For a head start, count the IFs and spot which ones use AND and which use OR.', 'مش لازم تحلّه دلوقتي: اتحل في <b>Lecture 4</b>. ولو عايز تسبق، عدّ الـ IFs وشوف مين فيهم AND ومين OR.')}</p></${Box}>
         `, { sec: t('Triangle problem', 'الـ Triangle problem') }),
 
-        // 32–34 · exam corner
+        // 34–36 · exam corner
         page(html`
           <${Box} kind="exam" title=${t('Exam corner', 'ركن الامتحان')}><p className="hf-p small">${t("Real questions from the exam papers (the 2025/26 final, the summary MCQs and the 2026/27 midterm). Tap an answer to see why.", 'أسئلة حقيقية من الامتحانات (امتحان 2025/26 والـ summary MCQs وميدترم 2026/27). دوس على إجابة عشان تعرف ليه.')}</p></${Box}>
           ${mq('m1', /inspections come under/i)}
@@ -731,7 +761,7 @@
           ${mq('m5', /^if \(X&gt;1\) and \(Y=0\) then A=A\/X; if/)}
         `),
 
-        // 35 · the last exam question
+        // 37 · the last exam question
         page(html`
           ${mq('m6', /^The umbrella approach is a type of/)}
           <${Grow} />
@@ -739,7 +769,7 @@
           <${Talk} who="bug" flip=${true}>${t("I'll be hiding in Lecture 4's triangle.", 'أنا هستخبى في مثلث Lecture 4.')}</${Talk}>
         `),
 
-        // 36 · bullet points
+        // 38 · bullet points
         page(html`
           <${Bullets} items=${A ? [
             'الـ <b>White-box</b> (أو glass أو structural أو clear box) بيختبر الـ paths والـ logic والـ loops والـ data structures.',
@@ -749,7 +779,7 @@
             'الـ <b>Checklist</b> فيها ست أنواع errors، منهم الـ computation زي long مع short.',
             'الـ <b>Dynamic</b> بيلاقي الـ bugs، والـ debugging بيصلّحها.',
             'الـ <b>Integration</b> فيه الـ bottom-up والـ top-down والـ umbrella.',
-            'الـ <b>Code coverage</b> هي الـ statement والـ path والـ condition، وفي مثال الـ Date AND Time العدد <bdi dir="ltr">1 / 2 / 4</bdi>.'
+            'الـ <b>Code coverage</b> هي الـ statement والـ path والـ condition، وفي مثال الـ Date AND Time العدد <bdi dir="ltr">1 / 2 / 4</bdi>. والـ <bdi dir="ltr">eval()</bdi> محتاج <bdi dir="ltr">X=2, Y=0, A=4</bdi>.'
           ] : [
             '<b>White-box</b> (glass, structural, open, clear box) tests paths, logic (true and false), loops at their boundaries and internal data structures.',
             '<b>Static</b>: formal review, coding standards and guidelines, code review checklist.',
@@ -757,12 +787,12 @@
             '<b>Standards</b> are mandatory; guidelines are not really mandatory. Reasons: reliability, readability/maintainability, portability.',
             '<b>Checklist</b>: data reference, data declaration, computation, comparison, control flow, input/output.',
             '<b>Dynamic</b>: a validation check that finds bugs; debugging fixes them.',
-            '<b>Integration</b>: bottom-up, top-down, umbrella. Data coverage: data flow, sub-boundaries, error forcing.',
-            '<b>Code coverage</b>: statement, path (branch), condition: 1 / 2 / 4 tests for Date AND Time.'
+            '<b>Integration</b>: bottom-up, top-down, umbrella. Data: data flow, sub-boundaries, error forcing.',
+            '<b>Code coverage</b>: statement, path (branch), condition: 1 / 2 / 4 for Date AND Time. eval(): X=2, Y=0, A=4.'
           ]} />
         `, { sec: t('Bullet points', 'الخلاصة') }),
 
-        // 37 · the end
+        // 39 · the end
         page(html`
           <div className="hf-end">
             <${H1}>${t('You made it through Chapter 3!', 'خلّصت الفصل التالت!')}</${H1}>

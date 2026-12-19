@@ -223,6 +223,75 @@ AR.qa = {
      "عيب الـ V-model هو الـ requirements الناقصة.",
      "صح. دول بالظبط العيبين بتوع الـ RAD.",
      "الـ Agile بيتعامل مع مشاريع معقدة الـ requirements بتاعتها بتتغير؛ عيوبه إنه محتاج customer involvement مستمر، و teams كبيرة، و scope creep."
+    ],
+    [
+     "صح. ده الهدف رقم 4 في قايمة أهداف الـ software testing في الكتاب <bdi dir=\"ltr\">(Book 1.1)</bdi>.",
+     "اختيار False معناه إننا بنشيل هدف من الستة المكتوبين، وكشف نقط الضعف جزء أساسي من شغل الـ testing."
+    ],
+    [
+     "صح. مقدمة الـ unit ناقلة التعريف ده عن Myers، مؤلف كتاب <bdi dir=\"ltr\">\"The Art of Software Testing\"</bdi> <bdi dir=\"ltr\">(Book Unit 1, Introduction)</bdi>.",
+     "اختيار False معناه إن الجملة لحد تاني؛ لكن جملة Millers عن تأكيد الـ quality، وجملة Hetzel عن تخطيط وتصميم وتنفيذ الـ tests."
+    ],
+    [
+     "صح. ده نتيجة الـ unrealistic development timeframe: مع المواعيد الضيقة بيحصل تنازلات في الـ requirements أو الـ design عشان التسليم <bdi dir=\"ltr\">(Book 1.2.1)</bdi>.",
+     "اختيار False بيتجاهل السبب رقم 3 من أسباب حدوث الـ bugs، والكتاب قايل الكلام ده بالنص تقريبًا."
+    ],
+    [
+     "اختيار True مش واخد باله من الكلمة المتبدلة: الأداة الـ faulty هي اللي بتطلع code غلط، مش الـ efficient.",
+     "صح. الكتاب بيقول إن الأدوات الـ <b>faulty</b> (اللي فيها عيوب) هي اللي بتطلع code غلط، مش الـ efficient <bdi dir=\"ltr\">(Book 1.2.1)</bdi>."
+    ],
+    [
+     "اختيار True بيخلط بين مرحلتين ورا بعض: متطلبات الـ hardware والـ software بتتحدد الأول في الـ System Engineering قبل الـ Analysis.",
+     "صح. في الـ Waterfall model دي مرحلة الـ <b>System Engineering</b>. أما الـ Analysis فبتعمل feasibility studies وبتحدد متطلبات الـ performance والـ interfacing <bdi dir=\"ltr\">(Book 1.3.1)</bdi>."
+    ],
+    [
+     "دي صفات development models زي الـ Waterfall والـ RAD، مش صفة عملية الـ testing.",
+     "دول طريقتين لتنفيذ الـ tests، مش طبيعة العملية اللي في التعريف.",
+     "صح. المقدمة بتقول إن الـ testing عملية incremental و iterative لاكتشاف أي mismatch أو defect أو error <bdi dir=\"ltr\">(Book Unit 1, Introduction)</bdi>.",
+     "دول بيفكرونا بفترتين في تاريخ الـ testing: destruction oriented و prevention oriented، مش بالتعريف."
+    ],
+    [
+     "صح. الكتاب ذاكر الحالة دي بالنص تحت الـ Communication Failure <bdi dir=\"ltr\">(Book 1.2.1)</bdi>.",
+     "نقص الـ skilled testing بيخلي الـ bugs تعدي من غير ما حد ياخد باله، وده سبب تاني في القايمة.",
+     "ضيق الوقت تبع سبب الـ Unrealistic Development Timeframe، يعني المواعيد الضيقة.",
+     "الـ brainstorming مذكور تحت الـ Poor Design Logic، كحاجة لازمة في تصميم الـ software المعقد."
+    ],
+    [
+     "الـ type (زي math أو logical أو resource) بيتحدد بسبب الـ bug، مش بالمرحلة اللي اتكشف فيها.",
+     "تعريف الـ bug ثابت وليه خمس conditions، ومش بيتغير مع المرحلة.",
+     "الـ reason (زي human factor أو poor design) بيفسر الـ bug حصل ليه، مش إصلاحه بيختلف إزاي حسب المرحلة.",
+     "صح. كل ما الـ bug يتكشف متأخر تكلفته تزيد: حوالي 1 rupee في الـ requirements، ومن 10 لـ 100 في الـ coding والـ testing، وآلاف عند العميل <bdi dir=\"ltr\">(Book 1.2.2)</bdi>."
+    ],
+    [
+     "الـ test code بيتكتب الأول قبل الـ code الفعلي، فمش هو اللي بيستنى.",
+     "صح. الـ functional code الفعلي مش بيتكتب غير لما متطلبات الـ test case تتحقق <bdi dir=\"ltr\">(Book 1.3.5)</bdi>.",
+     "الـ specification مش خطوة من الخمس خطوات بتوع الـ test-driven development، ومش code مستني test.",
+     "الـ refactoring آخر خطوة، بعد ما الـ functional code يكون اتكتب وعدى من الـ tests."
+    ],
+    [
+     "صح. في الفترة دي كان الهدف التأكد إن الـ software بيحقق الـ specifications بتاعته <bdi dir=\"ltr\">(Book 1.1.1)</bdi>.",
+     "دي فترة الـ Destruction Oriented: الـ test cases كانت بتتصمم بنية إيجاد الـ errors (Myers).",
+     "دي فترة الـ Evaluation Oriented: الـ testing اتدمج مع الـ analysis والـ design والـ implementation.",
+     "دي فترة الـ Prevention Oriented: الهدف بقى منع الـ errors."
+    ],
+    [
+     "ده بيعمل bugs بسبب معلومات ناقصة أو غلط بين الناس والمراحل، مش بسبب الـ syntax.",
+     "صح. الـ Human Factor: الـ developer بني آدم، فممكن يغلط في الـ logic أو الـ syntax أو في ربط الملفات <bdi dir=\"ltr\">(Book 1.2.1)</bdi>.",
+     "ده بيخلي الـ bugs الموجودة تعدي، لكن مش هو اللي بيكتب الـ logic الغلط.",
+     "المواعيد الضيقة بتؤدي لتنازلات في الـ requirements والـ design ولـ testing مش كافي."
+    ],
+    [
+     "دي مهمة مكتوبة من مهام الـ testing: فهم الـ requirements وتجهيز خطط الـ verification والـ validation <bdi dir=\"ltr\">(Book 2.2.1)</bdi>.",
+     "دي مهمة testing مكتوبة: تجهيز الـ test data وتنفيذ الـ test cases <bdi dir=\"ltr\">(Book 2.2.1)</bdi>.",
+     "دي مهمة testing مكتوبة: عمل الـ test plans والـ test scenarios والـ test cases <bdi dir=\"ltr\">(Book 2.2.1)</bdi>.",
+     "دي مهمة مكتوبة لوحدها في قايمة مهام الـ testing <bdi dir=\"ltr\">(Book 2.2.1)</bdi>.",
+     "صح. الـ fixing شغل development (debugging) مش مهمة testing؛ الـ tester بيلاقي الـ defects ويبلغ عنها ويتابعها لحد ما تتقفل <bdi dir=\"ltr\">(Book 2.2.1)</bdi>."
+    ],
+    [
+     "الـ agile testing بيختبر المنتج من وجهة نظر العميل في مرحلة بدري، أول ما الـ code يبقى متاح.",
+     "الـ unit testing بيختبر أصغر جزء قابل للاختبار قبل أي integration.",
+     "صح. الـ system testing هو اختبار الـ system بعد ما الـ units تتجمع، عشان نتأكد إن الـ specifications متحققة <bdi dir=\"ltr\">(Book Table 2.1)</bdi>.",
+     "الـ acceptance testing بيعمله العميل عشان يتأكد إن المنتج محقق متطلبات الـ business."
     ]
    ],
    "extra": [
@@ -516,6 +585,15 @@ AR.qa = {
      }
     },
     {
+     "h": "الـ Exercise 1: الـ boundary tests لحقل تاريخ",
+     "pts": [
+      "<b>السؤال</b>: حقل تاريخ شكله <bdi dir=\"ltr\"><b>MM/DD/YYYY</b></bdi>. حدد الـ boundary tests اللي هتعملها.",
+      "الـ <b>valid days</b> بتعتمد على الشهر، فعندنا <b>4 equivalence classes</b>: شهور <b>28</b> يوم، و<b>29</b> يوم (فبراير في سنة كبيسة)، و<b>30</b> يوم، و<b>31</b> يوم.<br>والـ <b>valid months</b>: من 1 لـ 12. والـ <b>years</b>: من 0 لـ 9999 أو أي range منطقي.",
+      "<b>تقرا الجدول إزاي</b>: اختار شهر من الـ class، وبعدين ركّب يوم من العمود التاني مع سنة من التالت. والأيام هي اللي على الحد واللي برّه بواحد: 0 و1 من تحت، وآخر يوم واللي بعده من فوق.",
+      "الميدترم <bdi dir=\"ltr\">2026/27</bdi> سأل النسخة القصيرة: الـ boundary tests لحقل الـ <b>Day</b> لوحده، والاختيارات كانت 28 و29 و <bdi dir=\"ltr\">\"30, 31\"</bdi>. الإجابة <b>All answers</b>، لأن آخر يوم بيتغير حسب الشهر. ‡ وللشهر نفسه اختبر <bdi dir=\"ltr\">0, 1, 12, 13</bdi>."
+     ]
+    },
+    {
      "h": "الـ State testing",
      "pts": [
       "الـ <b>Software state</b>: الحالة أو الـ mode اللي الـ software فيه دلوقتي (زي الـ pencil state مقابل الـ airbrush state في Paint). الـ <b>State testing</b> بيتأكد من الـ logic بتاع البرنامج من خلال الـ states بتاعته والـ <b>transitions</b> بينهم.",
@@ -562,14 +640,16 @@ AR.qa = {
     "0 و 256 حرف.",
     "الـ 6 test cases هي:<span class=\"ltr\">00000, 09999, 10000, 50000, 99999, 100000</span>",
     "الحالة أو الـ mode اللي الـ software فيه دلوقتي.",
-    "كل state مميزة، والـ input اللي بينقل بين الـ states، والـ <bdi dir=\"ltr\">conditions/output</bdi> عند الدخول أو الخروج."
+    "كل state مميزة، والـ input اللي بينقل بين الـ states، والـ <bdi dir=\"ltr\">conditions/output</bdi> عند الدخول أو الخروج.",
+    "الأيام اللي نختبرها لكل class:<span class=\"ltr\">28: 0, 1, 28, 29<br>29: 0, 1, 29, 30<br>30: 0, 1, 30, 31<br>31: 0, 1, 31, 32</span>"
    ],
    "qa": [
     "الـ Test-to-pass بيتأكد إن الـ software شغال بالحد الأدنى باستخدام input عادي و boundaries و default data. الـ Test-to-fail بيحاول يكسره باستخدام حالات مش طبيعية. دايمًا ابدأ بالـ test-to-pass. اختبار الـ error message (save من غير disk) مطلوب في الـ spec (test-to-pass) بس بيجبره يطلع error (test-to-fail)، فغالبًا هو الاتنين.",
     "الـ Partitions: أقل من 10,000 (invalid)، من 10,000 لـ 99,999 (valid)، أكتر من 99,999 (invalid).<br>الـ Test cases:<br>• الـ 00000 (invalid special value)<br>• الـ 09999 (invalid left boundary)<br>• الـ 10000 (valid left boundary)<br>• الـ 50000 (valid mid)<br>• الـ 99999 (valid right boundary)<br>• الـ 100000 (invalid right boundary).",
     "زور كل state مرة على الأقل؛ اختبر الـ transitions الأكتر شيوعًا؛ اختبر الـ paths الأقل شيوعًا؛ اختبر كل الـ error states والرجوع منها؛ اختبر state transitions عشوائية.",
     "المميزات: مش محتاج تفهم الـ code، الـ test cases بتتعمل بسرعة، بيكشف الغموض في الـ specs، ومناسب للـ testing بتاع الـ GUI ومن وجهة نظر الـ user. العيوب: مش هتقدر تختبر كل الـ inputs، صعب لو الـ requirements مش واضحة، والـ bugs في الأجزاء المعقدة ممكن ماتتكشفش.",
-    "أيوه. الـ inputs اللي في class واحدة بتتعالج بنفس الطريقة، فـ test واحد لكل class بيكشف نفس الـ bugs اللي هيكشفها testing كل القيم. وده بيقلل عدد الـ cases جدًا وبيوفر وقت مع الحفاظ على coverage كويسة."
+    "أيوه. الـ inputs اللي في class واحدة بتتعالج بنفس الطريقة، فـ test واحد لكل class بيكشف نفس الـ bugs اللي هيكشفها testing كل القيم. وده بيقلل عدد الـ cases جدًا وبيوفر وقت مع الحفاظ على coverage كويسة.",
+    "آخر يوم valid بيعتمد على الشهر، فعندنا <b>4 classes</b>:<span class=\"ltr\">28-day month: 0, 1, 28, 29<br>29-day month (leap): 0, 1, 29, 30<br>30-day month: 0, 1, 30, 31<br>31-day month: 0, 1, 31, 32</span>وكل واحد بيتركّب مع السنين <bdi dir=\"ltr\">0, 2000, 9999, 10000</bdi> وسنة كبيسة. والشهور الـ valid من 1 لـ 12، فاختبر كمان 0 و13."
    ],
    "quiz": [
     [
@@ -643,6 +723,158 @@ AR.qa = {
      "صح. بيختبر من غير تشغيل وهدفه documentation كاملة وواضحة.",
      "فحص الـ internal data structures محتاج معرفة بالـ code، وده white-box testing؛ الـ static black-box testing بيراجع الـ specification.",
      "الـ Server load بيتشيّك بتشغيل الـ system تحت stress (dynamic performance testing)، مش بمراجعة الـ specification."
+    ],
+    [
+     "صح. مع «> 9000» الـ valid class بيبدأ من 9001، فالـ 9000 هي الـ invalid boundary: القيمة اللي برا الـ range على طول ولازم تترفض. ونفس مثال المحاضرة 2: لـ «≥ 10,000» الـ 09999 هي الـ invalid left boundary والـ 10000 هي الـ valid left boundary <bdi dir=\"ltr\">(L2)</bdi>.",
+     "الـ 9999 أكبر من 9000، يعني valid input من الـ class المقبول <bdi dir=\"ltr\">(L2)</bdi>.",
+     "الـ 10000 أكبر من 9000، يعني valid input <bdi dir=\"ltr\">(L2)</bdi>.",
+     "الـ 9999 والـ 10000 valid، فمش كل الاختيارات invalid."
+    ],
+    [
+     "بالعكس: الـ static testing بيفحص ويراجع software مش شغال <bdi dir=\"ltr\">(L2)</bdi>.",
+     "مش مصطلح في المحاضرة؛ المحاضرة 2 بتقسم الاختبار لـ static (مش شغال) وdynamic (شغال).",
+     "صح. المحاضرة 2: «الـ static testing = اختبار حاجة مش شغالة (بتفحصها وتراجعها). الـ dynamic testing = تشغيل البرنامج واستخدامه».",
+     "مش مصطلح في المحاضرة؛ الـ Analysis مجرد phase في Waterfall/Spiral في المحاضرة 1، مش نوع اختبار."
+    ],
+    [
+     "الـ Design نشاط تطوير بيحدد الهيكل؛ مش بيتأكد من المنتج.",
+     "الـ Requirements هي اللي بنقارن بيها، مش عملية التأكد نفسها.",
+     "صح. المحاضرة 2: الـ validation = «إحنا بنبني المنتج الصح؟»، يعني بتتأكد قصاد احتياج العميل (زي الـ user acceptance testing)؛ والـ verification = «إحنا بنبني المنتج صح؟»، يعني بتتأكد قصاد الـ specification. وفاينل 2025/26 جاب نفس السؤال وإجابته Validation.",
+     "الـ verification بيتأكد قصاد الـ specification؛ إنما قصاد متطلبات العميل يبقى validation <bdi dir=\"ltr\">(L2)</bdi>."
+    ],
+    [
+     "الـ validation بيتأكد قصاد متطلبات العميل؛ قصاد الـ specification يبقى verification <bdi dir=\"ltr\">(L2)</bdi>.",
+     "الـ Design نشاط تطوير؛ مش بيتأكد من حاجة قصاد الـ spec.",
+     "الـ Requirements هي اللي بنقارن بيها، مش عملية التأكد.",
+     "صح. المحاضرة 2: الـ verification = «إحنا بنبني المنتج صح؟»، يعني بتتأكد قصاد الـ specification (code reviews وdesign checks). وفي الـ V-model الجنب الشمال النازل (من الـ requirements spec للكود) هو الـ verification <bdi dir=\"ltr\">(L1, L2)</bdi>."
+    ],
+    [
+     "صح. جدول مصطلحات الاختبار في المحاضرة 2: «Test Plan: مستند فيه أهداف الاختبار ونطاقه» (مثال: بيوصف نطاق اختبار الـ login). و«Test plane» هي طريقة كتابة الكويز لـ test plan.",
+     "الـ random test طريقة لاختيار المدخلات، مش مستند.",
+     "الـ dynamic testing نوع اختبار (تشغيل البرنامج)، مش مستند <bdi dir=\"ltr\">(L2)</bdi>.",
+     "الـ test case اختبار واحد: input وconditions وexpected output؛ والـ test plan هو اللي بيحدد الأهداف والنطاق لكلهم."
+    ],
+    [
+     "boundaries الشهور اللي 30 و31 يوم، بس ناقص 28 و29 بتوع فبراير.",
+     "صح. الـ boundary value analysis بيختبر أطراف كل range صحيح <bdi dir=\"ltr\">(L2)</bdi>. وآخر يوم صحيح بيعتمد على الشهر والسنة: 28 (فبراير)، 29 (فبراير في سنة كبيسة)، 30 (أبريل ويونيو وسبتمبر ونوفمبر)، 31 (باقي الشهور). وكلهم boundaries لازم تتختبر.",
+     "boundary فبراير في السنة العادية بس.",
+     "boundary فبراير في السنة الكبيسة بس."
+    ],
+    [
+     "بالعكس: الـ dynamic testing بيشغّل البرنامج ويستخدمه <bdi dir=\"ltr\">(L2)</bdi>.",
+     "صح. المحاضرة 2: «الـ static testing = اختبار حاجة مش شغالة (بتفحصها وتراجعها)».",
+     "الـ integration testing بيشغّل الـ modules مع بعض، يعني dynamic <bdi dir=\"ltr\">(L3)</bdi>.",
+     "الـ system testing بيشغّل النظام كله، يعني dynamic <bdi dir=\"ltr\">(L1)</bdi>."
+    ],
+    [
+     "صح. ده وصف الكتاب للـ test strategy بالنص تقريبًا <bdi dir=\"ltr\">(Book 2.1)</bdi>.",
+     "اختيار False كان يمشي لو الوصف ده للـ test case، اللي هو أصغر وحدة في الـ testing؛ لكن الـ strategy هي النظرة العامة من فوق."
+    ],
+    [
+     "اختيار True بينقل عيب من الـ manual testing للـ automation، مع إن الـ automation بيقلل وقت الـ tests المتكررة.",
+     "صح. الكتاب كاتب ده كأول عيب في الـ <b>manual</b> testing، مش الـ automation <bdi dir=\"ltr\">(Book 2.1.3)</bdi>."
+    ],
+    [
+     "صح. دي أول ميزة للـ white box testing في الكتاب <bdi dir=\"ltr\">(Book 3.1.2)</bdi>.",
+     "اختيار False ينفع مع الـ black box testing، لأن الـ tester فيه مش عارف الـ code الداخلي وبيعتمد على الـ specifications."
+    ],
+    [
+     "اختيار True بيعكس الترتيب: مفيش فايدة نضغط على الـ software لأقصى حد قبل ما وظايفه العادية تشتغل.",
+     "صح. الـ tester بيبدأ بالـ <b>test-to-pass</b>، ولما الـ software يعديه بييجي الـ test-to-fail <bdi dir=\"ltr\">(Book 3.2.1)</bdi>."
+    ],
+    [
+     "اختيار True بيخلط بين تغيير الـ input وتغيير الـ code؛ الـ mutation بيغير الـ code مش الـ data.",
+     "صح. ده الـ <b>bad data</b> testing. أما الـ mutation testing فبيعمل تعديلات بسيطة في الـ source code <bdi dir=\"ltr\">(Book 3.2.3, 3.2.5)</bdi>."
+    ],
+    [
+     "مراجعة الـ source code هي الـ structural testing (white box)، والجملة نفسها مستبعداها.",
+     "صح. في الـ functional testing الـ tester بيراجع الـ behavior بس ومش بيبص على الـ code الفعلي <bdi dir=\"ltr\">(Book 2.1.1)</bdi>.",
+     "الـ syntax بيتراجع في الـ static testing على الـ code، زي الـ syntax check.",
+     "الـ structure بتاع الـ code هو هدف الـ structural testing، النوع العكسي."
+    ],
+    [
+     "استخدام الـ executable form هو الـ dynamic testing، لأن البرنامج بيتشغل.",
+     "المقارنة بالـ expected output محتاجة تشغيل البرنامج، فهي تبع الـ dynamic testing.",
+     "الـ testing tool بتشغل الـ tests في الـ automated testing؛ الـ static ممكن يستعين بأدوات، بس اللي بيتفحص هو الـ code.",
+     "صح. في الـ static testing الـ developer بيراجع الـ code سطر سطر من غير ما يشغل البرنامج <bdi dir=\"ltr\">(Book 2.1.2)</bdi>."
+    ],
+    [
+     "صح. الـ white box testing اسمه كمان glass box testing، واسمه برضه structural testing <bdi dir=\"ltr\">(Book 3.1.2)</bdi>.",
+     "الـ black box testing اسمه functional أو behavioral testing، والداخل فيه مخفي.",
+     "الـ manual testing معناه إن ناس بتنفذ الـ tests من غير أدوات، ومالوش علاقة برؤية الـ code.",
+     "الـ dynamic testing معناه تشغيل البرنامج، وممكن يكون black box أو white box."
+    ],
+    [
+     "كتابة الـ source code شغل الـ developer، مش جزء من الـ testing.",
+     "الـ axioms حقايق بديهية عن الـ testing؛ بنسلم بيها ومش بنطورها.",
+     "صح. الكتاب بيقول إن تطوير test cases كويسة ضروري جدًا، لأن إيجاد الـ bugs معتمد عليها <bdi dir=\"ltr\">(Book 3.1.1)</bdi>.",
+     "الأدوات غالبًا بتتشترى من vendor، وبرضه محتاجة test cases عشان تشتغل."
+    ],
+    [
+     "صح. الـ test cases اللي بتراجع تركيب الـ code الفعلي اسمها structural testing أو white box <bdi dir=\"ltr\">(Book 2.1.1)</bdi>.",
+     "الـ functional testing بيراجع الـ behavior بس: الـ outputs لـ inputs معينة، من غير ما يبص على الـ code.",
+     "الـ static testing بيحلل البرنامج من غير تشغيل، فمش بيختبر الـ code بيشتغل إزاي وهو شغال.",
+     "الـ black box testing اسم تاني للـ functional testing، والـ code مخفي عن الـ tester."
+    ],
+    [
+     "الـ static testing بيراجع صحة الـ code والـ logic من غير تشغيل، فمفيش response نشوفه.",
+     "ده بيشغل البرنامج بس هدفه مسارات الـ code الداخلية، مش مجرد رد الـ system.",
+     "صح. الـ dynamic testing بيتعمل عشان نشوف رد الـ system على predefined inputs <bdi dir=\"ltr\">(Book 2.1.2)</bdi>.",
+     "الـ structural testing بيراجع تركيب الـ code الفعلي، مش الـ response."
+    ],
+    [
+     "دي صفة مكتوبة في القايمة: يكون explorative ويدخل في مواقف مش معروفة <bdi dir=\"ltr\">(Book 2.2.2)</bdi>.",
+     "دي صفة مكتوبة: يكون sharp وياخد باله من التغييرات الصغيرة <bdi dir=\"ltr\">(Book 2.2.2)</bdi>.",
+     "دي صفة مكتوبة، ومطلوبة وهو بيقول للـ developers إن الـ software فيه نقص <bdi dir=\"ltr\">(Book 2.2.2)</bdi>.",
+     "صح. دي مش موجودة في قايمة الصفات العشرة بتاعة الكتاب، فهي اختيارية للـ tester عمومًا <bdi dir=\"ltr\">(Book 2.2.2)</bdi>."
+    ],
+    [
+     "صح. كل technique بتستهدف جزء معين: مثلًا الـ black box بيراجع الـ features والـ behavior، والـ white box بيراجع قوة الـ code وثباته <bdi dir=\"ltr\">(Book Unit 3, Introduction)</bdi>.",
+     "اختيار False معناه إن technique واحدة تنفع لكل حاجة، والكتاب بيقول إن الشركات لازم تختار المناسب للي عايزة تختبره."
+    ],
+    [
+     "صح. الكتاب شارح طريقتين للـ static black box: الـ High Level والـ Low Level Specification Test Technique <bdi dir=\"ltr\">(Book 3.2)</bdi>.",
+     "اختيار False بيتجاهل إن الـ specification بتتراجع الأول من فوق (high level) وبعدها بالتفصيل (low level)."
+    ],
+    [
+     "صح. النوعين ليهم مميزات وعيوب، والخبراء شايفين إن استخدامهم مع بعض بيدي نتيجة أحسن <bdi dir=\"ltr\">(Book 3.1.2)</bdi>.",
+     "اختيار False معناه نستخدم نوع واحد بس، وساعتها يا الـ code الداخلي يا وجهة نظر المستخدم هتفضل من غير اختبار."
+    ],
+    [
+     "دي techniques للـ dynamic black box: بتشغل الـ software بـ data.",
+     "صح. الـ specification بتتختبر بالـ High Level والـ Low Level Specification Test Technique <bdi dir=\"ltr\">(Book 3.2)</bdi>.",
+     "الـ random testing بيدي inputs عشوائية للـ software وهو شغال، والـ mutation بيغير الـ code؛ ولا واحد فيهم بيراجع الـ specification.",
+     "الـ data testing والـ state testing هم dynamic techniques محتاجة الـ software يكون شغال."
+    ],
+    [
+     "الـ glass box اسم تاني للـ white box testing، عكس الـ black box.",
+     "الـ mutation testing بيعدل الـ source code، فمش technique للـ high level black box.",
+     "صح. الـ state based testing بيستخدم في الـ high level black box testing، خصوصًا مع الـ object oriented programming <bdi dir=\"ltr\">(Book 3.2.4)</bdi>.",
+     "دي static technique بتراجع تفاصيل الـ specification زي الـ completeness والـ accuracy."
+    ],
+    [
+     "الـ state testing بيراجع الـ states والـ transitions بتاعة الـ software وهو شغال.",
+     "صح. الـ equivalence partitioning بيجمع الـ test cases دي في class واحدة، فـ test case واحدة من كل class كفاية <bdi dir=\"ltr\">(Book 3.2.2)</bdi>.",
+     "الـ random testing بيدي inputs عشوائية ويقارن الناتج بالمتوقع، ومش بيجمع الـ test cases في مجموعات.",
+     "الهدف الأساسي للـ mutation testing هو مراجعة سلوك الـ code بعد تعديله."
+    ],
+    [
+     "الـ white box testing بيتعمل على مستوى الـ source code، من ناحية المبرمج.",
+     "الـ automation معناه تشغيل الـ tests بـ tool، ومش مرتبط بوجهة نظر المستخدم ولا بالـ specifications.",
+     "الـ manual testing معناه إن ناس بتنفذ الـ tests؛ ممكن الـ tester يمثل دور المستخدم، بس الكتاب مش ناسب له الميزة دي بتاعة الـ specifications.",
+     "صح. دي الميزة رقم 4 للـ black box testing <bdi dir=\"ltr\">(Book 3.1.1)</bdi>."
+    ],
+    [
+     "الـ test to pass بيراجع التشغيل العادي، ومش بيضغط على الـ software ولا بيحاول يكسره.",
+     "صح. الـ test-to-fail بيدي قيم قصوى وغلط عشان يشوف الـ software ممكن يتكسر إزاي <bdi dir=\"ltr\">(Book 3.2.1)</bdi>.",
+     "الـ data testing بيختبر بيانات الـ input والـ output والقيم الوسيطة؛ جزء الـ boundary فيه بيلمس الحدود، لكن الضغط لحد الكسر هو تعريف الـ test to fail.",
+     "الـ state testing بيراجع حالات الـ software والـ transitions بينها."
+    ],
+    [
+     "اسمه التاني هو equivalence classing.",
+     "الـ data testing فيه boundary و sub-boundary و nulls و bad data، والكتاب مش مديله الاسم ده.",
+     "صح. الكتاب بيقول إن الـ random testing اسمه كمان Gorilla testing أو Adhoc testing <bdi dir=\"ltr\">(Book 3.2.5)</bdi>.",
+     "الـ test to pass بيستخدم inputs عادية ومتخططة، عكس الاختبار من غير تخطيط."
     ]
    ],
    "extra": [
@@ -942,6 +1174,14 @@ AR.qa = {
      ]
     },
     {
+     "h": "الـ Exercise 1: الـ statement coverage لـ eval()",
+     "pts": [
+      "<b>السؤال</b>: اكتب الـ statement coverage test cases للبرنامج اللي في النص الإنجليزي.",
+      "<b>الإجابة</b>: <b>test case واحد</b> كفاية:<span class=\"ltr\"><b>X = 2, Y = 0, A = 4</b></span>(والـ A ممكن تبقى أي قيمة). بيخلّي الشرطين true، فالسطرين بيتنفذوا:<span class=\"ltr\">A = 4/2 = 2, then A = 3</span>",
+      "الفكرة: عشان توصل لـ <bdi dir=\"ltr\"><b>A = A/X</b></bdi> محتاج <bdi dir=\"ltr\">X &gt; 1</bdi> <b>و</b> <bdi dir=\"ltr\">Y = 0</bdi>؛ ولو اخترت <bdi dir=\"ltr\"><b>X = 2</b></bdi> الـ IF التانية بتتحقق لوحدها. والسؤال ده جه في <bdi dir=\"ltr\"><b>final 2025/26</b></bdi> وفي <bdi dir=\"ltr\"><b>midterm 2026/27</b></bdi>."
+     ]
+    },
+    {
      "h": "تمرين: الـ triangle problem",
      "pts": [
       "تمرين: طبّق الـ black box والـ white box على الـ triangle problem.",
@@ -965,7 +1205,8 @@ AR.qa = {
     "الـ Testing بيلاقي الـ bugs؛ والـ debugging بيصلّحها.",
     "الـ bottom-up والـ top-down والـ umbrella approach.",
     "الـ data flow والـ sub-boundaries والـ error forcing.",
-    "الـ statement coverage والـ path coverage (branch) والـ condition coverage."
+    "الـ statement coverage والـ path coverage (branch) والـ condition coverage.",
+    "بـ test case واحد:<span class=\"ltr\"><b>X = 2, Y = 0, A = 4</b></span>"
    ],
    "qa": [
     "الـ Peer review: فيه programmer شارك في الـ design أو الـ code، ومعاه programmers أو testers تانيين كـ reviewers.<br>الـ Walkthrough: اللي كتب الـ code بيعرضه سطر سطر على 5 أو 6 programmers و testers وبيرد على الأسئلة.<br>الـ Inspection: حد غير اللي كتب الـ code هو اللي بيعرض؛ والـ inspectors بيراجعوا من وجهة نظر الـ user والـ tester. وهي الأكتر formality.",
@@ -1057,6 +1298,176 @@ AR.qa = {
      "صح. اللي كتب الـ code بيعرضه على team من 5 أو 6.",
      "الـ Walkthroughs دي meetings داخلية للـ programmers والـ testers؛ الـ customer مش موجود، والـ author هو اللي بيعرض الـ code.",
      "المحاضرة بتقول إن اللي بيعرض هو الـ programmer اللي كتب الـ code، وبيعرض لـ 5 أو 6 programmers و testers، مش manager."
+    ],
+    [
+     "سبب حقيقي، بس واحد من التلاتة؛ الـ reliability والـ maintainability كمان موجودين <bdi dir=\"ltr\">(L3)</bdi>.",
+     "سبب حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+     "سبب حقيقي (readability/maintainability)، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+     "صح. المحاضرة 3 بتدّي 3 أسباب لاتباع الـ coding standards والـ guidelines: (1) الـ reliability، كود أكثر اعتمادية وأمان؛ (2) الـ readability/maintainability؛ (3) الـ portability، يشتغل على hardware وcompilers مختلفة <bdi dir=\"ltr\">(L3)</bdi>."
+    ],
+    [
+     "صح. المحاضرة 3: «الـ code coverage ليه 3 أنواع: Statement coverage وPath coverage (branch) وCondition coverage». الـ condition موجود في السلايد، والـ branch هو اسم السلايد للـ path coverage، والـ line coverage هو الاسم التاني المعروف للـ statement coverage (كل سطر يتنفذ مرة على الأقل) <bdi dir=\"ltr\">(L3)</bdi>.",
+     "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+     "نوع حقيقي (statement coverage)، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+     "نوع حقيقي (path coverage)، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>."
+    ],
+    [
+     "الـ code coverage (statement وpath وcondition) ده dynamic white-box بيشغّل الكود؛ والـ inspection مراجعة static <bdi dir=\"ltr\">(L3)</bdi>.",
+     "الـ data coverage (data flow وsub-boundaries وerror forcing) ده dynamic white-box <bdi dir=\"ltr\">(L3)</bdi>.",
+     "صح. المحاضرة 3: الـ static white-box testing بيتقسم لـ Formal Review وCoding Standards and Guidelines وCode Review Checklist، والـ Formal Review بيتفرع لـ Peer Review وWalkthrough وInspection <bdi dir=\"ltr\">(L3)</bdi>.",
+     "الـ peer review أخو الـ inspection، واحد من التلات formal reviews، مش المرحلة اللي فوقه <bdi dir=\"ltr\">(L3)</bdi>."
+    ],
+    [
+     "الـ guidelines بتطابق التعريف بالظبط <bdi dir=\"ltr\">(L3)</bdi>.",
+     "بالعكس: الـ standards هي القواعد الإجبارية <bdi dir=\"ltr\">(L3)</bdi>.",
+     "الـ standards إجبارية، فالاتنين مع بعض مش «مش إجبارية» <bdi dir=\"ltr\">(L3)</bdi>.",
+     "صح. المحاضرة 3: «الـ Standards قواعد لازم تتبعها (إجبارية). الـ Guidelines تعليمات بتساعدك تتبع الـ standards (مش إجبارية أوي)»."
+    ],
+    [
+     "الـ formal review بس هو اللي بيطابق التعريف <bdi dir=\"ltr\">(L3)</bdi>.",
+     "في المحاضرة 3 الـ code review هو الـ Code Review Checklist، قايمة بأنواع الأخطاء، مش الاجتماع؛ والاجتماع بيشمل الـ design كمان.",
+     "مش مصطلح في المحاضرة؛ الـ data coverage اختبار dynamic، مش اجتماع.",
+     "صح. المحاضرة 3 بتعرّف الـ formal review إنه «اجتماعات رسمية بين المبرمجين والـ testers لفحص الـ design والكود» <bdi dir=\"ltr\">(L3)</bdi>."
+    ],
+    [
+     "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+     "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+     "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+     "صح. المحاضرة 3: أنواع الـ data coverage هي «Data flow وSub-boundaries وError forcing». والتلات اختيارات في القايمة <bdi dir=\"ltr\">(L3)</bdi>."
+    ],
+    [
+     "شغال (X=2 بيخلي الـ OR true)، بس التانيين كمان شغالين.",
+     "شغال (y=2 > 1 بيخلي الـ OR true)، بس التانيين كمان شغالين.",
+     "شغال (الجزئين true)، بس التانيين كمان شغالين.",
+     "صح. الـ statement coverage معناه كل statement يتنفذ مرة على الأقل <bdi dir=\"ltr\">(L3)</bdi>؛ والـ statement الوحيد هو A=A+1، فلازم شرط الـ OR يبقى true. <bdi dir=\"ltr\">X=2,y=0</bdi> (X=2 true) و<bdi dir=\"ltr\">X=1,y=2</bdi> (y>1 true) و<bdi dir=\"ltr\">X=2,y=2</bdi> (الاتنين true) كل واحد فيهم بيشغّله. وفاينل 2025/26 كان فيه نفس السؤال وإجابته «All answers»."
+    ],
+    [
+     "صح. المحاضرة 3: «استراتيجيات الـ integration testing: Bottom-up وTop-down وUmbrella approach». وفي الرسمة الـ Integration testing بيتقسم لـ Bottom Up وTop Down وUmbrella Approach Testing <bdi dir=\"ltr\">(L3)</bdi>.",
+     "الـ black box طريقة اختبار (من الـ spec من غير الكود؛ <bdi dir=\"ltr\">L2</bdi>)، مش استراتيجية integration.",
+     "مش في قايمة المحاضرة. (الـ Big Bang، إنك تجمع كل الـ modules مرة واحدة، استراتيجية integration في الكتب، بس مش في السلايدز.)",
+     "الـ static white-box بيراجع الـ design والكود من غير تشغيل؛ والـ integration testing بيشغّل الأجزاء مع بعض <bdi dir=\"ltr\">(L3)</bdi>."
+    ],
+    [
+     "أخو الـ umbrella approach، مش اللي فوقه <bdi dir=\"ltr\">(L3)</bdi>.",
+     "الـ static testing مش بيشغّل الكود؛ والـ integration testing بيشغّل الـ modules مع بعض <bdi dir=\"ltr\">(L2, L3)</bdi>.",
+     "صح. رسمة المحاضرة 3: الـ Integration testing بيتقسم لـ Bottom Up Testing وTop Down Testing وUmbrella Approach Testing <bdi dir=\"ltr\">(L3)</bdi>.",
+     "أخو الـ umbrella approach، مش اللي فوقه <bdi dir=\"ltr\">(L3)</bdi>."
+    ],
+    [
+     "الـ comparison errors بتحصل عند الـ boundary conditions (<bdi dir=\"ltr\">&lt; vs &lt;=</bdi>، أو Boolean operands غلط) <bdi dir=\"ltr\">(L3)</bdi>.",
+     "الـ control flow errors هي loops وcontrol structures شغالة غلط <bdi dir=\"ltr\">(L3)</bdi>.",
+     "الـ computation errors حسابات غلط، زي خلط أنواع بيانات <bdi dir=\"ltr\">(L3)</bdi>.",
+     "صح. المحاضرة 3، الـ Code Review Checklist: الـ data reference errors هي «أخطاء سببها استخدام variables أو constants أو arrays أو strings أو records مش متعرّفة أو متهيّأة صح» (زي variables من غير قيمة أولية، أو index برا الحدود، أو off-by-one)."
+    ],
+    [
+     "الـ comparison errors عن عوامل المقارنة والـ Boolean operands، مش الحساب <bdi dir=\"ltr\">(L3)</bdi>.",
+     "صح. المحاضرة 3، الـ Code Review Checklist، فحص (b) في الـ computation errors: حسابات بـ variables «من نفس النوع بس مختلفة في الحجم (مثال: جمع long integers على short integers)».",
+     "الـ data reference errors عن variables مش متعرّفة أو متهيّأة وindex برا الحدود <bdi dir=\"ltr\">(L3)</bdi>.",
+     "الـ control flow errors عن الـ loops والـ control structures <bdi dir=\"ltr\">(L3)</bdi>."
+    ],
+    [
+     "X=0 بيخلي X>1 false، فـ <bdi dir=\"ltr\">A=A/X</bdi> مبيتنفذش.",
+     "صح. الـ statement coverage محتاج <bdi dir=\"ltr\">A=A/X</bdi> و<bdi dir=\"ltr\">A=A+1</bdi> الاتنين يتنفذوا <bdi dir=\"ltr\">(L3)</bdi>. <bdi dir=\"ltr\">X=2,Y=0,A=4</bdi>: X>1 وY=0 true، فـ <bdi dir=\"ltr\">A = 4/2 = 2</bdi>؛ وبعدين X=2 true، فـ <bdi dir=\"ltr\">A = 3</bdi>. الاتنين اتنفذوا. وفاينل 2025/26 جاب نفس السؤال بنفس الإجابة.",
+     "كل واحد من التانيين بيفوّت statement.",
+     "<bdi dir=\"ltr\">A = 1/3 ≈ 0.33</bdi>؛ وبعدين X=2 false وA>1 false، فـ <bdi dir=\"ltr\">A=A+1</bdi> مبيتنفذش."
+    ],
+    [
+     "الـ dynamic white-box بيشغّل الكود: testing the pieces وdata coverage وcode coverage <bdi dir=\"ltr\">(L3)</bdi>.",
+     "الـ dynamic black-box بيشغّل البرنامج من غير ما يشوف الكود، زي equivalence partitioning والـ boundary values <bdi dir=\"ltr\">(L2)</bdi>.",
+     "الـ static black-box بيراجع الـ specification <bdi dir=\"ltr\">(L2)</bdi>؛ إنما مراجعة الكود والـ standards بتاعته static white-box.",
+     "صح. المحاضرة 3: شجرة الـ Static White Box Testing بتتقسم لـ Formal Review وCoding Standards and Guidelines وCode Review Checklist («فحص الـ Design والكود»)."
+    ],
+    [
+     "مش من التلات أسباب <bdi dir=\"ltr\">(L3)</bdi>.",
+     "صح. المحاضرة 3: التلات أسباب للـ standards والـ guidelines هما الـ reliability والـ readability/maintainability والـ portability. والـ reliability بس هي اللي في الاختيارات.",
+     "مش من التلات أسباب؛ الـ usability جودة تخص المستخدم <bdi dir=\"ltr\">(L3)</bdi>.",
+     "شبه الـ portability، بس كلمة السلايد portability، والـ compatibility مش موجودة <bdi dir=\"ltr\">(L3)</bdi>."
+    ],
+    [
+     "صح. الكتاب بيقول إن الـ glass box والـ structural والـ open box والـ clear box كلها أسماء لنفس النوع، لأن الـ tester بيشوف اللي جوه الـ code <bdi dir=\"ltr\">(Book 4 Introduction)</bdi>.",
+     "اختيار False غلط لأن كلمات clear وglass وopen معناها إن الـ code باين قدام الـ tester."
+    ],
+    [
+     "اختيار True عكس كلام الكتاب، لأن اللي مش فاهم programming مش هيعرف يفرق بين الـ path الشغال واللي مش شغال.",
+     "صح. لازم الـ tester يكون فاهم الـ coding والـ internal logic، يعني محتاج مهارة <bdi dir=\"ltr\">(Book 4.1)</bdi>."
+    ],
+    [
+     "صح. الكتاب بيقول إن الـ static white box testing طريقة cost-effective، وإن فكرة إنه غالي دي misconception <bdi dir=\"ltr\">(Book 4.1.1)</bdi>.",
+     "اختيار False هو نفس الفكرة الغلط اللي الكتاب رفضها، إنه بياخد وقت وغالي ومش productive."
+    ],
+    [
+     "صح. الـ formal reviews هي أول شبكة بتصطاد الـ bugs، لأن الـ meeting بيناقش الأماكن اللي متوقع فيها defects <bdi dir=\"ltr\">(Book 4.1.2)</bdi>.",
+     "اختيار False غلط لأن الـ review بيحصل قبل ما الـ code يشتغل، فمفيش test تاني بيسبقه للـ bugs."
+    ],
+    [
+     "صح. الكتاب قال في عنصر الـ Prepare إن المشاكل غالبًا بتتلاقى وقت التحضير مش وقت الـ review نفسه <bdi dir=\"ltr\">(Book 4.1.2)</bdi>.",
+     "اختيار False معناه إن الـ meeting هو اللي بيلاقي أغلب المشاكل، بس هو أساسًا بيناقش اللي كل واحد لقاه قبلها."
+    ],
+    [
+     "صح. الـ walkthrough بيتعرض على مجموعة من خمسة أو ستة، وده أكتر من الـ peer review، فالالتزام بالـ rules بيبقى أهم <bdi dir=\"ltr\">(Book 4.1.2)</bdi>.",
+     "اختيار False قلب المقارنة: الـ peer review هو الصغير والـ informal بين الـ programmer وكام زميل."
+    ],
+    [
+     "صح. بعد ما التصليح يتراجع، إعادة الـ inspection بتتحدد على حسب الـ bug ده critical قد إيه <bdi dir=\"ltr\">(Book 4.1.2, Inspections)</bdi>.",
+     "اختيار False معناه إن خطورة الـ bug مش فارقة، والكتاب خلاها هي الأساس."
+    ],
+    [
+     "صح. الـ standards قواعد لازم نلتزم بيها، أما الـ guidelines فهي توصيات بس <bdi dir=\"ltr\">(Book 4.1.3)</bdi>.",
+     "اختيار False ينطبق على الـ guidelines، لأنها best practices مفضلة مش إجبارية."
+    ],
+    [
+     "ده دوره يكتب الـ code ويعمل debug للسطور اللي اتبلغ عنها، واللي يفكر زيه مش هيشوف غلطاته.",
+     "صح. الـ case study بيوضح السبب: الـ abuse test cases بتفكر زي المهاجم، وكشفت إن الـ hacker يقدر يوصل للـ administrative accounts <bdi dir=\"ltr\">(Book 4.2, case study)</bdi>.",
+     "ده اللي بيقرا الـ code سطر سطر في الـ walkthrough، يعني دور في الـ review مش طريقة تفكير تكسر الـ software.",
+     "ده دور في الـ inspection بيتابع الـ review وقواعده، مش وجهة نظر للـ testing."
+    ],
+    [
+     "دي توصيات لكتابة الـ code، مش حاجة الـ system محتاج يستحملها.",
+     "دي meetings بتراجع الـ design والـ code، مش حاجة بتحصل للـ system وهو شغال.",
+     "ده code مؤقت بيحل محل الـ modules الناقصة في الـ integration testing.",
+     "صح. الـ system لازم يستحمل الهجوم المقصود وكمان الأعطال العادية <bdi dir=\"ltr\">(Book 4.5, answer key)</bdi>."
+    ],
+    [
+     "صح. دول عناوين الأجزاء <bdi dir=\"ltr\">4.1.2, 4.1.3, 4.1.4</bdi> تحت الـ static white box testing <bdi dir=\"ltr\">(Book 4.1)</bdi>.",
+     "دول أنواع الـ code coverage التلاتة، وده dynamic white box testing <bdi dir=\"ltr\">(Book 4.2.4)</bdi>.",
+     "دول الـ strategies التلاتة بتوع الـ integration testing، وده dynamic <bdi dir=\"ltr\">(Book 4.2.2)</bdi>.",
+     "دول الأسباب التلاتة للالتزام بالـ standards والـ guidelines، مش مراحل testing <bdi dir=\"ltr\">(Book 4.1.3)</bdi>."
+    ],
+    [
+     "دي الـ peer review، المراجعة الـ informal اللي اسمها buddy review.",
+     "دي الـ inspection، وهي أكتر واحدة ليها structured format.",
+     "صح. الكتاب قال إن الـ walkthroughs هي الخطوة التانية في الـ formal reviews <bdi dir=\"ltr\">(Book 4.1.2)</bdi>.",
+     "آخر خطوة هي الـ inspection، بعد الـ peer reviews والـ walkthroughs."
+    ],
+    [
+     "في الـ inspection اللي بيعرض الـ code مش هو اللي كتبه أصلًا، فوجهة نظر المؤلف هي اللي بنهرب منها.",
+     "صح. البص من الناحيتين بيطلع bugs مختلفة في الـ product <bdi dir=\"ltr\">(Book 4.1.2, Inspections)</bdi>.",
+     "دي أدوار بياخدها بعض الـ inspectors علشان الـ review يمشي بالقواعد، مش وجهات نظر لقراية الـ code.",
+     "وجهة نظر الـ hacker مكانها الـ security testing والـ abuse test cases، والكتاب ماقالهاش عن الـ inspectors."
+    ],
+    [
+     "دي القواعد اللي لازم نلتزم بيها، ودي اسمها standards مش guidelines.",
+     "دي inputs ومعاها expected results علشان نجرب الـ software، مش نصايح لكتابة الـ code.",
+     "دي الحاجات اللي الـ code review checklist بيدور عليها، زي الـ data reference errors.",
+     "صح. الـ guidelines هي instructions بتساعد الشخص يمشي على الـ standards <bdi dir=\"ltr\">(Book 4.1.3)</bdi>."
+    ],
+    [
+     "ده اسم الـ static white box testing بس، مش الـ white box testing كله <bdi dir=\"ltr\">(Book 4.1.1)</bdi>.",
+     "ده خليط بين الـ black box والـ white box، والـ tester بيشوف جزء بس من الـ code <bdi dir=\"ltr\">(not in the unit; general knowledge)</bdi>.",
+     "صح. الكتاب قال إن الأسماء التانية هي glass box وstructural وopen box وclear box <bdi dir=\"ltr\">(Book 4 Introduction)</bdi>.",
+     "ده الاسم التاني المعروف للـ black box testing، اللي مش بيبص على الـ code."
+    ],
+    [
+     "صح. الـ data declaration errors بتحصل بسبب إن الـ variables والـ constants متعرفة غلط <bdi dir=\"ltr\">(Book 4.1.4)</bdi>.",
+     "ده وصف الـ data reference errors، يعني استخدام variables مش متعرفة أو مش واخدة قيمة صح.",
+     "دي الـ computation errors، لما الحسابات نفسها تبقى غلط.",
+     "ده تعريف الـ control flow errors."
+    ],
+    [
+     "صح. الـ data coverage بيتابع القيم اللي في الـ variables والـ arrays والـ data structures، فحجم الـ collection تبعه <bdi dir=\"ltr\">(Book 4.2.3)</bdi>.",
+     "ده بيشوف أنهي statements وpaths وconditions اتنفذت، مش حجم الـ data.",
+     "ده بيجبر variable ياخد قيمة معينة زي zero علشان نشوف الـ software هيتصرف إزاي.",
+     "دي مراجعة static للـ code، ومفيش حاجة بتتشغل أو تتقاس فيها."
     ]
    ],
    "extra": [
@@ -1338,9 +1749,26 @@ AR.qa = {
      }
     },
     {
+     "h": "الـ Triangle: الـ path coverage (8 paths)",
+     "pts": [
+      "الحروف هي الـ nodes بتاعة جدول الـ statement coverage. والـ T/F نتيجة الأربع IFs: الـ <b>C</b> (أي ضلعين متساويين)، والـ <b>E</b> (كلهم متساويين)، والـ <b>G</b> (مش مثلث)، والـ <b>I</b> (bad inputs).",
+      "‡ <b>ليه 8 ومش <bdi dir=\"ltr\">2⁴ = 16</bdi>؟</b> فيه combinations مستحيلة: لو الـ E بـ true يبقى الـ C لازم true، ولو الـ I بـ true (ضلع أقل من أو يساوي صفر) يبقى الـ G كمان true. فالـ path coverage للبرنامج ده محتاج <b>8 test cases</b>.",
+      "قارن التلاتة: الـ statement coverage محتاج <b>2</b> من جدول السلايد، والـ branch <b>3</b>، والـ path <b>8</b>. وكل واحد أقوى من اللي قبله."
+     ]
+    },
+    {
      "h": "الـ Functional tests: مساحة المثلث من 3 نقط",
      "pts": [
       "مثال: برنامج بيحسب مساحة مثلث. الـ inputs هي <b>3 sets من الـ <bdi dir=\"ltr\">x,y</bdi> coordinates</b>. اعمل functional tests؛ والإجابة إنك تكمّل الجدول اللي تحت."
+     ]
+    },
+    {
+     "h": "الـ Exercise 1: الـ elapsed time (functional tests وstatement coverage)",
+     "pts": [
+      "<b>السؤال</b>: برنامج بياخد وقتين (12-hour format) ويطبع الدقايق اللي عدّت. (1) اعمل functional tests. (2) لو الوقت أقل من 24 ساعة، اختار tests لحد ما كل statement يتنفذ. (الكود في النص الإنجليزي.)",
+      "<b>(1) الـ functional tests</b> لازم يبقى فيها: أقل من ساعة، وأكتر من ساعة، وأكتر من 12 ساعة، وواحد <b>محتاج استلاف ساعة (carry)</b>، وواحد <b>الوقتين فيه معكوسين</b> (أول ست صفوف).",
+      "<b>(2) الـ statement coverage</b>: الشيت مستخدم تلات tests:<span class=\"ltr\">12:00 p.m. → 12:40 p.m.<br>9:57 p.m. → 11:40 p.m.<br>5:00 p.m. → 4:00 a.m.</span>الأول بينفذ سطور الـ 12 والـ pm، والتاني الاستلاف، والتالت الـ + 24. ‡ وفيه test واحد يغطيهم كلهم:<span class=\"ltr\"><b>12:50 p.m. → 12:10 p.m.</b> = 23:20</span>",
+      "‡ <b>فيه غلطتين في الشيت</b> متصلحين هنا: مكتوب <bdi dir=\"ltr\"><b>min2 = min2 + 1</b></bdi>، بس استلاف ساعة بيزوّد <b>60</b> دقيقة (مع + 1 الـ <bdi dir=\"ltr\">9:57 → 11:40</bdi> بيطلع 0:44 مش 1:43)؛ وكاتب إن <bdi dir=\"ltr\">5:00 p.m. → 4:00 a.m.</bdi> بـ 12:00، وهي <b>11:00</b>."
      ]
     },
     {
@@ -1367,6 +1795,14 @@ AR.qa = {
      }
     },
     {
+     "h": "الـ Homework: الـ MM والـ FP بتوع الـ Queue (محلول)",
+     "pts": [
+      "الـ state machine بتاعة الـ queue هي بتاعة الـ stack بأسامي تانية: الـ <b>insert</b> بدل push، والـ <b>delete</b> بدل pop؛ والـ states هي <bdi dir=\"ltr\"><b>Empty, Normal, Full</b></bdi>. والـ insert على Full والـ delete على Empty دي errors. والسؤال جه في <bdi dir=\"ltr\"><b>final 2025/26</b></bdi>.",
+      "الـ <b>MM</b>: الـ sequence <bdi dir=\"ltr\"><b>create (new), insert, delete</b></bdi> بينادي كل method مرة.",
+      "الـ <b>FP (14 pairs)</b>:<span class=\"ltr\">(1) new-delete (on empty, error)<br>(2) new-insert<br>(3) insert (from empty)-insert<br>(4) insert (from empty)-delete<br>(5) insert (normal→normal)-insert (still normal)<br>(6) insert (normal→normal)-insert (into full)<br>(7) insert (normal→normal)-delete<br>(8) insert (normal→full)-insert (error)<br>(9) insert (normal→full)-delete<br>(10) delete (normal→normal)-insert (still normal)<br>(11) delete (normal→normal)-delete (still normal)<br>(12) delete (normal→normal)-delete (into empty)<br>(13) delete (into empty)-insert<br>(14) delete (into empty)-delete (error)</span>"
+     ]
+    },
+    {
      "h": "أسئلة المحاضرة (الإجابات)",
      "pts": [
       "سؤال <b>Q1</b>: الـ functional testing للـ OO software بيتعمل إزاي؟ زي الـ conventional بالظبط: الـ test cases من الـ functionality المطلوبة في الـ requirements document.",
@@ -1390,13 +1826,18 @@ AR.qa = {
     "كل الـ sequences من تنفيذ الـ methods اللي طولها اتنين، مبنية على state machine.",
     "الـ create والـ push والـ pop.",
     "الـ Empty والـ Normal والـ Full.",
-    "14."
+    "14.",
+    "فيه <b>8</b> paths، يعني 8 test cases (والـ statement 2 والـ branch 3 من جدول السلايد).",
+    "الـ sequence هو <bdi dir=\"ltr\"><b>create (new), insert, delete</b></bdi>."
    ],
    "qa": [
     "الـ nodes من 1 لـ 6، والـ edges هي:<span class=\"ltr\">1-2, 1-3, 2-3, 3-4, 3-5, 4-6, 5-6</span>فبيدّونا <bdi dir=\"ltr\">E=7</bdi> و <bdi dir=\"ltr\">N=6</bdi>، يبقى:<span class=\"ltr\">V(G)=7-6+2=3</span>وده برضه 2 predicates + 1.<br>والـ basis paths هما:<span class=\"ltr\">1,2,3,4,6 (a=2,b=0,x=0)</span><span class=\"ltr\">1,3,4,6 (a=2,b=1,x=0)</span><span class=\"ltr\">1,3,5,6 (a=0,b=0,x=0)</span>",
     "الـ MM testing بيطلب إن كل method call يتختبر مرة واحدة على الأقل (كل call مرة واحدة حتى لو بيتكرر). هو أبسط criterion ومابيشملش الـ statement coverage. أما الـ function pair testing فبيطلب كل sequence ممكنة من تنفيذ اتنين methods، وعادةً بتطلع من state machine diagram، فبيختبر الـ interactions والسلوك اللي معتمد على الـ state.",
     "باستخدام الـ test cases اللي في جدول الـ slide:<span class=\"ltr\">3,4,5 / 3,5,3 / 0,1,0 / 4,4,4</span>• الـ <b>Statement</b>: <bdi dir=\"ltr\">(4,4,4)</bdi> و <bdi dir=\"ltr\">(0,1,0)</bdi>، ودول بيوصلوا لـ isosceles و equilateral و not a triangle و bad inputs (2 tests).<br>• الـ <b>Branch</b>: ضيف <bdi dir=\"ltr\">(3,4,5)</bdi> عشان أول IF يبقى false كمان (3 tests). كده كل decision بقت true و false مرة على الأقل.<br>‡ الـ slide مابتديش إجابة؛ لو أي input مسموح، الـ <bdi dir=\"ltr\">(0,0,0)</bdi> لوحدها بتشغّل كل السطور من A لـ K، فالـ statement coverage محتاجة test واحد، والـ <bdi dir=\"ltr\">(0,0,0)</bdi> (كل IF بيبقى true) مع الـ <bdi dir=\"ltr\">(3,4,5)</bdi> (كل IF بيبقى false) بيدّوا branch coverage بـ 2 tests.",
-    "الـ 14 function pairs:<span class=\"ltr\">new-pop (error)</span><span class=\"ltr\">new-push</span><span class=\"ltr\">push(from empty)-push</span><span class=\"ltr\">push(from empty)-pop</span><span class=\"ltr\">push(normal)-push (لسه normal)</span><span class=\"ltr\">push(normal)-push (بقى full)</span><span class=\"ltr\">push(normal)-pop</span><span class=\"ltr\">push(to full)-push (error)</span><span class=\"ltr\">push(to full)-pop</span><span class=\"ltr\">pop(normal)-push (لسه normal)</span><span class=\"ltr\">pop(normal)-pop (لسه normal)</span><span class=\"ltr\">pop(normal)-pop (بقى empty)</span><span class=\"ltr\">pop(into empty)-push</span><span class=\"ltr\">pop(into empty)-pop (error)</span>"
+    "الـ 14 function pairs:<span class=\"ltr\">new-pop (error)</span><span class=\"ltr\">new-push</span><span class=\"ltr\">push(from empty)-push</span><span class=\"ltr\">push(from empty)-pop</span><span class=\"ltr\">push(normal)-push (لسه normal)</span><span class=\"ltr\">push(normal)-push (بقى full)</span><span class=\"ltr\">push(normal)-pop</span><span class=\"ltr\">push(to full)-push (error)</span><span class=\"ltr\">push(to full)-pop</span><span class=\"ltr\">pop(normal)-push (لسه normal)</span><span class=\"ltr\">pop(normal)-pop (لسه normal)</span><span class=\"ltr\">pop(normal)-pop (بقى empty)</span><span class=\"ltr\">pop(into empty)-push</span><span class=\"ltr\">pop(into empty)-pop (error)</span>",
+    "فيه <b>8</b> paths ممكنة:<span class=\"ltr\">3,4,5 → scalene<br>3,4,8 → not a triangle<br>0,5,6 → bad inputs<br>5,8,5 → isosceles<br>3,8,3 → not a triangle<br>0,4,0 → bad inputs<br>3,3,3 → equilateral<br>0,0,0 → bad inputs</span>",
+    "الـ <b>MM</b>: <bdi dir=\"ltr\">create (new), insert, delete</bdi>.<br>والـ <b>FP</b>: نفس الـ 14 pair بتوع الـ stack بس insert بدل push وdelete بدل pop: الـ new-delete (error)، والـ new-insert، واتنين بعد insert من empty، وتلاتة بعد insert <bdi dir=\"ltr\">(normal→normal)</bdi>، واتنين بعد insert <bdi dir=\"ltr\">(normal→full)</bdi>، وتلاتة بعد delete <bdi dir=\"ltr\">(normal→normal)</bdi>، واتنين بعد delete (into empty). والقايمة الكاملة في النوتس.",
+    "الـ functional tests:<span class=\"ltr\">Less than 1 hour: 10:00 a.m. → 10:40 a.m. = 0:40<br>More than 1 hour: 3:00 a.m. → 7:24 a.m. = 4:24<br>More than 12 hours: 3:00 a.m. → 9:15 p.m. = 18:15<br>Carry: 1:50 a.m. → 3:40 a.m. = 1:50<br>Carry: 9:57 p.m. → 11:40 p.m. = 1:43<br>Reversed: 5:00 p.m. → 4:00 a.m. = error</span>(أو 11:00 لو المقصود اليوم اللي بعده.)"
    ],
    "quiz": [
     [
@@ -1464,6 +1905,36 @@ AR.qa = {
      "الـ 16 جاية من:<span class=\"ltr\">16 = 4 × 4</span>وده ناسي الـ ½. الـ right triangle اللي ضلعيه 4 و 4 مساحته:<span class=\"ltr\">½ × 4 × 4 = 8</span>",
      "عشان يبقى Not a triangle لازم النقط تبقى على خط واحد، زي (1,1) و (1,5) و (1,10) على الخط <bdi dir=\"ltr\">x=1</bdi>؛ هنا (5,1) برّه الخط، فده triangle حقيقي.",
      "الـ 50 دي الـ expected area بتاعة حالات الـ 10 في 10، زي (10,10) و (0,10) و (10,0)؛ النقط دي ضلوعها 4، فالمساحة 8."
+    ],
+    [
+     "صح. الـ method-message (MM) testing محتاج كل method call يتختبر مرة على الأقل. للـ stack المحاضرة 4 بتقول «تسلسل بسيط create وpush وpop ممكن يحقق الـ MM testing». والـ state diagram بتاع الـ queue (Empty وNormal وFull) بيستخدم new وinsert وdelete، فالتسلسل بتاعه create وinsert وdelete <bdi dir=\"ltr\">(L4)</bdi>.",
+     "خلط بين الاتنين: الـ pop بتاع الـ stack؛ والـ queue بيشيل بـ delete.",
+     "ده تسلسل الـ stack من السلايد بالظبط؛ الـ push والـ pop مش methods الـ queue.",
+     "خلط بين الاتنين: الـ push بتاع الـ stack؛ والـ queue بيضيف بـ insert."
+    ],
+    [
+     "الثابت غلط: foo() هتدّي <bdi dir=\"ltr\">7 − 6 + 3 = 4</bdi> مش 3 بتاعة المحاضرة <bdi dir=\"ltr\">(L4)</bdi>.",
+     "معكوسة: foo() هتدّي <bdi dir=\"ltr\">6 − 7 + 2 = 1</bdi> <bdi dir=\"ltr\">(L4)</bdi>.",
+     "صح. المحاضرة 4: <bdi dir=\"ltr\">V(G) = E − N + 2P</bdi>، و<bdi dir=\"ltr\">P = 1</bdi> لبرنامج واحد، فـ <bdi dir=\"ltr\">V(G) = E − N + 2</bdi>. لـ foo(): <bdi dir=\"ltr\">7 − 6 + 2 = 3</bdi>، زي <bdi dir=\"ltr\">predicate nodes + 1 = 2 + 1</bdi> <bdi dir=\"ltr\">(L4)</bdi>.",
+     "زي أول اختيار (الكويز كاتبه مرتين): الثابت غلط <bdi dir=\"ltr\">(L4)</bdi>."
+    ],
+    [
+     "السلايد بتقول إن الـ FP بيعتمد على state machine diagram: الرسمة هي مصدر الـ pairs، مش الحاجة اللي بتتختبر <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ملوش علاقة بالـ function pair في المحاضرة؛ الـ data flow نوع من الـ data coverage <bdi dir=\"ltr\">(L3)</bdi>.",
+     "مستحيل، لأن الـ data flow diagram غلط.",
+     "صح. المحاضرة 4: في كود الـ OO «لازم نختبر التفاعل بين الـ methods»، والـ MM والـ function pair هما الطريقتين لده. الـ function pair بيختبر «كل التسلسلات الممكنة لتنفيذ methods بطول اتنين»، وعادة بيعتمد على state machine diagram <bdi dir=\"ltr\">(L4)</bdi>."
+    ],
+    [
+     "المحاضرة 4 مش بتقارن الـ data coverage (فكرة white-box من المحاضرة 3) بالـ MM.",
+     "الـ states تبع الـ function pair testing؛ السلايد مش بتقارن الـ state coverage بالـ MM <bdi dir=\"ltr\">(L4)</bdi>.",
+     "صح. المحاضرة 4: الـ MM testing «أبسط criterion ومش بيغطي (does not subsume) الـ statement coverage»: إنك تنادي كل method مرة مش معناه إن كل الـ statements جواها اتنفذت <bdi dir=\"ltr\">(L4)</bdi>.",
+     "السلايد بتذكر الـ statement coverage بس <bdi dir=\"ltr\">(L4)</bdi>."
+    ],
+    [
+     "الـ states بتيجي من state machine diagram، وده للـ function pair testing <bdi dir=\"ltr\">(L4)</bdi>.",
+     "الـ V(G) بيعدّ القرارات مش السطور: كود من غير IF يبقى <bdi dir=\"ltr\">V(G) = 1</bdi> مهما كان طويل.",
+     "الـ statements مبتغيرش الـ V(G) إلا لو فيها قرار؛ والـ statement coverage فكرة تانية <bdi dir=\"ltr\">(L3)</bdi>.",
+     "صح. المحاضرة 4: الـ cyclomatic complexity هو «عدد الـ independent (basis) paths»، فبيدّيك عدد الـ test cases اللي محتاجها عشان تشغّل كل basis path. والـ foo() عندها <bdi dir=\"ltr\">V(G) = 3</bdi> و3 basis paths: <bdi dir=\"ltr\">1-2-3-4-6, 1-3-4-6, 1-3-5-6</bdi>."
     ]
    ],
    "extra": [
@@ -1668,6 +2139,12 @@ AR.qa = {
      "صح. الـ FP بيختبر pairs من تنفيذ الـ methods، فبيمسك الـ bugs اللي بتعتمد على الـ state (زي push على Full أو pop على Empty) واللي الـ MM بيفوّتها.",
      "الـ FP محتاج tests أكتر (14 pair للـ stack) من سلسلة الـ MM البسيطة.",
      "الـ FP غالباً معتمد على state machine diagram."
+    ],
+    [
+     "اتنين كفاية للـ statement coverage من جدول السلايد.",
+     "تلاتة كفاية للـ branch coverage من جدول السلايد.",
+     "الـ <bdi dir=\"ltr\">2⁴ = 16</bdi> بيحسب combinations مستحيلة، زي إن كل الأضلاع متساوية ومفيش ضلعين متساويين.",
+     "صح. السلايد فيها 8 paths وtest case لكل واحد."
     ]
    ]
   },
@@ -1759,7 +2236,8 @@ AR.qa = {
     {
      "h": "الـ Automatic web testing tools",
      "pts": [
-      "الـ <b>Automatic web testing tools</b> بتختبر:<br>• الـ browser compatibility<br>• الـ load والـ stress والـ performance<br>• الـ hyperlinks المكسورة<br>• الـ web <bdi dir=\"ltr\">functional/GUI</bdi> testing<br>• الـ spelling<br>• الـ security<br>• الـ database<br>• الـ OOP<br>• الـ network<br>• والـ web applications (<b>Selenium</b> و<b>Cypress</b>)."
+      "الـ <b>Automatic web testing tools</b> بتختبر:<br>• الـ browser compatibility<br>• الـ load والـ stress والـ performance<br>• الـ hyperlinks المكسورة<br>• الـ web <bdi dir=\"ltr\">functional/GUI</bdi> testing<br>• الـ spelling<br>• الـ security<br>• الـ database<br>• الـ OOP<br>• الـ network<br>• والـ web applications (<b>Selenium</b> و<b>Cypress</b>).",
+      "نفس السلايد بتفرّق بين النوعين: الـ <b>Jest</b> أو الـ <b>JUnit</b> للـ <b>unit testing</b>، والـ <b>Selenium</b> والـ <b>Cypress</b> للـ <b>web site testing</b>."
      ],
      "figH": {
       "qa-web-tools": "الـ 10 checks بتوع الـ automatic tools، وفي الآخر Cypress test"
@@ -1779,7 +2257,8 @@ AR.qa = {
     "الـ Dynamic content، الـ database-driven pages، الـ programmatically created pages، الـ server performance and loading، الـ security.",
     "هجمات الـ Denial of service والـ buffer overflow.",
     "يعزل الـ defects اللي ليها علاقة بـ design وحش أو implementation وحش للـ web.",
-    "الـ Selenium والـ Cypress."
+    "الـ Selenium والـ Cypress.",
+    "الـ unit testing: <b>Jest وJUnit</b>. والـ web testing: <b>Selenium وCypress</b>."
    ],
    "qa": [
     "الـ Text (الجمهور، الـ terminology، الدقة، الـ spelling، بيانات التواصل)، الـ hyperlinks (الـ destination الصح، نفس الـ tab أو window جديدة، واضحة، e-mail links)، الـ graphics (بتتحمل وبتظهر، مفيش صور ناقصة أو اسمها غلط) والـ forms (متحطة صح، الحجم صح، بتقبل الـ data الصح، بترفض الـ data الغلط).",
@@ -1843,6 +2322,86 @@ AR.qa = {
      "الـ Excel والـ Word برامج office للـ spreadsheets والـ documents، مش web testing tools؛ المحاضرة بتسمي Selenium و Cypress.",
      "الـ Git (version control) والـ Docker (containers) مش testing tools ومش في المحاضرة أصلًا؛ هي بتسمي Selenium و Cypress.",
      "الـ Figma والـ Balsamiq دول design و wireframing tools؛ الـ web application testing tools في المحاضرة هي Selenium و Cypress."
+    ],
+    [
+     "الـ intranet شبكة خاصة بمؤسسة واحدة، فمش هتدي بحث على مستوى العالم.",
+     "صح. الجملة غلط: الـ <b>Internet</b> هو اللي بيخلي المستخدمين في العالم كله يدوروا في أي Web site من أي كمبيوتر <bdi dir=\"ltr\">(Book 8.1)</bdi>."
+    ],
+    [
+     "كلمة type هي اللي بتوقع الجملة: الـ header بيقول الموقع ده بتاع مين، بنص بس أو بتصميم وصور.",
+     "صح. الجملة غلط: الـ header اللي فوق في الـ home page بيمثل <b>الـ source name</b> بتاع الموقع، مش نوعه <bdi dir=\"ltr\">(Book 8.1, Home Page)</bdi>."
+    ],
+    [
+     "صح. الـ white box testing محتاج الـ tester يعرف الشغل الداخلي والكود بتاع الـ system <bdi dir=\"ltr\">(Book 8.3)</bdi>.",
+     "لو غلط يبقى بنوصف الـ black box testing، اللي مش محتاج معرفة بالـ logic أو الـ design أو الكود."
+    ],
+    [
+     "صح. الـ dynamic content هو graphics و text بيتغيروا حسب شروط زي وقت اليوم أو تفضيلات المستخدم <bdi dir=\"ltr\">(Book 8.3)</bdi>.",
+     "لو غلط يبقى المحتوى ثابت لكل الناس، وده اسمه static content."
+    ],
+    [
+     "الـ tools مش هي اللي بتحدد: الأول نعرف مجموعة العملاء الأساسية، وبعدها نختار اللي هما بيستخدموه.",
+     "صح. الجملة غلط: الـ browsers والـ operating systems الأساسية بتتحدد حسب <b>الـ user group</b> بتاع الموقع <bdi dir=\"ltr\">(Book 8.4)</bdi>."
+    ],
+    [
+     "الكود اللي في الـ browser اسمه client-side programming، زي JavaScript جوه الـ HTML.",
+     "الـ site map بيعرض صفحات ولينكات الموقع بس.",
+     "صح. ده اسمه server side programming، والـ tester محتاج access على الـ Web server عشان يشوف الكود <bdi dir=\"ltr\">(Book 8.3, Dynamic Content)</bdi>.",
+     "الـ cookie file بيشيل نص صغير زي بيانات الـ login، مش بيشيل برامج."
+    ],
+    [
+     "صح. تغيير حجم شباك الـ browser بيوري إذا كان الـ text لسه بيلف صح حوالين الـ graphics <bdi dir=\"ltr\">(Book 8.2.3)</bdi>.",
+     "الـ wrapping بيحصل في المكان اللي الصفحة بتتعرض فيه، مش على الـ server.",
+     "الـ database بتدي المحتوى بس، ومش بتعرض شكل الصفحة.",
+     "الـ firewall بيحمي الشبكة من المتسللين ومش بيعرض صفحات."
+    ],
+    [
+     "الـ graphics الكتير بتزود وقت تحميل الصفحة، لكنها مش مقياس الـ load على الـ server.",
+     "اللينكات اللي في الـ site map بنراجع وجودها وصحتها، مش الـ load.",
+     "الـ browser versions بتهمنا في الـ compatibility testing.",
+     "صح. الـ load على الـ server بيتحدد بعدد الـ hits في وحدة الزمن <bdi dir=\"ltr\">(Book 8.1, Concurrent Users)</bdi>."
+    ],
+    [
+     "الـ black box testing بيختبر الموقع من بره من غير معرفة بالـ design.",
+     "صح. الـ gray box testing ينفع في الـ design المعقد وتحت ظروف الـ inter-operability <bdi dir=\"ltr\">(Book 8.3)</bdi>.",
+     "الـ white box testing بيشتغل على الكود الداخلي، والكتاب ادى حالة الـ inter-operability للـ gray box.",
+     "الـ text testing بيراجع مستوى الجمهور والمصطلحات والدقة والـ spelling."
+    ],
+    [
+     "الـ applet برنامج صغير بيتحط جوه application تاني.",
+     "الـ hyperlinks بتودي المستخدم لصفحة تانية ومش بتخزن حاجة.",
+     "الـ firewall بيتحكم في الدخول للشبكة ومش بيخزن إحصائيات الموقع.",
+     "صح. لما الـ cookies تخزن statistical data، لازم نتأكد إن الـ totals بتتعد صح وإن الـ cookies معمول لها encryption <bdi dir=\"ltr\">(Book 8.1, Cookies)</bdi>."
+    ],
+    [
+     "الـ applets بتشتغل جوه الـ Web pages فعلًا: برنامج صغير بيتحط جوه application تاني.",
+     "الـ Java scripts بتشتغل جوه الـ Web pages وبتخليها interactive.",
+     "الـ plug-ins بتشتغل جوه الـ Web pages كـ helper applications.",
+     "صح. الـ CGI scripts مش في قايمة الكتاب للي بيشتغل جوه الـ Web pages <bdi dir=\"ltr\">(Book 8.1)</bdi>، وهي بتشتغل على الـ Web server (دي معلومة عامة مش من الوحدة)."
+    ],
+    [
+     "الـ database interfaces بتشتغل على الـ server side فعلًا، بس مش لوحدها.",
+     "الـ JavaScript الكتاب حاطه في الـ server side كمان، بس مش لوحده.",
+     "الـ dynamic page generators في قايمة الـ server side برضه، جنب التلاتة التانيين.",
+     "الـ logging applications بتشتغل على الـ server side، بس التلاتة التانيين كمان.",
+     "صح. الكتاب كاتب إن JavaScript والـ database interfaces والـ logging applications والـ dynamic page generators كلهم بيشتغلوا على الـ server side <bdi dir=\"ltr\">(Book 8.1)</bdi>."
+    ],
+    [
+     "صح. موجودة في قايمة الـ software compatibility، مع الـ operating system versions والـ network software والـ concurrent applications والـ online services والـ firewalls <bdi dir=\"ltr\">(Book 8.4)</bdi>.",
+     "الـ connection types تبع قايمة الـ hardware، باسم <bdi dir=\"ltr\">Methodology in Connection</bdi>.",
+     "الـ RAM في قايمة الـ hardware configurations، مع الـ CPU types والـ graphics cards."
+    ],
+    [
+     "صح. الـ Internet resources مش في قايمة أشكال الـ content في الكتاب، اللي هي text و graphics و sounds و movie clips و fields و advertisements <bdi dir=\"ltr\">(Book 8.1, Content)</bdi>.",
+     "الـ graphics هي البند التاني في قايمة أشكال الـ content.",
+     "الـ sounds هي البند التالت في قايمة أشكال الـ content.",
+     "الـ movie clips اللي ينفع تتحمل هي البند الرابع في القايمة."
+    ],
+    [
+     "الـ white box testing بيختبر الكود الداخلي زي الـ dynamic content والـ database-driven pages.",
+     "الـ black box testing بيختبر الـ text والـ hyperlinks والـ graphics والـ forms من غير معرفة بالـ design.",
+     "الـ gray box testing بيعزل الـ defects اللي سببها design أو implementation وحش.",
+     "صح. الـ configuration and compatibility testing بيختبر الموقع على تركيبات مختلفة من الـ software والـ hardware <bdi dir=\"ltr\">(Book 8.4)</bdi>."
     ]
    ],
    "extra": [
@@ -2037,6 +2596,12 @@ AR.qa = {
     [
      "صح. الـ browsers مع الـ CSS هو البند رقم 2 في الـ compatibility.",
      "غلط. قايمة الـ compatibility فيها الـ browsers مع الـ CSS."
+    ],
+    [
+     "دول أدوات الـ web testing في المحاضرة؛ بيشغّلوا الصفحات في browser.",
+     "صح. السلايد: <span class=\"ltr\">\"Jest or Junit for unit testing and Selenium and cypress\"</span>",
+     "دي تقنيات Six Sigma وLean <bdi dir=\"ltr\">(L8)</bdi>.",
+     "دي أدوات الـ DMAIC <bdi dir=\"ltr\">(L10)</bdi>."
     ]
    ]
   },
@@ -2209,6 +2774,102 @@ AR.qa = {
      "صح. الـ defect age profile بيقيس الـ defects اللي ماتحلتش في فترة معينة؛ الـ removal rate بيعد اللي اتحلت (L6, Quality indicators).",
      "الـ Defect density بيحدد الأجزاء في الـ system اللي معرضة للـ defects؛ مش بيتابع كام واحد لسه ماتحلش مع الوقت.",
      "ده بيحكم هل جاهزين ننتقل للـ phase اللي بعدها."
+    ],
+    [
+     "الاختيار c بيطابق السلايد.",
+     "ناقصة: هدف الاختبار الأساسي إنه يلاقي الـ bugs ويبلّغ عنها، بس الـ tester لازم كمان يتابعها ويخليها تتصلّح <bdi dir=\"ltr\">(L6)</bdi>.",
+     "صح. المحاضرة 6، دور الـ tester: يتحمّل مسؤولية الـ bugs اللي لقاها، ويتابعها في الـ life cycle بتاعها، ويقنع فريق التطوير يصلّحها. وفاينل 2025/26 جاب نفس السؤال بنفس الإجابة.",
+     "المطوّرين هما اللي بيصلّحوا؛ الـ tester بيقنع الفريق يصلّح <bdi dir=\"ltr\">(L6)</bdi>."
+    ],
+    [
+     "الـ code coverage تقنية white-box <bdi dir=\"ltr\">(L3)</bdi>، مش نشاط على مستوى المؤسسة.",
+     "الـ QC بيفحص المنتج النهائي ويشيل العيوب (reactive)؛ مش نشاط الضمان على مستوى المؤسسة <bdi dir=\"ltr\">(L6)</bdi>.",
+     "صح. المحاضرة 6: الـ QA مركّز على الـ process ووقائي وبيغطي المؤسسة كلها: وضع standards ومنهجيات، ومتابعة وتقييم عملية التطوير، ومنع تكرار الأخطاء. والـ QC مركّز على المنتج وبيكتشف العيوب. وفاينل 2025/26 جاب نفس السؤال وإجابته Quality Assurance.",
+     "الـ data coverage تقنية white-box <bdi dir=\"ltr\">(L3)</bdi>، مش نشاط على مستوى المؤسسة."
+    ],
+    [
+     "اختيار True عكس النص: مثلاً الـ integrity (التحكم في الـ access) مهمة في سيستم بنك أكتر بكتير من لعبة بسيطة.",
+     "صح. الـ software quality خليط من factors بيختلف من application للتانية <bdi dir=\"ltr\">(Book 12.1)</bdi>."
+    ],
+    [
+     "اختيار True بيقلب الجملة: كلام الكتاب إن الـ quality management مفيد لأي صناعة، ومنها الـ IT.",
+     "صح. المبادئ دي ينفع تتطبق كمان على كل أنشطة الـ IT التانية <bdi dir=\"ltr\">(Book 12.3)</bdi>."
+    ],
+    [
+     "اختيار True بيدي الشغل للناس الغلط: الـ test group شغله يلاقي الـ bugs ويتأكد إنها اتصلحت.",
+     "صح. الـ management team بتاع الشركة هو اللي بيحط الـ quality assurance policies والـ objectives <bdi dir=\"ltr\">(Book Unit 12, Introduction)</bdi>."
+    ],
+    [
+     "صح. ده تعريف الكتاب للـ quality assurance <bdi dir=\"ltr\">(Book Unit 12, Introduction)</bdi>.",
+     "الـ configuration management بيسجل الـ configuration items وعلاقتها ببعض في الـ IT service support.",
+     "الـ software testing بيشغّل السيستم في ظروف محددة عشان يلاقي bugs، وهو جزء من الـ QA بس.",
+     "الـ release management بينفذ التغييرات في الـ IT services (تخطيط وتصميم وبناء واختبار)."
+    ],
+    [
+     "الـ service continuity management بيحافظ على الـ IT services شغالة لو حصلت مشكلة كبيرة في الـ business.",
+     "الـ usability دي quality factor: المجهود عشان تتعلم البرنامج وتشغّله.",
+     "صح. الـ auditing الدوري والـ reporting هم الـ tools الأساسية للـ quality control، والـ audit report هو اللي بيوصل المعلومة للـ management <bdi dir=\"ltr\">(Book 12.1)</bdi>.",
+     "الـ capacity management بيوفر احتياجات الـ performance الحالية والجاية للـ IT infrastructure."
+    ],
+    [
+     "الـ problem management بيقلل تأثير الـ incidents والـ problems اللي سببها errors في الـ infrastructure.",
+     "الـ change management بينظم التغييرات في الـ IT services ويتحكم فيها.",
+     "الـ financial management مسؤول عن الـ budgeting والـ accounting والـ charging للـ IT services.",
+     "صح. الـ service desk هو نقطة الاتصال الأساسية مع العملاء في الـ IT service support <bdi dir=\"ltr\">(Book 12.3)</bdi>."
+    ],
+    [
+     "صح. الـ testability عن البرنامج يقدر ينفذ الـ intended function لحد فين <bdi dir=\"ltr\">(Book 12.1)</bdi>.",
+     "الـ portability هي المجهود عشان تنقل البرنامج من بيئة للتانية.",
+     "الـ reusability هي قد إيه ينفع تستخدم البرنامج تاني في applications تانية.",
+     "الـ flexibility هي المجهود عشان تعدّل في البرنامج."
+    ],
+    [
+     "الـ quality control بيقارن المنتج بالـ standards ويصلّح المخالفات.",
+     "صح. الـ SQA بيضمن إن الـ principles والـ methods والـ procedures موجودة ومناسبة وبتتنفذ صح <bdi dir=\"ltr\">(Book 12.2.1)</bdi>.",
+     "الـ testing هدفه الاكتشاف: بيلاقي الـ bugs ويتابعها لحد ما تتصلح.",
+     "الـ metrics بتدي قياسات بس بتساعد في تقييم الـ process والـ product."
+    ],
+    [
+     "الـ problem management بيقلل التأثير السيئ للـ incidents والـ problems.",
+     "صح. الـ capacity management بيضمن إن الـ capacity والـ performance الحالية والجاية تتوفر في وقتها وبالتكلفة المتفق عليها <bdi dir=\"ltr\">(Book 12.3)</bdi>.",
+     "الـ change management بيتحكم في تغييرات الـ IT services عشان يقلل ضررها.",
+     "الـ configuration management بيحدد الـ configuration items ويسجلها ويعمل عنها reports."
+    ],
+    [
+     "دي أول task في الـ QA tasks الأساسية في الكتاب.",
+     "دي تاني task في الـ QA: guidelines لكل خطوة.",
+     "دي تالت task في الـ QA: checklists لكل خطوة.",
+     "صح. دي task من الـ software testing، أول واحدة في قايمته، فهي مش من الـ SQA <bdi dir=\"ltr\">(Book 12.2.1)</bdi>."
+    ],
+    [
+     "صح. ده تعريف الـ process compliance indicator بالظبط <bdi dir=\"ltr\">(Book 13.2)</bdi>.",
+     "اختيار False ينفع لو الكلام عن indicator تاني، زي progress اللي بيقيس كمية الشغل في كل phase."
+    ],
+    [
+     "صح. الـ metrics بتبين صحة الـ process والمشروع، وبتشوف الـ quality standards اتحققت بشكل منظم ولا لأ <bdi dir=\"ltr\">(Book 13.2)</bdi>.",
+     "اختيار False معناه إن المؤسسة هتعتمد على الآراء بس، والـ metrics معمولة أصلاً عشان تقلل الـ subjectivity."
+    ],
+    [
+     "اختيار True عكس الكتاب: مفيش مقاس واحد ينفع لكل المشاريع، فالـ measures الجامدة مش هتناسب الكل.",
+     "صح. الـ quality measures لازم تبقى flexible ومتعرّفة بوضوح وسهلة الحساب وسهلة الفهم <bdi dir=\"ltr\">(Book 13.2)</bdi>."
+    ],
+    [
+     "الـ organizational structures بترتب السلطة والـ communication، مش بتدي قياسات للقرارات.",
+     "الـ standards بتقول المستوى المطلوب إيه، لكن القياسات اللي بناخد عليها القرار بتيجي من الـ metrics.",
+     "صح. الـ metrics اللي بنطلعها من الـ software هي الأساس لقرارات الـ testing والـ design <bdi dir=\"ltr\">(Book 13.2)</bdi>.",
+     "الـ development manager بيقود الـ programmers، لكن أساس القرار هو الـ metrics."
+    ],
+    [
+     "صح. الـ process compliance بيقيس التزام الـ developer بالـ procedures اللي اتوافق عليها في أول المشروع <bdi dir=\"ltr\">(Book 13.2)</bdi>.",
+     "الـ defect density بيحدد الأجزاء اللي فيها defects كتير.",
+     "الـ complexity بيقيس الكود معقد قد إيه.",
+     "مفيش indicator بالاسم ده، ده خلط بين defect density وdefect detection efficiency."
+    ],
+    [
+     "الـ defect density بيحدد الأجزاء اللي فيها defects كتير، ومالوش دعوة بفترة زمنية.",
+     "الـ defect age profile بيعد الـ defects اللي <b>ماتحلتش</b> خلال فترة، يعني عكس السؤال.",
+     "الـ defect detection efficiency بيعد الـ defects اللي اكتشفناها في phase معينة، مش اللي اتحلت.",
+     "صح. الـ defect removal rate بيقيس عدد الـ defects اللي اتكشفت واتحلت خلال فترة <bdi dir=\"ltr\">(Book 13.2)</bdi>."
     ]
    ],
    "extra": [
@@ -2526,6 +3187,13 @@ AR.qa = {
      }
     },
     {
+     "h": "الـ CMMI قصاد الـ ISO 9001",
+     "pts": [
+      "<b>أربع فروق احفظهم</b>: <b>level من 1 لـ 5</b> قصاد <b>pass/fail</b>؛ و<b>practices بالتفصيل</b> قصاد <b>إيه اللي يتعمل مش إزاي</b>؛ و<b>software وIT</b> قصاد <b>أي industry</b>؛ و<b>re-appraisal</b> قصاد <b>audit كل سنة</b>. والاتنين <b>3 سنين</b>.",
+      "‡ الـ PDCA يعني <bdi dir=\"ltr\">Plan, Do, Check, Act</bdi>. والـ CMMI هو اللي جه بعد الـ CMM."
+     ]
+    },
+    {
      "h": "الـ Software engineering standards والـ SPICE",
      "pts": [
       "• الـ Software engineering standards بتضمن إن الـ development والـ testing والـ maintenance بتوع الـ software بيتعملوا صح <b>عن طريق إننا نمشي على guidelines محددة</b>.<br>• <b>فيه organizations مختلفة، منها جهات دولية ومحلية، بتعمل الـ Software Quality Assurance (SQA) standards وبتفرض تطبيقها.</b><br>• الـ organizations بتتحول أكتر وأكتر من standards <b>محلية لـ دولية</b>.<br>• الـ <b>IEEE والـ IEEE Computer Society</b> في مقدمة الحركة دي؛ ومن <b>1976</b> الـ IEEE ساهم جامد في الـ standardization، وده وصّل لـ <b>IEEE Software Engineering Standard Collection</b>، اللي <b>بقت أساس لـ international project process standards كتير</b>.",
@@ -2553,14 +3221,18 @@ AR.qa = {
     "الـ Control of non-conforming product (الـ element رقم 13).",
     "الـ Inspection and testing (الـ element رقم 10).",
     "الـ Software Process Improvement for Capability Determination (<bdi dir=\"ltr\">ISO/IEC&nbsp;15504</bdi>)، اتقدم سنة 1993.",
-    "1976 (الـ IEEE Software Engineering Standard Collection)."
+    "1976 (الـ IEEE Software Engineering Standard Collection).",
+    "الـ CMMI: appraisal بيدي <b>maturity level من 1 لـ 5</b>. والـ ISO 9001: audit نتيجته <b>pass/fail</b>.",
+    "الاتنين <b>3 سنين</b>. الـ CMMI محتاج re-appraisal؛ والـ ISO 9001 عليه audit كل سنة.",
+    "الـ approach بتاعه process-based (<b>الـ PDCA cycle</b>) مع risk-based thinking."
    ],
    "qa": [
     "الـ Level 1 Initial: الـ processes بتبقى unstructured و reactive ومش ثابتة، وده بيخلي الـ project management مش مستقر؛ والـ goals بتتحقق بشكل مش مضمون.<br>الـ Level 2 Repeatable: الـ basic project management practices بتدي نجاح بيتكرر؛ الـ organizations بتعمل project planning و requirement control و product modifications، وده بيضمن إدارة أحسن للتكلفة والـ schedule.<br>الـ Level 3 Defined: فيه processes standard بتتعمل وبتتحسن مع الوقت؛ الـ management بيضمن إنها ثابتة على مستوى الـ organization كلها، والـ teams بتعدلها على مقاسها.<br>الـ Level 4 Quantitatively Managed: تحكم statistical و quantitative؛ أداء المشروع بيتوقع وبيتدار بدقة، و quality مستقرة و variation قليلة.<br>الـ Level 5 Optimizing: تحسين مستمر incremental و innovative بـ quantitative goals عشان نحقق business objectives طويلة المدى.",
     "الـ 20 element هما:<span class=\"ltr\">Management responsibility, quality systems, contract review, design control, documentation and data control, purchasing, customer-supplied product control, product identification and traceability, process control, inspection and testing, inspection/measuring equipment, inspection and test status, control of non-conforming product, corrective and preventive action, handling/storage/packaging/delivery, quality records, internal quality audits, training, servicing, statistical techniques.</span>",
     "الـ 8 principles هما:<span class=\"ltr\">Customer focus, leadership, involvement of people, process approach, system approach to management, continuous improvement, factual decision making, mutually beneficial supplier relationships.</span>",
     "نعمل standard framework لتقييم الـ software process؛ نعمل organizational assessments للـ standards الجديدة؛ ونسهّل تبني تقييم الـ software process عالميًا في الصناعة.",
-    "بسيط وسهل يتحلل؛ الـ executives عارفينه؛ بيشرح مشاكل الـ IT للـ senior executives؛ بيساعد نجيب funding للمبادرات المهمة؛ والشركات الكبيرة والحكومات بيستخدموه عشان يعملوا benchmark لنفسهم."
+    "بسيط وسهل يتحلل؛ الـ executives عارفينه؛ بيشرح مشاكل الـ IT للـ senior executives؛ بيساعد نجيب funding للمبادرات المهمة؛ والشركات الكبيرة والحكومات بيستخدموه عشان يعملوا benchmark لنفسهم.",
+    "المقارنة (الـ CMMI الأول وبعدين الـ ISO 9001):<br>• الـ <b>Focus</b>: process improvement وmaturity في الـ software والـ IT؛ QMS يحقق احتياجات العميل والـ regulations.<br>• الـ <b>Developer</b>: الـ SEI في Carnegie Mellon؛ الـ ISO.<br>• الـ <b>Structure</b>: 5 maturity levels، staged أو continuous؛ process-based بالـ PDCA cycle مع risk-based thinking.<br>• الـ <b>Scope</b>: practices عميقة بالتفصيل؛ framework مرن بيقول إيه مش إزاي.<br>• الـ <b>Evaluation</b>: appraisal يدي level من 1 لـ 5؛ audit يدي pass/fail.<br>• الـ <b>Validity</b>: الاتنين 3 سنين؛ re-appraisal؛ annual surveillance audits.<br>• الـ <b>Industry</b>: software وdefense وaerospace؛ أي مجال.<br>• الـ <b>Cost</b>: عالية؛ متوسطة وأسرع."
    ],
    "quiz": [
     [
@@ -2626,6 +3298,74 @@ AR.qa = {
      "صح. الـ CMM اتعمل في الـ Software Engineering Institute (SEI) و Carnegie Mellon University تحت الـ U.S. Department of Defense (L7, CMM).",
      "الـ IEEE عمل الـ Software Engineering Standard Collection.",
      "المحاضرة مابتقولش إن Motorola هي اللي عملت الـ CMM؛ بتنسبه للـ SEI و Carnegie Mellon University تحت الـ U.S. DoD."
+    ],
+    [
+     "صح. اليونت بتوصفه إنه طريقة realistic and sensible بتشجع على approach منظم في تطوير المنتج <bdi dir=\"ltr\">(Book Unit 14, Introduction)</bdi>.",
+     "اختيار False غلط لأن السيستم ده معمول أصلاً عشان الشغل يبقى منظم ويتحسن باستمرار."
+    ],
+    [
+     "اختيار True بيتكلم عن حاجة تانية: الـ standards دي عن الـ software والـ processes بتاعته، مش الأجهزة.",
+     "صح. الـ standards دي قواعد للـ development والـ testing والـ maintenance بتوع الـ software <bdi dir=\"ltr\">(Book 14.3)</bdi>."
+    ],
+    [
+     "اختيار True بيتجاهل الفوايد: الشركات بتعرف بالـ CMM مستواها، وتتحسن خطوة خطوة، وتجيب تمويل للمشاريع.",
+     "صح. الـ CMM بيقيس maturity الـ development process وبيوجّه الشركات إزاي تحسّن الـ software quality <bdi dir=\"ltr\">(Book 14.1)</bdi>."
+    ],
+    [
+     "صح. الـ CMM معمول أساسًا لشركات الـ software development <bdi dir=\"ltr\">(Book 14.1)</bdi>.",
+     "اختيار False مش صح: الـ CMM بينفع في مجالات قريبة زي الـ project والـ risk management، بس أساسه الـ software development."
+    ],
+    [
+     "صح. الـ CMMI طلع في 2002 عشان يحسّن استخدام الـ maturity models في الـ software engineering <bdi dir=\"ltr\">(Book 14.1.1)</bdi>.",
+     "اختيار False محتاج تاريخ أو هدف تاني، والكتاب كاتب ده بالظبط. والـ CMMI بيغطي الـ software والـ systems engineering."
+    ],
+    [
+     "صح. في Level 1 الـ processes مش منظمة كويس وبتتغير بسرعة <bdi dir=\"ltr\">(Book 14.1.1)</bdi>.",
+     "الـ internal quality audits عنصر في الـ ISO 9000، مش وصف Level 1.",
+     "الـ capability baselines بتظهر في Level 4 بس، يعني Quantitatively Managed.",
+     "إدارة الـ suppliers من تحسينات Level 2، يعني Repeatable."
+    ],
+    [
+     "الـ CMM اتعمل في الـ SEI وCarnegie Mellon University تحت وزارة الدفاع الأمريكية.",
+     "الـ SPICE مشروع عشان يعمل طريقة standard لتقييم الـ software process.",
+     "صح. الـ ISO 9000 مجموعة standards مكتوبة نشرتها الـ International Organization for Standardization <bdi dir=\"ltr\">(Book 14.2)</bdi>.",
+     "الـ CMMI هو تطوير الـ CMM في 2002 للـ software والـ systems engineering."
+    ],
+    [
+     "الـ ISO 9000 معايير quality assurance عامة، مش مشروع لتقييم الـ process.",
+     "صح. الـ SPICE يعني <bdi dir=\"ltr\">Software Process Improvement for Capability Determination</bdi>، وبيدعم الـ international standards لتقييم الـ software process <bdi dir=\"ltr\">(Book 14.3)</bdi>.",
+     "الـ SEI هو المعهد اللي شارك في عمل الـ CMM.",
+     "الـ CMM هو الـ maturity model بالـ 5 levels، والـ SPICE مبادرة تانية من ISO وIEC."
+    ],
+    [
+     "صح. الـ ISO 9000 فيه 20 عنصر أساسي، من management responsibility لحد statistical techniques <bdi dir=\"ltr\">(Book 14.2)</bdi>.",
+     "تمانية ده عدد الـ quality management principles، زي customer focus وleadership.",
+     "خمسة ده عدد الـ maturity levels في الـ CMM.",
+     "الرقم 29 ده عدد الـ processes في الـ ISO/IEC 15504."
+    ],
+    [
+     "مستوى واحد يعني Initial بس، اللي كل المؤسسات بتبدأ منه.",
+     "اتنين يعني هنقف عند Repeatable، مستوى الـ project management الأساسي.",
+     "تلاتة يعني هنقف عند Defined وننسى Quantitatively Managed وOptimizing.",
+     "صح. الـ CMM فيه 5 levels من Initial لحد Optimizing، وماينفعش تنط مستوى <bdi dir=\"ltr\">(Book 14.1)</bdi>."
+    ],
+    [
+     "صح. ده الاسم الكامل في الكتاب <bdi dir=\"ltr\">(Book 14.3)</bdi>.",
+     "آخر كلمة غلط: المفروض Determination مش Evaluation.",
+     "فيه كلمتين غلط: المفروض Process مش Procedure، وDetermination مش Evaluation.",
+     "كلمة Procedure غلط: الـ SPICE بيقيّم الـ software process."
+    ],
+    [
+     "صح. دي الجهة اللي بتنشر الـ ISO 9000، والاسم المختصر من الكلمة اليوناني isos يعني متساوي <bdi dir=\"ltr\">(Book 14.2)</bdi>.",
+     "حرف الـ S مش software: معايير ISO بتنفع لأي نوع مؤسسة.",
+     "الـ ISO جهة دولية مش هندية.",
+     "حرف الـ I يعني International، والجهة دي بتكتب standards مش بتدير operations."
+    ],
+    [
+     "صح. الـ leadership ليها دور مهم جدًا في تحقيق أهداف المؤسسة (الـ principle التاني في ISO) <bdi dir=\"ltr\">(Book 14.2)</bdi>.",
+     "الـ customer focus هو الـ principle الأول: عن فهم احتياجات العميل وتحقيقها، مش الصفة اللي بتوصل للأهداف.",
+     "الممولين طرف من الأطراف المهتمة بس، والـ finance relations مش من مبادئ ISO.",
+     "المبدأ الخاص بالموظفين هو involvement of people، والـ hiring structure مش مذكورة."
     ]
    ],
    "extra": [
@@ -2816,6 +3556,18 @@ AR.qa = {
      "الـ Level 2 فيه basic project management بيدي نجاح بيتكرر.",
      "الـ Level 3 فيه processes standard على مستوى الـ organization.",
      "الـ Level 4 بيتحكم في الـ processes إحصائيًا، عكس الـ ad-hoc."
+    ],
+    [
+     "دي نتيجة الـ CMMI appraisal.",
+     "الـ sigma levels تبع الـ Six Sigma <bdi dir=\"ltr\">(L8)</bdi>.",
+     "صح. الـ certification body المعتمدة بتعمل audit ونتيجته binary.",
+     "الـ function pairs تبع اختبار الـ OOP <bdi dir=\"ltr\">(L4)</bdi>."
+    ],
+    [
+     "صح. بعدها الـ CMMI محتاج re-appraisal؛ والـ ISO 9001 عليه كمان audit كل سنة.",
+     "الـ ISO 9001 لأي مجال؛ والـ CMMI هو اللي مركز على software وIT وdefense وaerospace.",
+     "الـ SEI في Carnegie Mellon هي اللي عملت الـ CMMI.",
+     "العكس: الـ CMMI تكلفته عالية ومحتاج موارد كتير."
     ]
    ]
   },
@@ -2995,6 +3747,32 @@ AR.qa = {
      "صح. الـ principles بتاعة الـ Six Sigma: التركيز على العملاء، قرارات مبنية على حقائق و data دقيقة، التركيز على العمليات الداخلية، التخطيط المسبق، والـ teamwork التعاوني (L8, Principles).",
      "الحدس (intuition) عكس الـ principle بالظبط: قرارات الـ Six Sigma لازم تكون مبنية على حقائق و data دقيقة.",
      "التركيز على العملاء هو أول principle في الـ Six Sigma، والطريقة كلها هدفها رضا العميل."
+    ],
+    [
+     "الـ Measure بيقيس الأداء قصاد متطلبات العميل بأدوات إحصائية، قبل ما يبقى فيه حل <bdi dir=\"ltr\">(L8)</bdi>.",
+     "صح. المحاضرة 8: «C – Control: ركّز على مراقبة كل العمليات دي ومتوقفش»: قيس الأداء باستمرار وصلّح أي انحراف. والملخص بيكررها: «وأخيرًا Control: راقب عمليات التحسين باستمرار» <bdi dir=\"ltr\">(L8)</bdi>.",
+     "الـ Improve بيلاقي الحلول ويجربها ويطبقها؛ والـ Control هو اللي بيحافظ عليها <bdi dir=\"ltr\">(L8)</bdi>.",
+     "الـ Define بيحدد المشكلة (مستواها ومكانها وأثرها المالي) ويكوّن الفريق <bdi dir=\"ltr\">(L8)</bdi>.",
+     "الـ Analyze بيدور على الـ root causes من البيانات اللي اتجمعت <bdi dir=\"ltr\">(L8)</bdi>."
+    ],
+    [
+     "التباين بيعمل rework وتأخير، فبيطوّل الـ cycle time مش بيقصّره (معلومة Lean عامة).",
+     "صح. المحاضرة 8: الـ Six Sigma بيركّز على رضا العميل و«بيقلل الـ process variation لحد ما النتيجة تبقى 3.4 عيب في المليون». تباين أكتر يعني نتايج أكتر برا حدود العميل، يعني عيوب أكتر وفشل أكتر في تلبية المتطلبات؛ وجدول الـ normal curve في السلايد بيوضح إن كل ما الانتشار يزيد، الـ ppm برا الـ spec بيزيد <bdi dir=\"ltr\">(L8)</bdi>.",
+     "الـ 8 wastes (TIMWOODS) هما transportation وinventory وmotion وwaiting وoverproduction وover-processing وdefects وunderutilized skills (L10)؛ والـ variation هو اللي الـ Six Sigma بيقلله.",
+     "المحاضرة 8 بتقول إن الـ Six Sigma بيستهدف الأخطاء «في كل الأنشطة»: design وindustrial وcommercial."
+    ],
+    [
+     "الـ Control آخر مرحلة وبيراقب الحل عشان يفضل ثابت <bdi dir=\"ltr\">(L8)</bdi>.",
+     "الـ Define بيوصف المشكلة (مستواها ومكانها وأثرها المالي) ويكوّن الفريق؛ والـ Measure هو اللي بيحط لها أرقام <bdi dir=\"ltr\">(L8)</bdi>.",
+     "صح. المحاضرة 8: الـ Measure هو «تخطيط وتنفيذ قياس الأداء قصاد متطلبات وتوقعات العملاء»، وقياس العيوب بأدوات إحصائية. إنك تقيس الأداء الحالي قبل ما تغيّر حاجة ده الـ baseline، واللي بتقارن بيه التحسينات بعدين <bdi dir=\"ltr\">(L8)</bdi>.",
+     "الـ Improve بيلاقي الحلول ويجربها، وبتتقيّم قصاد الـ baseline بتاع الـ Measure <bdi dir=\"ltr\">(L8)</bdi>.",
+     "الـ Analyze بيدور على الـ root causes من بيانات الـ Measure <bdi dir=\"ltr\">(L8)</bdi>."
+    ],
+    [
+     "صح. المحاضرة 8: الـ Six Sigma بيقلل التباين لحد 3.4 عيب في المليون. <bdi dir=\"ltr\">3.4 / 1,000,000 = 0.00034%</bdi> معيب، فـ <bdi dir=\"ltr\">100% − 0.00034% = 99.99966%</bdi> من غير عيوب. (الـ <bdi dir=\"ltr\">±6σ = 99.9999998%</bdi> في السلايد لـ process متمركزة تمامًا؛ والـ 3.4 في المليون بتسمح بانحراف <bdi dir=\"ltr\">1.5σ</bdi>.)",
+     "حوالي 9,000 عيب في المليون، تقريبًا 3.9 sigma.",
+     "حوالي 2,000 عيب في المليون، تقريبًا 4.4 sigma.",
+     "حوالي 9,500 عيب في المليون، تقريبًا 3.8 sigma."
     ]
    ],
    "extra": [
@@ -3183,6 +3961,455 @@ AR.qa = {
     [
      "صح. الـ <bdi dir=\"ltr\">±5σ</bdi> جواها 99.999943% وبره منها 0.57 ppm.",
      "صف الـ <bdi dir=\"ltr\">±5σ</bdi> في الجدول بيقول كده بالظبط."
+    ]
+   ]
+  },
+  "9": {
+   "notes": [
+    {
+     "h": "يعني إيه software maintenance؟",
+     "pts": [
+      "الـ <b>software maintenance</b> هي <b>تعديل الـ software product بعد التسليم (after delivery)</b> عشان <b>نصلّح الـ faults</b>، أو <b>نحسّن الـ performance</b> أو أي صفات تانية.",
+      "هي العملية العامة لـ <b>تغيير الـ system بعد ما اتسلّم</b>.",
+      "فيه <b>فكرة غلط منتشرة</b>: إن الـ maintenance مجرد <b>تصليح defects</b>. لأ، دي بتشمل كمان requirements جديدة وبيئات جديدة وتحسينات.",
+      "هي <b>آخر مرحلة في الـ software life cycle</b>:<span class=\"ltr\">Requirements analysis and specification → System design → Implementation and unit test → Integration and system test → <b>Operation and maintenance</b></span>",
+      "بعد الـ release، مرحلة الـ maintenance بتخلّي الـ software <b>up to date</b> مع <b>تغيّرات البيئة</b> و<b>الـ user requirements اللي بتتغير</b>.",
+      "الـ maintenance مش هتتم <b>بكفاءة</b> غير لو <b>المراحل اللي قبلها اتعملت صح</b>."
+     ]
+    },
+    {
+     "h": "توزيع تكلفة الـ SDLC",
+     "pts": [
+      "الـ maintenance بتاخد حوالي <b>40–70%</b> من تكلفة الـ life cycle كله.",
+      "الـ pie chart اللي في السلايد <bdi dir=\"ltr\">(Schach 2002)</bdi> حاططها <b>67%</b>، يعني حوالي <b>التلتين</b>. وكل مراحل الـ development مع بعض <b>33%</b> بس."
+     ],
+     "figH": {
+      "qa-mt-cost": "الفلوس بتروح فين: الـ life cycle الأول، وبعدين جوّه الـ maintenance"
+     }
+    },
+    {
+     "h": "أسباب الـ maintenance وأهدافها والحاجة ليها",
+     "pts": [
+      "فيه <b>3 أسباب للـ maintenance</b>:<br>• مع الوقت الـ <b>requirements الأصلية ممكن تتغير</b> عشان تعبّر عن احتياجات العميل<br>• فيه <b>errors ما اتكشفتش وقت الـ development</b> بتظهر وقت الاستخدام ولازم تتصلّح<br>• بتظهر <b>تكنولوجيا جديدة</b>، زي hardware جديد أو operating system جديد",
+      "فيه <b>4 أهداف (aims) للـ software maintenance</b>:<br>• <b>نصلّح (correct)</b> الـ errors<br>• <b>نحسّن (enhance)</b> الـ software بتغيير الـ functions بتاعته<br>• <b>نحدّث (update)</b> الـ software<br>• <b>نكيّف (adapt)</b> الـ software عشان يتعامل مع تغيّرات البيئة",
+      "محتاجين <b>الـ maintenance عشان</b>:<br>• نصلّح الـ errors<br>• نمشي مع تغيّر الـ user requirements بمرور الوقت<br>• نمشي مع تغيّر الـ hardware/software environment<br>• نحسّن الـ system efficiency<br>• نعمل optimize للكود عشان يشتغل أسرع<br>• نعدّل الـ components<br>• نشيل أي side effects مش مرغوب فيها",
+      "يعني الـ maintenance مطلوبة عشان نضمن إن <b>الـ system يفضل محقق الـ user requirements</b>."
+     ]
+    },
+    {
+     "h": "الأنواع الأربعة للـ software maintenance",
+     "pts": [
+      "النوع <b>1: Corrective</b> (الـ bug fixing):<br>• ناخد كود موجود و<b>نصلّح fault</b> مخلّيه يحيد عن الـ <b>documented requirements</b><br>• بيركز على الـ bug fixing والـ errors اللي اتبلّغ عنها؛ والـ defects غالبًا لازم تتصلّح <b>فورًا أو في القريب</b><br>• <b>تصليح fault فيه احتمال <bdi dir=\"ltr\">20–50%</bdi> إنه يدخّل fault تاني</b><br>• أمثلة: login failure، لينك بايظ (broken link)، أخطاء حسابات",
+      "النوع <b>2: Adaptive</b> (الـ porting والـ migration):<br>• نغيّر في software موجود عشان <b>يتماشى مع بيئة بتتغير</b><br>• السلايد كمان بتقول إنه بيكيّف الكود الموجود عشان يقدّم features وfunctionality جديدة، وغالبًا كجزء من release جديد ومجهود development أكبر<br>• أمثلة: <b>OS updates</b> و<b>hardware upgrades</b>",
+      "النوع <b>3: Perfective</b> (الـ enhancements والـ scalability):<br>• ننفذ <b>user requirements جديدة أو اتغيرت</b> ليها علاقة بـ <b>functional enhancements</b><br>• بيشمل كل مجهود لتحسين <b>جودة</b> الـ software: الـ reliability والـ efficiency وإعادة ترتيب الكود عشان يبقى مفهوم أكتر<br>• أمثلة: <b>إضافة features جديدة أو dark mode</b>، ودعم <b>كذا لغة</b>",
+      "النوع <b>4: Preventive</b> (الـ documentation enhancements):<br>• <b>نتوقع المشاكل الجاية</b> ونحسّن الـ <b>maintainability</b> بحاجات زي الـ documenting والـ commenting أو حتى نعيد تنفيذ جزء<br>• مشهور أكتر باسم <b>software re-engineering</b>: الـ system القديم بيبقى هو الـ specification للجديد<br>• أمثلة: <b>performance monitoring</b> و<b>security audits</b>",
+      "فيه <b>كلمات بتدلّك في الامتحان</b>: الـ bug والـ fault والـ failure تبقى <b>corrective</b>؛ والـ OS أو الـ hardware أو الـ platform الجديد يبقى <b>adaptive</b>؛ والـ feature الجديدة والسرعة والجودة <b>perfective</b>؛ والمشاكل الجاية والـ latent faults والـ re-engineering <b>preventive</b>."
+     ],
+     "figH": {
+      "qa-mt-types": "جرّب: دي أنهي نوع maintenance؟"
+     }
+    },
+    {
+     "h": "نقارن الأنواع ونختار المناسب",
+     "pts": [
+      "الـ <b>reactive</b> هما الـ corrective والـ adaptive (حاجة حصلت خلاص). والـ <b>proactive</b> هما الـ perfective والـ preventive (إنت اللي بتبدأ)."
+     ]
+    },
+    {
+     "h": "توزيع مجهود الـ maintenance",
+     "pts": [
+      "فيه <b>نص</b> مجهود الـ maintenance رايح للـ <b>perfective</b>. وتصليح الـ bugs (corrective) حوالي <b>الخُمس</b> بس، والـ preventive <b>أصغر</b> نصيب.",
+      "خلّي بالك من <b>سؤال الميدترم</b> <span class=\"ltr\">\"Which stage of SDLC typically consumes the maximum cost and effort?\"</span> واختياراته الأربع أنواع: حسب السلايد دي الإجابة <b>perfective (50%)</b>، مع إن الـ key بتاع الكويز كان preventive."
+     ]
+    },
+    {
+     "h": "الـ software كيان بيتطور",
+     "pts": [
+      "الـ maintenance بتشمل <b>تصليح الـ errors</b>، و<b>تحسين الـ capabilities</b>، و<b>حذف الـ capabilities اللي بقت قديمة (obsolete)</b>، والـ <b>optimization</b>.",
+      "التغييرات <b>مفيش منها مفر</b>، فلازم نعمل mechanism عشان <b>نقيّم التعديلات ونتحكم فيها وننفذها</b>.",
+      "وبالتالي <b>أي شغل بيغيّر الـ software بعد ما اشتغل</b> بيتحسب maintenance.",
+      "مصطلح الـ <b>\"evolution\"</b> بيتستخدم مع الـ software من <b>الستينات (1960s)</b> عشان يعبّر عن الـ <b>growth dynamics</b> بتاعته."
+     ]
+    },
+    {
+     "h": "مشاكل الـ maintenance وحلولها",
+     "pts": [
+      "من <b>مشاكل الـ software maintenance</b>:<br>• أغلب البرامج <b>صعبة وغالية</b> في الـ maintenance<br>• تغييرات الـ software بتبقى <b>متصممة ومتنفذة وحش</b><br>• التصليح والتحسين كتير <b>بيدخّلوا bugs جديدة</b> لازم تتصلّح بعدين<br>• التغييرات كتير <b>مش متوثقة</b><br>• التغييرات كتير بتعمل <b>faults جديدة</b> في الـ system",
+      "من <b>المشاكل وإحنا بنعمل maintenance</b>:<br>• كتير البرنامج <b>كاتبه شخص أو جروب تاني</b><br>• كتير <b>اللي بيغيّره مش فاهمه كويس</b><br>• الـ program listings <b>مش structured</b><br>• الموظفين <b>بيتغيروا كتير (high staff turnover)</b><br>• فيه <b>information gap</b><br>• الـ systems <b>مش متصممة للتغيير</b>",
+      "فيه <b>3 حلول محتملة</b>:<br>• <b>إعادة توزيع الـ budget والـ effort</b><br>• <b>استبدال الـ system بالكامل</b><br>• <b>maintenance للـ system الموجود</b>"
+     ]
+    },
+    {
+     "h": "الـ maintenance process (بتيجي ارسم)",
+     "pts": [
+      "نبدأ بـ <b>تحديد الـ maintenance objective</b>: نصلّح program error، أو نضيف capabilities جديدة، أو نحذف features قديمة، أو optimization.",
+      "في <b><bdi dir=\"ltr\">Phase 1: Program understanding</bdi></b>: نحلل البرنامج عشان نفهمه. والصفات المرتبطة بيها: <b>complexity وdocumentation وself-descriptiveness</b>.",
+      "في <b><bdi dir=\"ltr\">Phase 2: Generating a maintenance proposal</bdi></b>: نطلّع maintenance proposal محدد عشان ننفذ الـ objective. والصفة: <b>extensibility</b>.",
+      "في <b><bdi dir=\"ltr\">Phase 3: Ripple effect</bdi></b>: نحسب حساب كل الـ ripple effect اللي بيحصل نتيجة التعديلات. والصفة: <b>stability</b>.",
+      "في <b><bdi dir=\"ltr\">Phase 4: Modified program testing</bdi></b>: نتأكد إن البرنامج بعد التعديل ليه <b>على الأقل نفس مستوى الـ reliability اللي كان قبل كده</b>. والصفة: <b>testability</b>.",
+      "هل <b>عدّى الـ testing؟</b> لو <b>Yes</b> يبقى خلصنا. ولو <b>No</b> نرجع لفوق خالص، لتحديد الـ maintenance objective.",
+      "الـ <b>Maintainability</b>: الأربع phases والـ quality attributes بتاعتهم كلهم مهمين، ومع بعض بيكوّنوا الـ maintainability. و<b>سهولة الـ maintenance بتاعة البرنامج بتعتمد على سهولة فهمه</b>."
+     ],
+     "figH": {
+      "qa-mt-process": "الـ maintenance process مرحلة مرحلة"
+     }
+    },
+    {
+     "h": "الـ Sheet 1 (محلول)",
+     "pts": [
+      "سؤال <b>Q1</b>: بتغيّر في system تغيير بيسيب الـ <b>functional specification زي ما هي</b> بس بيأثر على الـ design والـ source code. ده ممكن يبقى أي نوع maintenance <b>ماعدا واحد</b>. أنهي؟<br><b>الإجابة: (c) Perfective.</b> لأنه بينفذ <b>user requirements جديدة أو اتغيرت</b> (functional enhancements)، فالـ functional specification نفسها بتتغير. أما الـ corrective فبيرجّع الكود للـ specification الموجودة، والـ adaptive بيخلّي نفس الـ functions شغالة في بيئة جديدة، والـ preventive بيحسّن الـ maintainability من غير ما يغيّر اللي الـ system بيعمله.",
+      "‡ تعريف الـ adaptive في السلايد فيه كمان \"new features and functionality\"، فاكتب السبب مع إجابتك: الـ adaptive سببه <b>البيئة</b>، والـ perfective سببه <b>الـ user requirements</b>.",
+      "باقي الأسئلة <b><bdi dir=\"ltr\">Q2–Q5</bdi></b> (التعريف والأسباب، ارسم الـ process، الأهداف، توزيع التكلفة) محلولين في تاب الـ <b>Q&amp;A</b> بتاع المحاضرة دي."
+     ]
+    }
+   ],
+   "cards": [
+    "تعديل الـ software product <b>بعد التسليم</b> عشان نصلّح faults أو نحسّن الـ performance أو صفات تانية.",
+    "من <b>40 لـ 70%</b>؛ والـ pie chart في السلايد: <b>67%</b>.",
+    "هما <b>corrective وadaptive وperfective وpreventive</b>.",
+    "تصليح faults مخلّية الكود يحيد عن الـ documented requirements (زي login failure أو broken link).",
+    "تغيير الـ software عشان يتماشى مع <b>بيئة بتتغير</b> (OS updates أو hardware upgrades)؛ يعني porting وmigration.",
+    "تنفيذ <b>user requirements</b> جديدة أو اتغيرت وتحسين الجودة (features جديدة، dark mode، لغات أكتر).",
+    "توقّع <b>المشاكل الجاية</b> وتحسين الـ maintainability؛ ومشهور باسم <b>software re-engineering</b>.",
+    "الـ <b>reactive</b>: corrective وadaptive. والـ <b>proactive</b>: perfective وpreventive.",
+    "الـ perfective <b>50%</b>، والـ adaptive <b>25%</b>، والـ corrective <b>21%</b>، والـ preventive <b>4%</b>.",
+    "من <b>20 لـ 50%</b>.",
+    "أول حاجة program understanding، وبعدين generating a maintenance proposal، وبعدين الـ ripple effect، وآخر حاجة modified program testing.",
+    "الـ understanding: complexity وdocumentation وself-descriptiveness. والـ proposal: <b>extensibility</b>. والـ ripple effect: <b>stability</b>. والـ testing: <b>testability</b>.",
+    "إعادة توزيع الـ budget والـ effort؛ استبدال الـ system بالكامل؛ maintenance للـ system الموجود.",
+    "سهولة <b>فهم</b> البرنامج.",
+    "مستخدمة من <b>الستينات</b> عشان تعبّر عن الـ growth dynamics بتاعة الـ software."
+   ],
+   "qa": [
+    "الاستثناء هو <b>(c) Perfective maintenance</b>.<br>• الـ perfective بينفذ <b>user requirements جديدة أو اتغيرت</b> (functional enhancements)، فالـ <b>functional specification نفسها بتتغير</b>.<br>• الـ <b>corrective</b>: بيصلّح fault عشان الكود يطابق الـ documented requirements الموجودة؛ والـ specification ثابتة.<br>• الـ <b>adaptive</b>: نفس الـ functions، بس تشتغل في بيئة اتغيرت (OS أو hardware).<br>• الـ <b>preventive</b>: بيحسّن الـ maintainability (documenting أو commenting أو إعادة تنفيذ جزء) من غير ما يغيّر اللي الـ system بيعمله.",
+    "الـ <b>software maintenance</b> هي تعديل الـ software product <b>بعد التسليم</b> عشان نصلّح faults أو نحسّن الـ performance أو صفات تانية.<br><b>الأسباب</b>:<br>• مع الوقت الـ <b>requirements الأصلية ممكن تتغير</b> حسب احتياجات العميل<br>• <b>errors ما اتكشفتش</b> وقت الـ development بتظهر وقت الاستخدام ولازم تتصلّح<br>• <b>تكنولوجيا جديدة</b> بتظهر، زي hardware أو operating system جديد",
+    "في <b>الرسم</b> (boxes من فوق لتحت بينهم أسهم):<span class=\"ltr\">Determine maintenance objective → Program understanding → Generate particular maintenance proposal → Account for ripple effect → Testing → Pass testing?</span>لو <b>Yes</b> نخرج، ولو <b>No</b> سهم راجع لأول box.<br><b>الكلام اللي على اليمين</b>:<br>• الـ objective: correct program error، add new capabilities، delete obsolete features، optimization<br>• الـ understanding: complexity، documentation، self-descriptiveness<br>• الـ proposal: extensibility<br>• الـ ripple effect: stability<br>• الـ testing: testability<br><b>الـ phases</b>:<br>(1) الـ <b>Program understanding</b>: نحلل البرنامج عشان نفهمه.<br>(2) الـ <b>Generating a maintenance proposal</b>: عشان ننفذ الـ objective.<br>(3) الـ <b>Ripple effect</b>: نحسب حساب نتايج التعديلات.<br>(4) الـ <b>Modified program testing</b>: على الأقل نفس مستوى الـ reliability اللي كان.<br>والـ phases مع الصفات بتاعتهم بيكوّنوا الـ <b>maintainability</b>.",
+    "الأهداف أربعة:<br>• <b>نصلّح الـ errors</b>.<br>• <b>نحسّن (enhance)</b> الـ software بتغيير الـ functions.<br>• <b>نحدّث (update)</b> الـ software.<br>• <b>نكيّف (adapt)</b> الـ software مع تغيّرات البيئة.",
+    "أغلب الفلوس بتتصرف <b>بعد التسليم</b>: الـ maintenance بتاخد حوالي <b>40–70%</b> من تكلفة الـ life cycle، و<b>67%</b> في الـ chart بتاع المحاضرة. والباقي متوزع على الـ development: requirements 2% وspecifications 5% وdesign 6% وcoding 5% وunit testing 7% وintegration 8% (مع بعض <b>33%</b>). يعني <b>بناء</b> الـ system حوالي التلت، و<b>إنه يفضل شغال ومفيد</b> حوالي التلتين.",
+    "المقارنة:<br>• الـ <b>Corrective</b> (reactive): نصلّح defects بعد ما المشاكل تحصل؛ زي login failure أو broken link.<br>• الـ <b>Adaptive</b> (reactive): نحافظ على الـ compatibility لما البيئة تتغير؛ زي OS update أو hardware upgrade.<br>• الـ <b>Perfective</b> (proactive): نحسّن الـ features والـ performance في strategic planning cycles؛ زي dark mode أو كذا لغة.<br>• الـ <b>Preventive</b> (proactive): نقلل الـ risks الجاية قبل ما المشاكل تظهر؛ زي performance monitoring أو security audits؛ واسمه كمان software re-engineering.<br>المجهود: perfective 50%، adaptive 25%، corrective 21%، preventive 4%.",
+    "<b>المشاكل</b>: البرنامج كاتبه حد تاني؛ واللي بيغيّره مش فاهمه كويس؛ والـ listings مش structured؛ والموظفين بيتغيروا كتير؛ وفيه information gap؛ والـ systems مش متصممة للتغيير؛ والتغييرات كتير مش متوثقة وبتدخّل bugs جديدة.<br><b>الحلول المحتملة</b>: (1) إعادة توزيع الـ budget والـ effort، (2) استبدال الـ system بالكامل، (3) maintenance للـ system الموجود."
+   ],
+   "quiz": [
+    [
+     "الـ corrective بيصلّح fault عشان الكود يطابق الـ specification الموجودة؛ والـ specification مش بتتغير.",
+     "الـ adaptive بيخلّي نفس الـ functions شغالة في بيئة اتغيرت، فالـ functional specification ممكن تفضل زي ما هي.",
+     "صح. الـ perfective بينفذ user requirements جديدة أو اتغيرت (functional enhancements)، فالـ functional specification نفسها بتتغير.",
+     "الـ preventive بيحسّن الـ maintainability (documenting أو commenting أو إعادة تنفيذ جزء) من غير ما يغيّر اللي الـ system بيعمله."
+    ],
+    [
+     "تحسين أو إعادة تصميم software شغال ده perfective maintenance.",
+     "تصليح أخطاء حصلت فعلًا ده corrective maintenance، عكس إنك تتصرف قبل ما الخطأ يظهر.",
+     "تظبيط الـ software أو البيانات على بيئة جديدة ده adaptive maintenance (migration).",
+     "صح. الـ preventive maintenance بيتوقع المشاكل الجاية وبيحسّن الـ maintainability (L9)، فبيصلّح الـ latent faults قبل ما تبقى أخطاء فعلية. والتوقيت بتاعه قبل ما المشاكل تظهر."
+    ],
+    [
+     "الـ perfective بيضيف أو يحسّن features أو أداء؛ تغيّر البيئة مش سببه.",
+     "الـ corrective بيصلّح أخطاء ظهرت؛ هنا مفيش حاجة بايظة.",
+     "الـ preventive بيصلّح latent faults قبل ما تبقى أخطاء؛ مش بيتعمل بسبب بيئة جديدة.",
+     "صح. الـ adaptive maintenance بيغيّر في software موجود عشان يتماشى مع بيئة بتتغير؛ والـ OS updates هي مثال السلايد نفسها (L9)."
+    ],
+    [
+     "بالعكس: الـ adaptive maintenance بيخلي الـ software شغال لما البيئة تتغير.",
+     "ده الـ Coding phase، قبل الـ Testing والـ Maintenance <bdi dir=\"ltr\">(L1)</bdi>.",
+     "صح. الـ software maintenance هي تعديل الـ product بعد التسليم عشان نصلّح faults أو نحسّن الـ performance أو صفات تانية (L9)؛ والتكيّف مع تغيّرات البيئة واحد من أهدافها الأربعة.",
+     "دي مراحل الـ Analysis والـ Design الأولى، قبل الـ maintenance بكتير <bdi dir=\"ltr\">(L1)</bdi>."
+    ],
+    [
+     "صح. الاختيارات أنواع maintenance، فالسؤال بيسأل أنهي نوع بياخد أكتر. رسمة المحاضرة 9 عن توزيع المجهود: perfective 50% وadaptive 25% وcorrective 21% وpreventive 4%. (والـ maintenance نفسها 67% من تكلفة الـ life cycle.)",
+     "25% من مجهود الـ maintenance، نص الـ perfective (L9).",
+     "أصغر نسبة، 4% (L9). ودي كانت إجابة الكويز، عكس رسمة المحاضرة نفسها.",
+     "21%: أغلب المجهود في تغيير software شغال، مش تصليح أخطاء (L9)."
+    ],
+    [
+     "تصليح الأخطاء ده corrective؛ واكتشاف الـ latent faults بدري ده preventive.",
+     "الـ restructuring مذكور في سلايد الـ perfective بس كوسيلة؛ و«من غير تغيير الـ functionality» أقرب للـ preventive (الـ maintainability) (L9).",
+     "التظبيط على hardware جديد ده adaptive maintenance.",
+     "صح. الـ perfective maintenance بينفذ user requirements جديدة أو اتغيرت (functional enhancements) وبيحسّن الـ reliability أو الـ efficiency (L9): أداء وسرعة وfeatures جديدة. وبياخد أكبر نسبة من المجهود، 50%."
+    ],
+    [
+     "صح. الـ corrective maintenance بياخد كود موجود ويصلّح fault مخلّيه يحيد عن الـ documented requirements؛ والسلايد كاتبة جنبه \"Bug Fixing\" (L9).",
+     "الـ perfective بيحسّن الأداء أو يضيف features؛ مفيش حاجة بايظة.",
+     "الـ preventive بيصلّح latent faults قبل ما تبقى أخطاء؛ هنا الـ bugs ظهرت خلاص.",
+     "الـ adaptive بيظبط الـ software على بيئة اتغيرت (OS أو hardware جديد)."
+    ]
+   ],
+   "extra": [
+    [
+     "دي نسبة الـ integration.",
+     "دي كل حاجة ماعدا الـ maintenance:<span class=\"ltr\">2 + 5 + 6 + 5 + 7 + 8</span>",
+     "دي نسبة الـ perfective <i>جوّه</i> مجهود الـ maintenance، مش نسبة الـ maintenance من الـ life cycle.",
+     "صح. الـ chart <bdi dir=\"ltr\">(Schach 2002)</bdi> بيدي الـ maintenance نسبة 67%؛ والكلام بيقول 40–70%."
+    ],
+    [
+     "الـ corrective 21%.",
+     "صح. الـ perfective 50% من مجهود الـ maintenance في الرسمة بتاعة المحاضرة.",
+     "الـ preventive أصغر نسبة، 4%.",
+     "الـ adaptive 25%."
+    ],
+    [
+     "مفيش حاجة بايظة؛ مفيش fault بيتصلّح.",
+     "البيئة (OS أو hardware) ما اتغيرتش؛ المستخدمين هما اللي طلبوا زيادة.",
+     "صح. الـ features الجديدة والـ dark modes والـ multiple languages هما أمثلة السلايد على الـ perfective.",
+     "الـ preventive بيتوقع مشاكل جاية؛ مش بيضيف features."
+    ],
+    [
+     "صح. بيدوروا على المشاكل قبل ما تظهر.",
+     "أمثلة الـ corrective هي login failure وbroken link وأخطاء الحسابات.",
+     "أمثلة الـ adaptive هي OS updates وhardware upgrades.",
+     "أمثلة الـ perfective هي features جديدة وdark modes وكذا لغة."
+    ],
+    [
+     "الـ corrective هو الـ bug fixing.",
+     "الـ adaptive هو الـ porting والـ migration.",
+     "الـ perfective هو الـ enhancements والـ scalability.",
+     "صح. السلايد بتقول <span class=\"ltr\">\"More commonly known as Software Re-engineering\"</span> والـ system القديم بيبقى هو الـ specification للجديد."
+    ],
+    [
+     "صح. الـ corrective بييجي بعد ما المشكلة تحصل، والـ adaptive لما البيئة تتغير.",
+     "دول الاتنين الـ proactive.",
+     "الـ preventive يبقى proactive: بيتصرف قبل ما المشاكل تظهر.",
+     "الـ perfective يبقى proactive: بييجي في strategic planning cycles."
+    ],
+    [
+     "قليلة قوي؛ التصليح فيه مخاطرة.",
+     "صح. <span class=\"ltr\">\"Fixing a fault has 20 to 50% chances of introducing another fault\"</span>",
+     "دي نسبة الـ maintenance من تكلفة الـ life cycle.",
+     "دي نسبة الـ maintenance في الـ pie chart."
+    ],
+    [
+     "معكوسة؛ مينفعش تختبر تغيير لسه ما اتعملش.",
+     "لازم تفهم البرنامج قبل ما تقترح تغيير، والـ ripple effect قبل الـ testing.",
+     "صح. دي الـ phases من 1 لـ 4 في السلايد.",
+     "الـ ripple effect نتيجة للتعديل المقترح، فالـ proposal بييجي الأول."
+    ],
+    [
+     "الـ extensibility تبع الـ maintenance proposal.",
+     "الـ testability تبع الـ testing.",
+     "الـ self-descriptiveness تبع الـ program understanding، مع الـ complexity والـ documentation.",
+     "صح. البرنامج الـ stable بيقاوم الـ ripple effect بتاع التغييرات."
+    ],
+    [
+     "الـ flowchart بيخرج بس من الـ \"Yes\".",
+     "صح. سهم الـ \"No\" بيرجع لأول box.",
+     "السهم بيروح لأول الـ flowchart، مش لـ phase 3.",
+     "الاستبدال الكامل حل لمشاكل الـ maintenance عمومًا، مش خطوة في الـ flowchart ده."
+    ],
+    [
+     "ده أول حل في القايمة.",
+     "ده تاني حل في القايمة.",
+     "صح. الـ high staff turnover واحدة من المشاكل، مش حل.",
+     "ده تالت حل في القايمة."
+    ],
+    [
+     "صح. ده نص كلام السلايد عن الـ phase 4.",
+     "الـ testing مينفعش يثبت إن مفيش bugs، والسلايد مش طالبة كده.",
+     "إضافة features دي objective، مش اللي الـ testing بيتأكد منه.",
+     "الـ perfective بس هو اللي بيغيّر الـ specification."
+    ],
+    [
+     "دي الـ \"common perception\" اللي السلايد بتصححها. الـ corrective 21% بس من المجهود.",
+     "صح. الـ maintenance هي العملية العامة لتغيير الـ system بعد ما اتسلّم."
+    ],
+    [
+     "إعادة توزيع الـ budget حل من الحلول؛ لكن السلايد رابطة الـ maintainability بالفهم.",
+     "مش مذكورة في المحاضرة.",
+     "الـ hardware الجديد بيعمل شغل adaptive؛ مش بيسهّل الـ maintenance.",
+     "صح. <span class=\"ltr\">\"How easy is to maintain a program depends on how easy is to understand it\"</span>"
+    ]
+   ]
+  },
+  "10": {
+   "notes": [
+    {
+     "h": "الـ Six Sigma والـ Lean: تعريفين",
+     "pts": [
+      "الـ <b>Six Sigma</b>: methodology بتعتمد جدًا على <b>الـ data والـ statistics</b>، ومهمتها الأساسية <b>تقليل الـ variation</b>. وهدفها جودة قريبة من الكمال بإنها تقلل الـ defects لـ <b>3.4 defects per million opportunities</b> بس، باستخدام framework من خمس خطوات اسمه <b>DMAIC</b>.",
+      "الـ <b>Lean</b>: methodology بتركز على <b>تقليل الـ waste (الهدر)</b>، وهدفها <b>تسرّع الـ processes وتزوّد المرونة</b>. وفلسفتها إننا نعظّم <b>القيمة اللي بتوصل للعميل</b> بإننا نشيل أي خطوات أو أنشطة مش بتضيف قيمة حقيقية.",
+      "الـ Six Sigma كمان <b>statistical management system</b> بيركز على رضا العميل وتقليل الـ waste وتحسين الجودة وتحسين الأداء المالي والزمني. والهدف <b>zero defects</b>.",
+      "الـ <b>Lean Six Sigma</b> بيدمج <b>التخلص من الـ waste</b> بتاع الـ Lean مع <b>تقليل الـ defects</b> بتاع الـ Six Sigma عشان نوصل لأحسن أداء."
+     ]
+    },
+    {
+     "h": "الـ DMAIC: الهدف والأسئلة والأدوات",
+     "pts": [
+      "اربط كل tool بالـ stage بتاعتها:<span class=\"ltr\">VOC → Define<br>flowcharts → Measure<br>fishbone and 5 Whys → Analyze<br>brainstorming and 5S → Improve<br>SPC charts → Control</span>",
+      "نفس السلايد فيها عجلة الـ <b>DMADV</b>:<span class=\"ltr\">Define, Measure, Analyze, <b>Design, Verify</b></span>وأول تلات خطوات مشتركين مع الـ DMAIC."
+     ],
+     "figH": {
+      "qa-lean-dmaic": "الـ DMAIC مرحلة مرحلة: الهدف والسؤال والأدوات"
+     }
+    },
+    {
+     "h": "مراحل تنفيذ الـ Six Sigma وتطبيقات الـ Lean Six Sigma",
+     "pts": [
+      "الـ <b>Implementation phases</b>:<br>(1) نحدد ونختار <b>المشاريع المهمة</b><br>(2) نخصص <b>موظفين عندهم خبرة</b> لمهام التحسين<br>(3) نجهز <b>document مكتوب</b> للمشروع: الأسباب والأهداف والـ scope<br>(4) الـ <b>training</b>: measurement وanalysis وprocess redesign وplanning وproblem-solving<br>(5) <b>ننفذ</b> الـ process ونقدم حلول عملية ونطبقها<br>(6) <b>نسلّم</b> الحلول",
+      "من <b>تطبيقات الـ Lean Six Sigma</b>:<br>• engineering وproduct development<br>• manufacturing وplant operations<br>• supply chain وlogistics<br>• sales وmarketing<br>• customer service وsupport operations",
+      "بيمشي مع <b>الـ business processes اللي بتتكرر وبتتقاس</b>. إجابة \"not applicable\" في الميدترم كانت <b>اختيار أحسن موظف في السنة</b>: ‡ ده قرار بيتاخد مرة، مش process فيها defects أو waste نقيسهم."
+     ]
+    },
+    {
+     "h": "الـ Lean model",
+     "pts": [
+      "بيركز على <b>تعظيم القيمة للعميل</b> بالتخلص من الـ waste وتحسين الـ operational efficiency. وعكس الـ Six Sigma اللي بيستهدف الـ variation والـ defects، الـ Lean بيركز على <b>تبسيط الـ workflows</b> وشيل الأنشطة اللي مش بتضيف قيمة.",
+      "أما <b>الأصل</b> فهو الـ <b>Toyota Production System (TPS)</b>؛ والسلايد بتأرّخه في <b>الـ 1980s</b>. واشتهر كفلسفة لتحقيق operational efficiency عالية.",
+      "وأما <b>الهدف الأساسي</b> فهو <b>رضا العميل</b>، بإننا نسلّم منتجات عالية الجودة <b>بأقل موارد وتكلفة أقل وسرعة أحسن</b>."
+     ]
+    },
+    {
+     "h": "الـ Lean قصاد الـ Six Sigma",
+     "pts": [
+      "في سطر واحد: <b>الـ Lean بيخليها أسرع، والـ Six Sigma بيخليها أدق</b>، والـ Lean Six Sigma عايز الاتنين."
+     ]
+    },
+    {
+     "h": "الـ eight wastes في الـ software: الـ TIMWOODS",
+     "pts": [
+      "الـ wastes دي <b>بتقلل الـ efficiency وتزوّد الـ operational costs</b>. والحروف الأولى:<span class=\"ltr\"><b>T I M W O O D S</b></span>",
+      "رقم <b>1: Transportation</b>: نقل الـ task أو الكود بين ناس كتير (من الـ analyst للـ designer للـ programmer للـ tester للـ project manager). وكل <b>hand-off</b> بيزوّد احتمال سوء الفهم وضياع الـ context.",
+      "رقم <b>2: Excess inventory</b>: كود كتير و<b>features نص مخلصة</b> واقفة في branch من غير merge ولا test ولا release.",
+      "رقم <b>3: Excess motion</b>: <b>التنقل المستمر بين كذا task</b> (multitasking)، أو اجتماعات كتير ملهاش لازمة بتكسر التركيز.",
+      "رقم <b>4: Waiting</b>: استنّي رد العميل، أو موافقة الإدارة، أو build وdeployment طويل بسبب <b>قلة الـ automation</b>.",
+      "رقم <b>5: Overproduction (extra features)</b>: نعمل features معقدة العميل <b>ما طلبهاش</b> ومحدش هيستخدمها.",
+      "رقم <b>6: Over-processing</b>: <b>كود معقد زيادة</b> لمشكلة بسيطة، أو documentation طويلة محدش هيقراها.",
+      "رقم <b>7: Defects (bugs)</b>: bugs بتظهر بسبب <b>قلة الـ automated testing</b>، فالـ team يقعد أيام أو أسابيع يصلّح بدل ما يبني.",
+      "رقم <b>8: Underutilized skills</b>: نشغّل programmers شاطرين في <b>مهام روتينية</b> زي manual data entry، أو نتجاهل أفكارهم التقنية.",
+      "فيه <b>حاجات سهل تتلخبط</b>: الـ overproduction يعني features محدش طلبها، والـ over-processing يعني شغل زيادة على حاجة مطلوبة. والـ transportation يعني <b>الشغل</b> هو اللي بيتنقل بين الناس، والـ motion يعني <b>الشخص</b> هو اللي بيتنقل بين الـ tasks."
+     ],
+     "figH": {
+      "qa-lean-wastes": "جرّب: ده أنهي waste؟"
+     }
+    },
+    {
+     "h": "مثالين عمليين",
+     "pts": [
+      "في <b>المثال 1</b>: شركة تصنيع متوسطة عندها raw materials داخلة بانتظام، بس <b>الـ output مش زي المتوقع</b>: الـ inefficiencies عملت waste وإنتاجية ضايعة وتكلفة أعلى.",
+      "في <b>المثال 2</b>: شركة متوسطة عندها حوالي <b>15% منتجات معيبة</b>، وده زوّد تكلفة الـ waste والـ rework وأثّر على سمعتها.",
+      "‡ محسوبة من الجداول: الـ waste نزل 30 نقطة، والـ defect rate نزل 10.5 نقطة:<span class=\"ltr\">(45 − 15) ÷ 45 ≈ <b>67%</b><br>(15 − 4.5) ÷ 15 = <b>70%</b></span>"
+     ]
+    },
+    {
+     "h": "الـ belts والأدوات",
+     "pts": [
+      "الـ <b>belts</b>: الـ <b>Yellow</b> لكل الموظفين؛ والـ <b>Green</b> للـ executive employees؛ والـ <b>Black</b> للـ middle والـ senior management؛ والـ <b>Master Black</b> للـ senior management. والـ White أول درجة في رسمة الـ certification. (زي المحاضرة 8.)",
+      "الـ <b>Tools and techniques</b>:<span class=\"ltr\">5S, seven wastes, value stream mapping, visual workspace, Voice of Customer (VOC), Kaizen, Kanban, regression analysis</span>",
+      "قايمة الأدوات بتقول <b>seven</b> wastes، وسلايدز الـ wastes فيها <b>eight</b>. ‡ القايمة الكلاسيكية سبعة؛ والتامن، الـ underutilized skills، اتضاف بعدين."
+     ]
+    }
+   ],
+   "cards": [
+    "الـ methodology اللي <b>بتقلل الـ waste</b> عشان تسرّع الـ processes وتزوّد المرونة وتعظّم القيمة للعميل.",
+    "بيدمج <b>التخلص من الـ waste</b> بتاع الـ Lean مع <b>تقليل الـ defects</b> بتاع الـ Six Sigma.",
+    "الـ 8 wastes بالترتيب:<span class=\"ltr\">Transportation, Inventory, Motion, Waiting, Overproduction, Over-processing, Defects, Skills</span>",
+    "من الـ <b>Toyota Production System (TPS)</b>؛ والسلايد بتقول الـ 1980s.",
+    "الـ Lean: نتخلص من الـ waste. والـ Six Sigma: نقلل الـ variation والـ defects.",
+    "الـ Lean: تسليم أسرع. والـ Six Sigma: الـ process stability.",
+    "الـ project requirements والـ <b>Voice of the Customer (VOC)</b>.",
+    "الـ <b>flowcharts</b> والـ data collection sheets وحساب الـ sigma level الحالي.",
+    "الـ <b>fishbone (Ishikawa)</b> diagram والـ <b>5 Whys</b>.",
+    "الـ brainstorming والـ <b>5S</b> وتطبيق الـ Agile model.",
+    "الـ <b>SPC charts</b> (Statistical Process Control) والـ control plan.",
+    "الـ overproduction: features <b>محدش طلبها</b>. والـ over-processing: <b>شغل زيادة</b> (كود معقد أو documents طويلة) على حاجة مطلوبة.",
+    "الـ transportation: <b>الـ task</b> بتتنقل بين الناس. والـ motion: <b>الـ programmer</b> بيتنقل بين tasks أو قاعد في اجتماعات ملهاش لازمة.",
+    "الـ engineering وproduct development؛ والـ manufacturing؛ والـ supply chain والـ logistics؛ والـ sales والـ marketing؛ والـ customer service.",
+    "الـ waste من 45% لـ <b>15%</b>؛ والـ defect rate من 15% لـ <b>4.5%</b>."
+   ],
+   "qa": [
+    "المقارنة (الـ Lean الأول وبعدين الـ Six Sigma):<br>• الـ <b>Goal</b>: التخلص من الـ waste؛ تقليل الـ variation والـ defects.<br>• الـ <b>Focus</b>: speed وflow؛ quality وaccuracy.<br>• الـ <b>Method</b>: workflow optimization؛ statistical analysis.<br>• الـ <b>Approach</b>: waste removal؛ الـ DMAIC framework.<br>• الـ <b>Outcome</b>: تسليم أسرع؛ process stability.<br>والـ <b>Lean Six Sigma</b> بيدمج التخلص من الـ waste مع تقليل الـ defects عشان أحسن أداء.",
+    "الـ 8 wastes:<br>(1) الـ <b>Transportation</b>: task بتتنقل من الـ analyst للـ designer للـ programmer للـ tester.<br>(2) الـ <b>Excess inventory</b>: features نص مخلصة واقفة في branch.<br>(3) الـ <b>Excess motion</b>: multitasking واجتماعات ملهاش لازمة.<br>(4) الـ <b>Waiting</b>: استنّي رد العميل أو الموافقات أو build بطيء.<br>(5) الـ <b>Overproduction</b>: features العميل ما طلبهاش.<br>(6) الـ <b>Over-processing</b>: كود معقد زيادة أو documents محدش بيقراها.<br>(7) الـ <b>Defects</b>: bugs بسبب قلة الـ automated testing.<br>(8) الـ <b>Underutilized skills</b>: programmers شاطرين بيعملوا manual data entry.",
+    "المراحل الخمسة:<br>• الـ <b>Define</b>: نحدد المشكلة والعميل عايز إيه ونكوّن team. الأدوات: project requirements وVoice of the Customer.<br>• الـ <b>Measure</b>: نجمع data عن الوضع الحالي عشان نعرف الحجم الحقيقي للمشكلة. الأدوات: flowcharts وdata collection sheets والـ sigma level الحالي.<br>• الـ <b>Analyze</b>: نلاقي الـ root cause مش الأعراض السطحية. الأدوات: fishbone diagram و5 Whys.<br>• الـ <b>Improve</b>: نعمل وننفذ حلول تشيل الـ root causes. الأدوات: brainstorming و5S والـ Agile model.<br>• الـ <b>Control</b>: نحافظ على الحلول ونراقب الـ process. الأدوات: SPC charts وcontrol plan.",
+    "الـ waste نزل 30 نقطة، يعني <b>اتشال حوالي 67% من الـ waste</b>:<span class=\"ltr\">(45 − 15) ÷ 45 ≈ 67%</span>والـ productivity راحت من <b>low لـ high</b>، والـ cost savings من <b>minimal لـ significant</b>. والمكسب جه من اكتشاف الـ inefficiencies اللي كانت مخلّية الـ output أقل من المتوقع مع إن الـ raw materials داخلة بانتظام.",
+    "بيتطبق في: الـ engineering والـ product development؛ والـ manufacturing؛ والـ supply chain والـ logistics؛ والـ sales والـ marketing؛ والـ customer service.<br>ومش بيمشي مع: اختيار أحسن موظف في السنة <bdi dir=\"ltr\">(midterm 2026/27)</bdi>، لأنه قرار بيتاخد مرة ومش process بتتكرر نقدر نقيس الـ waste أو الـ defects بتاعتها ‡."
+   ],
+   "quiz": [
+    [
+     "صح. الـ Lean Six Sigma بيحسّن الـ business processes: السلايد فيها engineering وmanufacturing وsupply chain وsales وmarketing وcustomer service (L10). واختيار موظف السنة قرار بيتاخد مرة، مش process بتتكرر فيها waste أو defects تتقاس.",
+     "العمليات الإدارية (موافقات، فواتير، HR) بتتكرر وتتقاس، فالـ Lean Six Sigma ينفع فيها.",
+     "الرعاية الصحية من أكبر المستخدمين، زي تقليل وقت الانتظار وأخطاء الأدوية.",
+     "الـ supply chain (مخزون، لوجستيات، توصيل) استخدام كلاسيكي للـ Lean."
+    ],
+    [
+     "ميزة حقيقية: تحسين الجودة ومنتج من غير عيوب <bdi dir=\"ltr\">(L8)</bdi>.",
+     "صح. الهدف الأساسي للـ Lean هو رضا العميل (L10)، والـ Six Sigma كمان بيركز على رضا العميل. فمستحيل إن نقصه يبقى ميزة.",
+     "ميزة حقيقية: الهدف الأساسي، 3.4 عيب في المليون أو أقل <bdi dir=\"ltr\">(L8)</bdi>.",
+     "ميزة حقيقية: مرحلة Improve في الـ DMAIC بتغيّر العمليات عشان تشيل العيوب والتكاليف والهدر <bdi dir=\"ltr\">(L8)</bdi>."
+    ]
+   ],
+   "extra": [
+    [
+     "ده الـ Six Sigma.",
+     "صح. الـ Lean بيشيل الخطوات اللي مش بتضيف قيمة حقيقية.",
+     "ده الـ ISO 9000.",
+     "ده الـ CMM."
+    ],
+    [
+     "الـ over-processing شغل زيادة على حاجة مطلوبة، زي كود معقد زيادة.",
+     "الـ inventory شغل مش مخلّص واقف قبل الـ release.",
+     "صح. السلايد مسمياه <span class=\"ltr\">\"Overproduction (Extra Features)\"</span>",
+     "الـ skills waste إننا ندي ناس شاطرة مهام روتينية."
+    ],
+    [
+     "صح. الكود اللي مش مخلّص هو الـ inventory بتاع الـ software.",
+     "الـ transportation إن الـ task تتنقل بين الناس.",
+     "الـ overproduction features محدش طلبها؛ دي ممكن تبقى مطلوبة بس مش مخلّصة.",
+     "الـ waiting وقت ضايع في انتظار رد أو موافقة أو build."
+    ],
+    [
+     "الـ motion إن الـ programmer يتنقل بين tasks أو يقعد في اجتماعات ملهاش لازمة.",
+     "المشكلة هنا في الـ hand-offs، مش وقت ضايع.",
+     "الـ defects هي bugs؛ الـ hand-offs ممكن تسببها، بس الـ waste الموصوف هو التنقل نفسه.",
+     "صح. كل hand-off بيزوّد احتمال سوء الفهم وضياع الـ context."
+    ],
+    [
+     "في الـ waiting الـ programmer فاضي؛ هنا هو مشغول بالتنقل.",
+     "صح. السلايد حاطة الاتنين تحت الـ excess motion: بيكسروا التركيز ويضيّعوا الطاقة الذهنية.",
+     "الـ transportation بينقل الـ task بين الناس؛ والـ motion بينقل الشخص بين الـ tasks.",
+     "الـ over-processing كود أو documentation معقدة زيادة."
+    ],
+    [
+     "الـ Define بيستخدم project requirements والـ Voice of the Customer.",
+     "الـ Measure بيستخدم flowcharts وdata collection sheets والـ sigma level.",
+     "صح. الاتنين بيدوروا على الـ root cause بتاع المشكلة.",
+     "الـ Control بيستخدم SPC charts وcontrol plan."
+    ],
+    [
+     "الـ Measure فيه إحصاء برضه، بس أدواته flowcharts وdata sheets والـ sigma level الحالي.",
+     "الـ Analyze بيستخدم الـ fishbone diagram والـ 5 Whys.",
+     "الـ Improve بيستخدم brainstorming أو 5S أو الـ Agile model.",
+     "صح. الـ SPC charts والـ control plan بيمنعوا المشاكل القديمة ترجع."
+    ],
+    [
+     "صح. الـ Define بيسأل مين العميل وإيه متطلباته.",
+     "الـ Measure بيجمع data عن الوضع الحالي للـ process.",
+     "الـ Improve بيعمل الحلول، بعد ما المتطلبات تبقى معروفة.",
+     "الـ Control بيراقب الحل."
+    ],
+    [
+     "معكوسة.",
+     "صح. الـ Lean بيشيل الـ waste فالتسليم يبقى أسرع؛ والـ Six Sigma بيقلل الـ variation فالـ process تبقى ثابتة.",
+     "ده صف الـ focus، مش الـ outcome.",
+     "ده صف الـ approach."
+    ],
+    [
+     "الـ Motorola مرتبطة بالـ Six Sigma (معلومة عامة)، مش الـ Lean.",
+     "الـ SEI عملت الـ CMM.",
+     "صح. السلايد: الـ Lean أصله الـ Toyota Production System في الـ 1980s.",
+     "الـ ISO 9000 مجموعة quality standards."
+    ],
+    [
+     "الـ 15% كانت البداية (والـ waste بعد المثال الأول).",
+     "الـ 3.4 هدف الـ Six Sigma في المليون، مش النتيجة دي.",
+     "الـ 10.5 هي الفرق بالنقط:<span class=\"ltr\">15 − 4.5</span>مش النسبة الجديدة.",
+     "صح. كانت 15% وبقت 4.5%."
+    ],
+    [
+     "صح. ده الـ waste التامن، حرف الـ S في TIMWOODS.",
+     "الـ over-processing شغل أكتر من اللي المشكلة محتاجاه.",
+     "الـ motion تنقل بين tasks واجتماعات ملهاش لازمة.",
+     "هما مش فاضيين؛ بيعملوا شغل أقل من مهاراتهم."
+    ],
+    [
+     "الـ TIMWOODS هي:<span class=\"ltr\">transportation, inventory, motion, waiting, overproduction, over-processing, defects, skills</span>والـ variation هو اللي الـ Six Sigma بيقلله.",
+     "صح. الـ variation هدف الـ Six Sigma، مش waste من بتوع الـ Lean. والميدترم استخدمها كفخ."
     ]
    ]
   }
@@ -3621,632 +4848,2919 @@ AR.qa = {
      ]
     }
    ]
-  }
- ]
-};
-
-// Midterm 2026/2027 (papers/qa.js): the exam and its lecture-quiz copies, in the same order.
-AR.qa.exams.push({
- "sections": [
+  },
   {
-   "items": [
+   "sections": [
     {
-     "why": "مع «> 9000» الـ valid class بيبدأ من 9001، فالـ 9000 هي الـ invalid boundary: القيمة اللي برا الـ range على طول ولازم تترفض. ونفس مثال المحاضرة 2: لـ «≥ 10,000» الـ 09999 هي الـ invalid left boundary والـ 10000 هي الـ valid left boundary <bdi dir=\"ltr\">(L2)</bdi>.",
-     "ow": [
-      null,
-      "الـ 9999 أكبر من 9000، يعني valid input من الـ class المقبول <bdi dir=\"ltr\">(L2)</bdi>.",
-      "الـ 10000 أكبر من 9000، يعني valid input <bdi dir=\"ltr\">(L2)</bdi>.",
-      "الـ 9999 والـ 10000 valid، فمش كل الاختيارات invalid."
+     "items": [
+      {
+       "why": "مع «> 9000» الـ valid class بيبدأ من 9001، فالـ 9000 هي الـ invalid boundary: القيمة اللي برا الـ range على طول ولازم تترفض. ونفس مثال المحاضرة 2: لـ «≥ 10,000» الـ 09999 هي الـ invalid left boundary والـ 10000 هي الـ valid left boundary <bdi dir=\"ltr\">(L2)</bdi>.",
+       "ow": [
+        null,
+        "الـ 9999 أكبر من 9000، يعني valid input من الـ class المقبول <bdi dir=\"ltr\">(L2)</bdi>.",
+        "الـ 10000 أكبر من 9000، يعني valid input <bdi dir=\"ltr\">(L2)</bdi>.",
+        "الـ 9999 والـ 10000 valid، فمش كل الاختيارات invalid."
+       ]
+      },
+      {
+       "why": "المحاضرة 2: «الـ static testing = اختبار حاجة مش شغالة (بتفحصها وتراجعها). الـ dynamic testing = تشغيل البرنامج واستخدامه».",
+       "ow": [
+        "بالعكس: الـ static testing بيفحص ويراجع software مش شغال <bdi dir=\"ltr\">(L2)</bdi>.",
+        "مش مصطلح في المحاضرة؛ المحاضرة 2 بتقسم الاختبار لـ static (مش شغال) وdynamic (شغال).",
+        null,
+        "مش مصطلح في المحاضرة؛ الـ Analysis مجرد phase في Waterfall/Spiral في المحاضرة 1، مش نوع اختبار."
+       ]
+      },
+      {
+       "why": "المحاضرة 3 بتدّي 3 أسباب لاتباع الـ coding standards والـ guidelines: (1) الـ reliability، كود أكثر اعتمادية وأمان؛ (2) الـ readability/maintainability؛ (3) الـ portability، يشتغل على hardware وcompilers مختلفة <bdi dir=\"ltr\">(L3)</bdi>.",
+       "ow": [
+        "سبب حقيقي، بس واحد من التلاتة؛ الـ reliability والـ maintainability كمان موجودين <bdi dir=\"ltr\">(L3)</bdi>.",
+        "سبب حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+        "سبب حقيقي (readability/maintainability)، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "الـ preventive maintenance بيتوقع المشاكل الجاية وبيحسّن الـ maintainability (L9)، فبيصلّح الـ latent faults قبل ما تبقى أخطاء فعلية. والتوقيت بتاعه قبل ما المشاكل تظهر.",
+       "ow": [
+        "تحسين أو إعادة تصميم software شغال ده perfective maintenance.",
+        "تصليح أخطاء حصلت فعلًا ده corrective maintenance، عكس إنك تتصرف قبل ما الخطأ يظهر.",
+        "تظبيط الـ software أو البيانات على بيئة جديدة ده adaptive maintenance (migration).",
+        null
+       ]
+      },
+      {
+       "why": "الـ method-message (MM) testing محتاج كل method call يتختبر مرة على الأقل. للـ stack المحاضرة 4 بتقول «تسلسل بسيط create وpush وpop ممكن يحقق الـ MM testing». والـ state diagram بتاع الـ queue (Empty وNormal وFull) بيستخدم new وinsert وdelete، فالتسلسل بتاعه create وinsert وdelete <bdi dir=\"ltr\">(L4)</bdi>.",
+       "ow": [
+        null,
+        "خلط بين الاتنين: الـ pop بتاع الـ stack؛ والـ queue بيشيل بـ delete.",
+        "ده تسلسل الـ stack من السلايد بالظبط؛ الـ push والـ pop مش methods الـ queue.",
+        "خلط بين الاتنين: الـ push بتاع الـ stack؛ والـ queue بيضيف بـ insert."
+       ]
+      },
+      {
+       "why": "الـ adaptive maintenance بيغيّر في software موجود عشان يتماشى مع بيئة بتتغير؛ والـ OS updates هي مثال السلايد نفسها (L9).",
+       "ow": [
+        "الـ perfective بيضيف أو يحسّن features أو أداء؛ تغيّر البيئة مش سببه.",
+        "الـ corrective بيصلّح أخطاء ظهرت؛ هنا مفيش حاجة بايظة.",
+        "الـ preventive بيصلّح latent faults قبل ما تبقى أخطاء؛ مش بيتعمل بسبب بيئة جديدة.",
+        null
+       ]
+      },
+      {
+       "why": "المحاضرة 8: «C – Control: ركّز على مراقبة كل العمليات دي ومتوقفش»: قيس الأداء باستمرار وصلّح أي انحراف. والملخص بيكررها: «وأخيرًا Control: راقب عمليات التحسين باستمرار» <bdi dir=\"ltr\">(L8)</bdi>.",
+       "ow": [
+        "الـ Measure بيقيس الأداء قصاد متطلبات العميل بأدوات إحصائية، قبل ما يبقى فيه حل <bdi dir=\"ltr\">(L8)</bdi>.",
+        null,
+        "الـ Improve بيلاقي الحلول ويجربها ويطبقها؛ والـ Control هو اللي بيحافظ عليها <bdi dir=\"ltr\">(L8)</bdi>.",
+        "الـ Define بيحدد المشكلة (مستواها ومكانها وأثرها المالي) ويكوّن الفريق <bdi dir=\"ltr\">(L8)</bdi>.",
+        "الـ Analyze بيدور على الـ root causes من البيانات اللي اتجمعت <bdi dir=\"ltr\">(L8)</bdi>."
+       ]
+      },
+      {
+       "why": "المحاضرة 3: «الـ code coverage ليه 3 أنواع: Statement coverage وPath coverage (branch) وCondition coverage». الـ condition موجود في السلايد، والـ branch هو اسم السلايد للـ path coverage، والـ line coverage هو الاسم التاني المعروف للـ statement coverage (كل سطر يتنفذ مرة على الأقل) <bdi dir=\"ltr\">(L3)</bdi>.",
+       "ow": [
+        null,
+        "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+        "نوع حقيقي (statement coverage)، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+        "نوع حقيقي (path coverage)، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>."
+       ]
+      },
+      {
+       "why": "الـ Lean Six Sigma بيحسّن الـ business processes: السلايد فيها engineering وmanufacturing وsupply chain وsales وmarketing وcustomer service (L10). واختيار موظف السنة قرار بيتاخد مرة، مش process بتتكرر فيها waste أو defects تتقاس.",
+       "ow": [
+        null,
+        "العمليات الإدارية (موافقات، فواتير، HR) بتتكرر وتتقاس، فالـ Lean Six Sigma ينفع فيها.",
+        "الرعاية الصحية من أكبر المستخدمين، زي تقليل وقت الانتظار وأخطاء الأدوية.",
+        "الـ supply chain (مخزون، لوجستيات، توصيل) استخدام كلاسيكي للـ Lean."
+       ]
+      },
+      {
+       "why": "المحاضرة 3: الـ static white-box testing بيتقسم لـ Formal Review وCoding Standards and Guidelines وCode Review Checklist، والـ Formal Review بيتفرع لـ Peer Review وWalkthrough وInspection <bdi dir=\"ltr\">(L3)</bdi>.",
+       "ow": [
+        "الـ code coverage (statement وpath وcondition) ده dynamic white-box بيشغّل الكود؛ والـ inspection مراجعة static <bdi dir=\"ltr\">(L3)</bdi>.",
+        "الـ data coverage (data flow وsub-boundaries وerror forcing) ده dynamic white-box <bdi dir=\"ltr\">(L3)</bdi>.",
+        null,
+        "الـ peer review أخو الـ inspection، واحد من التلات formal reviews، مش المرحلة اللي فوقه <bdi dir=\"ltr\">(L3)</bdi>."
+       ]
+      },
+      {
+       "why": "المحاضرة 3: «الـ Standards قواعد لازم تتبعها (إجبارية). الـ Guidelines تعليمات بتساعدك تتبع الـ standards (مش إجبارية أوي)».",
+       "ow": [
+        "الـ guidelines بتطابق التعريف بالظبط <bdi dir=\"ltr\">(L3)</bdi>.",
+        "بالعكس: الـ standards هي القواعد الإجبارية <bdi dir=\"ltr\">(L3)</bdi>.",
+        "الـ standards إجبارية، فالاتنين مع بعض مش «مش إجبارية» <bdi dir=\"ltr\">(L3)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "المحاضرة 3 بتعرّف الـ formal review إنه «اجتماعات رسمية بين المبرمجين والـ testers لفحص الـ design والكود» <bdi dir=\"ltr\">(L3)</bdi>.",
+       "ow": [
+        "الـ formal review بس هو اللي بيطابق التعريف <bdi dir=\"ltr\">(L3)</bdi>.",
+        "في المحاضرة 3 الـ code review هو الـ Code Review Checklist، قايمة بأنواع الأخطاء، مش الاجتماع؛ والاجتماع بيشمل الـ design كمان.",
+        "مش مصطلح في المحاضرة؛ الـ data coverage اختبار dynamic، مش اجتماع.",
+        null
+       ]
+      },
+      {
+       "why": "الـ software maintenance هي تعديل الـ product بعد التسليم عشان نصلّح faults أو نحسّن الـ performance أو صفات تانية (L9)؛ والتكيّف مع تغيّرات البيئة واحد من أهدافها الأربعة.",
+       "ow": [
+        "بالعكس: الـ adaptive maintenance بيخلي الـ software شغال لما البيئة تتغير.",
+        "ده الـ Coding phase، قبل الـ Testing والـ Maintenance <bdi dir=\"ltr\">(L1)</bdi>.",
+        null,
+        "دي مراحل الـ Analysis والـ Design الأولى، قبل الـ maintenance بكتير <bdi dir=\"ltr\">(L1)</bdi>."
+       ]
+      },
+      {
+       "why": "الاختيارات أنواع maintenance، فالسؤال بيسأل أنهي نوع بياخد أكتر. رسمة المحاضرة 9 عن توزيع المجهود: perfective 50% وadaptive 25% وcorrective 21% وpreventive 4%. (والـ maintenance نفسها 67% من تكلفة الـ life cycle.)",
+       "ow": [
+        null,
+        "25% من مجهود الـ maintenance، نص الـ perfective (L9).",
+        "أصغر نسبة، 4% (L9). ودي كانت إجابة الكويز، عكس رسمة المحاضرة نفسها.",
+        "21%: أغلب المجهود في تغيير software شغال، مش تصليح أخطاء (L9)."
+       ]
+      },
+      {
+       "why": "المحاضرة 3: أنواع الـ data coverage هي «Data flow وSub-boundaries وError forcing». والتلات اختيارات في القايمة <bdi dir=\"ltr\">(L3)</bdi>.",
+       "ow": [
+        "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+        "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+        "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "الـ statement coverage معناه كل statement يتنفذ مرة على الأقل <bdi dir=\"ltr\">(L3)</bdi>؛ والـ statement الوحيد هو A=A+1، فلازم شرط الـ OR يبقى true. <bdi dir=\"ltr\">X=2,y=0</bdi> (X=2 true) و<bdi dir=\"ltr\">X=1,y=2</bdi> (y>1 true) و<bdi dir=\"ltr\">X=2,y=2</bdi> (الاتنين true) كل واحد فيهم بيشغّله. وفاينل 2025/26 كان فيه نفس السؤال وإجابته «All answers».",
+       "ow": [
+        "شغال (X=2 بيخلي الـ OR true)، بس التانيين كمان شغالين.",
+        "شغال (y=2 > 1 بيخلي الـ OR true)، بس التانيين كمان شغالين.",
+        "شغال (الجزئين true)، بس التانيين كمان شغالين.",
+        null
+       ]
+      },
+      {
+       "why": "المحاضرة 2: الـ validation = «إحنا بنبني المنتج الصح؟»، يعني بتتأكد قصاد احتياج العميل (زي الـ user acceptance testing)؛ والـ verification = «إحنا بنبني المنتج صح؟»، يعني بتتأكد قصاد الـ specification. وفاينل 2025/26 جاب نفس السؤال وإجابته Validation.",
+       "ow": [
+        "الـ Design نشاط تطوير بيحدد الهيكل؛ مش بيتأكد من المنتج.",
+        "الـ Requirements هي اللي بنقارن بيها، مش عملية التأكد نفسها.",
+        null,
+        "الـ verification بيتأكد قصاد الـ specification؛ إنما قصاد متطلبات العميل يبقى validation <bdi dir=\"ltr\">(L2)</bdi>."
+       ]
+      },
+      {
+       "why": "المحاضرة 8: الـ Six Sigma بيركّز على رضا العميل و«بيقلل الـ process variation لحد ما النتيجة تبقى 3.4 عيب في المليون». تباين أكتر يعني نتايج أكتر برا حدود العميل، يعني عيوب أكتر وفشل أكتر في تلبية المتطلبات؛ وجدول الـ normal curve في السلايد بيوضح إن كل ما الانتشار يزيد، الـ ppm برا الـ spec بيزيد <bdi dir=\"ltr\">(L8)</bdi>.",
+       "ow": [
+        "التباين بيعمل rework وتأخير، فبيطوّل الـ cycle time مش بيقصّره (معلومة Lean عامة).",
+        null,
+        "الـ 8 wastes (TIMWOODS) هما transportation وinventory وmotion وwaiting وoverproduction وover-processing وdefects وunderutilized skills (L10)؛ والـ variation هو اللي الـ Six Sigma بيقلله.",
+        "المحاضرة 8 بتقول إن الـ Six Sigma بيستهدف الأخطاء «في كل الأنشطة»: design وindustrial وcommercial."
+       ]
+      },
+      {
+       "why": "المحاضرة 4: <bdi dir=\"ltr\">V(G) = E − N + 2P</bdi>، و<bdi dir=\"ltr\">P = 1</bdi> لبرنامج واحد، فـ <bdi dir=\"ltr\">V(G) = E − N + 2</bdi>. لـ foo(): <bdi dir=\"ltr\">7 − 6 + 2 = 3</bdi>، زي <bdi dir=\"ltr\">predicate nodes + 1 = 2 + 1</bdi> <bdi dir=\"ltr\">(L4)</bdi>.",
+       "ow": [
+        "الثابت غلط: foo() هتدّي <bdi dir=\"ltr\">7 − 6 + 3 = 4</bdi> مش 3 بتاعة المحاضرة <bdi dir=\"ltr\">(L4)</bdi>.",
+        "معكوسة: foo() هتدّي <bdi dir=\"ltr\">6 − 7 + 2 = 1</bdi> <bdi dir=\"ltr\">(L4)</bdi>.",
+        null,
+        "زي أول اختيار (الكويز كاتبه مرتين): الثابت غلط <bdi dir=\"ltr\">(L4)</bdi>."
+       ]
+      },
+      {
+       "why": "المحاضرة 6، دور الـ tester: يتحمّل مسؤولية الـ bugs اللي لقاها، ويتابعها في الـ life cycle بتاعها، ويقنع فريق التطوير يصلّحها. وفاينل 2025/26 جاب نفس السؤال بنفس الإجابة.",
+       "ow": [
+        "الاختيار c بيطابق السلايد.",
+        "ناقصة: هدف الاختبار الأساسي إنه يلاقي الـ bugs ويبلّغ عنها، بس الـ tester لازم كمان يتابعها ويخليها تتصلّح <bdi dir=\"ltr\">(L6)</bdi>.",
+        null,
+        "المطوّرين هما اللي بيصلّحوا؛ الـ tester بيقنع الفريق يصلّح <bdi dir=\"ltr\">(L6)</bdi>."
+       ]
+      },
+      {
+       "why": "المحاضرة 2: الـ verification = «إحنا بنبني المنتج صح؟»، يعني بتتأكد قصاد الـ specification (code reviews وdesign checks). وفي الـ V-model الجنب الشمال النازل (من الـ requirements spec للكود) هو الـ verification <bdi dir=\"ltr\">(L1, L2)</bdi>.",
+       "ow": [
+        "الـ validation بيتأكد قصاد متطلبات العميل؛ قصاد الـ specification يبقى verification <bdi dir=\"ltr\">(L2)</bdi>.",
+        "الـ Design نشاط تطوير؛ مش بيتأكد من حاجة قصاد الـ spec.",
+        "الـ Requirements هي اللي بنقارن بيها، مش عملية التأكد.",
+        null
+       ]
+      },
+      {
+       "why": "الـ perfective maintenance بينفذ user requirements جديدة أو اتغيرت (functional enhancements) وبيحسّن الـ reliability أو الـ efficiency (L9): أداء وسرعة وfeatures جديدة. وبياخد أكبر نسبة من المجهود، 50%.",
+       "ow": [
+        "تصليح الأخطاء ده corrective؛ واكتشاف الـ latent faults بدري ده preventive.",
+        "الـ restructuring مذكور في سلايد الـ perfective بس كوسيلة؛ و«من غير تغيير الـ functionality» أقرب للـ preventive (الـ maintainability) (L9).",
+        "التظبيط على hardware جديد ده adaptive maintenance.",
+        null
+       ]
+      },
+      {
+       "why": "المحاضرة 8: الـ Measure هو «تخطيط وتنفيذ قياس الأداء قصاد متطلبات وتوقعات العملاء»، وقياس العيوب بأدوات إحصائية. إنك تقيس الأداء الحالي قبل ما تغيّر حاجة ده الـ baseline، واللي بتقارن بيه التحسينات بعدين <bdi dir=\"ltr\">(L8)</bdi>.",
+       "ow": [
+        "الـ Control آخر مرحلة وبيراقب الحل عشان يفضل ثابت <bdi dir=\"ltr\">(L8)</bdi>.",
+        "الـ Define بيوصف المشكلة (مستواها ومكانها وأثرها المالي) ويكوّن الفريق؛ والـ Measure هو اللي بيحط لها أرقام <bdi dir=\"ltr\">(L8)</bdi>.",
+        null,
+        "الـ Improve بيلاقي الحلول ويجربها، وبتتقيّم قصاد الـ baseline بتاع الـ Measure <bdi dir=\"ltr\">(L8)</bdi>.",
+        "الـ Analyze بيدور على الـ root causes من بيانات الـ Measure <bdi dir=\"ltr\">(L8)</bdi>."
+       ]
+      },
+      {
+       "why": "المحاضرة 3: «استراتيجيات الـ integration testing: Bottom-up وTop-down وUmbrella approach». وفي الرسمة الـ Integration testing بيتقسم لـ Bottom Up وTop Down وUmbrella Approach Testing <bdi dir=\"ltr\">(L3)</bdi>.",
+       "ow": [
+        null,
+        "الـ black box طريقة اختبار (من الـ spec من غير الكود؛ <bdi dir=\"ltr\">L2</bdi>)، مش استراتيجية integration.",
+        "مش في قايمة المحاضرة. (الـ Big Bang، إنك تجمع كل الـ modules مرة واحدة، استراتيجية integration في الكتب، بس مش في السلايدز.)",
+        "الـ static white-box بيراجع الـ design والكود من غير تشغيل؛ والـ integration testing بيشغّل الأجزاء مع بعض <bdi dir=\"ltr\">(L3)</bdi>."
+       ]
+      },
+      {
+       "why": "رسمة المحاضرة 3: الـ Integration testing بيتقسم لـ Bottom Up Testing وTop Down Testing وUmbrella Approach Testing <bdi dir=\"ltr\">(L3)</bdi>.",
+       "ow": [
+        "أخو الـ umbrella approach، مش اللي فوقه <bdi dir=\"ltr\">(L3)</bdi>.",
+        "الـ static testing مش بيشغّل الكود؛ والـ integration testing بيشغّل الـ modules مع بعض <bdi dir=\"ltr\">(L2, L3)</bdi>.",
+        null,
+        "أخو الـ umbrella approach، مش اللي فوقه <bdi dir=\"ltr\">(L3)</bdi>."
+       ]
+      },
+      {
+       "why": "المحاضرة 4: في كود الـ OO «لازم نختبر التفاعل بين الـ methods»، والـ MM والـ function pair هما الطريقتين لده. الـ function pair بيختبر «كل التسلسلات الممكنة لتنفيذ methods بطول اتنين»، وعادة بيعتمد على state machine diagram <bdi dir=\"ltr\">(L4)</bdi>.",
+       "ow": [
+        "السلايد بتقول إن الـ FP بيعتمد على state machine diagram: الرسمة هي مصدر الـ pairs، مش الحاجة اللي بتتختبر <bdi dir=\"ltr\">(L4)</bdi>.",
+        "ملوش علاقة بالـ function pair في المحاضرة؛ الـ data flow نوع من الـ data coverage <bdi dir=\"ltr\">(L3)</bdi>.",
+        "مستحيل، لأن الـ data flow diagram غلط.",
+        null
+       ]
+      },
+      {
+       "why": "الـ corrective maintenance بياخد كود موجود ويصلّح fault مخلّيه يحيد عن الـ documented requirements؛ والسلايد كاتبة جنبه \"Bug Fixing\" (L9).",
+       "ow": [
+        null,
+        "الـ perfective بيحسّن الأداء أو يضيف features؛ مفيش حاجة بايظة.",
+        "الـ preventive بيصلّح latent faults قبل ما تبقى أخطاء؛ هنا الـ bugs ظهرت خلاص.",
+        "الـ adaptive بيظبط الـ software على بيئة اتغيرت (OS أو hardware جديد)."
+       ]
+      },
+      {
+       "why": "المحاضرة 4: الـ MM testing «أبسط criterion ومش بيغطي (does not subsume) الـ statement coverage»: إنك تنادي كل method مرة مش معناه إن كل الـ statements جواها اتنفذت <bdi dir=\"ltr\">(L4)</bdi>.",
+       "ow": [
+        "المحاضرة 4 مش بتقارن الـ data coverage (فكرة white-box من المحاضرة 3) بالـ MM.",
+        "الـ states تبع الـ function pair testing؛ السلايد مش بتقارن الـ state coverage بالـ MM <bdi dir=\"ltr\">(L4)</bdi>.",
+        null,
+        "السلايد بتذكر الـ statement coverage بس <bdi dir=\"ltr\">(L4)</bdi>."
+       ]
+      },
+      {
+       "why": "جدول مصطلحات الاختبار في المحاضرة 2: «Test Plan: مستند فيه أهداف الاختبار ونطاقه» (مثال: بيوصف نطاق اختبار الـ login). و«Test plane» هي طريقة كتابة الكويز لـ test plan.",
+       "ow": [
+        null,
+        "الـ random test طريقة لاختيار المدخلات، مش مستند.",
+        "الـ dynamic testing نوع اختبار (تشغيل البرنامج)، مش مستند <bdi dir=\"ltr\">(L2)</bdi>.",
+        "الـ test case اختبار واحد: input وconditions وexpected output؛ والـ test plan هو اللي بيحدد الأهداف والنطاق لكلهم."
+       ]
+      },
+      {
+       "why": "المحاضرة 8: الـ Six Sigma بيقلل التباين لحد 3.4 عيب في المليون. <bdi dir=\"ltr\">3.4 / 1,000,000 = 0.00034%</bdi> معيب، فـ <bdi dir=\"ltr\">100% − 0.00034% = 99.99966%</bdi> من غير عيوب. (الـ <bdi dir=\"ltr\">±6σ = 99.9999998%</bdi> في السلايد لـ process متمركزة تمامًا؛ والـ 3.4 في المليون بتسمح بانحراف <bdi dir=\"ltr\">1.5σ</bdi>.)",
+       "ow": [
+        null,
+        "حوالي 9,000 عيب في المليون، تقريبًا 3.9 sigma.",
+        "حوالي 2,000 عيب في المليون، تقريبًا 4.4 sigma.",
+        "حوالي 9,500 عيب في المليون، تقريبًا 3.8 sigma."
+       ]
+      },
+      {
+       "why": "الـ boundary value analysis بيختبر أطراف كل range صحيح <bdi dir=\"ltr\">(L2)</bdi>. وآخر يوم صحيح بيعتمد على الشهر والسنة: 28 (فبراير)، 29 (فبراير في سنة كبيسة)، 30 (أبريل ويونيو وسبتمبر ونوفمبر)، 31 (باقي الشهور). وكلهم boundaries لازم تتختبر.",
+       "ow": [
+        "boundaries الشهور اللي 30 و31 يوم، بس ناقص 28 و29 بتوع فبراير.",
+        null,
+        "boundary فبراير في السنة العادية بس.",
+        "boundary فبراير في السنة الكبيسة بس."
+       ]
+      },
+      {
+       "why": "المحاضرة 3، الـ Code Review Checklist: الـ data reference errors هي «أخطاء سببها استخدام variables أو constants أو arrays أو strings أو records مش متعرّفة أو متهيّأة صح» (زي variables من غير قيمة أولية، أو index برا الحدود، أو off-by-one).",
+       "ow": [
+        "الـ comparison errors بتحصل عند الـ boundary conditions (<bdi dir=\"ltr\">&lt; vs &lt;=</bdi>، أو Boolean operands غلط) <bdi dir=\"ltr\">(L3)</bdi>.",
+        "الـ control flow errors هي loops وcontrol structures شغالة غلط <bdi dir=\"ltr\">(L3)</bdi>.",
+        "الـ computation errors حسابات غلط، زي خلط أنواع بيانات <bdi dir=\"ltr\">(L3)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "المحاضرة 3، الـ Code Review Checklist، فحص (b) في الـ computation errors: حسابات بـ variables «من نفس النوع بس مختلفة في الحجم (مثال: جمع long integers على short integers)».",
+       "ow": [
+        "الـ comparison errors عن عوامل المقارنة والـ Boolean operands، مش الحساب <bdi dir=\"ltr\">(L3)</bdi>.",
+        null,
+        "الـ data reference errors عن variables مش متعرّفة أو متهيّأة وindex برا الحدود <bdi dir=\"ltr\">(L3)</bdi>.",
+        "الـ control flow errors عن الـ loops والـ control structures <bdi dir=\"ltr\">(L3)</bdi>."
+       ]
+      },
+      {
+       "why": "الـ statement coverage محتاج <bdi dir=\"ltr\">A=A/X</bdi> و<bdi dir=\"ltr\">A=A+1</bdi> الاتنين يتنفذوا <bdi dir=\"ltr\">(L3)</bdi>. <bdi dir=\"ltr\">X=2,Y=0,A=4</bdi>: X>1 وY=0 true، فـ <bdi dir=\"ltr\">A = 4/2 = 2</bdi>؛ وبعدين X=2 true، فـ <bdi dir=\"ltr\">A = 3</bdi>. الاتنين اتنفذوا. وفاينل 2025/26 جاب نفس السؤال بنفس الإجابة.",
+       "ow": [
+        "X=0 بيخلي X>1 false، فـ <bdi dir=\"ltr\">A=A/X</bdi> مبيتنفذش.",
+        null,
+        "كل واحد من التانيين بيفوّت statement.",
+        "<bdi dir=\"ltr\">A = 1/3 ≈ 0.33</bdi>؛ وبعدين X=2 false وA>1 false، فـ <bdi dir=\"ltr\">A=A+1</bdi> مبيتنفذش."
+       ]
+      },
+      {
+       "why": "المحاضرة 2: «الـ static testing = اختبار حاجة مش شغالة (بتفحصها وتراجعها)».",
+       "ow": [
+        "بالعكس: الـ dynamic testing بيشغّل البرنامج ويستخدمه <bdi dir=\"ltr\">(L2)</bdi>.",
+        null,
+        "الـ integration testing بيشغّل الـ modules مع بعض، يعني dynamic <bdi dir=\"ltr\">(L3)</bdi>.",
+        "الـ system testing بيشغّل النظام كله، يعني dynamic <bdi dir=\"ltr\">(L1)</bdi>."
+       ]
+      },
+      {
+       "why": "المحاضرة 6: الـ QA مركّز على الـ process ووقائي وبيغطي المؤسسة كلها: وضع standards ومنهجيات، ومتابعة وتقييم عملية التطوير، ومنع تكرار الأخطاء. والـ QC مركّز على المنتج وبيكتشف العيوب. وفاينل 2025/26 جاب نفس السؤال وإجابته Quality Assurance.",
+       "ow": [
+        "الـ code coverage تقنية white-box <bdi dir=\"ltr\">(L3)</bdi>، مش نشاط على مستوى المؤسسة.",
+        "الـ QC بيفحص المنتج النهائي ويشيل العيوب (reactive)؛ مش نشاط الضمان على مستوى المؤسسة <bdi dir=\"ltr\">(L6)</bdi>.",
+        null,
+        "الـ data coverage تقنية white-box <bdi dir=\"ltr\">(L3)</bdi>، مش نشاط على مستوى المؤسسة."
+       ]
+      },
+      {
+       "why": "المحاضرة 3: شجرة الـ Static White Box Testing بتتقسم لـ Formal Review وCoding Standards and Guidelines وCode Review Checklist («فحص الـ Design والكود»).",
+       "ow": [
+        "الـ dynamic white-box بيشغّل الكود: testing the pieces وdata coverage وcode coverage <bdi dir=\"ltr\">(L3)</bdi>.",
+        "الـ dynamic black-box بيشغّل البرنامج من غير ما يشوف الكود، زي equivalence partitioning والـ boundary values <bdi dir=\"ltr\">(L2)</bdi>.",
+        "الـ static black-box بيراجع الـ specification <bdi dir=\"ltr\">(L2)</bdi>؛ إنما مراجعة الكود والـ standards بتاعته static white-box.",
+        null
+       ]
+      },
+      {
+       "why": "المحاضرة 4: الـ cyclomatic complexity هو «عدد الـ independent (basis) paths»، فبيدّيك عدد الـ test cases اللي محتاجها عشان تشغّل كل basis path. والـ foo() عندها <bdi dir=\"ltr\">V(G) = 3</bdi> و3 basis paths: <bdi dir=\"ltr\">1-2-3-4-6, 1-3-4-6, 1-3-5-6</bdi>.",
+       "ow": [
+        "الـ states بتيجي من state machine diagram، وده للـ function pair testing <bdi dir=\"ltr\">(L4)</bdi>.",
+        "الـ V(G) بيعدّ القرارات مش السطور: كود من غير IF يبقى <bdi dir=\"ltr\">V(G) = 1</bdi> مهما كان طويل.",
+        "الـ statements مبتغيرش الـ V(G) إلا لو فيها قرار؛ والـ statement coverage فكرة تانية <bdi dir=\"ltr\">(L3)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "المحاضرة 3: التلات أسباب للـ standards والـ guidelines هما الـ reliability والـ readability/maintainability والـ portability. والـ reliability بس هي اللي في الاختيارات.",
+       "ow": [
+        "مش من التلات أسباب <bdi dir=\"ltr\">(L3)</bdi>.",
+        null,
+        "مش من التلات أسباب؛ الـ usability جودة تخص المستخدم <bdi dir=\"ltr\">(L3)</bdi>.",
+        "شبه الـ portability، بس كلمة السلايد portability، والـ compatibility مش موجودة <bdi dir=\"ltr\">(L3)</bdi>."
+       ]
+      },
+      {
+       "why": "الهدف الأساسي للـ Lean هو رضا العميل (L10)، والـ Six Sigma كمان بيركز على رضا العميل. فمستحيل إن نقصه يبقى ميزة.",
+       "ow": [
+        "ميزة حقيقية: تحسين الجودة ومنتج من غير عيوب <bdi dir=\"ltr\">(L8)</bdi>.",
+        null,
+        "ميزة حقيقية: الهدف الأساسي، 3.4 عيب في المليون أو أقل <bdi dir=\"ltr\">(L8)</bdi>.",
+        "ميزة حقيقية: مرحلة Improve في الـ DMAIC بتغيّر العمليات عشان تشيل العيوب والتكاليف والهدر <bdi dir=\"ltr\">(L8)</bdi>."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "ده الهدف رقم 4 في قايمة أهداف الـ software testing في الكتاب <bdi dir=\"ltr\">(Book 1.1)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False معناه إننا بنشيل هدف من الستة المكتوبين، وكشف نقط الضعف جزء أساسي من شغل الـ testing."
+       ]
+      },
+      {
+       "why": "الكتاب كاتب إن الفترة <bdi dir=\"ltr\">1988-2000</bdi> هي الـ Prevention Oriented: هدف الـ testing بقى منع الـ errors مش بس اكتشافها <bdi dir=\"ltr\">(Book 1.1.1)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False بيناقض قايمة الفترات في الكتاب نفسه، ومفيش approach تاني مكتوب للفترة دي."
+       ]
+      },
+      {
+       "why": "مقدمة الـ unit ناقلة التعريف ده عن Myers، مؤلف كتاب <bdi dir=\"ltr\">\"The Art of Software Testing\"</bdi> <bdi dir=\"ltr\">(Book Unit 1, Introduction)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False معناه إن الجملة لحد تاني؛ لكن جملة Millers عن تأكيد الـ quality، وجملة Hetzel عن تخطيط وتصميم وتنفيذ الـ tests."
+       ]
+      },
+      {
+       "why": "ده نتيجة الـ unrealistic development timeframe: مع المواعيد الضيقة بيحصل تنازلات في الـ requirements أو الـ design عشان التسليم <bdi dir=\"ltr\">(Book 1.2.1)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False بيتجاهل السبب رقم 3 من أسباب حدوث الـ bugs، والكتاب قايل الكلام ده بالنص تقريبًا."
+       ]
+      },
+      {
+       "why": "الكتاب بيقول إن الأدوات الـ <b>faulty</b> (اللي فيها عيوب) هي اللي بتطلع code غلط، مش الـ efficient <bdi dir=\"ltr\">(Book 1.2.1)</bdi>.",
+       "ow": [
+        "اختيار True مش واخد باله من الكلمة المتبدلة: الأداة الـ faulty هي اللي بتطلع code غلط، مش الـ efficient.",
+        null
+       ]
+      },
+      {
+       "why": "في الـ Waterfall model دي مرحلة الـ <b>System Engineering</b>. أما الـ Analysis فبتعمل feasibility studies وبتحدد متطلبات الـ performance والـ interfacing <bdi dir=\"ltr\">(Book 1.3.1)</bdi>.",
+       "ow": [
+        "اختيار True بيخلط بين مرحلتين ورا بعض: متطلبات الـ hardware والـ software بتتحدد الأول في الـ System Engineering قبل الـ Analysis.",
+        null
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 2: «الـ static testing = اختبار حاجة مش شغالة (بتفحصها وتراجعها). الـ dynamic testing = تشغيل البرنامج واستخدامه».",
-     "ow": [
-      "بالعكس: الـ static testing بيفحص ويراجع software مش شغال <bdi dir=\"ltr\">(L2)</bdi>.",
-      "مش مصطلح في المحاضرة؛ المحاضرة 2 بتقسم الاختبار لـ static (مش شغال) وdynamic (شغال).",
-      null,
-      "مش مصطلح في المحاضرة؛ الـ Analysis مجرد phase في Waterfall/Spiral في المحاضرة 1، مش نوع اختبار."
+     "items": [
+      {
+       "why": "المقدمة بتقول إن الـ testing عملية incremental و iterative لاكتشاف أي mismatch أو defect أو error <bdi dir=\"ltr\">(Book Unit 1, Introduction)</bdi>.",
+       "ow": [
+        "دي صفات development models زي الـ Waterfall والـ RAD، مش صفة عملية الـ testing.",
+        "دول طريقتين لتنفيذ الـ tests، مش طبيعة العملية اللي في التعريف.",
+        null,
+        "دول بيفكرونا بفترتين في تاريخ الـ testing: destruction oriented و prevention oriented، مش بالتعريف."
+       ]
+      },
+      {
+       "why": "الكتاب ذاكر الحالة دي بالنص تحت الـ Communication Failure <bdi dir=\"ltr\">(Book 1.2.1)</bdi>.",
+       "ow": [
+        null,
+        "نقص الـ skilled testing بيخلي الـ bugs تعدي من غير ما حد ياخد باله، وده سبب تاني في القايمة.",
+        "ضيق الوقت تبع سبب الـ Unrealistic Development Timeframe، يعني المواعيد الضيقة.",
+        "الـ brainstorming مذكور تحت الـ Poor Design Logic، كحاجة لازمة في تصميم الـ software المعقد."
+       ]
+      },
+      {
+       "why": "كل ما الـ bug يتكشف متأخر تكلفته تزيد: حوالي 1 rupee في الـ requirements، ومن 10 لـ 100 في الـ coding والـ testing، وآلاف عند العميل <bdi dir=\"ltr\">(Book 1.2.2)</bdi>.",
+       "ow": [
+        "الـ type (زي math أو logical أو resource) بيتحدد بسبب الـ bug، مش بالمرحلة اللي اتكشف فيها.",
+        "تعريف الـ bug ثابت وليه خمس conditions، ومش بيتغير مع المرحلة.",
+        "الـ reason (زي human factor أو poor design) بيفسر الـ bug حصل ليه، مش إصلاحه بيختلف إزاي حسب المرحلة.",
+        null
+       ]
+      },
+      {
+       "why": "الـ functional code الفعلي مش بيتكتب غير لما متطلبات الـ test case تتحقق <bdi dir=\"ltr\">(Book 1.3.5)</bdi>.",
+       "ow": [
+        "الـ test code بيتكتب الأول قبل الـ code الفعلي، فمش هو اللي بيستنى.",
+        null,
+        "الـ specification مش خطوة من الخمس خطوات بتوع الـ test-driven development، ومش code مستني test.",
+        "الـ refactoring آخر خطوة، بعد ما الـ functional code يكون اتكتب وعدى من الـ tests."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 3 بتدّي 3 أسباب لاتباع الـ coding standards والـ guidelines: (1) الـ reliability، كود أكثر اعتمادية وأمان؛ (2) الـ readability/maintainability؛ (3) الـ portability، يشتغل على hardware وcompilers مختلفة <bdi dir=\"ltr\">(L3)</bdi>.",
-     "ow": [
-      "سبب حقيقي، بس واحد من التلاتة؛ الـ reliability والـ maintainability كمان موجودين <bdi dir=\"ltr\">(L3)</bdi>.",
-      "سبب حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-      "سبب حقيقي (readability/maintainability)، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-      null
+     "items": [
+      {
+       "why": "في الفترة دي كان الهدف التأكد إن الـ software بيحقق الـ specifications بتاعته <bdi dir=\"ltr\">(Book 1.1.1)</bdi>.",
+       "ow": [
+        null,
+        "دي فترة الـ Destruction Oriented: الـ test cases كانت بتتصمم بنية إيجاد الـ errors (Myers).",
+        "دي فترة الـ Evaluation Oriented: الـ testing اتدمج مع الـ analysis والـ design والـ implementation.",
+        "دي فترة الـ Prevention Oriented: الهدف بقى منع الـ errors."
+       ]
+      },
+      {
+       "why": "الـ Human Factor: الـ developer بني آدم، فممكن يغلط في الـ logic أو الـ syntax أو في ربط الملفات <bdi dir=\"ltr\">(Book 1.2.1)</bdi>.",
+       "ow": [
+        "ده بيعمل bugs بسبب معلومات ناقصة أو غلط بين الناس والمراحل، مش بسبب الـ syntax.",
+        null,
+        "ده بيخلي الـ bugs الموجودة تعدي، لكن مش هو اللي بيكتب الـ logic الغلط.",
+        "المواعيد الضيقة بتؤدي لتنازلات في الـ requirements والـ design ولـ testing مش كافي."
+       ]
+      },
+      {
+       "why": "الـ fixing شغل development (debugging) مش مهمة testing؛ الـ tester بيلاقي الـ defects ويبلغ عنها ويتابعها لحد ما تتقفل <bdi dir=\"ltr\">(Book 2.2.1)</bdi>.",
+       "ow": [
+        "دي مهمة مكتوبة من مهام الـ testing: فهم الـ requirements وتجهيز خطط الـ verification والـ validation <bdi dir=\"ltr\">(Book 2.2.1)</bdi>.",
+        "دي مهمة testing مكتوبة: تجهيز الـ test data وتنفيذ الـ test cases <bdi dir=\"ltr\">(Book 2.2.1)</bdi>.",
+        "دي مهمة testing مكتوبة: عمل الـ test plans والـ test scenarios والـ test cases <bdi dir=\"ltr\">(Book 2.2.1)</bdi>.",
+        "دي مهمة مكتوبة لوحدها في قايمة مهام الـ testing <bdi dir=\"ltr\">(Book 2.2.1)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "في <bdi dir=\"ltr\">Figure 1.3</bdi> سهم الـ Acceptance Test Plan طالع من الـ Requirements Specifications، لأن الـ acceptance بيراجع متطلبات الـ business <bdi dir=\"ltr\">(Book 1.3.3)</bdi>.",
+       "ow": [
+        null,
+        "المرحلة دي بيطلع منها الـ System Test Plan.",
+        "المرحلة دي بيطلع منها الـ Integration Test Plan.",
+        "ده مستوى test في الناحية اليمين من الـ V؛ بينفذ خطة، ومش بيعمل خطة الـ acceptance."
+       ]
+      },
+      {
+       "why": "الـ system testing هو اختبار الـ system بعد ما الـ units تتجمع، عشان نتأكد إن الـ specifications متحققة <bdi dir=\"ltr\">(Book Table 2.1)</bdi>.",
+       "ow": [
+        "الـ agile testing بيختبر المنتج من وجهة نظر العميل في مرحلة بدري، أول ما الـ code يبقى متاح.",
+        "الـ unit testing بيختبر أصغر جزء قابل للاختبار قبل أي integration.",
+        null,
+        "الـ acceptance testing بيعمله العميل عشان يتأكد إن المنتج محقق متطلبات الـ business."
+       ]
+      }
      ]
     },
     {
-     "why": "الـ preventive maintenance بيعدّل الـ software عشان يكتشف ويصلّح الـ latent faults قبل ما تبقى أخطاء فعلية <bdi dir=\"ltr\">(ISO/IEC 14764)</bdi>. المحاضرات بتوصف الـ Maintenance بس كآخر phase في الـ Waterfall: «بيصلّح المشاكل ويحدّث الـ software لما تظهر احتياجات جديدة» <bdi dir=\"ltr\">(L1)</bdi>.",
-     "ow": [
-      "تحسين أو إعادة تصميم software شغال ده perfective maintenance.",
-      "تصليح أخطاء حصلت فعلًا ده corrective maintenance، عكس إنك تتصرف قبل ما الخطأ يظهر.",
-      "تظبيط الـ software أو البيانات على بيئة جديدة ده adaptive maintenance (migration).",
-      null
+     "items": [
+      {
+       "ans": "الجملة دي بتاعة <b>Millers</b>، وهي صحيحة لأن الـ testing فحص متخطط بيبين الـ software كويس قد إيه، مش مجرد استخدام عشوائي.<br>• تأكيد الـ <b>quality</b>: الـ testing بيتأكد إن الحل محقق متطلبات الـ business، وبيمسك الـ bugs، وبيبين إن الـ system ثابت وجاهز، وبيكشف نقط الضعف، وبيحدد درجة الـ quality وقبول المستخدم.<br>• التشغيل بشكل <b>systematic</b>: البرنامج بيتشغل بشكل incremental و iterative وبـ test cases متصممة، مش بالصدفة.<br>• الظروف الـ <b>controlled</b>: الـ inputs والـ conditions والـ expected results معروفة من الأول، فنقارن السلوك الفعلي بالـ specification، وأي فرق يبقى defect.<br>• مثال: في الـ calculator ندخل <bdi dir=\"ltr\">2 + 3</bdi> ونتوقع 5، ولو طلع رقم تاني يبقى فيه bug.<br>• النتيجة: الـ defects بتتكشف بدري، وده بيوفر وقت وفلوس وبيرضي العميل.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 1.1)</bdi>، هدف الـ testing عند Millers. الدرجات على شرح أجزاء الجملة التلاتة وربطها بأهداف الـ testing."
+      },
+      {
+       "ans": "هم قسموا تطور الـ testing لـ <b>خمس فترات</b>، وكل فترة ليها هدف:<br>• لحد 1956، <b>Debugging Oriented</b>: مكانش فيه فرق بين الـ testing والـ debugging.<br>• من 1957 لـ 1978، <b>Demonstration Oriented</b>: الهدف إثبات إن الـ software محقق الـ specifications. وفي السبعينات اتقبلت فكرة إن الـ software ممكن يتعمله testing شامل (exhaustive).<br>• من 1979 لـ 1982، <b>Destruction Oriented</b>: الـ test cases بقت تتصمم بنية إيجاد الـ errors (Myers)، وبدأت أنشطة الـ verification والـ validation.<br>• من 1983 لـ 1987، <b>Evaluation Oriented</b>: الـ National Bureau of Standards طلع guidelines سنة 1983، فالـ testing اتدمج مع الـ analysis والـ design والـ implementation.<br>• من 1988 لـ 2000، <b>Prevention Oriented</b>: الهدف بقى منع الـ errors مش بس اكتشافها، مع test design بدري وتلات مراحل: test planning و test analysis و test design.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 1.1.1)</bdi>. درجة لكل فترة: السنين والاسم والهدف بالترتيب."
+      },
+      {
+       "ans": "صفحة الويب ممكن يظهر فيها bugs في الوظايف والشكل والسرعة والمحتوى. وبتقسيمة الكتاب (ستة أنواع) نقدر نصنفها كده، وأمثلة الويب من المعرفة العامة:<br>• نوع الـ <b>conceptual error</b>: كلمة keyword مكتوبة غلط أو syntax غلط، فالزرار مش بيعمل حاجة.<br>• نوع الـ <b>math bug</b>: إجمالي الـ cart غلط بسبب الـ rounding، أو قسمة على صفر.<br>• نوع الـ <b>logical bug</b>: حلقة infinite loop بتوقف الصفحة، أو condition غلط بيعدي login مش صحيح.<br>• نوع الـ <b>resource bug</b>: متغير بيتستخدم قبل ما يتعمله initialize، أو input طويل بيعمل buffer overflow.<br>• نوع الـ <b>co-programming bug</b>: اتنين بيحجزوا آخر كرسي في نفس اللحظة (race condition).<br>• نوع الـ <b>team working bug</b>: لينك أو صورة رايحة لملف غلط، أو صفحة الـ help مش مطابقة للموقع.<br>وكمان الصفحة البطيئة أو الصعبة في الاستخدام تعتبر bug لأنها بتأثر على الـ quality (الـ condition رقم 5).",
+       "why": "المكان <bdi dir=\"ltr\">(Book 1.2)</bdi> و <bdi dir=\"ltr\">(Book 1.2.1)</bdi>. الدرجات على الأنواع الستة ومعاهم مثال ويب لكل نوع."
+      },
+      {
+       "ans": "كل عامل منهم يا إما <b>بيدخل</b> الـ bug في الـ software يا إما <b>بيسيبه يعدي</b> من غير ما حد ياخد باله:<br>• فشل الـ <b>communication</b>: معلومات ناقصة أو غلط بين المراحل. مثلًا الـ requirements متوصلتش صح لفريق الـ design، فالـ developers استلموا design غلط. وبيحصل برضه لما developer يعدل code حد تاني.<br>• الـ <b>unrealistic timeframe</b>: المواعيد الضيقة والموارد القليلة بتجبر الفريق على تنازلات في الـ requirements أو الـ design، وده بيطلع design ضعيف و testing مش كافي.<br>• ضعف الـ <b>design logic</b>: الـ software المعقد محتاج R&amp;D و brainstorming، وعدم فهم الـ technical feasibility للمكونات بيعمل bugs.<br>• سوء الـ <b>coding practices</b>: كود مش efficient، أو keywords غلط، أو validation غلط للـ variables. وكمان الأدوات الـ faulty ممكن تطلع code غلط.<br>• نقص الـ <b>skilled testing</b>: أي عيب في عملية الـ testing بيخلي الـ bugs تعدي.<br>والكتاب زود سببين كمان: الـ <b>human factor</b> والـ <b>change requests</b> في آخر لحظة.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 1.2.1)</bdi>، أسباب حدوث الـ bug. درجة لكل عامل مع شرح إزاي بيعمل الـ bug."
+      },
+      {
+       "ans": "كل ما الـ bug يتكشف <b>متأخر</b>، تكلفة إصلاحه <b>بتزيد</b>، لأن ناس أكتر ووقت أكتر وشغل متعاد بيدخلوا في الموضوع:<br>• مرحلة الـ <b>requirements</b>: شوية وقت لإعادة كتابة الـ requirements، وسهل يتكشف ويتصلح.<br>• مرحلة الـ <b>coding</b>: الـ developer بياخد وقت في الـ debugging، بس فاهم المشكلة فبيحلها بسهولة.<br>• مرحلة الـ <b>integration</b>: لازم الأول نلاقي الجزء الغلط في الـ code أو الـ configuration، وبيشترك الـ developer والـ system engineers.<br>• مرحلة الـ <b>testing</b>: عملية iterative فيها الـ developer والـ system engineer والـ project manager، والـ bugs بتتسجل وتترتب بالأولوية، فالتكلفة بتزيد والتسليم بيتأخر.<br>• مرحلة الـ <b>production</b>: العملاء كمان بيدخلوا، وبتاخد وقت واستثمار ضخم وبتضر سمعة الشركة.<br>مثال الكتاب: الـ bug اللي تكلفته 1 rupee في الـ requirements بيبقى من 10 لـ 100 في الـ coding والـ testing، ومن آلاف لـ lakhs لو العميل هو اللي لقاه.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 1.2.2)</bdi>. الدرجات على المراحل الخمسة بالترتيب، ومين بيشترك، ومثال الـ rupee."
+      },
+      {
+       "ans": "أيوه فيه فرق. الـ <b>Waterfall</b> model <b>sequential</b>، أما الـ <b>Spiral</b> فـ <b>iterative</b> واتعمل عشان يعالج عيوب الـ Waterfall.<br>• المراحل: الـ Waterfall فيه system engineering و analysis و design و coding و testing و maintenance بالترتيب. والـ Spiral فيه planning و risk analysis و design engineering و customer evaluation (testing)، وبتتكرر في cycles.<br>• المخاطر: الـ Spiral فيه مرحلة مخصوصة للـ <b>risk analysis</b>، والـ Waterfall مفيهوش.<br>• النماذج: الـ Spiral بيعمل من 2 لـ 3 <b>prototypes</b> قبل المنتج النهائي، والـ Waterfall بيطلع منتج واحد في الآخر.<br>• رأي العميل: في الـ Spiral العميل بيدي feedback في كل cycle، وفي الـ Waterfall الـ testing بييجي متأخر.<br>• الأخطاء: في الـ Waterfall الـ defects بتتنقل من مرحلة للي بعدها فبتزود التأخير والتكلفة، وفي الـ Spiral بتتحل لما المرحلة تتكرر.<br>• عيب الـ Spiral: الـ iterations بتاخد وقت كتير وده ممكن يزود التكلفة.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 1.3.1)</bdi> و <bdi dir=\"ltr\">(Book 1.3.2)</bdi>. الدرجات على sequential مقابل iterative، والـ risk analysis، والـ prototypes، ورأي العميل، وعيب كل واحد."
+      },
+      {
+       "ans": "أيوه. الـ V model بيدخل الـ testing في <b>كل الـ development life cycle</b>. الناحية الشمال من الـ V هي الـ development واليمين هي الـ testing، وكل مرحلة development بتجهز الـ tests بتاعة المستوى اللي قصادها:<br>• مرحلة الـ <b>requirements specifications</b> بتجهز الـ <b>acceptance test plan</b>: العميل بيتأكد إن المنتج محقق متطلبات الـ business.<br>• مرحلة الـ <b>functional specifications</b> بتجهز الـ <b>system test plan</b>: اختبار الـ system كله، ومعاه الـ performance.<br>• مرحلة الـ <b>system design</b> بتجهز الـ <b>integration test plan</b>: كشف الأخطاء في الـ interfaces بين الـ modules.<br>• مرحلة الـ <b>unit design</b> بتجهز الـ <b>unit test cases</b>: كشف أخطاء كتابة الـ code في كل module.<br>بعدها الـ code بيتكتب، والـ tests بتتنفذ من المستوى الأقل للأعلى.<br>الميزة: الـ testers بيراجعوا الـ specification بدري، فالـ defects بتقل والـ quality بتزيد.<br>العيب: مش مناسب لو الـ requirements مش متوثقة بالكامل.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 1.3.3)</bdi> و <bdi dir=\"ltr\">Figure 1.3</bdi>. الدرجات على الأزواج الأربعة (رسمة V صغيرة بتفيد) والميزة والعيب."
+      },
+      {
+       "ans": "الـ <b>Rapid Application Development (RAD)</b> هو model خطي (linear sequential) بـ cycle قصيرة جدًا، وبيعتمد على <b>reusable components</b> و <b>prototypes</b>. هنفذه في أربع مراحل:<br>• أول مرحلة <b>requirements planning</b>: نجمع الـ requirements ونخطط الشكل العام للمشروع.<br>• تاني مرحلة <b>design</b>: نجهز model أو prototype للـ system، ونكتب كل الـ requirements والتغييرات اللي حصلت.<br>• تالت مرحلة <b>construction</b>: نستخدم الـ RAD tools ونبني أول prototype ونراجعه على طلبات العميل. لو مش راضي، نعدل ونبني prototype تاني لحد ما يرضى تمامًا.<br>• رابع مرحلة <b>testing and handover</b>: الـ testing بياخد وقت قليل لأن الـ components اتعملها testing قبل كده في مشاريع تانية، وبعدها العميل بيستخدم المنتج.<br>نستخدمه إمتى: في المشاريع الصغيرة اللي الـ requirements بتاعتها مفهومة. مش مناسب للمشاريع المعقدة، ولو component ناقص ممكن المشروع كله يفشل.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 1.3.4)</bdi>. الدرجات على المراحل الأربعة بالترتيب، وتكرار الـ prototype، والـ reuse، والعيبين."
+      },
+      {
+       "ans": "الكلام ده صحيح: الـ Agile بيتحكم فيه الـ <b>feedback</b> من الناس، فالتلات أطراف بيشتغلوا مع بعض في كل release.<br>• العملاء (<b>customers</b>) بيدوا feedback على كل release صغيرة، والتغييرات بتتنفذ بسرعة وسهولة.<br>• المطورين (<b>developers</b>) بيقسموا الشغل لأجزاء صغيرة وبيبنوا على وظايف الـ release اللي قبلها.<br>• المختبرين (<b>testers</b>) عارفين الـ requirements اللي بتتنفذ، فبيلاقوا بسهولة أي فرق بين الـ software والـ requirements، وكل release بتتختبر كويس قبل ما تطلع.<br>• طريقة الشغل: <b>incremental rapid cycles</b> بـ releases صغيرة، مش sequential.<br>• مثال الـ <b>Extreme Programming (XP)</b>: المبرمجين بيشتغلوا اتنين اتنين، واحد بيكتب الـ code والتاني بيراجعه ويختبره. وفي الـ <b>test-driven development</b> الـ test cases بتتكتب قبل الـ code.<br>• الفايدة: الـ bugs وسوء الفهم بيتكشفوا بدري، وده مناسب للمشاريع المعقدة اللي بتتغير باستمرار.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 1.3.5)</bdi>. الدرجات على الـ feedback، والـ incremental releases، ودور كل طرف، والـ XP كمثال."
+      },
+      {
+       "ans": "مش كل الـ bugs اللي بتتلاقى بتتصلح. أغلبها بيتصلح، لكن فيه منها اللي بيتساب <b>عن قصد</b> بعد قرار مبني على الـ risk. وده <b>Axiom 5</b>. والأسباب هي:<br>• الوقت مش كفاية (<b>not enough time</b>): الـ features كتير والناس قليلة والمواعيد ضيقة.<br>• ساعات مش bug أصلًا (<b>not a bug</b>): ممكن feature تتفهم غلط على إنها bug.<br>• التصليح فيه خطورة (<b>too risky to fix</b>): تصليح bug ممكن يطلع bugs تانية، خصوصًا قبل الـ release على طول.<br>• الموضوع مش مستاهل (<b>not worth it</b>): الـ bugs اللي بتأثر على features هامشية بتتساب.<br>عشان كده الـ tester محتاج حكم كويس يرتب بيه الأولويات: اللي بيسبب خسارة فلوس أو security أو خطر على حياة الناس بيتصلح الأول. مثلًا إجمالي غلط في برنامج بنك بيتصلح فورًا، لكن icon مكانها مش مظبوط في شاشة نادرة ممكن تستنى الـ version الجاية.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 2.3, Axiom 5)</bdi>؛ السؤال في Unit 1 بس الأسباب في Unit 2. الدرجات على الأسباب الأربعة وترتيب الأولوية حسب الـ risk."
+      },
+      {
+       "ans": "لأ، <b>طريقة Intel في الأول كانت غلط</b>.<br>• تجاهلت بلاغ <bdi dir=\"ltr\">Dr. Nicely</bdi> ومردتش عليه رد مناسب.<br>• قللت من المشكلة وقالت إن الغلط بيحصل مرة كل 9 مليار عملية عشوائية، مع إن الناتج كان غلط <b>كل مرة</b> مع القيم دي.<br>• عرضت تبديل الـ chips بس للي يثبت إنه محتاج دقة عالية، فالخبراء والناس والإعلام انتقدوها.<br><b>إزاي رجعت ثقة العملاء:</b><br>• أعلنت <b>تبديل مجاني</b> لأي حد يطلب.<br>• اعتذرت للعملاء وللجمهور.<br>• صرفت أكتر من <b>400 مليون دولار</b> على تبديل الـ chips.<br>• بقت تنشر <b>كل المشاكل المعروفة</b> على موقعها الرسمي، وتتابع الـ feedback بتاع العملاء بانتظام.<br>الدرس: الـ bug اللي العميل بيلاقيه هو الأغلى، فلوس وسمعة، والاعتراف بدري أرخص من التخبية.",
+       "why": "دي الـ case study اللي قبل <bdi dir=\"ltr\">(Book 1.4)</bdi>، مع تكلفة الـ bugs من <bdi dir=\"ltr\">(Book 1.2.2)</bdi>. الدرجات على الغلط، وخطوات استرجاع الثقة، والدرس."
+      },
+      {
+       "ans": "النوع هو <b>math bug</b>: نقص دقة في القيم الحسابية، في وحدة الـ <b>floating point division</b> جوه الـ chip. العملية <bdi dir=\"ltr\">4195835 / 3145727</bdi> طلعت 1.33374 بدل 1.33382، يعني خطأ نسبي حوالي <bdi dir=\"ltr\">0.006%</bdi>.<br><b>طرق حل المشكلة:</b><br>• إصلاح الـ design وتبديل الـ chips: الـ bug في الـ hardware فكل processor فيه العيب لازم يتبدل. ولحد ما ده يحصل الـ software ممكن يتجنب القسمة دي (معرفة عامة).<br>• مقارنة الناتج بمصدر موثوق: نشغل نفس العمليات على processor تاني، زي ما <bdi dir=\"ltr\">Dr. Nicely</bdi> عمل مع الـ 486، ونقارن بالقيم النظرية.<br>• اختبار inputs أكتر: نستخدم boundary values وقيم random كتير بأدوات automated، لأن مستحيل نجرب كل الـ inputs.<br>• البدء بالـ testing بدري: الـ V model بيخطط الـ tests من مراحل الـ requirements والـ design، لأن bug الـ production هو الأغلى.<br>• الاستماع للعملاء: نسجل كل بلاغ ونرتبه بالأولوية ونرد عليه.",
+       "why": "دي الـ case study اللي قبل <bdi dir=\"ltr\">(Book 1.4)</bdi>؛ الـ math bugs في <bdi dir=\"ltr\">(Book 1.2.1)</bdi> والـ V model في <bdi dir=\"ltr\">(Book 1.3.3)</bdi>. الدرجات على اسم النوع وسببه، وبعدها طرق عملية."
+      }
      ]
     },
     {
-     "why": "الـ method-message (MM) testing محتاج كل method call يتختبر مرة على الأقل. للـ stack المحاضرة 4 بتقول «تسلسل بسيط create وpush وpop ممكن يحقق الـ MM testing». والـ state diagram بتاع الـ queue (Empty وNormal وFull) بيستخدم new وinsert وdelete، فالتسلسل بتاعه create وinsert وdelete <bdi dir=\"ltr\">(L4)</bdi>.",
-     "ow": [
-      null,
-      "خلط بين الاتنين: الـ pop بتاع الـ stack؛ والـ queue بيشيل بـ delete.",
-      "ده تسلسل الـ stack من السلايد بالظبط؛ الـ push والـ pop مش methods الـ queue.",
-      "خلط بين الاتنين: الـ push بتاع الـ stack؛ والـ queue بيضيف بـ insert."
+     "items": [
+      {
+       "ans": "• الـ <b><bdi dir=\"ltr\">Ariane 5 (1996)</bdi></b>: رقم 64-bit اتحوّل لـ 16-bit integer فحصل overflow. الكود كان متاخد من Ariane 4 من غير ما يتجرب على بيانات الطيران الجديدة، والصاروخ اتدمر بعد حوالي 40 ثانية.<br>• الـ <b><bdi dir=\"ltr\">Mars Climate Orbiter (1999)</bdi></b>: فريق بيبعت القيم بوحدات pound والفريق التاني مستنيها metric، فالمركبة ضاعت. السبب <b>communication failure</b>.<br>• الـ <b><bdi dir=\"ltr\">Therac-25 (1985–1987)</bdi></b>: جهاز إشعاع إدّى مرضى جرعات ضخمة بسبب race condition، وفيه ناس ماتت. السبب poor design و testing ضعيف.<br>• صاروخ الـ <b><bdi dir=\"ltr\">Patriot (1991)</bdi></b>: غلطة تقريب صغيرة في الساعة كبرت مع التشغيل ساعات طويلة، فمقدرش يصد صاروخ جاي و28 جندي ماتوا.<br>• معالج الـ <b><bdi dir=\"ltr\">Intel Pentium (1994)</bdi></b>: خانات ناقصة في جدول القسمة طلّعت نتايج غلط (ودي الـ case study بتاعة الـ unit).<br><b>في الامتحان</b>: اكتب اتنين أو تلاتة، واربط كل واحد بسبب من أسباب الـ bugs.",
+       "why": "الكتاب كاتب الـ task من غير إجابة (في الـ Unit 1 بعد <bdi dir=\"ltr\">1.2.1</bdi>)، فالأمثلة معلومات عامة، والأسباب هي اللي في الكتاب."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "ده وصف الكتاب للـ test strategy بالنص تقريبًا <bdi dir=\"ltr\">(Book 2.1)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False كان يمشي لو الوصف ده للـ test case، اللي هو أصغر وحدة في الـ testing؛ لكن الـ strategy هي النظرة العامة من فوق."
+       ]
+      },
+      {
+       "why": "الكتاب كاتب ده كأول عيب في الـ <b>manual</b> testing، مش الـ automation <bdi dir=\"ltr\">(Book 2.1.3)</bdi>.",
+       "ow": [
+        "اختيار True بينقل عيب من الـ manual testing للـ automation، مع إن الـ automation بيقلل وقت الـ tests المتكررة.",
+        null
+       ]
+      },
+      {
+       "why": "دي أول ميزة للـ white box testing في الكتاب <bdi dir=\"ltr\">(Book 3.1.2)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False ينفع مع الـ black box testing، لأن الـ tester فيه مش عارف الـ code الداخلي وبيعتمد على الـ specifications."
+       ]
+      },
+      {
+       "why": "الـ tester بيبدأ بالـ <b>test-to-pass</b>، ولما الـ software يعديه بييجي الـ test-to-fail <bdi dir=\"ltr\">(Book 3.2.1)</bdi>.",
+       "ow": [
+        "اختيار True بيعكس الترتيب: مفيش فايدة نضغط على الـ software لأقصى حد قبل ما وظايفه العادية تشتغل.",
+        null
+       ]
+      },
+      {
+       "why": "ده الـ <b>bad data</b> testing. أما الـ mutation testing فبيعمل تعديلات بسيطة في الـ source code <bdi dir=\"ltr\">(Book 3.2.3, 3.2.5)</bdi>.",
+       "ow": [
+        "اختيار True بيخلط بين تغيير الـ input وتغيير الـ code؛ الـ mutation بيغير الـ code مش الـ data.",
+        null
+       ]
+      }
      ]
     },
     {
-     "why": "الـ adaptive maintenance بيغيّر الـ software عشان يفضل شغال في بيئة اتغيرت: operating system جديد أو hardware أو database أو قوانين. إنك تخلي التطبيق متوافق مع نسخة OS جديدة هو المثال المعروف <bdi dir=\"ltr\">(ISO/IEC 14764)</bdi>.",
-     "ow": [
-      "الـ perfective بيضيف أو يحسّن features أو أداء؛ تغيّر البيئة مش سببه.",
-      "الـ corrective بيصلّح أخطاء ظهرت؛ هنا مفيش حاجة بايظة.",
-      "الـ preventive بيصلّح latent faults قبل ما تبقى أخطاء؛ مش بيتعمل بسبب بيئة جديدة.",
-      null
+     "items": [
+      {
+       "why": "في الـ functional testing الـ tester بيراجع الـ behavior بس ومش بيبص على الـ code الفعلي <bdi dir=\"ltr\">(Book 2.1.1)</bdi>.",
+       "ow": [
+        "مراجعة الـ source code هي الـ structural testing (white box)، والجملة نفسها مستبعداها.",
+        null,
+        "الـ syntax بيتراجع في الـ static testing على الـ code، زي الـ syntax check.",
+        "الـ structure بتاع الـ code هو هدف الـ structural testing، النوع العكسي."
+       ]
+      },
+      {
+       "why": "في الـ static testing الـ developer بيراجع الـ code سطر سطر من غير ما يشغل البرنامج <bdi dir=\"ltr\">(Book 2.1.2)</bdi>.",
+       "ow": [
+        "استخدام الـ executable form هو الـ dynamic testing، لأن البرنامج بيتشغل.",
+        "المقارنة بالـ expected output محتاجة تشغيل البرنامج، فهي تبع الـ dynamic testing.",
+        "الـ testing tool بتشغل الـ tests في الـ automated testing؛ الـ static ممكن يستعين بأدوات، بس اللي بيتفحص هو الـ code.",
+        null
+       ]
+      },
+      {
+       "why": "الـ white box testing اسمه كمان glass box testing، واسمه برضه structural testing <bdi dir=\"ltr\">(Book 3.1.2)</bdi>.",
+       "ow": [
+        null,
+        "الـ black box testing اسمه functional أو behavioral testing، والداخل فيه مخفي.",
+        "الـ manual testing معناه إن ناس بتنفذ الـ tests من غير أدوات، ومالوش علاقة برؤية الـ code.",
+        "الـ dynamic testing معناه تشغيل البرنامج، وممكن يكون black box أو white box."
+       ]
+      },
+      {
+       "why": "الكتاب بيقول إن تطوير test cases كويسة ضروري جدًا، لأن إيجاد الـ bugs معتمد عليها <bdi dir=\"ltr\">(Book 3.1.1)</bdi>.",
+       "ow": [
+        "كتابة الـ source code شغل الـ developer، مش جزء من الـ testing.",
+        "الـ axioms حقايق بديهية عن الـ testing؛ بنسلم بيها ومش بنطورها.",
+        null,
+        "الأدوات غالبًا بتتشترى من vendor، وبرضه محتاجة test cases عشان تشتغل."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 8: «C – Control: ركّز على مراقبة كل العمليات دي ومتوقفش»: قيس الأداء باستمرار وصلّح أي انحراف. والملخص بيكررها: «وأخيرًا Control: راقب عمليات التحسين باستمرار» <bdi dir=\"ltr\">(L8)</bdi>.",
-     "ow": [
-      "الـ Measure بيقيس الأداء قصاد متطلبات العميل بأدوات إحصائية، قبل ما يبقى فيه حل <bdi dir=\"ltr\">(L8)</bdi>.",
-      null,
-      "الـ Improve بيلاقي الحلول ويجربها ويطبقها؛ والـ Control هو اللي بيحافظ عليها <bdi dir=\"ltr\">(L8)</bdi>.",
-      "الـ Define بيحدد المشكلة (مستواها ومكانها وأثرها المالي) ويكوّن الفريق <bdi dir=\"ltr\">(L8)</bdi>.",
-      "الـ Analyze بيدور على الـ root causes من البيانات اللي اتجمعت <bdi dir=\"ltr\">(L8)</bdi>."
+     "items": [
+      {
+       "why": "الـ test cases اللي بتراجع تركيب الـ code الفعلي اسمها structural testing أو white box <bdi dir=\"ltr\">(Book 2.1.1)</bdi>.",
+       "ow": [
+        null,
+        "الـ functional testing بيراجع الـ behavior بس: الـ outputs لـ inputs معينة، من غير ما يبص على الـ code.",
+        "الـ static testing بيحلل البرنامج من غير تشغيل، فمش بيختبر الـ code بيشتغل إزاي وهو شغال.",
+        "الـ black box testing اسم تاني للـ functional testing، والـ code مخفي عن الـ tester."
+       ]
+      },
+      {
+       "why": "الـ dynamic testing بيتعمل عشان نشوف رد الـ system على predefined inputs <bdi dir=\"ltr\">(Book 2.1.2)</bdi>.",
+       "ow": [
+        "الـ static testing بيراجع صحة الـ code والـ logic من غير تشغيل، فمفيش response نشوفه.",
+        "ده بيشغل البرنامج بس هدفه مسارات الـ code الداخلية، مش مجرد رد الـ system.",
+        null,
+        "الـ structural testing بيراجع تركيب الـ code الفعلي، مش الـ response."
+       ]
+      },
+      {
+       "why": "دي مش موجودة في قايمة الصفات العشرة بتاعة الكتاب، فهي اختيارية للـ tester عمومًا <bdi dir=\"ltr\">(Book 2.2.2)</bdi>.",
+       "ow": [
+        "دي صفة مكتوبة في القايمة: يكون explorative ويدخل في مواقف مش معروفة <bdi dir=\"ltr\">(Book 2.2.2)</bdi>.",
+        "دي صفة مكتوبة: يكون sharp وياخد باله من التغييرات الصغيرة <bdi dir=\"ltr\">(Book 2.2.2)</bdi>.",
+        "دي صفة مكتوبة، ومطلوبة وهو بيقول للـ developers إن الـ software فيه نقص <bdi dir=\"ltr\">(Book 2.2.2)</bdi>.",
+        null
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 3: «الـ code coverage ليه 3 أنواع: Statement coverage وPath coverage (branch) وCondition coverage». الـ condition موجود في السلايد، والـ branch هو اسم السلايد للـ path coverage، والـ line coverage هو الاسم التاني المعروف للـ statement coverage (كل سطر يتنفذ مرة على الأقل) <bdi dir=\"ltr\">(L3)</bdi>.",
-     "ow": [
-      null,
-      "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-      "نوع حقيقي (statement coverage)، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-      "نوع حقيقي (path coverage)، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>."
+     "items": [
+      {
+       "ans": "الـ <b>test strategy</b> بتقول عايزين نحقق <b>إيه</b> وبأي موارد، والـ <b>test technique</b> بتقول هندور على الـ bugs <b>إزاي</b>.<br>• الـ <b>test strategy</b>: جملة مختصرة بتوصف إزاي أهداف الـ testing هتتحقق. بتبص من فوق على الـ objectives والـ techniques والـ resources.<br>• الـ <b>test technique</b>: عملية بتضمن إن الـ application شغال بشكل منظم، وبتستهدف جزء معين عشان تلاقي الـ bugs. زي structural أو functional، و static أو dynamic، و manual أو automated.<br><b>التخطيط للـ strategy بيفيد لأنه:</b><br>• بيخلي الـ stakeholders يتفقوا على الأهداف<br>• بيظبط التوقعات<br>• بيحدد أنواع الـ tests المطلوبة في كل المستويات<br>• بينظم الـ testing وبيعمل framework لكل مرحلة في المشروع<br>• بيساعد في اختيار الـ technique والأدوات المناسبة<br>مثال: الـ strategy لصفحة login ممكن تكون اختبار كل release أوتوماتيك، والـ technique هي black box testing بـ passwords صحيحة وغلط.",
+       "why": "المكان <bdi dir=\"ltr\">(Book Unit 2, Introduction)</bdi> و <bdi dir=\"ltr\">(Book 2.1)</bdi>. الدرجات على التعريفين والفرق وبعدها فوايد التخطيط."
+      },
+      {
+       "ans": "الـ tester الكويس محتاج <b>أسلوب منظم ومنضبط</b>، ومهارات <b>تحليلية</b> قوية، ومعرفة كويسة بالـ <b>domain</b>. والصفات المطلوبة:<br>• رغبة قوية في الـ <b>quality</b><br>• روح استكشاف (<b>explorative</b>) ودخول مواقف مش معروفة<br>• إبداع وإصرار (<b>creative and relentless</b>) في اكتشاف الـ bugs<br>• لباقة ودبلوماسية (<b>tactful and diplomatic</b>) مع الـ developers وهو بيوضح النقص<br>• قدرة على فهم <b>احتياجات العميل</b><br>• موازنة بين الموارد المتاحة والتركيز على الأماكن المتوقع فيها bugs لما الوقت يكون ضيق<br>• حكم كويس (<b>judgment</b>) في تقييم الأجزاء الـ high-risk<br>• دقة ملاحظة (<b>sharp</b>) للتغييرات الصغيرة<br>• فهم كويس لعملية الـ <b>software development</b><br>• معرفة تقنية بالـ testing <b>methods</b> والـ <b>tools</b> والـ <b>criteria</b><br>مثال: لو فاضل يومين على release برنامج بنك، هبدأ باختبار تحويل الفلوس لأنه الجزء الـ high-risk.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 2.2.2)</bdi>. الكتاب كاتب عشر صفات، وكل واحدة عليها درجة."
+      },
+      {
+       "ans": "لأ، <b>المعرفة بالـ domain لوحدها مش كفاية</b>. الـ tester محتاج كمان مهارات تقنية، وأهم من كده <b>soft skills</b>، لأنه بيتعامل مع developers وعملاء.<br><b>المعرفة المطلوبة:</b> الـ domain، وعملية الـ software development، والـ testing methods والـ tools والـ criteria.<br><b>الـ soft skills المطلوبة:</b><br>• اللباقة والدبلوماسية (<b>tactful</b>): يبلغ الـ developers بالعيوب من غير ما يضايقهم.<br>• الإبداع والإصرار (<b>creative and relentless</b>) في اكتشاف الـ bugs.<br>• حب الاستكشاف (<b>explorative</b>): يجرب مواقف مش معروفة.<br>• فهم العميل: يشوف المنتج بعين الـ end user.<br>• الحكم والموازنة (<b>judgment</b>): يركز على الأجزاء الـ high-risk لما الوقت والموارد يقلوا.<br>• دقة الملاحظة (<b>sharp</b>) للتغييرات الصغيرة.<br>• السلوك المهني: يمسك أعصابه (Axiom 8)، لأن الـ testers مش أكتر ناس محبوبة في المشروع.<br>مثال: يقول إن صفحة الـ login بتقع مع password فاضي ودي الخطوات، مش يقول للـ developer إن الـ code بتاعه وحش.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 2.2.2)</bdi> و <bdi dir=\"ltr\">(Book 2.3, Axiom 8)</bdi>. الدرجات على لأ بوضوح، وبعدها الـ soft skills مع مثال."
+      },
+      {
+       "ans": "الـ static testing ممل ومتعب لأن <b>كل سطر في الـ software لازم الـ developers يراجعوه</b>، والبرنامج <b>مش بيتشغل</b>.<br>• مفيش تشغيل: مفيش output يدلنا على مكان الـ bug، فلازم الناس تقرا الـ code وتتابع الـ logic بنفسها.<br>• حجم كبير: الـ software المعقد فيه عدد سطور ضخم، فالمراجعة بتاخد وقت وتركيز.<br>• حاجات كتير تتراجع: الـ syntax والصحة والـ logic، عن طريق الـ feasibility review والـ code review.<br><b>إزاي المشكلة بتقل:</b> اتعملت <b>tools</b> كتير بتخلي الـ developers يعملوا الـ static test أسرع، زي الـ syntax checkers.<br><b>ليه لسه بنعمله:</b><br>• لأنه <b>preventive</b> وبيخلص في مرحلة الـ verification<br>• لأنه بيكشف الـ bugs بدري، فوقت إصلاحها أقل<br>• لأنه <b>cost effective</b> مقارنة بالـ dynamic testing، اللي بيتعمل بعد ما unit أو module أو الـ software كله يخلص",
+       "why": "المكان <bdi dir=\"ltr\">(Book 2.1.2)</bdi>. الدرجات على مراجعة كل سطر من غير تشغيل، ودور الـ tools، وليه لسه مفيد."
+      },
+      {
+       "ans": "أيوه فيه فرق. الـ <b>verification</b> بيتأكد إننا بنبني المنتج بالطريقة الصح، والـ <b>validation</b> بيتأكد إن المنتج نفسه هو اللي العميل محتاجه.<br>• السؤال: الـ verification بيسأل <bdi dir=\"ltr\">\"Are we building the product <b>right</b>?\"</bdi>، والـ validation بيسأل <bdi dir=\"ltr\">\"Are we building the <b>right product</b>?\"</bdi><br>• الوقت: الـ verification قبل ما مرحلة الـ testing تبدأ، والـ validation بعده لما المنتج الفعلي يتختبر.<br>• الأنشطة: الـ verification فيه reviews و inspections و meetings و code reviews، والـ validation فيه تشغيل الـ software.<br>• نوع الـ testing: الـ static testing تبع الـ verification (preventive)، والـ dynamic testing تبع الـ validation (curative).<br>• اللي بيتكشف: الـ verification بيكشف الـ failures المحتملة بدري، والـ validation بيكشف الـ defects اللي من اختلاف الـ functionality عن الـ specifications.<br>• علاقته بالـ quality: الـ QA أقرب للـ verification، والـ QC أقرب للـ validation.<br>مثال: مراجعة code الـ login تبقى verification، وتشغيل الصفحة بـ password غلط ومراجعة رسالة الخطأ تبقى validation.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 2.4)</bdi>، مع الـ static والـ dynamic من <bdi dir=\"ltr\">(Book 2.1.2)</bdi>. السؤالين المشهورين هم الجزء اللي لازم يتكتب."
+      },
+      {
+       "ans": "ده <b>Axiom 5</b>. مهما كان المجهود اللي اتبذل في إيجاد الـ bug، ممكن ميتصلحش، لأن الفريق بيعمل <b>trade-offs</b> وبياخد <b>قرارات مبنية على الـ risk</b> لكل bug. والأسباب:<br>• الوقت مش كفاية (<b>not enough time</b>): المشروع فيه features كتير، وناس قليلة في الـ coding والـ testing، ومواعيد صارمة.<br>• مش bug أصلًا (<b>not a bug</b>): اللي اتلاقى ممكن يكون feature اتفهمت غلط.<br>• التصليح خطر (<b>too risky to fix</b>): التصليح ممكن يطلع bugs تانية، فبنتجنب تغييرات آخر لحظة قبل الـ release.<br>• مش مستاهل (<b>not worth it</b>): الـ bugs اللي في features هامشية بتتساب.<br>عشان كده الـ tester محتاج <b>حكم كويس</b> يحدد أنهي bugs الأهم.<br>مثال: قبل الـ release بيوم لقينا محاذاة مش مظبوطة في تقرير نادر الاستخدام. تعديل كود العرض المشترك ممكن يبوظ شاشات تانية، فالفريق بيسجل الـ bug ويسيبه للـ version الجاية.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 2.3, Axiom 5)</bdi>. درجة لكل سبب من الأربعة، ومعاهم مثال."
+      },
+      {
+       "ans": "لأ. <b>تنفيذ</b> الـ tests بس هو اللي مش محتاج حد، لكن الناس لسه مطلوبة قبله وبعده.<br><b>اللي الـ tool بتعمله لوحدها:</b> بتشغل الـ test software حسب الـ test case، وبتدي الـ inputs، وبتقارن الـ output بالـ expected output، وبتطلع report مفصل.<br><b>اللي الناس لازم تعمله:</b><br>• كتابة الـ <b>test cases</b> وإدخالها للـ tool. الكتاب بيقول إن الأدوات محتاجة تدخل بشري في البداية لتوفير الـ test cases.<br>• اختيار الـ tool وشراها والتدريب عليها.<br>• تجهيز الـ test environment والـ test data.<br>• قراءة الـ report وتحديد هل النتيجة bug فعلًا، وبعدها إصلاحه.<br>• تحديث الـ test cases لما الـ requirements تتغير (معرفة عامة).<br>مقارنة بالـ manual testing: الـ manual محتاج ناس في <b>كل</b> مرحلة، فهو أبطأ ومعرض لأخطاء بشرية.<br>مثال: الـ tester بيكتب test للـ login مرة واحدة، والـ tool بتكرره مع كل release.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 2.1.3)</bdi>. الدرجات على لأ بوضوح، ودور الـ tool، والشغل البشري في البداية، وأهمه كتابة الـ test cases."
+      },
+      {
+       "ans": "لأ، <b>هم مش mutually exclusive</b>. الاتنين جزء من إدارة الـ quality في المشروع وبيكملوا بعض. والأقرب للـ testing هو الـ <b>quality control (QC)</b>.<br>• الهدف: الـ QA <b>بيمنع</b> الـ defects، والـ QC <b>بيكتشفها ويصلحها</b>.<br>• التركيز: الـ QA على الـ <b>process</b>، والـ QC على الـ <b>product</b>.<br>• الوقت: الـ QA أثناء تطوير المنتج، والـ QC بعد تطويره.<br>• الطبيعة: الـ QA أقرب للـ verification، والـ QC أقرب للـ validation.<br>• مين بيعمله: الـ QA بيعمله manager أو حتى طرف تالت، والـ QC غالبًا فريق الـ testing.<br>• الأنشطة: الـ QA فيه process checklists و project audits و standards development، والـ QC فيه inspections و reviews و walkthroughs.<br>• المبدأ: الـ QA هو <bdi dir=\"ltr\">\"fit for purpose\"</bdi> و <bdi dir=\"ltr\">\"right the first time\"</bdi>، والـ QC هو <bdi dir=\"ltr\">\"fix the problem\"</bdi>.<br>ليه الـ QC أقرب: لأنه بيستخدم الـ unit والـ integration والـ system testing عشان يلاقي الـ bugs والـ errors. واللي الـ QC بيلاقيه بنحسن بيه الـ QA process (معرفة عامة).",
+       "why": "المكان <bdi dir=\"ltr\">(Book 2.4)</bdi>، مقارنة الـ QA والـ QC. الدرجات على لأ، والمقارنة، وبعدها الـ QC مع السبب."
+      },
+      {
+       "ans": "ده <b>Axiom 2</b>. مستحيل نختبر البرنامج بالكامل (Axiom 1)، فالـ tester لازم يسيب inputs من غير اختبار، <b>وكل input بيتساب فيه risk</b>. ممكن يكون هو اللي بيعمل failure ويسبب خسارة فلوس أو security أو حتى حياة ناس.<br><b>الـ tester لازم يوازن:</b><br>• الاختبار <b>الزيادة</b> بيرفع تكلفة التطوير.<br>• الاختبار <b>القليل</b> ممكن يخلي الـ software يفشل، وده بيكلف الشركة كتير.<br>• الـ missed bugs والـ over testing والـ under testing كلهم بيزودوا التكلفة العامة.<br><b>أحسن كمية testing</b> في النص بينهم: أكبر مجهود للأجزاء الـ high-risk، وترتيب الـ tests حسب الضرر اللي الـ failure هيسببه.<br>مثال: في الـ ATM نختبر مبالغ السحب والـ password بعمق، ونقلل الوقت على ألوان شاشة الترحيب.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 2.3, Axiom 2)</bdi>. الدرجات على إن مستحيل نختبر كل الـ inputs، وخطر اللي بيتساب، والزيادة مقابل القليل، ومثال."
+      }
      ]
     },
     {
-     "why": "الـ Lean Six Sigma بيحسّن العمليات اللي بتتكرر: بيقلل الهدر (Lean) والعيوب والتباين (Six Sigma) بالـ DMAIC. والمحاضرة 8 بتقول إن الـ Six Sigma بيستهدف الأخطاء «في كل الأنشطة». اختيار موظف السنة قرار تقديري لمرة واحدة، مش عملية متكررة فيها عيوب تتقاس، فالـ DMAIC ملوش حاجة يشتغل عليها.",
-     "ow": [
-      null,
-      "العمليات الإدارية (موافقات، فواتير، HR) بتتكرر وتتقاس، فالـ Lean Six Sigma ينفع فيها.",
-      "الرعاية الصحية من أكبر المستخدمين، زي تقليل وقت الانتظار وأخطاء الأدوية.",
-      "الـ supply chain (مخزون، لوجستيات، توصيل) استخدام كلاسيكي للـ Lean."
+     "items": [
+      {
+       "ans": "<b>أولًا، لو لسه متكشفتش</b>: الـ fault موجود في الـ software سواء حد شافه أو لأ. بس محدش يقدر يبلّغ عنه أو يصلّحه، فبالنسبة للـ testers <b>لسه مش bug معروف</b>. الكتاب مسميه <b>latent bug</b>: ممكن يفضل في أكتر من version ومن غير ضرر لفترة، وبعدين يظهر.<br><b>ثانيًا، لازم يكون ملحوظ؟</b> أيوه، عشان <b>نسميه</b> bug. الـ bug بيتبلّغ عنه لما حد يشوف الـ software بيتصرف غير الـ specification أو غير توقع المستخدم. واللي مش بيتشاف مينفعش يتبلّغ عنه ولا يتكرر ولا يتصلّح.<br><b>مثال من عندنا</b>: برنامج بيقع يوم 29 فبراير بس. الغلطة في الكود طول السنة، لكن بتتلاحظ في اليوم ده بس.<br><b>الخلاصة</b>: عشان كده الـ testing يقدر يثبت إن فيه bugs، ومش يقدر يثبت إن مفيش.",
+       "why": "موجودة في الـ Unit 2 عند Axiom 6 والـ box بتاع الـ latent bug. الكتاب سأل السؤالين ومجاوبش عليهم مباشرة."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "كل technique بتستهدف جزء معين: مثلًا الـ black box بيراجع الـ features والـ behavior، والـ white box بيراجع قوة الـ code وثباته <bdi dir=\"ltr\">(Book Unit 3, Introduction)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False معناه إن technique واحدة تنفع لكل حاجة، والكتاب بيقول إن الشركات لازم تختار المناسب للي عايزة تختبره."
+       ]
+      },
+      {
+       "why": "الكتاب شارح طريقتين للـ static black box: الـ High Level والـ Low Level Specification Test Technique <bdi dir=\"ltr\">(Book 3.2)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False بيتجاهل إن الـ specification بتتراجع الأول من فوق (high level) وبعدها بالتفصيل (low level)."
+       ]
+      },
+      {
+       "why": "النوعين ليهم مميزات وعيوب، والخبراء شايفين إن استخدامهم مع بعض بيدي نتيجة أحسن <bdi dir=\"ltr\">(Book 3.1.2)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False معناه نستخدم نوع واحد بس، وساعتها يا الـ code الداخلي يا وجهة نظر المستخدم هتفضل من غير اختبار."
+       ]
+      },
+      {
+       "why": "الـ tester لازم يبدأ بالـ <b>test-to-pass</b>، ولما الـ software يعديه يعمل الـ test-to-fail <bdi dir=\"ltr\">(Book 3.2.1)</bdi>.",
+       "ow": [
+        "اختيار True بيعكس ترتيب الكتاب: الظروف العادية الأول، وبعدها الظروف القصوى.",
+        null
+       ]
+      },
+      {
+       "why": "ده وصف الـ <b>bad data</b> testing. في الـ mutation testing الـ tester بيعدل تعديلات بسيطة في الـ source code <bdi dir=\"ltr\">(Book 3.2.3, 3.2.5)</bdi>.",
+       "ow": [
+        "اختيار True بيخلط بين input غلط و code متغير؛ الـ mutation تغيير زي <bdi dir=\"ltr\">!=</bdi> تبقى <bdi dir=\"ltr\">==</bdi>، مش input غريب.",
+        null
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 3: الـ static white-box testing بيتقسم لـ Formal Review وCoding Standards and Guidelines وCode Review Checklist، والـ Formal Review بيتفرع لـ Peer Review وWalkthrough وInspection <bdi dir=\"ltr\">(L3)</bdi>.",
-     "ow": [
-      "الـ code coverage (statement وpath وcondition) ده dynamic white-box بيشغّل الكود؛ والـ inspection مراجعة static <bdi dir=\"ltr\">(L3)</bdi>.",
-      "الـ data coverage (data flow وsub-boundaries وerror forcing) ده dynamic white-box <bdi dir=\"ltr\">(L3)</bdi>.",
-      null,
-      "الـ peer review أخو الـ inspection، واحد من التلات formal reviews، مش المرحلة اللي فوقه <bdi dir=\"ltr\">(L3)</bdi>."
+     "items": [
+      {
+       "why": "الـ functional testing (black box) اسمه كمان behavioral testing: بيبص على الـ outputs لـ inputs مختارة <bdi dir=\"ltr\">(Book 2.1.1, 3.1.1)</bdi>.",
+       "ow": [
+        "الـ internal logic بيتراجع في الـ white box testing؛ وفي الـ functional الـ tester مش عارفه.",
+        "الـ code clarity من الحاجات اللي الـ white box testing بيراجعها على مستوى الـ source code.",
+        "الـ branching statements جوه الـ code، فهي تبع الـ white box testing.",
+        null
+       ]
+      },
+      {
+       "why": "الـ specification بتتختبر بالـ High Level والـ Low Level Specification Test Technique <bdi dir=\"ltr\">(Book 3.2)</bdi>.",
+       "ow": [
+        "دي techniques للـ dynamic black box: بتشغل الـ software بـ data.",
+        null,
+        "الـ random testing بيدي inputs عشوائية للـ software وهو شغال، والـ mutation بيغير الـ code؛ ولا واحد فيهم بيراجع الـ specification.",
+        "الـ data testing والـ state testing هم dynamic techniques محتاجة الـ software يكون شغال."
+       ]
+      },
+      {
+       "why": "الـ tester مش عارف الشغل الداخلي، فإيجاد الـ bugs معتمد بالكامل على الـ test cases <bdi dir=\"ltr\">(Book 3.1.1, 3.2)</bdi>.",
+       "ow": [
+        null,
+        "الـ state diagrams بتستخدم في الـ state testing بس، والكتاب بيقول إن رسمها صعب، مش إنها أساسية لكل testing.",
+        "الـ user manual مثال على specification document بيتختبر، مش حاجة الـ tester بيطورها.",
+        "الـ guidelines بتيجي من الشركات أو الـ industry أو الحكومة، والـ tester بيتأكد إنها متبعة."
+       ]
+      },
+      {
+       "why": "الـ state based testing بيستخدم في الـ high level black box testing، خصوصًا مع الـ object oriented programming <bdi dir=\"ltr\">(Book 3.2.4)</bdi>.",
+       "ow": [
+        "الـ glass box اسم تاني للـ white box testing، عكس الـ black box.",
+        "الـ mutation testing بيعدل الـ source code، فمش technique للـ high level black box.",
+        null,
+        "دي static technique بتراجع تفاصيل الـ specification زي الـ completeness والـ accuracy."
+       ]
+      },
+      {
+       "why": "الـ equivalence partitioning بيجمع الـ test cases دي في class واحدة، فـ test case واحدة من كل class كفاية <bdi dir=\"ltr\">(Book 3.2.2)</bdi>.",
+       "ow": [
+        "الـ state testing بيراجع الـ states والـ transitions بتاعة الـ software وهو شغال.",
+        null,
+        "الـ random testing بيدي inputs عشوائية ويقارن الناتج بالمتوقع، ومش بيجمع الـ test cases في مجموعات.",
+        "الهدف الأساسي للـ mutation testing هو مراجعة سلوك الـ code بعد تعديله."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 3: «الـ Standards قواعد لازم تتبعها (إجبارية). الـ Guidelines تعليمات بتساعدك تتبع الـ standards (مش إجبارية أوي)».",
-     "ow": [
-      "الـ guidelines بتطابق التعريف بالظبط <bdi dir=\"ltr\">(L3)</bdi>.",
-      "بالعكس: الـ standards هي القواعد الإجبارية <bdi dir=\"ltr\">(L3)</bdi>.",
-      "الـ standards إجبارية، فالاتنين مع بعض مش «مش إجبارية» <bdi dir=\"ltr\">(L3)</bdi>.",
-      null
+     "items": [
+      {
+       "why": "الـ structural testing (white box) بيشتغل على الـ source code وبيراجع الـ logic بتاعه <bdi dir=\"ltr\">(Book 3.1.2, 3.3)</bdi>.",
+       "ow": [
+        null,
+        "الـ functional testing بيقارن الـ outputs بالمتوقع ومش بيبص على الـ code.",
+        "الـ static testing معناه اختبار من غير تشغيل، وممكن يكون على specification، فمش مخصوص لاختبار الـ code بيشتغل إزاي.",
+        "في الـ black box testing الـ tester مش عارف الـ internal logic بتاع الـ software."
+       ]
+      },
+      {
+       "why": "دي الميزة رقم 4 للـ black box testing <bdi dir=\"ltr\">(Book 3.1.1)</bdi>.",
+       "ow": [
+        "الـ white box testing بيتعمل على مستوى الـ source code، من ناحية المبرمج.",
+        "الـ automation معناه تشغيل الـ tests بـ tool، ومش مرتبط بوجهة نظر المستخدم ولا بالـ specifications.",
+        "الـ manual testing معناه إن ناس بتنفذ الـ tests؛ ممكن الـ tester يمثل دور المستخدم، بس الكتاب مش ناسب له الميزة دي بتاعة الـ specifications.",
+        null
+       ]
+      },
+      {
+       "why": "الـ test-to-fail بيدي قيم قصوى وغلط عشان يشوف الـ software ممكن يتكسر إزاي <bdi dir=\"ltr\">(Book 3.2.1)</bdi>.",
+       "ow": [
+        "الـ test to pass بيراجع التشغيل العادي، ومش بيضغط على الـ software ولا بيحاول يكسره.",
+        null,
+        "الـ data testing بيختبر بيانات الـ input والـ output والقيم الوسيطة؛ جزء الـ boundary فيه بيلمس الحدود، لكن الضغط لحد الكسر هو تعريف الـ test to fail.",
+        "الـ state testing بيراجع حالات الـ software والـ transitions بينها."
+       ]
+      },
+      {
+       "why": "الكتاب بيقول إن الـ random testing اسمه كمان Gorilla testing أو Adhoc testing <bdi dir=\"ltr\">(Book 3.2.5)</bdi>.",
+       "ow": [
+        "اسمه التاني هو equivalence classing.",
+        "الـ data testing فيه boundary و sub-boundary و nulls و bad data، والكتاب مش مديله الاسم ده.",
+        null,
+        "الـ test to pass بيستخدم inputs عادية ومتخططة، عكس الاختبار من غير تخطيط."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 3 بتعرّف الـ formal review إنه «اجتماعات رسمية بين المبرمجين والـ testers لفحص الـ design والكود» <bdi dir=\"ltr\">(L3)</bdi>.",
-     "ow": [
-      "الـ formal review بس هو اللي بيطابق التعريف <bdi dir=\"ltr\">(L3)</bdi>.",
-      "في المحاضرة 3 الـ code review هو الـ Code Review Checklist، قايمة بأنواع الأخطاء، مش الاجتماع؛ والاجتماع بيشمل الـ design كمان.",
-      "مش مصطلح في المحاضرة؛ الـ data coverage اختبار dynamic، مش اجتماع.",
-      null
+     "items": [
+      {
+       "ans": "<b>أيوه، موافق.</b> النوع المناسب هو الـ <b>state testing</b>، وهو technique من الـ dynamic black box.<br>• الـ <b>state</b>: وضع أو حالة الـ software في أي لحظة وهو شغال.<br>• الـ <b>state transition</b>: الانتقال من state لـ state تانية.<br>• الـ <b>state diagram</b>: رسم graph فيه كل الـ states والـ transitions، وفيه start state و end state وبينهم states بتمثل الـ logical flow.<br><b>طريقة الاختبار:</b> نراجع كل state وكل transition في الرسم، لأن كل state مختلفة وكل transition عملية جديدة.<br>مثال 1: لو البرنامج لازم يروح من A لـ B ومن B لـ C، الـ tester بيشوف هل بيروح من A لـ C أو من C لـ B. الانتقال الغلط ده bug.<br>مثال 2: في برنامج Paint اختيار الـ air-brush بيغير الـ state من القلم الـ default.<br>مناسب للـ software الـ event-driven زي الـ GUI، وللـ object oriented. والصعوبة إن رسم الـ diagram ممكن يبقى معقد.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 3.2.4)</bdi>. الدرجات على أيوه، واسم الـ state testing، وبعدها الـ state والـ transition والـ diagram مع مثال."
+      },
+      {
+       "ans": "المستويين بيلاقوا الـ bugs <b>جوه الـ specification</b> نفسها قبل تشغيل الـ software، فالأخطاء مش بتوصل للـ design ولا الـ code ولا المستخدم.<br><b>الـ high level (نبص على الـ specification كلها):</b><br>• نقراها <b>بعين العميل</b> ونتأكد إن مفيش حاجة ناقصة<br>• نتأكد إنها ماشية على الـ <b>standards والـ guidelines</b>: قواعد الشركة، ومتطلبات الـ industry، والحكومة، والـ GUI، والـ security<br>• نقارنها بمنتجات المنافسين في الـ complexity والـ features والـ quality والـ security<br><b>الـ low level (نراجع التفاصيل):</b><br>• نراجع الـ <b>attributes</b>: completeness و accuracy و precision/clarity و relevance و feasibility و code-free و testable<br>• ندور على <b>الكلمات المشبوهة</b> زي always و never و obviously و etc و sometimes و fast و efficient<br>مثال: جملة إن الصفحة fast مش ممكن نختبرها، لكن لو بقت خلال ثانيتين تبقى واضحة و testable.<br>النتيجة: specification صحيحة وواضحة وكاملة بتدي design أحسن و test cases أحسن ومنتج محقق توقعات العميل بتكلفة أقل.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 3.2)</bdi>، طريقتين الـ high level والـ low level. الدرجات على اللي كل مستوى بيراجعه، وبعدها إزاي بيحسن الـ quality."
+      },
+      {
+       "ans": "الفرق بينهم في <b>الهدف</b> وفي <b>الـ inputs</b>، مع إن الاتنين dynamic black box techniques.<br>• الهدف: الـ test-to-pass بيتأكد إن الوظايف العادية شغالة، والـ test-to-fail بيحاول يكسر الـ software.<br>• الظروف: الـ test-to-pass في ظروف عادية، والـ test-to-fail في ظروف قصوى وبيوصل الـ software لآخره.<br>• المدخلات: الـ test-to-pass قيم عادية، والـ test-to-fail قيم قصوى وغلط.<br>• الترتيب: الـ test-to-pass <b>الأول</b>، ولما الـ software يعديه نعمل الـ test-to-fail.<br><b>مثال الكتاب:</b> calculator بيحسب المتوسط لأكتر من 1000 رقم.<br>• في الـ <b>test-to-pass</b>: ندخل كام مية رقم من غير ما نعدي الألف، ونراجع المتوسط.<br>• في الـ <b>test-to-fail</b>: ندخل أكتر من ألف وبعدها أكتر من ألفين. ده ممكن يعمل overload وبيعرفنا أقصى عدد البرنامج يستحمله.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 3.2.1)</bdi>. الدرجات على الهدف والظروف والـ inputs والترتيب ومثال الـ calculator."
+      },
+      {
+       "ans": "<b>مميزات الـ black box testing:</b><br>• مش لازم الـ testers يفهموا <b>الشغل الداخلي</b>، وسهل يعملوا test cases بعين الـ end user.<br>• التعامل أغلبه مع الـ <b>GUI</b>، فالـ test cases بتتعمل بسرعة وسهولة.<br>• تصميم الـ test cases ممكن يبدأ <b>أول ما الـ specification تخلص</b>.<br>• بيكشف أي <b>غموض أو تناقض</b> في الـ specifications.<br><b>مميزات الـ white box testing:</b><br>• الـ tester عارف الـ code الداخلي، فسهل يعمل <b>test cases فعالة</b>.<br>• الاختبار على مستوى الـ code بيساعد في <b>تحسين الـ code</b>.<br>• السطور <b>الزيادة</b> اللي ممكن تعمل hidden bugs بتتشال.<br><b>الاختيار:</b> الـ black box بيجاوب سؤال الـ validation (بنبني الـ software الصح؟)، والـ white box بيجاوب سؤال الـ verification (بنبني الـ software بطريقة صح؟). واستخدام <b>الاتنين مع بعض</b> بيدي نتيجة أحسن.<br>مثال: في الـ ATM الـ black box بيراجع الشاشات والـ menus، والـ white box بيراجع الـ code اللي بيحسب الرصيد.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 3.1.1)</bdi> و <bdi dir=\"ltr\">(Book 3.1.2)</bdi>، قوايم المميزات: أربعة للـ black box وتلاتة للـ white box."
+      },
+      {
+       "ans": "<b>أيوه فيه فرق.</b> الـ <b>boundary condition</b> جاية من القيم اللي المستخدم بيدخلها، والـ <b>sub-boundary condition</b> جاية من الـ system نفسه.<br>• المصدر: الـ boundary هي أقصى أو أقل قيمة الـ application بيقبلها. والـ sub-boundary قيمة مرتبطة بالـ <b>hardware</b> اللي الـ software شغال عليه.<br>• الظهور: الـ boundary تهم الـ end user. والـ sub-boundary مش بتهمه، بس لازم تتختبر وإلا هتفضل bugs مش مكتشفة.<br>• طريقة الاختبار: في الـ boundary نستخدم الحدود واللي براها على طول: <bdi dir=\"ltr\">minimum - 1</bdi> و <bdi dir=\"ltr\">maximum + 1</bdi>. وفي الـ sub-boundary نستخدم قيم زي <b>powers of two</b>.<br>مثال الـ boundary: خانة نص بتقبل من 1 لـ 255 حرف، فنختبر 1 و 255، وبعدها 254 و 256.<br>مثال الـ sub-boundary: الـ byte بيشيل من 0 لـ 255، فندخل 0 أو 1 أو 255 أو 256 ونشوف رد الـ software.<br>الاتنين جزء من الـ <b>data testing</b> مع الـ nulls والـ bad data.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 3.2.3)</bdi>. الدرجات على قيم المستخدم مقابل قيم الـ system، ومثال لكل واحدة."
+      },
+      {
+       "ans": "<b>أيوه، موافق.</b> الـ <b>equivalence partitioning</b> (أو equivalence classing) بيقسم الـ test cases لـ classes. كل الـ test cases في نفس الـ class بتعمل نفس نوع الاختبار وبتطلع output شبه بعض، فـ <b>test case واحدة من كل class</b> كفاية.<br>• ليه العدد بيقل: مجموعة ضخمة من الـ inputs بتبقى عدد محدود من الـ classes.<br>• ليه الـ quality بتفضل: كل class لسه بتتختبر، سواء <b>valid</b> (محققة الشرط) أو <b>invalid</b> (مش محققاه). وباقي قيم نفس الـ class هتكرر نفس النتيجة.<br><b>مثال:</b> رخصة السواقة مسموحة من سن 18 لـ 60.<br>• الـ class الـ valid: من 18 لـ 60، نختبر 45<br>• أول class invalid: أقل من 18، نختبر 15<br>• تاني class invalid: أكبر من 60، نختبر 65<br>يعني 3 test cases بدل ما نجرب كل الأعمار.<br><b>القاعدة:</b> الـ range ليها على الأقل واحدة valid واتنين invalid؛ والقيمة المحددة أو عضو في set أو الـ Boolean ليهم واحدة valid وواحدة invalid.<br>ملحوظة: لازم الـ classes تتختار صح، ونختبر الـ boundaries كمان.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 3.2.2)</bdi>. الدرجات على أيوه، و test case لكل class، والـ valid والـ invalid، ومثال السن."
+      },
+      {
+       "ans": "لأن في الـ black box testing الـ tester <b>مش عارف الشغل الداخلي</b> للـ software. الـ test cases هي الطريقة الوحيدة لإيجاد الـ bugs: بيحلل إزاي الـ <b>inputs</b> بتتحول لـ <b>outputs</b>.<br><b>الأسباب:</b><br>• مستحيل نختبر <b>كل الـ inputs</b>، فالقليل اللي بنختاره لازم يكون الأقرب إنه يكشف bugs.<br>• عملية الاختبار كلها معتمدة على الـ test cases، والضعيفة بتخلي الـ bugs <b>تعدي</b>، خصوصًا في الأجزاء المعقدة.<br>• الـ test cases الكويسة بتمنع <b>التكرار</b> اللي مالوش لازمة وبتوفر وقت.<br>• بتقارن النتيجة بالـ <b>specification</b>، فبتبين هل الـ software بيعمل المطلوب منه.<br><b>إزاي نخليها efficient:</b> نستخدم equivalence partitioning و boundary values و nulls و bad data، ونبدأ بـ test-to-pass وبعده test-to-fail.<br>مثال: الـ test case بتقول إن A و B لازم يطلعوا D. لو الـ application طلع C يبقى فشل في الـ test case وده bug.",
+       "why": "المكان <bdi dir=\"ltr\">(Book 3.1.1)</bdi> وجزء الـ dynamic black box في <bdi dir=\"ltr\">(Book 3.2)</bdi>. الدرجات على إن الداخل مش معروف، ومستحيل نختبر كل الـ inputs، ومثال."
+      },
+      {
+       "ans": "<b>المشكلة:</b> البنك كان عايز يكبر شغله ويحافظ على عملاءه، لكن الـ client-server software بتاعه محتاج upgrades مستمرة عشان دمج الـ transactions وتحسين الـ navigation والـ usability. وأي bugs ممكن تعمل مشاكل في الـ <b>availability والـ scalability والـ performance</b>، وده معناه <b>خسارة فلوس</b> كبيرة وضرر لـ <b>سمعة</b> البنك. فكان لازم تتحل قبل الـ production.<br><b>الحل كان extensive black box testing:</b><br>• فريق testers بمهارة عالية استلم المهمة.<br>• خبراء الـ <b>Subject Matter Experts</b> دربوهم على متطلبات الـ business بتاعة البنك.<br>• الفريق عمل <b>high level test plan</b> وصمم <b>business scenarios</b>.<br>• شغلوا الـ test cases في <b>configured environment</b> بعين الـ <b>end user</b> عشان يكشفوا الـ bugs الخطيرة.<br>• بناءً على النتايج اقترحوا <b>upgrades</b> للـ application.<br>وفي الآخر كل مشاكل البنك اتعالجت بنجاح.",
+       "why": "دي الـ case study اللي قبل <bdi dir=\"ltr\">(Book 3.3)</bdi>. الدرجات على الخطر (availability و scalability و performance والخسارة)، وبعدها خطوات الـ testing بالترتيب."
+      },
+      {
+       "ans": "<b>أيوه.</b> فريق الـ testing عالج كل مشاكل البنك بنجاح، لأن الـ test cases كانت <b>domain specific</b> ومتصممة بعين الـ <b>end user</b>.<br><b>ليه كان مناسب للبنك:</b><br>• المخاطر كانت في اللي العميل بيشوفه ويستخدمه: الـ transactions والـ navigation والـ availability والـ performance. والـ black box بيختبر الـ <b>behavior</b> ده بالظبط.<br>• الـ bugs الخطيرة اتكشفت <b>قبل الـ production</b>، اللي فيه بتبقى الأغلى.<br><b>اللي البنك استفاده:</b><br>• قياس <b>العوامل</b> اللي بتأثر على performance الـ application<br>• ثقة (<b>confidence</b>) في الـ performance قبل الـ deployment<br>• تحديد <b>performance standards</b> ومتابعة المؤشرات المهمة عشان نعرف أي تغيير في الأداء<br><b>الحدود:</b> الـ black box مش بيقدر يختبر كل input ولا يركز على الـ code الداخلي المعقد، فلو زودنا <b>white box testing</b> النتيجة هتبقى أقوى.",
+       "why": "دي الـ case study اللي قبل <bdi dir=\"ltr\">(Book 3.3)</bdi>، مع عيوب الـ black box من <bdi dir=\"ltr\">(Book 3.1.1)</bdi>. الدرجات على أيوه، والسبب، والفوايد التلاتة المكتوبة في الحالة."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "الكتاب بيقول إن الـ glass box والـ structural والـ open box والـ clear box كلها أسماء لنفس النوع، لأن الـ tester بيشوف اللي جوه الـ code <bdi dir=\"ltr\">(Book 4 Introduction)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False غلط لأن كلمات clear وglass وopen معناها إن الـ code باين قدام الـ tester."
+       ]
+      },
+      {
+       "why": "لازم الـ tester يكون فاهم الـ coding والـ internal logic، يعني محتاج مهارة <bdi dir=\"ltr\">(Book 4.1)</bdi>.",
+       "ow": [
+        "اختيار True عكس كلام الكتاب، لأن اللي مش فاهم programming مش هيعرف يفرق بين الـ path الشغال واللي مش شغال.",
+        null
+       ]
+      },
+      {
+       "why": "الكتاب بيقول إن الـ static white box testing طريقة cost-effective، وإن فكرة إنه غالي دي misconception <bdi dir=\"ltr\">(Book 4.1.1)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False هو نفس الفكرة الغلط اللي الكتاب رفضها، إنه بياخد وقت وغالي ومش productive."
+       ]
+      },
+      {
+       "why": "الـ formal reviews هي أول شبكة بتصطاد الـ bugs، لأن الـ meeting بيناقش الأماكن اللي متوقع فيها defects <bdi dir=\"ltr\">(Book 4.1.2)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False غلط لأن الـ review بيحصل قبل ما الـ code يشتغل، فمفيش test تاني بيسبقه للـ bugs."
+       ]
+      },
+      {
+       "why": "الكتاب قال في عنصر الـ Prepare إن المشاكل غالبًا بتتلاقى وقت التحضير مش وقت الـ review نفسه <bdi dir=\"ltr\">(Book 4.1.2)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False معناه إن الـ meeting هو اللي بيلاقي أغلب المشاكل، بس هو أساسًا بيناقش اللي كل واحد لقاه قبلها."
+       ]
+      },
+      {
+       "why": "الـ walkthrough بيتعرض على مجموعة من خمسة أو ستة، وده أكتر من الـ peer review، فالالتزام بالـ rules بيبقى أهم <bdi dir=\"ltr\">(Book 4.1.2)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False قلب المقارنة: الـ peer review هو الصغير والـ informal بين الـ programmer وكام زميل."
+       ]
+      },
+      {
+       "why": "بعد ما التصليح يتراجع، إعادة الـ inspection بتتحدد على حسب الـ bug ده critical قد إيه <bdi dir=\"ltr\">(Book 4.1.2, Inspections)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False معناه إن خطورة الـ bug مش فارقة، والكتاب خلاها هي الأساس."
+       ]
+      },
+      {
+       "why": "الـ standards قواعد لازم نلتزم بيها، أما الـ guidelines فهي توصيات بس <bdi dir=\"ltr\">(Book 4.1.3)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False ينطبق على الـ guidelines، لأنها best practices مفضلة مش إجبارية."
+       ]
+      }
      ]
     },
     {
-     "why": "الـ Maintenance آخر phase في الـ Waterfall بعد التسليم: «بيصلّح المشاكل ويحدّث الـ software لما تظهر احتياجات جديدة» <bdi dir=\"ltr\">(L1)</bdi>. وتعريف IEEE: تعديل المنتج بعد التسليم عشان تصلّح الأخطاء، أو تحسّن الأداء، أو تظبطه على بيئة اتغيرت.",
-     "ow": [
-      "بالعكس: الـ adaptive maintenance بيخلي الـ software شغال لما البيئة تتغير.",
-      "ده الـ Coding phase، قبل الـ Testing والـ Maintenance <bdi dir=\"ltr\">(L1)</bdi>.",
-      null,
-      "دي مراحل الـ Analysis والـ Design الأولى، قبل الـ maintenance بكتير <bdi dir=\"ltr\">(L1)</bdi>."
+     "items": [
+      {
+       "why": "الـ case study بيوضح السبب: الـ abuse test cases بتفكر زي المهاجم، وكشفت إن الـ hacker يقدر يوصل للـ administrative accounts <bdi dir=\"ltr\">(Book 4.2, case study)</bdi>.",
+       "ow": [
+        "ده دوره يكتب الـ code ويعمل debug للسطور اللي اتبلغ عنها، واللي يفكر زيه مش هيشوف غلطاته.",
+        null,
+        "ده اللي بيقرا الـ code سطر سطر في الـ walkthrough، يعني دور في الـ review مش طريقة تفكير تكسر الـ software.",
+        "ده دور في الـ inspection بيتابع الـ review وقواعده، مش وجهة نظر للـ testing."
+       ]
+      },
+      {
+       "why": "الـ system لازم يستحمل الهجوم المقصود وكمان الأعطال العادية <bdi dir=\"ltr\">(Book 4.5, answer key)</bdi>.",
+       "ow": [
+        "دي توصيات لكتابة الـ code، مش حاجة الـ system محتاج يستحملها.",
+        "دي meetings بتراجع الـ design والـ code، مش حاجة بتحصل للـ system وهو شغال.",
+        "ده code مؤقت بيحل محل الـ modules الناقصة في الـ integration testing.",
+        null
+       ]
+      },
+      {
+       "why": "دول عناوين الأجزاء <bdi dir=\"ltr\">4.1.2, 4.1.3, 4.1.4</bdi> تحت الـ static white box testing <bdi dir=\"ltr\">(Book 4.1)</bdi>.",
+       "ow": [
+        null,
+        "دول أنواع الـ code coverage التلاتة، وده dynamic white box testing <bdi dir=\"ltr\">(Book 4.2.4)</bdi>.",
+        "دول الـ strategies التلاتة بتوع الـ integration testing، وده dynamic <bdi dir=\"ltr\">(Book 4.2.2)</bdi>.",
+        "دول الأسباب التلاتة للالتزام بالـ standards والـ guidelines، مش مراحل testing <bdi dir=\"ltr\">(Book 4.1.3)</bdi>."
+       ]
+      },
+      {
+       "why": "الكتاب قال إن الـ walkthroughs هي الخطوة التانية في الـ formal reviews <bdi dir=\"ltr\">(Book 4.1.2)</bdi>.",
+       "ow": [
+        "دي الـ peer review، المراجعة الـ informal اللي اسمها buddy review.",
+        "دي الـ inspection، وهي أكتر واحدة ليها structured format.",
+        null,
+        "آخر خطوة هي الـ inspection، بعد الـ peer reviews والـ walkthroughs."
+       ]
+      },
+      {
+       "why": "البص من الناحيتين بيطلع bugs مختلفة في الـ product <bdi dir=\"ltr\">(Book 4.1.2, Inspections)</bdi>.",
+       "ow": [
+        "في الـ inspection اللي بيعرض الـ code مش هو اللي كتبه أصلًا، فوجهة نظر المؤلف هي اللي بنهرب منها.",
+        null,
+        "دي أدوار بياخدها بعض الـ inspectors علشان الـ review يمشي بالقواعد، مش وجهات نظر لقراية الـ code.",
+        "وجهة نظر الـ hacker مكانها الـ security testing والـ abuse test cases، والكتاب ماقالهاش عن الـ inspectors."
+       ]
+      },
+      {
+       "why": "الـ guidelines هي instructions بتساعد الشخص يمشي على الـ standards <bdi dir=\"ltr\">(Book 4.1.3)</bdi>.",
+       "ow": [
+        "دي القواعد اللي لازم نلتزم بيها، ودي اسمها standards مش guidelines.",
+        "دي inputs ومعاها expected results علشان نجرب الـ software، مش نصايح لكتابة الـ code.",
+        "دي الحاجات اللي الـ code review checklist بيدور عليها، زي الـ data reference errors.",
+        null
+       ]
+      }
      ]
     },
     {
-     "why": "الاختيارات أنواع maintenance، والـ maintenance هي أغلى مرحلة، فالسؤال بيسأل أنهي نوع بياخد أكبر جزء منها. Lientz وSwanson وTompkins (1978): 60.3% perfective و18.2% adaptive و17.4% corrective و4.1% other؛ والنسخة المقرّبة في الكتب: 50% perfective و25% adaptive و21% corrective و4% preventive.",
-     "ow": [
-      null,
-      "حوالي 18-25% من مجهود الـ maintenance، أقل بكتير من الـ perfective (Lientz وSwanson).",
-      "أصغر نسبة، حوالي 4% (Lientz وSwanson). ودي إجابة الكويز، وهي عكس المصادر المعروفة.",
-      "حوالي 17-21%: أغلب المجهود بيروح في تغيير software شغال، مش تصليح أخطاء (Lientz وSwanson)."
+     "items": [
+      {
+       "why": "الكتاب قال إن الأسماء التانية هي glass box وstructural وopen box وclear box <bdi dir=\"ltr\">(Book 4 Introduction)</bdi>.",
+       "ow": [
+        "ده اسم الـ static white box testing بس، مش الـ white box testing كله <bdi dir=\"ltr\">(Book 4.1.1)</bdi>.",
+        "ده خليط بين الـ black box والـ white box، والـ tester بيشوف جزء بس من الـ code <bdi dir=\"ltr\">(not in the unit; general knowledge)</bdi>.",
+        null,
+        "ده الاسم التاني المعروف للـ black box testing، اللي مش بيبص على الـ code."
+       ]
+      },
+      {
+       "why": "خطوات الـ formal review هي peer reviews وwalkthroughs وinspections <bdi dir=\"ltr\">(Book 4.1.2)</bdi>.",
+       "ow": [
+        "دي خطوة تانية جنب الـ inspections، وهي الـ informal، مش الأصل بتاعها.",
+        null,
+        "ده dynamic، بيشغل الـ tests ويقيس أنهي code اتنفذ.",
+        "ده dynamic، بيتابع الـ data وهي ماشية في الـ software الشغال."
+       ]
+      },
+      {
+       "why": "أسباب الالتزام بيها تلاتة: reliability، وreadability أو maintainability، وportability <bdi dir=\"ltr\">(Book 4.1.3)</bdi>.",
+       "ow": [
+        null,
+        "دي قدرة الـ system على شغل أكتر، ومش من الأسباب التلاتة بتوع الكتاب.",
+        "دي سهولة استخدام الـ product ومكانها الـ GUI testing، مش الـ coding standards.",
+        "دي إن الـ software يشتغل مع software تاني، أما السبب اللي في الكتاب فهو portability على hardware وcompilers مختلفة."
+       ]
+      },
+      {
+       "why": "الـ data declaration errors بتحصل بسبب إن الـ variables والـ constants متعرفة غلط <bdi dir=\"ltr\">(Book 4.1.4)</bdi>.",
+       "ow": [
+        null,
+        "ده وصف الـ data reference errors، يعني استخدام variables مش متعرفة أو مش واخدة قيمة صح.",
+        "دي الـ computation errors، لما الحسابات نفسها تبقى غلط.",
+        "ده تعريف الـ control flow errors."
+       ]
+      },
+      {
+       "why": "الـ data coverage بيتابع القيم اللي في الـ variables والـ arrays والـ data structures، فحجم الـ collection تبعه <bdi dir=\"ltr\">(Book 4.2.3)</bdi>.",
+       "ow": [
+        null,
+        "ده بيشوف أنهي statements وpaths وconditions اتنفذت، مش حجم الـ data.",
+        "ده بيجبر variable ياخد قيمة معينة زي zero علشان نشوف الـ software هيتصرف إزاي.",
+        "دي مراجعة static للـ code، ومفيش حاجة بتتشغل أو تتقاس فيها."
+       ]
+      },
+      {
+       "why": "الـ strategies التلاتة هي bottom up وtop down والـ umbrella approach <bdi dir=\"ltr\">(Book 4.2.2, Figure 4.2)</bdi>.",
+       "ow": [
+        null,
+        "الكتاب ماذكرهوش ضمن الـ strategies التلاتة، فمش هو الإجابة المطلوبة هنا.",
+        "ده بيفحص الـ code من غير ما يشغله، أما الـ integration testing فبيشغل الـ modules مع بعض.",
+        "دي طريقة عامة مش بتبص على الـ code، مش طريقة لتجميع الـ modules."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 3: أنواع الـ data coverage هي «Data flow وSub-boundaries وError forcing». والتلات اختيارات في القايمة <bdi dir=\"ltr\">(L3)</bdi>.",
-     "ow": [
-      "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-      "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-      "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-      null
+     "items": [
+      {
+       "ans": "<b>لأ.</b> الاتنين شكلهم قريب من بعض، بس الهدف مختلف.<br><b>أوجه الشبه</b><br>• الاتنين بيتعاملوا مع الـ <b>code</b> والـ <b>bugs</b>، وبيحصل بينهم <b>overlap</b> لما نلاقي bug.<br>• الـ tester في الـ low-level testing غالبًا بيستخدم <b>نفس الـ tools</b> بتاعة الـ programmer، زي الـ debugger علشان يتابع الـ variables ويحط break conditions.<br><b>الاختلافات</b><br>• <b>الهدف:</b> الـ dynamic white box testing <b>بيلاقي</b> الـ bugs، والـ debugging <b>بيصلّح</b> اللي اتلاقى.<br>• <b>مين:</b> الـ <b>tester</b> بيعمل الـ testing، والـ <b>programmer</b> بيعمل الـ debugging.<br>• <b>الشغل:</b> الـ tester بيكتب test cases تثبت الـ bug ويحدد السطور المشكوك فيها، والـ programmer بيعرف السبب ويصلحه.<br>• <b>الترتيب:</b> الـ testing الأول وبيبلغ عن الـ bug، وبعده الـ debugging.<br><b>مثال:</b> الـ tester يثبت إن حساب المتوسط بيقع لو مفيش عناصر ويشاور على سطر القسمة، والـ programmer يكتشف إن الـ count ممكن يبقى zero ويضيف check.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.2.1)</bdi>. الدرجات على “بيلاقي” قصاد “بيصلّح”، وعلى الـ tester قصاد الـ programmer."
+      },
+      {
+       "ans": "<b>الـ static white box testing</b> بيفحص الـ design والـ code <b>من غير ما يشغلهم</b>، وهو cost-effective لأنه بيمسك الـ bugs وهي لسه رخيصة في التصليح.<br>• <b>الـ bugs بتتلاقى بدري</b> قبل تشغيل البرنامج، فالشغل اللي هيتعاد بعدين أقل.<br>• بيلاقي bugs <b>الـ dynamic white box testing مش بيكشفها</b>، زي code شغال بس مخالف للـ standards.<br>• بيدي الـ testers <b>أفكار أحسن للـ test cases</b>، فالـ testing بعد كده بيبقى مركز.<br>• محتاج ناس وmeetings متخططة زي <b>reviews وwalkthroughs وinspections</b>، مش برنامج خلصان.<br>• الـ code اللي ماشي على الـ standards بيبقى <b>reliable وreadable وportable</b>، فتكلفة الـ maintenance بتقل.<br>فيه teams كتير بتسيبه بسبب <b>misconception</b> إنه بياخد وقت وغالي ومش productive.<br><b>مثال:</b> الـ reviewer لاحظ loop بتلف مرة زيادة. تصليحها دلوقتي سطر واحد، إنما بعد الـ release هتبقى bug report وdebugging وretesting ونسخة جديدة.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.1, 4.1.1)</bdi>. الدرجات على إن الـ bugs بتتلاقى بدري، وعلى اللي الـ dynamic مش بيكشفه."
+      },
+      {
+       "ans": "<b>الجملة صح.</b> الـ inspections هي <b>أكتر نوع formal</b> وماشية على <b>structured format</b>، أما الـ peer reviews والـ walkthroughs فأخف.<br>• <b>الـ peer review أو buddy review:</b> مراجعة informal بين الـ programmer وكام زميل.<br>• <b>الـ walkthrough:</b> الـ programmer اللي <b>كتب</b> الـ code بيعرضه سطر سطر أو function function على خمسة أو ستة، منهم senior programmer.<br><b>إيه المختلف في الـ inspection</b><br>• اللي بيعرض <b>مش هو اللي كتب الـ code</b>.<br>• المشاركين اسمهم <b>inspectors</b> وبيراجعوا من وجهة نظر <b>الـ user والـ tester</b>.<br>• مراجعة الـ code بتبقى <b>بالعكس</b> من الآخر للأول، علشان كله ياخد نفس الاهتمام.<br>• فيه inspectors بيشتغلوا <b>moderators وrecorders</b> علشان الالتزام بالقواعد.<br>• الـ inspectors بيعملوا <b>meeting تاني</b> لوحدهم يناقشوا الـ defects والـ rework، والـ programmer يصلح والـ moderator <b>يتأكد</b>.<br>• إعادة الـ inspection أو <b>re-inspection</b> بتتحدد على حسب خطورة الـ bug.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.1.2)</bdi>. اذكر النوعين التانيين الأول، وبعدين اللي موجود في الـ inspections بس."
+      },
+      {
+       "ans": "<b>أيوه.</b> الـ formal reviews هي <b>أول شبكة بتصطاد الـ bugs</b>، لأن الأماكن المتوقع فيها defects في الـ design والـ code بتتناقش قبل أي تشغيل. أغلب المشاكل بتتلاقى وقت <b>التحضير</b>.<br>نجاح الـ review محتاج أربع عناصر: <b>تحديد المشاكل، والالتزام بالقواعد، والتحضير، وكتابة report</b>.<br><b>إزاي كل طريقة بتحسن الـ code</b><br>• <b>الـ peer review:</b> الزمايل بيمسكوا الغلطات البسيطة بسرعة ويقترحوا code أبسط أو module موجود نستخدمه تاني.<br>• <b>الـ walkthrough:</b> الـ programmer بيشرح كل سطر للمجموعة، فالسطور المكررة أو اللي مالهاش لازمة بتظهر وتتشال.<br>• <b>الـ inspection:</b> الـ inspectors بيقروا الـ code بالعكس من وجهة نظر الـ user والـ tester، والـ programmer يصلح والـ moderators يتأكدوا.<br>مقارنة الـ code بالـ <b>standards والـ guidelines</b> في الـ reviews بتخليه كمان reliable وreadable وportable.<br><b>مثال:</b> في walkthrough الـ team لاحظ إن نفس الـ validation مكتوب في تلات functions، فبقى function واحدة مشتركة.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.1.2, 4.1.3)</bdi>. قول إنها أول شبكة، وبعدين فايدة لكل طريقة من التلاتة."
+      },
+      {
+       "ans": "<b>أيوه مفيدة</b>، وخصوصًا للـ <b>GUI based applications</b> اللي محتاجة early release.<br><b>هي إيه:</b> طريقة بتركز على الـ modules اللي فيها <b>تعامل كتير مع الـ user</b>.<br>• الـ <b>input modules</b> بتتجمع <b>bottom up</b>.<br>• الـ <b>output modules</b> بتتجمع <b>top down</b>.<br><b>المميزات</b><br>• إصدار بدري بـ <b>functionality محدودة</b>، فالـ users يشوفوا حاجة شغالة بسرعة.<br>• تقليل الحاجة للـ <b>stubs والـ drivers</b>، يعني code مؤقت أقل.<br><b>العيب</b><br>• بتحتاج <b>regression testing أكتر</b>.<br><b>مثال:</b> في application حجز تذاكر، الـ modules اللي بتاخد بيانات العميل تتجمع bottom up، والشاشات اللي بتعرض التذكرة تتجمع top down. كده ننزل الحجز البسيط الأول، وبعدين نزود الباقي ونعيد الـ tests القديمة كل مرة.<br>يبقى تستاهل لما تكون النسخة البدري أهم من تكلفة الـ regression tests الزيادة.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.2.2)</bdi>، الـ strategy التالتة. الـ input هو bottom up والـ output هو top down، ومعاهم ميزتين وعيب."
+      },
+      {
+       "ans": "<b>الـ data coverage</b> معناه نتابع الـ data <b>من أول الـ software لآخره</b>. الـ code بيتبص عليه كجزئين زي الـ black box testing، فسهل نربط الـ white box test cases بالـ black box.<br>• <b>الـ data:</b> القيم في الـ variables والـ constants والـ arrays والـ data structures، والـ input من الـ keyboard والـ mouse، والـ files، واللي بيظهر على الشاشة، واللي بيتبعت للـ modems والـ networks.<br>• <b>الـ states:</b> الحالات اللي البرنامج بيتنقل بينها، يعني الـ program flow.<br><b>أنواع الـ data coverage</b><br>• <b>الـ data flow:</b> نتابع variable جوه module صغير بالـ debugger والـ watch variables.<br>• <b>الـ sub-boundaries:</b> حدود داخلية الـ bugs بتكتر عندها، زي إن الـ RAM القليلة تخلي الـ system ينقل data على الـ disk.<br>• <b>الـ formulas and equations:</b> حسابات مستخبية جوه الـ code.<br>• <b>الـ error forcing:</b> نجبر variable ياخد قيمة زي zero ونشوف الـ software هيعمل إيه.<br><b>مثال:</b> في الـ ATM، الرصيد والمبلغ هما الـ data، و“مستني الـ PIN” و“الـ PIN اتقبل” و“بيطلع الفلوس” هما الـ states.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.2.3)</bdi>. عرّف الـ data والـ states، وبعدين اذكر الأنواع الأربعة."
+      },
+      {
+       "ans": "<b>الـ stubs والـ drivers</b> حتت <b>code صغيرة مؤقتة</b> بتحل محل modules لسه ماتعملتش، علشان الـ integration testing مايستناش.<br>• <b>الـ driver مع الـ bottom up:</b> بيحل محل الـ <b>main module</b> الناقص. هو اللي <b>بينادي</b> الـ module اللي بنختبره ويبعتله test data ويقرا النتيجة ويتأكد منها.<br>• <b>الـ stub مع الـ top down:</b> بيحل محل الـ <b>sub module</b> الناقص. الـ module اللي بنختبره <b>بيناديه</b>، وهو بيرجعله fake data.<br><b>ليه بنستخدمهم</b><br>• نبدأ الـ testing <b>بدري</b> قبل ما كل الـ modules تخلص.<br>• نختبر الـ module <b>لوحده</b>، فمكان الـ bug بيبان بسهولة.<br>• سهل نعمل test conditions ونشوف النتيجة، ونجرب قيم كتير بسرعة.<br><b>مثال:</b> لو <bdi dir=\"ltr\">calcTax()</bdi> جاهزة والـ payroll main لسه، يبقى driver ينادي <bdi dir=\"ltr\">calcTax(1000)</bdi> ويراجع النتيجة. ولو العكس، يبقى stub يرجع 100 ثابتة.<br>العيب إنهم code زيادة بيتكتب، والـ umbrella approach بيقلل ده.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.2.2, 4.4)</bdi>. الـ driver مكان الـ main module في الـ bottom up، والـ stub مكان الـ sub module في الـ top down."
+      },
+      {
+       "ans": "<b>الـ code coverage</b> يعتبر <b>dynamic</b> لأن الـ tests <b>بتتشغل</b>، ويعتبر <b>white box</b> لأن الـ tester معاه <b>access كامل على الـ code</b> وبيصمم الـ tests منه.<br>• الـ tester بيتأكد إن الـ tests عدت على <b>entry وexit كل module</b>، و<b>كل سطر</b>، و<b>الـ logical والـ decision paths</b>.<br>• وقت التشغيل بيشوف أنهي أجزاء <b>نجحت أو فشلت أو ماوصلنالهاش خالص</b>. الـ static مش هيبين ده لأن مفيش تشغيل، والـ black box مش هيبينه لأن الـ code مستخبي.<br><b>الأنواع</b><br>• <b>الـ statement coverage:</b> كل statement يتنفذ مرة على الأقل.<br>• <b>الـ path coverage:</b> كل الـ paths تتغطى، وأبسط شكل ليه هو الـ branch coverage.<br>• <b>الـ condition coverage:</b> كل condition ياخد True وFalse.<br><b>مثال:</b> في الشرط <bdi dir=\"ltr\">IF mark &gt;= 60 THEN PRINT “Pass”</bdi> لو شغلنا <bdi dir=\"ltr\">mark = 70</bdi> كل الـ statements هتتنفذ، بس محتاجين كمان <bdi dir=\"ltr\">mark = 40</bdi> علشان الـ false branch. الـ tester عرف ده لأنه شايف الـ code وشغله.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.2.4)</bdi>. السؤال نصين: dynamic يعني بيتشغل، وwhite box يعني شايف الـ code."
+      },
+      {
+       "ans": "<b>أيوه موافق</b>، مع إن مميزاته أكتر.<br><b>العيوب</b><br>• محتاج <b>testers شاطرين وفاهمين programming</b>، ودول أصعب تلاقيهم ومحتاجين تدريب.<br>• شغله <b>تقيل</b>: تغطية كل path وcondition في برنامج كبير محتاجة test cases كتير، وفيه teams شايفاه بطيء وغالي.<br>• <b>الـ coverage ممكن يخدعك.</b> ممكن الـ statement coverage يبقى كامل وفيه branches ماتجربتش.<br>• بيختبر اللي <b>اتكتب</b>، فالـ <b>requirement الناقص</b> سهل يفوته (معلومة عامة).<br>• الـ test cases مربوطة بالـ code، فلازم <b>تتعدل كل ما الـ code يتغير</b> (معلومة عامة).<br><b>المميزات اللي بتعادل ده</b><br>• بيلاقي <b>hidden defects</b> بدري وبيساعد في تحسين الـ code.<br>• بيختبر الـ logic والـ loops والـ boundaries والـ data structures اللي الـ black box مش شايفها.<br><b>الخلاصة:</b> الـ white box testing جزء من الشغل بس، فاستخدمه <b>مع الـ black box testing</b>.",
+       "why": "الإجابة متجمعة من <bdi dir=\"ltr\">(Book 4 Introduction, 4.1.1, 4.2.4)</bdi>، لأن الكتاب مافيهوش قايمة عيوب، وفيه نقطتين معلومات عامة."
+      },
+      {
+       "ans": "<b>الـ condition coverage</b> نوع معقد من الـ <b>path testing</b>، لأنه بيجمع الـ <b>branch coverage</b> مع تفاصيل الـ conditions جوه كل IF. لازم كل branch يتنفذ مرة على الأقل، وكل condition بسيط ياخد <b>True وFalse</b>. كل condition زيادة بيزود combinations، فعدد الـ test cases بيكبر.<br><b>مثال</b><br><bdi dir=\"ltr\">1: PRINT “Good Morning”</bdi><br><bdi dir=\"ltr\">2: IF Date$ = “25-12-2008” AND Time$ = “00:00:00” THEN</bdi><br><bdi dir=\"ltr\">3: PRINT “MERRY CHRISTMAS”</bdi><br><bdi dir=\"ltr\">4: END IF</bdi><br><bdi dir=\"ltr\">5: PRINT “The date is:”; Date$</bdi><br><bdi dir=\"ltr\">6: PRINT “The time is:”; Time$</bdi><br><bdi dir=\"ltr\">7: END</bdi><br><b>الـ test cases للـ full condition coverage</b>، ومع كل واحدة السطور اللي اتنفذت<br>• الحالة الأولى <bdi dir=\"ltr\">25-12-2007, 11:11:11 (False, False): 1, 2, 5, 6, 7</bdi><br>• الحالة التانية <bdi dir=\"ltr\">25-12-2007, 00:00:00 (False, True): 1, 2, 5, 6, 7</bdi><br>• الحالة التالتة <bdi dir=\"ltr\">25-12-2008, 11:11:11 (True, False): 1, 2, 5, 6, 7</bdi><br>• الحالة الرابعة <bdi dir=\"ltr\">25-12-2008, 00:00:00 (True, True): 1, 2, 3, 4, 5, 6, 7</bdi><br><b>هنا الـ statement coverage محتاج test case واحدة، والـ branch coverage محتاج 2، والـ full condition coverage محتاج 4.</b><br>قانون الـ basic condition coverage هو <bdi dir=\"ltr\">number of executed conditions / total number of conditions</bdi>.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.2.4)</bdi>، النوع التالت. الدرجات على البرنامج والأربع حالات والـ True/False بتاعتهم."
+      },
+      {
+       "ans": "الـ errors بتيجي من غلط في تعريف الـ data أو استخدامها أو حسابها أو مقارنتها أو تمريرها. والـ <b>code review checklist</b> بيضمن إن مفيش نوع منهم يتنسي.<br><b>الـ errors اللي بتظهر</b><br>• <b>الـ data reference:</b> استخدام variables أو arrays مش متعرفة أو مش واخدة قيمة، وده أهم سبب للـ <b>buffer overruns</b>.<br>• <b>الـ data declaration:</b> غلط في الـ type أو الـ length أو الـ storage class.<br>• <b>الـ computation:</b> نتيجة حساب غلط، زي overflow أو قسمة على zero.<br>• <b>الـ comparison:</b> استخدام <bdi dir=\"ltr\">&lt;</bdi> بدل <bdi dir=\"ltr\">&lt;=</bdi>.<br>• <b>الـ control flow:</b> الـ loops ماشية غلط، زي خروج بدري.<br>• <b>الـ subroutine parameter:</b> تمرير data غلط من الـ subroutine أو ليها.<br>• <b>الـ input/output:</b> مشاكل file أو keyboard أو screen مش متعالجة.<br>• <b>الـ other checks:</b> زي portability وUnicode وdeprecated APIs.<br><b>ليه محتاجين الـ checklist</b><br>• يتأكد إن الـ code محقق الـ <b>design requirements</b> بجانب الـ standards.<br>• يخلي كل review <b>كامل وبنفس الطريقة</b>.<br><b>أسئلة منه:</b> هل الـ code بيعمل اللي في الـ design؟ هل فيه module شبهه نستخدمه تاني؟ هل الـ module ليه single entry وsingle exit؟",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.1.4)</bdi>. اكتب أنواع الـ errors ومثال صغير لكل نوع، وبعدين سبب الـ checklist."
+      },
+      {
+       "ans": "<b>أيوه لازم يبقوا مع بعض</b>، لأن كل واحد فيهم بيعمل حاجة التاني مايعملهاش.<br>• <b>الـ standards</b> هي <b>قواعد لازم نلتزم بيها</b>، يعني الـ do's والـ don'ts.<br>• <b>الـ guidelines</b> هي <b>best practices وتوصيات</b> مفضلة مش إجبارية، وبتساعد الناس <b>تمشي على الـ standards</b>.<br><b>ليه الاتنين</b><br>• الـ standards لوحدها بتقول المطلوب من غير أحسن طريقة ليه، والـ guidelines لوحدها ممكن تتساب، فكل programmer يكتب بطريقته.<br>• ممكن الـ code <b>يشتغل صح ومع ذلك مش محقق الـ specification standards</b>، زي جملة إنجليزي الـ grammar بتاعها سليم ومعناها مش واصل.<br><b>الفوايد</b><br>• <b>الـ reliability:</b> الـ code موثوق وsecure أكتر.<br>• <b>الـ readability أو maintainability:</b> أسهل في الفهم والتعديل.<br>• <b>الـ portability:</b> بيشتغل على hardware وcompilers مختلفة.<br><b>مثال:</b> الـ standard يقول “كل variable ياخد قيمة وقت تعريفه”، والـ guideline تقول “يفضل الـ functions تبقى صغيرة وبتعمل حاجة واحدة”. المخالف للأول بيترفض، والتاني بيتنصح بيه.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.1.3)</bdi>. عرّف الاتنين وبعدين الأسباب التلاتة: reliability، وreadability أو maintainability، وportability."
+      },
+      {
+       "ans": "<b>أيوه.</b> معنى “testing the pieces” إننا نختبر الـ units الصغيرة الأول ونجمعهم خطوة خطوة، بدل ما نختبر المنتج بعد ما يخلص بس.<br><b>المشكلة اللي بيحلها:</b> لو اختبرنا الـ software كله في الآخر، صعب أو مستحيل نعرف <b>أنهي جزء</b> السبب، وممكن bug <b>يخبي</b> غيره، فالـ bugs بتتراكم.<br><b>المستويات</b><br>• <b>الـ unit أو module testing:</b> أقل مستوى، بنختبر الـ units الصغيرة ونسجل الـ bugs ونصلحها.<br>• <b>الـ integration testing:</b> مجموعات modules مع بعض، سواء bottom up أو top down أو umbrella.<br>• <b>الـ system testing:</b> بنختبر الـ system الكامل.<br><b>المميزات</b><br>• مكان الـ bug بيبان <b>في مستوى أقل</b>، وده <b>بيقلل التكلفة</b>.<br>• أي bug يظهر وقت تجميع units متجربة بيبقى في <b>تعامل الـ modules مع بعض</b>.<br>• نقدر نبدأ قبل ما المنتج يخلص باستخدام <b>stubs وdrivers</b>.<br><b>مثال:</b> في موقع بيع، لو الـ cart والـ payment كل واحد ناجح لوحده وبيفشلوا مع بعض، يبقى الغلط في الـ data اللي بينهم.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.2.2)</bdi>. اذكر مشكلة التراكم، وترتيب unit ثم integration ثم system، وإن التكلفة بتقل."
+      },
+      {
+       "ans": "<b>الـ dynamic white box testing</b> بيشغل الـ software وإحنا عارفين الـ code بتاعه. المناطق الأربعة هي:<br>• <b>أولًا، اختبار الأجزاء الـ low-level مباشرة:</b> زي functions وprocedures وsubroutines وlibraries، واسمها <b>APIs</b> في Microsoft. <b>الأهمية:</b> الـ bug بيتلاقى جوه الـ unit الصغيرة، فمكانه سهل.<br>• <b>ثانيًا، اختبار الـ software على الـ top level كبرنامج كامل:</b> بنعدل الـ test cases على حسب اللي نعرفه عن الـ code. <b>الأهمية:</b> البرنامج كله يتجرب بـ tests مختارة أحسن.<br>• <b>ثالثًا، الوصول للـ variables والـ state information:</b> <b>الأهمية:</b> نتأكد إن الـ tests بتعمل المطلوب منها، ونقدر <b>نجبر</b> الـ software يدخل في مواقف صعبة نوصلها عادي.<br>• <b>رابعًا، قياس قد إيه من الـ code وأنهي جزء الـ tests وصلتله:</b> <b>الأهمية:</b> نشيل الـ test cases <b>المكررة</b> ونزود <b>الناقصة</b>.<br><b>مثال:</b> بالـ debugger الـ tester يخلي المساحة الفاضية zero (المنطقة التالتة) بدل ما يملا الـ disk فعلًا، وبعدين يشوف سطور الـ error handling اتنفذت ولا لأ (المنطقة الرابعة).",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.2)</bdi>، النقط من a لـ d. لكل منطقة درجة ولأهميتها درجة."
+      },
+      {
+       "ans": "<b>الغلطات في الـ incorrect code أربعة</b><br>• <b>أولًا:</b> السطر <bdi dir=\"ltr\">grade = 'A'</bdi> <b>ناقصه semicolon</b>. الصح <bdi dir=\"ltr\">grade = 'A';</bdi><br>• <b>ثانيًا:</b> السطر <bdi dir=\"ltr\">grade = 'C'</bdi> <b>ناقصه semicolon</b>. الصح <bdi dir=\"ltr\">grade = 'C';</bdi><br>• <b>ثالثًا:</b> السطر <bdi dir=\"ltr\">else if (mark &gt;= 60)</bdi> <b>ناقصه القوس <bdi dir=\"ltr\">{</bdi></b>، فالقوس <bdi dir=\"ltr\">}</bdi> اللي بعد <bdi dir=\"ltr\">grade = 'D';</bdi> قفل الـ main بدري والـ else الأخيرة بقت من غير if. الصح <bdi dir=\"ltr\">else if (mark &gt;= 60) {</bdi><br>• <b>رابعًا:</b> مفيش حاجة اسمها <b><bdi dir=\"ltr\">System.println</bdi></b>. الصح <bdi dir=\"ltr\">System.out.println(...)</bdi><br>الأربعة كلهم <b>compile-time errors</b>، يعني الـ code الغلط مش هيشتغل أصلًا، وكل test case تحت هتفشل معاه. أول حاجة بتكشفهم هي الـ code review أو الـ compiler.<br><b>الـ test cases</b> واحدة لكل branch ومعاهم الـ boundaries، وبنغير الـ mark كل مرة<br>• لو <bdi dir=\"ltr\">mark = 95</bdi> يطبع <bdi dir=\"ltr\">Your Grade is:A</bdi>، وده سطر الـ A والغلطة الأولى<br>• لو <bdi dir=\"ltr\">mark = 90</bdi> يطلع <bdi dir=\"ltr\">A</bdi>، وده boundary<br>• لو <bdi dir=\"ltr\">mark = 89</bdi> يطلع <bdi dir=\"ltr\">B</bdi>، ولو <bdi dir=\"ltr\">mark = 80</bdi> يطلع <bdi dir=\"ltr\">B</bdi><br>• لو <bdi dir=\"ltr\">mark = 79</bdi> أو <bdi dir=\"ltr\">76</bdi> أو <bdi dir=\"ltr\">70</bdi> يطلع <bdi dir=\"ltr\">C</bdi>، وده سطر الـ C والغلطة التانية<br>• لو <bdi dir=\"ltr\">mark = 69</bdi> أو <bdi dir=\"ltr\">60</bdi> يطلع <bdi dir=\"ltr\">D</bdi>، وده مكان القوس الناقص والغلطة التالتة<br>• لو <bdi dir=\"ltr\">mark = 59</bdi> أو <bdi dir=\"ltr\">0</bdi> يطلع <bdi dir=\"ltr\">F</bdi>، وده الـ else branch والغلطة التالتة<br>• مع <b>أي mark</b> زي 76 لازم السطر <bdi dir=\"ltr\">Your Grade is:C</bdi> يتطبع، ودي الغلطة الرابعة<br><b>النتيجة:</b> الـ correct code بينجح فيهم كلهم. الـ incorrect code بيطلع compile errors لحد ما الأربع غلطات يتصلحوا، وساعتها <bdi dir=\"ltr\">mark = 76</bdi> بتطبع <b><bdi dir=\"ltr\">Your Grade is:C</bdi></b>.<br>خمس قيم زي <bdi dir=\"ltr\">95, 85, 76, 65, 50</bdi> كفاية يغطوا كل statement وكل branch.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.1.4, 4.2.4)</bdi>، ومتجربة بالـ compiler على النسختين. اكتب الأربع غلطات، وبعدين test لكل branch ومعاه الـ expected output."
+      },
+      {
+       "ans": "الـ testing هنا كان <b>risk based</b>: الأول عملوا <b>security risk analysis</b>، وده شاور على الـ transactions اللي بين الـ payment interfaces والـ application. وبعدين عملوا white box testing على كل الـ modules اللي بتستخدم الـ interfaces دي:<br>• <b>أولًا:</b> حددوا الـ <b>component interfaces</b>.<br>• <b>ثانيًا:</b> حددوا الـ <b>trust relationship boundaries</b> وتعامل الـ components مع بعض.<br>• <b>ثالثًا:</b> تابعوا الـ <b>data flows</b> بين الـ components، فظهر path فيه inputs من الـ users <b>من غير validation أو authentication</b>.<br>• <b>رابعًا:</b> كتبوا وشغلوا <b>abuse test cases</b>، زي إن anonymous user يعمل عملية دفع.<br>• <b>خامسًا:</b> جربوا تحويل فلوس من حساب خارجي لحساب الشركة <b>anonymously</b> ونجح، وده <b>critical software failure</b>.<br>• <b>سادسًا:</b> حللوا النتيجة: الـ payment component فيه <b>weak authentication</b>، فالـ hacker يقدر يوصل للـ administrative accounts ويحول الـ transactions.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.2, case study)</bdi>. الخطوات المطلوبة بالترتيب: interfaces وtrust boundaries وdata flow وabuse cases."
+      },
+      {
+       "ans": "<b>أهمية الـ white box testing</b><br>• بيبص <b>جوه</b> الـ modules، فبيكشف <b>design assumptions وimplementation errors</b> مش هتبان من الاستخدام العادي.<br>• بيتابع الـ <b>data flow والـ trust boundaries</b>، وكده اتلاقى الـ path اللي مافيهوش validation.<br>• بيحمي <b>فلوس العملاء</b> و<b>سمعة الشركة</b>، لأنه بيلاقي المشكلة قبل الـ hacker.<br>• مع <b>risk-based approach</b> المجهود بيروح للـ modules الخطيرة الأول، ومع الـ <b>black box testing</b> النتيجة بتبقى أحسن.<br><b>الـ abuse test cases</b><br>• دي cases بتوصف إزاي الـ application ممكن <b>يتستخدم غلط</b>. الـ test case العادية بتسأل “شغال مع user سليم؟”، والـ abuse case بتسأل “هل حد يقدر يعمل حاجة ممنوعة؟”<br>• الـ tester بيفكر زي <b>الـ hacker</b>، والـ expected result إن الـ system <b>يرفض</b>.<br>• <b>في Myway:</b> جربوا دفع كـ <b>anonymous user</b>. المفروض يترفض بس نجح، وده كشف الـ <b>weak authentication</b>.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 4.2, case study)</bdi> والـ Conclusion بتاعه. عرّف الـ abuse cases واذكر مثال الدفع الـ anonymous."
+      }
      ]
     },
     {
-     "why": "الـ statement coverage معناه كل statement يتنفذ مرة على الأقل <bdi dir=\"ltr\">(L3)</bdi>؛ والـ statement الوحيد هو A=A+1، فلازم شرط الـ OR يبقى true. <bdi dir=\"ltr\">X=2,y=0</bdi> (X=2 true) و<bdi dir=\"ltr\">X=1,y=2</bdi> (y>1 true) و<bdi dir=\"ltr\">X=2,y=2</bdi> (الاتنين true) كل واحد فيهم بيشغّله. وفاينل 2025/26 كان فيه نفس السؤال وإجابته «All answers».",
-     "ow": [
-      "شغال (X=2 بيخلي الـ OR true)، بس التانيين كمان شغالين.",
-      "شغال (y=2 > 1 بيخلي الـ OR true)، بس التانيين كمان شغالين.",
-      "شغال (الجزئين true)، بس التانيين كمان شغالين.",
-      null
+     "items": [
+      {
+       "ans": "<b>الـ input</b><br>• هل الـ e-mail والـ password بيتفحصوا من ناحية الطول والحروف الممنوعة قبل الاستخدام؟<br>• هل الـ input مبيدخلش جوه commands أو queries (مفيش injection)؟ وهل input طويل جدًا ممكن يعمل buffer overrun؟<br><b>الـ password</b><br>• هل بيبقى مخفي على الشاشة، وبيتبعت على اتصال encrypted بس، ومتخزن hashed ومش plain text ولا في log؟<br><b>المحاولات</b><br>• هل عدد المحاولات الغلط محدود وبعده تأخير أو قفل؟<br>• هل رسالة الـ error مش بتقول الغلط في الـ e-mail ولا في الـ password؟<br><b>الـ session</b><br>• هل بتتعمل session جديدة بعد الـ login، وبتنتهي بعد مدة، والـ Sign out بيقفلها فعلًا؟<br>• هل فيه خطوة تانية لو الجهاز جديد؟<br><b>الكود</b><br>• هل كل الـ variables معمولها initialize وكل حدود الـ arrays والـ strings متفحوصة (data reference errors)؟<br>• هل كل path، حتى بتاع الـ errors، بينتهي بـ access denied إلا لو الفحص نجح؟",
+       "why": "الكتاب كاتب الـ task من غير إجابة (في <bdi dir=\"ltr\">Unit 4, 4.1.4</bdi>). آخر مجموعة من الـ data reference checklist، والباقي معلومات security عامة."
+      },
+      {
+       "ans": "<b>يكفي test case واحد: <bdi dir=\"ltr\">X = 2, Y = 0, A = 3</bdi></b><br>• الـ if الأولى: الشرطين <bdi dir=\"ltr\">X &gt; 1</bdi> و <bdi dir=\"ltr\">Y = 0</bdi> صح، فـ <b><bdi dir=\"ltr\">A = A / X</bdi></b> بتتنفذ وتبقى <bdi dir=\"ltr\">3 / 2 = 1</bdi> (قسمة integer).<br>• الـ if التانية: <bdi dir=\"ltr\">X = 2</bdi> صح، فـ <b><bdi dir=\"ltr\">A = A + 1</bdi></b> بتتنفذ وتبقى <bdi dir=\"ltr\">A = 2</bdi>.<br>• كل statement اتنفذت مرة، يبقى الـ statement coverage <b>100%</b> والـ expected output هو <b><bdi dir=\"ltr\">A = 2</bdi></b>.<br>الـ A ممكن تبقى أي قيمة، لأن <bdi dir=\"ltr\">X = 2</bdi> لوحدها بتخلي الشرط التاني صح.<br><b>اللي مش بيتغطى</b>: مفيش test بيخلي if تطلع false. للـ branch coverage زوّد test زي <bdi dir=\"ltr\">X = 1, Y = 0, A = 1</bdi>: الاتنين false والـ A تفضل 1.",
+       "why": "موجودة في <bdi dir=\"ltr\">Unit 4, 4.2.4</bdi>. القيم من ملحوظة الكتاب نفسه، والنتيجة متجربة بتشغيل الكود. ونفس التمرين في المحاضرة 3."
+      },
+      {
+       "ans": "<b>البرنامج</b> زي الإنجليزي فوق: بياخد الوقت الحالي ويطبعه بـ <bdi dir=\"ltr\">strftime</bdi>.<br><b>الـ statement coverage</b>: البرنامج مفيهوش if ولا loop، يعني فيه path واحد، و<b>تشغيلة واحدة</b> بتنفذ كل الـ statements، يبقى 100%.<br>الـ expected output هو تاريخ ووقت اللحظة دي، مثلًا:<br><span class=\"ltr\">Saturday, 19 December 2026, 18:37:37</span>",
+       "why": "الكتاب كاتب الـ task من غير إجابة (في <bdi dir=\"ltr\">Unit 4, 4.2.4</bdi>). البرنامج من عندنا بلغة C ومتجرب، وأي لغة تنفع."
+      },
+      {
+       "ans": "<b>البرنامج</b> زي الإنجليزي فوق: بيقرا درجة كل مادة ويطبع الـ class بتاعها.<br><b>الـ condition coverage</b>: كل condition لازم تبقى true مرة و false مرة على الأقل. أربع درجات تكفي:<br>• الدرجة 75: تبقى class 1<br>• الدرجة 55: تبقى class 2<br>• الدرجة 40: تبقى class 3<br>• الدرجة 20: تبقى fail<br><b>الحدود</b>: السؤال مقالش 60 و50 و35 بالظبط يبقوا إيه. البرنامج ده حاطط 60 في class 2 و50 في class 3 و35 في fail. والـ tester المفروض يسأل عن النقطة دي.",
+       "why": "الكتاب كاتب الـ task من غير إجابة (في <bdi dir=\"ltr\">Unit 4, 4.2.4</bdi>). البرنامج من عندنا بلغة C ومتجرب بالدرجات دي، وبيقرا 3 مواد كل مرة."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "في الـ system testing الـ system بيتظبط في controlled environment وبنعمل فيها simulation لمواقف حقيقية <bdi dir=\"ltr\">(Book 5 Introduction)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False معناه إن الـ testing مش مهتم بالاستخدام الحقيقي، والمقدمة قالت العكس."
+       ]
+      },
+      {
+       "why": "الـ configuration testing بيراجع الـ configurations بتاعة الـ software والـ hardware اللي الـ system شغال عليهم <bdi dir=\"ltr\">(Book 5.1.3)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False بيخليه على ناحية واحدة بس، مع إن الكتاب شرح الـ software في <bdi dir=\"ltr\">5.1.2</bdi> والـ hardware في <bdi dir=\"ltr\">5.1.3</bdi>."
+       ]
+      },
+      {
+       "why": "الكتاب قال إن اسمه كمان portable testing أو hardware compatibility testing <bdi dir=\"ltr\">(Book 5.1.1)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False غلط لأن الاسم مكتوب صراحة. الأسماء اللي مش بتاعته هي usability testing وuser interface testing، ودول للـ GUI testing."
+       ]
+      },
+      {
+       "why": "ده تعريف الكتاب: الـ front-end اللي بيبقى interface لمستخدمين الكمبيوتر أو أي جهاز إلكتروني <bdi dir=\"ltr\">(Book 5.2)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False ينطبق على الـ back-end، اللي الـ user مش بيتعامل معاه مباشرة."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 2: الـ validation = «إحنا بنبني المنتج الصح؟»، يعني بتتأكد قصاد احتياج العميل (زي الـ user acceptance testing)؛ والـ verification = «إحنا بنبني المنتج صح؟»، يعني بتتأكد قصاد الـ specification. وفاينل 2025/26 جاب نفس السؤال وإجابته Validation.",
-     "ow": [
-      "الـ Design نشاط تطوير بيحدد الهيكل؛ مش بيتأكد من المنتج.",
-      "الـ Requirements هي اللي بنقارن بيها، مش عملية التأكد نفسها.",
-      null,
-      "الـ verification بيتأكد قصاد الـ specification؛ إنما قصاد متطلبات العميل يبقى validation <bdi dir=\"ltr\">(L2)</bdi>."
+     "items": [
+      {
+       "why": "الكتاب قال إن الـ defects بتبقى كمان بين الروابط اللي في الـ code واسمها assemblages <bdi dir=\"ltr\">(Book 5 Introduction)</bdi>.",
+       "ow": [
+        "دول بيدونا رأيهم علشان نقبل الفروق في النتائج، والـ defects مش بتبقى بينهم.",
+        "دي اللي بنلاقي بيها الـ defects، مش المكان اللي الـ defects فيه.",
+        null,
+        "دول بيصنعوا الـ hardware وعنصر من عناصر الـ configuration testing، مش جزء من الـ code."
+       ]
+      },
+      {
+       "why": "الشركة اللي بتصنع الجهاز هي اللي بتوفر الـ driver بتاعه <bdi dir=\"ltr\">(Book 5.1.1, Device Drivers)</bdi>.",
+       "ow": [
+        null,
+        "ده بيجرب الـ software مع الـ drivers، مش هو اللي بيوفرها.",
+        "ده الناس اللي شغالة معاه بتدينا معلومات للـ equivalence partitions، مش الـ drivers.",
+        "ده بيستخدم الكمبيوتر بس، والـ driver بييجي مع الـ hardware من اللي صنعه."
+       ]
+      },
+      {
+       "why": "وبعدها الـ test cases بتتعمل من المعلومات دي وتتشغل على الـ hardware المناسب <bdi dir=\"ltr\">(Book 5.1.3)</bdi>.",
+       "ow": [
+        "دي الجهة اللي بتوفر الـ device drivers، والكتاب ماقالش إن الـ partitions بتيجي من ناسها.",
+        "دول بيقيّموا النسخة الـ beta بعد الـ testing، يعني بعد وقت تخطيط الـ partitions.",
+        "دول بيعملوا usability standard لو المنتج مالوش واحد، وده في الـ GUI testing.",
+        null
+       ]
+      },
+      {
+       "why": "الـ ergonomics هو علم تصميم الحاجات بحيث استخدامها يبقى سهل <bdi dir=\"ltr\">(Book 5.2)</bdi>.",
+       "ow": [
+        "دي إن أصحاب الإعاقات يقدروا يستخدموا المنتج، وليها testing لوحدها <bdi dir=\"ltr\">(Book 5.2.2)</bdi>.",
+        null,
+        "دي طريقة لتقسيم الـ test cases على classes علشان عددها يقل.",
+        "دي عن الشغل على hardware مختلف، وده ناحية الـ configuration testing."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 8: الـ Six Sigma بيركّز على رضا العميل و«بيقلل الـ process variation لحد ما النتيجة تبقى 3.4 عيب في المليون». تباين أكتر يعني نتايج أكتر برا حدود العميل، يعني عيوب أكتر وفشل أكتر في تلبية المتطلبات؛ وجدول الـ normal curve في السلايد بيوضح إن كل ما الانتشار يزيد، الـ ppm برا الـ spec بيزيد <bdi dir=\"ltr\">(L8)</bdi>.",
-     "ow": [
-      "التباين بيعمل rework وتأخير، فبيطوّل الـ cycle time مش بيقصّره (معلومة Lean عامة).",
-      null,
-      "الـ 8 wastes المعروفة: transport وinventory وmotion وwaiting وoverproduction وoverprocessing وdefects وunused skills؛ والتباين مش منهم (معلومة عامة؛ المحاضرة 8 بتذكر أداة «Seven Wastes» بس).",
-      "المحاضرة 8 بتقول إن الـ Six Sigma بيستهدف الأخطاء «في كل الأنشطة»: design وindustrial وcommercial."
+     "items": [
+      {
+       "why": "الـ system testing نوع black box بيعمله الـ software testers، ومش محتاج معرفة بالـ design أو الـ code من جوه <bdi dir=\"ltr\">(Book 5 Introduction)</bdi>.",
+       "ow": [
+        null,
+        "دول بيكتبوا الـ code ويصلحوا الـ defects اللي الـ testers بيبلغوا عنها.",
+        "دول بيجمعوا الـ requirements ويكتبوها قبل ما الـ system يتبني.",
+        "دول بيخططوا للمشروع ويوفروا الـ tools، مش بيشغلوا الـ tests."
+       ]
+      },
+      {
+       "why": "الكتاب قال التكلفة قليلة والفايدة كبيرة بسبب الـ repeated tests، وإعادة الـ tests هي الـ regression testing <bdi dir=\"ltr\">(Book 5.1)</bdi>.",
+       "ow": [
+        "ده النشاط الأكبر اللي بيختبر المنتج كله، مش هو سبب إن التكلفة قليلة.",
+        "ده بيختبر تعامل البرامج مع بعض، يعني test مختلف مش سبب توفير.",
+        null,
+        "ده اسم تاني للـ GUI testing، ومالوش علاقة بإعادة tests الـ hardware."
+       ]
+      },
+      {
+       "why": "أمثلة الـ interfaces في الكتاب هي <bdi dir=\"ltr\">ISA, PCI, USB, RJ-11, RJ-45, FireWire</bdi> <bdi dir=\"ltr\">(Book 5.1.1)</bdi>.",
+       "ow": [
+        "دي peripheral، يعني جهاز خارجي بيتوصل بالكمبيوتر.",
+        null,
+        "ده component من مكونات الكمبيوتر.",
+        "ده كمان من الـ components، مش من الـ interfaces."
+       ]
+      },
+      {
+       "why": "الـ criteria هي popularity وage وtype وmanufacturer، والـ popularity يعني أول 100 أو 1000 برنامج في المبيعات <bdi dir=\"ltr\">(Book 6.1.3)</bdi>.",
+       "ow": [
+        null,
+        "ده مش من الـ criteria، والقريب منه هو الـ age، يعني برامج عمرها أقل من تلات سنين.",
+        "دي اللي بتحدد محتاجين re-inspection ولا لأ في الـ formal reviews <bdi dir=\"ltr\">(Book 4.1.2)</bdi>.",
+        "ده الحاجة اللي بنختار منها، مش القاعدة اللي بنختار بيها."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 4: <bdi dir=\"ltr\">V(G) = E − N + 2P</bdi>، و<bdi dir=\"ltr\">P = 1</bdi> لبرنامج واحد، فـ <bdi dir=\"ltr\">V(G) = E − N + 2</bdi>. لـ foo(): <bdi dir=\"ltr\">7 − 6 + 2 = 3</bdi>، زي <bdi dir=\"ltr\">predicate nodes + 1 = 2 + 1</bdi> <bdi dir=\"ltr\">(L4)</bdi>.",
-     "ow": [
-      "الثابت غلط: foo() هتدّي <bdi dir=\"ltr\">7 − 6 + 3 = 4</bdi> مش 3 بتاعة المحاضرة <bdi dir=\"ltr\">(L4)</bdi>.",
-      "معكوسة: foo() هتدّي <bdi dir=\"ltr\">6 − 7 + 2 = 1</bdi> <bdi dir=\"ltr\">(L4)</bdi>.",
-      null,
-      "زي أول اختيار (الكويز كاتبه مرتين): الثابت غلط <bdi dir=\"ltr\">(L4)</bdi>."
+     "items": [
+      {
+       "ans": "الـ bug يبقى <b>configuration bug</b> لما يكون مربوط بالـ <b>hardware setup</b> مش بخطوات الـ user، يعني نفس العملية شغالة على configuration وبتفشل على تانية.<br><b>إزاي نحدده</b><br>• نعمل <b>نفس الخطوات</b> على <b>أجهزة مختلفة بـ hardware مختلف</b>.<br>• لو فشل <b>بس</b> مع printer أو display card أو driver أو memory معينة، يبقى configuration bug.<br>• لو فشل على <b>كل</b> الأجهزة، غالبًا ده <b>software bug عادي</b>.<br>• نغير <b>حاجة واحدة كل مرة</b>، زي الـ device driver، علشان نوصل للسبب.<br><b>مثال:</b> في لعبة الألوان مش مظبوطة أو فيه pixels واقفة. لو اللعبة سليمة مع display cards تانية، يبقى ده <b>display adapter configuration bug</b>.<br>اكتشاف الـ bugs دي ممكن يكلف كتير، فلازم نمسكها في <b>المراحل الأولى</b> من الـ testing.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 5.1.1)</bdi>، جزء Isolating Configuration Bugs. الدرجات على “نفس الخطوات على hardware مختلف”، وزود مثال اللعبة."
+      },
+      {
+       "ans": "<b>لأ، مش كل component.</b> المفروض يغطي الـ third-party components <b>المهمة واللي بتمثل الباقي</b>، لأن اختبار الكل مستحيل.<br><b>ليه الـ third-party مهمة</b><br>• المصنعين ساعات بيجيبوا components من <b>third parties</b>، وفيه ناس بتجمع أجهزتها من قطع <b>جاهزة في السوق</b>، يعني الـ users عندهم الـ hardware ده فعلًا.<br>• كل component ليه <b>device driver</b> وoptions خاصة بيه، وممكن يتصرف بشكل مختلف.<br><b>ليه مش كلها</b><br>• عدد الـ combinations ضخم: <bdi dir=\"ltr\">330 × 240 × 1,500 × 1,200 = 142,560,000,000</bdi> من display cards وsound cards وmodems وprinters.<br><b>البديل</b><br>• نستخدم <b>equivalence partitioning</b>: نجمع الـ hardware المتشابه ونختبر واحد أو اتنين من كل مجموعة.<br>• نختار الـ hardware اللي الـ software <b>بيستخدمه فعلًا</b>، والموديلات الموجودة.<br><b>مثال:</b> في لعبة نختبر أهم graphics cards وsound cards، ونسيب الـ printers لو اللعبة مش بتطبع.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 5.1.1)</bdi>. ابدأ بـ “لأ”، وبعدين مثال الـ combinations، وبعدين الحل بالـ equivalence partitioning."
+      },
+      {
+       "ans": "<b>أيوه.</b> الـ <b>equivalence partitioning</b> أو equivalence classing بيقسم الـ test cases على classes، وكل class المتوقع إن اللي فيه يتصرف بنفس الطريقة، فكفاية نختبر كام واحد من كل class.<br><b>ليه بيوفر</b><br>• بيقلل عدد ضخم من الـ cases لـ <b>عدد محدود من غير ما الـ quality تقل</b>.<br>• مع 330 display card و240 sound card و1,500 modem و1,200 printer، مستحيل نجرب كل الـ combinations.<br>• بنختبر <b>أهم الـ features المختلفة عن بعض</b> بس، فبنوفر وقت وأجهزة.<br><b>بيتعمل إزاي</b><br>• بناخد معلومات من الناس اللي شغالة مع الـ <b>project manager</b> ونعمل منها الـ partitions، وبعدين نكتب الـ test cases ونشغلها على الـ hardware المناسب.<br><b>مثال:</b> نقسم الـ 1,200 printer إلى laser وinkjet وdot matrix القديمة، ونختبر موديلين مشهورين من كل نوع، يعني <b>6 printers بدل 1,200</b>.<br><b>خد بالك:</b> الـ class اللي متقسم غلط ممكن يخبي bug، فزود موديلات مشهورة وdrivers جديدة.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 5.1.1, 5.1.2, 5.1.3)</bdi>. الجملة المهمة: عدد محدود من غير ما الـ quality تقل."
+      },
+      {
+       "ans": "<b>أيوه.</b> الـ GUI testing اسمه كمان <b>usability testing</b> أو user interface testing. الـ tester بيبقى <b>أول user</b>، فالـ labels المش واضحة والـ navigation الصعب والشاشات المختلفة عن بعض بيتصلحوا قبل الـ release. وبعدها <b>beta version</b> بتخلي users حقيقيين يقيّموا المنتج.<br><b>المستويات الأربعة</b><br>• <b>أولًا، الـ low level:</b> فيه checklist testing وnavigation.<br>• <b>ثانيًا، الـ application:</b> فيه equivalence partitioning وboundary values وdecision tables وstate transition testing.<br>• <b>ثالثًا، الـ integration:</b> فيه desktop integration وcommunication وsynchronization.<br>• <b>رابعًا، الـ non-functional:</b> فيه soak testing وcompatibility testing وplatform/environment.<br>ممكن يتعمل <b>manual</b> وده بياخد وقت، أو <b>automated</b> بـ tools زي QTP وWinRunner.<br><b>مثال:</b> في الـ low level اكتشفنا إن Esc بيقفل dialog box ومش بيقفل التاني. بعد التصليح الزرار بيعمل نفس الحاجة في كل مكان، والمنتج بقى أسهل.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 5.2, Table 5.1)</bdi>. أغلب الدرجات على الأربع stages والـ techniques بتاعة كل واحدة."
+      },
+      {
+       "ans": "هراجع <b>الـ seven traits بتوع الـ user interface الكويس</b>، ونطبقها على موقع بيع:<br>• <b>أولًا، standards and guidelines:</b> ماشي على قواعد الـ platform في الـ icons والـ warnings والـ buttons.<br>• <b>ثانيًا، intuitive:</b> نضيف ومنظم ومش زحمة، والزائر الجديد يلاقي الـ search والـ cart على طول، والـ help بيفيد فعلًا.<br>• <b>ثالثًا، consistent:</b> نفس الكلمات والـ shortcut keys، ومكان OK وCancel ثابت في كل صفحة.<br>• <b>رابعًا، flexible:</b> أكتر من طريقة لنفس المهمة زي browse أو search، ونقدر نعدي خطوات خلصانة.<br>• <b>خامسًا، comfortable:</b> شكل مناسب، وwarning قبل عملية مهمة زي الدفع، وundo، وprogress bar.<br>• <b>سادسًا، correct:</b> بيعمل اللي بيقوله، ونراجع كلام الـ marketing والـ spelling والـ media والـ WYSIWYG.<br>• <b>سابعًا، useful:</b> كل feature ليها فايدة للـ user.<br>وهختبر كمان سهولة الـ <b>navigation</b>، والـ tab order، وعلامة الـ asterisk الحمرا على الـ mandatory fields، والـ <b>accessibility</b>.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 5.2.1, Figure 5.1)</bdi>. اذكر السبعة كلهم واربط كل واحد بالـ web application."
+      },
+      {
+       "ans": "<b>أيوه ممكن</b>، بس يبقى <b>قرار مقصود</b> لما الـ bug يكون بسيط ونادر ومكتوب. لو خطير لازم يتصلح الأول.<br><b>ليه بيحصل</b><br>• عدد الـ hardware combinations كبير جدًا و<b>مفيش team يقدر يختبرها كلها</b>، فممكن يفضل configuration bugs محدش عارفها.<br>• الـ bug ممكن يكون في <b>third-party device driver</b> والـ team مش هيقدر يصلحه.<br><b>إمتى يبقى مقبول</b><br>• لو بيأثر على جهاز <b>نادر أو قديم</b> وفيه workaround.<br>• لو الـ client <b>فاهم الفرق وموافق عليه</b>، ومكتوب في الـ release notes أو الـ system requirements.<br><b>إمتى مش مقبول</b><br>• لو بيأثر على <b>hardware مشهور</b> أو بيضيع data أو بيوقع الـ system أو بيأثر على الأمان.<br><b>مثال:</b> لعبة ألوانها مختلفة شوية على card قديم: ننزلها بملاحظة ونعمل patch بعدين. لو بتقع على أشهر card، نأجل الـ release.<br>الاكتشاف المتأخر بيكلف كتير، فاختبر الـ configurations <b>بدري</b>.",
+       "why": "الإجابة مبنية على <bdi dir=\"ltr\">(Book 5 Introduction, 5.1.1)</bdi>. مفيش رد مباشر في الـ unit، فقاعدة الـ release من المعرفة العامة."
+      },
+      {
+       "ans": "<b>الـ de facto standard</b> هو standard الناس <b>قبلته واستخدمته فعلًا</b> من غير ما standards organization تعرّفه أو تعتمده. محدش فرض الـ GUI، ومع ذلك الكمبيوتر والموبايل والـ ATM والمواقع كلها شغالة بيه.<br><b>الخلفية:</b> أول الأجهزة كانت toggle switches ولمبات، وفي الستينات والسبعينات كانت punch cards وteletypes وpaper tapes، ودي كانت صعبة على الناس العادية.<br><b>ليه الـ GUI بقى الـ standard</b><br>• شكله <b>visual وسهل الفهم</b>.<br>• بيبقى <b>flexible</b> ومناسب لأغلب المجالات.<br>• بيساعد اللي عندهم <b>صعوبة في الـ typing</b>.<br>• بيعرض <b>multiple windows</b>، فالتعامل مع المعلومات أحسن.<br>• الـ user <b>بيتحكم في الشاشات</b> زي ما يحب.<br>• بيسهل <b>تبادل المعلومات</b> لأنه بيجمع الـ packaged والـ customized applications.<br><b>مثال:</b> اللي يشتري موبايل جديد بيستخدمه من غير manual، لأن الـ icons والـ menus مألوفة.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 5.2, 5.4)</bdi>. عرّف المصطلح وبعدين الأسباب الستة."
+      },
+      {
+       "ans": "ضمان كامل مستحيل لأن الـ combinations كتير جدًا، بس <b>الشغل بخطوات منظمة</b> بيدينا ثقة كبيرة.<br><b>التخطيط</b><br>• نسأل أنهي <b>external hardware</b> هيشتغل مع الـ software، وإيه <b>الموديلات والـ versions</b>، وإيه <b>الـ features</b> اللي بيدعمها.<br>• نغطي manufacturers وcomponents وperipherals وinterfaces وoptions and memory و<b>device drivers</b>.<br>• نختار الـ configurations بالـ <b>equivalence partitioning</b>.<br><b>الخطوات على كل configuration</b><br>• أولًا نختار الـ object اللي هنختبره.<br>• ثانيًا نجهز الـ test configuration من القايمة.<br>• ثالثًا نشغل الـ software.<br>• رابعًا نفتح الملف <bdi dir=\"ltr\">configtest.doc</bdi>.<br>• خامسًا نتأكد إن الملف ظاهر صح.<br>• سادسًا نطبع الـ document.<br>• سابعًا نتأكد إن مفيش error messages وإن المطبوع زي الـ standard document.<br>• ثامنًا نسجل أي اختلاف كـ <b>bug</b>.<br><b>الآخر:</b> نصلح الـ bugs و<b>نعيد الـ tests لحد ما النتيجة تبقى مرضية</b>. الـ document لازم يبقى فيه fonts وأحجام وألوان وصور مختلفة علشان الطباعة تتجرب فعلًا.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 5.1.2, 5.1.3)</bdi>. التمن خطوات بالترتيب هما أساس الإجابة."
+      },
+      {
+       "ans": "<b>أيوه.</b> ده اسمه <b>accessibility testing</b> أو <b>testing for the disabled</b>، وبيتأكد إن أصحاب الإعاقات يقدروا يستخدموا المنتج.<br><b>المجموعات الأربعة</b><br>• <b>الـ visual impairments:</b> زي العمى وعمى الألوان، وبيساعدهم screen reader زي <b>JAWS</b> أو Braille.<br>• <b>الـ motor skills:</b> صعوبة في استخدام الـ keyboard أو الـ mouse.<br>• <b>الـ hearing impairments:</b> فقد السمع كله أو جزء منه.<br>• <b>الـ cognitive abilities:</b> زي الـ dyslexia وصعوبة القراية وفقدان الذاكرة.<br><b>بيتعمل إزاي</b><br>• بـ <b>accessibility checklist</b>: كل function شغالة من الـ keyboard، والكلام باين في الـ high contrast، والصور ليها alternate text، وزراير المنتج مش بتتعارض مع الـ accessibility shortcuts.<br>• بنوعين tools: <b>inspectors أو web checkers</b>، و<b>assistive technologies</b>.<br><b>ليه ضروري النهارده</b><br>• الـ SIPP survey سنة 1997 لقى إن <b>53 مليون يعني 20%</b> في أمريكا عندهم إعاقة.<br>• خدمات زي البنوك والتعليم بقت online، فالمنتج اللي مش accessible بيستبعد الناس دي ويخسر عملاء.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 5.2.2)</bdi>. اذكر اسم الـ test والمجموعات الأربعة والـ checklist ورقم الـ survey."
+      },
+      {
+       "ans": "المنتج يبقى <b>تصميمه وحش</b> لما الـ users مايقدروش يخلصوا شغلهم <b>بسهولة وبشكل سليم</b>، يعني لما الـ interface يخالف الـ seven traits.<br><b>أخطاء الـ user interface الممكنة</b><br>• <b>مش ماشي على الـ standards:</b> زي warning icon مع رسالة عادية.<br>• <b>مش intuitive:</b> شاشة زحمة، وfunctionality زيادة، وhelp مش بيفيد.<br>• <b>مش consistent:</b> مرة Find ومرة Search، ومكان OK وCancel بيتغير، وEsc مش دايمًا بيقفل.<br>• <b>مش flexible:</b> طريقة واحدة طويلة للمهمة ومفيش skip.<br>• <b>مش comfortable:</b> مفيش warning قبل عملية مهمة، ولا Undo، ورسايل error بتختفي بسرعة، ومفيش progress bar.<br>• <b>مش correct:</b> غلطات spelling، وصور أو أصوات بايظة، والمطبوع غير الـ preview يعني مش WYSIWYG.<br>• <b>مش useful:</b> فيه features محدش محتاجها.<br>• <b>أخطاء الـ forms:</b> حقول من غير labels، وtab order غلط، وmandatory fields مش متعلم عليها.<br>• <b>مش accessible:</b> شغال بالـ mouse بس، أو الصور من غير alternate text.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 5.2, 5.2.1, 5.2.2)</bdi>. اقلب كل trait كويسة تطلع معاك الـ error."
+      },
+      {
+       "ans": "شركة Access' وصلت لـ testing سريع لما <b>حسنت الـ simulator</b> وعملت <b>automation</b> للـ GUI tests.<br><b>الخطوات</b><br>• الـ team <b>حلل الموقف</b> كويس.<br>• عدلوا <b>الـ simulator</b> وزودوا analysis fields للـ <b>states والـ event processing</b>، فكل language command اتنفذ <b>مرة على الأقل</b>، واتراجع شكل الشاشة مع كل state change.<br>• جربوا الـ shell على كل الأجهزة وعملوا simulation، و<b>قارنوا النتايج الحقيقية بالـ expected</b>.<br>• حددوا <b>أنواع الـ testing</b> المطلوبة وكتبوا الـ test cases.<br>• شغلوا الـ test cases على <b>الأجهزة الحقيقية</b> وجمعوا الـ tests كـ <b>scripts</b>.<br><b>النتيجة</b><br>• الـ automated tools خلت الـ testing <b>أسرع</b> ووفرت وقت.<br>• الـ <b>discrepancies</b> اتحددت والنتايج اتسجلت مع الـ test cases.<br>• الـ functionality الجديدة وتصليح الـ errors بقوا <b>واضحين</b>، والنتايج ينفع <b>نتتبعها</b>.<br>• الشركة بقى عندها <b>self testing environment</b>.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 5.2.2, case study)</bdi>. ابدأ بالنقطتين: تعديل الـ simulator والـ automated tools."
+      }
      ]
     },
     {
-     "why": "المحاضرة 6، دور الـ tester: يتحمّل مسؤولية الـ bugs اللي لقاها، ويتابعها في الـ life cycle بتاعها، ويقنع فريق التطوير يصلّحها. وفاينل 2025/26 جاب نفس السؤال بنفس الإجابة.",
-     "ow": [
-      "الاختيار c بيطابق السلايد.",
-      "ناقصة: هدف الاختبار الأساسي إنه يلاقي الـ bugs ويبلّغ عنها، بس الـ tester لازم كمان يتابعها ويخليها تتصلّح <bdi dir=\"ltr\">(L6)</bdi>.",
-      null,
-      "المطوّرين هما اللي بيصلّحوا؛ الـ tester بيقنع الفريق يصلّح <bdi dir=\"ltr\">(L6)</bdi>."
+     "items": [
+      {
+       "ans": "كل test case: <b>بنعمل إيه ← والنتيجة المتوقعة</b>.<br>• <b>التركيب</b>: وصّل الـ modem ونزّل الـ driver ← الـ system يتعرف عليه من غير error.<br>• <b>التشغيل</b>: افتحه واقفله ← اللمبات تبيّن الحالة الصح.<br>• <b>الاتصال</b>: user name و password صح ← يتصل. و password غلط ← رسالة واضحة ومفيش اتصال.<br>• <b>البيانات</b>: download و upload لملف ← الملف يوصل كامل والسرعة قريبة من المكتوب.<br>• <b>شيل الكابل</b> وسط الـ download ← يبلّغ إن الاتصال قطع، ويرجع يتصل لما الكابل يرجع.<br>• <b>استخدام طويل</b>: سيبه متصل 24 ساعة ← ميقطعش.<br>• <b>الـ configuration</b>: كرر على operating systems وأجهزة و drivers مختلفة ← نفس النتايج.<br>• <b>الـ accessibility</b>: استخدم برنامج الإعداد بالـ keyboard بس، وبـ high contrast، وبـ screen reader ← كل الـ functions توصلها.<br>أي فرق عن المتوقع يتسجل bug.",
+       "why": "الكتاب كاتب الـ task من غير إجابة (في الـ Unit 5 جوه الـ accessibility testing). آخر حالتين من الكتاب، والباقي من عندنا."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "الحاجة للـ compatibility testing عالية النهارده، لأن الناس عايزة تشارك data بين software من شركات مختلفة <bdi dir=\"ltr\">(Book 6.1)</bdi>.",
+       "ow": [
+        "اختيار True ينطبق على زمان، لما أغلب البرامج كانت standalone وشغالة في environment معروفة.",
+        null
+       ]
+      },
+      {
+       "why": "كان زمان commercial software، إنما دلوقتي متاح ببلاش <bdi dir=\"ltr\">(Book 6.1.3)</bdi>.",
+       "ow": [
+        "اختيار True كان صح زمان بس. اللي لسه بفلوس هو license الـ Windows لكل virtual machine.",
+        null
+       ]
+      },
+      {
+       "why": "المستويين هما الـ high-level والـ low-level standards and guidelines <bdi dir=\"ltr\">(Book 6.1.4)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False غلط لأن الكتاب قال إنهم اتنين وشرح كل مستوى."
+       ]
+      },
+      {
+       "why": "الـ low-level requirement standards هي اللي بتتعتبر extension للـ software specification <bdi dir=\"ltr\">(Book 6.1.4)</bdi>.",
+       "ow": [
+        "اختيار True بدّل المستويين: الـ high-level بتوجه الـ general operation والـ design والـ features بتاعة المنتج.",
+        null
+       ]
+      },
+      {
+       "why": "أبسط طريقة لنقل الـ data هي إنها تتحفظ وتتفتح من storage devices، ودي أول طريقة في الـ data sharing <bdi dir=\"ltr\">(Book 6.1.5)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False معناه إن فيه طريقة أبسط، بس الـ export/import والـ clipboard والـ DDE/OLE كلهم بعدها في الكتاب."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 2: الـ verification = «إحنا بنبني المنتج صح؟»، يعني بتتأكد قصاد الـ specification (code reviews وdesign checks). وفي الـ V-model الجنب الشمال النازل (من الـ requirements spec للكود) هو الـ verification <bdi dir=\"ltr\">(L1, L2)</bdi>.",
-     "ow": [
-      "الـ validation بيتأكد قصاد متطلبات العميل؛ قصاد الـ specification يبقى verification <bdi dir=\"ltr\">(L2)</bdi>.",
-      "الـ Design نشاط تطوير؛ مش بيتأكد من حاجة قصاد الـ spec.",
-      "الـ Requirements هي اللي بنقارن بيها، مش عملية التأكد.",
-      null
+     "items": [
+      {
+       "why": "الـ summary قال إنه من أحسن الاختيارات للـ compatibility testing، و<bdi dir=\"ltr\">6.1.3</bdi> استخدمه علشان يقلل شغل الـ testers <bdi dir=\"ltr\">(Book 6.1.3, 6.2)</bdi>.",
+       "ow": [
+        "دي بتعمل نسخة virtual من الـ operating system، زي تشغيل كذا version من IE، ومش بتقلل الـ test cases.",
+        null,
+        "دي من الحاجات اللي بنختبرها في الـ compatibility، مش طريقة testing.",
+        "فيه شركات بتدي الـ testing لـ third party زي ApTest، وده بيحدد مين يختبر مش إزاي."
+       ]
+      },
+      {
+       "why": "الكتاب قال إنه بيتعمل في real-time environments مش virtual <bdi dir=\"ltr\">(Book 6.1.1)</bdi>.",
+       "ow": [
+        "الكتاب قال العكس: real-time environments مش virtual.",
+        "دي أجهزة مش متوصلة بحاجة، فمفيش compatibility نختبرها أصلًا.",
+        "دي كلمة الكتاب عن الـ FORTRAN constructs اللي ممكن تتشال بعدين.",
+        null
+       ]
+      },
+      {
+       "why": "الكتاب قالها بنفس الكلام: استخدام البرامج القديمة تاني مع الـ standards الجديدة <bdi dir=\"ltr\">(Book 6.1.2)</bdi>.",
+       "ow": [
+        null,
+        "دي في الاتجاه التاني: الـ software يشتغل مع الـ versions اللي جاية.",
+        "دي عن تبادل الـ data بين الـ applications، مش برامج قديمة مع standard جديد.",
+        "دي عن features ممكن تتشال في الـ version الجاية، يعني ضد تشغيل البرامج القديمة."
+       ]
+      }
      ]
     },
     {
-     "why": "الـ perfective maintenance بيحسّن software شغال أصلًا: أداء وسرعة أحسن، أو features جديدة المستخدمين طالبينها. وبياخد أكبر نسبة من مجهود الـ maintenance (Lientz وSwanson).",
-     "ow": [
-      "تصليح الأخطاء ده corrective؛ واكتشاف الـ latent faults بدري ده preventive.",
-      "الـ refactoring عشان الكود يتقري أسهل ده preventive في ISO/IEC 14764 (بيحسّن الـ maintainability)؛ صياغة IEEE القديمة بتحطه تحت perfective، بس الـ perfective أساسًا عن الأداء والـ features.",
-      "التظبيط على hardware جديد ده adaptive maintenance.",
-      null
+     "items": [
+      {
+       "why": "الـ backward compatibility يعني الـ software شغال كويس مع الـ versions القديمة <bdi dir=\"ltr\">(Book 6.1.2)</bdi>.",
+       "ow": [
+        null,
+        "دي عن الـ versions اللي جاية، والسؤال ماذكرهاش.",
+        "ده الاسم التاني للـ configuration testing، وبيتكلم عن الأجهزة مش الـ versions.",
+        "الاتنين مع بعض محتاجين future versions كمان، والسؤال قال previous وpresent بس."
+       ]
+      },
+      {
+       "why": "الـ criteria هي popularity وage وtype وmanufacturer، والـ popularity يعني أول 100 أو 1000 برنامج في المبيعات <bdi dir=\"ltr\">(Book 6.1.3)</bdi>.",
+       "ow": [
+        null,
+        "ده مش في القايمة، والقريب منه هو الـ age، يعني برامج عمرها أقل من تلات سنين.",
+        "دي مش من الأربعة، والكتاب استخدمها علشان يقرر الـ re-inspection <bdi dir=\"ltr\">(Book 4.1.2)</bdi>.",
+        "ده الحاجة اللي بنختارها، إنما الـ criterion هو الـ type زي accounting أو databases."
+       ]
+      },
+      {
+       "why": "الـ cut والـ copy والـ paste بينقلوا الـ data عن طريق الـ clipboard من غير ما تتحفظ على الـ disk <bdi dir=\"ltr\">(Book 6.1.5)</bdi>.",
+       "ow": [
+        null,
+        "دي العملية كلها بتاعة مشاركة الـ data، مش البرنامج اللي في النص.",
+        "دي طريقة تعامل الـ user مع الـ software، ومش بتشيل الـ data المنسوخة.",
+        "ده اسم تاني للـ configuration testing <bdi dir=\"ltr\">(Book 5.1.1)</bdi>."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 8: الـ Measure هو «تخطيط وتنفيذ قياس الأداء قصاد متطلبات وتوقعات العملاء»، وقياس العيوب بأدوات إحصائية. إنك تقيس الأداء الحالي قبل ما تغيّر حاجة ده الـ baseline، واللي بتقارن بيه التحسينات بعدين <bdi dir=\"ltr\">(L8)</bdi>.",
-     "ow": [
-      "الـ Control آخر مرحلة وبيراقب الحل عشان يفضل ثابت <bdi dir=\"ltr\">(L8)</bdi>.",
-      "الـ Define بيوصف المشكلة (مستواها ومكانها وأثرها المالي) ويكوّن الفريق؛ والـ Measure هو اللي بيحط لها أرقام <bdi dir=\"ltr\">(L8)</bdi>.",
-      null,
-      "الـ Improve بيلاقي الحلول ويجربها، وبتتقيّم قصاد الـ baseline بتاع الـ Measure <bdi dir=\"ltr\">(L8)</bdi>.",
-      "الـ Analyze بيدور على الـ root causes من بيانات الـ Measure <bdi dir=\"ltr\">(L8)</bdi>."
+     "items": [
+      {
+       "ans": "الـ compatibility testing بيشوف الـ software هيتعامل إزاي مع <b>software وplatforms وhardware الناس بتستخدمهم فعلًا</b>. والـ <b>real environment</b> بس، مش الـ virtual، هي اللي بتبين ده زي ما هيحصل.<br><b>الأسباب</b><br>• <b>الـ operating systems والـ browsers والـ hardware:</b> النسخة المحاكاة ممكن تتصرف غير الحقيقية. الـ IE9 بيعمل emulation للـ versions القديمة بس <b>مش دايمًا دقيق</b>.<br>• <b>الـ performance:</b> لازم نقيس سرعة الـ connection والـ bandwidth والـ hardware والـ peripherals زي ما هي.<br>• <b>الـ data sharing:</b> لازم نجرب save وimport وpaste بين البرامج الحقيقية.<br>• بيحمينا من <b>مشاكل خطيرة ومكلفة</b> بعد الـ release.<br><b>مثال:</b> انسخ جدول من web page حقيقية في browser حقيقي وحطه في word processor. لو الـ formatting ضاع، مش هيبان غير مع البرنامجين الحقيقيين.<br><b>ملحوظة:</b> الـ virtual machines زي Virtual PC بتساعد نشغل كذا version من الـ browser على جهاز واحد، بس محتاجة licenses منفصلة وresources كتير.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 6.1.1)</bdi>، ومعاها من <bdi dir=\"ltr\">(Book 6.1.3)</bdi> إن الـ emulation بتاع IE مش دايمًا دقيق."
+      },
+      {
+       "ans": "هتأكد إن الـ files اللي الـ software <b>بيحفظها ويفتحها ويعملها export وimport</b> ماشية على الـ <b>low-level standards المنشورة</b>، علشان البرامج التانية تقدر تقراها.<br>• <b>أولًا، نكتب الـ formats</b> اللي بنستخدمها زي <bdi dir=\"ltr\">.txt, .bmp, .jpg, .gif</bdi>، والبرامج اللي بنشاركها الـ data.<br>• <b>ثانيًا، نراجع كل format على الـ standard بتاعه.</b> برنامج graphics بيحفظ <bdi dir=\"ltr\">.pict</bdi> من غير ما يلتزم بالـ standard، الـ files بتاعته مش هتتفتح في أي برنامج تاني.<br>• <b>ثالثًا، نختبر الـ save والـ load:</b> نحفظ على جهاز ونفتح على جهاز تاني وفي software مختلف.<br>• <b>رابعًا، نختبر الـ export والـ import:</b> نعمل test documents بكل format <b>بالـ software الأصلي بتاعه</b>، ونتأكد إن الـ import بيحولها صح.<br>• <b>خامسًا، نستخدم equivalence partitioning</b> على الـ documents لأن الـ formats كتير.<br>• <b>سادسًا، نجرب files من versions قديمة</b> علشان الـ backward compatibility.<br><b>مثال:</b> نحفظ صورة <bdi dir=\"ltr\">.jpg</bdi> ونفتحها في برنامجين تانيين. لازم الصورة والمقاس والألوان يبقوا زي ما هما.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 6.1.4, 6.1.5)</bdi>: الـ low-level standards، وبعدين save/load وexport/import."
+      },
+      {
+       "ans": "هقترح <b>data sharing compatibility testing</b>، لأن الـ <b>DDE والـ OLE</b> طرق في Windows لنقل الـ data <b>بين two applications</b>، والنقل فيهم بيحصل <b>automatically</b>.<br><b>هنختبر إيه</b><br>• <b>الـ DDE:</b> لما الـ data تتغير في البرنامج المصدر، الـ data المربوطة عندنا تتحدث.<br>• <b>الـ OLE:</b> نقدر نعمل link أو embed لـ object زي spreadsheet جوه الـ document، ونفتحه ونعدله ويتحفظ صح.<br>• <b>الـ clipboard:</b> نجرب cut وcopy وpaste لـ text وصور وأصوات، ونشوف التصرف مع الأنواع اللي مش مقبولة.<br>• <b>الـ file save/load والـ export/import</b> مع البرامج التانية.<br>• <b>الـ platform:</b> نجرب Windows versions مختلفة، والـ <b>high-level standards</b> بتاعة الـ logo، والـ <b>backward والـ forward</b> compatibility للـ files.<br>نختار البرامج التانية بالـ <b>equivalence partitioning</b> حسب popularity وage وtype وmanufacturer.<br><b>مثال:</b> نعمل link لـ Excel chart جوه الـ report، ونغير رقم في Excel، ونتأكد إن الـ chart في الـ report اتغير.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 6.1.5)</bdi>، الطريقة الرابعة. المطلوب اسم data sharing compatibility، وبعدين tests لكل طريقة."
+      },
+      {
+       "ans": "<b>الكلام صح.</b> الـ compatibility testing بيختبر <b>التعامل بين two different software</b>، والـ standalone medical device مافيهوش التعامل ده، فمفيش حاجة نختبر الـ compatibility بتاعتها.<br><b>الأسباب من الكتاب</b><br>• شغال على <b>operating system خاص بيه</b>.<br>• بيخزن الـ data في <b>memory خاصة بيه</b>.<br>• <b>مش بيتوصل بأي جهاز تاني</b>، فمفيش data بتتبادل.<br>• الـ environment بتاعته <b>معروفة وثابتة</b>.<br><b>مثال:</b> جهاز ضغط digital بسيط بيقيس ويعرض ويخزن القراءات لوحده. مش فارق معاه أي browser أو Windows version.<br><b>بس خد بالك</b><br>• باقي الـ testing <b>ضروري</b>: الـ functional والـ safety والـ reliability، لأن المرضى معتمدين عليه.<br>• لو الجهاز <b>اتوصل</b> بعدين، زي إنه يبعت القراءات لـ hospital system أو موبايل، يبقى مش standalone والـ compatibility testing <b>يبقى مطلوب</b>.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 6.1.1)</bdi>. الأسباب التلاتة هي المطلوب: operating system خاص، وmemory خاصة، ومفيش توصيل."
+      },
+      {
+       "ans": "لأن الـ software النهارده نادر يشتغل لوحده. أغلب الناس <b>عايزة data sharing</b> بين أنواع software مختلفة من <b>شركات مختلفة</b>.<br><b>زمان:</b> أغلب البرامج كانت <b>standalone</b> وشغالة في environment معروفة بس.<br><b>النهارده</b><br>• البرامج لازم تشتغل مع <b>operating systems وWeb browsers مختلفة</b>.<br>• طول الوقت بتعمل <b>import وexport للـ data</b> مع برامج تانية على نفس الـ hardware.<br>• بتتعامل عن طريق <b>الـ Internet</b> مع أجهزة على بعد آلاف الأميال.<br>• الـ users عندهم <b>versions وscreen resolutions وسرعات نت وأجهزة</b> مختلفة.<br><b>الشركة بتكسب إيه</b><br>• ثقة إن المنتج شغال في بيئة الـ users.<br>• بتتجنب <b>مشاكل خطيرة ومكلفة</b> بعد الـ release.<br>• حتى المنتج المتصمم كويس والـ code بتاعه ممتاز <b>مش هينجح في السوق</b> لو مش شغال على أجهزة الناس.<br><b>مثال:</b> موقع بيع شغال على Chrome بس زرار الدفع مش شغال على Safari، هيخسر كل عميل بيستخدم Safari.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 6 Introduction, 6.1, 6.1.1)</bdi>. قارن بين زمان standalone والنهارده data sharing."
+      },
+      {
+       "ans": "هعمل <b>backward وforward compatibility testing</b> للاتنين.<br><b>بالنسبة لـ Version 2.0</b><br>• <b>الـ backward:</b> لازم يفتح files وsettings معمولة بـ 1.3.4 واللي قبلها، ويشتغل على الـ platforms القديمة اللي لسه بندعمها.<br>• <b>الـ forward:</b> يمشي على الـ standards المنشورة علشان يفضل شغال مع الـ platform versions اللي جاية.<br><b>بالنسبة للـ patch بتاع 1.3.4</b><br>• <b>الـ backward:</b> يتسطب على الـ version الموجودة، والـ files القديمة تفتح، ومفيش حاجة كانت شغالة تبوظ، وده بالـ <b>regression tests</b>.<br>• <b>الـ forward:</b> الـ files اللي اتحفظت بعد الـ patch تفتح في 2.0، ولو ممكن 2.0 يحفظ بالـ format القديم.<br><b>إزاي أضمن ده</b><br>• <b>أولًا</b> نحدد الـ platform versions والـ applications اللي هنختبر معاها.<br>• <b>ثانيًا</b> نقللها بالـ <b>equivalence partitioning</b> حسب popularity وage وtype وmanufacturer.<br>• <b>ثالثًا</b> نراجع الـ <b>high-level والـ low-level standards</b>، وخصوصًا الـ file formats.<br>• <b>رابعًا</b> نختبر الـ <b>data sharing</b> في الاتجاهين: save/load وimport/export وcopy and paste.<br>• <b>خامسًا</b> نسجل الـ bugs ونصلحها ونعيد الـ tests.<br><b>مثال:</b> نعمل <bdi dir=\"ltr\">report.doc</bdi> في 1.3.4، ونفتحه ونعدله في 2.0، ونحفظه بالـ format القديم، ونفتحه تاني في 1.3.4.",
+       "why": "الإجابة من <bdi dir=\"ltr\">(Book 6.1.2, 6.1.3, 6.1.4, 6.1.5)</bdi>. حدد الـ backward والـ forward لكل منتج، وبعدين الخطوات."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "الوحدة قايلاها بالنص: الـ documentation بيحقق هدفه بس لما المعلومات تكون لازمة وكاملة ومن غير أخطاء <bdi dir=\"ltr\">(Book 7.1)</bdi>.",
+       "ow": [
+        null,
+        "لو قلنا غلط يبقى الـ documentation الناقص بيأدي الغرض، وهو في الحقيقة بيلخبط المستخدم وبيزود تكلفة الـ support."
+       ]
+      },
+      {
+       "why": "تفاصيل الـ EULA ساعات بتتطبع على ظرف أو علبة الـ CD، أو بتظهر كـ pop up وقت الـ installation <bdi dir=\"ltr\">(Book 7.1.1)</bdi>.",
+       "ow": [
+        null,
+        "لو قلنا غلط نبقى نسينا إن العلبة واحد من مكانين ذكرهم الكتاب للـ license، والتاني هو الـ pop up وقت التسطيب."
+       ]
+      },
+      {
+       "why": "الجملة غلط: الـ manual المطبوع بقى فيه معلومات محدودة وأساسية بس، والـ manuals المفصلة بتتحط online <bdi dir=\"ltr\">(Book 7.1.1, User Manual)</bdi>.",
+       "ow": [
+        "كلمة <bdi dir=\"ltr\">entire</bdi> هي اللي بتوقع الجملة: المطبوع بيغطي الـ features الأساسية بس.",
+        null
+       ]
+      },
+      {
+       "why": "الجملة غلط: الـ threat modeling طريقة منظمة لـ <b>identification</b> الـ threats يعني اكتشافها، مش تصليحها <bdi dir=\"ltr\">(Book 7.2.1)</bdi>.",
+       "ow": [
+        "الـ threat modeling بيكتشف الـ threats ويوثقها ويقيّمها، أما التصليح فشغل الـ development team بعد كده.",
+        null
+       ]
+      },
+      {
+       "why": "في مرحلة <bdi dir=\"ltr\">Identify the Threats</bdi> الـ tester لازم يكون عارف الـ architecture كلها ونقط الضعف المحتملة، عشان يقدر يطلّع الـ threats <bdi dir=\"ltr\">(Book 7.2.1)</bdi>.",
+       "ow": [
+        null,
+        "الـ tester اللي مش عارف الـ architecture مش هيقدر يفكر زي الـ hacker ويلاقي الـ threats."
+       ]
+      },
+      {
+       "why": "دي جملة الكتاب نفسها: تحقيق منظم بيعرف إيه اللي حصل ومين المسؤول، ومعاه دليل ينفع قدام المحكمة <bdi dir=\"ltr\">(Book 7.2.4)</bdi>.",
+       "ow": [
+        null,
+        "التحقيق في الجريمة ومعرفة المسؤول عنها هو بالظبط شغل الـ computer forensics."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 3: «استراتيجيات الـ integration testing: Bottom-up وTop-down وUmbrella approach». وفي الرسمة الـ Integration testing بيتقسم لـ Bottom Up وTop Down وUmbrella Approach Testing <bdi dir=\"ltr\">(L3)</bdi>.",
-     "ow": [
-      null,
-      "الـ black box طريقة اختبار (من الـ spec من غير الكود؛ <bdi dir=\"ltr\">L2</bdi>)، مش استراتيجية integration.",
-      "مش في قايمة المحاضرة. (الـ Big Bang، إنك تجمع كل الـ modules مرة واحدة، استراتيجية integration في الكتب، بس مش في السلايدز.)",
-      "الـ static white-box بيراجع الـ design والكود من غير تشغيل؛ والـ integration testing بيشغّل الأجزاء مع بعض <bdi dir=\"ltr\">(L3)</bdi>."
+     "items": [
+      {
+       "why": "الـ marketing material لازم يكون دقيق وجذاب لأن دوره يخلي العميل مهتم يشتري المنتج <bdi dir=\"ltr\">(Book 7.1.1)</bdi>.",
+       "ow": [
+        "الـ installation instructions بتساعد واحد معاه المنتج أصلاً إنه يسطبه ويشغله.",
+        null,
+        "الـ warranty card بيتكلم عن شروط الاستخدام وتسجيل الـ software.",
+        "الـ training material زي الـ tutorials والـ CBT بيعلّم خطوات الاستخدام بعد الشراء."
+       ]
+      },
+      {
+       "why": "المستخدم بيسجل الـ software، وفي منتجات كتير ده بيحصل وقت الـ installation <bdi dir=\"ltr\">(Book 7.1.1, Warranty/Registration)</bdi>.",
+       "ow": [
+        null,
+        "الـ threat modeling بيعمله فريق المشروع أثناء الـ development life cycle، مش المستخدم وقت التسطيب.",
+        "الـ documentation testing بيعمله الـ testers قبل ما المنتج ينزل السوق.",
+        "الـ computer forensics بيحقق في جريمة إلكترونية بعد ما تحصل."
+       ]
+      },
+      {
+       "why": "الـ error messages بتظهر مع الأحداث الغريبة أو الاستثنائية، زي printer مش متوصلة <bdi dir=\"ltr\">(Book 7.1.1)</bdi>.",
+       "ow": [
+        "الـ wizards بتمشي مع المستخدم خطوة بخطوة في مهمة عادية زي الـ installation.",
+        "الـ templates أمثلة جاهزة التنسيق بنبني عليها حاجات تانية.",
+        "الـ labels والـ stickers أيقونات أو logos أو معلومات ضمان مطبوعة على المنتج أو غلافه.",
+        null
+       ]
+      },
+      {
+       "why": "الـ hackers بيستغلوا الكود الضعيف عشان يهاجموا الـ software ويوقعوه، فأي vulnerability كده بتتحسب bug <bdi dir=\"ltr\">(Book 7.2)</bdi>.",
+       "ow": [
+        "الـ testers بيدوروا على الكود الضعيف عشان يبلغوا بيه الـ development team.",
+        "الـ technical writers بيكتبوا الـ documentation وبيشاركوا في الـ threat modeling.",
+        null,
+        "الـ sales agents بيستخدموا الـ marketing material عشان يعرّفوا العميل بالمنتج."
+       ]
+      },
+      {
+       "why": "الـ template المشترك بيسجل وصف الـ threat والـ target والـ risk والـ attack techniques والـ countermeasures <bdi dir=\"ltr\">(Book 7.2.1, Document the Threats)</bdi>.",
+       "ow": [
+        "الـ buffer مساحة في الـ memory بتشترك فيها الـ processors والأجهزة، وممكن يحصل لها overrun.",
+        null,
+        "الـ architecture diagram بيوضح الـ subsystems والحدود والـ data flow، وبيتعمل في مرحلة قبلها.",
+        "الـ license يعني الـ EULA بيحدد شروط استخدام الـ software، مش الـ threats."
+       ]
+      },
+      {
+       "why": "الـ safe string functions بتاخد كمان حجم الـ destination buffer وبتقفل كل string بـ null character <bdi dir=\"ltr\">(Book 7.2.3)</bdi>.",
+       "ow": [
+        "الـ error messages بتبلغ المستخدم بس إن فيه حاجة غريبة حصلت.",
+        "الـ functions العادية زي strcpy و strcat مش بتراجع حجم الـ destination، وده سبب الـ overrun.",
+        "الـ high level macros بتشتغل مع الـ online help عشان تساعد المستخدم في مهمة معينة.",
+        null
+       ]
+      }
      ]
     },
     {
-     "why": "رسمة المحاضرة 3: الـ Integration testing بيتقسم لـ Bottom Up Testing وTop Down Testing وUmbrella Approach Testing <bdi dir=\"ltr\">(L3)</bdi>.",
-     "ow": [
-      "أخو الـ umbrella approach، مش اللي فوقه <bdi dir=\"ltr\">(L3)</bdi>.",
-      "الـ static testing مش بيشغّل الكود؛ والـ integration testing بيشغّل الـ modules مع بعض <bdi dir=\"ltr\">(L2, L3)</bdi>.",
-      null,
-      "أخو الـ umbrella approach، مش اللي فوقه <bdi dir=\"ltr\">(L3)</bdi>."
+     "items": [
+      {
+       "why": "الـ feedback بيكتبه المستخدم عن المنتج، ومش من الـ 11 عنصر اللي بييجوا مع الـ software <bdi dir=\"ltr\">(Book 7.1.1)</bdi>.",
+       "ow": [
+        "الـ labels والـ stickers رقم 5 في قايمة عناصر الـ documentation في الكتاب.",
+        "الـ tutorials والـ wizards موجودين في القايمة مع الـ computer based training.",
+        "الـ EULA هو الوثيقة القانونية اللي في قايمة عناصر الـ documentation.",
+        null
+       ]
+      },
+      {
+       "why": "الكتاب بيعرّف الـ EULA إنه legal license document والعميل لازم يوافق على شروطه ويلتزم بيها <bdi dir=\"ltr\">(Book 7.1.1)</bdi>.",
+       "ow": [
+        "الـ warranty ضمان مكتوب عن المنتج، والكتاب ماسماهوش الوثيقة القانونية.",
+        null,
+        "الـ registration form بيسجل بيانات المستخدم بس عشان يتسجل الـ software.",
+        "الـ error messages بتبلغ عن أحداث غريبة والـ software شغال."
+       ]
+      },
+      {
+       "why": "الـ online help بيتستخدم مع الـ manual ومعموله index، فالمستخدم بيوصل بسرعة للحتة اللي محتاجها <bdi dir=\"ltr\">(Book 7.1.1)</bdi>.",
+       "ow": [
+        "الـ tutorials بتعلّم خطوات شغلانة معينة، فهي تدريب مش manual مختصر.",
+        "الـ wizard برنامج بيمشي مع المستخدم في مهمة زي تسطيب suite.",
+        null,
+        "الـ installation guide بيغطي خطوات الـ installation والـ setup بس لما تكون طويلة."
+       ]
+      },
+      {
+       "why": "الـ information والـ services هما أهم جانبين في الـ software security، والـ information هي اللي موجودة هنا <bdi dir=\"ltr\">(Book 7.2)</bdi>.",
+       "ow": [
+        "الـ cost سبب إننا نلاقي الـ threats بدري، مش الحاجة اللي الـ security بيحميها.",
+        "الـ time بنوفره لما نحل الـ threats بدري، لكنه مش جانب من جوانب الـ security.",
+        null,
+        "الـ quality هي الهدف الأوسع، والـ security واحد من العناصر اللي بتحددها."
+       ]
+      },
+      {
+       "why": "اكتشاف الـ threats هو المرحلة 4، وتوثيقها هو المرحلة 5 <bdi dir=\"ltr\">(Book 7.2.1, Figure 7.6)</bdi>.",
+       "ow": [
+        "الـ <bdi dir=\"ltr\">Identify assets</bdi> هي المرحلة 1، أول خطوة خالص.",
+        "الـ <bdi dir=\"ltr\">Decompose the application</bdi> هي المرحلة 3، الخطوة اللي قبل اكتشاف الـ threats على طول.",
+        "الـ <bdi dir=\"ltr\">Rate the threats</bdi> هي المرحلة 6 والأخيرة، والـ threats بتتوثق قبل ما تتقيّم.",
+        null
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 4: في كود الـ OO «لازم نختبر التفاعل بين الـ methods»، والـ MM والـ function pair هما الطريقتين لده. الـ function pair بيختبر «كل التسلسلات الممكنة لتنفيذ methods بطول اتنين»، وعادة بيعتمد على state machine diagram <bdi dir=\"ltr\">(L4)</bdi>.",
-     "ow": [
-      "السلايد بتقول إن الـ FP بيعتمد على state machine diagram: الرسمة هي مصدر الـ pairs، مش الحاجة اللي بتتختبر <bdi dir=\"ltr\">(L4)</bdi>.",
-      "ملوش علاقة بالـ function pair في المحاضرة؛ الـ data flow نوع من الـ data coverage <bdi dir=\"ltr\">(L3)</bdi>.",
-      "مستحيل، لأن الـ data flow diagram غلط.",
-      null
+     "items": [
+      {
+       "ans": "<b>أيوه</b>، بشرط إنه يكون <b>complete و accurate و clear</b>. الـ documentation هو المعلومات المكتوبة والمصورة اللي بتوصف المنتج، والمستخدم غالبًا بيشوفها قبل المنتج نفسه.<br>• <b>قبل الشراء</b>: الـ packaging والـ marketing material بيوروا الـ features والسعر والـ system requirements.<br>• <b>وقت الـ installation</b>: الـ setup instructions والـ EULA والـ registration بيشرحوا التسطيب وشروط الاستخدام.<br>• <b>وقت الاستخدام</b>: الـ user manual والـ online help والـ tutorials والـ samples والـ error messages بيشرحوا كل feature وحل المشاكل.<br><b>مثال:</b> الـ manual بتاع الموبايل فيه رقم الموديل والـ features والزراير ونصايح الأمان، فالمستخدم بيفهم الموبايل بسهولة.<br>لو الـ documentation غلط أو ناقص، الشباك ده هيوري صورة غلط، عشان كده لازم يتعمله testing مقابل المنتج.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 7.1)</bdi> و <bdi dir=\"ltr\">(Book 7.1.1)</bdi>: نقول أيوه، والشرط إنه كامل وصح، والعناصر، ومثال."
+      },
+      {
+       "ans": "الـ documentation <b>جزء من المنتج</b>، فيستاهل نفس مستوى الـ testing بتاع الكود. الـ testing بيفضل ناقص من غيره، لأنه بيتأكد إن المكتوب موجود في المنتج، وإن اللي المستخدم محتاجه مكتوب.<br>• <b>بيحسن الـ usability</b>: الخطوات الواضحة الصح بتخلي المستخدم يشتغل من غير صعوبة.<br>• <b>بيحسن الـ reliability</b>: المستخدم بيحكم على الـ software من المكتوب، فأي غلط فيه معناه reliability ضعيفة.<br>• <b>بيقلل الـ support cost</b>: الغلطة اللي العميل بيلاقيها بتكلف من 10 لـ 100 مرة أكتر من اللي تتلاقى قبل الـ release.<br>• <b>بيحمي الشركة</b>: الـ documents الغلط بتضر المبيعات والسمعة وممكن تعمل مشاكل قانونية.<br><b>مثال:</b> الـ software بيشتغل على 256 MB RAM، والـ installation manual كاتب 512 MB. الكود سليم، بس دي غلطة حقيقية مش هيلاقيها غير الـ documentation testing.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 7.1.2)</bdi>: الدرجات على الـ usability والـ reliability والـ support cost ومعاهم مثال الـ RAM."
+      },
+      {
+       "ans": "<b>أيوه.</b> فيه عناصر من الـ software نفسه بتعتبر جزء من الـ documentation لأنها بتدي المستخدم معلومات عنه. أمثلة:<br>• <b>الـ error messages</b>: رسالة <bdi dir=\"ltr\">Printer Error</bdi> بتقول للمستخدم إيه المشكلة، فيراجع الكابل أو الكهربا.<br>• <b>الـ online help والـ built-in help</b>: قايمة الـ Help في Microsoft Word بترد على أسئلة المستخدم.<br>• <b>الـ wizards والـ tutorials</b>: الـ setup wizard بتاع Microsoft Office بيشرح كل خطوة في الـ installation.<br>• <b>الـ samples والـ examples والـ templates</b>: زي الـ slide templates الجاهزة في PowerPoint.<br>• <b>الـ EULA</b>: الـ license اللي بيظهر وانت بتسطب Chrome.<br>• <b>تعليمات الـ installation</b> اللي بتظهر على الشاشة وقت تسطيب Windows.<br>ولأن دي software شغال مش نص بس، الـ tester بيراجع <b>الكلام</b> و<b>السلوك</b>: مثلًا إن لينك الـ help بيفتح الصفحة الصح.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 7.1.1)</bdi>: نقول أيوه ونذكر أربع عناصر على الأقل ومع كل واحد مثال."
+      },
+      {
+       "ans": "المقصود بالـ <b>external element</b> أي حاجة بره الـ software بتحاول تعطل شغله أو توصل لبياناته: أساسًا الـ <b>hackers</b> والـ <b>viruses</b> اللي بيستخدموها (زي الـ resident viruses: Randex و CMJ اللي بتهاجم الـ RAM)، والـ input المش موثوق اللي بيبعتوه.<br>عشان نختبر ده بنستخدم <b>risk based approach بعقلية الـ attacker</b>:<br>• نحدد الـ risks اللي الـ software معرض ليها وقت الهجوم، ونبدأ بـ risk analysis من مرحلة الـ design.<br>• نعمل <b>abuse/misuse cases</b> و test cases من الـ risks دي، على الكود اللي ممكن الهجوم ينجح فيه.<br>• نتأكد إن الـ <b>security mechanisms</b> زي الـ login والـ encryption متنفذة صح.<br>• نستخدم static analysis tools ونعمل <b>penetration testing</b> في الـ environment النهائية.<br>• نبلغ عن كل vulnerability كـ <b>bug</b> للـ development team ونختبر تاني بعد التصليح.<br><b>مثال:</b> في نظام الـ smart card بتاع بنك، نجرب نوصل لبيانات صاحب الكارت من غير هوية سليمة.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 7.2)</bdi>: الـ hackers والـ viruses، وبعدها خطوات الـ risk based testing بعقلية الـ attacker."
+      },
+      {
+       "ans": "الـ <b>buffer overrun</b> بيحصل لما الداتا اللي بتتخزن في الـ buffer تكون أكبر منه، فالزيادة بتتكتب فوق الـ memory اللي جنبه.<br><b>المشاكل:</b><br>• البرنامج بيتصرف غلط أو الـ system بيعمل <b>crash</b>.<br>• داتا تانية في الـ buffer أو الـ stack أو الـ memory القريبة <b>بتتخرب</b>.<br>• الـ hacker ممكن يبعت داتا مش موثوقة ويكتب فوق الـ buffer <b>كود بتاعه</b> ويتحكم في الـ system.<br>• لغة C و C++ مفيهاش مراجعة جاهزة لحدود الـ array، فـ functions زي strcpy و strcat بتعمل overflow بسهولة.<br><b>الحل:</b><br>• نستخدم الـ <b>safe string functions</b>، زي RtlStringCchCopy بدل strcpy. بتاخد حجم الـ destination، وبتقفل الـ string بـ null character، وبترجع NTSTATUS.<br>• نراجع طول أي input قبل ما ننسخه.<br>• في الـ <b>white box testing</b> ندور على الـ unsafe string functions ونعمل test cases بـ input أطول من الـ buffer.<br><b>مثال:</b> نسخ string من 20 حرف في array حجمها 10.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 7.2.2)</bdi> و <bdi dir=\"ltr\">(Book 7.2.3)</bdi>: تعريف الـ overrun ومشاكل الـ crash والهجوم، وبعدها الـ safe string functions."
+      },
+      {
+       "ans": "الـ <b>threat modeling</b> هو تقييم وتوثيق نقط ضعف الـ system قدام الـ security risks. بنكرره طول الـ life cycle لأن الـ requirements والـ design بيتغيروا، وتصليح threat في منتج خلصان بيكلف وقت وفلوس أكتر بكتير.<br><b>في كل مرحلة</b> الفريق (الـ project manager والـ developer والـ tester والـ technical writer) بيعمل نفس <b>الست خطوات</b> على الموجود لحد دلوقتي:<br>• نحدد الـ assets.<br>• نعمل architecture overview.<br>• نعمل decompose للـ application.<br>• نكتشف الـ threats.<br>• نوثق الـ threats.<br>• نقيّم الـ threats: <bdi dir=\"ltr\">Risk = Probability * Damage Potential</bdi>.<br><b>مثلًا</b> في الـ <b>requirements</b> بنكتب الـ assets زي بيانات العملاء، وفي الـ <b>design</b> بنرسم الـ architecture وندور فيها على threats، وفي الـ <b>coding</b> بنراجع نقط ضعف زي الـ buffer overrun، وفي الـ <b>testing</b> بنحول الـ threats لـ test cases. وبعد <b>كل تغيير</b> بنحدّث الـ model ونصلح أعلى risk الأول.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 7.2.1)</bdi>: السبب هو تغير الـ requirements والتكلفة، وبعده الست خطوات في كل مرحلة. التقسيم على المراحل تطبيق على كلام الكتاب مش قايمة منه."
+      },
+      {
+       "ans": "الـ documentation الكويس بيخلي الشركة تصرف وقتها في <b>بناء المنتج</b> بدل ما تشرحه وتصلحه.<br>• <b>بيحسن الـ usability</b>: المستخدم بيتعلم من الـ manual ويشتغل من غير مساعدة من بره.<br>• <b>بيحسن الـ reliability</b>: الـ software بيعمل المكتوب، فالعميل بيثق فيه.<br>• <b>بيقلل الـ support cost</b>: عملاء متلخبطين أقل يعني مكالمات أقل. والغلطة اللي العميل يلاقيها بتكلف <b>من 10 لـ 100 مرة</b> أكتر من اللي تتلاقى قبل الـ release.<br>• <b>بيسوّق المنتج</b>: الـ packaging والـ marketing material الدقيق بيزود المبيعات ويحمي السمعة.<br>• <b>بيبعدنا عن المشاكل القانونية</b> اللي بتيجي من documents غلط أو مش واضحة.<br><b>مثال:</b> لو الـ installation guide واضح، العملاء هيسطبوا لوحدهم. ولو مش واضح، نفس السؤال هيوصل للـ support مئات المرات، والموظفين هيتعطلوا عن الـ development.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 7.1.2)</bdi>: التلات فوايد usability و reliability و support cost، ونربطهم بتوفير الوقت والفلوس."
+      },
+      {
+       "ans": "<b>أيوه.</b> الـ security testing بيشوف الـ software محمي قد إيه من العناصر الخارجية زي الـ hackers والـ viruses، وبيلاقي الـ vulnerabilities <b>قبل الـ release</b>.<br>• <b>بيحمي الـ information والـ services</b>، وهما أهم جانبين في الـ software security.<br>• <b>بيمنع خسارة الفلوس والداتا</b> عند المستخدمين.<br>• <b>بيكشف الـ design والكود الضعيف</b> اللي الـ hackers بيستغلوه، وكل vulnerability كده هي bug.<br>• <b>بيوفر وقت وتكلفة</b>، لأن الـ threat اللي يتلاقى في الـ design أرخص من اللي يتلاقى في منتج خلصان.<br>• <b>بيحمي السمعة</b> وبيدي ثقة في المنتج.<br><b>مثال:</b> في 2008 الـ hackers جابوا أرقام الـ PIN من السيرفر الرئيسي لشركة ATM في نيويورك وسرقوا <b>180 ألف دولار</b>. والـ online banking والـ smart cards محتاجين الـ testing ده لنفس السبب.<br>خد بالك: الـ security testing غير الـ safety testing.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 7.2)</bdi>: نقول أيوه، والخساير اللي بيمنعها، والكود الضعيف كـ bug، ومثال الـ ATM."
+      },
+      {
+       "ans": "قيمة الـ risk بتيجي من معادلة واحدة:<br>المعادلة: <b><bdi dir=\"ltr\">Risk = Probability * Damage Potential</bdi></b><br>• <b>الـ Probability</b>: احتمال حصول الـ threat، من 1 (نادر جدًا) لـ 10 (شائع وأكيد).<br>• <b>الـ Damage Potential</b>: الضرر اللي بيعمله، من 1 (بسيط) لـ 10 (كارثة على الـ system).<br>يعني الـ risk بيبقى بين 1 و 100، وبعدها الـ threat بياخد تقييم <b>high أو medium أو low</b>.<br><b>مثال</b> (موقع بيع):<br>• الـ Threat A، سرقة الـ customer database: الحساب <bdi dir=\"ltr\">7 * 9 = 63</bdi>.<br>• الـ Threat B، صفحة بطيئة بعد طلبات كتير: الحساب <bdi dir=\"ltr\">7 * 3 = 21</bdi>.<br>• الـ Threat C، غلطة نادرة في تقرير داخلي: الحساب <bdi dir=\"ltr\">2 * 2 = 4</bdi>.<br>الترتيب: A هو high وبعده B وهو medium وبعده C وهو low، فالـ development team بيصلح <b>A الأول</b>.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 7.2.1, Rate the Threats)</bdi>: المعادلة والمقياسين من 1 لـ 10 ومثال محلول والتقييم. الكتاب ماحددش أرقام فاصلة بين high و medium و low."
+      },
+      {
+       "ans": "الـ security testing ليه <b>طريقتين</b>، وهنمشي على الاتنين:<br>• <b>الأولى: testing للـ security mechanisms</b>: نتأكد إن حاجات زي الـ login والصلاحيات والـ encryption اتنفذت صح في الـ design والـ coding.<br>• <b>التانية: risk based security testing</b>: نفكر زي الـ <b>attacker</b>، نحدد الـ risks المحتملة ونعمل لها test cases.<br><b>الشغل اللي هنعمله:</b><br>• نعمل security abuse/misuse cases.<br>• نكتب الـ normative security requirements.<br>• نعمل architectural risk analysis.<br>• نبني risk-based security test plans.<br>• نستخدم static analysis tools.<br>• ننفذ الـ security tests وبعدها penetration testing في الـ environment النهائية.<br>• ننضف بعد أي security breach.<br><b>مثال:</b> في صفحة login، الطريقة الأولى بتتأكد إن الـ password الغلط بيترفض. والتانية بتحاول تدخل من غير password خالص، مثلًا بـ input طويل زيادة يعمل buffer overrun.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 7.2)</bdi>: الطريقتين عليهم أغلب الدرجات، وبعدهم قايمة المهام التمانية."
+      },
+      {
+       "ans": "الـ <b>threat modeling</b> بيقيّم ويوثق نقط ضعف الـ system قدام الـ security risks. المبدأ بتاعه: مش هتقدر تأمن system غير لما تعرف الـ threats اللي ممكن تواجهه. وفيه <b>ست مراحل</b>:<br>• <b>المرحلة 1، Identify assets</b>: نحدد اللي لازم نحميه زي بيانات العملاء والـ orders.<br>• <b>المرحلة 2، Create an architecture overview</b>: نوصف الـ system بـ diagrams ونكتب الـ technologies بتاعته.<br>• <b>المرحلة 3، Decompose the application</b>: ندرس الـ platform وتصميم الـ network والـ host ونعمل security profile.<br>• <b>المرحلة 4، Identify the threats</b>: نفكر زي الـ hacker ونلاقي الـ network و host و application threats.<br>• <b>المرحلة 5، Document the threats</b>: نسجل في template الوصف والـ target والـ risk والـ attack techniques والـ countermeasures. خانة الـ risk بتفضل فاضية هنا.<br>• <b>المرحلة 6، Rate the threats</b>: نحسب <bdi dir=\"ltr\">Risk = Probability * Damage Potential</bdi> وبعدها high أو medium أو low.<br>النتيجة قايمة threats متقيّمة، فالـ development team بيصلح الأخطر الأول.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 7.2.1, Figure 7.6)</bdi>: الست مراحل بالترتيب وسطر لكل واحدة. قايمة الكتاب مكررة الـ Attack Techniques، وكلام الشكل بيقول إن الصف الخامس هو الـ countermeasures."
+      },
+      {
+       "ans": "<b>المشكلة:</b> موقع National كان فيه <b>أكتر من ست مشاكل security خطيرة</b>، والشركة اللي عملته Front End أنكرت في الأول ورفضت تصلح ببلاش. التصليح كان محتاج وقت وتكلفة كبيرة، والخلاف وصل المحكمة.<br><b>الأسباب:</b><br>• <b>الـ design الضعيف</b> من Front End في المراحل الأولى من تطوير الصفحات. وده السبب الأصلي.<br>• <b>الـ security testing كان شكلي</b>: الشركة اللي Front End جابتها شغلت كام scanning tool للمشاكل البسيطة ومادورتش على vulnerabilities حقيقية.<br>• <b>مفيش مراجعة من National</b>: شغلت الموقع 18 شهر قبل ما تراجع الـ test report أو الكود.<br><b>النتيجة:</b> الشركتين خسروا مبالغ كبيرة في المحاماة، والإنتاجية اتعطلت والسمعة اتضرت.<br><b>الدرس:</b> نعمل threat modeling و risk based testing من مرحلة الـ design، مش scan بأداة في الآخر وخلاص.",
+       "why": "موجودة في الـ case study بتاعة الوحدة 7 بعد <bdi dir=\"ltr\">(Book 7.2.4)</bdi>: نذكر المشكلة، وبعدها الـ design الضعيف والـ security testing الشكلي كأسباب."
+      },
+      {
+       "ans": "<b>أيوه، Front End هي المسؤولة الأساسية.</b><br>• <b>هي اللي عملت الـ design الضعيف</b>: المشاكل جت من الـ design اللي اختارته في أول مراحل التطوير.<br>• <b>ماعملتش testing كويس</b>: اعتمدت على شركة شغلت scanning tools بس، وماراجعتش جودة الشغل ده.<br>• <b>ادت طمأنة غلط</b>: قالت لـ National إن مفيش مشاكل security.<br>• <b>ماتعاونتش</b>: رفضت تصلح ببلاش، ورفضت تدي الـ source code بحجة الـ copyright، واعترفت بالعيوب جزئيًا بس.<br><b>شركة National عليها جزء صغير</b>: استلمت الموقع من غير security review من عندها، وماطلبتش الـ test report غير لما المشاكل ظهرت.<br>برضه تسليم software آمن واجب الـ developer، والـ vulnerability بتتحسب bug. فكان لازم Front End تصلحها، وهي كمان أكتر طرف خسر فلوس وسمعة.",
+       "why": "موجودة في الـ case study بتاعة الوحدة 7 بعد <bdi dir=\"ltr\">(Book 7.2.4)</bdi>: أي رأي واضح ينفع بس لازم يتبرر من الحالة: الـ design الضعيف والـ testing الضعيف وعدم التعاون."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "الجملة غلط: الـ <b>Internet</b> هو اللي بيخلي المستخدمين في العالم كله يدوروا في أي Web site من أي كمبيوتر <bdi dir=\"ltr\">(Book 8.1)</bdi>.",
+       "ow": [
+        "الـ intranet شبكة خاصة بمؤسسة واحدة، فمش هتدي بحث على مستوى العالم.",
+        null
+       ]
+      },
+      {
+       "why": "الجملة غلط: الـ header اللي فوق في الـ home page بيمثل <b>الـ source name</b> بتاع الموقع، مش نوعه <bdi dir=\"ltr\">(Book 8.1, Home Page)</bdi>.",
+       "ow": [
+        "كلمة type هي اللي بتوقع الجملة: الـ header بيقول الموقع ده بتاع مين، بنص بس أو بتصميم وصور.",
+        null
+       ]
+      },
+      {
+       "why": "الـ white box testing محتاج الـ tester يعرف الشغل الداخلي والكود بتاع الـ system <bdi dir=\"ltr\">(Book 8.3)</bdi>.",
+       "ow": [
+        null,
+        "لو غلط يبقى بنوصف الـ black box testing، اللي مش محتاج معرفة بالـ logic أو الـ design أو الكود."
+       ]
+      },
+      {
+       "why": "الـ dynamic content هو graphics و text بيتغيروا حسب شروط زي وقت اليوم أو تفضيلات المستخدم <bdi dir=\"ltr\">(Book 8.3)</bdi>.",
+       "ow": [
+        null,
+        "لو غلط يبقى المحتوى ثابت لكل الناس، وده اسمه static content."
+       ]
+      },
+      {
+       "why": "الجملة غلط: الـ browsers والـ operating systems الأساسية بتتحدد حسب <b>الـ user group</b> بتاع الموقع <bdi dir=\"ltr\">(Book 8.4)</bdi>.",
+       "ow": [
+        "الـ tools مش هي اللي بتحدد: الأول نعرف مجموعة العملاء الأساسية، وبعدها نختار اللي هما بيستخدموه.",
+        null
+       ]
+      },
+      {
+       "why": "الـ site map أو الـ navigational map بيخلي المستخدم يروح على طول للي عايزه من غير تعليمات طويلة <bdi dir=\"ltr\">(Book 8.1, Site Map or Navigational Mapping)</bdi>.",
+       "ow": [
+        null,
+        "الوصول للصفحة المطلوبة على طول هو أصلًا هدف الـ map."
+       ]
+      }
      ]
     },
     {
-     "why": "الـ corrective maintenance بيصلّح الأخطاء (bugs وerrors) اللي اتلقت بعد تسليم الـ software، وغالبًا المستخدمين هما اللي بيبلّغوا عنها <bdi dir=\"ltr\">(ISO/IEC 14764)</bdi>.",
-     "ow": [
-      null,
-      "الـ perfective بيحسّن الأداء أو يضيف features؛ مفيش حاجة بايظة.",
-      "الـ preventive بيصلّح latent faults قبل ما تبقى أخطاء؛ هنا الـ bugs ظهرت خلاص.",
-      "الـ adaptive بيظبط الـ software على بيئة اتغيرت (OS أو hardware جديد)."
+     "items": [
+      {
+       "why": "ده اسمه server side programming، والـ tester محتاج access على الـ Web server عشان يشوف الكود <bdi dir=\"ltr\">(Book 8.3, Dynamic Content)</bdi>.",
+       "ow": [
+        "الكود اللي في الـ browser اسمه client-side programming، زي JavaScript جوه الـ HTML.",
+        "الـ site map بيعرض صفحات ولينكات الموقع بس.",
+        null,
+        "الـ cookie file بيشيل نص صغير زي بيانات الـ login، مش بيشيل برامج."
+       ]
+      },
+      {
+       "why": "تغيير حجم شباك الـ browser بيوري إذا كان الـ text لسه بيلف صح حوالين الـ graphics <bdi dir=\"ltr\">(Book 8.2.3)</bdi>.",
+       "ow": [
+        null,
+        "الـ wrapping بيحصل في المكان اللي الصفحة بتتعرض فيه، مش على الـ server.",
+        "الـ database بتدي المحتوى بس، ومش بتعرض شكل الصفحة.",
+        "الـ firewall بيحمي الشبكة من المتسللين ومش بيعرض صفحات."
+       ]
+      },
+      {
+       "why": "الـ load على الـ server بيتحدد بعدد الـ hits في وحدة الزمن <bdi dir=\"ltr\">(Book 8.1, Concurrent Users)</bdi>.",
+       "ow": [
+        "الـ graphics الكتير بتزود وقت تحميل الصفحة، لكنها مش مقياس الـ load على الـ server.",
+        "اللينكات اللي في الـ site map بنراجع وجودها وصحتها، مش الـ load.",
+        "الـ browser versions بتهمنا في الـ compatibility testing.",
+        null
+       ]
+      },
+      {
+       "why": "الـ gray box testing ينفع في الـ design المعقد وتحت ظروف الـ inter-operability <bdi dir=\"ltr\">(Book 8.3)</bdi>.",
+       "ow": [
+        "الـ black box testing بيختبر الموقع من بره من غير معرفة بالـ design.",
+        null,
+        "الـ white box testing بيشتغل على الكود الداخلي، والكتاب ادى حالة الـ inter-operability للـ gray box.",
+        "الـ text testing بيراجع مستوى الجمهور والمصطلحات والدقة والـ spelling."
+       ]
+      },
+      {
+       "why": "لما الـ cookies تخزن statistical data، لازم نتأكد إن الـ totals بتتعد صح وإن الـ cookies معمول لها encryption <bdi dir=\"ltr\">(Book 8.1, Cookies)</bdi>.",
+       "ow": [
+        "الـ applet برنامج صغير بيتحط جوه application تاني.",
+        "الـ hyperlinks بتودي المستخدم لصفحة تانية ومش بتخزن حاجة.",
+        "الـ firewall بيتحكم في الدخول للشبكة ومش بيخزن إحصائيات الموقع.",
+        null
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 4: الـ MM testing «أبسط criterion ومش بيغطي (does not subsume) الـ statement coverage»: إنك تنادي كل method مرة مش معناه إن كل الـ statements جواها اتنفذت <bdi dir=\"ltr\">(L4)</bdi>.",
-     "ow": [
-      "المحاضرة 4 مش بتقارن الـ data coverage (فكرة white-box من المحاضرة 3) بالـ MM.",
-      "الـ states تبع الـ function pair testing؛ السلايد مش بتقارن الـ state coverage بالـ MM <bdi dir=\"ltr\">(L4)</bdi>.",
-      null,
-      "السلايد بتذكر الـ statement coverage بس <bdi dir=\"ltr\">(L4)</bdi>."
+     "items": [
+      {
+       "why": "الـ CGI scripts مش في قايمة الكتاب للي بيشتغل جوه الـ Web pages <bdi dir=\"ltr\">(Book 8.1)</bdi>، وهي بتشتغل على الـ Web server (دي معلومة عامة مش من الوحدة).",
+       "ow": [
+        "الـ applets بتشتغل جوه الـ Web pages فعلًا: برنامج صغير بيتحط جوه application تاني.",
+        "الـ Java scripts بتشتغل جوه الـ Web pages وبتخليها interactive.",
+        "الـ plug-ins بتشتغل جوه الـ Web pages كـ helper applications.",
+        null
+       ]
+      },
+      {
+       "why": "الكتاب كاتب إن JavaScript والـ database interfaces والـ logging applications والـ dynamic page generators كلهم بيشتغلوا على الـ server side <bdi dir=\"ltr\">(Book 8.1)</bdi>.",
+       "ow": [
+        "الـ database interfaces بتشتغل على الـ server side فعلًا، بس مش لوحدها.",
+        "الـ JavaScript الكتاب حاطه في الـ server side كمان، بس مش لوحده.",
+        "الـ dynamic page generators في قايمة الـ server side برضه، جنب التلاتة التانيين.",
+        "الـ logging applications بتشتغل على الـ server side، بس التلاتة التانيين كمان.",
+        null
+       ]
+      },
+      {
+       "why": "موجودة في قايمة الـ software compatibility، مع الـ operating system versions والـ network software والـ concurrent applications والـ online services والـ firewalls <bdi dir=\"ltr\">(Book 8.4)</bdi>.",
+       "ow": [
+        null,
+        "الـ connection types تبع قايمة الـ hardware، باسم <bdi dir=\"ltr\">Methodology in Connection</bdi>.",
+        "الـ RAM في قايمة الـ hardware configurations، مع الـ CPU types والـ graphics cards."
+       ]
+      },
+      {
+       "why": "الـ Internet resources مش في قايمة أشكال الـ content في الكتاب، اللي هي text و graphics و sounds و movie clips و fields و advertisements <bdi dir=\"ltr\">(Book 8.1, Content)</bdi>.",
+       "ow": [
+        null,
+        "الـ graphics هي البند التاني في قايمة أشكال الـ content.",
+        "الـ sounds هي البند التالت في قايمة أشكال الـ content.",
+        "الـ movie clips اللي ينفع تتحمل هي البند الرابع في القايمة."
+       ]
+      },
+      {
+       "why": "الـ configuration and compatibility testing بيختبر الموقع على تركيبات مختلفة من الـ software والـ hardware <bdi dir=\"ltr\">(Book 8.4)</bdi>.",
+       "ow": [
+        "الـ white box testing بيختبر الكود الداخلي زي الـ dynamic content والـ database-driven pages.",
+        "الـ black box testing بيختبر الـ text والـ hyperlinks والـ graphics والـ forms من غير معرفة بالـ design.",
+        "الـ gray box testing بيعزل الـ defects اللي سببها design أو implementation وحش.",
+        null
+       ]
+      }
      ]
     },
     {
-     "why": "جدول مصطلحات الاختبار في المحاضرة 2: «Test Plan: مستند فيه أهداف الاختبار ونطاقه» (مثال: بيوصف نطاق اختبار الـ login). و«Test plane» هي طريقة كتابة الكويز لـ test plan.",
-     "ow": [
-      null,
-      "الـ random test طريقة لاختيار المدخلات، مش مستند.",
-      "الـ dynamic testing نوع اختبار (تشغيل البرنامج)، مش مستند <bdi dir=\"ltr\">(L2)</bdi>.",
-      "الـ test case اختبار واحد: input وconditions وexpected output؛ والـ test plan هو اللي بيحدد الأهداف والنطاق لكلهم."
+     "items": [
+      {
+       "ans": "<b>مقاييس مربوطة بأهداف الموقع:</b><br>• <b>عدد الـ visits</b> للموقع.<br>• <b>عدد الـ clicks</b> اللي محتاجينها في الـ basic navigation، وكل ما قل كان أحسن.<br>• <b>متوسط الوقت</b> اللي العميل المحتمل بيقضيه في الموقع.<br>• <b>نجاح الزيارة</b>: العميل بيلاقي المعلومة المطلوبة ويعمل order بسهولة ولا لأ.<br><b>مقاييس الـ performance التقني:</b><br>• <b>عدد الـ hits في وحدة الزمن</b>، وده بيحدد الـ load على الـ server.<br>• <b>الـ Web server response time</b> والـ <b>database query response time</b>.<br>• <b>سرعة تحميل الصفحة</b> على سرعات مختلفة، والـ home page لازم تكون الأسرع.<br>• <b>عدد الـ concurrent users</b> اللي الموقع يقدر يخدمهم.<br><b>الأدوات:</b> الـ Web load testing tools والـ Web robot downloading tools بتجمع الأرقام دي.<br><b>مثال:</b> لو الزائر محتاج تسع clicks عشان يعمل order وأغلب الناس بتمشي، يبقى الموقع مش محقق الفايدة المطلوبة.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 8.1)</bdi>: قايمة الأهداف (الزيارات والـ clicks ومتوسط الوقت) ونقط الـ Performance والـ Concurrent Users."
+      },
+      {
+       "ans": "الـ Web site عبارة عن <b>client/server application</b>، فالـ tester بيبص على أكتر من الصفحات نفسها. لازم نهتم بـ:<br>• <b>التفاعل بين الصفحات</b> المعمولة بـ scripting languages.<br>• <b>اتصالات الـ TCP/IP</b> اللي بتنقل الداتا بين الأجهزة.<br>• <b>الـ Internet connections</b> بسرعات مختلفة.<br>• <b>الـ firewalls</b> اللي ممكن تمنع جزء من الـ traffic.<br>• <b>التطبيقات اللي بتشتغل جوه الـ Web pages</b>: الـ applets والـ Java scripts والـ plug-ins.<br>• <b>التطبيقات اللي بتشتغل على الـ server side</b>: الـ JavaScript والـ database interfaces والـ logging applications والـ dynamic page generators.<br>ولازم كمان ناخد بالنا من <b>الفرق بين الـ versions</b> بتاعة الـ servers والـ browsers والـ platforms، وسرعات الاتصال، والـ technologies اللي بتتغير بسرعة، وتعدد الـ standards والـ protocols.<br><b>مثال:</b> صفحة order ممكن تشتغل على شبكة سريعة و browser جديد، وتقع مع عميل عنده نت بطيء أو browser قديم أو firewall شديد. كل الحالات دي لازم تتختبر.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 8.1)</bdi>: الست نقط المرقمة، ومعاهم الفروق بين الـ versions والسرعات والـ standards."
+      },
+      {
+       "ans": "الـ <b>site map</b> بيعرض كل صفحات الموقع، فالمستخدم الخبير بيروح لهدفه على طول والجديد بيعرف كل حاجة فين. الـ tester بيقارن الـ map بالموقع الحقيقي ويراجع:<br>• <b>مناسب</b>: الـ site map واضح ومناسب؟<br>• <b>لينكات حقيقية</b>: كل لينك على الـ map موجود فعلًا؟<br>• <b>كامل</b>: فيه لينكات في الموقع ناقصة من الـ map؟<br>• <b>الـ navigation bar موجود</b> في كل صفحة؟<br>• <b>الـ navigation bar ثابت الشكل</b> في الموقع كله؟<br>• <b>اللينكات شغالة</b> في كل صفحة ومترتبة بشكل سهل الفهم؟<br><b>الطريقة:</b> ندوس على كل لينك في الـ map ونتأكد إنه بيفتح الصفحة الصح ومفيش broken link. وبعدها نمسك صفحات الموقع واحدة واحدة ونلاقيها على الـ map.<br><b>مثال:</b> في الـ site map بتاع Apple، اختيار موضوع تحت <bdi dir=\"ltr\">About Apple</bdi> لازم يفتح الصفحة دي بالظبط.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 8.1, Site Map or Navigational Mapping)</bdi>: الست أسئلة من (a) لـ (f)."
+      },
+      {
+       "ans": "الـ patterns والألوان الفاقعة والصور <b>بتشتت انتباه المستخدم</b> عن المحتوى وممكن تخلي الكلام صعب القراية. الحل:<br>• <b>نستخدم background قليل أو من غيره</b>، والخلفية السادة الواحدة أضمن حاجة.<br>• لو لازم background، <b>نبعد عن الألوان الفاقعة</b> والـ patterns القوية.<br>• نخلي الـ bold والخطوط الكبيرة والـ blinking text <b>في أقل حد</b>.<br>• نستخدم الصورة بس لو <b>بتضيف قيمة</b> للصفحة، لأن الصور الكبيرة كمان بتستهلك bandwidth.<br>• نظبط الـ <b>wrap-around</b> للصور، عشان الكلام اللي بيشاور عليها يفضل جنبها.<br><b>طريقة الـ testing:</b> نفتح كل صفحة على browsers و colour depths وأحجام شاشات مختلفة، ونتأكد إن كل الكلام بيتقري بسهولة.<br><b>مثال:</b> في أشكال الكتاب، الصفحة اللي من غير background (شكل 8.3) سهلة القراية، واللي فيها لون background (شكل 8.4) صعبة.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 8.1)</bdi> النقط من 4 لـ 8: الـ background القليل ومفيش ألوان فاقعة."
+      },
+      {
+       "ans": "الـ <b>cookies</b> نصوص صغيرة الـ browser بيخزنها على كمبيوتر المستخدم. ولأن المستخدم أو أي attacker على الجهاز يقدر يوصل للملف، هنعمل الآتي:<br>• <b>نعمل encryption للـ cookies</b>، عشان محدش يقراها أو يعدلها.<br>• <b>نراجع الـ totals</b>: نتأكد إن الـ statistical data بتتعد صح، من غير زيارة ناقصة أو محسوبة مرتين.<br>• <b>نتأكد إن الـ cookies شغالة</b>: بتتعمل وتتقري وتتحدث صح.<br>• <b>نعمل encryption لبيانات الـ login</b> كمان لو متخزنة.<br><b>طريقة الـ testing:</b> نزور الموقع عدد مرات معروف ونقارن العداد بيه. وبعدها نفتح ملف الـ cookie ونتأكد إنه مش مقروء، ونغيره بإيدينا ونتأكد إن الموقع بيرفضه.<br><b>مثال:</b> بعد 5 زيارات العداد لازم يقول 5. ولو مستخدم غيّر الـ cookie لـ 500، الموقع لازم مايقبلش القيمة.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 8.1, Cookies)</bdi>: نقطتين عليهم الدرجات، الـ encryption وإن الـ totals بتتعد صح. تجربة التعديل بالإيد تطبيق عليهم."
+      },
+      {
+       "ans": "الـ spell checker بيراجع <b>الـ text العادي</b> بس في الصفحة. وممكن يفوته الكلام اللي جوه:<br>• <b>الـ graphics</b>، زي logo أو banner فيه كلام.<br>• <b>الـ scrolling marquees</b>.<br>• <b>الـ drop down lists</b>.<br>• <b>الـ forms</b>، زي الـ labels والزراير.<br>وكمان هو بيعرف الكلمات مش المعنى، فمش هيقدر يحكم على:<br>• <b>دقة</b> المعلومات والـ e-mails وأرقام التليفون والعناوين.<br>• <b>المصطلحات</b>، وهل الكلام مناسب لمستوى الجمهور.<br>• الـ copyright وتاريخه و<b>عناوين</b> الصفحات.<br>• كلمة مكتوبة صح بس <b>مش هي المقصودة</b>، زي form بدل from.<br>عشان كده الـ tester لازم <b>يراجع الكلام بنفسه manually</b>.<br><b>مثال:</b> صورة banner مكتوب فيها <bdi dir=\"ltr\">Big Discuont</bdi> هتعدي من الـ spell checker، لأنها بالنسبة له صورة مش text.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 8.2.1)</bdi>: الكلمات المهمة graphics و scrolling marquees و drop down lists و forms، وبعدها المراجعة الـ manual."
+      },
+      {
+       "ans": "الـ <b>dynamic content</b> بيتغير حسب شروط زي وقت اليوم أو تفضيلات المستخدم أو تصرفاته. الـ developer يقدر يعمله بالطرق دي:<br>• <b>الـ client-side programming</b>: يكتب scripting language بسيطة زي <b>JavaScript</b> ويحطها جوه الـ HTML. بتشتغل في الـ browser.<br>• <b>الـ server side programming</b>: يحط البرنامج على <b>الـ server بتاع الموقع</b>. أغلب الـ dynamic content بيتعمل كده عشان الـ efficiency.<br>• <b>الـ database-driven pages</b>: الـ HTML بيدي layout بسيط، والصور والوصف والأسعار بتيجي من database زي MySQL أو Oracle.<br>• <b>الـ programmatically created pages</b>: الـ designer بيدخل الداتا ويعمل drag and drop في layout program، والـ HTML بيتولد لوحده.<br><b>الـ testing:</b> ده شغل white box. في كود الـ server الـ tester محتاج access على الـ Web server، ويتأكد إن النتيجة زي ما الـ designer متوقع.<br><b>مثال:</b> صفحة بتقول <bdi dir=\"ltr\">Good morning</bdi> أو <bdi dir=\"ltr\">Good evening</bdi> حسب الوقت.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 8.3)</bdi> نقط الـ white box من 1 لـ 3: أساس الإجابة هو الفرق بين client-side و server side programming."
+      },
+      {
+       "ans": "التلات استراتيجيات بيفرقوا في <b>الـ tester عارف قد إيه</b> و<b>بيدور على إيه</b>:<br>• <b>الـ black box</b>: مفيش معرفة بالـ logic أو الـ design أو الكود. بيختبر الـ text والـ hyperlinks والـ graphics والـ forms من ناحية المستخدم.<br>• <b>الـ white box</b>: معرفة كاملة بالشغل الداخلي والكود. بيختبر الـ dynamic content والـ database-driven pages والـ load على الـ server والـ security.<br>• <b>الـ gray box</b>: فهم للموقع يكفي عشان نعمل test cases و test data. هدفه يعزل الـ defects اللي سببها <b>design أو implementation وحش</b>.<br>الـ gray box كمان بينفع في الـ design المعقد وتحت ظروف الـ <b>inter-operability</b>، وبيلاقي مشاكل التانيين مش بيوصلوا لها. حدوده: مش بيغطي الـ context specific errors.<br><b>مثال</b> (form بيبعت مقالات للمستخدم): إدخال e-mails صح وغلط هو جزء الـ black box. وتحليل إزاي الـ JavaScript بيكتشف الـ e-mail الغلط ويمنع الإرسال هو جزء الـ white box. والاتنين مع بعض gray box testing.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 8.2)</bdi> و <bdi dir=\"ltr\">(Book 8.3)</bdi>: المعرفة المطلوبة والهدف والاستخدام ومثال الـ e-mail form."
+      },
+      {
+       "ans": "الـ <b>test case</b> هو مجموعة inputs وخطوات و<b>expected result</b> بتختبر جزء واحد من الموقع. أهميته إنه:<br>• <b>بيوضح الهدف</b>: الـ tester بيقارن النتيجة الفعلية بالمتوقعة ويشوف أي فرق.<br>• <b>بيدي coverage</b>: الجوانب الـ functional والـ structural بتتختبر ومفيش حاجة بتتنسي.<br>• <b>بيستهدف الـ risks</b>: في الـ gray box بنربط الـ threats بالـ parameters ونكتب لها test cases.<br>• <b>بيتكرر</b> بعد كل تغيير، manually أو بـ tools.<br>• <b>بيدي metrics</b>: النتايج بتتكتب في report وتتوثق.<br><b>أمثلة:</b><br>• رقم موبايل من 10 أرقام يتقبل، ومن 9 أرقام يترفض.<br>• مستخدم anonymous يحاول يحول فلوس، والموقع لازم يرفض. في الـ case study بتاعة الوحدة، الـ test case ده كشف bug خطير.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 8.3)</bdi> خطوات الـ gray box من 4 لـ 7 والـ case study، و <bdi dir=\"ltr\">(Book 8.1, Data Verification)</bdi>. تعريف الـ test case معلومة عامة مش من الوحدة."
+      },
+      {
+       "ans": "<b>أيوه، لسه محتاجين testing</b>، لأن الشغل على Windows XP بيثبت <b>environment واحدة</b> بس، والزوار بيستخدموا حاجات كتير. الـ configuration and compatibility testing بيراجع الباقي:<br>• <b>الـ operating systems</b>: زي Vista و Linux و Mac. فيه fonts و plug-ins موجودة على system واحد بس.<br>• <b>الـ browsers</b>: زي Internet Explorer و Netscape و Mozilla و Chrome بيعرضوا نفس الصفحة بشكل مختلف. والـ versions القديمة ممكن ماتدعمش SSL كويس.<br>• <b>العرض</b>: الـ resolutions والـ colour depths وأحجام الخطوط.<br>• <b>الـ hardware</b>: الـ CPU والـ RAM والـ graphics cards والـ printers.<br>• <b>سرعة الاتصال</b>: الـ modem مقابل الخطوط السريعة.<br>ومحتاجين كمان أنواع تانية زي الـ security، والـ load مع concurrent users كتير، وإعادة الـ testing بعد تحديث المحتوى.<br>ولأننا مش هنقدر نختبر كل حاجة، نحدد الأول <b>مجموعة العملاء الأساسية</b>، وبعدها نختار الـ browsers والـ operating systems اللي بيستخدموها.<br><b>مثال:</b> صورة 600x800 ممكن تبان حلوة على MAC ومش حلوة على IBM.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 8.4)</bdi> و <bdi dir=\"ltr\">(Book 8.1)</bdi>: نجاح platform واحدة مش دليل على الباقي."
+      },
+      {
+       "ans": "الـ Web site معمول <b>للمستخدمين بتوعه</b>، فالـ tester لازم يختبره بالشكل اللي هما هيشوفوه. الجمهور هو اللي بيحدد:<br>• <b>الـ browsers والـ operating systems</b> اللي هنختبر عليها: نعرف مجموعة العملاء الأساسية، وبعدها نختار اللي بيستخدموه.<br>• <b>سرعة الاتصال</b>: المستخدمين جوه المؤسسة غالبًا عندهم سرعة عالية و browsers متشابهة. ومستخدمين الـ Internet عندهم تنوع كبير في الاتنين.<br>• <b>الـ text</b>: مستوى الجمهور والمصطلحات وعمق المحتوى.<br>• <b>سهولة الاستخدام</b>: المستخدم الجديد محتاج instructions و site map، والموقع لازم يناسب ذوي الإعاقة والمكفوفين.<br>• <b>الـ load</b>: كام مستخدم هيدخل في نفس الوقت.<br>من غير ده، المجهود بيضيع على platforms محدش بيستخدمها، والمستخدمين الحقيقيين هما اللي بيقابلوا الـ bugs.<br><b>مثال:</b> موقع داخلي لشركة ممكن يتختبر أساسًا على الـ browser الواحد بتاعها. وموقع نتايج الامتحانات لازم يتختبر على browsers كتير ونت بطيء وآلاف الطلبة مع بعض.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 8.4)</bdi> و <bdi dir=\"ltr\">(Book 8.2.1)</bdi> وآخر <bdi dir=\"ltr\">(Book 8.1)</bdi>: الـ user group بيحدد الـ browsers والـ OS، ومستوى الجمهور بيحدد الـ text."
+      },
+      {
+       "ans": "في الـ <b>black box testing</b> الـ tester بيستخدم الموقع زي أي زائر، من غير معرفة بالـ logic أو الـ design أو الكود.<br>• <b>الـ text</b>: نراجع مستوى الجمهور والمصطلحات والدقة والـ spelling والـ punctuation، وبيانات الاتصال والـ copyright وعناوين الصفحات. ونراجع manually الكلام اللي في الـ graphics والـ lists والـ forms لأن الـ spell checker بيفوته.<br>• <b>الـ hyperlinks</b>: كل لينك بيفتح المكان الصح. اللينكات باينة وتحتها خط، ومؤشر الماوس بيتحول لإيد.<br>• <b>الـ graphics</b>: كل الصور بتحمل وتظهر. والـ text بيلف صح حواليها لما نغير حجم شباك الـ browser. والصور الكتير بتبطأ الصفحة.<br>• <b>الـ forms</b>: الـ text boxes والـ list boxes والـ fields بتقبل الداتا الصح، وزرار الـ submit شغال، والمستخدم بياخد الرد المتوقع.<br><b>مثال:</b> في الـ sign up form بتاع Google، ندخل الاسم الأول والأخير والـ login name والـ password ونعمل submit، ونتأكد إن بيانات الـ login وصلت.",
+       "why": "موجودة من <bdi dir=\"ltr\">(Book 8.2.1)</bdi> لـ <bdi dir=\"ltr\">(Book 8.2.4)</bdi>: اتنين أو تلات مراجعات لكل عنصر من الأربعة."
+      },
+      {
+       "ans": "المؤسسة استخدمت <b>high-level security risk analysis</b> وبعده <b>systematic white box testing</b>.<br>• <b>الخطوة 1، الـ risk analysis</b>: وضح إن فيه risk وقت تنفيذ الـ transaction، بين الـ payments interface والـ Web site، وهو الـ fake transactions.<br>• <b>الخطوة 2، الـ interface diagrams</b>: حددوا كل الـ module interfaces بتاعة الـ payments interface.<br>• <b>الخطوة 3، الـ trust relationship boundaries</b>: رسموا بيها التفاعل بين الـ modules.<br>• <b>الخطوة 4، الـ data flows</b>: رسموا حركة الداتا بين الـ modules.<br>• <b>الخطوة 5، الـ test cases</b>: طلعوها من المعلومات دي. واحد منهم كان بيشوف هل <b>anonymous user</b> يقدر يعمل transaction.<br><b>الـ bug اللي لقوه:</b> الـ system كان بيسمح للـ anonymous users يعملوا transactions، لأن فيه path مش بيعمل validation للـ user inputs. وتحويل تجريبي من حساب خارجي invalid لحساب الـ merchant نجح، وده أكد الـ bug.<br><b>الخلاصة:</b> الـ white box testing للـ modules المهمة بيكشف بسرعة أخطاء الـ design والـ implementation.",
+       "why": "موجودة في الـ case study بتاعة الوحدة 8 بعد <bdi dir=\"ltr\">(Book 8.4)</bdi>: الـ risk analysis وبعده الـ interface diagrams والـ trust boundaries والـ data flow و test case الـ anonymous user."
+      },
+      {
+       "ans": "الـ attacker استغل نقطتين ضعف في الموقع:<br>• <b>الأولى، مفيش input validation</b>: في path معين الـ system ماكانش بيراجع الـ user inputs، فماكانش بيعرف مين اللي بيعمل الـ transaction. فأي <b>anonymous user</b> كان يقدر يبعت تحويل من <b>unauthenticated channel</b>، وحتى التحويل من حساب خارجي invalid كان بيكمل.<br>• <b>التانية، weak authentication channel</b> في الـ payment customer service component: الـ attacker كان يقدر يدخل على حسابات الـ merchant على طول.<br><b>عمل بيها إيه:</b> بالـ access ده عمل transactions من حساب الـ merchant لحساب <b>non-merchant</b>، ففلوس العملاء كانت بتتحول بره.<br><b>الضرر:</b> خسارة فلوس للعملاء، وضياع مصداقية وسمعة الـ merchant.<br><b>الحل:</b> نطلب authentication لكل transaction، ونعمل validation لكل الـ inputs وأرقام الحسابات على الـ server، ونعيد الـ tests.",
+       "why": "موجودة في الـ case study بتاعة الوحدة 8 بعد <bdi dir=\"ltr\">(Book 8.4)</bdi>: الـ path من غير validation وبعده الـ authentication الضعيف وبعده تحويل الفلوس. الحل إضافة مننا مش من الحالة."
+      }
      ]
     },
     {
-     "why": "المحاضرة 8: الـ Six Sigma بيقلل التباين لحد 3.4 عيب في المليون. <bdi dir=\"ltr\">3.4 / 1,000,000 = 0.00034%</bdi> معيب، فـ <bdi dir=\"ltr\">100% − 0.00034% = 99.99966%</bdi> من غير عيوب. (الـ <bdi dir=\"ltr\">±6σ = 99.9999998%</bdi> في السلايد لـ process متمركزة تمامًا؛ والـ 3.4 في المليون بتسمح بانحراف <bdi dir=\"ltr\">1.5σ</bdi>.)",
-     "ow": [
-      null,
-      "حوالي 9,000 عيب في المليون، تقريبًا 3.9 sigma.",
-      "حوالي 2,000 عيب في المليون، تقريبًا 4.4 sigma.",
-      "حوالي 9,500 عيب في المليون، تقريبًا 3.8 sigma."
+     "items": [
+      {
+       "ans": "أي خانة العميل بيملاها هي input، يعني <b>كل واحدة تنفع black box test case</b>: ندخل قيمة ونشوف الرد من غير ما نبص على الكود.<br>• الـ <b>user name / customer ID</b>: صح، غلط، فاضي.<br>• الـ <b>password أو الـ PIN</b>: صح يدخل، غلط يترفض، غلط كذا مرة يتقفل.<br>• <b>رقم حساب المستلم</b>: صحيح، قصير، فيه حروف، حساب مش موجود.<br>• <b>المبلغ</b>: عادي، 0، سالب، حروف، قد الرصيد، أكتر من الرصيد، أعلى من الحد اليومي بشوية.<br>• <b>رقم الكارت وتاريخ الانتهاء والـ CVV</b>: صحيح، كارت منتهي، رقم ناقص.<br>• الـ <b>OTP</b>: صح، غلط، منتهي.<br>• <b>تاريخ التحويل</b>: النهارده، وتاريخ فات.<br>استخدم الـ <b>equivalence partitioning</b> والـ <b>boundary values</b>. أما البنك بيشفّر ويخزّن البيانات إزاي، فده محتاج نشوف من جوه، يعني white box.",
+       "why": "الكتاب كاتب الـ task من غير إجابة (في <bdi dir=\"ltr\">Unit 8, 8.2</bdi> بعد فورم Google). القايمة من عندنا على أساس الـ black box testing للـ forms."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "الـ automation بيحول manual process موجودة لـ automatic، ومحتاج test cases كاملة بنتايج متوقعة يبدأ منها <bdi dir=\"ltr\">(Book 9, Introduction and 9.1)</bdi>.",
+       "ow": [
+        null,
+        "من غير manual process محددة و test cases بتاعتها، مفيش حاجة نعملها automation."
+       ]
+      },
+      {
+       "why": "الجملة غلط: تحسين الـ accuracy من الفوايد المكتوبة، لأن الـ automated tests بتكرر نفس الخطوات بالظبط وبتسجل نتايج مفصلة <bdi dir=\"ltr\">(Book 9.1)</bdi>.",
+       "ow": [
+        "اللي بيغلط في الشغل الممل المتكرر هو الـ manual tester حتى لو مركز، مش الـ automated test.",
+        null
+       ]
+      },
+      {
+       "why": "الـ gorilla testing موصى بيه جدًا للـ gaming software، لأن طفل ممكن يدوس على الزراير عشوائي <bdi dir=\"ltr\">(Book 9.2.1)</bdi>.",
+       "ow": [
+        null,
+        "الكتاب موصي بيه للألعاب بالاسم، وكمان للمستخدمين اللي مايعرفوش الـ software."
+       ]
+      },
+      {
+       "why": "الجملة غلط: أول نقطة قبل التخطيط للـ beta test إن مهم نحدد مين هيعمله، فلازم نحدد نوع الـ beta tester المطلوب <bdi dir=\"ltr\">(Book 9.3.2)</bdi>.",
+       "ow": [
+        "الـ beta tester اللي مهتم بالـ low level operation بس مش هيبلغ عن الـ usability bugs اللي عايزين نلاقيها.",
+        null
+       ]
+      },
+      {
+       "why": "بالـ smart monkey testing ممكن نأكد مشاريع testing ضخمة ونستخدم testing tools مختلفة <bdi dir=\"ltr\">(Book 9.2.2)</bdi>.",
+       "ow": [
+        null,
+        "لو غلط يبقى الكلام أقرب للـ dumb monkey testing، اللي هو أقل مستوى ومن غير تخطيط."
+       ]
+      },
+      {
+       "why": "الجملة غلط: الكتاب بيعرّف الـ random testing إنه نوع من الـ functional testing، بنستخدمه لما المشكلة معقدة ومش هنقدر نختبر كل الـ combinations <bdi dir=\"ltr\">(Book 9.2)</bdi>.",
+       "ow": [
+        "الجملة دي عكس أول سطر في سكشن الـ random testing.",
+        null
+       ]
+      },
+      {
+       "why": "الجملة غلط: ده تعريف الـ <b>drivers</b>. الـ stubs بتستقبل أو تعيد إرسال الداتا اللي الـ software بيبعتها <bdi dir=\"ltr\">(Book 9.1.1)</bdi>.",
+       "ow": [
+        "الكتاب قايل بالنص إن الـ stubs مش بتتحكم في الـ software ولا بتشغله.",
+        null
+       ]
+      }
      ]
     },
     {
-     "why": "الـ boundary value analysis بيختبر أطراف كل range صحيح <bdi dir=\"ltr\">(L2)</bdi>. وآخر يوم صحيح بيعتمد على الشهر والسنة: 28 (فبراير)، 29 (فبراير في سنة كبيسة)، 30 (أبريل ويونيو وسبتمبر ونوفمبر)، 31 (باقي الشهور). وكلهم boundaries لازم تتختبر.",
-     "ow": [
-      "boundaries الشهور اللي 30 و31 يوم، بس ناقص 28 و29 بتوع فبراير.",
-      null,
-      "boundary فبراير في السنة العادية بس.",
-      "boundary فبراير في السنة الكبيسة بس."
+     "items": [
+      {
+       "why": "الـ automation testing عملية بتتنفذ باستخدام software ومن غير تدخل يدوي <bdi dir=\"ltr\">(Book 9, Introduction)</bdi>.",
+       "ow": [
+        "الـ manual testing بيعمله بني آدم خطوة بخطوة.",
+        null,
+        "في الـ bug bash ناس من كل الأدوار بيدوروا على bugs في جزء معين من المنتج.",
+        "الـ beta testing بيعمله عملاء مختارين بيستخدموا المنتج في الواقع."
+       ]
+      },
+      {
+       "why": "من الأربعة دول، الـ software testing بس هو اللي ممكن يتنفذ بـ automatic test program: في الـ automated testing كل الـ tests بتتعمل جوه الـ test program <bdi dir=\"ltr\">(Book 9, Introduction)</bdi>.",
+       "ow": [
+        "الـ bug bash معتمد على الفريق كله بيدور على bugs مع بعض.",
+        "الـ beta testing معتمد على عملاء حقيقيين بيستخدموا المنتج.",
+        "الـ test sharing معناه إن الـ testers يبدلوا مهام الـ testing مع بعض.",
+        null
+       ]
+      },
+      {
+       "why": "الـ beta testing طريقة external: عملاء مختارين بيستخدموا الـ software في الواقع <bdi dir=\"ltr\">(Book 9.3.2)</bdi>.",
+       "ow": [
+        null,
+        "الـ internal method لاكتشاف الـ bugs هي الـ test sharing.",
+        "الـ random testing بيستخدم inputs عشوائية زي الـ gorilla والـ monkey testing.",
+        "الـ white box testing محتاج معرفة بالكود، والعملاء ماعندهمش المعرفة دي."
+       ]
+      },
+      {
+       "why": "الـ semi-smart monkey testing بيعمله ناس عندهم basic knowledge في الـ testing، وبينجح أكتر في مجموعات صغيرة <bdi dir=\"ltr\">(Book 9.2.2)</bdi>.",
+       "ow": [
+        "الـ dumb monkey testing يقدر يعمله أي حد معرفته بالـ testing محدودة أو مش موجودة.",
+        "الـ smart monkey testing هو النوع المتقدم اللي الـ testers بيستخدموه في الـ stress والـ load testing.",
+        null,
+        "الـ adaptive random testing مجموعة algorithms بتوزع الـ test cases بالتساوي على الـ input domain."
+       ]
+      },
+      {
+       "why": "الـ gorilla testing بيدوس على الزراير عشوائي عشان يتأكد إن البرنامج بيستحمل الـ input الغلط، وده هو الـ defensive programming <bdi dir=\"ltr\">(Book 9.2.1)</bdi>.",
+       "ow": [
+        "الـ regression testing بيتأكد إن التغيير ماكسرش حاجة كانت شغالة.",
+        "الـ load testing بيوصل الشغل لحدود مواصفات الـ system.",
+        "الـ beta testing بيخلي عملاء مختارين يأكدوا إن المنتج جاهز.",
+        null
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 3، الـ Code Review Checklist: الـ data reference errors هي «أخطاء سببها استخدام variables أو constants أو arrays أو strings أو records مش متعرّفة أو متهيّأة صح» (زي variables من غير قيمة أولية، أو index برا الحدود، أو off-by-one).",
-     "ow": [
-      "الـ comparison errors بتحصل عند الـ boundary conditions (<bdi dir=\"ltr\">&lt; vs &lt;=</bdi>، أو Boolean operands غلط) <bdi dir=\"ltr\">(L3)</bdi>.",
-      "الـ control flow errors هي loops وcontrol structures شغالة غلط <bdi dir=\"ltr\">(L3)</bdi>.",
-      "الـ computation errors حسابات غلط، زي خلط أنواع بيانات <bdi dir=\"ltr\">(L3)</bdi>.",
-      null
+     "items": [
+      {
+       "why": "الـ performance testing بيحدد سرعة أو كفاءة الـ software، مثلًا بقياس الـ response time <bdi dir=\"ltr\">(Book 9.1)</bdi>.",
+       "ow": [
+        null,
+        "الـ load testing جزء من الـ performance testing: بيقرب الشغل من حدود المواصفات.",
+        "الـ stress testing بيشوف الأداء ثابت ولا لأ في ظروف قاسية وصعبة.",
+        "الـ exception testing أو الـ negative testing بيتأكد إن الـ methods بتتعامل مع الـ exceptions."
+       ]
+      },
+      {
+       "why": "الـ stress and load tools بتختبر الظروف القصوى زي أكبر عدد concurrent users أو transactions <bdi dir=\"ltr\">(Book 9.1.1)</bdi>.",
+       "ow": [
+        null,
+        "الـ stubs بتستقبل أو تعيد إرسال الداتا اللي الـ software بيبعتها، مثلًا بدل الـ printer.",
+        "الـ drivers بتتحكم في الـ software وتشغله، زي الـ batch file.",
+        "الـ viewers والـ monitors بتوري تفاصيل التشغيل اللي في العادي مش باينة."
+       ]
+      },
+      {
+       "why": "الـ viewer أو الـ monitor، زي الـ code coverage analyzer والـ communications analyzer، بيوري داتا المستخدم العادي مايشوفهاش <bdi dir=\"ltr\">(Book 9.1.1)</bdi>.",
+       "ow": [
+        "الـ stubs بتاخد مكان الأجهزة الخارجية وبتستقبل داتا الـ software.",
+        "الـ drivers بتبعت keystrokes أو commands عشان تشغل الـ software، ومش بتعرض اللي جواه.",
+        null,
+        "الـ interference injector بيغير الـ resources عشوائي عشان يضايق الـ software."
+       ]
+      },
+      {
+       "why": "الـ bug bash جزء من الـ test management program: الـ developers والـ testers والـ managers وغيرهم بيدوروا على bugs في جزء معين <bdi dir=\"ltr\">(Book 9.3)</bdi>.",
+       "ow": [
+        null,
+        "الـ noise generator أداة testing شبه الـ stress tools بس عشوائية أكتر.",
+        "الـ interference injector من نفس فئة الأدوات العشوائية مع الـ noise generator.",
+        "الـ driver بيتحكم في الـ software اللي بيتختبر ويشغله."
+       ]
+      },
+      {
+       "why": "الـ dumb monkey testing هو المستوى الأول والأقل، من غير تخطيط ومن غير معرفة بالـ testing <bdi dir=\"ltr\">(Book 9.2.2)</bdi>.",
+       "ow": [
+        "الـ semi-smart monkey testing هو المرحلة اللي بعد الـ dumb monkey ومحتاج basic knowledge في الـ testing.",
+        null,
+        "الـ gorilla testing تقنية random منفصلة بتتأكد من الـ defensive programming.",
+        "الـ smart monkey testing هو النوع التالت والأقوى، مفيد في الـ stress والـ load testing بس غالي."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 3، الـ Code Review Checklist، فحص (b) في الـ computation errors: حسابات بـ variables «من نفس النوع بس مختلفة في الحجم (مثال: جمع long integers على short integers)».",
-     "ow": [
-      "الـ comparison errors عن عوامل المقارنة والـ Boolean operands، مش الحساب <bdi dir=\"ltr\">(L3)</bdi>.",
-      null,
-      "الـ data reference errors عن variables مش متعرّفة أو متهيّأة وindex برا الحدود <bdi dir=\"ltr\">(L3)</bdi>.",
-      "الـ control flow errors عن الـ loops والـ control structures <bdi dir=\"ltr\">(L3)</bdi>."
+     "items": [
+      {
+       "ans": "الـ <b>load testing</b> بيزود الشغل على الـ system واحدة واحدة لحد ما <b>يقرب من حدود مواصفاته</b>، ونشوف بيتصرف إزاي. وهو جزء من الـ <b>performance testing</b> الأوسع.<br><b>بيتعمل فين:</b><br>• في <b>المعمل</b> تحت ظروف متحكم فيها، عشان نقارن أنظمة أو نقيس system واحد بدقة.<br>• في <b>الواقع</b>، عشان ناخد فكرة عن الأداء في الاستخدام الحقيقي.<br><b>أمثلة:</b><br>• نبعت مهام كتير للـ printer في نفس الوقت.<br>• نحمّل server بكمية كبيرة من الـ e-mail traffic.<br>• نشغل applications كتير على server واحد.<br><b>ليه automation:</b> الـ tester مش هيعرف يجمع آلاف المستخدمين الحقيقيين، بس الـ tool تقدر تقلدهم، زي Load Runner من HP.<br><b>الفرق عن الـ stress testing:</b> الـ load بيقرب من الحدود المحددة، والـ stress بيستخدم ظروف قاسية بتعدي الحدود العادية.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.1)</bdi> النقطة 6: التعريف والمعمل والواقع والتلات أمثلة."
+      },
+      {
+       "ans": "الـ <b>beta testing</b> طريقة <b>external</b> في الـ testing. بعد ما المنتج يخلص، مجموعة عملاء مختارة بتستخدمه في ظروف حقيقية وبتبلغ عن الـ bugs، عشان نتأكد إنه جاهز.<br><b>حاجات نحددها قبل الـ beta test:</b><br>• <b>مين هيعمله</b>: نختار نوع الـ tester المناسب للـ bugs اللي بندور عليها.<br>• <b>هل بيستخدموه فعلًا؟</b> لو مفيش bugs اتبلغت، ممكن يكون المنتج أصلًا ماستخدموهوش كفاية.<br>• <b>الـ compatibility والـ configuration bugs</b>: المشاركين لازم يمثلوا الـ target users لأن أجهزتهم مختلفة.<br>• <b>مش للـ functionality bugs</b>: بييجي في آخر الـ development، فالوقت الباقي للتصليح قليل.<br>• <b>حلول سريعة</b>: الفريق لازم يكون جاهز بـ quick fixes للـ bugs الخطيرة.<br><b>مثال:</b> شركة ادت برنامج تعديل صور جديد لـ 200 عميل بأجهزة مختلفة. شغال تمام في الشركة، بس كام عميل بلغوا إنه بيعمل crash مع graphics card معين.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.3.2)</bdi>: external وعملاء مختارين واستخدام حقيقي وفي آخر الـ development والخمس نقط."
+      },
+      {
+       "ans": "الـ <b>regression testing</b> هو إننا نختبر تاني software اتختبر قبل كده، بعد تغيير زي feature جديدة أو bug fix أو patch أو configuration جديدة.<br><b>بيتأكد من حاجتين:</b><br>• الـ application <b>شغال زي المواصفات</b> بعد التغيير.<br>• التغيير <b>ماعملش bugs جديدة</b> ولا ضر functions كانت شغالة.<br><b>ليه automation:</b> نفس الـ tests بتتكرر بعد كل تغيير، وده ممل ومعرض للغلط بالإيد. الـ automated tests بتتعاد من غير تكلفة زيادة وحتى بالليل. الأدوات: SilkTest من Borland و QuickTest Professional من HP.<br><b>أهميته بتزيد</b> في الطرق اللي فيها تغييرات صغيرة ومتكررة حسب رأي المستخدم، لأن كل تغيير محتاج جولة جديدة.<br><b>مثال:</b> موقع بيع ضاف الدفع بالـ wallet. الـ tester بيختبر الدفع الجديد، وبعده يعيد الـ tests القديمة للـ login والـ cart والدفع بالكارت وإلغاء الـ order. لو الدفع بالكارت وقع، يبقى الـ regression testing كشف أثر جانبي للتغيير.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.1)</bdi> النقطة 2 وفي المقدمة: التعريف والحاجتين اللي بنتأكد منهم ومثال على تغيير."
+      },
+      {
+       "ans": "الـ <b>macro</b> بيسجل حركات الـ keyboard والـ mouse ويعيدها، فهو نوع من الـ <b>driver tools</b>. وقت الـ testing هنراجع:<br>• <b>الـ playback صح</b>: بيعيد نفس الحركات المسجلة وبنفس الترتيب.<br>• <b>الـ verification</b>: الـ macro <b>مش بيراجع النتيجة لوحده</b>، فلازم إحنا نتأكد إن النتايج زي المتوقع.<br>• <b>سرعة الـ playback</b>: لو الـ application أبطأ من المتوقع، الـ macro هيدوس على الحاجة الغلط في الوقت الغلط. ولو الـ macro بطيء، الوقت بيضيع.<br>• <b>الانتظار</b>: الـ programmed macro المفروض يستنى <b>condition</b> مش وقت ثابت.<br>• <b>الـ loops والـ prompts</b>: بيكرر العدد الصح، ورسايله للـ tester واضحة.<br>• <b>الحدود</b>: مفيش variables ولا decision statements، فكل داتا مختلفة محتاجة test لوحدها.<br><b>مثال:</b> صفحة بتحمل عادة في 20 ثانية. نشغل الـ macro والصفحة بتاخد 30 ثانية، ونتأكد إنه مش بيدوس بدري.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.1.2)</bdi>: أهم مشكلتين إن مفيش verification وسرعة الـ playback، وبعدهم نقط الـ programmed macros."
+      },
+      {
+       "ans": "الـ <b>monkey testing</b> تقنية random و <b>black-box</b>. أداة automated بتبعت mouse clicks و keystrokes عشوائية للـ application، زي قرد بيلعب في الـ keyboard، عشان نشوف هيقع ولا لأ. مفيش بني آدم يقدر يعمل كمية الـ input العشوائي دي، عشان كده بنستخدم أداة fully automated.<br><b>الأنواع:</b><br>• <b>الـ dumb monkey</b>: المستوى الأول والأقل. مش محتاج تخطيط ولا معرفة بالـ testing، ونتايجه سريعة.<br>• <b>الـ semi-smart monkey</b>: بيعمله ناس عندهم basic knowledge، في مجموعات صغيرة. بيفهم الـ requirements الأول وبيسجل الـ bugs.<br>• <b>الـ smart monkey</b>: الـ testers بيستخدموه في المشاريع الضخمة، ومفيد في الـ stress والـ load testing. بيتابع استخدام الـ system وبيلاقي memory و resource bugs، بس تطويره غالي جدًا.<br><b>مثال:</b> الأداة تدوس عشوائي في برنامج رسم طول الليل، والصبح الـ log يوري الحركات اللي قبل الـ crash.<br>هي تقنية مفيدة، بس مش الوحيدة اللي نعتمد عليها.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.2.2)</bdi>: الـ clicks والـ keystrokes العشوائية و black-box والتلات أنواع مع نقطة لكل نوع."
+      },
+      {
+       "ans": "الأداة بتتحدد حسب نوع الـ software اللي بنختبره. اتنين مهمين هما الـ drivers والـ stubs.<br><b>الأداة 1، الـ drivers</b>: بتتحكم في الـ software اللي بيتختبر وتشغله.<br>• أمثلة: batch file أو Java أو Perl script أو الـ Windows Task Scheduler بيشغل test programs.<br>• كمبيوتر تاني ممكن ياخد مكان الـ keyboard والـ mouse ويبعت keystrokes لوحده. وده <b>non-invasive</b> لأن مفيش حاجة زيادة شغالة على الـ system اللي بيتختبر.<br><b>الأداة 2، الـ stubs</b>: بتستقبل أو تعيد إرسال الداتا اللي الـ software بيبعتها. و<b>مش</b> بتتحكم فيه.<br>• بنستخدمها لما الـ software بيكلم أجهزة خارجية، وبتخلينا نختبر من غير الـ hardware.<br>• مثال: نبدل الـ printer بكمبيوتر عليه stub software، فـ pixel واحد ناقص يتكشف بدقة.<br><b>الفرق:</b> الـ driver <b>بيدي input</b> للـ software، والـ stub <b>بياخد الـ output</b> بتاعه.<br>فيه أدوات تانية: الـ viewers and monitors والـ stress and load tools والـ interference injectors and noise generators والـ analysis tools.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.1.1)</bdi>: أي أداتين بتعريف ومثال لكل واحدة، والـ drivers والـ stubs أسهل اتنين نقارن بينهم."
+      },
+      {
+       "ans": "الـ <b>functional testing</b> بيراجع الـ application <b>بيعمل إيه</b> مقابل الـ design specifications: لكل input، هل الـ output هو المكتوب في المواصفات؟<br><b>بيتعمل إزاي:</b><br>• الـ test engineers <b>بيحللوا الـ application</b> ومواصفاته.<br>• بيعملوا <b>test plan كاملة</b> بتغطي كل الـ functional areas والـ features.<br>• الـ plan فيها <b>test cases</b> بتوضح كل feature هتتختبر إزاي.<br>• بننفذ الـ tests و<b>نقارن النتايج الفعلية</b> بالمتوقعة.<br>وده من الأنواع اللي ينفع تتعمل <b>automated</b>، زي SilkTest أو QuickTest Professional. والـ random testing كمان نوع من الـ functional testing.<br><b>مثال:</b> في تطبيق بنك، نحول 500 من حساب A (رصيده 2000) لحساب B (رصيده 100). المتوقع: A يبقى 1500 و B يبقى 600. وبعدها نجرب نحول أكتر من الرصيد، والمواصفات بتقول لازم يترفض.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.1)</bdi> النقطة 1: المواصفات والـ test plan اللي بتغطي كل الـ features والـ test cases ومثال."
+      },
+      {
+       "ans": "الجملة صح: الـ performance testing مش بيسأل النتيجة صح ولا لأ، بيسأل الـ system بيطلعها <b>بسرعة قد إيه وبكفاءة قد إيه</b>.<br>• <b>قياسات quantitative</b> في المعمل بتقيس السرعة: الـ response time وعدد الـ instructions في الثانية.<br>• <b>صفات qualitative</b> بتتقيّم كمان: الـ reliability والـ scalability والـ interoperability.<br>• <b>بيأكد</b> إن الـ system محقق المواصفات اللي الشركة المصنعة قالتها.<br>• <b>بيقارن</b> جهازين أو برنامجين أو أكتر في السرعة والـ data transfer rate والـ bandwidth والـ efficiency والـ reliability.<br>• <b>بيحدد مكان الاختناق</b>: تصليح component واحد بطيء غالبًا بيحسن الـ system كله.<br>الـ load testing جزء منه، وغالبًا بيتعمل مع الـ stress testing.<br><b>مثال:</b> صفحة بحث بترجع نتايج صح، بس بتاخد 12 ثانية مع 500 مستخدم. الـ functional testing هينجحها، والـ performance testing هيسقطها ويوضح إن الـ database query هي النقطة البطيئة.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.1)</bdi> النقطة 5: القياسات الـ quantitative والـ qualitative والمقارنة وتحديد مكان الاختناق."
+      },
+      {
+       "ans": "الـ software test automation بيشغل الـ test tools كـ <b>test suite بتدخل قليل أو من غير تدخل من الـ tester</b>: بيدور على الـ bugs ويحللها ويسجل النتايج. والنوعين هما:<br><b>النوع 1، الـ macro recording and playback</b>: النوع الأساسي.<br>• بيسجل حركات الـ keyboard والـ mouse أول مرة ويعيدها بعد كده، زي Macro Magic على Windows.<br>• بيشيل الكتابة والـ clicks المتكررة.<br>• مشاكله: <b>مفيش verification</b> للنتايج، و<b>سرعة الـ playback</b> صعب تمشي مع الـ software.<br><b>النوع 2، الـ programmed macros</b>: نوع أحسن.<br>• الـ tester بيكتب تعليمات بسيطة بدل ما يسجل حركات.<br>• بيستنى <b>condition</b> بدل وقت ثابت فبيوفر وقت، ويقدر يسأل الـ tester عن معلومات.<br>• حدوده: بيعمل loop وتكرار بس، و<b>مفيش variables ولا decision statements</b>، ومش بيراجع النتايج لوحده.<br><b>مثال:</b> صفحة بتحمل ببطء: الـ macro المسجل ممكن يدوس بدري، والـ programmed macro بيستنى لما الصفحة تظهر.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.1.2)</bdi>: الـ macro recording and playback وبعده الـ programmed macros، وميزة وحدود كل واحد."
+      },
+      {
+       "ans": "الـ <b>defensive programming</b> معناه نتوقع الـ input الغلط اللي المستخدم ممكن يدخله، ونصمم البرنامج يستحمله. والـ <b>gorilla testing</b> بيتأكد إن ده شغال فعلًا: الـ tester بيدوس على الزراير <b>عشوائي</b> ويراقب الـ software.<br><b>بنقرا النتيجة إزاي:</b><br>• ظهر <b>dialog box</b> أو error message: الـ software اتعامل كويس مع الـ input الغلط.<br>• ماظهرش رسالة: <b>الـ error handling routines محتاجة تتحسن</b>.<br>• الـ system <b>هنّج</b>: ده major defect لازم يتصلح.<br>طريقة سهلة، وموصى بيها جدًا للـ <b>gaming software</b> وللـ interfaces اللي بيستخدمها ناس مايعرفوش الـ software.<br><b>مثال:</b> طفل صغير مش عارف اللعبة بيدوس على زراير كتير مع بعض. اللعبة لازم تتجاهل الزراير الغلط أو تطلع رسالة، ومتهنجش.<br>فيه أداة اسمها <b>Fuzz</b> بتعمل ده على تطبيقات Windows، بتبعت keyboard و mouse events عشوائية صح وغلط.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.2.1)</bdi>: تعريف الـ defensive programming والتلات نتايج المحتملة ومثال الطفل واللعبة."
+      },
+      {
+       "ans": "الجملة صح لأن الشركة <b>مش هتقدر يكون عندها كل التركيبات</b> بتاعة الـ hardware والـ software اللي عند العملاء. وصعب نختبر عينة كاملة من الواقع في معمل.<br>• <b>بيئات حقيقية</b>: الـ beta testers بيشغلوا المنتج على أجهزتهم و printers و operating systems وبرامج تانية عندهم.<br>• <b>مستخدمين يمثلوا الواقع</b>: المشاركين لازم يتختاروا بحيث يمثلوا الـ <b>target users</b>، فالـ bugs اللي يلاقوها هي اللي العملاء هيقابلوها.<br>• <b>توقيت مناسب</b>: المنتج كامل، فينفع يتجرب في الاستخدام اليومي.<br><b>في المقابل</b>، الـ beta testing مش بنستخدمه عشان نلاقي functionality bugs، لأنه في آخر الـ development والوقت الباقي للتصليح قليل.<br><b>مثال:</b> برنامج نجح في كل الـ tests على 10 أجهزة في الشركة. وفي الـ beta test مع 300 عميل، ماعرفش يطبع على موديل printer قديم، وظهر الكلام مكسر على نسخة لغة معينة من الـ operating system.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.3.2)</bdi> النقطة 3، والنقطة 4 للمقابلة: صعب ناخد عينة من الواقع، والمشاركين بيمثلوا الـ target users."
+      },
+      {
+       "ans": "الـ <b>driver</b> بياخد مكان المستخدم: بيشغل الـ software ويديله input وينفذ الـ tests لوحده.<br><b>أمثلة:</b><br>• <b>الـ batch file</b>: في MS-DOS الـ testers كانوا بيكتبوا أسماء الـ test programs في batch file، وهو يشغلهم ورا بعض.<br>• <b>الـ scripts والـ schedulers</b>: مكان الـ batch file بقى فيه Java أو Perl script، والـ Windows Task Scheduler بيشغل الـ tests في أي وقت.<br>• <b>الـ driver computer</b>: كمبيوتر تاني بياخد مكان الـ keyboard والـ mouse، ويولد الـ keystrokes وحركات الـ mouse. مفيد لما الـ test cases محتاجة داتا كتير.<br>• <b>الـ macro recorders</b> كمان نوع من الـ drivers.<br><b>الـ invasive والـ non-invasive:</b> الـ driver computer الخارجي <b>non-invasive</b>. والـ driver program على نفس الـ system <b>invasive</b>، وممكن مايبقاش test scenario مقبول. وكمان محتاج system بيعمل multitasking.<br><b>الفرق عن الـ stubs:</b> الـ drivers بتتحكم في الـ software، والـ stubs بتستقبل أو تعيد إرسال الداتا بتاعته بس.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.1.1, Drivers, Figure 9.2)</bdi>: الـ batch file والـ script والـ driver computer والفرق بين invasive و non-invasive."
+      },
+      {
+       "ans": "الـ <b>bug bash</b> بيجمع ناس من كل الأدوار يدوروا على bugs في جزء محدد من المنتج. هناخد بالنا من:<br>• <b>النقطة 1، نشرك الفريق كله</b>: الـ designers والـ business analysts والـ testers والـ developers والـ release managers وحتى المديرين الكبار. العين الجديدة بتلاقي اللي الـ testing العادي فاته.<br>• <b>النقطة 2، ندي توجيه كويس</b>، لأن ناس كتير هتشوف الـ software لأول مرة:<br>• نجهز <b>test environment</b> مستقرة و login accounts منفصلة.<br>• نجهز <b>document</b> فيه الـ core scenarios وإزاي تتنفذ.<br>• نعمل <b>bug template</b>، عشان الوقت يروح في اكتشاف الـ bugs مش في تعلم الأداة.<br>• <b>النقطة 3، نختار الوقت صح</b>: مش بدري أوي، ولا متأخر لدرجة إن المشاكل الأساسية ماتتلحقش. أحسن وقت <b>آخر الـ milestone أو الـ cycle</b>.<br>وكمان <b>نحدد الجزء</b> اللي هيتختبر، ونستخدم الـ bugs كـ feedback في قرار الـ release.<br><b>مثال:</b> في آخر الـ milestone، 20 شخص يختبروا صفحة الـ checkout ساعتين بورقة scenarios واحدة.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.3.1)</bdi>: التلات نصايح: الفريق كله، والتوجيه بأجزاؤه التلاتة، والتوقيت في آخر الـ milestone."
+      },
+      {
+       "ans": "اللعبة بتاخد <b>input مش متوقع</b> من لعيبة مختلفين، ومفيش tester هيكتب كل تركيبات الزراير والحركات والتوقيت. الـ random testing مناسب هنا لأن:<br>• <b>الـ test cases كتير</b>: بيشغل عدد ضخم منها بـ <b>failure detection effectiveness</b> عالية، خصوصًا في الـ GUI testing.<br>• <b>التكلفة قليلة</b>: النتايج مش مثالية بس كويسة بالنسبة للسعر.<br>• <b>مواقف مش متخططلها</b>: بيوصل لتتابعات الـ designers ماجتش في بالهم.<br>• <b>الـ gorilla testing</b>: زراير عشوائية زي طفل صغير بيلعب، عشان نتأكد إن اللعبة مش بتهنج.<br>• <b>الـ monkey testing</b>: أداة بتدوس وتكتب عشوائي لساعات وبتلاقي crashes و memory و resource bugs.<br><b>شروط النتيجة الكويسة:</b> algorithm صح، و inputs متوزعة بالتساوي على الـ input domain، و<b>log file فيه الـ seed value</b> عشان نعرف نعيد الـ failure.<br><b>مثال:</b> input عشوائي عمل pause واللاعب بينط وفتح الـ menu مرتين، فاللعبة هنجت. الـ seed بيخلي الـ developer يعيد نفس التتابع.",
+       "why": "موجودة في <bdi dir=\"ltr\">(Book 9.2)</bdi> و <bdi dir=\"ltr\">(Book 9.2.1)</bdi> و <bdi dir=\"ltr\">(Book 9.2.2)</bdi>: حالات كتير بتكلفة قليلة واكتشاف عالي للـ failures، وبعدها الـ gorilla والـ monkey في الألعاب."
+      },
+      {
+       "ans": "الـ <b>Infosys Test Automation Accelerator (ITAA)</b> هي الطريقة اللي Infosys استخدمتها عشان تعمل automation للـ application والـ test cases في الـ <b>regression testing</b> بتاع العميل.<br><b>اتطبقت إزاي:</b><br>• بعد QA process منظمة، Infosys اقترحت automation suite للـ regression testing.<br>• عملوا <b>proof of concept (POC)</b> يشوفوا الـ automation ينفع ولا لأ، وطلع إن استخدام ITAA بيوفر <b>من 20% لـ 30%</b>.<br>• بنوا الـ suite بالـ <b>Global Delivery Model</b>، ومعاهم testing professionals و automation experts، وخلصت في الوقت والميزانية.<br><b>فوايد العميل:</b><br>• وفر حوالي <b>54%</b> من الفلوس.<br>• طريقة <b>scalable</b> جدًا وسهلة الصيانة وبتوفر وقت.<br>• <b>وقت الإنتاج</b> قل.<br>• اكتشفوا <b>functional test scenarios جديدة</b> للـ regression.<br>• دعم <b>warranty لمدة 90 يوم</b> بعد التسليم.<br><b>الدرس:</b> نثبت الفكرة بـ POC صغير الأول، وبعدها نعمل automation للـ regression tests المتكررة لأنها أكتر حاجة الـ automation بيوفر فيها.",
+       "why": "موجودة في الـ case study بتاعة الوحدة 9 بعد <bdi dir=\"ltr\">(Book 9.3.3)</bdi>: يعني إيه ITAA والـ POC بتوفير 20% لـ 30% والفوايد ومنها 54%. الحالة ماشرحتش ITAA شغال إزاي من جوه."
+      }
      ]
     },
     {
-     "why": "الـ statement coverage محتاج <bdi dir=\"ltr\">A=A/X</bdi> و<bdi dir=\"ltr\">A=A+1</bdi> الاتنين يتنفذوا <bdi dir=\"ltr\">(L3)</bdi>. <bdi dir=\"ltr\">X=2,Y=0,A=4</bdi>: X>1 وY=0 true، فـ <bdi dir=\"ltr\">A = 4/2 = 2</bdi>؛ وبعدين X=2 true، فـ <bdi dir=\"ltr\">A = 3</bdi>. الاتنين اتنفذوا. وفاينل 2025/26 جاب نفس السؤال بنفس الإجابة.",
-     "ow": [
-      "X=0 بيخلي X>1 false، فـ <bdi dir=\"ltr\">A=A/X</bdi> مبيتنفذش.",
-      null,
-      "كل واحد من التانيين بيفوّت statement.",
-      "<bdi dir=\"ltr\">A = 1/3 ≈ 0.33</bdi>؛ وبعدين X=2 false وA>1 false، فـ <bdi dir=\"ltr\">A=A+1</bdi> مبيتنفذش."
+     "items": [
+      {
+       "ans": "<b>لأ.</b> الـ automation للي بيتكرر وليه expected result واضح، والـ manual للي محتاج حكم إنسان أو بيتعمل مرة.<br><b>ينفع automated</b><br>• تحويلات ببيانات كتير: صحيحة، صفر، أكتر من الرصيد، فوق الحد.<br>• مراجعة الرصيد: المبلغ يخرج من حساب ويوصل التاني مرة واحدة بالظبط.<br>• الـ login والـ password الغلط.<br>• الـ <b>regression</b> بعد كل تغيير.<br>• الـ <b>load والـ performance</b>: آلاف التحويلات في نفس الوقت.<br>• الـ negative tests: الرسالة أو الـ exception الصح تظهر.<br><b>لازم manual</b><br>• الـ usability: شاشة التحويل واضحة؟ الرسايل مفهومة؟<br>• الشكل والـ layout، وأول تجربة لـ feature جديدة.<br>• خطوات محتاجة شخص: OTP على الموبايل، إيصال مطبوع، موافقة موظف البنك.<br>• الـ features اللي لسه بتتغير كل أسبوع.<br><b>الخلاصة</b>: الـ automation بيساعد الـ tester ومش بياخد مكانه.",
+       "why": "الكتاب كاتب الـ task من غير إجابة (في <bdi dir=\"ltr\">Unit 9, 9.1</bdi> عند Functional). الجزء الـ automated ماشي على حالات <bdi dir=\"ltr\">9.1</bdi>، والـ manual معلومات testing عامة."
+      },
+      {
+       "ans": "الـ ROI بيقارن اللي الـ automation <b>بيوفره</b> باللي <b>بيكلفه</b>:<br><span class=\"ltr\"><b>ROI = (savings − investment) ÷ investment × 100%</b></span><br><b>الـ investment</b>: تراخيص الأدوات، التدريب، كتابة الـ scripts، وتحديثها.<br><b>الـ savings</b>: ساعات الـ manual testing اللي مش هتتكرر كل cycle، و bugs بتتكشف بدري.<br><b>مثال بأرقام من عندنا</b><br>• الأداة والـ scripts بـ 8,000.<br>• الـ cycle الواحدة: 1,000 بالإيد و200 automated، يعني بنوفر 800.<br>• نقطة التعادل: <bdi dir=\"ltr\">8,000 ÷ 800 = 10</bdi> cycles.<br>• بعد 25 cycle وفرنا 20,000، فالـ ROI:<span class=\"ltr\">(20,000 − 8,000) ÷ 8,000 = <b>150%</b></span>الخلاصة: بيكسّب مع الـ tests اللي بتتكرر كتير. والكتاب بيقول إن تكلفته عالية في الأول وعائده بييجي بعد سنتين لأربع سنين.",
+       "why": "موجودة في الـ Unit 9 قبل <bdi dir=\"ltr\">9.1.1</bdi>. اللينك المطبوع في الكتاب متفتحش؛ الـ formula هي المعروفة للـ ROI والأرقام من عندنا."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "الـ waterfall والـ spiral ممكن يبقى فيهم كذا test phase، من أول مراجعة الـ product specification لحد الـ acceptance testing <bdi dir=\"ltr\">(Book 10.3)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False ينفع مع الـ code-and-fix model، اللي عادةً فيه phase واحدة بس: اختبر لحد ما يقولوا لك وقّف."
+       ]
+      },
+      {
+       "why": "الـ strategy ممكن تحدد نجاح أو فشل عملية الـ testing كلها، عشان كده لازم testers عندهم خبرة هم اللي يقرروها <bdi dir=\"ltr\">(Book 10.4)</bdi>.",
+       "ow": [
+        "اختيار True عكس كلام الكتاب: قرار الـ strategy صعب ومهم لأن نتيجة الـ testing متوقفة عليه.",
+        null
+       ]
+      },
+      {
+       "why": "ده نص الـ IEEE 829 نفسه: الـ scope والـ approach والـ resources والـ schedule بتوع الـ testing activities <bdi dir=\"ltr\">(Book 10.2)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False غلط لأن الجملة منقولة من الـ standard بالنص، وبعدها الـ standard بيزود الـ items والـ features والـ tasks والـ personnel والـ risks."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 2: «الـ static testing = اختبار حاجة مش شغالة (بتفحصها وتراجعها)».",
-     "ow": [
-      "بالعكس: الـ dynamic testing بيشغّل البرنامج ويستخدمه <bdi dir=\"ltr\">(L2)</bdi>.",
-      null,
-      "الـ integration testing بيشغّل الـ modules مع بعض، يعني dynamic <bdi dir=\"ltr\">(L3)</bdi>.",
-      "الـ system testing بيشغّل النظام كله، يعني dynamic <bdi dir=\"ltr\">(L1)</bdi>."
+     "items": [
+      {
+       "why": "الهدف الأساسي من الـ testing إننا نختبر الـ effectiveness والـ efficiency بتوع الـ software <bdi dir=\"ltr\">(Book 10.1)</bdi>.",
+       "ow": [
+        "الـ schedule فيه تواريخ تنفيذ الـ tests، مش صفة في الـ software بنقيسها بالـ testing.",
+        "الـ severity بنرتب بيها الـ bugs في الـ metrics، مش هدف الـ testing.",
+        null,
+        "الـ documentation هي طريقة توصيل شغل الـ testing (الـ plans والـ cases والـ reports)، مش الحاجة اللي بنقيّمها."
+       ]
+      },
+      {
+       "why": "الطريقة المباشرة إنك تعمل software test plan كاملة وشاملة، فيها unit tests وintegration tests وsystem test <bdi dir=\"ltr\">(Book 10.3)</bdi>.",
+       "ow": [
+        "الـ bug report بيوصف مشكلة ظهرت وإحنا بنشغّل test case، يعني بييجي بعد الـ plan.",
+        null,
+        "الـ resource graph بيوضح بس مجهود الـ testing بيزيد إزاي خلال المشروع لحد قبل الـ release.",
+        "الـ code-and-fix ده development model فيه test phase واحدة، وده عكس التخطيط الشامل."
+       ]
+      },
+      {
+       "why": "الـ test plan بتحدد الـ items والـ features اللي هتتختبر والـ approach والـ tasks <bdi dir=\"ltr\">(Book 10.2)</bdi>.",
+       "ow": [
+        "الـ bug database بتتابع كل bug من ساعة ما اتلقى لحد ما يتصلح، مش بتقول نختبر إزاي.",
+        "الـ schedule بيقول الـ tests هتتنفذ إمتى، مش هنختبر إيه وإزاي.",
+        "الـ metric بتقيس الشغل والنتايج، مش بتوصف الـ tests.",
+        null
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 6: الـ QA مركّز على الـ process ووقائي وبيغطي المؤسسة كلها: وضع standards ومنهجيات، ومتابعة وتقييم عملية التطوير، ومنع تكرار الأخطاء. والـ QC مركّز على المنتج وبيكتشف العيوب. وفاينل 2025/26 جاب نفس السؤال وإجابته Quality Assurance.",
-     "ow": [
-      "الـ code coverage تقنية white-box <bdi dir=\"ltr\">(L3)</bdi>، مش نشاط على مستوى المؤسسة.",
-      "الـ QC بيفحص المنتج النهائي ويشيل العيوب (reactive)؛ مش نشاط الضمان على مستوى المؤسسة <bdi dir=\"ltr\">(L6)</bdi>.",
-      null,
-      "الـ data coverage تقنية white-box <bdi dir=\"ltr\">(L3)</bdi>، مش نشاط على مستوى المؤسسة."
+     "items": [
+      {
+       "why": "الـ testing schedule فيه كل تواريخ التنفيذ مربوطة بالـ schedule بتاع المشروع كله <bdi dir=\"ltr\">(Book 10.6)</bdi>.",
+       "ow": [
+        "الـ plan هي الـ document الأكبر (الـ scope والـ approach والـ resources والـ schedule)، والتواريخ جزء منها بس.",
+        "الـ procedure فيها خطوات تشغيل الـ test cases، مش التواريخ.",
+        null,
+        "الـ design specification بتنظم اختبار module معين (الـ features والـ approach والـ pass/fail criteria)."
+       ]
+      },
+      {
+       "why": "الـ test design specification فيها identifiers وfeatures to be tested وapproach وtest case identification وpass/fail criteria <bdi dir=\"ltr\">(Book 11.1.2)</bdi>.",
+       "ow": [
+        null,
+        "الـ identifiers مكانها هنا فعلاً، بس الـ equipment من الـ resource requirements بتاعة الـ test plan <bdi dir=\"ltr\">(Book 10.5)</bdi>.",
+        "الـ tracking والـ proof of testing أسباب إننا نخطط للـ test cases، مش محتويات الـ test design.",
+        "دي نص الإجابة بس: كل design لازم يكون له unique identifier كمان."
+       ]
+      },
+      {
+       "why": "الـ team بيبدأ بتحليل الـ development model وتحديد الـ testing المناسب، فالـ methodology بتيجي قبل الـ design والـ schedule والـ cases <bdi dir=\"ltr\">(Book 10.3)</bdi>.",
+       "ow": [
+        null,
+        "الـ test design بييجي بعدين، لأنه بيفصّل الـ approach اللي الـ test plan حددته.",
+        "الـ schedule محتاج الـ phases والـ strategy والـ resources يتحددوا الأول.",
+        "الـ test cases شغل تفصيلي بييجي بعد الـ approach والـ design."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 3: شجرة الـ Static White Box Testing بتتقسم لـ Formal Review وCoding Standards and Guidelines وCode Review Checklist («فحص الـ Design والكود»).",
-     "ow": [
-      "الـ dynamic white-box بيشغّل الكود: testing the pieces وdata coverage وcode coverage <bdi dir=\"ltr\">(L3)</bdi>.",
-      "الـ dynamic black-box بيشغّل البرنامج من غير ما يشوف الكود، زي equivalence partitioning والـ boundary values <bdi dir=\"ltr\">(L2)</bdi>.",
-      "الـ static black-box بيراجع الـ specification <bdi dir=\"ltr\">(L2)</bdi>؛ إنما مراجعة الكود والـ standards بتاعته static white-box.",
-      null
+     "items": [
+      {
+       "ans": "همشي على <b>خطوات الـ test planning</b> من أول الـ goals لحد الـ metrics:<br>• الـ <b>Goals and scope</b>: أتفق مع الـ programmers هنختبر إيه (login صح، password غلط، قفل الحساب، الـ session timeout). والبنك محتاج quality standard عالي جدًا.<br>• الـ <b>Test phases</b>: unit tests لفحص الـ password، وبعدها integration tests مع الـ customer database، وبعدها system test، وكل phase ليها <b>entrance and exit criteria</b>.<br>• الـ <b>Strategy</b>: الشاشات manual، والـ logins المتكررة بـ automated tools.<br>• الـ <b>Resources</b>: testers وأجهزة وtest database وtools.<br>• الـ <b>Schedule</b>: تواريخ relative، مثلاً test pass 1 يبدأ لما الكود يكمل.<br>• الـ <b>Test cases</b>: input وconditions وexpected result. مثال: ID صح مع password غلط، المتوقع <bdi dir=\"ltr\">\"access denied\"</bdi>، وبعد 3 محاولات غلط (لو الـ specification قايلة كده) المتوقع <bdi dir=\"ltr\">\"account locked\"</bdi>.<br>• الـ <b>Bug reporting</b>: كل case فشلت تتسجل في database وتتصلح وتتختبر تاني.<br>• الـ <b>Metrics</b>: عدد الـ bugs في اليوم، واللي لسه مفتوح، وترتيبها بالـ severity.",
+       "why": "الخطوات هي سيكشن 10.2 لحد 10.9، والدرجات على إنك تكتبهم بالترتيب وتطبق كل خطوة على الـ login."
+      },
+      {
+       "ans": "تخطيط الـ resources معناه إنك تكتب <b>كل حاجة ممكن نحتاجها</b> طول فترة الـ testing. وهم <b>6 حاجات</b>:<br>• الـ <b>People</b>: العدد والخبرة والتخصص، وfull-time ولا part-time ولا contract.<br>• الـ <b>Equipment</b>: كمبيوترات وtest hardware وطابعات وtools.<br>• الـ <b>Office and lab space</b>: المكان والمساحة والترتيب.<br>• الـ <b>Software</b>: word processors وdatabases وcustom tools، هنشتري إيه وهنكتب إيه.<br>• الـ <b>Outsource companies</b>: هنستعين بيهم ولا لأ، وهنختارهم على أساس إيه، وهيتكلفوا كام.<br>• الـ <b>Miscellaneous supplies</b>: disks وتليفونات وكتب مرجعية ومواد تدريب. الاحتياجات دي بتختلف حسب <b>المشروع والـ team والشركة</b>، ولازم تتحدد بدري لأن صعب أو مستحيل تجيب resources في آخر المشروع.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 10.5)</bdi>: الـ 6 حاجات مع مثال لكل واحدة، وليه بنخططهم بدري."
+      },
+      {
+       "ans": "الـ <b>test case</b> هي document بتوصف الـ <b>data inputs</b> والـ <b>operating conditions</b> اللي محتاجينها عشان نشغّل test، ومعاهم الـ <b>expected results</b>. وهي قلب الـ plan لأن الـ plan بتتنفذ من خلالها:<br>• بتقول للـ tester <b>يشغّل إيه بالظبط</b>.<br>• بتدي <b>حكم واضح</b>: نقارن الـ actual results بالـ expected. لو متطابقين يبقى <b>pass</b>، ولو فيه أي اختلاف يبقى فيه error محتمل والحالة <b>fail</b>.<br>• منها بتطلع الـ <b>bug reports</b>، من الـ cases اللي فشلت.<br>• ممكن <b>تتكرر</b> بعد التصليح عشان نتأكد إن الـ bug راح.<br>• ينفع تتعد، فبتبين الـ <b>progress</b> بتاع الـ testing. <br>مثال (من Table 10.3): شغّل الـ script اللي اسمه voip1.txt على Linux، والمتوقع إنه يشتغل بنجاح والصوت يبقى كويس في التليفونين. لو ده ماحصلش تبقى الـ case fail.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 10.7)</bdi>: التعريف (inputs وconditions وexpected results) ومقارنة الـ pass/fail عليهم أغلب الدرجات."
+      },
+      {
+       "ans": "هستخدم <b>test metrics and statistics</b> متخطط لها من الأول: الـ test plan بتحدد <b>هنجمع معلومات إيه، وهناخد بيها قرارات إيه، ومين اللي هيجمعها</b>. والـ metrics هي:<br>• عدد الـ <b>bugs اللي بتتلقى كل يوم</b> خلال المشروع (المفروض يقل قبل الـ release).<br>• عدد الـ <b>bugs اللي لسه محتاجة تصليح</b>.<br>• ترتيب الـ bugs الحالية <b>حسب الـ severity</b>.<br>• عدد الـ <b>bugs لكل tester</b>.<br>• عدد الـ <b>bugs في كل feature أو area</b> عشان نعرف الـ modules الضعيفة. الطريقة: نسجل نتيجة كل test case (pass/fail) وكل bug في <b>database</b> وندرس الـ trend. وكمان نقارن الـ bugs اللي الـ testing لقاها باللي لقاها العميل بعد الـ release: كل ما اللي هرب أقل يبقى الـ testing فعال أكتر (دي معلومة عامة). الـ metrics بتبين الـ progress، وبتساعد <b>نحط goals ونتوقع</b>، وبتدي <b>feedback</b> يحسّن الـ testing process.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 10.9)</bdi>: أمثلة الـ metrics الخمسة وفايدتها، ومقارنة الـ bugs اللي هربت إضافة."
+      },
+      {
+       "ans": "الـ HP Quality Center إدّى Trooper <b>platform واحدة standardized وcentralized للـ test management</b> في كل العالم، بدل خليط tools <b>مختلفة عن بعضها</b>. وساعدهم في الآتي:<br>• كل الـ tests اتجمعت في <b>reusable sets</b>، فقل الـ <b>turn-around time</b> بتاع الـ set-top boxes الجديدة.<br>• الـ testing بقى centralized وفعال، فالـ <b>productivity زادت</b>.<br>• تقارير الـ <b>status عند الطلب</b> بقت إثبات للعملاء إن الـ testing اتعمل.<br>• الـ embedded systems والـ automation tools المخصصة بقى <b>سهل تتختبر</b>، وده وفّر وقت وفلوس.<br>• الـ <b>communication والتعاون</b> بين مراكز الـ research والـ development اتحسن، فمشاكل الـ quality اتحلت.<br>• الشركة <b>وفّرت 400,000 دولار في السنة</b>، والـ quality اتحسنت، وتوقعات العملاء بقت بتتحقق تقريبًا على طول.",
+       "why": "الـ case study بعد سيكشن <bdi dir=\"ltr\">(Book 10.9)</bdi>: اكتب المشكلة (tools كتير) والحل (platform واحدة) والنتايج."
+      },
+      {
+       "ans": "الجملة <b>صح</b>، لأن الـ case ذاكرة 3 تحسينات مباشرة ونتيجة متقاسة بالأرقام:<br>• الـ <b>Centralized testing</b>: قدرة testing واحدة وفعالة في كل العالم زوّدت الـ <b>productivity</b>، بعد ما كان فيه tools كتير مختلفة.<br>• الـ <b>Proof of testing</b>: تقارير الـ status عند الطلب بينت للعملاء إيه اللي اتختبر.<br>• الـ <b>testing بقى أسهل</b>: الـ embedded systems والـ automation tools المخصصة اتختبرت بسهولة، وده وفّر <b>وقت وفلوس</b>. <br>والنتيجة توفير <b>400,000 دولار في السنة</b>، وquality أعلى، وcommunication أحسن، وحل أسرع لمشاكل الـ quality. والسبب إن الـ test cases لما تتدار صح الكل يقدر <b>ينظمها ويعيد استخدامها ويتابعها</b>، وده هدف الـ test case planning.",
+       "why": "التحسينات التلاتة المترقمة في الـ case (بعد سيكشن <bdi dir=\"ltr\">(Book 10.9)</bdi>) ومعاها توفير الـ 400,000 دولار."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "ده تعريف الـ test procedure specification: الـ test هيتشغل إزاي، والـ physical set-up، والخطوات <bdi dir=\"ltr\">(Book 11.1.4)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False معناه إن فيه document تانية فيها الخطوات، بس الـ test case specification فيها الـ inputs والـ expected outputs بس."
+       ]
+      },
+      {
+       "why": "الـ bug بياخد أشكال مختلفة خلال الـ life cycle، زي New وOpen وAssign وTest وVerified وClosed <bdi dir=\"ltr\">(Book 11.2.1)</bdi>.",
+       "ow": [
+        "اختيار True غلط: لو الحالة ثابتة ماحدش هيعرف الـ bug اتصلح ولا اتختبر تاني ولا اتقفل.",
+        null
+       ]
+      },
+      {
+       "why": "حالة REJECTED بتتحط لما الـ developer يشوف إن الـ bug مش legitimate <bdi dir=\"ltr\">(Book 11.2.1)</bdi>.",
+       "ow": [
+        "اختيار True فيه غلطتين: الشخص (المفروض الـ developer) والسبب (إن الـ bug مش legitimate). الـ bug الحقيقي بيبقى OPEN.",
+        null
+       ]
+      },
+      {
+       "why": "الـ standard مش بيحدد format للـ bug report، هو بس بيدي مثال لـ document بسيطة <bdi dir=\"ltr\">(Book 11.2.2)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False بيخلط بين المحتوى والشكل: الـ standard بيقول الـ Test Incident Report فيه إيه، بس مش بيفرض شكل معين."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 4: الـ cyclomatic complexity هو «عدد الـ independent (basis) paths»، فبيدّيك عدد الـ test cases اللي محتاجها عشان تشغّل كل basis path. والـ foo() عندها <bdi dir=\"ltr\">V(G) = 3</bdi> و3 basis paths: <bdi dir=\"ltr\">1-2-3-4-6, 1-3-4-6, 1-3-5-6</bdi>.",
-     "ow": [
-      "الـ states بتيجي من state machine diagram، وده للـ function pair testing <bdi dir=\"ltr\">(L4)</bdi>.",
-      "الـ V(G) بيعدّ القرارات مش السطور: كود من غير IF يبقى <bdi dir=\"ltr\">V(G) = 1</bdi> مهما كان طويل.",
-      "الـ statements مبتغيرش الـ V(G) إلا لو فيها قرار؛ والـ statement coverage فكرة تانية <bdi dir=\"ltr\">(L3)</bdi>.",
-      null
+     "items": [
+      {
+       "why": "الـ procedure المفصلة بتساعد الـ tester يعرف إيه بالظبط اللي هيتختبر وإزاي <bdi dir=\"ltr\">(Book 11.1.4)</bdi>.",
+       "ow": [
+        "الـ bug summary جملة قصيرة عن bug واحد، مش بتشرح نختبر إزاي.",
+        null,
+        "الـ log بيسجل النتايج والملاحظات، مش بيشرح الـ test قبل ما يبدأ.",
+        "الـ test incident report بيسجل حاجة حصلت أثناء الـ testing ومحتاجة تحقيق، يعني bug."
+       ]
+      },
+      {
+       "why": "الحالة بتبقى NEW أول ما الـ bug يتسجل ولسه ماحدش قبله <bdi dir=\"ltr\">(Book 11.2.1)</bdi>.",
+       "ow": [
+        "الـ Open بتيجي بعد New، لما الـ project manager يوافق إن الـ bug حقيقي.",
+        "الـ Test بيحطها الـ developer بعد ما يصلح الـ bug ويرجعه للـ testing team.",
+        "الـ Verified معناها إن الـ tester اختبر التصليح ومالقاش الـ bug.",
+        null
+       ]
+      },
+      {
+       "why": "الـ project manager بيوافق إن الـ bug حقيقي ويغيّر الحالة لـ OPEN <bdi dir=\"ltr\">(Book 11.2.1)</bdi>.",
+       "ow": [
+        null,
+        "الـ Deferred معناها إن التصليح هيبقى في release جاية، مثلاً عشان الـ priority قليلة.",
+        "الـ Closed هي آخر حالة: الـ bug اتصلح واتختبر وبقى verified وvalidated.",
+        "الـ New هي الحالة قبل الموافقة، لما الـ bug لسه متسجل."
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 3: التلات أسباب للـ standards والـ guidelines هما الـ reliability والـ readability/maintainability والـ portability. والـ reliability بس هي اللي في الاختيارات.",
-     "ow": [
-      "مش من التلات أسباب <bdi dir=\"ltr\">(L3)</bdi>.",
-      null,
-      "مش من التلات أسباب؛ الـ usability جودة تخص المستخدم <bdi dir=\"ltr\">(L3)</bdi>.",
-      "شبه الـ portability، بس كلمة السلايد portability، والـ compatibility مش موجودة <bdi dir=\"ltr\">(L3)</bdi>."
+     "items": [
+      {
+       "why": "الأسباب الأربعة هي organization وrepeatability وtracking وproof of testing <bdi dir=\"ltr\">(Book 11.1)</bdi>.",
+       "ow": [
+        "اتنين قليل، الكتاب ذاكر 4 أسباب.",
+        "تلاتة ناقصة واحد، وغالبًا اللي بيتنسي هو الـ proof of testing.",
+        null,
+        "مفيش سبب خامس في قايمة الكتاب."
+       ]
+      },
+      {
+       "why": "منتشر لأنه بيمثل طريقة logical and reasonable للـ test planning <bdi dir=\"ltr\">(Book 11.1.1)</bdi>.",
+       "ow": [
+        null,
+        "الكتاب ماقالش كده، ولو اتنفذ بالحرف كل test case هتحتاج صفحة على الأقل.",
+        "ده documentation standard بنمشي عليه كـ guideline، مش جزء من tool، مع إن ممكن تعمل database على أساسه.",
+        "أول اختيار هو السبب اللي الكتاب كاتبه، فده ماينفعش."
+       ]
+      },
+      {
+       "why": "الاتنين موجودين في قايمة الـ procedure: identifier وpurpose وspecial requirements وprocedure steps وغيرهم <bdi dir=\"ltr\">(Book 11.1.4)</bdi>.",
+       "ow": [
+        "الـ environmental needs مكانها الـ test case specification.",
+        null,
+        "الـ identifier موجود في كل document، بس الـ input specification مكانها الـ test case specification.",
+        "الـ test item مكانه الـ test case specification، والـ approach مكانه الـ test design specification."
+       ]
+      },
+      {
+       "why": "الـ DEFERRED معناها إن الـ bug غالبًا هيتصلح في releases جاية <bdi dir=\"ltr\">(Book 11.2.1)</bdi>.",
+       "ow": [
+        "بعد التصليح الـ developer بيغيّر الحالة لـ TEST.",
+        "لو الـ bug لسه موجود بعد التصليح الـ tester بيغيّرها لـ REOPENED.",
+        "الـ bug المتكرر مرتين حالته بتبقى DUPLICATE.",
+        null
+       ]
+      }
      ]
     },
     {
-     "why": "المحاضرة 8: الـ Six Sigma «نظام إدارة إحصائي مركّز على رضا العميل وتقليل الهدر وتحسين الجودة»، وبيقلل العيوب لـ 3.4 في المليون. هدفه يرفع رضا العميل، فالنقص فيه مستحيل يبقى ميزة.",
-     "ow": [
-      "ميزة حقيقية: تحسين الجودة ومنتج من غير عيوب <bdi dir=\"ltr\">(L8)</bdi>.",
-      null,
-      "ميزة حقيقية: الهدف الأساسي، 3.4 عيب في المليون أو أقل <bdi dir=\"ltr\">(L8)</bdi>.",
-      "ميزة حقيقية: مرحلة Improve في الـ DMAIC بتغيّر العمليات عشان تشيل العيوب والتكاليف والهدر <bdi dir=\"ltr\">(L8)</bdi>."
+     "items": [
+      {
+       "ans": "بنخطط للـ test cases عشان <b>4 أسباب</b>:<br>• الـ <b>Organization</b>: حتى المشروع الصغير ممكن يبقى فيه آلاف الـ test cases كتبها كذا tester على شهور أو سنين. التخطيط الكويس بيخلي الكل يراجعها ويستخدمها صح.<br>• الـ <b>Repeatability</b>: بنشغّل نفس الـ tests كذا مرة عشان نلاقي bugs جديدة ونتأكد إن القديمة اتصلحت. من غير تخطيط ماحدش هيعرف آخر cases اتشغلت إيه واتشغلت إزاي.<br>• الـ <b>Tracking</b>: لازم نعرف كام case كانت متخططة، وكام اتشغلت على آخر release، وكام pass وكام fail، وهل فيه cases اتسابت.<br>• الـ <b>Proof of testing (or not testing)</b>: في المشاريع عالية الخطورة لازم الـ team يثبت إنه شغّل الـ tests المتخططة، ولو الـ software نزل وفيه tests متسابة ده ممكن يبقى غير قانوني وخطر.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 11.1)</bdi>: أسماء الأسباب الأربعة وسطر على كل واحد."
+      },
+      {
+       "ans": "الـ test plan مكتوبة على مستوى عالي: بتقسم الـ software لـ modules بس مش بتقول كل module هيتختبر إزاي. الـ <b>test design specification</b> بتكمّل الحتة دي: <b>بتنظم وتوصف اختبار module معين</b>، من غير الـ cases المفصلة أو الخطوات. وفيها <b>5 أجزاء</b>:<br>• الـ <b>Identifiers</b>: رقم unique، وإشارة للـ test plan الكبيرة.<br>• الـ <b>Features to be tested</b>: زي الـ addition في الـ Calculator، وكمان إيه اللي هيتختبر بشكل غير مباشر وإيه اللي مش هيتختبر.<br>• الـ <b>Approach</b>: الـ technique المستخدمة والنتايج هتتأكد إزاي.<br>• الـ <b>Test case identification</b>: وصف عام وأرقام للـ cases والـ equivalence partitions، زي <bdi dir=\"ltr\">check the highest possible value: ID 17622</bdi>. القيم الفعلية <b>مش</b> بتتكتب هنا.<br>• الـ <b>Pass/fail criteria</b>: مثلاً pass لو كل الـ cases اتشغلت من غير bug، وfail لو 10% أو أكتر من الـ cases فشلت.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 11.1.2)</bdi>: الهدف وبعده الأجزاء الخمسة بمثال صغير."
+      },
+      {
+       "ans": "الـ <b>bug-tracking system</b> بيسجل كل bug و<b>بيتابعه طول الـ life cycle</b> من New لحد Closed. وبيساعد الـ team كله لأن:<br>• نظرة واحدة على الشاشة بتبين <b>حالة كل الـ bugs</b>: النوع والـ component والـ priority والـ environment والـ target version والـ fix version.<br>• كل واحد عارف <b>مين عليه أنهي task</b>.<br>• الـ programmer بيسجل <b>تفاصيل التصليح</b> (رقم السطر والـ module ونوع الـ error)، فالـ tester يعرف هيختبر إيه تاني.<br>• كل تغيير متسجل، فعندنا <b>history كامل</b> للقرارات، ولو التصليح مانفعش الـ bug بيتفتح تاني.<br>• بيجاوب بسرعة على أسئلة زي <bdi dir=\"ltr\">\"how many Priority 1 bugs are left?\"</bdi>، والورق مايعملش كده غير لما تقلّب فيه كله.<br>• أهم حاجة إن <b>مفيش bug بيضيع</b>. <br>أمثلة: <bdi dir=\"ltr\">Microsoft Access, Bugzilla, FogBugz</bdi>.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 11.2.2)</bdi>: الحالة وتوزيع الـ tasks والـ history وإن مفيش bug بيضيع."
+      },
+      {
+       "ans": "الـ <b>test procedure</b> (أو <b>test script</b>) <b>specification</b> فيها <b>تفاصيل تنفيذ الـ test cases خطوة بخطوة</b>. الـ test case بتقول نستخدم قيم إيه، والـ procedure بتقول نشغّلها إزاي. وفيها:<br>• الـ <b>Identifier</b>: بيربط الـ procedure بالـ test cases والـ test design بتوعها.<br>• الـ <b>Purpose</b>: هدف الـ procedure والـ cases اللي هتنفذها.<br>• الـ <b>Special requirements</b>: procedures تانية أو مهارات أو أجهزة خاصة.<br>• الـ <b>Procedure steps</b>، وبتشمل:<br>• الـ <b>Log</b> (النتايج هتتسجل إزاي) والـ <b>Setup</b> (التجهيز) والـ <b>Start</b><br>• الـ <b>Procedure</b> (خطوات التشغيل) والـ <b>Measure</b> (النتايج هتتحدد إزاي)<br>• الـ <b>Shut down</b> (نوقف مؤقتًا لسبب مش متوقع) والـ <b>Restart</b> (نكمل من نقطة معينة) والـ <b>Stop</b> (نوقف بشكل منظم)<br>• الـ <b>Wrap up</b> (نرجّع الـ environment زي ما كانت) والـ <b>Contingencies</b> (نعمل إيه لو حاجة مشيت غلط) <br>مثال: procedure للـ Windows Calculator بتقول للـ tester يفتحه إزاي ويكتب إيه ويقارن النتيجة إزاي.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 11.1.4)</bdi>: التعريف وقايمة المحتويات (14 بند في الكتاب)."
+      },
+      {
+       "ans": "الكلام صح، لأن procedure زي دي بتقول نعمل <b>إيه</b> بس مش بتقول <b>إزاي</b>. الـ test procedure لازم <b>تعلّم حتى الـ tester الجديد</b> ينفذ الـ testing إزاي:<br>• من غير خطوات واضحة كل tester هيشغّل الـ cases بطريقته، فالنتايج <b>مش هينفع تتقارن أو تتكرر</b>.<br>• محتاجين خطوات الـ <b>setup والـ start</b>، وإلا الـ test ممكن يبدأ من حالة غلط.<br>• لازم الـ tester يعرف <b>يقيس النتايج ويسجلها</b> إزاي، مش يبلّغ وخلاص.<br>• لازم تقول نعمل إيه لو حاجة حصلت: <b>shut down وrestart وcontingencies</b>.<br>• بعد الـ test لازم الـ environment ترجع زي ما كانت (<b>wrap up</b>). <br>الـ <b>detailed procedure</b> بتعرّف الـ tester إيه اللي هيتختبر بالظبط وإزاي. مثال: جملة <bdi dir=\"ltr\">\"test Calculator\"</bdi> مش كفاية، لكن <bdi dir=\"ltr\">\"start Calculator, type 1+1=, check that 2 is displayed, log the result\"</bdi> كفاية.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 11.1.4)</bdi>: أهم جملة إن الـ procedure لازم تعلّم tester جديد ينفذ الـ testing إزاي."
+      },
+      {
+       "ans": "<b>لأ.</b> مفيش software خالي تمامًا من الـ defects، وفيه bugs بنسيبها عن قصد. الأسباب:<br>• الـ <b>priority قليلة</b>: الـ bug مش مهم دلوقتي، فبيبقى <b>deferred</b>.<br>• معاد الـ <b>release قريب جدًا</b>: مفيش وقت للتصليح وإعادة الاختبار، فبيتأجل لـ release جاية.<br>• الـ bug <b>مالوش تأثير كبير</b> على الـ software.<br>• الـ bug <b>مش legitimate</b>: الـ developer بيعمله <b>reject</b>، مثلاً لأن الـ behavior ماشي مع الـ specification.<br>• الـ bug <b>duplicate</b> لـ bug تاني متسجل.<br>• التصليح نفسه <b>risky</b>: تغيير الكود ممكن يعمل bugs جديدة أسوأ.<br>• الـ bug <b>مش عارفين نكرره</b>، فسببه مش معروف (معلومة عامة). <br>مثال: غلطة إملائية نادرة في صفحة help اتلقت قبل الـ release بيوم بتتأجل، لكن crash وإنت بتعمل save لملف ماينفعش يتأجل.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 11.2.1)</bdi> (الـ Deferred والـ Rejected والـ Duplicate) و<bdi dir=\"ltr\">(Book 11.2.2)</bdi> (التصليح الـ risky) و<bdi dir=\"ltr\">(Book 10.1)</bdi> (مفيش software من غير defects)."
+      },
+      {
+       "ans": "الـ <b>spreadsheet</b> هو الحل العملي الوسط بين الأنظمة الأربعة: in your head وpaper وspreadsheet وcustom database.<br>• بيدي <b>نظرة سريعة على حالة الـ testing</b> لأن كل تفاصيل الـ test cases في مكان واحد.<br>• سهل <b>تعمله وتستخدمه</b>.<br>• بيبقى <b>إثبات كويس إن الـ testing اتعمل</b>.<br>• بيتابع الـ <b>test suites والـ test cases</b>، كل case في صف، والأعمدة للـ ID والاسم والـ tester والتاريخ والـ pass/fail.<br>• أحسن من إنك تعتمد على دماغك، وده ماينفعش في مشروع حقيقي، وأحسن من الورق اللي ينفع للمشاريع الصغيرة جدًا بس. <br><b>العيب</b>: مع آلاف الـ test cases <b>أحسن</b> طريقة هي <b>Test Case Management Tool</b>، يعني database معمولة للـ test cases زي HP Quality Center أو Testopia. فالـ spreadsheet عملي ومفضل، بس مش الأحسن للمشاريع الكبيرة.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 11.1.5)</bdi>، النظام التالت (spreadsheet)، مع مقارنته بالتلاتة التانيين."
+      },
+      {
+       "ans": "<b>أيوه، موافق.</b> عدد الـ test cases غالبًا بالآلاف، ومن غير طريقة لإدارتها الـ testers هيتوهوا في الـ documentation. التنظيم بيخلي الـ team يجاوب على:<br>• هنشغّل <b>أنهي test cases</b>، و<b>كام واحدة</b>، وهتاخد وقت قد إيه؟<br>• نقدر نختار <b>test suite</b> (مجموعة cases مرتبطة ببعض) لـ feature معينة؟<br>• نتيجة كل case <b>pass ولا fail</b> متسجلة؟<br>• أنهي cases من اللي فشلت <b>كانت فاشلة المرة اللي فاتت كمان</b>؟<br>• كام <b>في المية</b> من الـ cases نجحت؟ <br>وفيه <b>4 أنظمة</b>:<br>• نظام <b>In your head</b>: بس لو الـ software لاستخدامك الشخصي.<br>• نظام <b>Paper/documents</b>: للمشاريع الصغيرة جدًا، والـ checklist الممضية إثبات قانوني كويس.<br>• نظام <b>Spreadsheet</b>: مفضل وعملي وبيدي نظرة سريعة.<br>• نظام <b>Custom database</b>: أحسن طريقة، يعني test case management tool.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 11.1.5)</bdi>: الأسئلة اللي لازم نعرف نجاوبها والأنظمة الأربعة."
+      },
+      {
+       "ans": "الـ IEEE 829 هو <b>Standard for Software Test Documentation</b>. ومنتشر لأنه بيمثل <b>طريقة logical and reasonable للـ test planning</b>:<br>• بيحدد الـ <b>documents ومحتوياتها</b>: الـ test plan والـ test design والـ test case والـ test procedure specifications والـ test incident report.<br>• اللي بيمشي عليه بيحقق <b>الأهداف الأربعة</b> للتخطيط: organization وrepeatability وtracking وproof of testing.<br>• بيدي الكل <b>نفس المصطلحات والشكل</b>، فالمراجعة بتبقى سهلة.<br>• الـ standard <b>مرن</b>: بنستخدمه كـ <b>guideline</b>، ونفس المعلومات ممكن تبقى في document أو spreadsheet أو database. <br>وبنلتزم بيه <b>بالحرف</b> بس لو نوع الـ software أو سياسة الشركة أو الصناعة بتطلب كده، زي المشاريع الحكومية. غير كده ممكن كل test case تاخد صفحة كاملة، فالـ teams بتختصر.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 11.1.1)</bdi>: جملة <bdi dir=\"ltr\">\"logical and reasonable method\"</bdi> هي اللي عليها الدرجة، و<bdi dir=\"ltr\">(Book 11.1.3)</bdi> فيه نقطة الـ guideline."
+      },
+      {
+       "ans": "عشان العملية تبقى disciplined الـ testers بيعملوا طرق وقواعد تخليها تمشي بسلاسة. التخطيط الدقيق للـ test cases خطوة في ده، وقايم على <b>4 حاجات</b>:<br>• الـ <b>Organization</b>: آلاف الـ test cases من كذا tester بتترتب عشان الـ team كله يراجعها ويستخدمها.<br>• الـ <b>Repeatability</b>: نقدر نشغّل نفس الـ tests بالظبط تاني عشان نلاقي bugs جديدة ونتأكد من التصليحات.<br>• الـ <b>Tracking</b>: عارفين كام case متخططة، وكام اتشغلت ونجحت وفشلت واتسابت.<br>• الـ <b>Proof of testing</b>: نقدر نثبت إيه اللي اتختبر، وده مهم جدًا في المشاريع عالية الخطورة. <br>والعكس هو الـ <b>code-and-fix</b> أو الـ <b>ad hoc testing</b>، مفيش plan حقيقية، والـ testers بيخمنوا يختبروا إيه وهل اللي لقوه bug فعلاً. مثال: بعد تصليح bug، الـ team اللي مخطط بيعيد نفس الـ cases المترقمة ويقارن النتايج، واللي مش مخطط مايقدرش.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 11.1)</bdi>: نفس الأسباب الأربعة بتوع السؤال الأول، مع المقارنة بالـ code-and-fix والـ ad hoc testing."
+      },
+      {
+       "ans": "<b>أيوه.</b> الـ life cycle <b>البسيطة</b> فيها 3 حالات: <b>Open</b> (الـ tester بلّغ) و<b>Resolved</b> (الـ programmer صلّح) و<b>Closed</b> (الـ tester اتأكد). في الواقع فيه قرارات أكتر، فمحتاجين حالات أكتر:<br>• حالة <b>New</b>: لسه متسجل لأول مرة.<br>• حالة <b>Open</b>: الـ project manager وافق إنه حقيقي.<br>• حالة <b>Assign</b>: اتسلّم لـ developer.<br>• حالة <b>Test</b>: اتصلح ورجع للـ testing team.<br>• حالة <b>Verified</b>: الـ tester أكد إنه راح.<br>• حالة <b>Closed</b>: اتصلح واتختبر وبقى verified وvalidated. <br>والتعقيد بييجي من <b>الطرق الجانبية</b>:<br>• حالة <b>Deferred</b>: هيتصلح في release جاية.<br>• حالة <b>Rejected</b>: مش bug حقيقي.<br>• حالة <b>Duplicate</b>: متكرر، أو اتنين bugs على نفس الـ feature.<br>• حالة <b>Reopened</b>: لسه موجود بعد التصليح، فبيلف الـ life cycle من تاني.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 11.2.1)</bdi>، رسمة 11.5 و11.6: قارن البسيطة بالـ 10 حالات، ورسم Figure 11.6 بيفيد."
+      },
+      {
+       "ans": "هدف الـ <b>Test Incident Report</b> هو <bdi dir=\"ltr\">\"<b>to document any event that occurs during the testing process and which requires investigation</b>\"</bdi>، يعني باختصار <b>تسجيل bug</b>. وبيدي الـ programmer تفاصيل كفاية عشان يلاقيه ويصلحه. وفيه <b>4 أجزاء</b>:<br>• الـ <b>Identifier</b>: رقم unique بنوصل بيه للـ bug.<br>• الـ <b>Summary</b>: جملة قصيرة، ومعاها إشارة للـ software version والـ test procedure والـ test case والـ test specification.<br>• الـ <b>Incident description</b>: التاريخ والوقت، واسم الـ tester، والـ hardware والـ software configuration، والـ inputs، وخطوات الـ procedure، والـ expected results، والـ actual results، ومحاولات التكرار، وأي ملاحظات تانية.<br>• الـ <b>Impact</b>: الـ severity والـ priority، والتأثير على الـ test plan والـ specifications والـ procedures والـ cases. <br>الـ standard <b>مش</b> بيحدد format للتقرير، ممكن يبقى ورقة أو automated database.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 11.2.2)</bdi>: الهدف بالنص وبعده الأجزاء الأربعة."
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "ans": "<b>الـ outline</b><br>• <b>الهدف</b>: الـ system يحسب ضريبة العقار ويسجلها ويحصّلها صح.<br>• <b>الـ features to be tested</b>: تسجيل العقار، حساب الضريبة، الدفع، غرامة التأخير، التقارير، الـ login.<br>• <b>الـ approach</b>: black box بـ equivalence classes و boundaries، و regression automated للحساب.<br>• <b>البيئة والناس والجدول</b>: test database واتنين testers ومواعيد قبل موسم الضرايب.<br>• <b>الـ pass / fail</b>: كل نتيجة تساوي المحسوبة بالإيد.<br><b>الـ test cases ← والمتوقع</b> (بافتراض الضريبة 2% من القيمة وغرامة 10%)<br>• تسجيل عقار ببيانات كاملة ← يتسجل برقم مميز.<br>• تسجيل من غير مالك ← يترفض برسالة.<br>• قيمة 500,000 ← الضريبة <b>10,000</b>.<br>• قيمة صفر أو سالبة ← تترفض.<br>• دفع 10,000 آخر يوم ← يتقبل من غير غرامة.<br>• دفع متأخر يوم ← <b>11,000</b>.<br>• دفع نفس الفاتورة مرتين ← التانية تترفض.<br>• عقار معفي ← الضريبة صفر.<br>• password غلط ← ميدخلش.<br>• التقرير السنوي ← الإجمالي يساوي مجموع الدفعات.",
+       "why": "الكتاب كاتب الـ task من غير إجابة (في <bdi dir=\"ltr\">Unit 11, 11.1</bdi>). العناوين من عناصر الـ test plan في الكتاب، ونسبة 2% و10% افتراض عشان النتايج تبقى محددة."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "الـ software quality خليط من factors بيختلف من application للتانية <bdi dir=\"ltr\">(Book 12.1)</bdi>.",
+       "ow": [
+        "اختيار True عكس النص: مثلاً الـ integrity (التحكم في الـ access) مهمة في سيستم بنك أكتر بكتير من لعبة بسيطة.",
+        null
+       ]
+      },
+      {
+       "why": "المبادئ دي ينفع تتطبق كمان على كل أنشطة الـ IT التانية <bdi dir=\"ltr\">(Book 12.3)</bdi>.",
+       "ow": [
+        "اختيار True بيقلب الجملة: كلام الكتاب إن الـ quality management مفيد لأي صناعة، ومنها الـ IT.",
+        null
+       ]
+      },
+      {
+       "why": "الـ management team بتاع الشركة هو اللي بيحط الـ quality assurance policies والـ objectives <bdi dir=\"ltr\">(Book Unit 12, Introduction)</bdi>.",
+       "ow": [
+        "اختيار True بيدي الشغل للناس الغلط: الـ test group شغله يلاقي الـ bugs ويتأكد إنها اتصلحت.",
+        null
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "ده تعريف الكتاب للـ quality assurance <bdi dir=\"ltr\">(Book Unit 12, Introduction)</bdi>.",
+       "ow": [
+        null,
+        "الـ configuration management بيسجل الـ configuration items وعلاقتها ببعض في الـ IT service support.",
+        "الـ software testing بيشغّل السيستم في ظروف محددة عشان يلاقي bugs، وهو جزء من الـ QA بس.",
+        "الـ release management بينفذ التغييرات في الـ IT services (تخطيط وتصميم وبناء واختبار)."
+       ]
+      },
+      {
+       "why": "الـ auditing الدوري والـ reporting هم الـ tools الأساسية للـ quality control، والـ audit report هو اللي بيوصل المعلومة للـ management <bdi dir=\"ltr\">(Book 12.1)</bdi>.",
+       "ow": [
+        "الـ service continuity management بيحافظ على الـ IT services شغالة لو حصلت مشكلة كبيرة في الـ business.",
+        "الـ usability دي quality factor: المجهود عشان تتعلم البرنامج وتشغّله.",
+        null,
+        "الـ capacity management بيوفر احتياجات الـ performance الحالية والجاية للـ IT infrastructure."
+       ]
+      },
+      {
+       "why": "الـ service desk هو نقطة الاتصال الأساسية مع العملاء في الـ IT service support <bdi dir=\"ltr\">(Book 12.3)</bdi>.",
+       "ow": [
+        "الـ problem management بيقلل تأثير الـ incidents والـ problems اللي سببها errors في الـ infrastructure.",
+        "الـ change management بينظم التغييرات في الـ IT services ويتحكم فيها.",
+        "الـ financial management مسؤول عن الـ budgeting والـ accounting والـ charging للـ IT services.",
+        null
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "الـ testability عن البرنامج يقدر ينفذ الـ intended function لحد فين <bdi dir=\"ltr\">(Book 12.1)</bdi>.",
+       "ow": [
+        null,
+        "الـ portability هي المجهود عشان تنقل البرنامج من بيئة للتانية.",
+        "الـ reusability هي قد إيه ينفع تستخدم البرنامج تاني في applications تانية.",
+        "الـ flexibility هي المجهود عشان تعدّل في البرنامج."
+       ]
+      },
+      {
+       "why": "الـ SQA بيضمن إن الـ principles والـ methods والـ procedures موجودة ومناسبة وبتتنفذ صح <bdi dir=\"ltr\">(Book 12.2.1)</bdi>.",
+       "ow": [
+        "الـ quality control بيقارن المنتج بالـ standards ويصلّح المخالفات.",
+        null,
+        "الـ testing هدفه الاكتشاف: بيلاقي الـ bugs ويتابعها لحد ما تتصلح.",
+        "الـ metrics بتدي قياسات بس بتساعد في تقييم الـ process والـ product."
+       ]
+      },
+      {
+       "why": "الـ capacity management بيضمن إن الـ capacity والـ performance الحالية والجاية تتوفر في وقتها وبالتكلفة المتفق عليها <bdi dir=\"ltr\">(Book 12.3)</bdi>.",
+       "ow": [
+        "الـ problem management بيقلل التأثير السيئ للـ incidents والـ problems.",
+        null,
+        "الـ change management بيتحكم في تغييرات الـ IT services عشان يقلل ضررها.",
+        "الـ configuration management بيحدد الـ configuration items ويسجلها ويعمل عنها reports."
+       ]
+      },
+      {
+       "why": "دي task من الـ software testing، أول واحدة في قايمته، فهي مش من الـ SQA <bdi dir=\"ltr\">(Book 12.2.1)</bdi>.",
+       "ow": [
+        "دي أول task في الـ QA tasks الأساسية في الكتاب.",
+        "دي تاني task في الـ QA: guidelines لكل خطوة.",
+        "دي تالت task في الـ QA: checklists لكل خطوة.",
+        null
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "ans": "الـ SQA واخد أهمية أكبر لأنه <b>أوسع من الـ testing</b> وبيشتغل <b>قبل ما الـ bugs تظهر</b>:<br>• الهدف: الـ testing <b>بيكتشف</b> الـ bugs ويتأكد إنها اتصلحت. الـ SQA <b>بيمنع</b> الـ defects بإنه يحسّن الـ development process.<br>• التركيز: الـ testing بيشغّل السيستم في ظروف normal وabnormal ويقيّم الـ output. الـ SQA بيغطي <b>كل خطوة في الـ process</b> بـ standards وguidelines وchecklists.<br>• الـ <b>Scope</b>: مسؤولية الـ SQA group <b>أكبر</b> من الـ testing group، والـ testing جزء منها.<br>• الطرق: الـ SQA بيستخدم models زي <b>ISO 9000 وCMM</b>.<br>• النتيجة: الـ testing مايقدرش يحط quality في منتج معمول غلط، ومنع الـ defect أرخص من إنك تلاقيه وتصلّحه بعدين. <br>مثال: الـ testing لقى نفس غلطة الـ input في 10 شاشات، فالـ SQA يضيف coding standard عشان ماتحصلش تاني.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 12.2.1)</bdi>: الـ detection قصاد الـ prevention، والـ scope الأكبر للـ SQA."
+      },
+      {
+       "ans": "الـ factors <b>مجموعتين</b>:<br>• عوامل <b>directly measured</b>: الـ errors والـ lines of code والـ unit time.<br>• عوامل <b>indirectly measured</b>: مابتتقاسش مباشرة، زي الـ usability والـ maintainability. <br>والـ <b>indirect factors</b> هي:<br>• الـ <b>Reliability</b>: بيعمل وظيفته بالدقة المطلوبة.<br>• الـ <b>Efficiency</b>: محتاج resources وكود قد إيه.<br>• الـ <b>Integrity</b>: التحكم في الـ access للـ software.<br>• الـ <b>Usability</b>: مجهود إنك تتعلمه وتشغّله.<br>• الـ <b>Maintainability</b>: مجهود إنك تلاقي error وتصلّحه.<br>• الـ <b>Flexibility</b>: مجهود التعديل في البرنامج.<br>• الـ <b>Testability</b>: البرنامج ينفذ وظيفته المطلوبة لحد فين (بكلام الكتاب).<br>• الـ <b>Portability</b>: مجهود نقله لبيئة تانية.<br>• الـ <b>Reusability</b>: ينفع نستخدمه في applications تانية قد إيه. <br>والخليط <b>بيختلف</b>: في سيستم متابعة مرضى الـ reliability أهم حاجة، وفي البنك الـ integrity، وفي لعبة موبايل الـ usability والـ efficiency.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 12.1)</bdi>: المجموعتين والـ 9 indirect factors (في Lecture 6 على الموقع 8 بس، من غير Testability)."
+      },
+      {
+       "ans": "الـ <b>ITSM</b> (IT Service Management) هو إدارة الـ IT infrastructure والـ IT services مع بعض. وبيضمن إن الخدمات توصل بـ <b>مستوى الـ quality المتفق عليه</b>، عن طريق نوعين: <br><b>النوع الأول Service support</b>: توصيل الخدمات <b>اليومية operational</b> بكفاءة:<br>• الـ <b>Service desk</b>: نقطة الاتصال الأساسية مع العملاء.<br>• الـ <b>Incident management</b>: بيرجّع الشغل لطبيعته بسرعة.<br>• الـ <b>Problem management</b>: بيقلل تأثير المشاكل اللي سببها الـ infrastructure.<br>• الـ <b>Configuration والـ change والـ release management</b>: تسجيل الـ items والتحكم في التغييرات وتنفيذها. <br><b>النوع التاني Service delivery</b>: <b>تخطيط وتحكم وإدارة على المدى الطويل</b>:<br>• الـ <b>Service-level والـ availability والـ capacity management</b>: الـ quality المتفق عليها والـ uptime والـ performance.<br>• الـ <b>Service continuity والـ security management</b>: خدمات ثابتة ومحمية.<br>• الـ <b>Financial والـ applications والـ software asset management</b>: التكاليف وعمر الـ applications والـ software assets. <br>وأهم الـ standards المرتبطة بيه <b>ISO 20000 وCobiT</b>.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 12.3)</bdi>، الـ ITSM processes: 6 عمليات support و8 عمليات delivery."
+      },
+      {
+       "ans": "<b>الفكرة واحدة</b> بس <b>طريقة التطبيق مختلفة</b>. في أي صناعة الـ quality control هو <b>inspection بعد ما المنتج يخلص وقبل ما يتشحن للعميل</b>، عشان نمنع أي منتج مش مطابق. الاتنين بيقارنوا المنتج بالـ standards، وبيستخدموا audits وreports، وبيصلّحوا المخالفات. <br><b>الفرق في الـ software</b>:<br>• المنتج <b>مش حاجة ملموسة</b>، فبنفحصه بإننا <b>نشغّله</b> في ظروف controlled، سواء normal أو abnormal، مش بإننا نقيس خامات.<br>• أنشطة الـ control هي الـ <b>unit والـ integration والـ system testing</b> ومعاهم الـ inspection reviews.<br>• القياسات بتاعته software factors: الـ errors والـ reliability والـ usability والـ maintainability.<br>• المصنع بيفحص النسخ لأنها ممكن تختلف، لكن نسخ الـ software متطابقة، فالـ defects بتيجي من الـ <b>design والـ coding</b> (معلومة عامة).<br>• أي variation بتتسجل و<b>ترجع للـ development team</b>. <br>مثال: المصنع بيقيس عينات كاوتش، والـ software team بيشغّل test cases على الـ login module.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 12.1)</bdi>، جزء Software Quality Control، والمقارنة بالمصنع معلومة عامة."
+      },
+      {
+       "ans": "غير إننا نعمل standard process، <b>باقي الـ QA tasks الأساسية</b> هي:<br>• نحط <b>guidelines لكل خطوة</b> في الـ process، زي الـ requirement templates والـ design methodologies والـ coding standards.<br>• نعمل <b>checklists لكل خطوة</b>، ونراجع نتايج كل خطوة على الـ guidelines والـ checklists.<br>• نعمل <b>quality factors وquality criteria وquality metrics</b>، ونحدد مجموعة كاملة من الـ quality factors. <br>والـ QA group كمان:<br>• بيفحص <b>الـ standards والـ methodologies</b> اللي المشروع ماشي عليها.<br>• بيتابع ويقيّم <b>الـ development process</b> ويدي <b>feedback</b> على مشاكلها.<br>• بيقرر المنتج <b>جاهز للـ release ولا لأ</b>. <br>مثال: في الـ usability testing المستخدمين اتلخبطوا بين <bdi dir=\"ltr\">\"open new window\"</bdi> و<bdi dir=\"ltr\">\"replace current window\"</bdi>، فالـ SQA team بعت الـ metric دي للـ designers و<b>الـ user interface standard اتغيّر</b>.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 12.2.1)</bdi>، الـ QA tasks من 2 لـ 4، ودور الـ QA group."
+      },
+      {
+       "ans": "<b>أيوه، موافق.</b> أي صناعة فيها processes وعملاء وdefects محتملة، فأي صناعة تقدر توجّه الـ quality بتاعتها وتتحكم فيها. مبادئ الـ software بتتطبق كمان على كل أنشطة الـ IT، وهي مبادئ <b>عامة</b>:<br>• نحدد <b>الـ processes المهمة</b> وترتيبها.<br>• نخطط لـ <b>منع الـ defects</b> بدل ما نكتشفها بس.<br>• نستخدم <b>standards</b> عشان نوصل لمستوى التحكم المناسب.<br>• نحل <b>المشاكل</b> زي الـ bugs والـ defects والـ errors.<br>• نحدد ونكتب <b>الـ customer requirements</b>.<br>• نتابع ونقيس <b>الـ performance</b>.<br>• نضمن الـ quality لما نعمل <b>outsourcing</b>. <br>أمثلة: شركة عربيات لازم تفحص قطعها، لأن foot mat جودتها قليلة خلّت <b>Toyota</b> تسحب ملايين العربيات في 2009-2010. والمستشفى بتكتب احتياجات المرضى وتقيس خدمتها. وشركة الـ IT بتستخدم <b>ITSM</b> عشان الخدمة تفضل بالـ quality المتفق عليها. ومعايير <b>ISO 9000</b> كمان generic وتنفع لأي مؤسسة.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 12.3)</bdi>: المبادئ السبعة، ومثال Toyota في مقدمة اليونت."
+      },
+      {
+       "ans": "تعريف التلاتة:<br>• الـ <b>Quality</b>: هي conformance to requirements (كلام Crosby سنة 1979). والـ ISO بيعرّفها إنها كل features وcharacteristics المنتج أو الخدمة اللي بتخليه يقدر يلبي stated or implied needs. يعني مفيش defects والمستخدم راضي.<br>• الـ <b>Quality control (QC)</b>: أنشطة <b>بتقيّم جودة المنتج اللي اتعمل</b>. هو inspection بعد ما المنتج يخلص وقبل الشحن، وبيصلّح المخالفات. يعني <b>detection</b> وتركيزه على الـ <b>product</b>. والـ tools الأساسية auditing وreporting. مثال: الـ system testing.<br>• الـ <b>Quality assurance (QA)</b>: خطوات متخططة ومنظمة بتضمن إن الـ standards والـ methods والـ procedures مناسبة وبتتنفذ صح. يعني <b>prevention</b> وتركيزه على الـ <b>process</b>، وبيستخدم models زي ISO 9000 وCMM. مثال: coding standards وchecklists. <br>باختصار: الـ QA بيبني الـ quality جوه المنتج، والـ QC بيتأكد إنها موجودة.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 12.1)</bdi> والمقدمة: التعريفات التلاتة والفرق بين QA وQC (زي جدول Lecture 6 على الموقع)."
+      },
+      {
+       "ans": "الـ <b>IT service delivery</b> نوع من نوعين في الـ ITSM، والتاني service support بتاع الشغل اليومي. وفيه <b>8 processes</b>:<br>• الـ <b>Service-level management</b>: بيخطط ويتفاوض ويعمل reports ويشرف على quality الخدمات بالتكلفة المتفق عليها.<br>• الـ <b>Availability management</b>: بيحافظ على مستوى خدمة مستمر وتكلفته معقولة.<br>• الـ <b>Capacity management</b>: بيوفر الـ capacity والـ performance الحالية والجاية في وقتها.<br>• الـ <b>Service continuity management</b>: بيخلي الخدمات ثابتة حتى لو حصل توقف كبير في الـ business.<br>• الـ <b>Financial management</b>: الـ budgeting والـ accounting والـ charging عشان نتحكم في تكاليف الـ IT.<br>• الـ <b>Security management</b>: بيقلل الـ security incidents ويحمي الـ privacy والـ integrity والـ availability.<br>• الـ <b>Applications management</b>: بيدير الـ applications من أول الـ setup لحد ما تخرج من الخدمة.<br>• الـ <b>Software asset management</b>: بيتحكم في الـ software assets بتاعة المؤسسة ويحميها. <br>مثال: قبل ما نتايج الامتحانات تنزل، الـ capacity management بيزود servers عشان الموقع مايبطأش.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 12.3)</bdi>، جزء Service Delivery: الـ 8 processes وسطر لكل واحدة."
+      },
+      {
+       "ans": "لأنها كانت <b>عندها مشاكل في الـ quality</b> ومحتاجة طريقة standard <b>تدير بيها الـ product lifecycle</b>. من غير standard metrics الشركة مش هتقدر تقيس الـ quality بنفس الطريقة في كل مكان. والـ standardized metrics بتديها:<br>• قياسات <b>للـ product life cycle كله</b>، فيها الـ base metrics واللي اتجمعت من الـ stakeholders.<br>• تعريف <b>واضح لكل metric</b> عشان الكل يفهمها بنفس المعنى.<br>• قيمة <b>لكل metric</b> بتتحدد وتتطبق على كل phase.<br>• أساس <b>لقرارات الـ management</b> عند الـ project managers.<br>• احتمال أقل <b>لتأخير الـ software releases</b> مع الحفاظ على quality عالية.",
+       "why": "الـ case study في آخر سيكشن <bdi dir=\"ltr\">(Book 12.3)</bdi>: الإجابة المباشرة هي مشاكل الـ quality، وبعدها العوامل التلاتة."
+      },
+      {
+       "ans": "الحل كان <b>test metrics framework</b> اتعمل مع شركة التأمين بالخطوات دي:<br>• تقييم <b>الوضع الحالي</b>: عن طريق <b>interview questionnaire</b> فيه <b>checklist</b> و<b>rating scale</b>.<br>• جمع <b>آراء الـ stakeholders</b> في workshop واجتماعات يومية مع الـ project team لمراجعة الـ status.<br>• الاتفاق على <b>الـ framework</b> بتاع الـ metrics.<br>• تنفيذ <b>الـ test metric solution</b>، واستخدام الـ framework في الـ <b>knowledge transfer</b> لدعم المشروع. <br><b>النتايج</b>: operational excellence بفضل الـ test metrics، والـ project managers بقوا ياخدوا قرارات على أساس quality and progress metrics، وخطر <b>تأخير الـ schedule</b> قل، والـ quality العالية للـ application فضلت موجودة.",
+       "why": "الـ case study في آخر سيكشن <bdi dir=\"ltr\">(Book 12.3)</bdi>: الـ questionnaire وآراء الـ stakeholders والـ framework والتنفيذ والنتايج."
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "ans": "• <b>القياس حسب احتياج العميل</b>: زي رضا العميل والشكاوى.<br>• <b>نحدد الـ metrics والـ standards الأول</b>: كل metric ليه تعريف وقيمة مستهدفة قبل الشغل.<br>• <b>نقيس الـ process مش الـ product بس</b>: process compliance و reviews و audits بتقارير منتظمة.<br>• <b>نمنع الـ defects</b> مش نكتشفها بس.<br>• <b>نقيس في الـ life cycle كلها</b>: requirements و design و code و test و service.<br>• <b>القرار بالأرقام</b>: زي الـ defect density والـ defect removal rate ومستوى الخدمة.<br>• <b>تحسين مستمر</b>: نقارن بآخر نتايج ونتصرف.<br><b>الـ standards اللي بتطبقها</b>: الـ ISO 9000 والـ CMM / CMMI والـ Six Sigma، وللـ IT services الـ ISO 20000 والـ CobiT.",
+       "why": "الكتاب كاتب الـ task من غير إجابة (آخر <bdi dir=\"ltr\">12.3</bdi>). القايمة متجمعة من الـ Unit 12 والـ Unit 13 والـ Unit 14."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "ده تعريف الـ process compliance indicator بالظبط <bdi dir=\"ltr\">(Book 13.2)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False ينفع لو الكلام عن indicator تاني، زي progress اللي بيقيس كمية الشغل في كل phase."
+       ]
+      },
+      {
+       "why": "الـ metrics بتبين صحة الـ process والمشروع، وبتشوف الـ quality standards اتحققت بشكل منظم ولا لأ <bdi dir=\"ltr\">(Book 13.2)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False معناه إن المؤسسة هتعتمد على الآراء بس، والـ metrics معمولة أصلاً عشان تقلل الـ subjectivity."
+       ]
+      },
+      {
+       "why": "الـ quality measures لازم تبقى flexible ومتعرّفة بوضوح وسهلة الحساب وسهلة الفهم <bdi dir=\"ltr\">(Book 13.2)</bdi>.",
+       "ow": [
+        "اختيار True عكس الكتاب: مفيش مقاس واحد ينفع لكل المشاريع، فالـ measures الجامدة مش هتناسب الكل.",
+        null
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "الـ defect density بيحدد الأجزاء اللي بتطلع defects كتير في السيستم <bdi dir=\"ltr\">(Book 13.2)</bdi>.",
+       "ow": [
+        "الـ defect age profile بيقيس الـ defects اللي ماتحلتش خلال فترة.",
+        null,
+        "الـ stability بيشوف نواتج الـ phase ثابتة كفاية عشان ننقل للي بعدها ولا لأ.",
+        "الـ process compliance بيقيس التزام الـ developer بالـ procedures المعتمدة."
+       ]
+      },
+      {
+       "why": "الـ metrics اللي بنطلعها من الـ software هي الأساس لقرارات الـ testing والـ design <bdi dir=\"ltr\">(Book 13.2)</bdi>.",
+       "ow": [
+        "الـ organizational structures بترتب السلطة والـ communication، مش بتدي قياسات للقرارات.",
+        "الـ standards بتقول المستوى المطلوب إيه، لكن القياسات اللي بناخد عليها القرار بتيجي من الـ metrics.",
+        null,
+        "الـ development manager بيقود الـ programmers، لكن أساس القرار هو الـ metrics."
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "الـ process compliance بيقيس التزام الـ developer بالـ procedures اللي اتوافق عليها في أول المشروع <bdi dir=\"ltr\">(Book 13.2)</bdi>.",
+       "ow": [
+        null,
+        "الـ defect density بيحدد الأجزاء اللي فيها defects كتير.",
+        "الـ complexity بيقيس الكود معقد قد إيه.",
+        "مفيش indicator بالاسم ده، ده خلط بين defect density وdefect detection efficiency."
+       ]
+      },
+      {
+       "why": "الـ defect removal rate بيقيس عدد الـ defects اللي اتكشفت واتحلت خلال فترة <bdi dir=\"ltr\">(Book 13.2)</bdi>.",
+       "ow": [
+        "الـ defect density بيحدد الأجزاء اللي فيها defects كتير، ومالوش دعوة بفترة زمنية.",
+        "الـ defect age profile بيعد الـ defects اللي <b>ماتحلتش</b> خلال فترة، يعني عكس السؤال.",
+        "الـ defect detection efficiency بيعد الـ defects اللي اكتشفناها في phase معينة، مش اللي اتحلت.",
+        null
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "ans": "الـ structure بيحدد <b>الـ testers بيبلّغوا مين</b>، وده بيأثر على صوت الـ quality مسموع قد إيه. وفيه <b>3 أشكال مشهورة</b>:<br>• شكل <b>المشروع الصغير</b>: الـ testers والـ programmers بيبلّغوا الـ <b>development manager</b>. مستويات الإدارة قليلة فالـ communication سهل. العيب: هدف المدير إن الـ software يتعمل، فالـ bug reports ممكن يشوفها تعطيل، إلا لو عنده خبرة ومهتم بالـ quality.<br>• شكل <b>الـ test group والـ development group</b>: كل واحد له lead، والاتنين بيبلّغوا الـ <b>project manager</b>. الرأيين ليهم نفس الأهمية، بس <b>القرار الأخير للـ project manager</b>، وده مش كفاية للأنظمة الـ high-risk أو الـ mission-critical.<br>• شكل <b>الـ test أو الـ QA group اللي بيبلّغ الـ executive management</b>: مستقل عن المشروع، وبيحط standards وبيوصل الـ quality <b>للإدارة العليا مباشرة</b>. بس ماينفعش يحط أهداف quality مش منطقية. <br>ومفيش structure ينفع للكل: <b>one size does not fit all</b>.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 13.1)</bdi>، الرسومات من 13.1 لـ 13.3: ارسم أو سمّي كل structure مع ميزة وعيب."
+      },
+      {
+       "ans": "الـ <b>quality indicators</b> بتوري الـ management حالة المشروع بالأرقام، فيقدر يتصرف بدري. والـ <b>9 indicators</b> هي:<br>• الـ <b>Progress</b>: الشغل اللي الـ developer عمله في كل phase.<br>• الـ <b>Stability</b>: نواتج الـ phase ثابتة كفاية ننقل للي بعدها ولا لأ.<br>• الـ <b>Process compliance</b>: التزام الـ developer بالـ procedures المعتمدة.<br>• الـ <b>Quality evaluation effort</b>: المجهود في التقييم الداخلي للـ quality.<br>• الـ <b>Defect detection efficiency</b>: الـ defects اللي اتكشفت في phase معينة.<br>• الـ <b>Defect removal rate</b>: الـ defects اللي اتكشفت <b>واتحلت</b> خلال فترة.<br>• الـ <b>Defect age profile</b>: الـ defects اللي <b>ماتحلتش</b> خلال فترة.<br>• الـ <b>Defect density</b>: الأجزاء اللي بتطلع defects كتير.<br>• الـ <b>Complexity</b>: تعقيد الكود. <br>كل واحد بيجاوب على سؤال عند المدير. مثال: ماشيين في المعاد؟ الإجابة في progress. أنهي module محتاج testing أكتر؟ الإجابة في defect density. الـ bugs القديمة بتتراكم؟ الإجابة في defect age profile.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 13.2)</bdi>، جزء Software Quality Indicators: الأسماء التسعة ومعنى قصير لكل واحد."
+      },
+      {
+       "ans": "<b>لأ، مختلفين بس مرتبطين ببعض.</b><br>• الـ <b>metric</b> هي <b>قاعدة بنقيس بيها</b> صفة في الـ software، وبتطلع رقم. أمثلة: source lines of code وcyclomatic complexity وعدد صفحات الـ documentation.<br>• الـ <b>indicator</b> هو <b>variable بيتحط في حالة محددة حسب نتايج process</b>، وبيقول للـ management الوضع عامل إيه. أمثلة: progress وstability وdefect removal rate. <br>الفروق:<br>• السؤال: الـ metric بتجاوب على <b>قد إيه؟</b> والـ indicator بيجاوب على <b>ده كويس ولا وحش، ومحتاجين نتصرف؟</b><br>• الاستخدام: الـ metrics أساس قرارات الـ testing والـ design، والـ indicators بترد على <b>اهتمامات الـ management</b>.<br>• الأنواع: الـ metrics يا <b>product</b> (الحجم والصفحات) يا <b>process</b> (الوقت والـ methodology). <br>مثال: معلومة إن فيه 120 defect منهم 30 لسه مفتوحين دي من الـ metrics. لكن إن المشروع حالته مش stable وماينفعش ننقل للـ phase اللي بعدها، ده indicator.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 13.2)</bdi>: أول فقرة فيها التعريفين."
+      },
+      {
+       "ans": "أشهر <b>9 software metrics</b> هي:<br>• الـ <b>Code coverage</b>: أنهي أجزاء من الكود الـ tests شغّلتها.<br>• الـ <b>Bugs per line of code</b>: عدد الـ bugs بالنسبة لحجم الكود.<br>• الـ <b>Cyclomatic complexity</b> (بتاعة McCabe): تعقيد الـ module.<br>• الـ <b>Function point analysis</b>: بتقدّر حجم المشروع وتقيس الـ productivity من الـ functional requirements.<br>• الـ <b>Number of classes and interfaces</b>: حجم الـ object-oriented design.<br>• الـ <b>Cohesion</b>: أجزاء الـ module الواحد مرتبطة ببعض قد إيه (العالي أحسن).<br>• الـ <b>Coupling</b>: كل module معتمد على التانيين قد إيه (القليل أحسن).<br>• الـ <b>Order of growth</b>: وقت التشغيل بيزيد إزاي مع حجم الـ input.<br>• الـ <b>Source lines of code</b>: حجم البرنامج. <br>وهي يا <b>product metrics</b> (الجاهزية والحجم) يا <b>process metrics</b> (الوقت والـ methodology والخبرة). وكل مؤسسة بتختار حسب منتجها وهدفها: شركة ألعاب ممكن تهتم بالـ order of growth، وبنك يهتم بالـ code coverage والـ bugs.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 13.2)</bdi>: الأسماء التسعة. الكتاب معرّف 4 منهم بس في سيكشن 13.4، وباقي المعاني معلومات عامة."
+      },
+      {
+       "ans": "الـ <b>statistical quality assurance</b> معناها إننا نحسّن الـ quality من <b>بيانات الـ defects</b>، والـ quality metrics هي اللي بتدينا البيانات دي:<br>• الـ defects اللي بتظهر في <b>الـ maintenance phase</b> بتتسجل وتتعد.<br>• بنعرف <b>سبب</b> كل defect بالتفصيل، فناخد <b>الـ corrective action الصح</b>.<br>• بتبين <b>الـ defect trends</b>، وده بيساعدنا <b>نخطط للمنع</b>.<br>• بتوضح <b>صحة الـ process والمشروع</b>، والـ quality standards بتتحقق بشكل منظم ولا لأ.<br>• لأنها أرقام <b>بتقلل الـ subjectivity</b>، بس مش بتلغي حكم الإنسان. <br>مثال: اتسجل 100 defect بعد التسليم، 60 منهم من requirements مش واضحة. الـ metric شاورت على الـ requirements phase، فالـ team زوّد requirement reviews وعدّ تاني يشوف الرقم قل ولا لأ. من غير metrics كان هيبقى تخمين.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 13.2)</bdi>: سجّل، اعرف السبب، صلّح، شوف الـ trends، امنع. أرقام المثال من عندنا."
+      },
+      {
+       "ans": "الاتنين بيطلعوا وينزلوا مع بعض: <b>المنتج عالي الجودة بيرضي العميل، والمنتج الضعيف بيزعّله</b>. عشان كده الـ quality هي أهم مقياس لنجاح المشروع.<br>• الـ quality معناها إننا نحقق متطلبات العميل، فرضاه <b>نتيجة مباشرة</b> ليها.<br>• العميل الراضي بيثق في الشركة و<b>بيشتري تاني</b>، واللي مش راضي بيبلّغ عن bugs ويطلب تصليحات ويمشي.<br>• مشاكل العملاء بعد التسليم بنقيسها بالـ metrics وبتوصلنا لـ <b>corrective actions</b> بتعلّي الـ quality تاني. <br>فالـ <b>quality measures</b> لازم تحدد المشاكل وتقترح corrective actions، وتبقى <b>flexible ومتعرّفة بوضوح وسهلة الحساب وسهلة الفهم</b>، ومتاخدش وقت كتير. <br>مثال: app توصيل بيعمل crash عند الدفع بيخسر عملاءه حتى لو شكله جميل، وبعد تصليح الـ defect التقييمات بتتحسن.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 13.2)</bdi>، آخر فقرة: جملة الـ quality العالية والضعيفة وصفات الـ measures الكويسة."
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "ans": "<b>الـ quality indicators اللي في الـ unit، وهما 9</b><br>• الـ <b>progress</b>: الشغل اللي اتعمل في كل phase.<br>• الـ <b>stability</b>: الـ phase ثابتة كفاية عشان نكمل؟<br>• الـ <b>process compliance</b>: الالتزام بالـ procedures.<br>• الـ <b>quality evaluation effort</b>: مجهود التقييم الداخلي.<br>• الـ <b>defect detection efficiency</b>: عدد الـ defects اللي اتكشفت في phase.<br>• الـ <b>defect removal rate</b>: اللي اتكشف <b>واتحل</b> خلال مدة.<br>• الـ <b>defect age profile</b>: اللي <b>لسه متحلش</b> خلال مدة.<br>• الـ <b>defect density</b>: الأجزاء اللي فيها defects أكتر.<br>• الـ <b>complexity</b>: تعقيد الكود.<br><b>مقاييس الـ complexity</b>: الـ McCabe cyclomatic complexity والـ Halstead.<br><b>وفي الـ keywords كمان</b>: code coverage و coupling و function point analysis.<br><b>خد بالك</b>: الـ removal rate يعني اتحل، والـ age profile يعني لسه متحلش.",
+       "why": "موجودة في <bdi dir=\"ltr\">Unit 13, 13.2</bdi> والـ keywords في <bdi dir=\"ltr\">13.4</bdi>. كل اللي في القايمة من الكتاب."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "اليونت بتوصفه إنه طريقة realistic and sensible بتشجع على approach منظم في تطوير المنتج <bdi dir=\"ltr\">(Book Unit 14, Introduction)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False غلط لأن السيستم ده معمول أصلاً عشان الشغل يبقى منظم ويتحسن باستمرار."
+       ]
+      },
+      {
+       "why": "الـ standards دي قواعد للـ development والـ testing والـ maintenance بتوع الـ software <bdi dir=\"ltr\">(Book 14.3)</bdi>.",
+       "ow": [
+        "اختيار True بيتكلم عن حاجة تانية: الـ standards دي عن الـ software والـ processes بتاعته، مش الأجهزة.",
+        null
+       ]
+      },
+      {
+       "why": "الـ CMM بيقيس maturity الـ development process وبيوجّه الشركات إزاي تحسّن الـ software quality <bdi dir=\"ltr\">(Book 14.1)</bdi>.",
+       "ow": [
+        "اختيار True بيتجاهل الفوايد: الشركات بتعرف بالـ CMM مستواها، وتتحسن خطوة خطوة، وتجيب تمويل للمشاريع.",
+        null
+       ]
+      },
+      {
+       "why": "الـ maturity model ينفع يتستخدم كـ model للـ evaluation وguide للـ analysis <bdi dir=\"ltr\">(Book 14.1)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False معناه إنه للتحسين بس، لكن المؤسسات بتستخدم الـ levels كمان عشان تقيّم وضعها الحالي."
+       ]
+      },
+      {
+       "why": "الـ CMM معمول أساسًا لشركات الـ software development <bdi dir=\"ltr\">(Book 14.1)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False مش صح: الـ CMM بينفع في مجالات قريبة زي الـ project والـ risk management، بس أساسه الـ software development."
+       ]
+      },
+      {
+       "why": "الـ CMMI طلع في 2002 عشان يحسّن استخدام الـ maturity models في الـ software engineering <bdi dir=\"ltr\">(Book 14.1.1)</bdi>.",
+       "ow": [
+        null,
+        "اختيار False محتاج تاريخ أو هدف تاني، والكتاب كاتب ده بالظبط. والـ CMMI بيغطي الـ software والـ systems engineering."
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "الـ CMM هو طريقة التقييم المنتشرة والمفضلة للـ software <bdi dir=\"ltr\">(Book 14.1)</bdi>.",
+       "ow": [
+        "الـ ISO 9000 مجموعة quality standards عامة لأي مؤسسة، مش طريقة تقييم للـ software.",
+        null,
+        "الـ ISO/IEC 12207 هو standard للـ software life cycle processes.",
+        "الـ Key Process Area جزء جوه الـ CMM: مجموعة أنشطة مرتبطة بتحقق goals."
+       ]
+      },
+      {
+       "why": "الخمسة هم Initial وRepeatable وDefined وQuantitatively Managed وOptimizing <bdi dir=\"ltr\">(Book 14.1.1)</bdi>.",
+       "ow": [
+        "تلاتة قليل، كده هنقف عند Defined.",
+        "تمانية ده عدد الـ quality management principles في الـ ISO 9000.",
+        "عشرين ده عدد الـ crucial elements في الـ ISO 9000.",
+        null
+       ]
+      },
+      {
+       "why": "في Level 1 الـ processes مش منظمة كويس وبتتغير بسرعة <bdi dir=\"ltr\">(Book 14.1.1)</bdi>.",
+       "ow": [
+        null,
+        "الـ internal quality audits عنصر في الـ ISO 9000، مش وصف Level 1.",
+        "الـ capability baselines بتظهر في Level 4 بس، يعني Quantitatively Managed.",
+        "إدارة الـ suppliers من تحسينات Level 2، يعني Repeatable."
+       ]
+      },
+      {
+       "why": "الـ ISO 9000 مجموعة standards مكتوبة نشرتها الـ International Organization for Standardization <bdi dir=\"ltr\">(Book 14.2)</bdi>.",
+       "ow": [
+        "الـ CMM اتعمل في الـ SEI وCarnegie Mellon University تحت وزارة الدفاع الأمريكية.",
+        "الـ SPICE مشروع عشان يعمل طريقة standard لتقييم الـ software process.",
+        null,
+        "الـ CMMI هو تطوير الـ CMM في 2002 للـ software والـ systems engineering."
+       ]
+      },
+      {
+       "why": "الـ SPICE يعني <bdi dir=\"ltr\">Software Process Improvement for Capability Determination</bdi>، وبيدعم الـ international standards لتقييم الـ software process <bdi dir=\"ltr\">(Book 14.3)</bdi>.",
+       "ow": [
+        "الـ ISO 9000 معايير quality assurance عامة، مش مشروع لتقييم الـ process.",
+        null,
+        "الـ SEI هو المعهد اللي شارك في عمل الـ CMM.",
+        "الـ CMM هو الـ maturity model بالـ 5 levels، والـ SPICE مبادرة تانية من ISO وIEC."
+       ]
+      },
+      {
+       "why": "الـ ISO 9000 فيه 20 عنصر أساسي، من management responsibility لحد statistical techniques <bdi dir=\"ltr\">(Book 14.2)</bdi>.",
+       "ow": [
+        null,
+        "تمانية ده عدد الـ quality management principles، زي customer focus وleadership.",
+        "خمسة ده عدد الـ maturity levels في الـ CMM.",
+        "الرقم 29 ده عدد الـ processes في الـ ISO/IEC 15504."
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "الـ CMM فيه 5 levels من Initial لحد Optimizing، وماينفعش تنط مستوى <bdi dir=\"ltr\">(Book 14.1)</bdi>.",
+       "ow": [
+        "مستوى واحد يعني Initial بس، اللي كل المؤسسات بتبدأ منه.",
+        "اتنين يعني هنقف عند Repeatable، مستوى الـ project management الأساسي.",
+        "تلاتة يعني هنقف عند Defined وننسى Quantitatively Managed وOptimizing.",
+        null
+       ]
+      },
+      {
+       "why": "ده الاسم الكامل في الكتاب <bdi dir=\"ltr\">(Book 14.3)</bdi>.",
+       "ow": [
+        null,
+        "آخر كلمة غلط: المفروض Determination مش Evaluation.",
+        "فيه كلمتين غلط: المفروض Process مش Procedure، وDetermination مش Evaluation.",
+        "كلمة Procedure غلط: الـ SPICE بيقيّم الـ software process."
+       ]
+      },
+      {
+       "why": "دي الجهة اللي بتنشر الـ ISO 9000، والاسم المختصر من الكلمة اليوناني isos يعني متساوي <bdi dir=\"ltr\">(Book 14.2)</bdi>.",
+       "ow": [
+        null,
+        "حرف الـ S مش software: معايير ISO بتنفع لأي نوع مؤسسة.",
+        "الـ ISO جهة دولية مش هندية.",
+        "حرف الـ I يعني International، والجهة دي بتكتب standards مش بتدير operations."
+       ]
+      },
+      {
+       "why": "مشروع SPICE بدأ في 1993 عشان يعمل طريقة standard لتقييم الـ software process <bdi dir=\"ltr\">(Book 14.3)</bdi>.",
+       "ow": [
+        "سنة 1985 بدري، المشروع بدأ بعدها بـ 8 سنين.",
+        "سنة 1995 متأخرة سنتين، المشروع كان بدأ خلاص.",
+        "سنة 2005 متأخرة أوي، ده حتى الـ CMMI (في 2002) طلع بعد SPICE.",
+        null
+       ]
+      },
+      {
+       "why": "الـ leadership ليها دور مهم جدًا في تحقيق أهداف المؤسسة (الـ principle التاني في ISO) <bdi dir=\"ltr\">(Book 14.2)</bdi>.",
+       "ow": [
+        null,
+        "الـ customer focus هو الـ principle الأول: عن فهم احتياجات العميل وتحقيقها، مش الصفة اللي بتوصل للأهداف.",
+        "الممولين طرف من الأطراف المهتمة بس، والـ finance relations مش من مبادئ ISO.",
+        "المبدأ الخاص بالموظفين هو involvement of people، والـ hiring structure مش مذكورة."
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "ans": "الـ <b>CMM</b> (Capability Maturity Model) هو model standard <b>بيوصف ويقيس maturity الـ software development process في الشركة</b>. ومنتشر ومفضل لأنه:<br>• سهل <b>وبسيط في التحليل</b>، 5 levels واضحة من CMM1 لـ CMM5.<br>• ماشي <b>incremental</b>: الشركة بتعرف مستواها وتطلع خطوة خطوة من غير ما تنط.<br>• بينفع <b>لأي شركة software</b>، من startup لشركة كبيرة.<br>• مديرين كتير <b>عارفينه</b>، وبيشرح ليهم مشاكل الـ IT.<br>• بيساعد في <b>تمويل المشاريع</b>.<br>• الشركات الكبيرة والحكومات بتستخدمه عشان <b>تقارن نفسها</b> بغيرها.<br>• مصدره موثوق: الـ <b>SEI وCarnegie Mellon University</b> تحت وزارة الدفاع الأمريكية. <br>والكتاب بيقول إن من 1987 عدد الشركات اللي بتستخدم CMM بيتضاعف كل 5 سنين.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 14.1)</bdi>، وفوايد الـ CMM في <bdi dir=\"ltr\">(Book 14.1.1)</bdi>."
+      },
+      {
+       "ans": "الـ <b>maturity model</b> هو مجموعة <b>structured levels بتبين الـ processes والـ practices والـ behavior بتوصل للنتيجة المطلوبة بكفاءة قد إيه</b>. وبيتستخدم كـ <b>model للـ evaluation</b> و<b>guide للـ analysis</b>. <br>والـ CMM مثال واضح، <b>أجزاؤه</b> جوه بعض:<br>• الـ <b>Maturity levels</b> (خمسة) بتبين الـ <b>process capability</b>.<br>• كل level جواه <b>Key Process Areas</b>: مجموعات أنشطة مرتبطة ببعض.<br>• كل area ليها <b>goals</b> ومتكونة من <b>common features</b> بتبين التطبيق ناجح ودايم ولا لأ.<br>• الـ common features جواها <b>key practices</b>، وهي الـ guideline الأساسية للتحسين. <br>الـ levels مترتبة: <bdi dir=\"ltr\"><b>Initial, Repeatable, Defined, Quantitatively Managed, Optimizing</b></bdi>. وكل level أساس للي بعده، فماينفعش تنط. مثال: شركة ماتقدرش تدير الـ processes بالإحصاء (level 4) قبل ما يبقى عندها standard processes تقيسها (level 3).",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 14.1)</bdi>: ملاحظة <bdi dir=\"ltr\">\"A Maturity Model\"</bdi> ورسمة 14.1."
+      },
+      {
+       "ans": "الـ <b>5 مراحل</b> بتنقل الشركة من حالة فوضى لحالة منظمة:<br>• المرحلة الأولى <b>Initial</b>: الـ processes مش منظمة وبتتغير بسرعة. الشغل reactive، والـ project management مش ثابت، والأهداف كتير مابتتحققش.<br>• المرحلة التانية <b>Repeatable</b>: <b>project management</b> أساسي (project plan والتحكم في الـ requirements وإدارة تغييرات المنتج). والـ practices الناجحة ينفع تتكرر.<br>• المرحلة التالتة <b>Defined</b>: المؤسسة عندها <b>standard processes</b> خاصة بيها، وكل مشروع بيفصّل منها الـ process بتاعته.<br>• المرحلة الرابعة <b>Quantitatively Managed</b>: التحكم بـ <b>statistical and quantitative techniques</b>، فالـ performance متوقع.<br>• المرحلة الخامسة <b>Optimizing</b>: <b>تحسين مستمر</b> بتغييرات incremental وinnovative بتتقاس على أهداف رقمية، وبنشيل الأسباب المشتركة للـ defects. <br>والشركة لازم تعدي كل level عشان توصل للي بعده.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 14.1.1)</bdi>، رسمة 14.2: اسم الـ level وكلمته المهمة (reactive ثم project management ثم standard ثم statistics ثم improvement)."
+      },
+      {
+       "ans": "الـ CMM بيصوّر النمو لأن الـ 5 levels <b>بتوصف المؤسسة بتتغير إزاي من حالة فوضى لحالة منظمة</b>، وإيه اللي بيختلف في كل خطوة:<br>• من <b>Level 1 لـ 2</b>: من شغل ad-hoc لـ <b>basic management control</b>: المشاريع بتتخطط وتتتابع.<br>• من <b>Level 2 لـ 3</b>: من نجاح بيتكرر في مشروع لـ <b>standard processes معرّفة</b> للمؤسسة كلها ومعاها training.<br>• من <b>Level 3 لـ 4</b>: من تحكم qualitative لتحكم <b>quantitative</b> بـ capability baselines.<br>• من <b>Level 4 لـ 5</b>: من processes ثابتة ومتوقعة لـ <b>تحسين مستمر</b> بيشيل أسباب الـ defects. <br>والـ SEI بيقول إن الـ <b>predictability والـ effectiveness والـ control</b> بيتحسنوا كل ما المؤسسة تطلع. والتغيير <b>incremental</b> ومفيش نط، فالـ level الحالي بيقول المؤسسة كبرت لحد فين وتغيّر إيه بعد كده. <br>مثال: في level 1 المشروع معتمد على developer شاطر، وفي level 3 أي team يقدر يمشي على الـ standard process.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 14.1.1)</bdi>، رسمة 14.2 وجدول 14.1: اشرح التغيير بين الـ levels مش الـ levels بس."
+      },
+      {
+       "ans": "الـ ISO 9000 بيدي المؤسسة <b>quality practices مكتوبة ومقبولة دوليًا</b>. ولما تطبقه بتوصل للـ excellence بـ 3 طرق:<br>• عن طريق <b>الـ 20 element</b>: بتتحكم في الشغل من أوله لآخره. الـ management بيحط الـ quality policy، واحتياجات العميل بتتكتب في الـ contract review، والـ processes عليها control، والمنتجات بتتفحص، والـ defects بتتصلح وتتمنع، والموظفين بيتدربوا، وكل حاجة <b>documented</b>.<br>• عن طريق <b>الـ 8 principles</b>: customer focus وleadership وinvolvement of people وprocess approach وsystem approach و<b>continuous improvement</b> وfactual decisions وعلاقات كويسة مع الـ suppliers.<br>• عن طريق <b>audits داخلية وخارجية منتظمة</b>: بتتأكد إن القواعد ماشية، والـ reports بتتستخدم في التحسين. <br><b>النتيجة</b>: منتجات ثابتة وآمنة وreliable، وعملاء راضيين، وهدر أقل، واعتراف دولي. ولازم الـ 20 element يتجمعوا في الوقت الصح عشان يكوّنوا <b>quality system</b> واحد فعال.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 14.2)</bdi>: الـ elements والـ principles والـ audits وبعدهم النتيجة."
+      },
+      {
+       "ans": "الـ <b>ISO 9000</b> مجموعة standards مكتوبة من الـ International Organization for Standardization. والاسم من الكلمة اليوناني <b>isos يعني متساوي</b>: هدفه إن الـ quality assurance يبقى ليها معنى واحد في العالم كله. وبيجيب quality كويسة لأنه:<br>• عام <b>generic</b>: بينفع لأي مؤسسة وأي منتج أو خدمة.<br>• الـ <b>20 element</b> بتوعه لازم يبقوا <b>documented</b> بالكامل، فالـ quality مش متوقفة على أشخاص.<br>• بيتحكم في <b>الـ purchasing والـ processes والـ inspection and testing</b>، فالأخطاء بتبان بدري.<br>• عنصر <b>Control of non-conforming product</b> بيفصل المرفوض عن المقبول، و<b>corrective and preventive action</b> بيشيل السبب الأصلي.<br>• الـ <b>internal audits والـ training والـ records</b> بيخلوا السيستم شغال على طول.<br>• العملاء بيثقوا في standard معروف، فالـ <b>satisfaction والسمعة</b> بيتحسنوا. <br>مثال: مصنع بيوصل لدفعة فيها عيب من الـ records، فيرفض الدفعة دي بس ويصلح السبب.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 14.2)</bdi>: التعريف ومعنى isos وبعدهم أمثلة من الـ 20 element."
+      },
+      {
+       "ans": "الـ ISO فيه <b>8 quality management principles</b>، وكل واحد بيحسّن ناحية في المؤسسة:<br>• مبدأ <b>Customer focus</b>: نفهم احتياجات العميل ونحققها ونزيد عليها، فيبقى فيه loyalty ويشتري تاني.<br>• مبدأ <b>Leadership</b>: القادة بيعملوا بيئة تخلي الناس تشارك بالكامل.<br>• مبدأ <b>Involvement of people</b>: موظفين متحمسين بيشاركوا خبرتهم ويبتكروا.<br>• مبدأ <b>Process approach</b>: إدارة الأنشطة والـ resources كـ process بتدي نتايج ثابتة.<br>• مبدأ <b>System approach to management</b>: الـ processes المرتبطة بتتدار كسيستم واحد.<br>• مبدأ <b>Continuous improvement</b>: هدف دايم إن الـ performance يتحسن.<br>• مبدأ <b>Factual approach to decision making</b>: القرارات على أساس تحليل data.<br>• مبدأ <b>Mutually beneficial supplier relationships</b>: الطرفين بيكسبوا. <br>مع بعض بيغطوا العملاء والقادة والموظفين والـ processes والـ data والـ suppliers، فمفيش ناحية منسية. والكتاب بينصح نمشي عليهم <b>بالترتيب</b>، والتطبيق بيختلف حسب المؤسسة وتحدياتها.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 14.2)</bdi>، جزء Quality Management Principles in ISO: الأسماء التمانية بالترتيب وفايدة كل واحد."
+      },
+      {
+       "ans": "أقرب element للـ testing هو <b>رقم 10، Inspection and Testing</b>. المنتجات بتتفحص وتتختبر على <b>3 مراحل</b>: <b>receiving وin-process وfinal</b> inspection، والـ records بتتحفظ كجزء من الـ quality system. <br>وفيه elements تانية بتساعد الـ testing:<br>• رقم 11، <b>Inspection, Measuring and Test Equipment</b>: الأجهزة لازم تتعمل لها calibration بانتظام وتتسجل.<br>• رقم 12، <b>Inspection and Test Status</b>: المنتج اللي اتفحص لازم يبقى سهل تعرفه.<br>• رقم 13، <b>Control of Non-Conforming Product</b>: نعمل إيه في اللي فشل.<br>• رقم 14، <b>Corrective and Preventive Action</b>: نلاقي السبب الأصلي ونمنعه يتكرر. <br>في الـ software المراحل التلاتة زي فحص component اشتريناه لما يوصل، والـ unit والـ integration testing أثناء الـ development، والـ system test قبل الـ release، والـ test status هي نتيجة الـ pass/fail (التشبيه من عندنا).",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 14.2)</bdi>، الـ elements من 10 لـ 14، والإجابة الأساسية رقم 10."
+      },
+      {
+       "ans": "ده جزء من <b>element رقم 13، Control of Non-Conforming Product</b>. وهو عن المواد أو المنتجات اللي <b>مش مطابقة للـ specifications</b>. والـ procedure اللي هكتبها:<br>• نحدد <b>الحاجة اللي فشلت</b> في الـ inspection ونحط عليها label.<br>• نفصلها <b>عن الإنتاج المقبول</b> عشان ماتتستخدمش بالغلط.<br>• نسجلها <b>في الـ records</b>: الصنف والتاريخ ومين فحص وسبب الرفض.<br>• نقرر هنعمل إيه: <b>rework</b> ولا <b>ترجع للـ supplier</b>.<br>• نفحصها <b>تاني</b> بعد الـ rework قبل ما نقبلها. <br>ومرتبط بيه <b>element رقم 14، Corrective and Preventive Action</b>، اللي بيدور على <b>السبب الأصلي</b> عشان الرفض مايتكررش. مثال: دفعة شاشات فيها dead pixels بيتحط عليها label وتتنقل لمخزن منفصل وترجع للـ supplier.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 14.2)</bdi>، element رقم 13: نفصلها عن المقبول وبعدها rework أو ترجع للـ supplier. ونفس الإجابة في كويز Lecture 7 على الموقع."
+      },
+      {
+       "ans": "الـ <b>software engineering standards</b> مجموعة قواعد محددة للـ <b>development والـ testing والـ maintenance</b> بتوع الـ software. وبتحسّن الشغل لأن:<br>• الكل بيمشي على <b>نفس الـ processes والـ activities والـ tasks المعترف بيها</b>، فالنتايج ثابتة.<br>• بتغطي <b>الـ life cycle كله</b> مش الـ coding بس.<br>• بتعمل <b>فهم مشترك</b> بين الشركات والعملاء والـ suppliers.<br>• فيها خبرة متجربة، فالشركة مابتكررش أخطاء معروفة.<br>• الشركات ينفع <b>تتقيّم وتتقارن</b> بنفس الطريقة في العالم كله، وده بيساعد التجارة. <br>أمثلة:<br>• مجموعة <b>IEEE Software Engineering Standard Collection</b>: الـ IEEE group بدأ سنة <b>1976</b>.<br>• معيار <b>ISO/IEC 12207</b>: الـ software life cycle processes، ومن أكتر الـ standards استخدامًا.<br>• معيار <b>ISO/IEC 15504 (SPICE)</b>: تقييم الـ software process. <br>والمؤسسات دلوقتي بتسيب الـ standards المحلية وبتمشي على <b>الـ international</b>.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 14.3)</bdi>: التعريف والأسباب والأمثلة التلاتة."
+      },
+      {
+       "ans": "الـ <b>SPICE</b> يعني <bdi dir=\"ltr\">Software Process Improvement for Capability Determination</bdi>، وهو مبادرة من <b>ISO وIEC</b> بدأت في <b>1993</b>، والـ standard بتاعه <b>ISO/IEC 15504</b>. وجاب quality كويسة لأنه:<br>• عمل <b>طريقة standard واحدة لتقييم الـ software process</b>، فالنتايج ينفع تتقارن.<br>• بيبين كل process قدرتها قد إيه على <b>6 capability levels</b>: <bdi dir=\"ltr\">0 Incomplete, 1 Performed, 2 Managed, 3 Established, 4 Predictable, 5 Optimizing</bdi>.<br>• بيغطي <b>29 process في 5 مجالات</b>: customer-supplier وengineering وsupport وmanagement وorganization، فالأماكن الضعيفة بتبان.<br>• بيدعم <b>الـ process improvement</b>: قيّم، لاقي الضعف، حسّن، قيّم تاني.<br>• بيدعم <b>الـ capability determination</b>: المشتري يقدر يقيّم الـ process بتاعة الـ supplier قبل العقد. <br>مثال: شركة لقت الـ testing process عندها في level 1 (Performed)، فبدأت تخطط ليها وتتابعها لحد ما وصلت level 2 (Managed).",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 14.3)</bdi>: الـ ISO/IEC 15504، الـ process dimension والـ capability dimension."
+      },
+      {
+       "ans": "الـ SPICE يعني <bdi dir=\"ltr\"><b>Software Process Improvement for Capability Determination</b></bdi>. و<b>أهدافه التلاتة</b> هي:<br>• عمل <b>framework يبقى standard</b> لتقييم الـ software process <bdi dir=\"ltr\">(set up a working frame)</bdi>.<br>• تنفيذ <b>تقييمات للمؤسسات</b> للـ standards الجديدة <bdi dir=\"ltr\">(perform organizational assessments)</bdi>، يعني نجربها في مؤسسات حقيقية.<br>• دعم <b>نقل تكنولوجيا</b> الـ software process assessment لشركات الـ software في العالم كله <bdi dir=\"ltr\">(technology transfer)</bdi>. <br>باختصار: <b>ابني</b> الـ standard، <b>جرّبه</b>، <b>انشره</b>. والمشروع بدأ في <b>1993</b> من ISO وIEC، والـ standard بتاعه <b>ISO/IEC 15504</b>.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 14.3)</bdi>: التلات نقط دول بالظبط، ونوتس Lecture 7 على الموقع كاتباهم بكلام أقصر."
+      },
+      {
+       "ans": "الـ SPICE standard، يعني <b>ISO/IEC 15504</b>، بيتستخدم كـ guideline لأنه بيقول للمشروع <b>يعمل processes إيه وبمستوى قد إيه</b>. وله <b>بُعدين</b>:<br>• بُعد <b>الـ process</b>: فيه 29 process في 5 أنواع: customer-supplier (5) وengineering (7) وsupport (8) وmanagement (4) وorganization (5).<br>• بُعد <b>الـ capability</b>: من level 0 لـ 5، من Incomplete لـ Optimizing، وبيتحكم عليه بـ <b>9 process attributes</b> زي process performance وwork product management وprocess measurement وprocess optimization. <br>فالمشروع يقدر:<br>• يستخدم قايمة الـ processes كـ <b>checklist</b> عشان ماينساش حاجة.<br>• يقيس <b>الـ capability</b> بتاعة كل process.<br>• يحسّن <b>الأضعف الأول</b>.<br>• يقيّم <b>الـ supplier</b> قبل ما يشتغل معاه. <br>والكتاب بيقول إن تنفيذ الـ 29 process دول كويس مطلوب عشان توصل <b>capability level 5 في الـ CMM</b>.",
+       "why": "سيكشن <bdi dir=\"ltr\">(Book 14.3)</bdi> وجدول 14.2: البُعدين، ومجموع الـ processes <bdi dir=\"ltr\">5+7+8+4+5 = 29</bdi>، والـ levels من 0 لـ 5."
+      },
+      {
+       "ans": "الـ framework إدّى الشركة <b>وصف للـ process الناضجة والقادرة</b> وطريق توصلها:<br>• معرفة <b>المشاكل</b>: بطريقة الـ CMM الـ verified الخبراء عرفوا المشاكل بسرعة وعملوا <b>roadmap</b> للتحسين.<br>• التعلم: <b>CMM training</b> وlearning sessions متكررة وجلسات استشارية ساعدوا في تعريف processes جديدة وتطوير الموجودة، فالتحسين فضل مستمر.<br>• اختيار <b>الـ practices</b>: الـ integrated model حدد الـ practices المطلوبة على levels من <b>unrepeatable لحد established وwell-managed</b>.<br>• المشي على <b>طريق واضح</b>: اقترح paths معروفة للـ levels الأعلى، والـ core team كان من ناس خبرة في CMM.<br>• التفصيل <b>على الشركة</b>: الـ processes اتعدلت عشان تناسب الـ business model. <br><b>النتايج</b>: كفاءة عالية في وقت قصير، وقدرة المديرين على <b>التقييم</b> اتحسنت، والمشاريع بقى فيها <b>visibility</b> أكتر، ورسايل الشكر من العملاء زادت كتير.",
+       "why": "الـ case study بعد سيكشن <bdi dir=\"ltr\">(Book 14.3)</bdi>: الـ roadmap والـ training والـ practices والطريق والنتايج."
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "ans": "مثال استخدام لكل principle:<br>• الـ <b>customer focus</b>: متجر أونلاين يقيس رضا العملاء ويصلّح أكتر شكوى بتتكرر.<br>• الـ <b>leadership</b>: إدارة مستشفى تحدد أهداف quality واضحة وتوفر الموارد.<br>• الـ <b>involvement of people</b>: عمال المصنع يقترحوا تحسينات ويتدربوا.<br>• الـ <b>process approach</b>: شركة software تتعامل مع الـ requirements والـ coding والـ testing كـ processes ليها inputs و outputs ومسؤول.<br>• الـ <b>system approach to management</b>: شركة طيران تدير الحجز والصيانة والأطقم كـ system واحد.<br>• الـ <b>continuous improvement</b>: بنك يراجع وقت الخدمة كل شهر ويحط هدف أحسن.<br>• الـ <b>factual approach to decision making</b>: call centre يزوّد موظفين حسب بيانات الانتظار.<br>• الـ <b>mutually beneficial supplier relationships</b>: شركة عربيات تشارك خططها مع الموردين.<br><b>النتيجة</b>: جودة ثابتة وثقة أكتر، وكل منظمة بتطبق بطريقتها.",
+       "why": "المبادئ التمانية من الكتاب <bdi dir=\"ltr\">(Unit 14, 14.2)</bdi>، والأمثلة من عندنا."
+      }
      ]
     }
    ]
   }
  ]
-});
-AR.qa.lectures[1].quiz.push(...[
- [
-  "تحسين أو إعادة تصميم software شغال ده perfective maintenance.",
-  "تصليح أخطاء حصلت فعلًا ده corrective maintenance، عكس إنك تتصرف قبل ما الخطأ يظهر.",
-  "تظبيط الـ software أو البيانات على بيئة جديدة ده adaptive maintenance (migration).",
-  "صح. الـ preventive maintenance بيعدّل الـ software عشان يكتشف ويصلّح الـ latent faults قبل ما تبقى أخطاء فعلية <bdi dir=\"ltr\">(ISO/IEC 14764)</bdi>. المحاضرات بتوصف الـ Maintenance بس كآخر phase في الـ Waterfall: «بيصلّح المشاكل ويحدّث الـ software لما تظهر احتياجات جديدة» <bdi dir=\"ltr\">(L1)</bdi>."
- ],
- [
-  "الـ perfective بيضيف أو يحسّن features أو أداء؛ تغيّر البيئة مش سببه.",
-  "الـ corrective بيصلّح أخطاء ظهرت؛ هنا مفيش حاجة بايظة.",
-  "الـ preventive بيصلّح latent faults قبل ما تبقى أخطاء؛ مش بيتعمل بسبب بيئة جديدة.",
-  "صح. الـ adaptive maintenance بيغيّر الـ software عشان يفضل شغال في بيئة اتغيرت: operating system جديد أو hardware أو database أو قوانين. إنك تخلي التطبيق متوافق مع نسخة OS جديدة هو المثال المعروف <bdi dir=\"ltr\">(ISO/IEC 14764)</bdi>."
- ],
- [
-  "بالعكس: الـ adaptive maintenance بيخلي الـ software شغال لما البيئة تتغير.",
-  "ده الـ Coding phase، قبل الـ Testing والـ Maintenance <bdi dir=\"ltr\">(L1)</bdi>.",
-  "صح. الـ Maintenance آخر phase في الـ Waterfall بعد التسليم: «بيصلّح المشاكل ويحدّث الـ software لما تظهر احتياجات جديدة» <bdi dir=\"ltr\">(L1)</bdi>. وتعريف IEEE: تعديل المنتج بعد التسليم عشان تصلّح الأخطاء، أو تحسّن الأداء، أو تظبطه على بيئة اتغيرت.",
-  "دي مراحل الـ Analysis والـ Design الأولى، قبل الـ maintenance بكتير <bdi dir=\"ltr\">(L1)</bdi>."
- ],
- [
-  "صح. الاختيارات أنواع maintenance، والـ maintenance هي أغلى مرحلة، فالسؤال بيسأل أنهي نوع بياخد أكبر جزء منها. Lientz وSwanson وTompkins (1978): 60.3% perfective و18.2% adaptive و17.4% corrective و4.1% other؛ والنسخة المقرّبة في الكتب: 50% perfective و25% adaptive و21% corrective و4% preventive.",
-  "حوالي 18-25% من مجهود الـ maintenance، أقل بكتير من الـ perfective (Lientz وSwanson).",
-  "أصغر نسبة، حوالي 4% (Lientz وSwanson). ودي إجابة الكويز، وهي عكس المصادر المعروفة.",
-  "حوالي 17-21%: أغلب المجهود بيروح في تغيير software شغال، مش تصليح أخطاء (Lientz وSwanson)."
- ],
- [
-  "تصليح الأخطاء ده corrective؛ واكتشاف الـ latent faults بدري ده preventive.",
-  "الـ refactoring عشان الكود يتقري أسهل ده preventive في ISO/IEC 14764 (بيحسّن الـ maintainability)؛ صياغة IEEE القديمة بتحطه تحت perfective، بس الـ perfective أساسًا عن الأداء والـ features.",
-  "التظبيط على hardware جديد ده adaptive maintenance.",
-  "صح. الـ perfective maintenance بيحسّن software شغال أصلًا: أداء وسرعة أحسن، أو features جديدة المستخدمين طالبينها. وبياخد أكبر نسبة من مجهود الـ maintenance (Lientz وSwanson)."
- ],
- [
-  "صح. الـ corrective maintenance بيصلّح الأخطاء (bugs وerrors) اللي اتلقت بعد تسليم الـ software، وغالبًا المستخدمين هما اللي بيبلّغوا عنها <bdi dir=\"ltr\">(ISO/IEC 14764)</bdi>.",
-  "الـ perfective بيحسّن الأداء أو يضيف features؛ مفيش حاجة بايظة.",
-  "الـ preventive بيصلّح latent faults قبل ما تبقى أخطاء؛ هنا الـ bugs ظهرت خلاص.",
-  "الـ adaptive بيظبط الـ software على بيئة اتغيرت (OS أو hardware جديد)."
- ]
-]);
-AR.qa.lectures[2].quiz.push(...[
- [
-  "صح. مع «> 9000» الـ valid class بيبدأ من 9001، فالـ 9000 هي الـ invalid boundary: القيمة اللي برا الـ range على طول ولازم تترفض. ونفس مثال المحاضرة 2: لـ «≥ 10,000» الـ 09999 هي الـ invalid left boundary والـ 10000 هي الـ valid left boundary <bdi dir=\"ltr\">(L2)</bdi>.",
-  "الـ 9999 أكبر من 9000، يعني valid input من الـ class المقبول <bdi dir=\"ltr\">(L2)</bdi>.",
-  "الـ 10000 أكبر من 9000، يعني valid input <bdi dir=\"ltr\">(L2)</bdi>.",
-  "الـ 9999 والـ 10000 valid، فمش كل الاختيارات invalid."
- ],
- [
-  "بالعكس: الـ static testing بيفحص ويراجع software مش شغال <bdi dir=\"ltr\">(L2)</bdi>.",
-  "مش مصطلح في المحاضرة؛ المحاضرة 2 بتقسم الاختبار لـ static (مش شغال) وdynamic (شغال).",
-  "صح. المحاضرة 2: «الـ static testing = اختبار حاجة مش شغالة (بتفحصها وتراجعها). الـ dynamic testing = تشغيل البرنامج واستخدامه».",
-  "مش مصطلح في المحاضرة؛ الـ Analysis مجرد phase في Waterfall/Spiral في المحاضرة 1، مش نوع اختبار."
- ],
- [
-  "الـ Design نشاط تطوير بيحدد الهيكل؛ مش بيتأكد من المنتج.",
-  "الـ Requirements هي اللي بنقارن بيها، مش عملية التأكد نفسها.",
-  "صح. المحاضرة 2: الـ validation = «إحنا بنبني المنتج الصح؟»، يعني بتتأكد قصاد احتياج العميل (زي الـ user acceptance testing)؛ والـ verification = «إحنا بنبني المنتج صح؟»، يعني بتتأكد قصاد الـ specification. وفاينل 2025/26 جاب نفس السؤال وإجابته Validation.",
-  "الـ verification بيتأكد قصاد الـ specification؛ إنما قصاد متطلبات العميل يبقى validation <bdi dir=\"ltr\">(L2)</bdi>."
- ],
- [
-  "الـ validation بيتأكد قصاد متطلبات العميل؛ قصاد الـ specification يبقى verification <bdi dir=\"ltr\">(L2)</bdi>.",
-  "الـ Design نشاط تطوير؛ مش بيتأكد من حاجة قصاد الـ spec.",
-  "الـ Requirements هي اللي بنقارن بيها، مش عملية التأكد.",
-  "صح. المحاضرة 2: الـ verification = «إحنا بنبني المنتج صح؟»، يعني بتتأكد قصاد الـ specification (code reviews وdesign checks). وفي الـ V-model الجنب الشمال النازل (من الـ requirements spec للكود) هو الـ verification <bdi dir=\"ltr\">(L1, L2)</bdi>."
- ],
- [
-  "صح. جدول مصطلحات الاختبار في المحاضرة 2: «Test Plan: مستند فيه أهداف الاختبار ونطاقه» (مثال: بيوصف نطاق اختبار الـ login). و«Test plane» هي طريقة كتابة الكويز لـ test plan.",
-  "الـ random test طريقة لاختيار المدخلات، مش مستند.",
-  "الـ dynamic testing نوع اختبار (تشغيل البرنامج)، مش مستند <bdi dir=\"ltr\">(L2)</bdi>.",
-  "الـ test case اختبار واحد: input وconditions وexpected output؛ والـ test plan هو اللي بيحدد الأهداف والنطاق لكلهم."
- ],
- [
-  "boundaries الشهور اللي 30 و31 يوم، بس ناقص 28 و29 بتوع فبراير.",
-  "صح. الـ boundary value analysis بيختبر أطراف كل range صحيح <bdi dir=\"ltr\">(L2)</bdi>. وآخر يوم صحيح بيعتمد على الشهر والسنة: 28 (فبراير)، 29 (فبراير في سنة كبيسة)، 30 (أبريل ويونيو وسبتمبر ونوفمبر)، 31 (باقي الشهور). وكلهم boundaries لازم تتختبر.",
-  "boundary فبراير في السنة العادية بس.",
-  "boundary فبراير في السنة الكبيسة بس."
- ],
- [
-  "بالعكس: الـ dynamic testing بيشغّل البرنامج ويستخدمه <bdi dir=\"ltr\">(L2)</bdi>.",
-  "صح. المحاضرة 2: «الـ static testing = اختبار حاجة مش شغالة (بتفحصها وتراجعها)».",
-  "الـ integration testing بيشغّل الـ modules مع بعض، يعني dynamic <bdi dir=\"ltr\">(L3)</bdi>.",
-  "الـ system testing بيشغّل النظام كله، يعني dynamic <bdi dir=\"ltr\">(L1)</bdi>."
- ]
-]);
-AR.qa.lectures[3].quiz.push(...[
- [
-  "سبب حقيقي، بس واحد من التلاتة؛ الـ reliability والـ maintainability كمان موجودين <bdi dir=\"ltr\">(L3)</bdi>.",
-  "سبب حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-  "سبب حقيقي (readability/maintainability)، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-  "صح. المحاضرة 3 بتدّي 3 أسباب لاتباع الـ coding standards والـ guidelines: (1) الـ reliability، كود أكثر اعتمادية وأمان؛ (2) الـ readability/maintainability؛ (3) الـ portability، يشتغل على hardware وcompilers مختلفة <bdi dir=\"ltr\">(L3)</bdi>."
- ],
- [
-  "صح. المحاضرة 3: «الـ code coverage ليه 3 أنواع: Statement coverage وPath coverage (branch) وCondition coverage». الـ condition موجود في السلايد، والـ branch هو اسم السلايد للـ path coverage، والـ line coverage هو الاسم التاني المعروف للـ statement coverage (كل سطر يتنفذ مرة على الأقل) <bdi dir=\"ltr\">(L3)</bdi>.",
-  "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-  "نوع حقيقي (statement coverage)، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-  "نوع حقيقي (path coverage)، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>."
- ],
- [
-  "الـ code coverage (statement وpath وcondition) ده dynamic white-box بيشغّل الكود؛ والـ inspection مراجعة static <bdi dir=\"ltr\">(L3)</bdi>.",
-  "الـ data coverage (data flow وsub-boundaries وerror forcing) ده dynamic white-box <bdi dir=\"ltr\">(L3)</bdi>.",
-  "صح. المحاضرة 3: الـ static white-box testing بيتقسم لـ Formal Review وCoding Standards and Guidelines وCode Review Checklist، والـ Formal Review بيتفرع لـ Peer Review وWalkthrough وInspection <bdi dir=\"ltr\">(L3)</bdi>.",
-  "الـ peer review أخو الـ inspection، واحد من التلات formal reviews، مش المرحلة اللي فوقه <bdi dir=\"ltr\">(L3)</bdi>."
- ],
- [
-  "الـ guidelines بتطابق التعريف بالظبط <bdi dir=\"ltr\">(L3)</bdi>.",
-  "بالعكس: الـ standards هي القواعد الإجبارية <bdi dir=\"ltr\">(L3)</bdi>.",
-  "الـ standards إجبارية، فالاتنين مع بعض مش «مش إجبارية» <bdi dir=\"ltr\">(L3)</bdi>.",
-  "صح. المحاضرة 3: «الـ Standards قواعد لازم تتبعها (إجبارية). الـ Guidelines تعليمات بتساعدك تتبع الـ standards (مش إجبارية أوي)»."
- ],
- [
-  "الـ formal review بس هو اللي بيطابق التعريف <bdi dir=\"ltr\">(L3)</bdi>.",
-  "في المحاضرة 3 الـ code review هو الـ Code Review Checklist، قايمة بأنواع الأخطاء، مش الاجتماع؛ والاجتماع بيشمل الـ design كمان.",
-  "مش مصطلح في المحاضرة؛ الـ data coverage اختبار dynamic، مش اجتماع.",
-  "صح. المحاضرة 3 بتعرّف الـ formal review إنه «اجتماعات رسمية بين المبرمجين والـ testers لفحص الـ design والكود» <bdi dir=\"ltr\">(L3)</bdi>."
- ],
- [
-  "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-  "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-  "نوع حقيقي، بس واحد من التلاتة <bdi dir=\"ltr\">(L3)</bdi>.",
-  "صح. المحاضرة 3: أنواع الـ data coverage هي «Data flow وSub-boundaries وError forcing». والتلات اختيارات في القايمة <bdi dir=\"ltr\">(L3)</bdi>."
- ],
- [
-  "شغال (X=2 بيخلي الـ OR true)، بس التانيين كمان شغالين.",
-  "شغال (y=2 > 1 بيخلي الـ OR true)، بس التانيين كمان شغالين.",
-  "شغال (الجزئين true)، بس التانيين كمان شغالين.",
-  "صح. الـ statement coverage معناه كل statement يتنفذ مرة على الأقل <bdi dir=\"ltr\">(L3)</bdi>؛ والـ statement الوحيد هو A=A+1، فلازم شرط الـ OR يبقى true. <bdi dir=\"ltr\">X=2,y=0</bdi> (X=2 true) و<bdi dir=\"ltr\">X=1,y=2</bdi> (y>1 true) و<bdi dir=\"ltr\">X=2,y=2</bdi> (الاتنين true) كل واحد فيهم بيشغّله. وفاينل 2025/26 كان فيه نفس السؤال وإجابته «All answers»."
- ],
- [
-  "صح. المحاضرة 3: «استراتيجيات الـ integration testing: Bottom-up وTop-down وUmbrella approach». وفي الرسمة الـ Integration testing بيتقسم لـ Bottom Up وTop Down وUmbrella Approach Testing <bdi dir=\"ltr\">(L3)</bdi>.",
-  "الـ black box طريقة اختبار (من الـ spec من غير الكود؛ <bdi dir=\"ltr\">L2</bdi>)، مش استراتيجية integration.",
-  "مش في قايمة المحاضرة. (الـ Big Bang، إنك تجمع كل الـ modules مرة واحدة، استراتيجية integration في الكتب، بس مش في السلايدز.)",
-  "الـ static white-box بيراجع الـ design والكود من غير تشغيل؛ والـ integration testing بيشغّل الأجزاء مع بعض <bdi dir=\"ltr\">(L3)</bdi>."
- ],
- [
-  "أخو الـ umbrella approach، مش اللي فوقه <bdi dir=\"ltr\">(L3)</bdi>.",
-  "الـ static testing مش بيشغّل الكود؛ والـ integration testing بيشغّل الـ modules مع بعض <bdi dir=\"ltr\">(L2, L3)</bdi>.",
-  "صح. رسمة المحاضرة 3: الـ Integration testing بيتقسم لـ Bottom Up Testing وTop Down Testing وUmbrella Approach Testing <bdi dir=\"ltr\">(L3)</bdi>.",
-  "أخو الـ umbrella approach، مش اللي فوقه <bdi dir=\"ltr\">(L3)</bdi>."
- ],
- [
-  "الـ comparison errors بتحصل عند الـ boundary conditions (<bdi dir=\"ltr\">&lt; vs &lt;=</bdi>، أو Boolean operands غلط) <bdi dir=\"ltr\">(L3)</bdi>.",
-  "الـ control flow errors هي loops وcontrol structures شغالة غلط <bdi dir=\"ltr\">(L3)</bdi>.",
-  "الـ computation errors حسابات غلط، زي خلط أنواع بيانات <bdi dir=\"ltr\">(L3)</bdi>.",
-  "صح. المحاضرة 3، الـ Code Review Checklist: الـ data reference errors هي «أخطاء سببها استخدام variables أو constants أو arrays أو strings أو records مش متعرّفة أو متهيّأة صح» (زي variables من غير قيمة أولية، أو index برا الحدود، أو off-by-one)."
- ],
- [
-  "الـ comparison errors عن عوامل المقارنة والـ Boolean operands، مش الحساب <bdi dir=\"ltr\">(L3)</bdi>.",
-  "صح. المحاضرة 3، الـ Code Review Checklist، فحص (b) في الـ computation errors: حسابات بـ variables «من نفس النوع بس مختلفة في الحجم (مثال: جمع long integers على short integers)».",
-  "الـ data reference errors عن variables مش متعرّفة أو متهيّأة وindex برا الحدود <bdi dir=\"ltr\">(L3)</bdi>.",
-  "الـ control flow errors عن الـ loops والـ control structures <bdi dir=\"ltr\">(L3)</bdi>."
- ],
- [
-  "X=0 بيخلي X>1 false، فـ <bdi dir=\"ltr\">A=A/X</bdi> مبيتنفذش.",
-  "صح. الـ statement coverage محتاج <bdi dir=\"ltr\">A=A/X</bdi> و<bdi dir=\"ltr\">A=A+1</bdi> الاتنين يتنفذوا <bdi dir=\"ltr\">(L3)</bdi>. <bdi dir=\"ltr\">X=2,Y=0,A=4</bdi>: X>1 وY=0 true، فـ <bdi dir=\"ltr\">A = 4/2 = 2</bdi>؛ وبعدين X=2 true، فـ <bdi dir=\"ltr\">A = 3</bdi>. الاتنين اتنفذوا. وفاينل 2025/26 جاب نفس السؤال بنفس الإجابة.",
-  "كل واحد من التانيين بيفوّت statement.",
-  "<bdi dir=\"ltr\">A = 1/3 ≈ 0.33</bdi>؛ وبعدين X=2 false وA>1 false، فـ <bdi dir=\"ltr\">A=A+1</bdi> مبيتنفذش."
- ],
- [
-  "الـ dynamic white-box بيشغّل الكود: testing the pieces وdata coverage وcode coverage <bdi dir=\"ltr\">(L3)</bdi>.",
-  "الـ dynamic black-box بيشغّل البرنامج من غير ما يشوف الكود، زي equivalence partitioning والـ boundary values <bdi dir=\"ltr\">(L2)</bdi>.",
-  "الـ static black-box بيراجع الـ specification <bdi dir=\"ltr\">(L2)</bdi>؛ إنما مراجعة الكود والـ standards بتاعته static white-box.",
-  "صح. المحاضرة 3: شجرة الـ Static White Box Testing بتتقسم لـ Formal Review وCoding Standards and Guidelines وCode Review Checklist («فحص الـ Design والكود»)."
- ],
- [
-  "مش من التلات أسباب <bdi dir=\"ltr\">(L3)</bdi>.",
-  "صح. المحاضرة 3: التلات أسباب للـ standards والـ guidelines هما الـ reliability والـ readability/maintainability والـ portability. والـ reliability بس هي اللي في الاختيارات.",
-  "مش من التلات أسباب؛ الـ usability جودة تخص المستخدم <bdi dir=\"ltr\">(L3)</bdi>.",
-  "شبه الـ portability، بس كلمة السلايد portability، والـ compatibility مش موجودة <bdi dir=\"ltr\">(L3)</bdi>."
- ]
-]);
-AR.qa.lectures[4].quiz.push(...[
- [
-  "صح. الـ method-message (MM) testing محتاج كل method call يتختبر مرة على الأقل. للـ stack المحاضرة 4 بتقول «تسلسل بسيط create وpush وpop ممكن يحقق الـ MM testing». والـ state diagram بتاع الـ queue (Empty وNormal وFull) بيستخدم new وinsert وdelete، فالتسلسل بتاعه create وinsert وdelete <bdi dir=\"ltr\">(L4)</bdi>.",
-  "خلط بين الاتنين: الـ pop بتاع الـ stack؛ والـ queue بيشيل بـ delete.",
-  "ده تسلسل الـ stack من السلايد بالظبط؛ الـ push والـ pop مش methods الـ queue.",
-  "خلط بين الاتنين: الـ push بتاع الـ stack؛ والـ queue بيضيف بـ insert."
- ],
- [
-  "الثابت غلط: foo() هتدّي <bdi dir=\"ltr\">7 − 6 + 3 = 4</bdi> مش 3 بتاعة المحاضرة <bdi dir=\"ltr\">(L4)</bdi>.",
-  "معكوسة: foo() هتدّي <bdi dir=\"ltr\">6 − 7 + 2 = 1</bdi> <bdi dir=\"ltr\">(L4)</bdi>.",
-  "صح. المحاضرة 4: <bdi dir=\"ltr\">V(G) = E − N + 2P</bdi>، و<bdi dir=\"ltr\">P = 1</bdi> لبرنامج واحد، فـ <bdi dir=\"ltr\">V(G) = E − N + 2</bdi>. لـ foo(): <bdi dir=\"ltr\">7 − 6 + 2 = 3</bdi>، زي <bdi dir=\"ltr\">predicate nodes + 1 = 2 + 1</bdi> <bdi dir=\"ltr\">(L4)</bdi>.",
-  "زي أول اختيار (الكويز كاتبه مرتين): الثابت غلط <bdi dir=\"ltr\">(L4)</bdi>."
- ],
- [
-  "السلايد بتقول إن الـ FP بيعتمد على state machine diagram: الرسمة هي مصدر الـ pairs، مش الحاجة اللي بتتختبر <bdi dir=\"ltr\">(L4)</bdi>.",
-  "ملوش علاقة بالـ function pair في المحاضرة؛ الـ data flow نوع من الـ data coverage <bdi dir=\"ltr\">(L3)</bdi>.",
-  "مستحيل، لأن الـ data flow diagram غلط.",
-  "صح. المحاضرة 4: في كود الـ OO «لازم نختبر التفاعل بين الـ methods»، والـ MM والـ function pair هما الطريقتين لده. الـ function pair بيختبر «كل التسلسلات الممكنة لتنفيذ methods بطول اتنين»، وعادة بيعتمد على state machine diagram <bdi dir=\"ltr\">(L4)</bdi>."
- ],
- [
-  "المحاضرة 4 مش بتقارن الـ data coverage (فكرة white-box من المحاضرة 3) بالـ MM.",
-  "الـ states تبع الـ function pair testing؛ السلايد مش بتقارن الـ state coverage بالـ MM <bdi dir=\"ltr\">(L4)</bdi>.",
-  "صح. المحاضرة 4: الـ MM testing «أبسط criterion ومش بيغطي (does not subsume) الـ statement coverage»: إنك تنادي كل method مرة مش معناه إن كل الـ statements جواها اتنفذت <bdi dir=\"ltr\">(L4)</bdi>.",
-  "السلايد بتذكر الـ statement coverage بس <bdi dir=\"ltr\">(L4)</bdi>."
- ],
- [
-  "الـ states بتيجي من state machine diagram، وده للـ function pair testing <bdi dir=\"ltr\">(L4)</bdi>.",
-  "الـ V(G) بيعدّ القرارات مش السطور: كود من غير IF يبقى <bdi dir=\"ltr\">V(G) = 1</bdi> مهما كان طويل.",
-  "الـ statements مبتغيرش الـ V(G) إلا لو فيها قرار؛ والـ statement coverage فكرة تانية <bdi dir=\"ltr\">(L3)</bdi>.",
-  "صح. المحاضرة 4: الـ cyclomatic complexity هو «عدد الـ independent (basis) paths»، فبيدّيك عدد الـ test cases اللي محتاجها عشان تشغّل كل basis path. والـ foo() عندها <bdi dir=\"ltr\">V(G) = 3</bdi> و3 basis paths: <bdi dir=\"ltr\">1-2-3-4-6, 1-3-4-6, 1-3-5-6</bdi>."
- ]
-]);
-AR.qa.lectures[6].quiz.push(...[
- [
-  "الاختيار c بيطابق السلايد.",
-  "ناقصة: هدف الاختبار الأساسي إنه يلاقي الـ bugs ويبلّغ عنها، بس الـ tester لازم كمان يتابعها ويخليها تتصلّح <bdi dir=\"ltr\">(L6)</bdi>.",
-  "صح. المحاضرة 6، دور الـ tester: يتحمّل مسؤولية الـ bugs اللي لقاها، ويتابعها في الـ life cycle بتاعها، ويقنع فريق التطوير يصلّحها. وفاينل 2025/26 جاب نفس السؤال بنفس الإجابة.",
-  "المطوّرين هما اللي بيصلّحوا؛ الـ tester بيقنع الفريق يصلّح <bdi dir=\"ltr\">(L6)</bdi>."
- ],
- [
-  "الـ code coverage تقنية white-box <bdi dir=\"ltr\">(L3)</bdi>، مش نشاط على مستوى المؤسسة.",
-  "الـ QC بيفحص المنتج النهائي ويشيل العيوب (reactive)؛ مش نشاط الضمان على مستوى المؤسسة <bdi dir=\"ltr\">(L6)</bdi>.",
-  "صح. المحاضرة 6: الـ QA مركّز على الـ process ووقائي وبيغطي المؤسسة كلها: وضع standards ومنهجيات، ومتابعة وتقييم عملية التطوير، ومنع تكرار الأخطاء. والـ QC مركّز على المنتج وبيكتشف العيوب. وفاينل 2025/26 جاب نفس السؤال وإجابته Quality Assurance.",
-  "الـ data coverage تقنية white-box <bdi dir=\"ltr\">(L3)</bdi>، مش نشاط على مستوى المؤسسة."
- ]
-]);
-AR.qa.lectures[8].quiz.push(...[
- [
-  "الـ Measure بيقيس الأداء قصاد متطلبات العميل بأدوات إحصائية، قبل ما يبقى فيه حل <bdi dir=\"ltr\">(L8)</bdi>.",
-  "صح. المحاضرة 8: «C – Control: ركّز على مراقبة كل العمليات دي ومتوقفش»: قيس الأداء باستمرار وصلّح أي انحراف. والملخص بيكررها: «وأخيرًا Control: راقب عمليات التحسين باستمرار» <bdi dir=\"ltr\">(L8)</bdi>.",
-  "الـ Improve بيلاقي الحلول ويجربها ويطبقها؛ والـ Control هو اللي بيحافظ عليها <bdi dir=\"ltr\">(L8)</bdi>.",
-  "الـ Define بيحدد المشكلة (مستواها ومكانها وأثرها المالي) ويكوّن الفريق <bdi dir=\"ltr\">(L8)</bdi>.",
-  "الـ Analyze بيدور على الـ root causes من البيانات اللي اتجمعت <bdi dir=\"ltr\">(L8)</bdi>."
- ],
- [
-  "صح. الـ Lean Six Sigma بيحسّن العمليات اللي بتتكرر: بيقلل الهدر (Lean) والعيوب والتباين (Six Sigma) بالـ DMAIC. والمحاضرة 8 بتقول إن الـ Six Sigma بيستهدف الأخطاء «في كل الأنشطة». اختيار موظف السنة قرار تقديري لمرة واحدة، مش عملية متكررة فيها عيوب تتقاس، فالـ DMAIC ملوش حاجة يشتغل عليها.",
-  "العمليات الإدارية (موافقات، فواتير، HR) بتتكرر وتتقاس، فالـ Lean Six Sigma ينفع فيها.",
-  "الرعاية الصحية من أكبر المستخدمين، زي تقليل وقت الانتظار وأخطاء الأدوية.",
-  "الـ supply chain (مخزون، لوجستيات، توصيل) استخدام كلاسيكي للـ Lean."
- ],
- [
-  "التباين بيعمل rework وتأخير، فبيطوّل الـ cycle time مش بيقصّره (معلومة Lean عامة).",
-  "صح. المحاضرة 8: الـ Six Sigma بيركّز على رضا العميل و«بيقلل الـ process variation لحد ما النتيجة تبقى 3.4 عيب في المليون». تباين أكتر يعني نتايج أكتر برا حدود العميل، يعني عيوب أكتر وفشل أكتر في تلبية المتطلبات؛ وجدول الـ normal curve في السلايد بيوضح إن كل ما الانتشار يزيد، الـ ppm برا الـ spec بيزيد <bdi dir=\"ltr\">(L8)</bdi>.",
-  "الـ 8 wastes المعروفة: transport وinventory وmotion وwaiting وoverproduction وoverprocessing وdefects وunused skills؛ والتباين مش منهم (معلومة عامة؛ المحاضرة 8 بتذكر أداة «Seven Wastes» بس).",
-  "المحاضرة 8 بتقول إن الـ Six Sigma بيستهدف الأخطاء «في كل الأنشطة»: design وindustrial وcommercial."
- ],
- [
-  "الـ Control آخر مرحلة وبيراقب الحل عشان يفضل ثابت <bdi dir=\"ltr\">(L8)</bdi>.",
-  "الـ Define بيوصف المشكلة (مستواها ومكانها وأثرها المالي) ويكوّن الفريق؛ والـ Measure هو اللي بيحط لها أرقام <bdi dir=\"ltr\">(L8)</bdi>.",
-  "صح. المحاضرة 8: الـ Measure هو «تخطيط وتنفيذ قياس الأداء قصاد متطلبات وتوقعات العملاء»، وقياس العيوب بأدوات إحصائية. إنك تقيس الأداء الحالي قبل ما تغيّر حاجة ده الـ baseline، واللي بتقارن بيه التحسينات بعدين <bdi dir=\"ltr\">(L8)</bdi>.",
-  "الـ Improve بيلاقي الحلول ويجربها، وبتتقيّم قصاد الـ baseline بتاع الـ Measure <bdi dir=\"ltr\">(L8)</bdi>.",
-  "الـ Analyze بيدور على الـ root causes من بيانات الـ Measure <bdi dir=\"ltr\">(L8)</bdi>."
- ],
- [
-  "صح. المحاضرة 8: الـ Six Sigma بيقلل التباين لحد 3.4 عيب في المليون. <bdi dir=\"ltr\">3.4 / 1,000,000 = 0.00034%</bdi> معيب، فـ <bdi dir=\"ltr\">100% − 0.00034% = 99.99966%</bdi> من غير عيوب. (الـ <bdi dir=\"ltr\">±6σ = 99.9999998%</bdi> في السلايد لـ process متمركزة تمامًا؛ والـ 3.4 في المليون بتسمح بانحراف <bdi dir=\"ltr\">1.5σ</bdi>.)",
-  "حوالي 9,000 عيب في المليون، تقريبًا 3.9 sigma.",
-  "حوالي 2,000 عيب في المليون، تقريبًا 4.4 sigma.",
-  "حوالي 9,500 عيب في المليون، تقريبًا 3.8 sigma."
- ],
- [
-  "ميزة حقيقية: تحسين الجودة ومنتج من غير عيوب <bdi dir=\"ltr\">(L8)</bdi>.",
-  "صح. المحاضرة 8: الـ Six Sigma «نظام إدارة إحصائي مركّز على رضا العميل وتقليل الهدر وتحسين الجودة»، وبيقلل العيوب لـ 3.4 في المليون. هدفه يرفع رضا العميل، فالنقص فيه مستحيل يبقى ميزة.",
-  "ميزة حقيقية: الهدف الأساسي، 3.4 عيب في المليون أو أقل <bdi dir=\"ltr\">(L8)</bdi>.",
-  "ميزة حقيقية: مرحلة Improve في الـ DMAIC بتغيّر العمليات عشان تشيل العيوب والتكاليف والهدر <bdi dir=\"ltr\">(L8)</bdi>."
- ]
-]);
+};

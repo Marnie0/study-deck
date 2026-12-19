@@ -2,7 +2,8 @@
 // Maturity models and quality standards: why organizations need them, the CMM (who made it, five incremental levels that
 // cannot be skipped, where it applies), its 6 structure components, the five levels and the slide's figure (arrows and
 // management labels), Table 1 (the improvements implemented at each level), Key Process Areas and their 5 aspects, the
-// benefits of CMM, ISO 9000 (generic, isos = equal, 20 documented elements), the 8 ISO principles, software engineering
+// benefits of CMM, ISO 9000 (generic, isos = equal, 20 documented elements), the 8 ISO principles, CMMI vs ISO 9001 (the slide's
+// table, all 8 rows), software engineering
 // standards (local to international, IEEE since 1976) and SPICE (ISO/IEC 15504, 1993, 3 objectives).
 // Every fact comes from the lecture's notes; analogies, jokes and memory tricks are marked as ours. The "Which CMM level?"
 // exercises use the slide text and Table 1 word for word (checked item by item against the notes).
@@ -50,6 +51,11 @@
 .hfb .hf-qa7-lad .hf-qa7-lr span{ font:500 13px/1.2 var(--body); color:var(--ink); }
 .hfb .hf-qa7-lad .hf-qa7-arw{ margin-left:22px; padding:2px 0 2px 10px; border-left:2px solid var(--hf-line); font:600 13.5px/1.2 var(--body); color:var(--hf-hand); }
 .hfb .hf-qa7-lad .hf-qa7-arw i{ font-style:normal; margin-right:5px; color:var(--ink); }
+.hfb .hf-qa7-vs{ border-collapse:collapse; width:100%; font:500 13px/1.28 var(--body); color:var(--ink); }
+.hfb .hf-qa7-vs th, .hfb .hf-qa7-vs td{ border:1px solid var(--hf-line); padding:5px 6px; text-align:start; vertical-align:top; width:50%; }
+.hfb .hf-qa7-vs thead th{ background:var(--hf-line); color:var(--paper); font-weight:800; }
+.hfb .hf-qa7-vs tbody th{ background:var(--hf-grey); font-weight:800; padding:3px 6px; }
+.hf-ar .hf-qa7-vs{ font-family:"IBM Plex Sans Arabic", var(--body); line-height:1.4; }
 .hf-ar .hf-qa7-nl .hf-qa7-d, .hf-ar .hf-qa7-pick .hf-qa7-it{ font-family:"IBM Plex Sans Arabic", var(--body); }
 .hf-ar .hf-qa7-nl .hf-qa7-d{ font-size:13.5px; line-height:1.5; }
 .hf-ar .hf-qa7-nl.tight .hf-qa7-d{ font-size:13px; line-height:1.42; }
@@ -123,7 +129,7 @@
     title: 'Maturity Model (CMM) and Quality Standards', kicker: 'Chapter 7', run: 'cmm, iso 9000 and spice',
     ar: { title: 'الـ Maturity Model (CMM) والـ Quality Standards', kicker: 'الفصل 7', run: 'الـ CMM والـ ISO 9000 والـ SPICE' },
     pages(K, kit) {
-      const { H1, H2, P, UL, Hand, Def, Box, Dumb, Bullets, Talk, Fireside, Chat, Interview, Fig, Match, MCQ, Grow, Gap, T } = K;
+      const { H1, H2, P, UL, Hand, Def, Box, Dumb, Bullets, Talk, Fireside, Chat, Interview, Fig, Sort, Match, MCQ, Grow, Gap, T } = K;
       const A = kit.lang === 'ar';
       const t = (en, ar) => A ? ar : en;
       const X = (en, ar) => T(A ? ar : en);
@@ -137,6 +143,8 @@
       // the site's practice questions (no src), shown under a "Practice questions" title
       const pfind = re => { const i = (lec.extra || []).findIndex(x => !x.src && re.test(strip(x.q))); return i < 0 ? {} : { q: lec.extra[i], why: arExtra[i] }; };
       const pq = (id, re) => { const r = pfind(re); return html`<${MCQ} id=${id} q=${r.q} why=${r.why} />`; };
+      // the slide's CMMI vs ISO 9001 table: an aspect row, then the two sides
+      const Vs = rows => html`<table className="hf-qa7-vs hf-in"><thead><tr><th>CMMI</th><th>ISO 9001</th></tr></thead><tbody>${rows.map(([h, a, b], i) => html`<${React.Fragment} key=${i}><tr><th colSpan="2">${T(h)}</th></tr><tr><td>${T(a)}</td><td>${T(b)}</td></tr></${React.Fragment}>`)}</tbody></table>`;
       const page = (el, o) => Object.assign({ el }, o || {});
       const wl = items => html`<ul className="hf-ul" style=${{ marginTop: '4px' }}>${items.map((x, i) => html`<li key=${i} className="hf-li">${T(x)}</li>`)}</ul>`;
 
@@ -664,7 +672,74 @@
           <${Hand} red=${true}>${t("CMM counts levels (5). ISO 9000 counts elements (20) and principles (8). Don't swap the numbers.", 'الـ CMM بيعد levels (5). والـ ISO 9000 بيعد elements (20) و principles (8). ماتلخبطش الأرقام.')}</${Hand}>
         `),
 
-        // 36 · software engineering standards
+        // 36 · CMMI vs ISO 9001, part 1
+        page(html`
+          <${H1}>${t('CMMI vs ISO 9001', 'الـ CMMI قصاد الـ ISO 9001')}</${H1}>
+          <${P} small=${true}>${X("The slide's table, eight points. (‡ CMMI is the successor of the CMM.)", 'جدول السلايد، 8 نقط. (‡ الـ CMMI هو اللي جه بعد الـ CMM.)')}</${P}>
+          ${Vs(A ? [
+            ['الـ Primary focus', 'تحسين الـ process والـ maturity، أساسًا في الـ software والـ IT', 'نعمل QMS يحقق احتياجات العميل والـ regulations'],
+            ['الـ Origin (مين عمله)', 'الـ <b>SEI</b> في Carnegie Mellon University', 'منظمة الـ <b>ISO</b> الدولية'],
+            ['الـ Structure', 'الـ staged أو continuous: <b>5 maturity levels</b>', 'مبني على الـ process <b>(PDCA cycle)</b> مع risk-based thinking'],
+            ['الـ Implementation scope', '<b>practices عميقة بالتفصيل</b> للـ engineering والـ project management والـ optimization', 'إطار مرن: بيقول <b>إيه</b> اللي يتعمل، وبيسيب <b>إزاي</b> للشركة']
+          ] : [
+            ['Primary focus', 'Process improvement and organizational maturity, primarily in software engineering and IT', 'A QMS that meets customer and regulatory needs'],
+            ['Origin', '<b>SEI</b> at Carnegie Mellon University', '<b>ISO</b>, International Organization for Standardization'],
+            ['Structure', 'Staged or continuous: <b>5 maturity levels</b>', 'Process-based <b>(PDCA cycle)</b>, with risk-based thinking'],
+            ['Implementation scope', '<b>Deep, detailed practices</b> for engineering, project management and optimization', 'Flexible framework: <b>what</b> to do, leaving <b>how</b> to the firm']
+          ])}
+        `, { sec: t('CMMI vs ISO 9001', 'الـ CMMI قصاد الـ ISO 9001') }),
+
+        // 37 · CMMI vs ISO 9001, part 2
+        page(html`
+          <${H2}>${t('How are you judged?', 'بيتحكم عليك إزاي؟')}</${H2}>
+          ${Vs(A ? [
+            ['الـ Evaluation method', 'بيعمله Lead Appraiser واسمه appraisal، ونتيجته <b>maturity level من 1 لـ 5</b>', 'بتعمله certification body معتمدة واسمه audit، ونتيجته <b>pass/fail</b>'],
+            ['الـ Certification validity', '<b>3 سنين</b>، وبعدها re-appraisal عشان تحافظ على الـ rating', '<b>3 سنين</b>، وعليها surveillance audit إجباري <b>كل سنة</b>'],
+            ['الـ Target industry', 'الـ software والـ IT services والـ defense والـ aerospace والـ systems engineering', '<b>أي مجال</b>: التصنيع والصحة والخدمات والـ IT والـ construction'],
+            ['الـ Cost والـ complexity', 'تكلفة <b>عالية</b> وموارد كتير، ووقت أطول للـ levels العالية <bdi dir="ltr">(3–5)</bdi>', 'تكلفة <b>متوسطة</b>، وأسرع في التطبيق من الـ CMMI العالي']
+          ] : [
+            ['Evaluation method', 'Appraisal by a Lead Appraiser, giving a <b>maturity level (1–5)</b>', 'Audit by an accredited certification body: <b>pass/fail</b>'],
+            ['Certification validity', '<b>3 years</b>; re-appraisal to maintain the rating', '<b>3 years</b>; mandatory <b>annual</b> surveillance audits'],
+            ['Target industry', 'Software, IT services, defense, aerospace, systems engineering', '<b>Universal</b>: manufacturing, healthcare, services, IT, construction'],
+            ['Cost and complexity', '<b>High</b> cost, resource-intensive, longer for the higher levels (3–5)', '<b>Moderate</b> cost, faster than high-level CMMI appraisals']
+          ])}
+          <${Grow} />
+          <${Talk} who="lens" flip=${true}>${X('Nobody is "ISO 9001 level 3". It is pass or fail. <b>Levels are CMMI.</b>', 'محدش اسمه <bdi dir="ltr">"ISO 9001 level 3"</bdi>: يا pass يا fail. <b>الـ levels بتاعة الـ CMMI.</b>')}</${Talk}>
+        `),
+
+        // 38 · four differences to remember
+        page(html`
+          <${H2}>${t('Four differences and one tie', 'أربع فروق وتعادل واحد')}</${H2}>
+          <${P} small=${true}>${X('If the exam says "compare", start with these (CMMI first, then ISO 9001):', 'لو الامتحان قال "قارن"، ابدأ بدول (الـ CMMI الأول):')}</${P}>
+          <${NumList} items=${A ? [
+            [1, 'النتيجة: <b>level من 1 لـ 5</b> قصاد <b>pass/fail</b>.'],
+            [2, 'المحتوى: <b>practices بالتفصيل</b> قصاد <b>إيه مش إزاي</b>.'],
+            [3, 'المجال: <b>software وIT</b> قصاد <b>أي industry</b>.'],
+            [4, 'المتابعة: <b>re-appraisal</b> قصاد <b>audit كل سنة</b>.']
+          ] : [
+            [1, 'The result: a <b>level 1–5</b> vs <b>pass/fail</b>.'],
+            [2, 'The content: <b>detailed practices</b> vs <b>what, not how</b>.'],
+            [3, 'The field: <b>software and IT</b> vs <b>any industry</b>.'],
+            [4, 'The follow-up: <b>re-appraisal</b> vs <b>annual surveillance audits</b>.']
+          ]} />
+          <${Hand} red=${true}>${t('the tie: both are valid for 3 years', 'التعادل: الاتنين صالحين 3 سنين')}</${Hand}>
+          <${Def}>${X('<b>CMMI</b>: Capability Maturity Model Integration. <b>QMS</b>: Quality Management System. ‡ <b>PDCA</b>: Plan, Do, Check, Act.', 'الاختصارات:<span class="ltr"><b>CMMI</b>: Capability Maturity Model Integration<br/><b>QMS</b>: Quality Management System<br/>‡ <b>PDCA</b>: Plan, Do, Check, Act</span>')}</${Def}>
+          <${Grow} />
+          <${Box} kind="watch"><p className="hf-p small">${X('An <b>appraisal</b> belongs to CMMI, an <b>audit</b> to ISO 9001. Do not swap the words.',
+            'الـ <b>appraisal</b> بتاع الـ CMMI، والـ <b>audit</b> بتاع الـ ISO 9001. ماتبدّلش الكلمتين.')}</p></${Box}>
+        `),
+
+        // 39 · sort: CMMI, ISO 9001 or both
+        page(html`
+          <${Box} kind="pencil"><p className="hf-p small">${X('Tap <b>C</b> for CMMI, <b>I</b> for ISO 9001, <b>B</b> for both.', 'دوس <b>C</b> للـ CMMI، و<b>I</b> للـ ISO 9001، و<b>B</b> لو الاتنين.')}</p></${Box}>
+          <${Sort} id="cmmi" bins=${[['C', 'CMMI'], ['I', 'ISO 9001'], ['B', t('Both', 'الاتنين')]]} items=${(A ? [
+            'النتيجة pass أو fail', 'من الـ SEI في Carnegie Mellon', 'الشهادة صالحة 3 سنين', 'مبني على الـ PDCA cycle', 'بيعمله Lead Appraiser', 'بيقول إيه يتعمل ويسيب إزاي للشركة', 'تكلفة عالية وموارد كتير', 'عليه surveillance audit كل سنة'
+          ] : [
+            'The result is pass or fail', 'From the SEI at Carnegie Mellon', 'The certification is valid for 3 years', 'Built on the PDCA cycle', 'Done by a Lead Appraiser', 'Says what to do, leaves how to the firm', 'High cost, resource-intensive', 'Has annual surveillance audits'
+          ]).map((x, i) => [x, [1, 0, 2, 1, 0, 1, 0, 1][i]])} />
+        `),
+
+        // 40 · software engineering standards
         page(html`
           <${H1}>${t('Standards go international', 'الـ standards بقت دولية')}</${H1}>
           <${P}>${X('<b>Software engineering standards</b> ensure proper development, testing and maintenance of software <b>by following specific guidelines</b>.', 'الـ <b>Software engineering standards</b> بتضمن إن الـ development والـ testing والـ maintenance يتعملوا صح <b>بـ guidelines محددة</b>.')}</${P}>
@@ -684,12 +759,12 @@
             'التحول من الدولي للمحلي؟ <b>غلط</b>، العكس.<br/>وماتلخبطش: <b>1976</b> للـ IEEE، و<b>1993</b> للـ SPICE.')}</p></${Box}>
         `, { sec: t('Standards and SPICE', 'الـ Standards والـ SPICE') }),
 
-        // 37 · timeline figure
+        // 41 · timeline figure
         page(html`
           <${Fig} name="qa-std-timeline" />
         `),
 
-        // 38 · SPICE
+        // 42 · SPICE
         page(html`
           <${H1}>${t('SPICE: a recipe for assessment', 'الـ SPICE: وصفة للتقييم')}</${H1}>
           <${Def}>${X('<b>SPICE</b> = <b>S</b>oftware <b>P</b>rocess <b>I</b>mprovement for <b>C</b>apability d<b>E</b>termination.', 'الـ <b>SPICE</b> اختصار لـ:<span class="ltr"><b>S</b>oftware <b>P</b>rocess <b>I</b>mprovement for <b>C</b>apability d<b>E</b>termination</span>')}</${Def}>
@@ -708,12 +783,12 @@
           <${Box} kind="watch"><p className="hf-p small">${X('It\'s <b>Process</b>, not Procedure, and <b>Capability Determination</b>, not Evaluation. It\'s <b>ISO and IEC</b>, not IEEE.', 'الكلمة <b>Process</b> مش Procedure، و<b>Determination</b> مش Evaluation. ومن الـ <b>ISO والـ IEC</b>، مش الـ IEEE.')}</p></${Box}>
         `),
 
-        // 39 · SPICE figure
+        // 43 · SPICE figure
         page(html`
           <${Fig} name="qa-spice" />
         `),
 
-        // 40 · the numbers game
+        // 44 · the numbers game
         page(html`
           <${H2}>${t('The numbers game', 'لعبة الأرقام')}</${H2}>
           <${P} small=${true}>${t('Counts and years: the exams love them. Tap a number, then what it counts.', 'أعداد وسنين، والامتحانات بتحبهم. دوس على رقم، وبعدين على الحاجة اللي بيعدّها.')}</${P}>
@@ -723,7 +798,7 @@
             answer=${[2, 5, 6, 3, 0, 4, 1]} />
         `, { sec: t('Numbers game', 'لعبة الأرقام') }),
 
-        // 41–43 · the doctors' questions
+        // 45–48 · the doctors' questions
         page(html`
           <${Box} kind="exam" title=${t('Exam corner', 'ركن الامتحان')}><p className="hf-p small">${t("Real questions from the doctors' exam and summary sheet. Tap an answer to see why it's right or wrong.", 'أسئلة حقيقية من امتحان الدكاترة والـ summary. دوس على إجابة عشان تعرف ليه صح أو غلط.')}</p></${Box}>
           ${mq('m1', /widely used and preferred software method/i)}
@@ -732,7 +807,6 @@
         `, { sec: t('Exam corner', 'ركن الامتحان') }),
         page(html`
           ${mq('m2', /are maturity levels in the CMM/i)}
-          <${Gap} h=${8} />
           ${mq('m3', /20 crucial elements/i)}
         `),
         page(html`
@@ -746,7 +820,7 @@
           <${Hand} red=${true}>${t('Process, not procedure. Determination, not evaluation.', 'قول Process مش procedure، وقول Determination مش evaluation')}</${Hand}>
         `),
 
-        // 44 · bullet points
+        // 49 · bullet points
         page(html`
           <${Bullets} items=${A ? [
             'الـ <b>CMM</b> بيقيّم ويحسّن الـ maturity بتاعة الـ development process؛ من الـ SEI و Carnegie Mellon.',
@@ -754,19 +828,21 @@
             'الـ Level 2 بتاع project management، والـ 3 بتاع standards للـ organization، والـ 4 بتاع statistics، والـ 5 بتاع continuous improvement.',
             'فيه <b>6 components</b>، والـ KPA ليه 5 aspects:<span class="ltr">goals, commitment, ability, measurement, verification</span>',
             'الـ <b>ISO 9000</b> لأي organization، والـ <bdi dir="ltr">isos</bdi> يعني equal، وفيه 20 element موثقين و 8 principles.',
+            'الـ <b>CMMI</b> نتيجته level من 1 لـ 5، والـ <b>ISO 9001</b> نتيجته pass/fail؛ والاتنين 3 سنين.',
             'الـ <b>SPICE</b> هو الـ <bdi dir="ltr">ISO/IEC 15504</bdi>، اتقدم سنة 1993 وليه 3 objectives. والـ IEEE من 1976.'
           ] : [
-            '<b>CMM</b>: a standard framework for assessing and improving the maturity of a software development process; from SEI and Carnegie Mellon under the U.S. DoD.',
+            '<b>CMM</b>: assesses and improves the maturity of a software development process; from SEI and Carnegie Mellon.',
             '<b>5 incremental levels</b>, no skipping: Initial → Repeatable → Defined → Quantitatively Managed → Optimizing.',
             'Level 2 basic project management; 3 organization-wide standard processes; 4 statistical control; 5 continuous improvement.',
             '<b>6 components</b>: maturity levels, process capability, KPA, goals, common features, key practices.',
             'KPA aspects: goals, commitment, ability, measurement, verification.',
             '<b>ISO 9000</b>: generic, for any organization; isos = equal; 20 documented elements; 8 principles.',
+            '<b>CMMI vs ISO 9001</b>: level 1–5 vs pass/fail; both 3 years.',
             '<b>SPICE</b>: Software Process Improvement for Capability Determination; ISO/IEC 15504; 1993; 3 objectives. IEEE since 1976.'
           ]} />
         `, { sec: t('Bullet points', 'الخلاصة') }),
 
-        // 45 · the end
+        // 50 · the end
         page(html`
           <div className="hf-end">
             <${H1}>${t('You made it through Chapter 7!', 'خلّصت الفصل السابع!')}</${H1}>

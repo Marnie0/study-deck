@@ -2,7 +2,7 @@
 // same pages in both. Testing terms, black-box testing and its pros and cons, static vs dynamic (black-box) testing,
 // test-to-pass vs test-to-fail, equivalence partitioning, data testing and boundary conditions, state testing and the
 // media player state diagram. Every fact comes from the lecture notes; the partitions, boundary values and media player
-// traces are the notes' own worked answers (checked by hand and with a script). Our own analogies are marked as ours.
+// traces are the notes' own worked answers; the date-field page is the lecture's Exercise 1 and its sorting exercise uses our dates (checked by hand and with a script). Our own analogies are marked as ours.
 (function () {
   const H = window.HF; H.chapters.qa = H.chapters.qa || {};
   const { html } = H.K; const calm = H.K.calm;
@@ -289,7 +289,7 @@
             answer=${[4, 1, 2, 5, 3, 0]} />
         `),
 
-        // 6 · black-box testing
+        // 6–7 · black-box testing
         page(html`
           <${H1}>${t('Inputs in, outputs out, eyes shut', 'input داخل، output خارج، والعين مقفولة')}</${H1}>
           <${Def}>${X('<b>Black-box (functional) testing</b>, also called <b>behavioral testing</b>, focuses on functionality <b>without knowing the internal logic</b>. The tester analyses <b>inputs and expected outputs</b> and checks that the software meets the requirements.',
@@ -354,7 +354,7 @@
           <${Talk} who="lens">${X('Static black-box: I test the <b>manual</b> before anyone writes code. Dynamic black-box: I press the buttons.', 'الـ static black-box: بختبر الـ <b>manual</b> قبل ما حد يكتب code. والـ dynamic black-box: بدوس على الزراير.')}</${Talk}>
         `),
 
-        // 11 · steps of dynamic black-box testing
+        // 11–12 · steps of dynamic black-box testing
         page(html`
           <${H2}>${t('Starting dynamic black-box testing', 'إزاي تبدأ الـ dynamic black-box testing')}</${H2}>
           <${UL} items=${A ? ['أولًا: يكون معاك الـ <b>documents أو الـ specifications</b>.', 'تانيًا: <b>تحدد الـ test cases</b>.'] : ['Step 1: have the <b>documents / specifications</b>.', 'Step 2: <b>define the test cases</b>.']} />
@@ -369,7 +369,7 @@
           <${Fig} name="qa-dynamic-bb" />
         `),
 
-        // 13 · test-to-pass vs test-to-fail
+        // 13–14 · test-to-pass vs test-to-fail
         page(html`
           <${H1}>${t('Be kind first, then be cruel', 'اتعامل بالراحة الأول، وبعدين اقسى')}</${H1}>
           <${Def}>${X('<b>Test-to-pass</b>: assure the software <b>minimally works</b> ("kindness dealing"). Test in normal cases, using boundaries, sub-boundaries and default data.',
@@ -457,7 +457,7 @@
           <${Hand}>${t('note: the slide says "above 18" but lists the valid class as 18 to 60; either way the count is 3', 'ملحوظة: السلايد كاتبها "فوق 18" بس كاتب الـ valid class من 18 لـ 60؛ وفي الحالتين العدد 3')}</${Hand}>
         `),
 
-        // 19 · the program example
+        // 19–20 · the program example
         page(html`
           <${H2}>${t('The lecture\'s program: two partitions at once', 'برنامج المحاضرة: partitions على حاجتين')}</${H2}>
           <${P} small=${true}>${X('A program accepts <b>4 to 10 inputs</b>, each a <b>5-digit integer ≥ 10,000</b>. Partition the <b>number</b> of inputs:', 'برنامج بيقبل <b>من 4 لـ 10 inputs</b>، وكل واحد <b>integer من 5 digits</b> وأكبر من أو يساوي <bdi dir="ltr">10,000</bdi>. قسّم <b>عدد</b> الـ inputs:')}</${P}>
@@ -546,7 +546,33 @@
           <${Hand} red=${true}>${t('28 (February), 29 (February, leap year), 30 and 31: all of them are boundaries', 'الـ 28 (فبراير)، والـ 29 (فبراير في السنة الكبيسة)، والـ 30 والـ 31: كلهم boundaries')}</${Hand}>
         `),
 
-        // 27 · state testing
+        // 27 · the date field, the lecture's Exercise 1
+        page(html`
+          <${H2}>${t('Now the whole date: MM/DD/YYYY', 'دلوقتي التاريخ كله: MM/DD/YYYY')}</${H2}>
+          <${P} small=${true}>${X("The lecture's <b>Exercise 1</b>: a date field has the form <b>MM/DD/YYYY</b>. Identify the boundary tests you would run.",
+            'الـ <b>Exercise 1</b> بتاع المحاضرة: حقل تاريخ شكله <bdi dir="ltr"><b>MM/DD/YYYY</b></bdi>. حدد الـ boundary tests اللي هتعملها.')}</${P}>
+          <${P} small=${true}>${X('The last valid day depends on the month, so the days have <b>4 equivalence classes</b>. Valid months are 1–12; valid years are 0–9999 or another plausible range.',
+            'آخر يوم valid بيعتمد على الشهر، فالأيام ليها <b>4 equivalence classes</b>. والشهور الـ valid من 1 لـ 12، والسنين من 0 لـ 9999 أو أي range منطقي.')}</${P}>
+          <${TB} head=${['Month class', 'Days to test']} rows=${[['28-day month', '0, 1, 28, 29'], ['29-day month (leap year)', '0, 1, 29, 30'], ['30-day month', '0, 1, 30, 31'], ['31-day month', '0, 1, 31, 32']]} />
+          <${P} small=${true}>${X('Combine one of the days with one of these <b>years</b>: 0, 2000, 9999, 10000, any leap year.', 'ركّب يوم من دول مع سنة من <b>السنين</b> دي:<span class="ltr">0, 2000, 9999, 10000, any leap year</span>')}</${P}>
+          <${Hand} red=${true}>${t('the pattern: 0, 1, last day, last day + 1', 'القاعدة: 0، و1، وآخر يوم، واللي بعده')}</${Hand}>
+          <${Grow} />
+          <${Box} kind="watch"><p className="hf-p small">${X("‡ Not on the sheet: the month has edges too. Test <b>0, 1, 12, 13</b>.", '‡ مش في الشيت: الشهر كمان ليه أطراف. اختبر <bdi dir="ltr"><b>0, 1, 12, 13</b></bdi>.')}</p></${Box}>
+        `, { sec: t('Exercise: the date field', 'تمرين: حقل التاريخ') }),
+
+        // 28 · exercise: be the date field
+        page(html`
+          <${Box} kind="pencil" title=${t('Be the date field', 'خليك إنت حقل التاريخ')}><p className="hf-p small">${X('Form MM/DD/YYYY, years 0–9999. Do you accept the date? <b>V</b> valid, <b>X</b> invalid. (Our dates, the sheet\'s boundaries.)',
+            'الشكل <bdi dir="ltr">MM/DD/YYYY</bdi>، والسنين من 0 لـ 9999. هتقبل التاريخ؟ الـ <b>V</b> يعني valid، والـ <b>X</b> يعني invalid. (التواريخ من عندنا، والـ boundaries من الشيت.)')}</p></${Box}>
+          <${Sort} id="date" bins=${[['V', 'valid'], ['X', 'invalid']]} items=${[
+            ['<code>02/29/2000</code>', 0], ['<code>02/29/2001</code>', 1], ['<code>04/31/2000</code>', 1], ['<code>12/31/9999</code>', 0],
+            ['<code>01/01/10000</code>', 1], ['<code>06/00/2000</code>', 1]
+          ]} />
+          <${Grow} />
+          <${Talk} who="bug">${X('29 February is my favourite day. 2000 was a leap year; 2001 was not.', 'يوم 29 فبراير ده يومي المفضل. سنة 2000 كانت كبيسة، و2001 لأ.')}</${Talk}>
+        `),
+
+        // 29–30 · state testing
         page(html`
           <${H1}>${t('Same click, different result', 'نفس الضغطة، ونتيجة مختلفة')}</${H1}>
           <${Def}>${X('A <b>software state</b> is the condition or mode the software is currently in. <b>State testing</b> verifies the program\'s logic through its <b>states</b> and the <b>transitions</b> between them.',
@@ -561,7 +587,7 @@
           <${Fig} name="qa-paint-states" />
         `),
 
-        // 29 · state transition map
+        // 31–32 · state transition map
         page(html`
           <${H2}>${t('Draw the map first', 'ارسم الخريطة الأول')}</${H2}>
           <${P} small=${true}>${X('A <b>state transition map</b> shows:', 'الـ <b>state transition map</b> بتوضح:')}</${P}>
@@ -576,7 +602,7 @@
           <${Fig} name="qa-password-states" />
         `),
 
-        // 31 · five ways
+        // 33 · five ways
         page(html`
           <${H2}>${t('Too many paths? Five ways to cut them', 'paths كتير؟ خمس طرق تقللها')}</${H2}>
           <${P} small=${true}>${t('The lecture\'s 5 ways to reduce the states and transitions you test:', 'الـ 5 طرق بتوع المحاضرة عشان تقلل الـ states والـ transitions اللي هتختبرها:')}</${P}>
@@ -586,7 +612,7 @@
           <${Box} kind="brain"><p className="hf-p small">${X('Testing <i>every possible sequence</i> of transitions is not on the list. Why not? (Think about what this whole chapter is trying to do with the number of test cases.)', 'إنك تختبر <i>كل sequence ممكنة</i> من الـ transitions مش موجودة في الليستة. ليه؟ (فكّر الفصل ده كله بيحاول يعمل إيه في عدد الـ test cases.)')}</p></${Box}>
         `),
 
-        // 32 · interview with Paint's startup state
+        // 34 · interview with Paint's startup state
         page(html`
           <${Interview} title=${t('Head First interview', 'حوار Head First')} sub=${t("This week: Paint's startup state, on its state variables", 'الأسبوع ده: الـ startup state بتاعة Paint، عن الـ state variables بتاعتها')} lines=${A ? [
             ['هيد فيرست', 'أهلًا بيكي. الـ testers بيعرفوكي إزاي؟'],
@@ -607,7 +633,7 @@
           <${Hand}>${t("Figure .11: Paint's opening screen in the startup state (you met it two pages back)", 'الشكل .11: شاشة فتح Paint في الـ startup state (شفتها من كام صفحة)')}</${Hand}>
         `),
 
-        // 33 · media player
+        // 35–36 · media player
         page(html`
           <${H2}>${t('Worked example: the media player', 'مثال محلول: الـ media player')}</${H2}>
           <${P} small=${true}>${X('Three operations: <b>play, fast forward</b> and <b>fast play</b>. Play and fast forward use the play and fast forward buttons; <b>stop</b> cancels. States: OFF, PLAY, FAST FORWARD, FAST PLAY. The diagram as a table:',
@@ -621,7 +647,7 @@
           <${Fig} name="qa-media-player" />
         `),
 
-        // 35 · exercise: be the media player
+        // 37 · exercise: be the media player
         page(html`
           <${H2}>${t('Be the media player', 'إنت الـ media player')}</${H2}>
           <${P} small=${true}>${X('Start in OFF. After each button, tap the state you land in (<b>FF</b> = FAST FORWARD, <b>FP</b> = FAST PLAY). Solve both test cases and watch the transitions fill in.',
@@ -629,7 +655,7 @@
           <${Trace} />
         `, { sec: t('Be the media player', 'إنت الـ media player') }),
 
-        // 36 · the media player answers
+        // 38 · the media player answers
         page(html`
           <${H2}>${t('The answers the slide gives', 'الإجابات اللي في السلايد')}</${H2}>
           <${P} small=${true}>${X('<b>All states at least once</b>: the minimum is <b>1 test case</b>:', '<b>كل الـ states مرة واحدة على الأقل</b>: والـ minimum هو <b>test case واحدة</b>:')}</${P}>
@@ -644,9 +670,9 @@
           ]} />
         `),
 
-        // 37–41 · exam corner, one question a page
+        // 39–43 · exam corner, one question a page
         page(html`
-          <${Box} kind="exam" title=${t('Exam corner', 'ركن الامتحان')}><p className="hf-p small">${t("Real questions from the doctors' exam and this year's midterm. Tap an answer to see why it's right or wrong.", 'أسئلة حقيقية من امتحان الدكاترة وميدترم السنة دي. دوس على إجابة عشان تعرف ليه صح أو غلط.')}</p></${Box}>
+          <${Box} kind="exam" title=${t('Exam corner', 'ركن الامتحان')}><p className="hf-p small">${t("Real questions from the doctors' exam and the midterm 2026/27. Tap an answer to see why it's right or wrong.", 'أسئلة حقيقية من امتحان الدكاترة وميدترم 2026/27. دوس على إجابة عشان تعرف ليه صح أو غلط.')}</p></${Box}>
           ${mq('m1', /9000\. Determine the test case/)}
           <${Grow} />
           <${Hand} red=${true}>${t('"the test case" (not "the invalid one"): every option is a useful BVA/EP test', '"the test case" (مش الـ invalid): كل الاختيارات tests مفيدة')}</${Hand}>
@@ -672,26 +698,26 @@
           <${Hand} red=${true}>${t('specification → verification · user\'s requirement → validation', 'الـ specification يبقى verification · واحتياج الـ user يبقى validation')}</${Hand}>
         `),
 
-        // 42 · bullet points
+        // 44 · bullet points
         page(html`
           <${Bullets} items=${A ? [
             'الـ <b>Verification</b> بيقارن بالـ spec (الـ product صح)، والـ <b>Validation</b> باحتياج الـ user (الـ product الصح). الـ QA للـ process، والـ QC للـ product.',
             'الـ <b>Black-box</b> (behavioral): inputs و expected outputs من غير الـ code. بيكشف الغموض في الـ specs، بس مش بيختبر كل الـ inputs.',
             'الـ <b>Static</b> يعني مش شغال (مراجعة)، والـ <b>dynamic</b> يعني شغال. ابدأ بالـ <b>test-to-pass</b> وبعدين الـ <b>test-to-fail</b>.',
             'الـ <b>Equivalence partition</b>: cases بتختبر نفس الحاجة، فواحدة من كل class كفاية. رخصة السواقة فيها 3 classes.',
-            'الـ <b>Boundaries</b>: على الحافة وبره منها على طول. في الـ <bdi dir="ltr">1–255</bdi> الـ invalid هي 0 و256.',
+            'الـ <b>Boundaries</b>: على الحافة وبره منها على طول. في الـ <bdi dir="ltr">1–255</bdi> الـ invalid هي 0 و256. ولأيام التاريخ: 0 و1 وآخر يوم واللي بعده.',
             'الـ <b>State testing</b>: map من وجهة نظر الـ user و5 طرق للتقليل. والـ media player: كل الـ states في test case واحدة، والـ 8 transitions في 2.'
           ] : [
             '<b>Verification</b>: against the spec (product right). <b>Validation</b>: against user needs (right product). QA: process. QC: product.',
             '<b>Black-box</b> (behavioral): inputs and expected outputs, no code. Exposes spec ambiguities; cannot test all inputs.',
             '<b>Static</b> = not running (reviewing); <b>dynamic</b> = running. Start with <b>test-to-pass</b>, then <b>test-to-fail</b>.',
             '<b>Equivalence partition</b>: cases that test the same thing; one per class is enough. Driving license: 3 classes.',
-            '<b>Boundaries</b>: at the edge and just outside it. For 1–255 the invalid ones are 0 and 256.',
+            '<b>Boundaries</b>: at the edge and just outside it. For 1–255 the invalid ones are 0 and 256. Days of a date: 0, 1, last, last + 1.',
             '<b>State testing</b>: a map from the user\'s view, 5 ways to cut it down. Media player: all states in 1 test case, all 8 transitions in 2.'
           ]} />
         `, { sec: t('Bullet points', 'الخلاصة') }),
 
-        // 43 · the end
+        // 45 · the end
         page(html`
           <div className="hf-end">
             <${H1}>${t('You made it through Chapter 2!', 'خلّصت الفصل التاني!')}</${H1}>

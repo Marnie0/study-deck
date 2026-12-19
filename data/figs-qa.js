@@ -2974,3 +2974,144 @@
     'qa-iso-principles': IsoPrinciples, 'qa-std-timeline': StdTimeline, 'qa-spice': Spice
   });
 })();
+
+/* ── part 8 ── */
+// Software Quality Assurance visuals, part 8: L9 software maintenance and L10 Lean Six Sigma.
+// Every number, label and example comes from the doctor's slides; the short scenarios in the two "Try it" games reuse the slides' examples.
+(function () {
+  const { useState } = React;
+  const { html, useSteps, Cap, Bar, calm } = window.FIGKIT;
+  if (!document.getElementById('qv8-css')) {
+    const s = document.createElement('style'); s.id = 'qv8-css';
+    s.textContent = `
+.qv8-bars{ display:grid; gap:7px; max-width:560px; margin:0 auto; }
+.qv8-bars .t{ font:700 .95rem/1.3 var(--body); margin:0 0 2px; color:var(--ink); }
+.qv8-bars .r{ display:grid; grid-template-columns:118px 1fr 44px; gap:8px; align-items:center; font:500 .86rem/1.2 var(--body); color:var(--ink); transition:opacity .3s; }
+.qv8-bars .r.dim{ opacity:.35; }
+.qv8-bars .b{ height:20px; border-radius:4px; background:var(--paper-2); overflow:hidden; }
+.qv8-bars .b i{ display:block; height:100%; border-radius:4px; background:color-mix(in srgb, var(--k-qa) 45%, var(--paper)); transition:width .6s; }
+.qv8-bars .r.on .b i{ background:var(--k-qa); }
+.qv8-bars .r b{ font:700 .88rem/1 var(--mono); text-align:end; }
+.qv8-game{ max-width:560px; margin:0 auto; display:grid; gap:10px; }
+.qv8-sc{ border:1.5px solid var(--graphite); border-radius:10px; padding:12px 14px; font:500 1rem/1.45 var(--body); min-height:4.4em; background:var(--paper); color:var(--ink); }
+.qv8-sc small{ display:block; font:600 .8rem/1.3 var(--body); color:var(--graphite); margin-bottom:3px; }
+.qv8-op{ display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; }
+.qv8-op button{ min-height:44px; border-radius:8px; border:1.5px solid var(--faint); background:var(--paper); color:var(--ink); font:600 .9rem/1.2 var(--body); padding:6px 8px; cursor:pointer; }
+.qv8-op button.ok{ border-color:var(--ok); box-shadow:0 0 0 1.5px var(--ok); }
+.qv8-op button.no{ border-color:var(--pen); box-shadow:0 0 0 1.5px var(--pen); }
+.qv8-go{ display:flex; gap:8px; align-items:center; }
+.qv8-go span{ flex:1; font:600 .86rem/1.3 var(--body); color:var(--graphite); }
+.qv8-flow{ display:grid; justify-items:stretch; max-width:520px; margin:0 auto; }
+.qv8-flow .s{ display:grid; grid-template-columns:1.25fr 1fr; gap:12px; align-items:center; }
+.qv8-flow .x{ border:1.6px solid var(--graphite); border-radius:8px; padding:9px 10px; text-align:center; font:700 .92rem/1.25 var(--body); background:var(--paper); color:var(--ink); transition:background .3s; }
+.qv8-flow .s.on .x{ background:color-mix(in srgb, var(--k-qa) 16%, var(--paper)); border-color:var(--k-qa); box-shadow:0 0 0 1px var(--k-qa); }
+.qv8-flow .a{ font:500 .84rem/1.35 var(--body); color:var(--graphite); transition:opacity .3s; }
+.qv8-flow .s.off .a{ opacity:.25; }
+.qv8-flow .d{ font:600 .8rem/1 var(--body); color:var(--graphite); padding:5px 0 5px 24%; }
+.qv8-flow .x.q{ border-radius:999px; border-style:dashed; }
+.qv8-dm{ max-width:600px; margin:0 auto; display:grid; gap:10px; }
+.qv8-dm .tabs{ display:grid; grid-template-columns:repeat(5, 1fr); gap:5px; }
+.qv8-dm .tabs span{ text-align:center; border:1.5px solid var(--faint); border-radius:8px; padding:7px 2px; font:800 1.1rem/1 var(--body); color:var(--graphite); }
+.qv8-dm .tabs span small{ display:block; font:600 .72rem/1.2 var(--body); margin-top:3px; }
+.qv8-dm .tabs span.on{ background:color-mix(in srgb, var(--k-qa) 16%, var(--paper)); border-color:var(--k-qa); color:var(--ink); }
+.qv8-dm dl{ margin:0; border:1.5px solid var(--graphite); border-radius:10px; padding:10px 14px; display:grid; gap:8px; min-height:12.5em; align-content:start; background:var(--paper); }
+.qv8-dm dt{ font:700 .8rem/1.2 var(--body); color:var(--graphite); } .qv8-dm dd{ margin:2px 0 0; font:500 .94rem/1.4 var(--body); color:var(--ink); }
+@media (max-width:420px){ .qv8-bars .r{ grid-template-columns:96px 1fr 40px; } .qv8-flow .s{ gap:8px; } }
+`;
+    document.head.appendChild(s);
+  }
+  const Bars = ({ title, rows, max, on }) => html`<div className="qv8-bars"><p className="t">${title}</p>${rows.map(([n, v]) => html`<div key=${n} className=${'r' + (on == null ? '' : on.includes(n) ? ' on' : ' dim')}><span>${n}</span><span className="b"><i style=${{ width: v / max * 100 + '%' }}></i></span><b>${v}%</b></div>`)}</div>`;
+
+  /* ── L9 slides 6 and 18: cost of the life cycle, then effort inside maintenance ── */
+  const LC = [['Requirements', 2], ['Specifications', 5], ['Design', 6], ['Coding', 5], ['Unit testing', 7], ['Integration', 8], ['Maintenance', 67]];
+  const EF = [['Perfective', 50], ['Adaptive', 25], ['Corrective', 21], ['Preventive', 4]];
+  function MtCost({ ar }) {
+    const steps = [
+      { en: '<b>Software life-cycle costs</b> (Schach 2002): seven slices that add up to 100%.', ar: 'الـ <b>Software life-cycle costs</b> <bdi dir="ltr">(Schach 2002)</bdi>: سبع أجزاء مجموعهم 100%.', t: 0 },
+      { en: 'Everything before delivery: 2 + 5 + 6 + 5 + 7 + 8 = <b>33%</b>.', ar: 'كل اللي قبل التسليم:<span class="ltr">2 + 5 + 6 + 5 + 7 + 8 = <b>33%</b></span>', t: 0, on: LC.slice(0, 6).map(x => x[0]) },
+      { en: '<b>Maintenance alone: 67%</b>, about two thirds. (The text of the slide says 40–70%.)', ar: 'الـ <b>Maintenance لوحدها 67%</b>، يعني حوالي التلتين. (وكلام السلايد بيقول 40–70%.)', t: 0, on: ['Maintenance'] },
+      { en: 'Now open the maintenance slice. <b>Perfective is half</b> of the effort.', ar: 'افتح بقى الجزء بتاع الـ maintenance. الـ <b>perfective نص</b> المجهود.', t: 1, on: ['Perfective'] },
+      { en: 'Fixing bugs (<b>corrective</b>) is only <b>21%</b>, and <b>preventive</b> is the smallest: <b>4%</b>.', ar: 'تصليح الـ bugs (الـ <b>corrective</b>) <b>21%</b> بس، والـ <b>preventive</b> أصغر واحد: <b>4%</b>.', t: 1, on: ['Corrective', 'Preventive'] }
+    ];
+    const [i, ctl] = useSteps(steps.length, 3600), s = steps[i];
+    return html`<figure className="fig"><div className="fig-stage">${s.t ? html`<${Bars} title="Distribution of maintenance effort" rows=${EF} max=${50} on=${s.on} />` : html`<${Bars} title="Software life-cycle costs" rows=${LC} max=${67} on=${s.on} />`}</div>
+      <${Cap} ...${s} showAr=${ar} /><${Bar} steps=${steps} i=${i} ctl=${ctl} /></figure>`;
+  }
+
+  /* ── a small "which one is it?" game ── */
+  function Game({ ar, names, items, intro, introAr }) {
+    const [q, setQ] = useState(0), [pick, setPick] = useState(null), [ok, setOk] = useState(0);
+    const it = items[q], done = q >= items.length;
+    const go = j => { if (pick != null) return; setPick(j); if (j === it[1]) setOk(ok + 1); };
+    const cap = done ? { en: `You named <b>${ok} of ${items.length}</b> on the first try.`, ar: `جبت <b>${ok} من ${items.length}</b> من أول مرة.` }
+      : pick == null ? { en: intro, ar: introAr }
+      : { en: (pick === it[1] ? '<b>Right.</b> ' : `No, it is <b>${names[it[1]]}</b>. `) + it[2], ar: (pick === it[1] ? '<b>صح.</b> ' : `لأ، دي <b>${names[it[1]]}</b>. `) + it[3] };
+    return html`<figure className="fig"><div className="fig-stage"><div className="qv8-game">
+      <div className="qv8-sc">${done ? html`<small>Finished</small>All ${items.length} done.` : html`<small>Case ${q + 1} of ${items.length}</small>${it[0]}`}</div>
+      ${!done && html`<div className="qv8-op">${names.map((n, j) => html`<button key=${j} className=${pick == null ? '' : j === it[1] ? 'ok' : j === pick ? 'no' : ''} aria-pressed=${String(pick === j)} onClick=${() => go(j)}>${n}</button>`)}</div>`}
+      <div className="qv8-go"><span>${ok} right</span>${done ? html`<button className="fig-btn" onClick=${() => { setQ(0); setPick(null); setOk(0); }}>↻ Again</button>` : html`<button className="fig-btn" disabled=${pick == null} onClick=${() => { setQ(q + 1); setPick(null); }}>Next ›</button>`}</div>
+    </div></div><${Cap} ...${cap} showAr=${ar} /></figure>`;
+  }
+  const TYPES = ['Corrective', 'Adaptive', 'Perfective', 'Preventive'];
+  const TI = [
+    ['Users cannot log in: the login fails with a correct password.', 0, 'A fault that deviates from the documented requirements.', 'ده fault بيحيد عن الـ documented requirements.'],
+    ['A new version of the operating system is out and the app must run on it.', 1, 'The environment changed (OS update), so it is porting.', 'البيئة اتغيرت (OS update)، يعني porting.'],
+    ['Add a dark mode to the app.', 2, 'A new feature the users want.', 'ده feature جديدة المستخدمين عايزينها.'],
+    ['Run a security audit before anything goes wrong.', 3, 'It anticipates future problems.', 'بيتوقع مشاكل جاية.'],
+    ['A link on the home page is broken.', 0, 'A defect that users already see.', 'ده defect المستخدمين شايفينه خلاص.'],
+    ['The company upgrades its hardware and the software must move to it.', 1, 'A hardware upgrade is a change of environment.', 'الـ hardware upgrade تغيير في البيئة.'],
+    ['Support several languages instead of one.', 2, 'A functional enhancement requested by users.', 'ده functional enhancement طلبه المستخدمين.'],
+    ['Document, comment and re-implement part of old code so it is easier to maintain later.', 3, 'It improves maintainability: software re-engineering.', 'بيحسّن الـ maintainability: ده software re-engineering.']
+  ];
+  const MtTypes = ({ ar }) => html`<${Game} ar=${ar} names=${TYPES} items=${TI} intro="Read the case and tap its maintenance type." introAr="اقرا الحالة ودوس على نوع الـ maintenance بتاعها." />`;
+
+  const WASTES = ['Transportation', 'Excess inventory', 'Excess motion', 'Waiting', 'Overproduction', 'Over-processing', 'Defects', 'Underutilized skills'];
+  const WI = [
+    ['The task goes from the analyst to the designer, the programmer, the tester and the project manager.', 0, 'Each hand-off can lose context.', 'كل hand-off ممكن يضيّع context.'],
+    ['Half-finished features sit in a development branch, never merged or released.', 1, 'Unfinished code is inventory.', 'الكود اللي مش مخلّص يبقى inventory.'],
+    ['The programmer keeps switching between several tasks and meetings.', 2, 'The person moves, not the task.', 'الشخص هو اللي بيتنقل، مش الـ task.'],
+    ['The design cannot start until the management approves it.', 3, 'Idle time for an approval.', 'وقت ضايع في انتظار موافقة.'],
+    ['The team builds a complex feature the client never asked for.', 4, 'The slide calls it extra features.', 'السلايد مسمياها extra features.'],
+    ['Exaggerated, complex code solves a simple problem.', 5, 'More work than the problem needs.', 'شغل أكتر من اللي المشكلة محتاجاه.'],
+    ['Without automated testing, the team spends weeks tracking and fixing errors.', 6, 'Bugs stop the team from building new features.', 'الـ bugs بتوقف الـ team عن إنه يبني features جديدة.'],
+    ['Creative programmers spend the day on manual data entry.', 7, 'Their skills are not used.', 'مهاراتهم مش مستغلة.']
+  ];
+  const LeanWastes = ({ ar }) => html`<${Game} ar=${ar} names=${WASTES} items=${WI} intro="Read the case and tap the waste. The buttons spell <b>TIMWOODS</b>." introAr="اقرا الحالة ودوس على الـ waste. أول حروف الزراير بتكوّن <b>TIMWOODS</b>." />`;
+
+  /* ── L9 slide 21: the maintenance process flowchart ── */
+  function MtProcess({ ar }) {
+    const B = [['Determine maintenance objective', 'Correct program error · Add new capabilities · Delete obsolete features · Optimization'], ['Program understanding', 'Complexity · Documentation · Self-descriptiveness'], ['Generate particular maintenance proposal', 'Extensibility'], ['Account for ripple effect', 'Stability'], ['Testing', 'Testability'], ['Pass testing?', 'Yes: finished ↓   No: back to the first box ↑']];
+    const steps = [
+      { en: '<b>Determine the objective</b>: correct an error, add capabilities, delete obsolete features, or optimize.', ar: 'نبدأ بـ <b>تحديد الـ objective</b>: نصلّح error، أو نضيف capabilities، أو نحذف features قديمة، أو optimization.' },
+      { en: '<b>Phase 1, program understanding</b>: analyze the program in order to understand it.', ar: 'في <b><bdi dir="ltr">Phase 1, program understanding</bdi></b>: نحلل البرنامج عشان نفهمه.' },
+      { en: '<b>Phase 2, the proposal</b>: generate a particular maintenance proposal to implement the objective.', ar: 'في <b><bdi dir="ltr">Phase 2, the proposal</bdi></b>: نطلّع maintenance proposal محدد عشان ننفذ الـ objective.' },
+      { en: '<b>Phase 3, the ripple effect</b>: account for everything the modification touches.', ar: 'في <b><bdi dir="ltr">Phase 3, the ripple effect</bdi></b>: نحسب حساب كل حاجة التعديل بيأثر عليها.' },
+      { en: '<b>Phase 4, testing</b>: the modified program must have at least the same reliability level as before.', ar: 'في <b><bdi dir="ltr">Phase 4, testing</bdi></b>: البرنامج بعد التعديل لازم يبقى ليه على الأقل نفس مستوى الـ reliability.' },
+      { en: '<b>Pass testing?</b> Yes: done. <b>No: go back to determining the objective.</b> In the exam, draw this arrow too.', ar: 'هل <b>عدّى الـ testing؟</b> لو Yes خلصنا. <b>ولو No نرجع لتحديد الـ objective.</b> وفي الامتحان ارسم السهم ده كمان.' }
+    ];
+    const [i, ctl] = useSteps(steps.length, 3400);
+    return html`<figure className="fig"><div className="fig-stage"><div className="qv8-flow">${B.map(([n, a], j) => html`<div key=${j}>
+      ${j > 0 && html`<div className="d">↓ ${j < 5 ? 'Phase ' + j : ''}</div>`}
+      <div className=${'s' + (j === i ? ' on' : '') + (j > i ? ' off' : '')}><div className=${'x' + (j === 5 ? ' q' : '')}>${n}</div><div className="a">${a}</div></div></div>`)}</div></div>
+      <${Cap} ...${steps[i]} showAr=${ar} /><${Bar} steps=${steps} i=${i} ctl=${ctl} /></figure>`;
+  }
+
+  /* ── L10 slides 5 and 6: DMAIC with goal, question and tools ── */
+  function LeanDmaic({ ar }) {
+    const D = [
+      ['Define', 'Identify the problem and what the customer wants; form a team', 'What is the problem? Who is the customer?', 'Project requirements, Voice of the Customer (VOC)', 'نحدد المشكلة والعميل عايز إيه، ونكوّن team.'],
+      ['Measure', 'Collect data on the current state to know the real size of the problem', 'What is the current error or waste rate?', 'Flowcharts, data collection sheets, current sigma level', 'نجمع data عن الوضع الحالي عشان نعرف الحجم الحقيقي للمشكلة.'],
+      ['Analyze', 'Find the root cause, not just surface-level symptoms', 'Why is the problem happening?', 'Fishbone diagram (Ishikawa), 5 Whys', 'نلاقي الـ root cause، مش الأعراض السطحية بس.'],
+      ['Improve', 'Create and implement solutions that eliminate the root causes', 'What is the best and most cost-effective solution?', 'Brainstorming, 5S, applying the Agile model', 'نعمل وننفذ حلول تشيل الـ root causes.'],
+      ['Control', 'Sustain the solutions so old problems do not come back', 'Who will monitor?', 'SPC charts, control plan', 'نحافظ على الحلول عشان المشاكل القديمة مترجعش.']
+    ];
+    const steps = D.map(d => ({ en: `<b>${d[0]}</b>: ${d[1]}.`, ar: `الـ <b>${d[0]}</b>: ${d[4]}` }));
+    const [i, ctl] = useSteps(5, 4200), d = D[i];
+    return html`<figure className="fig"><div className="fig-stage"><div className="qv8-dm">
+      <div className="tabs">${D.map((x, j) => html`<span key=${j} className=${j === i ? 'on' : ''}>${x[0][0]}<small>${x[0]}</small></span>`)}</div>
+      <dl><div><dt>Goal</dt><dd>${d[1]}</dd></div><div><dt>Key question</dt><dd>${d[2]}</dd></div><div><dt>Main tools</dt><dd>${d[3]}</dd></div></dl></div></div>
+      <${Cap} ...${steps[i]} showAr=${ar} /><${Bar} steps=${steps} i=${i} ctl=${ctl} /></figure>`;
+  }
+
+  window.FIGS = Object.assign(window.FIGS || {}, { 'qa-mt-cost': MtCost, 'qa-mt-types': MtTypes, 'qa-mt-process': MtProcess, 'qa-lean-wastes': LeanWastes, 'qa-lean-dmaic': LeanDmaic });
+})();

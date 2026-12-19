@@ -126,10 +126,10 @@ function start() {
   const memo = {};
   const cardsOf = k => memo['c' + k] || (memo['c' + k] = C[k].lectures.flatMap(l => l.cards.map((x, i) => ({ id: l.n + '-' + i, f: x[0], b: x[1], lec: l.n }))));
   // where a question came from: the professor (past exam, revision sheet, lecture example), a student summary, or written for this site
-  const originOf = q => q.xtra || !q.src ? 'extra' : /^(exam|midterm)\b/i.test(q.src) ? 'exam' : /sheet|revision/i.test(q.src) ? 'sheet' : /^lecture\b/i.test(q.src) ? 'lecture' : /summary/i.test(q.src) ? 'summary' : 'extra';
+  const originOf = q => q.xtra || !q.src ? 'extra' : /^(exam|midterm)\b/i.test(q.src) ? 'exam' : /sheet|revision/i.test(q.src) ? 'sheet' : /^lecture\b/i.test(q.src) ? 'lecture' : /summary/i.test(q.src) ? 'summary' : /^book\b/i.test(q.src) ? 'book' : 'extra';
   const isProf = q => ['exam', 'sheet', 'lecture'].includes(originOf(q));
-  const ORIGIN = { exam: ['Past exam', 'prof'], sheet: ["Professor's sheet", 'prof'], lecture: ['Lecture example', 'prof'], summary: ['Student summary', 'summary'], extra: ['Extra question', 'extra'] };
-  const Source = ({ q }) => { const o = originOf(q), [label, cls] = ORIGIN[o]; return html`<span className=${'srcbadge ' + cls} title=${o === 'extra' ? 'Written for Study Deck from this lecture, not from the professor' : q.src}>${o === 'extra' ? label : (o === 'exam' || o === 'sheet' ? q.src : label)}</span>`; };
+  const ORIGIN = { exam: ['Past exam', 'prof'], sheet: ["Professor's sheet", 'prof'], lecture: ['Lecture example', 'prof'], summary: ['Student summary', 'summary'], book: ['Course book', 'summary'], extra: ['Extra question', 'extra'] };
+  const Source = ({ q }) => { const o = originOf(q), [label, cls] = ORIGIN[o]; return html`<span className=${'srcbadge ' + cls} title=${o === 'extra' ? 'Written for Study Deck from this lecture, not from the professor' : q.src}>${o === 'extra' ? label : (o === 'exam' || o === 'sheet' || o === 'book' ? q.src : label)}</span>`; };
   const quizOf = k => memo['q' + k] || (memo['q' + k] = C[k].lectures.flatMap(l => l.quiz.map((x, i) => Object.assign({ id: l.n + '-' + i, lec: l.n }, x))
     .concat((l.extra || []).map((x, i) => Object.assign({ id: 'x' + l.n + '-' + i, lec: l.n, xtra: true }, x)))));
   const quizById = k => memo['m' + k] || (memo['m' + k] = new Map(quizOf(k).map(q => [q.id, q])));
@@ -1677,8 +1677,8 @@ function start() {
     // counts on the source buttons follow the chosen lectures, so a button never promises questions the quiz can't show
     const missSet = new Set(miss);
     const inLecs = all.filter(q => lecs === 'all' || lecs.includes(q.lec));
-    const bySrc = { all: inLecs.length, prof: inLecs.filter(isProf).length, extra: inLecs.filter(q => originOf(q) === 'extra').length, miss: inLecs.filter(q => missSet.has(q.id)).length };
-    const pool = inLecs.filter(q => srcMode === 'all' || (srcMode === 'prof' ? isProf(q) : srcMode === 'extra' ? originOf(q) === 'extra' : missSet.has(q.id)));
+    const bySrc = { all: inLecs.length, prof: inLecs.filter(isProf).length, extra: inLecs.filter(q => originOf(q) === 'extra').length, book: inLecs.filter(q => originOf(q) === 'book').length, miss: inLecs.filter(q => missSet.has(q.id)).length };
+    const pool = inLecs.filter(q => srcMode === 'all' || (srcMode === 'prof' ? isProf(q) : srcMode === 'extra' || srcMode === 'book' ? originOf(q) === srcMode : missSet.has(q.id)));
     // practice rounds (retrying misses, practising saved mistakes, a single question) are marked but never set the best score
     const start = (items, practice, from) => { if (items.length) setRun({ items, i: 0, picks: [], saved: false, practice: !!practice, from: from || null }); };
     const closeRun = () => { const from = run && run.from; setRun(null); if (from === 'path') go({ mode: 'path' }); else if (from === 'home') go({ view: 'shelf' }); else if (from === 'mid') go({ view: 'midterm' }); else if (from === 'fin') go({ view: 'final' }); };
@@ -1802,7 +1802,7 @@ function start() {
           <div className="fieldset"><span className="flabel">Lectures</span><${LecFilter} k=${k} value=${lecs} onChange=${setLecs} multi=${true} /></div>
           <div className="fieldset"><span className="flabel">Questions</span>
             <div className="seg">
-              ${[['all', 'All questions'], ['prof', "Professor's"], ['extra', 'Extra questions'], ['miss', 'My mistakes']].map(([v, l]) =>
+              ${[['all', 'All questions'], ['prof', "Professor's"], ['extra', 'Extra questions'], ...(all.some(q => originOf(q) === 'book') ? [['book', 'Course book']] : []), ['miss', 'My mistakes']].map(([v, l]) =>
                 html`<button key=${v} aria-pressed=${String(srcMode === v)} disabled=${!bySrc[v] && srcMode !== v} onClick=${() => setSrc(v)}>${l} <span className="segn">${bySrc[v]}</span></button>`)}
             </div>
           </div>
@@ -1819,6 +1819,7 @@ function start() {
             <li><span className="srcbadge prof">Professor's</span> ${all.filter(isProf).length} from past exams, the professor's sheets and lecture examples</li>
             <li><span className="srcbadge extra">Extra</span> ${all.filter(q => originOf(q) === 'extra').length} written for Study Deck from the lectures</li>
             ${all.some(q => originOf(q) === 'summary') && html`<li><span className="srcbadge summary">Summary</span> ${all.filter(q => originOf(q) === 'summary').length} from student summaries</li>`}
+            ${all.some(q => originOf(q) === 'book') && html`<li><span className="srcbadge summary">Book</span> ${all.filter(q => originOf(q) === 'book').length} from the course book’s self assessment</li>`}
             ${best != null && html`<li>Your best score: ${best}%</li>`}
           </ul>
           <button className="btn solid" style=${{ width: '100%', justifyContent: 'center' }} disabled=${!pool.length} onClick=${startFromSetup}>Start the quiz</button>
@@ -1994,8 +1995,8 @@ function start() {
 
     return html`<div className="papers">
       <nav className="plist" aria-label="Past papers">
-        ${c.exams.map((e, i) => html`<button key=${i} className=${'pitem' + (e.focus ? ' ess' : '')} aria-current=${String(e === ex)} onClick=${() => { setIx(i); window.scrollTo(0, 0); }}>
-          ${e.title}<small>${e.sections.reduce((a, s) => a + s.items.length, 0)} questions</small></button>`)}
+        ${[false, true].map(book => c.exams.some(e => (e.kind === 'book') === book) && html`<div className="prow" key=${String(book)}>${book && html`<p className="plist-h">Course book, solved</p>`}${c.exams.map((e, i) => (e.kind === 'book') === book && html`<button key=${i} className=${'pitem' + (e.focus ? ' ess' : '')} aria-current=${String(e === ex)} onClick=${() => { setIx(i); window.scrollTo(0, 0); }}>
+          ${e.title}<small>${e.sections.reduce((a, s) => a + s.items.length, 0)} questions</small></button>`)}</div>`)}
       </nav>
       <article className="paper">
         
@@ -2115,7 +2116,7 @@ function start() {
     useEffect(() => { if (!failed) return; const t = setTimeout(close, 2600); return () => clearTimeout(t); }, [failed]);
     if (failed || (ready && !has())) return html`<div className="bookmode hfwait"><p>The Head First chapter didn't load. Check your connection and try again.</p></div>`;
     if (!ready) return html`<div className="bookmode hfwait" aria-busy="true"><p>Opening the Head First chapter…</p></div>`;
-    return html`<${window.HF.Book} k=${k} n=${n} kit=${kit} lang=${lang} setLang=${setLang} onClose=${close} />`;
+    return html`<${window.HF.Book} key=${k + ":" + n} k=${k} n=${n} kit=${kit} lang=${lang} setLang=${setLang} onClose=${close} />`;
   }
   function HeadFirstShelf({ k, go }) {
     const c = C[k], have = new Set(M[k].hf || []);

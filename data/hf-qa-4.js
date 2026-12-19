@@ -2,7 +2,10 @@
 // The V-model (verification down, validation up), foo() and its control flow graph, cyclomatic complexity three ways
 // (E − N + 2P, predicate nodes + 1, regions), basis paths and their test cases, the triangle problem (functional test cases,
 // the slide's bad-inputs slip, statement and branch coverage, minimal sets, its control flow graph), the area-of-a-triangle
-// functional tests, and OOP testing (MM and function pair testing, the stack's 14 pairs).
+// functional tests, and OOP testing (MM and function pair testing, the stack's 14 pairs and the queue homework).
+// Path coverage: the slide's 8 paths run with node (all 8 outputs match, and no other path is feasible). Elapsed time: every
+// row run with node (40, 103, 1095, 110, 264, 660 minutes; 12:50 p.m. to 12:10 p.m. = 1400 = 23:20 runs every line; the
+// sheet's + 1 gives 44 for 9:57 to 11:40), and so were our five pairs of times in the matching exercise.
 // Every number was worked by hand twice and checked with node: foo E = 7, N = 6, V(G) = 3, 2 predicates, 2 inner + 1 outer
 // regions; foo paths (2,0,0) 1-2-3-4-6, (2,1,0) 1-3-4-6, (0,0,0) 1-3-5-6, (3,0,9) 1-2-3-4-6, (3,0,2) 1-2-3-5-6, (4,1,3) 1-3-4-6.
 // Triangle graph (the notes' figure; the counts are ours, the slides give none): 9 nodes, 12 edges, 4 decisions, 4 inner + 1
@@ -72,7 +75,8 @@
 .hf-ar .hf-qa4-why{ padding-left:0; padding-right:8px; border-left:0; border-right:3px solid var(--hf-k); line-height:1.55; }
 .hf-ar .hf-qa4-tbl{ font-family:"IBM Plex Sans Arabic", var(--body); }
 .hf-ar .hf-qa4-tbl th, .hf-ar .hf-qa4-tbl td{ text-align:right; }
-.hf-ar .hf-qa4-tbl td.c, .hf-ar .hf-qa4-tbl th.c{ text-align:center; }
+.hf-ar .hf-qa4-tbl[dir="ltr"] th, .hf-ar .hf-qa4-tbl[dir="ltr"] td{ text-align:left; }
+.hf-ar .hf-qa4-tbl td.c, .hf-ar .hf-qa4-tbl th.c, .hf-ar .hf-qa4-tbl[dir="ltr"] td.c, .hf-ar .hf-qa4-tbl[dir="ltr"] th.c{ text-align:center; }
 .hf-ar .hf-qa4-tbl td.m{ direction:ltr; text-align:left; }
 .hf-ar .hf-qa4-sol, .hf-ar .hf-qa4-path, .hf-ar .hf-qa4-cd, .hf-ar .hf-qa4-fp, .hf-ar .hf-qa4-eq, .hf-ar .hf-qa4-legend{ direction:ltr; text-align:left; }
 .hf-ar .hf-qa4-eq, .hf-ar .hf-qa4-legend{ text-align:center; }
@@ -560,26 +564,77 @@
             '‡ الـ slide مابتديش إجابة. لو مسموح بـ <b>أي</b> input: الـ <bdi dir="ltr"><b>(0,0,0)</b></bdi> لوحدها بتشغّل كل السطور من A لـ K، فالـ statement coverage محتاجة <b>test واحد</b>؛ والـ (0,0,0) بتخلّي كل IF true، والـ (3,4,5) بتخلّيه false، فالـ branch coverage محتاجة <b>2</b>. وtest واحد عمره ما يخلّي IF يبقى true وfalse مع بعض.')}</p></${Box}>
         `),
 
-        // 23 · figure: triangle cfg
+        // 23 · path coverage: the idea
+        page(html`
+          <${H1}>${t('Path coverage: every route', 'الـ Path coverage: كل الطرق')}</${H1}>
+          <${P} small=${true}>${X('Same program, same letters A to K. A <b>path</b> is one whole route from A to K, and the four IFs decide which. Write each IF as <b>T</b> or <b>F</b>:',
+            'نفس البرنامج ونفس الحروف من A لـ K. الـ <b>path</b> هو طريق كامل من A لـ K، والأربع IFs هما اللي بيحددوه. اكتب كل IF بـ <b>T</b> أو <b>F</b>:')}</${P}>
+          <div className="hf-qa4-st hf-in" dir="ltr"><b>C</b><span>any two sides equal? T runs D</span><b>E</b><span>all sides equal? T runs F</span><b>G</b><span>not a triangle? T runs H</span><b>I</b><span>bad inputs? T runs J</span></div>
+          <${P} small=${true}>${X('So (3,4,5) is <b>F F F F</b>: it skips D, F, H and J, and its path is:', 'يعني الـ <bdi dir="ltr">(3,4,5)</bdi> هي <bdi dir="ltr"><b>F F F F</b></bdi>: بتعدّي من غير D وF وH وJ، والـ path بتاعها:')}</${P}>
+          <p className="hf-qa4-eq hf-in" dir="ltr">A B C E G I K</p>
+          <${Grow} />
+          <${Box} kind="brain"><p className="hf-p small">${X('Four IFs, two ways each: 2 × 2 × 2 × 2 = <b>16</b> combinations. The slide lists only <b>8</b> paths. Which ones can never happen?', 'أربع IFs، وكل واحد ليه طريقين، يبقى <b>16</b> combination:<span class="ltr">2 × 2 × 2 × 2 = 16</span>والسلايد فيها <b>8</b> paths بس. مين اللي مستحيل يحصل؟')}</p></${Box}>
+        `, { sec: t('Path coverage', 'الـ Path coverage') }),
+
+        // 24 · the 8 paths
+        page(html`
+          <${H2}>${t("The slide's 8 paths", 'الـ 8 paths بتوع السلايد')}</${H2}>
+          <table className="hf-qa4-tbl hf-in" dir="ltr"><thead><tr><th>Path</th><th className="c">C E G I</th><th className="c">Test</th><th>Output</th></tr></thead>
+            <tbody>${[['ABCEGIK', 'F F F F', '3,4,5', 'Scalene'], ['ABCEGHIK', 'F F T F', '3,4,8', 'Not a triangle'], ['ABCEGHIJK', 'F F T T', '0,5,6', 'Bad inputs'], ['ABCDEGIK', 'T F F F', '5,8,5', 'Isosceles'],
+              ['ABCDEGHIK', 'T F T F', '3,8,3', 'Not a triangle'], ['ABCDEGHIJK', 'T F T T', '0,4,0', 'Bad inputs'], ['ABCDEFGIK', 'T T F F', '3,3,3', 'Equilateral'], ['ABCDEFGHIJK', 'T T T T', '0,0,0', 'Bad inputs']]
+              .map((r, i) => html`<tr key=${i}><td className="m k">${r[0]}</td><td className="m c" style=${{ whiteSpace: 'nowrap' }}>${r[1]}</td><td className="m c">${r[2]}</td><td>${r[3]}</td></tr>`)}</tbody></table>
+          <${Hand} red=${true}>${t('path coverage of the triangle = 8 test cases', 'الـ path coverage للمثلث = 8 test cases')}</${Hand}>
+          <${Grow} />
+          <${Talk} who="lens" flip=${true}>${X('Read a row like this: 3,8,3 has two equal sides (C true), and 8 ≥ 3+3 (G true), so it runs D and H.', 'اقرا الصف كده: الـ <bdi dir="ltr">3,8,3</bdi> فيها ضلعين متساويين (الـ C بـ true)، و<bdi dir="ltr">8 ≥ 3+3</bdi> (الـ G بـ true)، فبتنفذ D وH.')}</${Talk}>
+        `),
+
+        // 25 · why 8 and not 16
+        page(html`
+          <${H2}>${t('Why 8 and not 16?', 'ليه 8 مش 16؟')}</${H2}>
+          <${P} small=${true}>${X('‡ The slide does not say why. Two rules kill the other eight:', '‡ السلايد مابتقولش ليه. فيه قاعدتين بيشيلوا التمانية التانيين:')}</${P}>
+          <${UL} items=${A ? [
+            'لو الـ <b>E</b> بـ true (كلهم متساويين)، يبقى الـ <b>C</b> لازم true (فيه ضلعين متساويين).',
+            'ولو الـ <b>I</b> بـ true (ضلع <bdi dir="ltr">≤ 0</bdi>)، يبقى الـ <b>G</b> كمان true: ضلع مش موجب مابيعملش مثلث.'
+          ] : [
+            'If <b>E</b> is true (all equal), then <b>C</b> must be true (two are equal).',
+            'If <b>I</b> is true (a side ≤ 0), then <b>G</b> is true too: that side cannot close a triangle.'
+          ]} />
+          <${P} small=${true}>${X('That leaves 3 choices for C and E, and 3 for G and I: 9. The ninth is <b>T T T F</b>: equal positive sides always make a triangle, so it is out too. <b>8 are left.</b>',
+            'كده فاضل 3 اختيارات للـ C والـ E، و3 للـ G والـ I، يعني 9. والتاسع هو <bdi dir="ltr"><b>T T T F</b></bdi>: أضلاع متساوية وموجبة دايمًا مثلث، فده كمان مستحيل. <b>يفضل 8.</b>')}</${P}>
+          <table className="hf-qa4-tbl hf-in" dir="ltr"><thead><tr><th>Coverage of the triangle</th><th className="c">Tests</th></tr></thead><tbody>
+            <tr><td>Statement (the slide's table)</td><td className="m c">2</td></tr><tr><td>Branch (the slide's table)</td><td className="m c">3</td></tr><tr><td className="k">Path</td><td className="m c">8</td></tr></tbody></table>
+          <${Hand}>${t('each one is stronger than the one before', 'كل واحد أقوى من اللي قبله')}</${Hand}>
+        `),
+
+        // 26 · match a test to its path
+        page(html`
+          <${Box} kind="pencil" title=${t('Be the path finder', 'دوّر على الـ path')}><p className="hf-p small">${X('New triples, ours. Tap a test, then its results for <b>C E G I</b>.', 'أرقام جديدة من عندنا. دوس على الـ test، وبعدين على نتايج <bdi dir="ltr"><b>C E G I</b></bdi> بتاعته.')}</p></${Box}>
+          <${Match} id="paths" left=${['(6,7,8)', '(2,3,9)', '(4,4,5)', '(2,2,7)', '(7,7,7)', '(0,2,5)']}
+            right=${['T F F F', 'F F T T', 'F F F F', 'T T F F', 'F F T F', 'T F T F']} answer=${[2, 4, 0, 5, 3, 1]} />
+          <${Grow} />
+          <${Box} kind="watch"><p className="hf-p small">${X('Some slides write "path (branch) coverage". Here the counts differ: <b>branch 3, path 8</b>.', 'فيه سلايدز كاتبة <bdi dir="ltr">"path (branch) coverage"</bdi>. بس هنا العدد مختلف: الـ <b>branch 3، والـ path 8</b>.')}</p></${Box}>
+        `),
+
+        // 27 · figure: triangle cfg
         page(html`
           <${Fig} name="qa-triangle-cfg" />
         `, { sec: t('The triangle graph', 'الـ graph بتاع المثلث') }),
 
-        // 24 · counter
+        // 28 · counter
         page(html`
           <${Box} kind="pencil" title=${t('Be the complexity counter', 'خليك إنت عدّاد الـ complexity')}><p className="hf-p small">${X('Count, then V(G). ‡ The slides don\'t count the triangle graph; we did.',
             'عدّ وبعدين احسب الـ V(G). ‡ السلايدز مابتعدّش graph المثلث؛ إحنا عدّيناه.')}</p></${Box}>
           <${Counter} />
         `),
 
-        // 25 · tracer triangle
+        // 29 · tracer triangle
         page(html`
           <${P} small=${true}>${X('<b>Five independent paths through the triangle</b>, from the notes\' own inputs: each uses an arrow the ones before it did not. The sixth, (0,1,0), is a mix.',
             '<b>خمس independent paths جوه المثلث</b> من inputs النوتس نفسها: كل path بيستخدم سهم اللي قبله ماستخدموهوش. والسادس <bdi dir="ltr">(0,1,0)</bdi> خليط.')}</${P}>
           <${Tracer} id="trt" g=${TRI} tasks=${TRI_T} code=${TRI_CODE} width=${306} />
         `),
 
-        // 26 · area of a triangle
+        // 30 · area of a triangle
         page(html`
           <${H2}>${t('One more black box: the area of a triangle', 'black box كمان: مساحة المثلث')}</${H2}>
           <${P} small=${true}>${X('A program calculates the area of a triangle. Its inputs are <b>three sets of x,y coordinates</b>. Construct functional tests: complete the expected column yourself, then check.',
@@ -589,7 +644,74 @@
             'الـ <bdi dir="ltr">(1,1), (1,5), (5,1)</bdi> مثلث قايم ضلعيه 4 و4، فالمساحة <bdi dir="ltr">½ × 4 × 4 = 8</bdi>. وتلات نقط على <bdi dir="ltr">x = 1</bdi> يبقوا <b>collinear</b> (على خط واحد)، فمفيش مثلث أصلًا.')}</${P}>
         `, { sec: t('Area of a triangle', 'مساحة المثلث') }),
 
-        // 27 · OOP testing intro
+        // 31 · elapsed time: the program
+        page(html`
+          <${H1}>${t('Exercise 1: elapsed time', 'تمرين: الوقت اللي عدّى')}</${H1}>
+          <${P} small=${true}>${X('A program accepts <b>two times</b> (12-hour format) and prints the <b>elapsed minutes</b>.', 'برنامج بياخد <b>وقتين</b> (12-hour format) ويطبع <b>الدقايق اللي عدّت</b>.')}</${P}>
+          <pre className="hf-qa4-cd hf-in" dir="ltr" style=${{ flex: 'none' }}>${['read hr1 min1 AmOrPm1', 'read hr2 min2 AmOrPm2', 'if (hr1 == 12) hr1 = 0', 'if (hr2 == 12) hr2 = 0', 'if (AmOrPm1 == pm) hr1 = hr1 + 12', 'if (AmOrPm2 == pm) hr2 = hr2 + 12', 'if (min2 < min1)', '   min2 = min2 + 60   ‡', '   hr2 = hr2 - 1', 'if (hr2 < hr1) hr2 = hr2 + 24', 'elapsed = min2 - min1', '          + 60 * (hr2 - hr1)', 'print elapsed'].join('\n')}</pre>
+          <${UL} items=${A ? ['السؤال 1: اعمل <b>functional tests</b>.', 'السؤال 2: لو الوقت أقل من 24 ساعة، اختار tests لحد ما <b>كل statement</b> يتنفذ.'] : ['Part 1: construct <b>functional tests</b>.', 'Part 2: if the elapsed time is less than 24 hours, select tests until <b>every statement</b> is covered.']} />
+          <${Grow} />
+          <${Hand}>${t('‡ the sheet got this line wrong; wait for it', '‡ السطر ده غلط في الشيت، وهنوصله')}</${Hand}>
+        `, { sec: t('Elapsed time', 'الـ Elapsed time') }),
+
+        // 32 · elapsed time: functional tests
+        page(html`
+          <${H2}>${t('Part 1: the functional tests', 'السؤال 1: الـ functional tests')}</${H2}>
+          <${P} small=${true}>${X('Black box again: one test for each <b>kind</b> of time difference.', 'الـ black box تاني: test لكل <b>نوع</b> من فروق الوقت.')}</${P}>
+          <table className="hf-qa4-tbl hf-in" dir="ltr"><thead><tr><th>Start</th><th>Stop</th><th className="c">Elapsed</th><th>Why</th></tr></thead><tbody>
+            ${[['10:00 a.m.', '10:40 a.m.', '0:40', 'Less than 1 hour'], ['9:57 p.m.', '11:40 p.m.', '1:43', 'Carry of hours'], ['3:00 a.m.', '9:15 p.m.', '18:15', 'More than 12 hours'], ['1:50 a.m.', '3:40 a.m.', '1:50', 'Carry of hours'], ['3:00 a.m.', '7:24 a.m.', '4:24', 'More than 1 hour'], ['5:00 p.m.', '4:00 a.m.', 'Error', 'Times reversed']]
+              .map((r, i) => html`<tr key=${i} className=${i === 5 ? 'bad' : ''}><td style=${{ whiteSpace: 'nowrap' }}>${r[0]}</td><td style=${{ whiteSpace: 'nowrap' }}>${r[1]}</td><td className="m c">${r[2]}</td><td>${r[3]}</td></tr>`)}</tbody></table>
+          <${Hand} red=${true}>${t('carry = the stop minutes are smaller than the start minutes', 'الـ carry يعني دقايق الـ stop أصغر من دقايق الـ start')}</${Hand}>
+          <${Grow} />
+          <${Talk} who="dev">${X('5 p.m. to 4 a.m. is an <b>error</b>? I just worked overnight.', 'من 5 بالليل لـ 4 الفجر <b>error</b>؟ ده أنا كنت سهران في الشغل.')}</${Talk}>
+          <${Talk} who="lens" flip=${true}>${X('In part 1 the times are reversed. In part 2 it means the <b>next day</b>: 11 hours.', 'في السؤال 1 الوقتين معكوسين. وفي السؤال 2 المقصود <b>اليوم اللي بعده</b>، يعني 11 ساعة.')}</${Talk}>
+        `),
+
+        // 33 · elapsed time: match
+        page(html`
+          <${Box} kind="pencil" title=${t('Be the elapsed-time program', 'خليك إنت البرنامج')}><p className="hf-p small">${t('Our times, less than 24 hours. Tap a pair, then the hours:minutes that passed.', 'أوقات من عندنا، أقل من 24 ساعة. دوس على الوقتين، وبعدين على اللي عدّى (ساعات:دقايق).')}</p></${Box}>
+          <${Match} id="elapsed" left=${['11:50 a.m. → 12:10 p.m.', '10:30 p.m. → 6:00 a.m.', '2:00 a.m. → 4:45 p.m.', '12:00 a.m. → 12:00 p.m.', '7:20 p.m. → 7:10 p.m.'].map(x => '<bdi dir="ltr">' + x + '</bdi>')}
+            right=${['14:45', '0:20', '23:50', '7:30', '12:00']} answer=${[1, 3, 0, 4, 2]} />
+          <${Grow} />
+          <${Hand} red=${true}>${t('12 a.m. is hour 0; 12 p.m. is hour 12', 'الـ 12 a.m. هي الساعة 0، والـ 12 p.m. هي الساعة 12')}</${Hand}>
+        `),
+
+        // 34 · elapsed time: statement coverage
+        page(html`
+          <${H2}>${t('Part 2: run every statement', 'السؤال 2: نفّذ كل statement')}</${H2}>
+          <${P} small=${true}>${X('White box now. Every IF must be <b>true</b> at least once. The sheet uses three tests:', 'دلوقتي white box. كل IF لازم يبقى <b>true</b> مرة على الأقل. الشيت مستخدم 3 tests:')}</${P}>
+          <table className="hf-qa4-tbl hf-in" dir="ltr"><thead><tr><th>Test</th><th className="c">Elapsed</th><th>New lines it runs</th></tr></thead><tbody>
+            ${[['12:00 p.m. →<br/>12:40 p.m.', '0:40', 'both hr == 12 lines, both pm lines'], ['9:57 p.m. →<br/>11:40 p.m.', '1:43', 'borrow: min2 + 60, hr2 - 1'], ['5:00 p.m. →<br/>4:00 a.m.', '11:00‡', 'hr2 + 24']].map((r, i) => html`<tr key=${i}><td style=${{ whiteSpace: 'nowrap' }}>${T(r[0])}</td><td className="m c">${r[1]}</td><td>${r[2]}</td></tr>`)}</tbody></table>
+          <${Grow} />
+          <${Box} kind="brain"><p className="hf-p small">${X('Could <b>one</b> test run every line? It needs hour 12 twice, p.m. twice, smaller stop minutes, and a stop <b>before</b> the start. Try before you turn the page.', 'ينفع test <b>واحد</b> ينفذ كل السطور؟ محتاج الساعة 12 مرتين، وp.m. مرتين، ودقايق الـ stop أصغر، والـ stop <b>قبل</b> الـ start. جرّب قبل ما تقلب.')}</p></${Box}>
+        `),
+
+        // 35 · elapsed time: one test for everything
+        page(html`
+          <${H2}>${t('One test to run them all ‡', 'كفاية test واحد للكل ‡')}</${H2}>
+          <p className="hf-qa4-eq hf-in" dir="ltr">12:50 p.m. → 12:10 p.m.</p>
+          <${P} small=${true}>${X('‡ Not on the sheet. Walk it line by line:', '‡ مش في الشيت. امشي معاه سطر سطر:')}</${P}>
+          <${Code} lines=${['hr1 == 12   → hr1 = 0', 'hr2 == 12   → hr2 = 0', 'pm          → hr1 = 0 + 12 = 12', 'pm          → hr2 = 0 + 12 = 12', '10 < 50     → min2 = 10 + 60 = 70', '              hr2 = 12 - 1 = 11', '11 < 12     → hr2 = 11 + 24 = 35']} />
+          <${P} small=${true}>${X('Every IF was true, so every statement ran. The result:', 'كل IF طلع true، يعني كل statement اتنفذ. والنتيجة:')}</${P}>
+          <${Code} lines=${['70 - 50 + 60 × (35 - 12) = 1400', '1400 minutes = 23:20']} />
+          <${Grow} />
+          <${Talk} who="lens">${X('One test covers every statement, but it never sees an IF that is <b>false</b>.', 'الـ test ده غطّى كل statement، بس عمره ما شاف IF وهو <b>false</b>.')}</${Talk}>
+        `),
+
+        // 36 · elapsed time: the sheet's two mistakes
+        page(html`
+          <${Box} kind="watch" title=${t('Watch it: two mistakes in the sheet ‡', 'خلّي بالك: غلطتين في الشيت ‡')}>
+            <p className="hf-p small">${X('<b>1.</b> It prints <code>min2 = min2 + 1</code>. Borrowing an hour adds <b>60</b> minutes. For 9:57 → 11:40:', '<b>الأولى</b>: كاتب <code>min2 = min2 + 1</code>. واستلاف ساعة بيزوّد <b>60</b> دقيقة. جرّب <bdi dir="ltr">9:57 → 11:40</bdi>:')}</p>
+            <${Code} lines=${['+ 1:   41 - 57 + 60 = 44    ✗', '+ 60: 100 - 57 + 60 = 103   ✓', '103 minutes = 1:43']} />
+            <p className="hf-p small" style=${{ marginTop: '6px' }}>${X('<b>2.</b> It gives 5:00 p.m. → 4:00 a.m. as 12:00. It is <b>11:00</b>:', '<b>التانية</b>: كاتب إن <bdi dir="ltr">5:00 p.m. → 4:00 a.m.</bdi> بـ 12:00، وهي <b>11:00</b>:')}</p>
+            <${Code} lines=${['hr1 = 17, hr2 = 4 + 24 = 28', '60 × (28 - 17) = 660 = 11:00']} />
+          </${Box}>
+          <${Grow} />
+          <${Talk} who="bug">${t('A wrong + 1 in the program and a wrong expected output in the test. My kind of sheet.', 'الـ + 1 غلط في البرنامج، والـ expected output غلط في الـ test. شيت على مزاجي.')}</${Talk}>
+          <${Hand} red=${true}>${t('work the expected output out by hand first', 'احسب الـ expected output بإيدك الأول')}</${Hand}>
+        `),
+
+        // 37 · OOP testing intro
         page(html`
           <${H1}>${t('Objects change the game (a little)', 'الـ Objects بتغيّر اللعبة (شوية)')}</${H1}>
           <${UL} items=${A ? [
@@ -608,7 +730,7 @@
             'الـ "very different" دي للـ <b>structural</b> testing. أما الـ functional testing للـ OO فـ <b>مش مختلف</b>. والـ statement coverage <b>ممكن</b> يتطبق على الـ OO؛ بس مش كفاية.')}</p></${Box}>
         `, { sec: t('OOP testing', 'الـ OOP testing') }),
 
-        // 28 · MM and FP defined
+        // 38 · MM and FP defined
         page(html`
           <${H2}>${t('Two structural approaches for objects', 'اتنين structural approaches للـ objects')}</${H2}>
           <${Def}>${X('<b>MM (Method-Message) testing</b>: every method call must be tested <b>at least once</b>. If a method calls another several times, <b>each call is tested only once</b>. It is the <b>most basic</b> criterion and <b>does not subsume statement coverage</b>.',
@@ -620,7 +742,7 @@
             'سؤال "Function pair is used to test" إجابته <b>the interactions between methods</b> (ميدترم <bdi dir="ltr">2026/27</bdi>). والـ state machine هي اللي الـ pairs <b>بتيجي منها</b>.')}</p></${Box}>
         `),
 
-        // 29 · fireside
+        // 39 · fireside
         page(html`
           <${Fireside} sub=${t('Tonight: Method-Message Testing and Function Pair Testing argue over a stack.', 'قعدة الليلة: الـ Method-Message Testing والـ Function Pair Testing بيتخانقوا على stack.')} />
           <${Chat} names=${[t('MM testing', 'الـ MM testing'), t('Function pair', 'الـ Function pair')]} lines=${A ? [
@@ -644,7 +766,7 @@
           ]} />
         `),
 
-        // 30 · stack states + MM
+        // 40 · stack states + MM
         page(html`
           <${H1}>${t('The stack: Empty, Normal, Full', 'الـ stack وحالاته التلاتة')}</${H1}>
           <${P} small=${true}>${X('The slide: "Find MM and FP of the stack in the following figure". The state machine has three states:', 'الـ slide بتقول:<span class="ltr">"Find MM and FP of the stack in the following figure"</span>')}</${P}>
@@ -658,12 +780,12 @@
             'ميدترم <bdi dir="ltr">2026/27</bdi> سأل عن <b>queue</b>، والـ methods بتاعتها new و<b>insert</b> و<b>delete</b>، فالإجابة:<span class="ltr"><b>create, insert, and delete</b></span>مش إجابة الـ stack.')}</p></${Box}>
         `, { sec: t('Stack: MM and FP', 'الـ Stack: الـ MM والـ FP') }),
 
-        // 31 · figure: stack
+        // 41 · figure: stack
         page(html`
           <${Fig} name="qa-stack-fp" />
         `),
 
-        // 32 · 14 pairs
+        // 42 · 14 pairs
         page(html`
           <${H2}>${t('All 14 function pairs', 'الـ 14 function pair كلهم')}</${H2}>
           <ol className="hf-qa4-fp hf-in" dir="ltr">${[
@@ -677,7 +799,7 @@
           <${Talk} who="bug">${X('Pairs 1, 8 and 14 are my home: pop on empty, push on full.', 'الـ pairs رقم 1 و8 و14 دول بيتي: pop على فاضي، وpush على مليان.')}</${Talk}>
         `),
 
-        // 33 · sort pairs
+        // 43 · sort pairs
         page(html`
           <${Box} kind="pencil"><p className="hf-p small">${X('Does the pair end in an <b>error</b>? <b>OK</b> or <b>ERR</b>.', 'الـ pair ده بيخلص بـ <b>error</b>؟ اختار <b>OK</b> أو <b>ERR</b>.')}</p></${Box}>
           <${Sort} id="fp" bins=${[['OK', t('No error', 'مفيش error')], ['ERR', 'error']]} items=${[
@@ -686,7 +808,35 @@
           ]} />
         `),
 
-        // 34 · lecture questions
+        // 44 · homework: the queue
+        page(html`
+          <${H1}>${t('Homework: the Queue', 'الـ Homework: الـ Queue')}</${H1}>
+          <${P} small=${true}>${X('Find the MM and FP of the <b>queue</b>. Same state machine as the stack, other names: <b>insert</b> for push, <b>delete</b> for pop. It came in the <b>final 2025/26</b>.',
+            'هات الـ MM والـ FP بتوع الـ <b>queue</b>. نفس الـ state machine بتاعة الـ stack بأسامي تانية: الـ <b>insert</b> بدل push، والـ <b>delete</b> بدل pop. وجه في <bdi dir="ltr"><b>final 2025/26</b></bdi>.')}</${P}>
+          <table className="hf-qa4-tbl hf-in" dir="ltr"><thead><tr><th>Call</th><th>From → to</th></tr></thead><tbody>
+            <tr><td className="k">new</td><td className="m">start → Empty</td></tr>
+            <tr><td className="k">insert</td><td className="m">Empty→Normal, Normal→Normal, Normal→Full, Full→error</td></tr>
+            <tr><td className="k">delete</td><td className="m">Empty→error, Normal→Normal, Normal→Empty, Full→Normal</td></tr></tbody></table>
+          <${Def}>${X('<b>MM</b> for the queue: the sequence <b>create (new), insert, delete</b> calls every method once.', 'الـ <b>MM</b> للـ queue: الـ sequence دي بتنادي كل method مرة:<span class="ltr"><b>create (new), insert, delete</b></span>')}</${Def}>
+          <${Grow} />
+          <${Box} kind="brain"><p className="hf-p small">${t('Now the FP. Take the 14 stack pairs, swap the names, and write them down before you turn the page.', 'دلوقتي الـ FP. هات الـ 14 pair بتوع الـ stack، وبدّل الأسامي، واكتبهم قبل ما تقلب الصفحة.')}</p></${Box}>
+        `, { sec: t('Homework: the Queue', 'الـ Homework: الـ Queue') }),
+
+        // 45 · homework: the queue's 14 pairs
+        page(html`
+          <${H2}>${t("The queue's 14 function pairs", 'الـ 14 function pair بتوع الـ queue')}</${H2}>
+          <ol className="hf-qa4-fp hf-in" dir="ltr">${[
+            ['new – delete (on empty: error)', 1], ['new – insert', 0], ['insert (from empty) – insert', 0], ['insert (from empty) – delete', 0],
+            ['insert (N→N) – insert (still normal)', 0], ['insert (N→N) – insert (into full)', 0], ['insert (N→N) – delete', 0], ['insert (N→full) – insert (error)', 1],
+            ['insert (N→full) – delete', 0], ['delete (N→N) – insert (still normal)', 0], ['delete (N→N) – delete (still normal)', 0], ['delete (N→N) – delete (into empty)', 0],
+            ['delete (into empty) – insert', 0], ['delete (into empty) – delete (error)', 1]
+          ].map(([x, e], i) => html`<li key=${i} className=${e ? 'err' : ''}><b>${i + 1}</b>${x}</li>`)}</ol>
+          <${Hand} red=${true}>${t('N = normal. Errors: delete on empty, insert on full.', 'الـ N يعني normal. والأحمر هما الـ 3 error pairs.')}</${Hand}>
+          <${Grow} />
+          <${Talk} who="lens" flip=${true}>${X('Count them by the <b>first</b> call: new 2, insert 2 + 3 + 2, delete 3 + 2. Total 14.', 'عدّهم بالـ call <b>الأولى</b>: الـ new فيها 2، والـ insert فيها <bdi dir="ltr">2 + 3 + 2</bdi>، والـ delete فيها <bdi dir="ltr">3 + 2</bdi>. المجموع 14.')}</${Talk}>
+        `),
+
+        // 46 · lecture questions
         page(html`
           <${H2}>${t('The lecture\'s own four questions', 'الأربع أسئلة بتوع المحاضرة')}</${H2}>
           <${Dumb} qa=${A ? [
@@ -702,7 +852,7 @@
           ]} />
         `),
 
-        // 34b · why pairs
+        // 47 · why pairs
         page(html`
           <${H2}>${t('Why bother with pairs?', 'ليه نتعب نفسنا بالـ pairs؟')}</${H2}>
           <${Box} kind="brain"><p className="hf-p small">${X('MM testing would call push and pop once each. Which of the three error pairs could it miss?', 'الـ MM testing هيعمل call لـ push وpop مرة واحدة لكل واحد. أنهي error pair من التلاتة ممكن يفوّته؟')}</p></${Box}>
@@ -712,7 +862,7 @@
             'الـ <b>student summary</b> بتاع lec-4 بيجاوب على Q3 بـ "Yes"، وده عكس الـ slide: الإجابة <b>لأ</b>. والامتحان سأله مرتين (الـ summary MCQ والميدترم): الـ MM مابيشملش الـ <b>statement coverage</b>.')}</p></${Box}>
         `),
 
-        // 35 · match
+        // 48 · match
         page(html`
           <${H2}>${t('Who does what?', 'مين بيعمل إيه؟')}</${H2}>
           <${P} small=${true}>${t('Tap an idea, then what it means.', 'دوس على الفكرة، وبعدين على معناها.')}</${P}>
@@ -722,7 +872,7 @@
             answer=${[1, 3, 5, 0, 2, 4]} />
         `),
 
-        // 36–38 · exam corner (the doctors' questions)
+        // 49–53 · exam corner (the doctors' questions)
         page(html`
           <${Box} kind="exam" title=${t("From the doctors' papers", 'من امتحانات الدكاترة')}><p className="hf-p small">${t('Real questions from the 2025/26 exam and the 2026/27 midterm. Tap an answer to see why.', 'أسئلة حقيقية من امتحان 2025/26 وميدترم 2026/27. دوس على إجابة عشان تعرف السبب.')}</p></${Box}>
           ${mq('m1', /Cyclomatic Complexity equals/)}
@@ -736,7 +886,13 @@
         `),
         page(html`
           ${mq('m3', /achieves method-message coverage in stack/)}
+          <${Grow} />
+          <${Talk} who="bug">${X('Next question: same words, but a <b>queue</b>. Read the method names.', 'السؤال اللي بعده نفس الكلام، بس على <b>queue</b>. اقرا أسامي الـ methods.')}</${Talk}>
+        `),
+        page(html`
           ${mq('m4', /in Queue testing/)}
+          <${Grow} />
+          <${Hand} red=${true}>${t('stack: push, pop · queue: insert, delete', 'الـ stack فيها push وpop، والـ queue فيها insert وdelete')}</${Hand}>
         `),
         page(html`
           ${mq('m5', /The method message testing does not subsume/)}
@@ -744,7 +900,7 @@
           ${mq('m6', /Function pair is used to test/)}
         `),
 
-        // 39 · practice questions
+        // 54 · practice questions
         page(html`
           <${Box} kind="exam" title=${t('Practice questions', 'أسئلة تدريب')}><p className="hf-p small">${t("These two are the site's own practice questions, not the doctors'.", 'دول سؤالين تدريب من الموقع، مش من امتحانات الدكاترة.')}</p></${Box}>
           ${pq('p1', /The triple \(0,1,0\) finally prints/)}
@@ -752,30 +908,30 @@
           ${pq('p2', /Since V\(G\) of foo\(\) is 3/)}
         `, { sec: t('Practice questions', 'أسئلة تدريب') }),
 
-        // 40 · bullet points
+        // 55 · bullet points
         page(html`
           <${Bullets} items=${A ? [
             'في الـ V-model: الشمال النازل <b>verification</b>، واليمين الطالع <b>validation</b>.',
             'الـ <b>V(G)</b> هي عدد الـ independent (basis) paths:<span class="ltr">V(G) = E − N + 2P = predicates + 1 = regions</span>',
             'الـ <code>foo()</code> فيها <bdi dir="ltr">7 − 6 + 2 = 3</bdi>، والـ paths هما <bdi dir="ltr">1,2,3,4,6</bdi> و <bdi dir="ltr">1,3,4,6</bdi> و <bdi dir="ltr">1,3,5,6</bdi>.',
             'الـ triangle فيه 3 subdomains (scalene وisosceles وequilateral) و2 error (bad inputs وnot a triangle). ‡ الـ (1,2,4) والـ (3,2,5) بيطبعوا not a triangle.',
-            'من جدول الـ slide: الـ statement محتاجة 2 والـ branch محتاجة 3. ‡ ومع أي input: 1 و2.',
+            'من جدول الـ slide: الـ statement محتاجة 2 والـ branch 3. ‡ ومع أي input: 1 و2. والـ <b>path 8</b>.',
             'الـ Functional OO زي الـ conventional؛ والـ structural مختلف جدًا.',
-            'الـ <b>MM</b> كل call مرة، ومابيشملش الـ statement coverage. وللـ stack: create وpush وpop.',
-            'الـ <b>FP</b> كل sequence طولها اتنين من الـ state machine: 14 pair للـ stack.'
+            'الـ <b>MM</b> كل call مرة، ومابيشملش الـ statement coverage. وللـ stack: create وpush وpop؛ وللـ queue: create وinsert وdelete.',
+            'الـ <b>FP</b> كل sequence طولها اتنين من الـ state machine: 14 pair للـ stack أو الـ queue.'
           ] : [
             'V-model: left going down = <b>verification</b>; right going up = <b>validation</b>.',
             '<b>V(G)</b> = number of independent (basis) paths = E − N + 2P = predicates + 1 = regions.',
             'foo(): 7 − 6 + 2 = 3; paths 1,2,3,4,6 · 1,3,4,6 · 1,3,5,6.',
             'Triangle: 3 subdomains (scalene, isosceles, equilateral) + 2 error (bad inputs, not a triangle). ‡ (1,2,4) and (3,2,5) print not a triangle.',
-            'From the slide\'s table: statement 2 tests, branch 3. ‡ With any input: 1 and 2.',
+            'From the slide\'s table: statement 2 tests, branch 3. ‡ With any input: 1 and 2. <b>Path: 8.</b>',
             'Functional OO testing = conventional; structural is very different.',
-            '<b>MM</b>: every call once; does not subsume statement coverage. Stack: create, push, pop.',
-            '<b>FP</b>: every length-two sequence, from a state machine: 14 pairs for the stack.'
+            '<b>MM</b>: every call once; does not subsume statement coverage. Stack: create, push, pop. Queue: create, insert, delete.',
+            '<b>FP</b>: every length-two sequence, from a state machine: 14 pairs for the stack or queue.'
           ]} />
         `, { sec: t('Bullet points', 'الخلاصة') }),
 
-        // 41 · the end
+        // 56 · the end
         page(html`
           <div className="hf-end">
             <${H1}>${t('You made it through Chapter 4!', 'خلّصت الفصل الرابع!')}</${H1}>

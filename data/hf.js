@@ -131,6 +131,7 @@
 .hf-mcq .hf-opts button{ text-align:left; font:500 13.5px/1.25 var(--body); padding:6px 9px; min-height:32px; border-radius:7px; border:1.5px solid var(--faint); background:var(--paper); color:var(--ink); cursor:pointer; }
 .hf-mcq .hf-opts button.ok{ border-color:var(--ok); background:color-mix(in srgb, var(--ok) 12%, var(--paper)); }
 .hf-mcq .hf-opts button.no{ border-color:var(--hf-red); background:color-mix(in srgb, var(--hf-red) 10%, var(--paper)); }
+.hfp.hf-tight .hf-mcq.done .hf-opts button:not(.ok):not(.no){ display:none; }
 .hf-mcq .hf-why{ font-size:13.5px; line-height:1.32; margin:5px 0 0; padding-left:9px; border-left:3px solid var(--hf-k); }
 /* the lecture's visuals on a page */
 .hf-fig{ position:relative; flex:1 1 auto !important; min-height:120px; display:flex; flex-direction:column; }
@@ -442,12 +443,17 @@
   // one of the doctor's questions from the course data, answered on the page with the reason from the site's explanations
   K.MCQ = function MCQ({ q, id, why }) {
     const [p, setP] = useSlot(id, null);
-    const ar = useAr();
+    const ar = useAr(), box = useRef(null);
+    // pages have a fixed height: if the reason does not fit, the answered questions on this page fold the choices that are neither picked nor right
+    useEffect(() => {
+      const page = p != null && box.current && box.current.closest('.hfp'); if (!page || page.classList.contains('hf-tight')) return;
+      if ([...page.children].some(c => c.offsetTop + c.offsetHeight > page.clientHeight + 1)) page.classList.add('hf-tight');
+    }, [p, ar]);
     if (!q) return null;
     const strip = s => String(s).replace(/<[^>]+>/g, '');
     // the book has little room: long source notes ("Student summary "…" …, listed there as a midterm question; answer checked…") keep only their gist
     const shortSrc = s => { const h = s.split(';')[0].trim(); if (!/^Student summary/.test(h)) return h; const m = h.match(/listed there as (?:an? )?(.*)$/); return 'Student summary' + (m ? ': ' + m[1] : ''); };
-    return html`<div className="hf-mcq hf-in" dir="ltr">
+    return html`<div ref=${box} className=${'hf-mcq hf-in' + (p != null ? ' done' : '')} dir="ltr">
       ${q.src && html`<p className="src">${shortSrc(strip(q.src))}</p>`}
       <p className="q">${T(q.q)}</p>
       <div className="hf-opts">${q.o.map((o, j) => html`<button key=${j} className=${p == null ? '' : j === q.a ? 'ok' : j === p ? 'no' : ''} onClick=${() => p == null && setP(j)} aria-pressed=${String(p === j)}>${String.fromCharCode(65 + j)}. ${T(o[0])}${p != null && j === q.a ? ' ✓' : ''}</button>`)}</div>

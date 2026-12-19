@@ -3,7 +3,7 @@
 // (home page, links and their four uses, content and its seven forms), the 13 elements of web site testing, black-box testing of a
 // page (text, hyperlinks, graphics, forms: Figures 8.5 and 8.6), white-box testing (dynamic content, database-driven pages,
 // programmatically created pages, server performance and loading, security), gray-box testing, configuration and compatibility
-// testing, and automatic web testing tools (Selenium, Cypress).
+// testing, and automatic web testing tools (Jest or JUnit for unit testing, Selenium and Cypress for web site testing).
 // Every fact comes from the lecture's notes; analogies are marked as ours; ‡ marks the gray-box reason the notes flag as not on the slides.
 // The configuration counts in "Be the calculator" are our own examples (the lecture lists the factors, not numbers); every number
 // was worked by hand and checked with node: 3×2×4 = 24; 2×4×3×2 = 48; 48×3×2 = 288; 2^12 = 4096 (2^7 = 128 hardware × 2^5 = 32);
@@ -550,7 +550,7 @@
             <div className="hf-qa5-col"><ol>${(A ? ['الـ browser compatibility', 'الـ load والـ stress والـ performance', 'الـ hyperlinks المكسورة', 'الـ web functional والـ GUI testing', 'الـ spelling'] : ['Browser compatibility', 'Load, stress and performance', 'Broken hyperlinks', 'Web functional / GUI testing', 'Spelling']).map((x, i) => html`<li key=${i}><b>${i + 1}</b>${x}</li>`)}</ol></div>
             <div className="hf-qa5-col"><ol>${(A ? ['الـ security', 'الـ database', 'الـ OOP', 'الـ network', 'الـ web applications'] : ['Security', 'Database', 'OOP', 'Network', 'Web applications']).map((x, i) => html`<li key=${i}><b>${i + 6}</b>${x}</li>`)}</ol></div>
           </div>
-          <${Talk} who="lens">${X('For <b>web applications</b> the lecture names two tools: <b>Selenium</b> and <b>Cypress</b>.', 'للـ <b>web applications</b> المحاضرة بتسمّي tools اتنين: الـ <b>Selenium</b> والـ <b>Cypress</b>.')}</${Talk}>
+          <${Talk} who="lens">${X('For <b>web applications</b> the slide names two pairs: <b>Jest</b> or <b>JUnit</b> for <b>unit testing</b>, and <b>Selenium</b> and <b>Cypress</b> for testing the <b>web site</b>.', 'السلايد بتسمّي: <b>Jest أو JUnit</b> للـ <b>unit testing</b>، و<b>Selenium وCypress</b> للـ <b>web site</b>.')}</${Talk}>
           <${Grow} />
           <${Box} kind="watch"><p className="hf-p small">${X('Excel, Word, Git, Docker, Figma, Balsamiq: none of them. And "domain name registration" is not on the tools list.',
             'الـ Excel والـ Word والـ Git والـ Docker والـ Figma والـ Balsamiq: ولا واحد فيهم. وكمان الـ "domain name registration" مش في لستة الـ tools.')}</p></${Box}>
@@ -610,7 +610,7 @@
             'الـ <b>White-box</b>: الـ dynamic content، والـ database-driven والـ programmatic pages، والـ server load، والـ security.',
             'الـ <b>Gray-box</b>: خليط، وبيعزل defects الـ design أو الـ implementation الوحش.',
             'الـ <b>Configuration</b> فيه 7 hardware factors، والـ <b>compatibility</b> فيه 5، والأعداد بتتضرب.',
-            'الـ <b>Tools</b>: عشر checks، والـ <b>Selenium و Cypress</b> للـ web applications.'
+            'الـ <b>Tools</b>: عشر checks؛ الـ <b>Jest أو JUnit</b> للـ unit testing، والـ <b>Selenium و Cypress</b> للـ web site.'
           ] : [
             'A <b>web site</b> is web pages under the <b>same domain</b>, with a <b>domain name and a web host</b>. Test it on <b>every browser and platform</b>.',
             'Page fundamentals: <b>home page</b>, <b>links</b> (4 uses), <b>content</b> (7 forms, the <b>most important</b> part).',
@@ -619,7 +619,7 @@
             '<b>White-box</b>: dynamic content, database-driven and programmatic pages, server load, security (DoS, buffer overflow).',
             '<b>Gray-box</b>: a mix; it isolates bad design or bad implementation defects.',
             '<b>Configuration</b>: 7 hardware factors; <b>compatibility</b>: 5. The counts multiply.',
-            '<b>Tools</b>: ten checks; <b>Selenium and Cypress</b> for web applications.'
+            '<b>Tools</b>: ten checks; <b>Jest or JUnit</b> for unit testing, <b>Selenium and Cypress</b> for the web site.'
           ]} />
         `, { sec: t('Bullet points', 'الخلاصة') }),
 

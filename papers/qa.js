@@ -5,8 +5,8 @@ PAPERS.qa = {
  "exams": [
   {
    "title": "Midterm 2026/2027",
-   "meta": "Software Quality Assurance · Midterm, 1st term 2026/2027 · online quiz · 40 questions (MCQ) · Lectures 1 to 8 · Prof. Dr. Arabi Keshk, Prof. Mahmoud Gadallah",
-   "note": "Confirmed by the doctor (November 2026), except one question: \"Which stage of SDLC typically consumes the maximum cost and effort?\" The quiz's key for it is Preventive Maintenance, but the answer here is the standard one, Perfective Maintenance (Lientz and Swanson, quoted in Pressman and Sommerville). The answers are worked out from Lectures 1 to 8; the four maintenance types and Lean Six Sigma are not in the lectures and come from the standard textbooks. The first question is edited: the quiz said \"integer >= 9000\", which leaves no invalid option, so the site uses \"> 9000\". The other questions are kept as they appeared, typos included (\"Test plane\", \"Bing Bang\", the same formula listed twice in the cyclomatic complexity question).",
+   "meta": "Software Quality Assurance · Midterm, 1st term 2026/2027 · online quiz · 40 questions (MCQ) · Lectures 1 to 10 · Prof. Dr. Arabi Keshk, Prof. Mahmoud Gadallah",
+   "note": "Confirmed by the doctor (November 2026), except one question: \"Which stage of SDLC typically consumes the maximum cost and effort?\" The quiz's key for it is Preventive Maintenance, but the answer here is Perfective Maintenance, as in the maintenance lecture's own figure (perfective 50%, preventive 4%). The answers are worked out from the lectures. The first question is edited: the quiz said \"integer >= 9000\", which leaves no invalid option, so the site uses \"> 9000\". The other questions are kept as they appeared, typos included (\"Test plane\", \"Bing Bang\", the same formula listed twice in the cyclomatic complexity question).",
    "sections": [
     {
      "title": "Choose the correct answer",
@@ -77,8 +77,8 @@ PAPERS.qa = {
         "Modifying software to detect and correct latent faults before they become actual errors."
        ],
        "a": 3,
-       "key": "Confirmed by the doctor. Not in the lectures: the four maintenance types come from the standard classification (ISO/IEC 14764, Pressman, Sommerville).",
-       "why": "Preventive maintenance modifies software to detect and correct latent faults before they become effective faults (ISO/IEC 14764). The lectures only describe Maintenance as the last Waterfall phase, which \"fixes issues and updates the software as new needs arise\" (L1).",
+       "key": "Confirmed by the doctor.",
+       "why": "Preventive maintenance anticipates future problems and improves maintainability (L9), so it corrects latent faults before they become actual errors. Its timing is \"before issues emerge\".",
        "ow": [
         "Improving or redesigning working software is perfective maintenance.",
         "Fixing faults that have already happened is corrective maintenance, the opposite of acting before errors appear.",
@@ -115,8 +115,8 @@ PAPERS.qa = {
         "Adaptive Maintenance"
        ],
        "a": 3,
-       "key": "Confirmed by the doctor. Not in the lectures: the four maintenance types come from the standard classification (ISO/IEC 14764, Pressman, Sommerville).",
-       "why": "Adaptive maintenance changes software so it keeps working in a changed environment: a new operating system, hardware, database or regulations. Making an application compatible with a new OS version is the textbook example (ISO/IEC 14764).",
+       "key": "Confirmed by the doctor.",
+       "why": "Adaptive maintenance makes changes to existing software to accommodate a changing environment; OS updates are the slide's own example (L9).",
        "ow": [
         "Perfective maintenance adds or improves features or performance; the environment changing is not its reason.",
         "Corrective maintenance fixes faults that have appeared; nothing is broken here.",
@@ -172,8 +172,8 @@ PAPERS.qa = {
         "Supply Chain"
        ],
        "a": 0,
-       "key": "Confirmed by the doctor. Lecture 8 does not mention Lean Six Sigma or these fields; answered from general knowledge.",
-       "why": "Lean Six Sigma improves repeatable processes: it cuts waste (Lean) and reduces defects and variation (Six Sigma) with DMAIC. Lecture 8 says Six Sigma targets errors \"in all their activities\". Choosing the employee of the year is a one-off judgement, not a repeatable process with defects to measure, so DMAIC has nothing to work on.",
+       "key": "Confirmed by the doctor. Healthcare and business administration are not in the slide's list, but the method is used there (general knowledge).",
+       "why": "Lean Six Sigma improves business processes: the slide lists engineering, manufacturing, supply chain, sales and marketing, and customer service (L10). Choosing the employee of the year is a one-off judgement, not a repeatable process with waste or defects to measure.",
        "ow": [
         null,
         "Administrative processes (approvals, invoicing, HR workflows) repeat and can be measured, so Lean Six Sigma applies.",
@@ -245,8 +245,8 @@ PAPERS.qa = {
         "Designing the system architecture during the requirement gathering phase."
        ],
        "a": 2,
-       "key": "Confirmed by the doctor. Lecture 1 only names Maintenance as the last Waterfall phase; the option's wording follows the IEEE definition.",
-       "why": "Maintenance is the last Waterfall phase, after delivery: it \"fixes issues and updates the software as new needs arise\" (L1). The IEEE definition (IEEE 1219, ISO/IEC 14764): modification of a software product after delivery to correct faults, to improve performance or other attributes, or to adapt it to a modified environment.",
+       "key": "Confirmed by the doctor.",
+       "why": "Software maintenance is the modification of a software product after delivery to correct faults, to improve performance or other attributes (L9); adapting the software to changes in the environment is one of its four aims.",
        "ow": [
         "The opposite: adaptive maintenance keeps software working when the environment changes.",
         "That is the Coding phase, before Testing and Maintenance (L1, Waterfall).",
@@ -264,13 +264,13 @@ PAPERS.qa = {
         "Corrective Maintenance"
        ],
        "a": 0,
-       "key": "Not confirmed by the doctor: the quiz's key is Preventive Maintenance. The answer here is the standard one: Lientz and Swanson's survey, quoted in Pressman and Sommerville, puts perfective at about 50-60% of maintenance effort and preventive at about 4%, the smallest. Not in the lectures.",
-       "why": "The options are maintenance types, and maintenance is the costliest stage, so the question asks which type takes most of it. Lientz, Swanson and Tompkins (1978): 60.3% perfective, 18.2% adaptive, 17.4% corrective, 4.1% other; the rounded textbook version is 50% perfective, 25% adaptive, 21% corrective, 4% preventive.",
+       "key": "The quiz's key was Preventive Maintenance, but the lecture's own figure gives perfective 50% and preventive 4%, so the answer here is Perfective.",
+       "why": "The options are maintenance types, so the question asks which one takes the most. Lecture 9's figure \"Distribution of maintenance effort\": perfective 50%, adaptive 25%, corrective 21%, preventive 4%. (Maintenance itself is 67% of the life-cycle cost.)",
        "ow": [
         null,
-        "About 18-25% of maintenance effort, well below perfective (Lientz and Swanson).",
-        "The smallest share, about 4% (Lientz and Swanson). This is the quiz's key, which goes against the standard sources.",
-        "About 17-21%: most effort goes into changing working software, not fixing faults (Lientz and Swanson)."
+        "25% of the maintenance effort, half of perfective (L9).",
+        "The smallest share, 4% (L9). This was the quiz's key, against the lecture's own figure.",
+        "21%: most effort goes into changing working software, not fixing faults (L9)."
        ]
       },
       {
@@ -341,7 +341,7 @@ PAPERS.qa = {
        "ow": [
         "Variation causes rework and delays, so it makes cycle time longer, not shorter (general Lean knowledge).",
         null,
-        "The usual 8 wastes are transport, inventory, motion, waiting, overproduction, overprocessing, defects and unused skills; variation is not one of them (general knowledge; L8 only names the \"Seven Wastes\" tool).",
+        "The 8 wastes (TIMWOODS) are transportation, inventory, motion, waiting, overproduction, over-processing, defects and underutilized skills (L10); variation is what Six Sigma reduces.",
         "L8 says Six Sigma targets errors \"in all their activities\": design, industrial and commercial."
        ]
       },
@@ -409,11 +409,11 @@ PAPERS.qa = {
         "Enhancing system performance, execution speed, or adding new features."
        ],
        "a": 3,
-       "key": "Confirmed by the doctor. Not in the lectures: the four maintenance types come from the standard classification (ISO/IEC 14764, Pressman, Sommerville).",
-       "why": "Perfective maintenance improves software that already works: better performance and speed, or new features users ask for. It takes the largest share of maintenance effort (Lientz and Swanson).",
+       "key": "Confirmed by the doctor. The slide also mentions restructuring code under perfective, but as a way to improve the software; the main concern is enhancement.",
+       "why": "Perfective maintenance implements new or changed user requirements (functional enhancements) and improves reliability or efficiency (L9): performance, speed and new features. It takes the largest share of the effort, 50%.",
        "ow": [
         "Fixing faults is corrective maintenance; catching latent faults early is preventive.",
-        "Refactoring for readability is preventive maintenance in ISO/IEC 14764 (it improves maintainability); older IEEE wording puts maintainability under perfective, but the main concern of perfective is performance and features.",
+        "Restructuring is mentioned on the perfective slide, but only as a means; \"without changing its functionality\" fits preventive maintenance (maintainability) better (L9).",
         "Fitting a new hardware platform is adaptive maintenance.",
         null
        ]
@@ -505,8 +505,8 @@ PAPERS.qa = {
         "Adaptive Maintenance"
        ],
        "a": 0,
-       "key": "Confirmed by the doctor. Not in the lectures: the four maintenance types come from the standard classification (ISO/IEC 14764, Pressman, Sommerville).",
-       "why": "Corrective maintenance fixes faults (bugs and errors) found after the software is delivered, usually reported by users (ISO/IEC 14764).",
+       "key": "Confirmed by the doctor.",
+       "why": "Corrective maintenance takes existing code and corrects a fault that makes it deviate from its documented requirements; the slide labels it \"Bug Fixing\" (L9).",
        "ow": [
         null,
         "Perfective maintenance improves performance or adds features; nothing is broken.",
@@ -740,13 +740,14 @@ PAPERS.qa = {
         "Process improvement"
        ],
        "a": 1,
-       "why": "Lecture 8: Six Sigma is \"a statistical management system focusing on customer satisfaction, reducing waste, improving quality,\" and reduces defects to 3.4 per million. It aims to raise customer satisfaction, so a decrease cannot be an advantage.",
+       "why": "Lean's primary objective is customer satisfaction (L10), and Six Sigma is \"a statistical management system that focuses on customer satisfaction\". A decrease in it cannot be an advantage.",
        "ow": [
         "A real advantage: improving quality and offering a zero-defect product (L8).",
         null,
         "A real advantage: the core goal, 3.4 defects per million or fewer (L8).",
         "A real advantage: DMAIC's Improve phase changes processes to remove defects, costs and waste (L8)."
-       ]
+       ],
+       "key": "Confirmed by the doctor."
       }
      ]
     }
@@ -754,146 +755,7 @@ PAPERS.qa = {
   }
  ],
  "quiz": {
-  "1": [
-   {
-    "q": "What is the main focus of Preventive Maintenance?",
-    "o": [
-     [
-      "Redesigning the entire user interface.",
-      "Improving or redesigning working software is perfective maintenance."
-     ],
-     [
-      "Fixing immediate runtime errors.",
-      "Fixing faults that have already happened is corrective maintenance, the opposite of acting before errors appear."
-     ],
-     [
-      "Moving data from legacy databases to cloud storage.",
-      "Fitting software or data to a new environment is adaptive maintenance (migration)."
-     ],
-     [
-      "Modifying software to detect and correct latent faults before they become actual errors.",
-      "Correct. Preventive maintenance modifies software to detect and correct latent faults before they become effective faults (ISO/IEC 14764). The lectures only describe Maintenance as the last Waterfall phase, which \"fixes issues and updates the software as new needs arise\" (L1)."
-     ]
-    ],
-    "a": 3,
-    "src": "Midterm 2026/27"
-   },
-   {
-    "q": "Upgrading a software application to make it compatible with a new version of an operating system is an example of:",
-    "o": [
-     [
-      "Perfective Maintenance",
-      "Perfective maintenance adds or improves features or performance; the environment changing is not its reason."
-     ],
-     [
-      "Corrective Maintenance",
-      "Corrective maintenance fixes faults that have appeared; nothing is broken here."
-     ],
-     [
-      "Preventive Maintenance",
-      "Preventive maintenance fixes latent faults before they become errors; it is not triggered by a new environment."
-     ],
-     [
-      "Adaptive Maintenance",
-      "Correct. Adaptive maintenance changes software so it keeps working in a changed environment: a new operating system, hardware, database or regulations. Making an application compatible with a new OS version is the textbook example (ISO/IEC 14764)."
-     ]
-    ],
-    "a": 3,
-    "src": "Midterm 2026/27"
-   },
-   {
-    "q": "What is the primary purpose of Software Maintenance?",
-    "o": [
-     [
-      "Stopping the software from running on older machines.",
-      "The opposite: adaptive maintenance keeps software working when the environment changes."
-     ],
-     [
-      "Writing the initial application code from scratch.",
-      "That is the Coding phase, before Testing and Maintenance (L1, Waterfall)."
-     ],
-     [
-      "Modifying software, improve performance, or adapt it to a changed environment.",
-      "Correct. Maintenance is the last Waterfall phase, after delivery: it \"fixes issues and updates the software as new needs arise\" (L1). The IEEE definition (IEEE 1219, ISO/IEC 14764): modification of a software product after delivery to correct faults, to improve performance or other attributes, or to adapt it to a modified environment."
-     ],
-     [
-      "Designing the system architecture during the requirement gathering phase.",
-      "That is the early Analysis and Design phases, long before maintenance (L1, Waterfall)."
-     ]
-    ],
-    "a": 2,
-    "src": "Midterm 2026/27"
-   },
-   {
-    "q": "Which stage of SDLC typically consumes the maximum cost and effort?",
-    "o": [
-     [
-      "Perfective Maintenance",
-      "Correct. The options are maintenance types, and maintenance is the costliest stage, so the question asks which type takes most of it. Lientz, Swanson and Tompkins (1978): 60.3% perfective, 18.2% adaptive, 17.4% corrective, 4.1% other; the rounded textbook version is 50% perfective, 25% adaptive, 21% corrective, 4% preventive."
-     ],
-     [
-      "Adaptive Maintenance",
-      "About 18-25% of maintenance effort, well below perfective (Lientz and Swanson)."
-     ],
-     [
-      "Preventive Maintenance",
-      "The smallest share, about 4% (Lientz and Swanson). This is the quiz's key, which goes against the standard sources."
-     ],
-     [
-      "Corrective Maintenance",
-      "About 17-21%: most effort goes into changing working software, not fixing faults (Lientz and Swanson)."
-     ]
-    ],
-    "a": 0,
-    "src": "Midterm 2026/27"
-   },
-   {
-    "q": "Perfective maintenance is mainly concerned with:",
-    "o": [
-     [
-      "Fixing hidden software crashes.",
-      "Fixing faults is corrective maintenance; catching latent faults early is preventive."
-     ],
-     [
-      "Restructuring code to make it easier to read without changing its functionality.",
-      "Refactoring for readability is preventive maintenance in ISO/IEC 14764 (it improves maintainability); older IEEE wording puts maintainability under perfective, but the main concern of perfective is performance and features."
-     ],
-     [
-      "Porting code to a new computer hardware platform.",
-      "Fitting a new hardware platform is adaptive maintenance."
-     ],
-     [
-      "Enhancing system performance, execution speed, or adding new features.",
-      "Correct. Perfective maintenance improves software that already works: better performance and speed, or new features users ask for. It takes the largest share of maintenance effort (Lientz and Swanson)."
-     ]
-    ],
-    "a": 3,
-    "src": "Midterm 2026/27"
-   },
-   {
-    "q": "Which type of software maintenance is performed to fix bugs and errors discovered after the product is released?",
-    "o": [
-     [
-      "Corrective Maintenance",
-      "Correct. Corrective maintenance fixes faults (bugs and errors) found after the software is delivered, usually reported by users (ISO/IEC 14764)."
-     ],
-     [
-      "Perfective Maintenance",
-      "Perfective maintenance improves performance or adds features; nothing is broken."
-     ],
-     [
-      "Preventive Maintenance",
-      "Preventive maintenance fixes latent faults before they become errors; here the bugs have already appeared."
-     ],
-     [
-      "Adaptive Maintenance",
-      "Adaptive maintenance fits the software to a changed environment (new OS or hardware)."
-     ]
-    ],
-    "a": 0,
-    "src": "Midterm 2026/27"
-   }
-  ],
+  "1": [],
   "2": [
    {
     "q": "The program shall accept an input value of integer &gt; 9000. Determine the invalid test case for this program.",
@@ -1575,29 +1437,6 @@ PAPERS.qa = {
     "src": "Midterm 2026/27"
    },
    {
-    "q": "In which among the following is the Lean Six Sigma process not applicable?",
-    "o": [
-     [
-      "Selecting the best employee of the year",
-      "Correct. Lean Six Sigma improves repeatable processes: it cuts waste (Lean) and reduces defects and variation (Six Sigma) with DMAIC. Lecture 8 says Six Sigma targets errors \"in all their activities\". Choosing the employee of the year is a one-off judgement, not a repeatable process with defects to measure, so DMAIC has nothing to work on."
-     ],
-     [
-      "Business administration",
-      "Administrative processes (approvals, invoicing, HR workflows) repeat and can be measured, so Lean Six Sigma applies."
-     ],
-     [
-      "Healthcare",
-      "Healthcare is one of its biggest users, e.g. reducing waiting times and medication errors."
-     ],
-     [
-      "Supply Chain",
-      "Supply chain (inventory, logistics, delivery) is a classic Lean use."
-     ]
-    ],
-    "a": 0,
-    "src": "Midterm 2026/27"
-   },
-   {
     "q": "Which of the following is true about variation?",
     "o": [
      [
@@ -1610,7 +1449,7 @@ PAPERS.qa = {
      ],
      [
       "It is one of the 8 Wastes",
-      "The usual 8 wastes are transport, inventory, motion, waiting, overproduction, overprocessing, defects and unused skills; variation is not one of them (general knowledge; L8 only names the \"Seven Wastes\" tool)."
+      "The 8 wastes (TIMWOODS) are transportation, inventory, motion, waiting, overproduction, over-processing, defects and underutilized skills (L10); variation is what Six Sigma reduces."
      ],
      [
       "It is only part of manufacturing processes",
@@ -1669,6 +1508,171 @@ PAPERS.qa = {
     ],
     "a": 0,
     "src": "Midterm 2026/27"
+   }
+  ],
+  "9": [
+   {
+    "q": "What is the main focus of Preventive Maintenance?",
+    "o": [
+     [
+      "Redesigning the entire user interface.",
+      "Improving or redesigning working software is perfective maintenance."
+     ],
+     [
+      "Fixing immediate runtime errors.",
+      "Fixing faults that have already happened is corrective maintenance, the opposite of acting before errors appear."
+     ],
+     [
+      "Moving data from legacy databases to cloud storage.",
+      "Fitting software or data to a new environment is adaptive maintenance (migration)."
+     ],
+     [
+      "Modifying software to detect and correct latent faults before they become actual errors.",
+      "Correct. Preventive maintenance anticipates future problems and improves maintainability (L9), so it corrects latent faults before they become actual errors. Its timing is \"before issues emerge\"."
+     ]
+    ],
+    "a": 3,
+    "src": "Midterm 2026/27"
+   },
+   {
+    "q": "Upgrading a software application to make it compatible with a new version of an operating system is an example of:",
+    "o": [
+     [
+      "Perfective Maintenance",
+      "Perfective maintenance adds or improves features or performance; the environment changing is not its reason."
+     ],
+     [
+      "Corrective Maintenance",
+      "Corrective maintenance fixes faults that have appeared; nothing is broken here."
+     ],
+     [
+      "Preventive Maintenance",
+      "Preventive maintenance fixes latent faults before they become errors; it is not triggered by a new environment."
+     ],
+     [
+      "Adaptive Maintenance",
+      "Correct. Adaptive maintenance makes changes to existing software to accommodate a changing environment; OS updates are the slide's own example (L9)."
+     ]
+    ],
+    "a": 3,
+    "src": "Midterm 2026/27"
+   },
+   {
+    "q": "What is the primary purpose of Software Maintenance?",
+    "o": [
+     [
+      "Stopping the software from running on older machines.",
+      "The opposite: adaptive maintenance keeps software working when the environment changes."
+     ],
+     [
+      "Writing the initial application code from scratch.",
+      "That is the Coding phase, before Testing and Maintenance (L1, Waterfall)."
+     ],
+     [
+      "Modifying software, improve performance, or adapt it to a changed environment.",
+      "Correct. Software maintenance is the modification of a software product after delivery to correct faults, to improve performance or other attributes (L9); adapting the software to changes in the environment is one of its four aims."
+     ],
+     [
+      "Designing the system architecture during the requirement gathering phase.",
+      "That is the early Analysis and Design phases, long before maintenance (L1, Waterfall)."
+     ]
+    ],
+    "a": 2,
+    "src": "Midterm 2026/27"
+   },
+   {
+    "q": "Which stage of SDLC typically consumes the maximum cost and effort?",
+    "o": [
+     [
+      "Perfective Maintenance",
+      "Correct. The options are maintenance types, so the question asks which one takes the most. Lecture 9's figure \"Distribution of maintenance effort\": perfective 50%, adaptive 25%, corrective 21%, preventive 4%. (Maintenance itself is 67% of the life-cycle cost.)"
+     ],
+     [
+      "Adaptive Maintenance",
+      "25% of the maintenance effort, half of perfective (L9)."
+     ],
+     [
+      "Preventive Maintenance",
+      "The smallest share, 4% (L9). This was the quiz's key, against the lecture's own figure."
+     ],
+     [
+      "Corrective Maintenance",
+      "21%: most effort goes into changing working software, not fixing faults (L9)."
+     ]
+    ],
+    "a": 0,
+    "src": "Midterm 2026/27"
+   },
+   {
+    "q": "Perfective maintenance is mainly concerned with:",
+    "o": [
+     [
+      "Fixing hidden software crashes.",
+      "Fixing faults is corrective maintenance; catching latent faults early is preventive."
+     ],
+     [
+      "Restructuring code to make it easier to read without changing its functionality.",
+      "Restructuring is mentioned on the perfective slide, but only as a means; \"without changing its functionality\" fits preventive maintenance (maintainability) better (L9)."
+     ],
+     [
+      "Porting code to a new computer hardware platform.",
+      "Fitting a new hardware platform is adaptive maintenance."
+     ],
+     [
+      "Enhancing system performance, execution speed, or adding new features.",
+      "Correct. Perfective maintenance implements new or changed user requirements (functional enhancements) and improves reliability or efficiency (L9): performance, speed and new features. It takes the largest share of the effort, 50%."
+     ]
+    ],
+    "a": 3,
+    "src": "Midterm 2026/27"
+   },
+   {
+    "q": "Which type of software maintenance is performed to fix bugs and errors discovered after the product is released?",
+    "o": [
+     [
+      "Corrective Maintenance",
+      "Correct. Corrective maintenance takes existing code and corrects a fault that makes it deviate from its documented requirements; the slide labels it \"Bug Fixing\" (L9)."
+     ],
+     [
+      "Perfective Maintenance",
+      "Perfective maintenance improves performance or adds features; nothing is broken."
+     ],
+     [
+      "Preventive Maintenance",
+      "Preventive maintenance fixes latent faults before they become errors; here the bugs have already appeared."
+     ],
+     [
+      "Adaptive Maintenance",
+      "Adaptive maintenance fits the software to a changed environment (new OS or hardware)."
+     ]
+    ],
+    "a": 0,
+    "src": "Midterm 2026/27"
+   }
+  ],
+  "10": [
+   {
+    "q": "In which among the following is the Lean Six Sigma process not applicable?",
+    "o": [
+     [
+      "Selecting the best employee of the year",
+      "Correct. Lean Six Sigma improves business processes: the slide lists engineering, manufacturing, supply chain, sales and marketing, and customer service (L10). Choosing the employee of the year is a one-off judgement, not a repeatable process with waste or defects to measure."
+     ],
+     [
+      "Business administration",
+      "Administrative processes (approvals, invoicing, HR workflows) repeat and can be measured, so Lean Six Sigma applies."
+     ],
+     [
+      "Healthcare",
+      "Healthcare is one of its biggest users, e.g. reducing waiting times and medication errors."
+     ],
+     [
+      "Supply Chain",
+      "Supply chain (inventory, logistics, delivery) is a classic Lean use."
+     ]
+    ],
+    "a": 0,
+    "src": "Midterm 2026/27"
    },
    {
     "q": "Which of the following is not an advantage of using Lean Six Sigma?",
@@ -1679,7 +1683,7 @@ PAPERS.qa = {
      ],
      [
       "A decrease in customer satisfaction",
-      "Correct. Lecture 8: Six Sigma is \"a statistical management system focusing on customer satisfaction, reducing waste, improving quality,\" and reduces defects to 3.4 per million. It aims to raise customer satisfaction, so a decrease cannot be an advantage."
+      "Correct. Lean's primary objective is customer satisfaction (L10), and Six Sigma is \"a statistical management system that focuses on customer satisfaction\". A decrease in it cannot be an advantage."
      ],
      [
       "Defect reduction",

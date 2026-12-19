@@ -2963,6 +2963,28 @@ EXTRA.qa = {
     ]
    ],
    "a": 1
+  },
+  {
+   "q": "How many test cases does full <b>path coverage</b> of the lecture's triangle program need?",
+   "o": [
+    [
+     "2",
+     "Two tests are enough for statement coverage with the slide's table."
+    ],
+    [
+     "3",
+     "Three tests are enough for branch coverage with the slide's table."
+    ],
+    [
+     "16",
+     "2⁴ = 16 would count impossible combinations, such as all sides equal but no two sides equal."
+    ],
+    [
+     "8",
+     "Correct. The slide lists 8 paths with a test case for each."
+    ]
+   ],
+   "a": 3
   }
  ],
  "5": [
@@ -3663,6 +3685,28 @@ EXTRA.qa = {
     ]
    ],
    "a": 0
+  },
+  {
+   "q": "Which tools does the lecture name for <b>unit</b> testing (not whole web pages)?",
+   "o": [
+    [
+     "Selenium and Cypress",
+     "These are the lecture's web testing tools; they drive the pages in a browser."
+    ],
+    [
+     "Jest and JUnit",
+     "Correct. The slide: \"Jest or JUnit for unit testing, and Selenium and Cypress\"."
+    ],
+    [
+     "Kanban and Kaizen",
+     "These are Six Sigma/Lean techniques (L8)."
+    ],
+    [
+     "SPC and VOC",
+     "These are DMAIC tools (L10)."
+    ]
+   ],
+   "a": 1
   }
  ],
  "6": [
@@ -5123,6 +5167,50 @@ EXTRA.qa = {
     ]
    ],
    "a": 0
+  },
+  {
+   "q": "An ISO 9001 audit ends with:",
+   "o": [
+    [
+     "A maturity level from 1 to 5",
+     "That is the result of a CMMI appraisal."
+    ],
+    [
+     "A sigma level",
+     "Sigma levels belong to Six Sigma (L8)."
+    ],
+    [
+     "A pass or fail result",
+     "Correct. An accredited certification body audits the firm with a binary outcome."
+    ],
+    [
+     "A list of function pairs",
+     "Function pairs are OOP test coverage (L4)."
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "q": "Which statement about CMMI and ISO 9001 is correct?",
+   "o": [
+    [
+     "Both certifications are valid for 3 years",
+     "Correct. CMMI then needs a re-appraisal; ISO 9001 also has annual surveillance audits."
+    ],
+    [
+     "ISO 9001 is limited to software companies",
+     "ISO 9001 is universal; CMMI is the one centred on software, IT, defense and aerospace."
+    ],
+    [
+     "ISO 9001 was developed by the SEI",
+     "The SEI at Carnegie Mellon developed CMMI."
+    ],
+    [
+     "CMMI is cheaper and faster than ISO 9001",
+     "The reverse: CMMI is high cost and resource-intensive."
+    ]
+   ],
+   "a": 0
   }
  ],
  "8": [
@@ -5801,6 +5889,588 @@ EXTRA.qa = {
     ]
    ],
    "a": 0
+  }
+ ],
+ "9": [
+  {
+   "q": "According to the lecture's pie chart, what share of the software life-cycle cost goes to maintenance?",
+   "o": [
+    [
+     "8%",
+     "That is integration."
+    ],
+    [
+     "33%",
+     "That is everything except maintenance: 2 + 5 + 6 + 5 + 7 + 8."
+    ],
+    [
+     "50%",
+     "That is perfective's share <i>inside</i> the maintenance effort, not maintenance's share of the life cycle."
+    ],
+    [
+     "67%",
+     "Correct. The chart (Schach 2002) gives maintenance 67%; the text says 40–70%."
+    ]
+   ],
+   "a": 3
+  },
+  {
+   "q": "Which type of maintenance takes the largest share of the maintenance effort?",
+   "o": [
+    [
+     "Corrective",
+     "Corrective is 21%."
+    ],
+    [
+     "Perfective",
+     "Correct. Perfective is 50% of the maintenance effort in the lecture's figure."
+    ],
+    [
+     "Preventive",
+     "Preventive is the smallest share, 4%."
+    ],
+    [
+     "Adaptive",
+     "Adaptive is 25%."
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "q": "A company adds dark mode and Arabic language support to its app. This is:",
+   "o": [
+    [
+     "Corrective maintenance",
+     "Nothing is broken; no fault is being corrected."
+    ],
+    [
+     "Adaptive maintenance",
+     "The environment (OS, hardware) did not change; the users asked for more."
+    ],
+    [
+     "Perfective maintenance",
+     "Correct. New features, dark modes and multiple languages are the slide's examples of perfective maintenance."
+    ],
+    [
+     "Preventive maintenance",
+     "Preventive anticipates future problems; it does not add features."
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "q": "Performance monitoring and security audits are the lecture's examples of:",
+   "o": [
+    [
+     "Preventive maintenance",
+     "Correct. They look for problems before they appear."
+    ],
+    [
+     "Corrective maintenance",
+     "Corrective examples are login failure, broken link and calculation errors."
+    ],
+    [
+     "Adaptive maintenance",
+     "Adaptive examples are OS updates and hardware upgrades."
+    ],
+    [
+     "Perfective maintenance",
+     "Perfective examples are new features, dark modes and multiple languages."
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "q": "Which type of maintenance is more commonly known as software re-engineering?",
+   "o": [
+    [
+     "Corrective",
+     "Corrective is bug fixing."
+    ],
+    [
+     "Adaptive",
+     "Adaptive is porting and migration."
+    ],
+    [
+     "Perfective",
+     "Perfective is enhancements and scalability."
+    ],
+    [
+     "Preventive",
+     "Correct. \"More commonly known as software re-engineering\": the old system starts as a specification for a new system."
+    ]
+   ],
+   "a": 3
+  },
+  {
+   "q": "Which two maintenance types are <b>reactive</b>?",
+   "o": [
+    [
+     "Corrective and adaptive",
+     "Correct. Corrective comes after issues occur, adaptive when the environment changes."
+    ],
+    [
+     "Perfective and preventive",
+     "These two are the proactive ones."
+    ],
+    [
+     "Corrective and preventive",
+     "Preventive is proactive: it acts before issues emerge."
+    ],
+    [
+     "Adaptive and perfective",
+     "Perfective is proactive: it follows strategic planning cycles."
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "q": "Fixing a fault has what chance of introducing another fault, according to the lecture?",
+   "o": [
+    [
+     "1 to 5%",
+     "Far too low; fixes are risky."
+    ],
+    [
+     "20 to 50%",
+     "Correct. \"Fixing a fault has 20 to 50% chances of introducing another fault.\""
+    ],
+    [
+     "40 to 70%",
+     "That is maintenance's share of the life-cycle cost."
+    ],
+    [
+     "67%",
+     "That is maintenance's share in the pie chart."
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "q": "What is the correct order of the four phases of the maintenance process?",
+   "o": [
+    [
+     "Testing → ripple effect → proposal → understanding",
+     "Reversed; you cannot test a change you have not made."
+    ],
+    [
+     "Proposal → understanding → testing → ripple effect",
+     "You must understand the program before proposing a change, and the ripple effect comes before testing."
+    ],
+    [
+     "Program understanding → maintenance proposal → ripple effect → modified program testing",
+     "Correct. These are phases 1 to 4 on the slide."
+    ],
+    [
+     "Program understanding → ripple effect → maintenance proposal → testing",
+     "The ripple effect is the consequence of the proposed modification, so the proposal comes first."
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "q": "In the maintenance process, which quality attribute is attached to the <b>ripple effect</b> phase?",
+   "o": [
+    [
+     "Extensibility",
+     "Extensibility belongs to the maintenance proposal."
+    ],
+    [
+     "Testability",
+     "Testability belongs to testing."
+    ],
+    [
+     "Self-descriptiveness",
+     "Self-descriptiveness belongs to program understanding, with complexity and documentation."
+    ],
+    [
+     "Stability",
+     "Correct. A stable program resists the ripple effect of changes."
+    ]
+   ],
+   "a": 3
+  },
+  {
+   "q": "What happens in the maintenance process if the modified program does <b>not</b> pass testing?",
+   "o": [
+    [
+     "The program is released with a note",
+     "The flowchart only exits on \"Yes\"."
+    ],
+    [
+     "Go back to determining the maintenance objective",
+     "Correct. The \"No\" arrow returns to the first box."
+    ],
+    [
+     "Go back to the ripple effect only",
+     "The arrow goes to the top of the flowchart, not to phase 3."
+    ],
+    [
+     "The system is replaced completely",
+     "Complete replacement is a solution to maintenance problems in general, not a step of this flowchart."
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "q": "Which is NOT one of the lecture's potential solutions to maintenance problems?",
+   "o": [
+    [
+     "Budget and effort reallocation",
+     "It is the first solution listed."
+    ],
+    [
+     "Complete replacement of the system",
+     "It is the second solution listed."
+    ],
+    [
+     "High staff turnover",
+     "Correct. High staff turnover is one of the problems, not a solution."
+    ],
+    [
+     "Maintenance of the existing system",
+     "It is the third solution listed."
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "q": "The purpose of the modified program testing phase is to make sure the program has:",
+   "o": [
+    [
+     "At least the same reliability level as before",
+     "Correct. That is the slide's wording for phase 4."
+    ],
+    [
+     "No bugs at all",
+     "Testing cannot prove the absence of bugs, and the slide does not ask for it."
+    ],
+    [
+     "More features than before",
+     "Adding features is an objective, not what testing checks."
+    ],
+    [
+     "A new functional specification",
+     "Only perfective maintenance changes the specification."
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "q": "True or false: software maintenance only means fixing defects.",
+   "o": [
+    [
+     "True",
+     "This is the \"common perception\" the slide corrects. Corrective work is only 21% of the effort."
+    ],
+    [
+     "False",
+     "Correct. Maintenance is the general process of changing a system after it has been delivered."
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "q": "How easy it is to maintain a program depends mainly on:",
+   "o": [
+    [
+     "How large its budget is",
+     "Budget reallocation is one solution to problems; the slide ties maintainability to understanding."
+    ],
+    [
+     "How many users it has",
+     "Not mentioned in the lecture."
+    ],
+    [
+     "How recent its hardware is",
+     "New hardware creates adaptive work; it does not make the program easier to maintain."
+    ],
+    [
+     "How easy it is to understand",
+     "Correct. \"How easy is to maintain a program depends on how easy is to understand it.\""
+    ]
+   ],
+   "a": 3
+  }
+ ],
+ "10": [
+  {
+   "q": "What is the main focus of Lean?",
+   "o": [
+    [
+     "Reducing process variation with statistics",
+     "That is Six Sigma."
+    ],
+    [
+     "Reducing waste to maximize customer value",
+     "Correct. Lean eliminates steps that do not add real value."
+    ],
+    [
+     "Certifying companies against 20 elements",
+     "That is ISO 9000."
+    ],
+    [
+     "Moving a company through five maturity levels",
+     "That is CMM."
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "q": "A team builds a complex chat feature the client never asked for and no one uses. Which waste is it?",
+   "o": [
+    [
+     "Over-processing",
+     "Over-processing is too much work on something that is needed, such as overly complex code."
+    ],
+    [
+     "Excess inventory",
+     "Inventory is unfinished work stuck before release."
+    ],
+    [
+     "Overproduction",
+     "Correct. The slide calls it \"Overproduction (Extra Features)\"."
+    ],
+    [
+     "Underutilized skills",
+     "Skills waste is giving skilled people routine tasks."
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "q": "Partially developed features stay in a branch for months without being merged, tested or released. Which waste is it?",
+   "o": [
+    [
+     "Excess inventory",
+     "Correct. Unfinished code is software's inventory."
+    ],
+    [
+     "Transportation",
+     "Transportation is handing the task between people."
+    ],
+    [
+     "Overproduction",
+     "Overproduction is features nobody asked for; these may be wanted but are unfinished."
+    ],
+    [
+     "Waiting",
+     "Waiting is idle time for a reply, an approval or a build."
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "q": "A task passes from analyst to designer to programmer to tester to project manager, and context is lost at each hand-off. Which waste is it?",
+   "o": [
+    [
+     "Excess motion",
+     "Motion is the programmer switching between tasks or sitting in needless meetings."
+    ],
+    [
+     "Waiting",
+     "The problem here is the hand-offs, not idle time."
+    ],
+    [
+     "Defects",
+     "Defects are bugs; hand-offs may cause them, but the waste described is the moving."
+    ],
+    [
+     "Transportation",
+     "Correct. Each hand-off increases the chances of misunderstanding and losing context."
+    ]
+   ],
+   "a": 3
+  },
+  {
+   "q": "Constant multitasking and too many unnecessary meetings are an example of:",
+   "o": [
+    [
+     "Waiting",
+     "In waiting the programmer is idle; here they are busy switching."
+    ],
+    [
+     "Excess motion",
+     "Correct. The slide gives both as excess motion: they break focus and waste mental energy."
+    ],
+    [
+     "Transportation",
+     "Transportation moves the task between people; motion moves the person between tasks."
+    ],
+    [
+     "Over-processing",
+     "Over-processing is overly complex code or documentation."
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "q": "The fishbone (Ishikawa) diagram and the 5 Whys are the main tools of which DMAIC stage?",
+   "o": [
+    [
+     "Define",
+     "Define uses project requirements and the Voice of the Customer."
+    ],
+    [
+     "Measure",
+     "Measure uses flowcharts, data collection sheets and the sigma level."
+    ],
+    [
+     "Analyze",
+     "Correct. Both look for the root cause of the problem."
+    ],
+    [
+     "Control",
+     "Control uses SPC charts and a control plan."
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "q": "Statistical Process Control (SPC) charts belong to which DMAIC stage?",
+   "o": [
+    [
+     "Measure",
+     "Measure has statistics too, but its tools are flowcharts, data sheets and the current sigma level."
+    ],
+    [
+     "Analyze",
+     "Analyze uses the fishbone diagram and 5 Whys."
+    ],
+    [
+     "Improve",
+     "Improve uses brainstorming, 5S or the Agile model."
+    ],
+    [
+     "Control",
+     "Correct. SPC charts and the control plan keep the old problems from coming back."
+    ]
+   ],
+   "a": 3
+  },
+  {
+   "q": "Voice of the Customer (VOC) is a main tool of which stage?",
+   "o": [
+    [
+     "Define",
+     "Correct. Define asks who the customer is and what they require."
+    ],
+    [
+     "Measure",
+     "Measure collects data about the current state of the process."
+    ],
+    [
+     "Improve",
+     "Improve creates the solutions, after the requirements are known."
+    ],
+    [
+     "Control",
+     "Control monitors the solution."
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "q": "Which pair describes the <b>outcome</b> of Lean and of Six Sigma, in this order?",
+   "o": [
+    [
+     "Process stability, faster delivery",
+     "Reversed."
+    ],
+    [
+     "Faster delivery, process stability",
+     "Correct. Lean removes waste so delivery is faster; Six Sigma reduces variation so the process is stable."
+    ],
+    [
+     "Speed and flow, quality and accuracy",
+     "That row is the focus, not the outcome."
+    ],
+    [
+     "Waste removal, DMAIC framework",
+     "That row is the approach."
+    ]
+   ],
+   "a": 1
+  },
+  {
+   "q": "The Lean concept originated from:",
+   "o": [
+    [
+     "Motorola's quality program",
+     "Motorola is associated with Six Sigma (general knowledge), not Lean."
+    ],
+    [
+     "The Software Engineering Institute (SEI)",
+     "SEI developed CMM."
+    ],
+    [
+     "The Toyota Production System (TPS)",
+     "Correct. The slide: Lean originated from the Toyota Production System in the 1980s."
+    ],
+    [
+     "The ISO 9000 family",
+     "ISO 9000 is a set of quality standards."
+    ]
+   ],
+   "a": 2
+  },
+  {
+   "q": "In the lecture's second example, applying Lean Six Sigma reduced the defect rate from 15% to:",
+   "o": [
+    [
+     "15%",
+     "15% was the starting defect rate (and the waste after example 1)."
+    ],
+    [
+     "3.4%",
+     "3.4 is the per-million target of Six Sigma, not this result."
+    ],
+    [
+     "10.5%",
+     "10.5 is the drop in points (15 − 4.5), not the new rate."
+    ],
+    [
+     "4.5%",
+     "Correct. 15% before, 4.5% after."
+    ]
+   ],
+   "a": 3
+  },
+  {
+   "q": "Skilled, creative programmers spend their days on manual data entry. Which waste is it?",
+   "o": [
+    [
+     "Underutilized skills",
+     "Correct. It is the eighth waste, the S of TIMWOODS."
+    ],
+    [
+     "Over-processing",
+     "Over-processing is doing more work than the problem needs."
+    ],
+    [
+     "Excess motion",
+     "Motion is switching between tasks and needless meetings."
+    ],
+    [
+     "Waiting",
+     "They are not idle; they are doing work below their skills."
+    ]
+   ],
+   "a": 0
+  },
+  {
+   "q": "True or false: variation is one of the eight wastes of Lean.",
+   "o": [
+    [
+     "True",
+     "TIMWOODS is transportation, inventory, motion, waiting, overproduction, over-processing, defects and skills; variation is what Six Sigma reduces."
+    ],
+    [
+     "False",
+     "Correct. Variation is Six Sigma's target, not a Lean waste. The midterm used it as a trap."
+    ]
+   ],
+   "a": 1
   }
  ]
 };

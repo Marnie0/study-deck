@@ -9,10 +9,12 @@ FINAL.qa = {
   5,
   6,
   7,
-  8
+  8,
+  9,
+  10
  ],
- "scope": "All 8 lectures",
- "scope_ar": "كل الـ 8 محاضرات",
+ "scope": "All 10 lectures",
+ "scope_ar": "كل الـ 10 محاضرات",
  "sections": [
   {
    "lec": 1,
@@ -172,6 +174,10 @@ FINAL.qa = {
     [
      "Media player (8 transitions): OFF→play→PLAY, OFF→ff→FAST FORWARD, PLAY→stop→OFF, PLAY→ff→FAST PLAY, FAST FORWARD→stop→OFF, FAST FORWARD→play→PLAY, <b>FAST PLAY→stop→PLAY</b>, FAST PLAY→ff→FAST FORWARD. All states: <b>1</b> test case; all 8 transitions: <b>2</b> test cases.",
      "الـ media player فيه 8 transitions:<span class=\"ltr\">OFF -play→ PLAY, OFF -ff→ FAST FORWARD, PLAY -stop→ OFF, PLAY -ff→ FAST PLAY</span><span class=\"ltr\">FAST FORWARD -stop→ OFF, FAST FORWARD -play→ PLAY, FAST PLAY -stop→ PLAY, FAST PLAY -ff→ FAST FORWARD</span>خد بالك إن الـ stop من FAST PLAY بيرجع لـ <b>PLAY</b> مش OFF. كل الـ states محتاجة <b>1</b> test case، وكل الـ 8 transitions محتاجين <b>2</b> test cases."
+    ],
+    [
+     "Exercise 1, date field: day boundaries per month class are 0, 1, last, last + 1 (28/29/30/31) with years 0, 2000, 9999, 10000 and a leap year.",
+     "الـ Exercise 1، حقل التاريخ: الـ boundaries بتاعة اليوم لكل class هي 0 و1 وآخر يوم واللي بعده (28 أو 29 أو 30 أو 31) مع السنين <bdi dir=\"ltr\">0, 2000, 9999, 10000</bdi> وسنة كبيسة."
     ]
    ]
   },
@@ -360,6 +366,10 @@ FINAL.qa = {
     [
      "<b>Function Pair (FP) testing</b>: all sequences of method executions of <b>length two</b>, usually from a <b>state machine diagram</b>. Stack states <b>Empty, Normal, Full</b>; push on Full and pop on Empty → <b>error</b>. The lecture lists <b>14 pairs</b>; error pairs: new-pop, push(normal→full)-push, pop(into empty)-pop. Advantage: catches interaction and state-dependent faults that MM misses.",
      "الـ <b>Function Pair (FP) testing</b>: كل تسلسلات تنفيذ الـ methods اللي <b>طولها 2</b>، وغالباً من <b>state machine diagram</b>. الـ stack ليه states هي <b>Empty و Normal و Full</b>، والـ push على Full والـ pop على Empty بيدوا <b>error</b>. المحاضرة فيها <b>14 pair</b>، والـ pairs اللي بتدي error هي:<span class=\"ltr\">new-pop, push(normal→full)-push, pop(into empty)-pop</span>وميزته إنه بيمسك الـ interaction faults والـ bugs اللي بتعتمد على الـ state واللي الـ MM بيفوّتها."
+    ],
+    [
+     "<b>Triangle path coverage = 8 tests</b>: 3,4,5 · 3,4,8 · 0,5,6 · 5,8,5 · 3,8,3 · 0,4,0 · 3,3,3 · 0,0,0 (statement 2 and branch 3 from the slide's table).",
+     "الـ <b>path coverage بتاع الـ triangle = 8 tests</b>:<span class=\"ltr\">3,4,5 · 3,4,8 · 0,5,6 · 5,8,5 · 3,8,3 · 0,4,0 · 3,3,3 · 0,0,0</span>(والـ statement 2 والـ branch 3 من جدول السلايد)."
     ]
    ]
   },
@@ -460,6 +470,10 @@ FINAL.qa = {
     [
      "<b>Automatic web testing tools</b> check browser compatibility, load/stress/performance, broken hyperlinks, functional/GUI, spelling, security, database, OOP, network, and web applications (<b>Selenium</b>, <b>Cypress</b>).",
      "الـ <b>Automatic web testing tools</b> بتختبر الـ browser compatibility، والـ load والـ stress والـ performance، والـ hyperlinks المكسورة، والـ functional والـ GUI، والـ spelling، والـ security، والـ database، والـ OOP، والـ network، والـ web applications (<b>Selenium</b> و<b>Cypress</b>)."
+    ],
+    [
+     "Tools named on the slide: <b>Jest / JUnit</b> for unit testing, <b>Selenium</b> and <b>Cypress</b> for web testing.",
+     "الأدوات اللي في السلايد: الـ <b>Jest والـ JUnit</b> للـ unit testing، والـ <b>Selenium والـ Cypress</b> للـ web testing."
     ]
    ]
   },
@@ -625,6 +639,10 @@ FINAL.qa = {
     [
      "<b>SE standards</b>: shift from <b>local to international</b>; <b>IEEE</b> since <b>1976</b> (IEEE Software Engineering Standard Collection). <b>SPICE</b> = <b>Software Process Improvement for Capability Determination</b>, with <b>ISO/IEC 15504</b> a joint <b>ISO and IEC</b> initiative, introduced in <b>1993</b>. 3 objectives: standard framework for process assessment; organizational assessments for emerging standards; global adoption of process assessment in industry.",
      "الـ <b>SE standards</b> بتتحول من <b>محلية لدولية</b>، والـ <b>IEEE</b> شغال في الـ standardization من سنة <b>1976</b> (الـ IEEE Software Engineering Standard Collection). والـ <b>SPICE</b> اختصار لـ <b>Software Process Improvement for Capability Determination</b>، وهو مع الـ <b><bdi dir=\"ltr\">ISO/IEC 15504</bdi></b> مبادرة مشتركة بين الـ <b>ISO والـ IEC</b>، واتقدم سنة <b>1993</b>. أهدافه التلاتة: standard framework لتقييم الـ process، و organizational assessments للـ standards الجديدة، وتبني تقييم الـ process عالميًا في الصناعة."
+    ],
+    [
+     "<b>CMMI vs ISO 9001</b>: level 1–5 vs pass/fail; SEI vs ISO; detailed practices vs what-not-how (PDCA, risk-based thinking); software/IT vs any industry; high vs moderate cost; both valid 3 years.",
+     "الـ <b>CMMI قصاد الـ ISO 9001</b>: level من 1 لـ 5 قصاد pass/fail؛ والـ SEI قصاد الـ ISO؛ وpractices بالتفصيل قصاد \"إيه مش إزاي\" (PDCA وrisk-based thinking)؛ وsoftware وIT قصاد أي مجال؛ وتكلفة عالية قصاد متوسطة؛ والاتنين 3 سنين."
     ]
    ]
   },
@@ -734,8 +752,107 @@ FINAL.qa = {
      "في <bdi dir=\"ltr\">Midterm 2026/27</bdi> عن الـ DMAIC والأرقام: متابعة الحل عشان يفضل stable على المدى الطويل في الـ <b>Control</b>، وتحديد الـ baseline بتاع المشكلة في الـ <b>Measure</b> (المحاضرة ما استخدمتش كلمة baseline ‡). ودقة الـ six sigma process هي <bdi dir=\"ltr\"><b>99.99966%</b></bdi>:<span class=\"ltr\">100% − 3.4 per million = 100 − 0.00034 = 99.99966%</span>"
     ],
     [
-     "Midterm 2026/27 beyond the slides ‡: variation <b>increases the likelihood of failing to meet customer requirements</b> (\"one of the 8 Wastes\" is a distractor; the lecture's tool is the <b>Seven Wastes</b>); Lean Six Sigma does not apply to <b>selecting the best employee of the year</b>; NOT an advantage of Lean Six Sigma → <b>a decrease in customer satisfaction</b>.",
-     "أسئلة في <bdi dir=\"ltr\">Midterm 2026/27</bdi> برا الـ slides ‡: الـ variation <b>بيزوّد احتمال إنك متحققش متطلبات الـ customer</b> (و«one of the 8 Wastes» ده distractor، والأداة اللي في المحاضرة اسمها <b>Seven Wastes</b>). والـ Lean Six Sigma مش بيتطبق على <b>اختيار أحسن موظف في السنة</b>. واللي مش ميزة للـ Lean Six Sigma هو <b>إن رضا الـ customer يقل</b>."
+     "Midterm 2026/27: variation <b>increases the likelihood of failing to meet customer requirements</b>; it is <b>not</b> one of the 8 wastes. The Lean Six Sigma questions are in Lecture 10.",
+     "في <bdi dir=\"ltr\">Midterm 2026/27</bdi>: الـ variation <b>بيزوّد احتمال إننا منحققش متطلبات العميل</b>، و<b>مش</b> واحد من الـ 8 wastes. وأسئلة الـ Lean Six Sigma في المحاضرة 10."
+    ]
+   ]
+  },
+  {
+   "lec": 9,
+   "h": "Software maintenance: definition, cost, reasons, aims",
+   "ar_h": "الـ Software maintenance: التعريف والتكلفة والأسباب والأهداف",
+   "pts": [
+    [
+     "<b>Maintenance</b> = modification of a software product <b>after delivery</b> to correct faults, improve performance or other attributes. Last stage of the life cycle.",
+     "الـ <b>Maintenance</b> هي تعديل الـ software product <b>بعد التسليم</b> عشان نصلّح faults أو نحسّن الـ performance أو صفات تانية. وهي آخر مرحلة في الـ life cycle."
+    ],
+    [
+     "<b>Cost</b>: 40–70% of the life cycle; pie chart: <b>maintenance 67%</b>, requirements 2, specifications 5, design 6, coding 5, unit testing 7, integration 8.",
+     "في <b>التكلفة</b>: 40–70% من الـ life cycle. والـ pie chart: الـ <b>maintenance 67%</b>، والـ requirements 2، والـ specifications 5، والـ design 6، والـ coding 5، والـ unit testing 7، والـ integration 8."
+    ],
+    [
+     "<b>3 reasons</b>: requirements change, undetected errors appear in use, new technologies. <b>4 aims</b>: correct, enhance, update, adapt.",
+     "فيه <b>3 أسباب</b>: الـ requirements بتتغير، وerrors بتظهر وقت الاستخدام، وتكنولوجيا جديدة. و<b>4 أهداف</b>: correct وenhance وupdate وadapt."
+    ]
+   ]
+  },
+  {
+   "lec": 9,
+   "h": "The four maintenance types and the process",
+   "ar_h": "أنواع الـ maintenance الأربعة والـ process",
+   "pts": [
+    [
+     "<b>Corrective</b> (reactive, bug fixing) · <b>Adaptive</b> (reactive, new environment: OS, hardware) · <b>Perfective</b> (proactive, new features and quality) · <b>Preventive</b> (proactive, future problems, re-engineering).",
+     "الـ <b>Corrective</b> (reactive، تصليح bugs). والـ <b>Adaptive</b> (reactive، بيئة جديدة زي OS أو hardware). والـ <b>Perfective</b> (proactive، features جديدة وجودة). والـ <b>Preventive</b> (proactive، مشاكل جاية وre-engineering)."
+    ],
+    [
+     "<b>Effort</b>: perfective 50%, adaptive 25%, corrective 21%, preventive 4%. A fix has a 20–50% chance of introducing another fault.",
+     "في <b>المجهود</b>: الـ perfective 50%، والـ adaptive 25%، والـ corrective 21%، والـ preventive 4%. والتصليح فيه احتمال <bdi dir=\"ltr\">20–50%</bdi> يدخّل fault تاني."
+    ],
+    [
+     "<b>Process (draw it)</b>: determine objective → (1) program understanding → (2) maintenance proposal [extensibility] → (3) ripple effect [stability] → (4) testing [testability] → pass? No: back to the objective.",
+     "الـ <b>process (ارسمها)</b>:<span class=\"ltr\">Determine objective → (1) program understanding → (2) maintenance proposal [extensibility] → (3) ripple effect [stability] → (4) testing [testability] → pass?</span>ولو No نرجع للـ objective."
+    ],
+    [
+     "<b>3 solutions</b> to maintenance problems: budget and effort reallocation, complete replacement, maintenance of the existing system.",
+     "فيه <b>3 حلول</b> لمشاكل الـ maintenance: إعادة توزيع الـ budget والـ effort، والاستبدال الكامل، والـ maintenance للـ system الموجود."
+    ]
+   ]
+  },
+  {
+   "lec": 9,
+   "h": "What the doctors ask",
+   "ar_h": "الدكاترة بيسألوا في إيه",
+   "pts": [
+    [
+     "<b>Midterm 2026/27 had 6 questions</b> on this lecture: main focus of preventive, OS upgrade → adaptive, primary purpose of maintenance, the costliest type, perfective's concern, fixing released bugs → corrective.",
+     "في <bdi dir=\"ltr\"><b>Midterm 2026/27</b></bdi> جه <b>6 أسئلة</b> من المحاضرة دي: الـ main focus بتاع الـ preventive، والـ OS upgrade يبقى adaptive، والـ primary purpose بتاع الـ maintenance، وأغلى نوع، والـ perfective بيهتم بإيه، وتصليح bugs بعد الـ release يبقى corrective."
+    ],
+    [
+     "\"Maximum cost and effort\" with the four types as choices: the slide's figure gives <b>perfective (50%)</b>; the quiz's key said preventive (4% on the slide).",
+     "سؤال \"Maximum cost and effort\" لما الاختيارات تبقى الأربع أنواع: رسمة السلايد بتقول <b>perfective (50%)</b>؛ والـ key بتاع الكويز كان preventive (اللي هو 4% في السلايد)."
+    ],
+    [
+     "<b>Sheet 1</b> is the likeliest written source: the exception is <b>perfective</b> (it changes the functional specification), define + reasons, <b>draw the process</b>, aims, cost distribution.",
+     "الـ <b>Sheet 1</b> أقرب مصدر للأسئلة المقالية: الاستثناء هو الـ <b>perfective</b> (لأنه بيغيّر الـ functional specification)، والتعريف مع الأسباب، و<b>ارسم الـ process</b>، والأهداف، وتوزيع التكلفة."
+    ]
+   ]
+  },
+  {
+   "lec": 10,
+   "h": "Lean, Six Sigma and the 8 wastes",
+   "ar_h": "الـ Lean والـ Six Sigma والـ 8 wastes",
+   "pts": [
+    [
+     "<b>Lean</b>: eliminate waste · speed and flow · workflow optimization · faster delivery (Toyota Production System). <b>Six Sigma</b>: reduce variation and defects · quality and accuracy · statistical analysis, DMAIC · process stability. <b>Lean Six Sigma</b> joins both.",
+     "الـ <b>Lean</b>: التخلص من الـ waste، وspeed وflow، وworkflow optimization، وتسليم أسرع (أصله الـ Toyota Production System). والـ <b>Six Sigma</b>: تقليل الـ variation والـ defects، وquality وaccuracy، وstatistical analysis بالـ DMAIC، وprocess stability. والـ <b>Lean Six Sigma</b> بيجمعهم."
+    ],
+    [
+     "<b>TIMWOODS</b>: Transportation (hand-offs), Inventory (unfinished features), Motion (multitasking, meetings), Waiting, Overproduction (unrequested features), Over-processing (too complex), Defects, Skills (underutilized).",
+     "الـ <b>TIMWOODS</b>: الـ Transportation (hand-offs)، والـ Inventory (features مش مخلّصة)، والـ Motion (multitasking واجتماعات)، والـ Waiting، والـ Overproduction (features محدش طلبها)، والـ Over-processing (تعقيد زيادة)، والـ Defects، والـ Skills (مهارات مش مستغلة)."
+    ],
+    [
+     "<b>DMAIC tools</b>: Define → VOC; Measure → flowcharts, sigma level; Analyze → fishbone, 5 Whys; Improve → brainstorming, 5S; Control → SPC charts, control plan.",
+     "أدوات الـ <b>DMAIC</b>:<span class=\"ltr\">Define → VOC<br>Measure → flowcharts, sigma level<br>Analyze → fishbone, 5 Whys<br>Improve → brainstorming, 5S<br>Control → SPC charts, control plan</span>"
+    ],
+    [
+     "<b>Examples</b>: waste 45% → 15%; defect rate 15% → 4.5%. <b>Applications</b>: engineering, manufacturing, supply chain, sales and marketing, customer service.",
+     "من <b>الأمثلة</b>: الـ waste من 45% لـ 15%؛ والـ defect rate من 15% لـ 4.5%. و<b>التطبيقات</b>: engineering وmanufacturing وsupply chain وsales وmarketing وcustomer service."
+    ]
+   ]
+  },
+  {
+   "lec": 10,
+   "h": "What the doctors ask",
+   "ar_h": "الدكاترة بيسألوا في إيه",
+   "pts": [
+    [
+     "<b>Midterm 2026/27</b>: Lean Six Sigma is <b>not applicable</b> to selecting the best employee of the year; <b>not an advantage</b> → a decrease in customer satisfaction; variation is <b>not</b> one of the 8 wastes.",
+     "في <bdi dir=\"ltr\"><b>Midterm 2026/27</b></bdi>: الـ Lean Six Sigma <b>مش بيتطبق</b> على اختيار أحسن موظف في السنة؛ و<b>اللي مش ميزة</b> هو إن رضا العميل يقل؛ والـ variation <b>مش</b> واحدة من الـ 8 wastes."
+    ],
+    [
+     "The final 2025/26 asked \"briefly discuss 6 sigma methodology\" (10 marks shared by two parts): give the definition, 3.4 per million, then <b>DMAIC with the goal and a tool for each stage</b>.",
+     "الـ <bdi dir=\"ltr\">final 2025/26</bdi> سأل \"briefly discuss 6 sigma methodology\": اكتب التعريف والـ 3.4 في المليون، وبعدين الـ <b>DMAIC بهدف وtool لكل stage</b>."
     ]
    ]
   }

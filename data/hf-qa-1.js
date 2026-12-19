@@ -2,8 +2,9 @@
 // Introduction to software testing: what testing is, Miller's goal and the six objectives, Gelperin and Hetzel's five eras,
 // what a bug is and the five conditions (the calculator), the six bug types, the seven reasons, the cost of a bug by stage and the
 // Patriot missile, the development models (Waterfall, Spiral, V, RAD, Agile with XP and TDD) and where testing sits in each,
-// and the four maintenance types the 2026/27 midterm asked about (named on the page as the midterm's, not the slides').
-// Every fact comes from the lecture's notes; analogies and tricks are marked as ours; ‡ marks the key the notes flag.
+// and a preview of the four maintenance types the 2026/27 midterm asked about: Lecture 9 (chapter 9) covers them in full, so the
+// definitions, the shares of effort (50 / 25 / 21 / 4 = 100%) and the 67% of the life-cycle cost are that lecture's own.
+// Every fact comes from the lecture's notes; analogies and tricks are marked as ours; ‡ marks a key the notes flag.
 (function () {
   const H = window.HF; H.chapters.qa = H.chapters.qa || {};
   const { html } = H.K; const { useState, useEffect } = React; const calm = H.K.calm;
@@ -214,8 +215,9 @@
       const X = (en, ar) => T(A ? ar : en);
       // the doctors' own questions on this lecture (the summary sheet and the 2026/27 midterm), with the site's Arabic whys
       const lec = kit.course.lectures.find(l => l.n === 1);
-      const arQuiz = (window.AR && window.AR.qa && window.AR.qa.lectures && window.AR.qa.lectures[1] && window.AR.qa.lectures[1].quiz) || [];
-      const q = re => { const i = lec.quiz.findIndex(x => re.test(String(x.q).replace(/<[^>]+>/g, '')) && x.src); return i < 0 ? {} : { q: lec.quiz[i], why: arQuiz[i] }; };
+      const arQ = n => (window.AR && window.AR.qa && window.AR.qa.lectures && window.AR.qa.lectures[n] && window.AR.qa.lectures[n].quiz) || [];
+      // this lecture first, then the rest of the course (the maintenance questions live in Lecture 9)
+      const q = re => { for (const l of [lec].concat(kit.course.lectures)) { const i = l.quiz.findIndex(x => re.test(String(x.q).replace(/<[^>]+>/g, '')) && x.src); if (i >= 0) return { q: l.quiz[i], why: arQ(l.n)[i] }; } return {}; };
       const mq = (id, re) => { const r = q(re); return html`<${MCQ} id=${id} q=${r.q} why=${r.why} />`; };
       const page = (el, o) => Object.assign({ el }, o || {});
       const li = items => html`<ul className="hf-ul" style=${{ marginTop: '4px' }}>${items.map((x, i) => html`<li key=${i} className="hf-li">${T(x)}</li>`)}</ul>`;
@@ -609,7 +611,7 @@
 
         // 28 · match the V
         page(html`
-          <${P} small=${true}>${X('<b>Build the V.</b> Each stage on the left produces one plan. Tap a stage, then its plan.', '<b>ابني الـ V.</b> كل stage بتطلّع plan. دوس على الـ stage وبعدين الـ plan بتاعتها.')}</${P}>
+          <${P} small=${true}>${X('<b>Build the V.</b> Tap a stage, then the plan it produces.', '<b>ابني الـ V.</b> دوس على الـ stage وبعدين الـ plan بتاعتها.')}</${P}>
           <${Match} id="vplan" left=${['Requirements specs', 'Functional specs', 'System design', 'Unit design']}
             right=${['Integration test plan', 'Test cases', 'Acceptance test plan', 'System test plan']} answer=${[2, 3, 0, 1]} />
           ${mq('m-vacc', /acceptance test plan developed/i)}
@@ -783,23 +785,24 @@
           ].map((x, i) => [x, [0, 1, 1, 2, 3, 4, 4][i]])} /></div>
         `),
 
-        // 41 · maintenance, as the midterm asks it
+        // 41 · maintenance, a preview of Lecture 9
         page(html`
-          <${H2}>${t('Maintenance, the way the midterm asks it', 'الـ Maintenance زي ما الميدترم بيسأل فيها')}</${H2}>
-          <${P} small=${true}>${X("The slides give maintenance one line: the last Waterfall phase, which <b>fixes issues and updates the software as new needs arise</b>. The 2026/27 midterm asked six questions on it, so here are its four types as those answers give them (the standard definitions, ISO/IEC 14764, not the slides'):",
-            'السلايدز قالت سطر واحد عن الـ maintenance: آخر phase في الـ Waterfall، و<b>بيصلّح المشاكل ويعمل update لما تظهر احتياجات جديدة</b>. بس ميدترم <bdi dir="ltr">2026/27</bdi> سأل فيها 6 أسئلة، فدي أنواعها الأربعة زي ما الإجابات بتقول (التعريفات المعروفة، مش من السلايدز):')}</${P}>
+          <${H2}>${t('Maintenance: a preview', 'الـ Maintenance: نظرة سريعة')}</${H2}>
+          <${P} small=${true}>${X('This lecture gives maintenance one line: the last Waterfall phase, which <b>fixes issues and updates the software as new needs arise</b>. <b>Lecture 9 covers it in full (chapter 9)</b>. The 2026/27 midterm asked six questions on it, so meet its four types now:',
+            'المحاضرة دي قالت سطر واحد عن الـ maintenance: آخر phase في الـ Waterfall، و<b>بيصلّح المشاكل ويعمل update لما تظهر احتياجات جديدة</b>. و<b>محاضرة 9 بتشرحها كلها (الفصل 9)</b>. وميدترم <bdi dir="ltr">2026/27</bdi> سأل فيها 6 أسئلة، فاتعرّف على أنواعها الأربعة:')}</${P}>
           <div className="hf-qa1-ph hf-in">${(A ? [
-            'الـ <b>Corrective</b>: بيصلّح الـ bugs والـ errors اللي ظهرت بعد الـ release.',
-            'الـ <b>Adaptive</b>: بيخلّي الـ software يفضل شغال في بيئة اتغيرت، زي version جديدة من الـ OS أو hardware جديد.',
-            'الـ <b>Perfective</b>: بيحسّن software شغال أصلًا، يعني performance وسرعة أو features جديدة.',
-            'الـ <b>Preventive</b>: بيكتشف ويصلّح الـ latent faults قبل ما تبقى errors حقيقية.'
+            'الـ <b>Corrective</b>: بيصلّح fault، زي bug اتبلّغ عنه بعد الـ release.',
+            'الـ <b>Adaptive</b>: بيمشّي الـ software مع بيئة بتتغير، زي OS update أو hardware جديد.',
+            'الـ <b>Perfective</b>: بينفّذ احتياجات الـ users الجديدة ويحسّن الـ quality، زي feature جديدة.',
+            'الـ <b>Preventive</b>: بيتوقع المشاكل الجاية ويحسّن الـ maintainability.'
           ] : [
-            '<b>Corrective</b>: fixes bugs and errors discovered after release.',
-            '<b>Adaptive</b>: keeps it working in a changed environment, such as a new OS version or new hardware.',
-            '<b>Perfective</b>: improves software that already works: performance, speed, new features.',
-            '<b>Preventive</b>: detects and corrects latent faults before they become actual errors.'
+            '<b>Corrective</b>: corrects a fault, such as a bug reported after release.',
+            '<b>Adaptive</b>: accommodates a changing environment, such as an OS update or new hardware.',
+            '<b>Perfective</b>: implements new or changed user requirements and improves quality, such as a new feature.',
+            '<b>Preventive</b>: anticipates future problems and improves maintainability.'
           ]).map((x, i) => html`<p key=${i}>${T(x)}</p>`)}</div>
-        `, { sec: t('Maintenance (midterm)', 'الـ Maintenance (الميدترم)') }),
+          <${Hand}>${t('Maintenance takes 67% of the life-cycle cost (Lecture 9).', 'الـ maintenance بتاخد 67% من تكلفة الـ life cycle (محاضرة 9).')}</${Hand}>
+        `, { sec: t('Maintenance: a preview', 'الـ Maintenance: نظرة سريعة') }),
 
         // 42 · match maintenance
         page(html`
@@ -829,8 +832,8 @@
           <${Talk} who="lens" flip=${true}>${t('Perfective improves software that already works. Nothing is broken.', 'الـ perfective بيحسّن software شغال أصلًا. مفيش حاجة بايظة.')}</${Talk}>
         `),
         page(html`
-          <${Box} kind="watch" title=${t('Watch it: two answers ‡', 'خلّي بالك: إجابتين ‡')}><p className="hf-p small">${X("The options below are maintenance types. ‡ The midterm's key says <b>Preventive</b>; the standard sources (Lientz and Swanson) and this site say <b>Perfective</b>, about 50–60% of maintenance effort (preventive is about 4%).",
-            'الاختيارات تحت دي أنواع maintenance. ‡ الـ key بتاع الميدترم بيقول <b>Preventive</b>، بس المصادر المعروفة (Lientz وSwanson) والموقع بيقولوا <b>Perfective</b>، حوالي <bdi dir="ltr">50–60%</bdi> من مجهود الـ maintenance (والـ preventive حوالي <bdi dir="ltr">4%</bdi>).')}</p></${Box}>
+          <${Box} kind="watch" title=${t('Watch it: check the key ‡', 'خلّي بالك من الـ key ‡')}><p className="hf-p small">${X("The options are maintenance types. Lecture 9's figure gives their shares of the effort: <b>perfective 50%</b>, adaptive 25%, corrective 21%, preventive 4%. So the answer is <b>Perfective</b>. ‡ The online quiz's key said Preventive, the smallest share.",
+            'الاختيارات أنواع maintenance. ورسمة محاضرة 9 بتدّي نصيب كل نوع من المجهود: الـ <b>perfective 50%</b>، والـ adaptive 25%، والـ corrective 21%، والـ preventive 4%. يبقى الإجابة <b>Perfective</b>. ‡ الـ key بتاع الكويز قال Preventive، ودي أصغر نسبة.')}</p></${Box}>
           ${mq('m-cost', /maximum cost and effort/i)}
         `),
 
