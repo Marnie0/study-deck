@@ -466,7 +466,75 @@ function start() {
     </header>`;
   }
 
-  /* ════════════ HOME: bento tiles ════════════ */
+  /* ════════════ HOME: video spotlight, a past-paper question, bento tiles ════════════ */
+  /* the home's video spotlight: the course whose videos went up last (videos.json "added"), its next unwatched video, then the others */
+  function Spotlight({ vids, go, openCourse }) {
+    const newest = k => vids.reduce((a, v) => v.k === k && (v.added || '') > a ? v.added : a, '');
+    const k = [...new Set(vids.map(v => v.k))].sort((a, b) => newest(b) < newest(a) ? -1 : newest(b) > newest(a) ? 1 : 0)[0];
+    const seen = v => !!store.get(vidKey(v), false), by = (a, b) => vidRank(b) && vidRank(a) ? vidRank(a) - vidRank(b) : vidRank(b) - vidRank(a) || a.lecs[0] - b.lecs[0];
+    const mine = vids.filter(v => v.k === k).sort(by), rest = vids.filter(v => v.k !== k).sort(by);
+    const v = mine.find(x => !seen(x)) || mine[0], fresh = Date.now() - new Date(newest(k)) < 30 * 86400000;
+    const more = mine.filter(x => x !== v).concat(rest).slice(0, 3);
+    const name = x => x.title.replace(/^Lecture \d+ · /, ''), lec = x => x.kind ? 'Final exam' : (x.lecs.length > 1 ? 'Lectures ' : 'Lecture ') + x.lecs.join(' & ');
+    const play = (x, t) => { wantVid = { file: x.file, t: t || 0 }; openCourse(x.k, { mode: 'videos' }); };
+    // a few parts spread over the video, without its opening and summary
+    const ch = (v.chapters || []).slice(1, -1), step = Math.max(1, ch.length / 4), parts = ch.length > 4 ? [0, 1, 2, 3].map(i => ch[Math.floor(i * step + step / 2)]) : ch;
+    const thumb = (x, eager) => html`<span className="vt-img">${x.poster ? html`<img src=${x.poster} alt="" width="880" height="440" loading=${eager ? 'eager' : 'lazy'} decoding="async" />` : html`<b>${name(x)}</b>`}</span>`;
+    useEffect(() => { arFont(); }, []);
+    return html`<section className=${'spot sp-' + k} aria-label="Lecture videos">
+      <div className="spot-main">
+        <button className="spot-poster" onClick=${() => play(v)} aria-label=${'Play: ' + v.title}>${thumb(v, true)}<span className="vt-big" aria-hidden="true">▶</span><span className="vt-min">${v.min} min</span></button>
+        <div className="spot-info">
+          <p className="spot-tag">${fresh ? html`<b>New</b>` : null}<span>${M[k].short} videos · ${mine.filter(seen).length}/${mine.length} watched</span></p>
+          <h2>${name(v)}</h2>
+          <p className="vt-ar" dir="rtl" lang="ar">شرح ${v.kind ? 'أسئلة الفاينال' : 'المحاضرة ' + v.lecs.join(' و ')} بالعربي، وحل أسئلة الامتحانات</p>
+          <div className="spot-go"><button className="vt-btn main" onClick=${() => play(v)}>▶ Watch ${lec(v).toLowerCase()}</button>
+            ${!v.kind && html`<button className="vt-btn" onClick=${() => openCourse(k, { mode: 'read', lec: v.lecs[0] })}>Read the notes</button>`}</div>
+        </div>
+      </div>
+      ${parts.length > 0 && html`<div className="spot-parts"><span>Jump to</span>${parts.map(c => html`<button key=${c[0]} onClick=${() => play(v, c[0])}><i>${mmss(c[0])}</i>${c[1].split(/[,:] /)[0]}</button>`)}</div>`}
+      <div className="spot-more">
+        ${more.map(x => html`<button key=${x.file} className=${'sp-' + x.k} onClick=${() => play(x)}><span className="spot-th">${thumb(x)}<span className="vt-min">${x.min} min</span></span><small>${M[x.k].short} · ${lec(x)}</small><b>${name(x)}</b></button>`)}
+        <button className="spot-all" onClick=${() => { go({ view: 'videos' }); window.scrollTo(0, 0); }}><b>${vids.length}</b><span>All videos →</span></button>
+      </div>
+    </section>`;
+  }
+  /* one question from the past papers, answered right on the home page; it counts in the course's own progress like any quiz answer */
+  function HomeQuestion({ level, lang, openCourse }) {
+    const [deck, setDeck] = useState(() => (window.ASK && window.ASK[level]) || null), [failed, setFailed] = useState(false);
+    const [n, setN] = useState(0), [pick, setPick] = useState(null), [score, setScore] = useState([0, 0]);
+    useEffect(() => { if (!deck) loadScript(dataUrl('ask-' + level)).then(() => setDeck(window.ASK[level]), () => setFailed(true)); }, []);
+    // a different order every day, one course after the other, without the questions already answered right
+    const list = useMemo(() => {
+      if (!deck) return [];
+      const ks = ORDER.map(o => o[0]).filter(k => deck[k] && deck[k].length), d = today(), out = [];
+      for (let r = 0; r < 16; r++) ks.forEach((_, i) => { const k = ks[(i + d) % ks.length], qs = deck[k]; if (r < qs.length) out.push(Object.assign({ k }, qs[(d + r) % qs.length])); });
+      const todo = out.filter(q => !(store.get('stats:' + q.k, {})[q.id] || [0])[0]);
+      return todo.length ? todo : out;
+    }, [deck]);
+    if (failed) return null;
+    const q = list.length ? list[n % list.length] : null, done = pick != null;
+    const choose = j => {
+      if (done) return;
+      const ok = j === q.a; setPick(j); setScore(s => [s[0] + (ok ? 1 : 0), s[1] + 1]);
+      recordAnswers(q.k, [[q.id, ok]]);
+      const miss = store.get('miss:' + q.k, []), fixed = store.get('fixed:' + q.k, []);
+      if (ok && miss.includes(q.id)) { store.set('miss:' + q.k, miss.filter(x => x !== q.id)); if (!fixed.includes(q.id)) store.set('fixed:' + q.k, fixed.concat(q.id)); }
+      if (!ok) { if (!miss.includes(q.id)) store.set('miss:' + q.k, miss.concat(q.id)); if (fixed.includes(q.id)) store.set('fixed:' + q.k, fixed.filter(x => x !== q.id)); }
+      window.dispatchEvent(new Event('sd-store'));   // the accuracy and weak-spots tiles redraw at once
+    };
+    const why = j => html`<p className=${j === q.a ? 'ok' : 'no'}><${H} h=${q.o[j][1]} />${lang === 'ar' && q.ar && html`<${Ar} t=${q.ar[j]} />`}</p>`;
+    return html`<section className=${'ask' + (q ? ' sp-' + q.k : '')} aria-label="A question from the past papers" aria-busy=${String(!q)}>
+      <header><h2>Can you answer this one?</h2>${score[1] > 0 && html`<span className="ask-score">${score[0]}/${score[1]}</span>`}</header>
+      ${q && html`
+        <p className="ask-src"><i>${M[q.k].short}</i>${q.src}</p>
+        <div className="ask-q"><${H} h=${q.q} /></div>
+        <ol>${q.o.map((o, j) => html`<li key=${q.id + j}><button className=${done ? (j === q.a ? 'ok' : j === pick ? 'no' : 'off') : ''} aria-disabled=${String(done)} onClick=${() => choose(j)}><i>${done && j === q.a ? '✓' : done && j === pick ? '✕' : LET[j]}</i><${H} h=${o[0]} /></button></li>`)}</ol>
+        <div className="ask-why" role="status">${done && html`${pick !== q.a && html`<b>Not quite</b>${why(pick)}`}${why(q.a)}`}</div>
+        <footer><button className="ask-next" onClick=${() => { setPick(null); setN(x => x + 1); }}>${done ? 'Next question →' : 'Skip →'}</button>
+          ${done && html`<button className="linkbtn" onClick=${() => openCourse(q.k, { mode: 'read', lec: q.n })}>Read Lecture ${q.n}</button>`}</footer>`}
+    </section>`;
+  }
   const lecOfId = id => { const m = /^x?(\d+)-/.exec(id); return m ? +m[1] : null; };
   function Home({ bar }) {
     const { go, openSearch, lang, setLang, setLevel } = bar;
@@ -501,43 +569,8 @@ function start() {
     const openCourse = (k, extra) => { go(Object.assign({ view: 'course', course: k, mode: 'path', lec: lastLec(k), anchor: null, quizPreset: null, cardFocus: null, cardLec: null }, extra || {})); window.scrollTo(0, 0); };
     const dayLetter = d => 'SMTWTFS'[new Date(d * 86400000).getUTCDay()];
     const vids = levelVideos();
-    return html`<div className="page home-page">
-      <${Topbar} bar=${bar} cur=${null} />
-      <main className="content home">
-        <div className="hello">
-          <div className="hello-l">
-            <p className="hello-k">${LEVEL.name} · ${LEVEL.sem}</p>
-            <h1>${greet}</h1>
-            <p>${ORDER.length} courses · ${sum.lec} lectures · ${papers} solved past papers</p>
-            ${LEVELS.length > 1 && html`<div className="lvls" role="group" aria-label="Level and semester">${LEVELS.map(v => html`<button key=${v.id} aria-pressed=${String(v.id === LEVEL.id)} onClick=${() => setLevel(v.id)}>
-              <b>${v.name}</b><span>${v.sem} · ${v.order.length} courses</span></button>`)}</div>`}
-          </div>
-          <button className="hsearch" onClick=${openSearch}>${Icon.search}<span>Search notes, cards, past papers…</span><kbd>/</kbd></button>
-        </div>
-        ${vids.length > 0 && html`<button className="vid-ann" onClick=${() => { go({ view: 'videos' }); window.scrollTo(0, 0); }}>
-          <span className="va-badge" aria-hidden="true">▶</span>
-          <span className="va-text"><span className="va-k">Videos</span>
-            <b>The final exam's essay answers (المقالي), its calculation problems (المسائل) solved step by step, and the lectures explained</b>
-            <span className="ar" dir="rtl" lang="ar">فيديوهات بالعربي: إجابات أسئلة المقالي، وحل مسائل الفاينال خطوة بخطوة، وشرح المحاضرات.</span>
-            <span className="va-sub">${vids.length} video${vids.length === 1 ? '' : 's'} · ${[...new Set(vids.map(v => M[v.k].short))].join(', ')}${vids.some(v => v.kind) ? ' · final exam + lectures' : ''}</span></span>
-          <span className="tgo">Watch →</span>
-        </button>`}
-        <div className="bento">
-          ${ORDER.some(([k]) => M[k].fin) && html`<button className="tile t-mid t-fin" onClick=${() => { go({ view: 'final' }); window.scrollTo(0, 0); }}>
-            <span className="tm-badge" aria-hidden="true">★</span>
-            <span className="tm-text"><span className="tl">For the final exam</span><b className="tc-title">Final revision</b>
-              <span className="tm-sub">${ORDER.filter(([k]) => M[k].fin).length} course${ORDER.filter(([k]) => M[k].fin).length === 1 ? '' : 's'} · every lecture · summaries, animations and ${ORDER.reduce((a, [k]) => a + (M[k].fin ? M[k].fin.prof + M[k].fin.mine : 0), 0)} questions, the doctors’ first</span></span>
-            <span className="tm-chips" aria-hidden="true">${ORDER.filter(([k]) => M[k].fin).map(([k]) => html`<i key=${k} className=${'sp-' + k}>${M[k].short}</i>`)}</span>
-            <span className="tgo">Open →</span>
-          </button>`}
-          ${!ORDER.some(([k]) => M[k].fin) && ORDER.some(([k]) => M[k].mid) && html`<button className="tile t-mid" onClick=${() => { go({ view: 'midterm' }); window.scrollTo(0, 0); }}>
-            <span className="tm-badge" aria-hidden="true">✎</span>
-            <span className="tm-text"><span className="tl">For the midterm</span><b className="tc-title">Midterm revision</b>
-              <span className="tm-sub">${ORDER.filter(([k]) => M[k].mid).length} course${ORDER.filter(([k]) => M[k].mid).length === 1 ? '' : 's'} · only the midterm lectures · summaries, animations and ${ORDER.reduce((a, [k]) => a + (M[k].mid ? M[k].mid.prof + M[k].mid.mine : 0), 0)} questions, the doctor’s first</span></span>
-            <span className="tm-chips" aria-hidden="true">${ORDER.filter(([k]) => M[k].mid).map(([k]) => html`<i key=${k} className=${'sp-' + k}>${M[k].short}</i>`)}</span>
-            <span className="tgo">Open →</span>
-          </button>`}
-          ${cont ? html`<button className=${'tile t-cont sp-' + cont.course} onMouseEnter=${() => prefetch(cont.course)} onPointerDown=${() => prefetch(cont.course)} onClick=${() => go(Object.assign({}, cont, { view: 'course' }))}>
+    // tiles that sit in different places with and without videos on the level
+    const contTile = cont ? html`<button className=${'tile t-cont sp-' + cont.course} onMouseEnter=${() => prefetch(cont.course)} onPointerDown=${() => prefetch(cont.course)} onClick=${() => go(Object.assign({}, cont, { view: 'course' }))}>
               <span className="ring" style=${{ '--p': contPct }} aria-hidden="true"><i>${contPct}%</i></span>
               <span className="tc-text"><span className="tl">Continue · ${modeName[cont.mode] || 'Notes'}</span>
                 <b className="tc-title">${typeof cont.lec === 'number' ? lecTitle(cont.course, cont.lec) : cont.lec === 'rev' ? 'Revision sheet' : cont.lec === 'mid' ? 'Midterm summary' : cont.lec === 'midviz' ? 'Midterm animations' : cont.lec === 'fin' ? 'Final summary' : cont.lec === 'finviz' ? 'Final animations' : M[cont.course].name}</b>
@@ -548,23 +581,53 @@ function start() {
               <span className="ring" style=${{ '--p': 0 }} aria-hidden="true"><i>0%</i></span>
               <span className="tc-text"><span className="tl">Start here</span><b className="tc-title">Pick a course and follow its path</b>
                 <span className="tc-sub">Each lecture is a stop: read the notes, flip the cards, pass the quiz.</span><span className="tgo">Open ${M[ORDER[0][0]].name} →</span></span>
-            </button>`}
-          <button className="tile t-due" disabled=${!dueTop} onClick=${() => dueTop && openCourse(dueTop.k, { mode: 'cards', cardsAuto: Date.now() })}>
+            </button>`;
+    const dueTile = html`<button className="tile t-due" disabled=${!dueTop} onClick=${() => dueTop && openCourse(dueTop.k, { mode: 'cards', cardsAuto: Date.now() })}>
             <span className="tl">Cards due today</span><b className="big">${sum.due}</b>
             <span className="tsub">${dueTop ? 'Start with ' + M[dueTop.k].short + ' →' : 'All caught up'}</span>
             <span className="stk" aria-hidden="true"><i></i><i></i><i></i></span>
-          </button>
-          <div className="tile t-acc">
+          </button>`;
+    const accTile = html`<div className="tile t-acc">
             <span className="tl">${wk.n ? 'Quiz accuracy · last 7 days' : 'Quiz accuracy'}</span>
             <b className="big">${acc.n ? Math.round(acc.r / acc.n * 100) + '%' : '–'}</b>
-            <span className="tsub">${wk.n ? wk.n + ' answers this week' : ever.n ? ever.n + ' answers so far' : 'No answers yet'}</span>
+            <span className="tsub">${wk.n ? wk.n + (wk.n === 1 ? ' answer' : ' answers') + ' this week' : ever.n ? ever.n + (ever.n === 1 ? ' answer' : ' answers') + ' so far' : 'No answers yet'}</span>
             <span className="bars" aria-label="Answers per day, last 7 days">${week.map(x => html`<span key=${x.d} title=${x.n + ' answers, ' + x.r + ' right'}><b><i style=${{ height: (x.n ? Math.max(12, x.n / maxN * 100) : 5) + '%', opacity: x.n ? 1 : .35 }}></i></b><em>${dayLetter(x.d)}</em></span>`)}</span>
+          </div>`;
+    const revOf = (kd, view, badge, label, title, what) => {
+      const ks = ORDER.map(o => o[0]).filter(k => M[k][kd]), n = ks.reduce((a, k) => a + M[k][kd].prof + M[k][kd].mine, 0);
+      return html`<button className=${'tile t-rev ' + kd} onClick=${() => { go({ view }); window.scrollTo(0, 0); }}>
+        <span className="tl">${badge} ${label}</span><b className="tc-title">${title}</b>
+        <span className="tsub">${ks.length} course${ks.length === 1 ? '' : 's'} · ${what} · ${n.toLocaleString('en')} questions →</span></button>`;
+    };
+    const revTile = ORDER.some(([k]) => M[k].fin) ? revOf('fin', 'final', '★', 'For the final exam', 'Final revision', 'every lecture')
+      : ORDER.some(([k]) => M[k].mid) ? revOf('mid', 'midterm', '✎', 'For the midterm', 'Midterm revision', 'only its lectures') : null;
+    return html`<div className="page home-page">
+      <${Topbar} bar=${bar} cur=${null} />
+      <main className="content home">
+        <div className="hello">
+          <div className="hello-l">
+            <p className="hello-k">${LEVEL.name} · ${LEVEL.sem}</p>
+            <h1>${greet}</h1>
+            <p>${ORDER.length} courses · ${sum.lec} lectures · ${papers} solved past papers</p>
           </div>
-          <div className="t-courses">
+          <div className="hello-r">
+            ${LEVELS.length > 1 && html`<div className="lvls" role="group" aria-label="Level and semester">${LEVELS.map(v => html`<button key=${v.id} aria-pressed=${String(v.id === LEVEL.id)} onClick=${() => setLevel(v.id)}>
+              <b>${v.name}</b><span>${v.sem} · ${v.order.length} courses</span></button>`)}</div>`}
+            <button className="hsearch" onClick=${openSearch}>${Icon.search}<span>Search notes and papers…</span><kbd>/</kbd></button>
+          </div>
+        </div>
+        <div className="htop">
+          ${vids.length > 0 ? html`<${Spotlight} vids=${vids} go=${go} openCourse=${openCourse} />` : html`<div className="hstack">${contTile}<div>${dueTile}${accTile}</div></div>`}
+          <${HomeQuestion} key=${LEVEL.id} level=${LEVEL.id} lang=${lang} openCourse=${openCourse} />
+        </div>
+        <div className="bento">
+          ${vids.length > 0 && html`${contTile}${revTile}${dueTile}`}
+          <div className="t-courses" style=${{ '--n': rows.length }}>
             <div className="t-head"><h2>${LEVEL.name}, ${LEVEL.sem} courses</h2><span>${sum.read} of ${sum.lec} lectures read</span></div>
             ${rows.map(r => html`<button key=${r.k} className=${'tile t-course sp-' + r.k} title=${M[r.k].name} onMouseEnter=${() => prefetch(r.k)} onPointerDown=${() => prefetch(r.k)} onClick=${() => openCourse(r.k)}>
-            <span className="tcs">${M[r.k].code}${r.el ? ' · Elective' : ''}</span>
+            <span className="tcs">${M[r.k].code.split(' / ')[0]}${r.el ? ' · Elective' : ''}</span>
             <b className="tcn">${M[r.k].name}</b>
+            ${(M[r.k].videos || []).length > 0 && html`<span className="tcv">▶ ${M[r.k].videos.length} videos</span>`}
             <span className="dots" aria-hidden="true">${M[r.k].lectures.map(l => html`<i key=${l.n} className=${r.readList.includes(l.n) ? 'f' : ''}></i>`)}</span>
             <span className="tcf"><span>${r.read}/${r.lectures} read</span>${r.due ? html`<em>${r.due} due</em>` : null}</span>
           </button>`)}</div>
@@ -574,12 +637,9 @@ function start() {
                 <i aria-hidden="true"></i><span>${M[w.k].short} · L${w.n} ${shortTitle(lecTitle(w.k, w.n), 40)}</span><em>${w.ids.length} to fix</em></button></li>`)}</ul>`
               : html`<p className="tempty">Questions you get wrong collect here, grouped by lecture, so you know what to fix before the exam.</p>`}
           </div>
-          <button className="tile t-papers" onClick=${() => openCourse(paperCourse, { mode: 'papers' })}>
+          ${vids.length > 0 ? accTile : revTile}
+          <button className=${'tile t-papers' + (vids.length || revTile ? '' : ' wide')} onClick=${() => openCourse(paperCourse, { mode: 'papers' })}>
             <span className="tl">Solved past papers</span><b className="big">${papers}</b><span className="tsub">Every answer explained · open ${M[paperCourse].short} →</span>
-          </button>
-          <button className=${'tile t-ar' + (lang === 'ar' ? ' on' : '')} aria-pressed=${String(lang === 'ar')} onClick=${() => setLang(lang === 'ar' ? 'en' : 'ar')}>
-            <span className="tl">Explanations</span><b className="big" lang="ar">بالعربي</b>
-            <span className="tsub">${lang === 'ar' ? 'On: Egyptian Arabic under each answer' : 'Off: tap to show Egyptian Arabic'}</span>
           </button>
         </div>
         <p className="foot">Built from the course slides, revision sheets and past papers on the MA Platform. Where an official answer key disagrees with the lectures, both are shown. Progress is saved in this browser only.</p>
@@ -1102,14 +1162,16 @@ function start() {
   }
 
   /* ════════════ VIDEOS of a course: a stage (featured video, or the player with its parts), then the thumbnails ════════════ */
+  let wantVid = null;   // { file, t }: set by the home page just before it opens a course's Videos tab, taken once by CourseVideos
   function CourseVideos({ k, go }) {
     const all = M[k].videos || [];
     const ex = all.filter(v => v.kind).sort((a, b) => vidRank(a) - vidRank(b)), lv = all.filter(v => !v.kind).sort((a, b) => a.lecs[0] - b.lecs[0]), order = ex.concat(lv);
-    const [cur, setCur] = useState(null);      // the file being played
+    const [want] = useState(() => wantVid && all.some(v => v.file === wantVid.file) ? wantVid : null);
+    const [cur, setCur] = useState(want ? want.file : null);      // the file being played
     const [act, setAct] = useState(0);         // the part playing now
     const [, setTick] = useState(0);
-    const vref = useRef(null), stage = useRef(null), list = useRef(null), pending = useRef(0);
-    useEffect(() => { arFont(); }, [k]);
+    const vref = useRef(null), stage = useRef(null), list = useRef(null), pending = useRef(want ? want.t : 0);
+    useEffect(() => { arFont(); wantVid = null; }, [k]);
     const seen = v => !!store.get(vidKey(v), false);
     const mark = (v, on) => { if (seen(v) !== on) { store.set(vidKey(v), on); setTick(t => t + 1); } };
     const partAt = (v, t) => { let i = 0; (v.chapters || []).forEach((c, j) => { if (c[0] <= t + 0.3) i = j; }); return i; };

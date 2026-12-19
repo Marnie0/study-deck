@@ -3,7 +3,7 @@
   "courses": {
     "os": [
       {
-        "file": "OS-Essay-final.mp4",
+        "file": "OS-Essay-final.mp4", "added": "2026-12-18",
         "kind": "essay",
         "title": "Final exam essay questions, with the answers to write",
         "ar": "إجابات أسئلة المقالي في الفاينال",
@@ -659,7 +659,7 @@
       }
     ],
     "qa": [
-      { "file": "QA-L1-final.mp4", "title": "Lecture 1 · Introduction to Software Testing", "ar": "المحاضرة 1 · Introduction to Software Testing", "lecs": [1], "hf": [1], "min": 16,
+      { "file": "QA-L1-final.mp4", "added": "2026-12-19", "title": "Lecture 1 · Introduction to Software Testing", "ar": "المحاضرة 1 · Introduction to Software Testing", "lecs": [1], "hf": [1], "min": 16,
         "chapters": [
           [0, "Software testing: what this lecture is about", "مقدمة المحاضرة"],
           [27.8, "What testing is, and its six objectives", "يعني إيه testing · الـ 6 objectives"],
@@ -679,7 +679,7 @@
           [869.4, "The book's ten essay questions", "أسئلة المقالي في الكتاب"],
           [906.4, "Summary in numbers", "الخلاصة بالأرقام"]
         ] },
-      { "file": "QA-L2-final.mp4", "title": "Lecture 2 · Black Box Testing", "ar": "المحاضرة 2 · Black Box Testing", "lecs": [2], "hf": [2], "min": 17,
+      { "file": "QA-L2-final.mp4", "added": "2026-12-19", "title": "Lecture 2 · Black Box Testing", "ar": "المحاضرة 2 · Black Box Testing", "lecs": [2], "hf": [2], "min": 17,
         "chapters": [
           [0, "Black box testing: what this lecture is about", "مقدمة المحاضرة"],
           [25.9, "Verification vs validation, QA vs QC", "Verification / Validation · QA / QC"],

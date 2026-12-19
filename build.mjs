@@ -103,6 +103,19 @@ for (const [id, c] of Object.entries(COURSES)) {
   }
   console.log(`data/${id}.js`.padEnd(20), (json.length / 1024).toFixed(0).padStart(5), 'KB');
 }
+// the home page's exam question: up to 16 past-paper questions per course, spread over its lectures, one small file per level
+const L2 = ['dm', 'or', 'ds', 'web', 'micro', 'sa'], ASK = { l2: {}, l3: {} };
+const LEANS = /\b(above|below|following (code|figure|table|program|diagram)|previous question|shown|given (figure|table|diagram))\b/i;
+function askPick(id, ar) {
+  const seen = new Set(), all = COURSES[id].lectures.flatMap(l => l.quiz.map((q, i) => ({ id: l.n + '-' + i, n: l.n, q: q.q, o: q.o, a: q.a, src: q.src, ar: ar && ar.lectures[l.n] && ar.lectures[l.n].quiz && ar.lectures[l.n].quiz[i] })))
+    .filter(q => {
+      const text = q.q + q.o.map(o => o[0]).join(''), key = q.q.replace(/<[^>]+>|\W/g, '').toLowerCase();
+      if (!/^(exam|midterm)\b/i.test(q.src || '') || /<(pre|table|img|svg)/.test(text) || LEANS.test(q.q) || text.length > 300 || q.o.some(o => !o[1] || o[0].length > 90) || seen.has(key)) return false;
+      seen.add(key); return true;
+    });
+  const n = Math.min(16, all.length);
+  return Array.from({ length: n }, (_, i) => all[Math.floor(i * all.length / n)]);
+}
 for (const id of Object.keys(COURSES)) {
   const f = `ar/${id}.js`;
   if (!existsSync(f)) continue;
@@ -112,11 +125,13 @@ for (const id of Object.keys(COURSES)) {
   if (M) actx.window.AR[id].midterm = M.sections.map(s => ({ h: s.ar_h, pts: s.pts.map(p => p[1]) }));
   const F = FINAL[id];
   if (F) actx.window.AR[id].final = F.sections.map(s => ({ h: s.ar_h, pts: s.pts.map(p => p[1]) }));
+  ASK[L2.includes(id) ? 'l2' : 'l3'][id] = askPick(id, actx.window.AR[id]);
   const json = JSON.stringify(actx.window.AR[id]);
   writeFileSync(`data/ar-${id}.js`, `(window.AR=window.AR||{})[${JSON.stringify(id)}]=JSON.parse(${JSON.stringify(json)});\n`);
   manifest[id].ar = true;
   console.log(`data/ar-${id}.js`.padEnd(20), (json.length / 1024).toFixed(0).padStart(5), 'KB');
 }
+for (const [lv, qs] of Object.entries(ASK)) { const json = JSON.stringify(qs); writeFileSync(`data/ask-${lv}.js`, `(window.ASK=window.ASK||{}).${lv}=JSON.parse(${JSON.stringify(json)});\n`); console.log(`data/ask-${lv}.js`.padEnd(20), (json.length / 1024).toFixed(0).padStart(5), 'KB'); }
 // the diagram engine is served from data/ so it gets the same content-hash URL and year-long caching as the course files
 for (const f of ['figs-qa.js', 'figs-mm.js', 'figs-os.js', 'figs-cc.js', 'figs-fp.js', 'figs-hc.js', 'figs-ms.js', 'figs-dm.js', 'figs-or.js', 'figs-ds.js', 'figs-wb.js', 'figs-mp.js', 'figs-sa.js']) if (existsSync(f)) { writeFileSync('data/' + f, readFileSync(f)); console.log(('data/' + f).padEnd(20), (readFileSync(f).length / 1024).toFixed(0).padStart(5), 'KB'); }
 if (existsSync('figs.js')) { writeFileSync('data/figs.js', readFileSync('figs.js')); console.log('data/figs.js'.padEnd(20), (readFileSync('figs.js').length / 1024).toFixed(0).padStart(5), 'KB'); }
@@ -144,6 +159,7 @@ for (const id of Object.keys(COURSES)) {
 }
 // lecture videos (hosted on Cloudflare R2, not in the repo): videos.json lists them per course; each gets its full URL here
 // { file, title, ar, lecs: [lecture numbers], min, hf?: [chapter, firstPage, lastPage] or [chapter] for the whole chapter, or a list of those,
+//   added?: 'YYYY-MM-DD' (the home page features the course with the newest date, so give it to every new video),
 //   kind?: 'essay' or 'exam' (final exam essays / problems, listed first, essays on top), chapters?: [[startSeconds, en, ar, lecture?]] }
 // its thumbnail is public/vid/<file name>.webp (2:1, a frame of the video's title card); without one the page shows the title
 const posterOf = f => { const p = 'vid/' + f.replace(/\.mp4$/, '.webp'); return existsSync('public/' + p) ? { poster: p + '?v=' + createHash('sha256').update(readFileSync('public/' + p)).digest('hex').slice(0, 8) } : null; };
