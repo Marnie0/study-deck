@@ -5172,7 +5172,7 @@ COURSES.os = {
       "I/O is a major factor in system performance: it demands the CPU to execute device-driver code, causes <b>context switches due to interrupts</b>, and causes <b>data copying</b>.",
       "<b>Performance overheads of servicing an interrupt</b>: when an interrupt occurs, the currently executing process is interrupted and its <b>state is stored in its PCB</b>; the interrupt service routine is then run to deal with the interrupt; on completion, the <b>state of the process is restored</b> and it resumes. So the overheads include the cost of <b>saving and restoring process state</b> (plus executing the ISR and the context switches involved).",
       "<b>How to improve performance</b>: reduce the number of context switches; reduce data copying; reduce interrupts by using large transfers, smart controllers and polling; use DMA; use smarter hardware devices; balance CPU, memory, bus and I/O performance for the highest throughput.",
-      "<b>The doctors' review questions for this chapter</b> (slide 18): (1) advantages of <b>DMA</b>; (2) <b>draw</b> the interrupt-driven I/O cycle; (3) the <b>six steps</b> of a DMA transfer; (4) the <b>overheads of servicing an interrupt</b>; (5) how to <b>improve performance</b>. DMA has come in four finals: six steps in 2023/24 and 2025/26, advantages in 2021/22 and 2024/25; interrupt overheads in 2022/23."
+      "<b>The doctors' review questions for this chapter</b> (slide 18): (1) advantages of <b>DMA</b>; (2) <b>draw</b> the interrupt-driven I/O cycle; (3) the <b>six steps</b> of a DMA transfer; (4) the <b>overheads of servicing an interrupt</b>; (5) how to <b>improve performance</b>. DMA has come in four finals: six steps in 2023/24 and 2025/26, advantages in 2021/22 and 2024/25; interrupt overheads in 2022/23; improving performance in 2026/27."
      ],
      "fig": [
       "os-io-isr-cost"
@@ -5490,6 +5490,374 @@ COURSES.os = {
   }
  ],
  "exams": [
+  {
+   "title": "Final Exam 2026/2027",
+   "meta": "First term · 2 hours · 60 marks · Code CS331 · Dr Ahmed Ibrahim, Dr Lamiaa Hassaan",
+   "note": "No official answer key; everything is solved from the lectures, and the few answers that come from the textbook say so. The problems reuse earlier papers: the process table is from 2024/25 with a new quantum, the reference string is from 2023/24, and the banker table is from 2025/26 with one more instance of each resource, which changes its answer from unsafe to safe. Typos are kept as printed (\"directory invoking\").",
+   "sections": [
+    {
+     "title": "First Question · Answer four only",
+     "marks": "16 marks · 4 each",
+     "items": [
+      {
+       "type": "written",
+       "q": "a. What are the operating system goals?",
+       "ans": "1. <b>Execute user programs</b> and make solving user problems easier.<br>2. Make the computer system <b>convenient</b> to use.<br>3. Use the computer hardware in an <b>efficient</b> manner.",
+       "why": "Topic 1, slide 3. Three points, one line each. The 2023/24 final asked the same question."
+      },
+      {
+       "type": "written",
+       "q": "b. Draw and describe the process states.",
+       "ans": "<pre>        admitted            interrupt            exit\n  new ─────────► ready ◄──────────── running ─────────► terminated\n                   ▲   ───────────────►  │\n                   │   scheduler dispatch│\n   I/O or event    │                     │ I/O or event wait\n   completion      └────── waiting ◄─────┘</pre><b>new</b>: the process is being created. <b>ready</b>: waiting to be assigned to a processor. <b>running</b>: instructions are being executed. <b>waiting</b>: waiting for some event (I/O completion, signal). <b>terminated</b>: finished execution.",
+       "why": "Topic 2. Draw the diagram with every arrow named, then define the 5 states. Also in the 2024/25 and 2021/22 finals. After I/O a process goes back to <b>ready</b>, never straight to running."
+      },
+      {
+       "type": "written",
+       "q": "c. Differentiate between preemptive and non-preemptive scheduling.",
+       "ans": "<table><tr><th></th><th>Non-preemptive</th><th>Preemptive</th></tr><tr><td>When it decides</td><td>Only when a process goes running → waiting, or terminates (cases 1 and 4)</td><td>Also when a process goes running → ready or waiting → ready (cases 2 and 3)</td></tr><tr><td>The CPU</td><td>The process keeps it until it releases it</td><td>Can be taken away from the running process</td></tr><tr><td>Examples</td><td>FCFS, SJF, non-preemptive priority</td><td>RR, SRTF, preemptive priority</td></tr><tr><td>Problem</td><td>A long process makes the short ones wait (convoy effect)</td><td>Can cause race conditions on shared data</td></tr></table>",
+       "why": "Topic 3, slides 3–5. \"Differentiate\" means a table. The four scheduling decisions are what earns the marks. Also in the 2022/23 final."
+      },
+      {
+       "type": "written",
+       "q": "d. What are the necessary conditions for deadlock?",
+       "ans": "Deadlock can arise if four conditions hold <b>simultaneously</b>:<br>1. <b>Mutual exclusion</b>: only one process at a time can use a resource.<br>2. <b>Hold and wait</b>: a process holding at least one resource is waiting to acquire additional resources held by other processes.<br>3. <b>No preemption</b>: a resource can be released only voluntarily by the process holding it, after it has completed its task.<br>4. <b>Circular wait</b>: a set {P0, …, Pn} of waiting processes exists where P0 waits for P1, P1 for P2, …, Pn−1 for Pn and Pn for P0.",
+       "why": "Topic 6, slide 3. Write \"simultaneously\": all four must hold together. Also in the 2024/25, 2022/23 and 2021/22 finals."
+      },
+      {
+       "type": "written",
+       "q": "e. State the advantages and disadvantages of the allocation methods (contiguous allocation, linked allocation).",
+       "ans": "<table><tr><th></th><th>Contiguous allocation</th><th>Linked allocation</th></tr><tr><td>Idea</td><td>Each file occupies a set of contiguous blocks; the directory keeps start + length</td><td>Each file is a linked list of blocks scattered on the disk; each block points to the next</td></tr><tr><td>Advantages</td><td>• Best performance in most cases<br>• Simple: only the start block and the length are needed</td><td>• No external fragmentation, so no compaction<br>• The file size need not be known in advance<br>• Any free block can be used</td></tr><tr><td>Disadvantages</td><td>• External fragmentation<br>• Must find space for the file and know its size<br>• Needs compaction, off-line (downtime) or on-line</td><td>• Reliability: a lost or damaged pointer loses the rest of the file<br>• Slow: locating a block can take many I/Os and disk seeks (sequential access only)<br>• Space is used for the pointers</td></tr></table>",
+       "why": "Topic 7, allocation methods. File allocation has come in every final since 2021/22. Only these two methods are asked here, so do not spend time on indexed allocation."
+      },
+      {
+       "type": "written",
+       "q": "f. State how to improve the performance when using I/O systems.",
+       "ans": "I/O is a major factor in system performance: it demands the CPU to execute device-driver and kernel I/O code, causes <b>context switches due to interrupts</b>, and causes <b>data copying</b>. To improve performance:<br>• <b>Reduce the number of context switches</b><br>• <b>Reduce data copying</b><br>• <b>Reduce interrupts</b> by using large transfers, smart controllers, polling<br>• <b>Use DMA</b><br>• <b>Use smarter hardware devices</b><br>• <b>Balance CPU, memory, bus and I/O performance</b> for the highest throughput",
+       "why": "Topic 8, slide 17 (review question 5 of the chapter). Six bullets: reduce three things, use two, balance one."
+      }
+     ]
+    },
+    {
+     "title": "Second Question · Problems",
+     "marks": "24 marks · 8 each",
+     "items": [
+      {
+       "type": "written",
+       "q": "a. Consider the following processes, with the length of the CPU-burst time.<br><table><tr><th>Process</th><th>Arrival Time</th><th>Burst Time</th></tr><tr><td>P1</td><td>0</td><td>8</td></tr><tr><td>P2</td><td>1</td><td>4</td></tr><tr><td>P3</td><td>2</td><td>9</td></tr><tr><td>P4</td><td>3</td><td>5</td></tr></table>• Now we add the concepts of varying arrival times and <b>preemption</b> to the analysis.<br>• Draw the Gantt charts illustrating the execution of these processes using <b>FCFS, RR, and SJF</b> (quantum = 3) scheduling.<br>• Calculate the waiting time for each process and the average waiting time for each of the previous scheduling algorithms.",
+       "ans": "<b>FCFS</b><table><tr><th>P1</th><th>P2</th><th>P3</th><th>P4</th></tr><tr><td>0–8</td><td>8–12</td><td>12–21</td><td>21–26</td></tr></table><table><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Completion</th><th>Turnaround = CT − AT</th><th>Waiting = TAT − BT</th></tr><tr><td>P1</td><td>0</td><td>8</td><td>8</td><td>8</td><td><b>0</b></td></tr><tr><td>P2</td><td>1</td><td>4</td><td>12</td><td>11</td><td><b>7</b></td></tr><tr><td>P3</td><td>2</td><td>9</td><td>21</td><td>19</td><td><b>10</b></td></tr><tr><td>P4</td><td>3</td><td>5</td><td>26</td><td>23</td><td><b>18</b></td></tr><tr><td><b>Average</b></td><td></td><td></td><td></td><td>61/4 = 15.25</td><td><b>35/4 = 8.75</b></td></tr></table><b>RR (q = 3)</b>: at t = 3 the queue is P2, P3, P4, then P1.<table><tr><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P1</th><th>P3</th></tr><tr><td>0–3</td><td>3–6</td><td>6–9</td><td>9–12</td><td>12–15</td><td>15–16</td><td>16–19</td><td>19–21</td><td>21–23</td><td>23–26</td></tr></table><table><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Completion</th><th>Turnaround = CT − AT</th><th>Waiting = TAT − BT</th></tr><tr><td>P1</td><td>0</td><td>8</td><td>23</td><td>23</td><td><b>15</b></td></tr><tr><td>P2</td><td>1</td><td>4</td><td>16</td><td>15</td><td><b>11</b></td></tr><tr><td>P3</td><td>2</td><td>9</td><td>26</td><td>24</td><td><b>15</b></td></tr><tr><td>P4</td><td>3</td><td>5</td><td>21</td><td>18</td><td><b>13</b></td></tr><tr><td><b>Average</b></td><td></td><td></td><td></td><td>80/4 = 20</td><td><b>54/4 = 13.5</b></td></tr></table><b>SJF with preemption (SRTF)</b>: at t = 1 P2 (4) &lt; P1's remaining 7, so P1 is preempted; at t = 5 P4 (5) &lt; P1 (7) &lt; P3 (9).<table><tr><th>P1</th><th>P2</th><th>P4</th><th>P1</th><th>P3</th></tr><tr><td>0–1</td><td>1–5</td><td>5–10</td><td>10–17</td><td>17–26</td></tr></table><table><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Completion</th><th>Turnaround = CT − AT</th><th>Waiting = TAT − BT</th></tr><tr><td>P1</td><td>0</td><td>8</td><td>17</td><td>17</td><td><b>9</b></td></tr><tr><td>P2</td><td>1</td><td>4</td><td>5</td><td>4</td><td><b>0</b></td></tr><tr><td>P3</td><td>2</td><td>9</td><td>26</td><td>24</td><td><b>15</b></td></tr><tr><td>P4</td><td>3</td><td>5</td><td>10</td><td>7</td><td><b>2</b></td></tr><tr><td><b>Average</b></td><td></td><td></td><td></td><td>52/4 = 13</td><td><b>26/4 = 6.5</b></td></tr></table>Averages: <b>SRTF 6.5</b>, <b>FCFS 8.75</b>, <b>RR 13.5</b>. SJF gives the minimum average waiting time.",
+       "why": "The processes are the lecture's SRTF example, also used in the 2024/25 final (there RR had q = 4 and averaged 11.75). The question says \"preemption\", so SJF here is the preemptive one. Non-preemptive SJF would be P1 0–8, P2 8–12, P4 12–17, P3 17–26, average 7.75. In RR, P4 arrives exactly when P1's quantum ends (t = 3); the usual rule puts the new arrival first. If you put P1 before P4, P1 waits 13 and P4 waits 15, and the average is still 13.5."
+      },
+      {
+       "type": "written",
+       "q": "b. How many page faults occur for the page-replacement of the following reference string: 5,7,6,9,7,3,7,4,9,3,7,3,9,6,9,7,6,5,7,6 using: FIFO, Optimal, and LRU algorithms. Note: you have 4 frames (4 pages can be in memory at a time).",
+       "ans": "<b>FIFO = 10 page faults</b><table><tr><th>Ref</th><th>5</th><th>7</th><th>6</th><th>9</th><th>7</th><th>3</th><th>7</th><th>4</th><th>9</th><th>3</th><th>7</th><th>3</th><th>9</th><th>6</th><th>9</th><th>7</th><th>6</th><th>5</th><th>7</th><th>6</th></tr><tr><td>F1</td><td><b>5</b></td><td>5</td><td>5</td><td>5</td><td>5</td><td><b>3</b></td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td><b>9</b></td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr><tr><td>F2</td><td></td><td><b>7</b></td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td><b>4</b></td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td><b>5</b></td><td>5</td><td>5</td></tr><tr><td>F3</td><td></td><td></td><td><b>6</b></td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td><b>7</b></td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td>F4</td><td></td><td></td><td></td><td><b>9</b></td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td><b>6</b></td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><td>Fault</td><td>F</td><td>F</td><td>F</td><td>F</td><td></td><td>F</td><td></td><td>F</td><td></td><td></td><td>F</td><td></td><td></td><td>F</td><td>F</td><td></td><td></td><td>F</td><td></td><td></td></tr></table><br><b>Optimal = 8 page faults</b><table><tr><th>Ref</th><th>5</th><th>7</th><th>6</th><th>9</th><th>7</th><th>3</th><th>7</th><th>4</th><th>9</th><th>3</th><th>7</th><th>3</th><th>9</th><th>6</th><th>9</th><th>7</th><th>6</th><th>5</th><th>7</th><th>6</th></tr><tr><td>F1</td><td><b>5</b></td><td>5</td><td>5</td><td>5</td><td>5</td><td><b>3</b></td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td><b>6</b></td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><td>F2</td><td></td><td><b>7</b></td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td>F3</td><td></td><td></td><td><b>6</b></td><td>6</td><td>6</td><td>6</td><td>6</td><td><b>4</b></td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td><b>5</b></td><td>5</td><td>5</td></tr><tr><td>F4</td><td></td><td></td><td></td><td><b>9</b></td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr><tr><td>Fault</td><td>F</td><td>F</td><td>F</td><td>F</td><td></td><td>F</td><td></td><td>F</td><td></td><td></td><td></td><td></td><td></td><td>F</td><td></td><td></td><td></td><td>F</td><td></td><td></td></tr></table><br><b>LRU = 8 page faults</b><table><tr><th>Ref</th><th>5</th><th>7</th><th>6</th><th>9</th><th>7</th><th>3</th><th>7</th><th>4</th><th>9</th><th>3</th><th>7</th><th>3</th><th>9</th><th>6</th><th>9</th><th>7</th><th>6</th><th>5</th><th>7</th><th>6</th></tr><tr><td>F1</td><td><b>5</b></td><td>5</td><td>5</td><td>5</td><td>5</td><td><b>3</b></td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td><b>5</b></td><td>5</td><td>5</td></tr><tr><td>F2</td><td></td><td><b>7</b></td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td>F3</td><td></td><td></td><td><b>6</b></td><td>6</td><td>6</td><td>6</td><td>6</td><td><b>4</b></td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td><b>6</b></td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><td>F4</td><td></td><td></td><td></td><td><b>9</b></td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr><tr><td>Fault</td><td>F</td><td>F</td><td>F</td><td>F</td><td></td><td>F</td><td></td><td>F</td><td></td><td></td><td></td><td></td><td></td><td>F</td><td></td><td></td><td></td><td>F</td><td></td><td></td></tr></table>",
+       "why": "The same string and the same 4 frames as the 2023/24 final: <b>10 / 8 / 8</b>. FIFO evicts the page loaded first, Optimal the page used farthest in the future (look right), LRU the page unused for the longest time (look left)."
+      },
+      {
+       "type": "written",
+       "q": "c. Consider the following snapshot of a system. Capacity: A (8 instances), B (3 instances), and C (7 instances).<br><table><tr><th></th><th>Allocation A B C</th><th>Max A B C</th><th>Available A B C</th></tr><tr><td>P0</td><td>0 1 0</td><td>0 1 0</td><td>1 1 1</td></tr><tr><td>P1</td><td>2 0 0</td><td>4 0 2</td><td></td></tr><tr><td>P2</td><td>3 0 3</td><td>3 0 4</td><td></td></tr><tr><td>P3</td><td>2 1 1</td><td>3 1 1</td><td></td></tr><tr><td>P4</td><td>0 0 2</td><td>0 0 4</td><td></td></tr></table>• What is the content of the matrix <i>Need</i>?<br>• Prove that the system is in a safe state or not.",
+       "ans": "<b>Need = Max − Allocation</b><table><tr><th>Process</th><th>A</th><th>B</th><th>C</th></tr><tr><td>P0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>P1</td><td>2</td><td>0</td><td>2</td></tr><tr><td>P2</td><td>0</td><td>0</td><td>1</td></tr><tr><td>P3</td><td>1</td><td>0</td><td>0</td></tr><tr><td>P4</td><td>0</td><td>0</td><td>2</td></tr></table>Check: the Allocation columns add up to (7, 2, 6), and (8, 3, 7) − (7, 2, 6) = (1, 1, 1) = Available ✓.<br><br><b>Safety algorithm</b>, Work = (1,1,1):<br>• P0: (0,0,0) ≤ (1,1,1) ✓ → Work = (1,1,1) + (0,1,0) = <b>(1,2,1)</b><br>• P1: (2,0,2) ≤ (1,2,1)? ✗ (A, C)<br>• P2: (0,0,1) ≤ (1,2,1) ✓ → Work = (1,2,1) + (3,0,3) = <b>(4,2,4)</b><br>• P3: (1,0,0) ≤ (4,2,4) ✓ → Work = (4,2,4) + (2,1,1) = <b>(6,3,5)</b><br>• P4: (0,0,2) ≤ (6,3,5) ✓ → Work = (6,3,5) + (0,0,2) = <b>(6,3,7)</b><br>• P1: (2,0,2) ≤ (6,3,7) ✓ → Work = (6,3,7) + (2,0,0) = <b>(8,3,7)</b><br><br><b>The system is in a safe state.</b> Every process can finish in the order <b>&lt;P0, P2, P3, P4, P1&gt;</b>. Check: the final Work (8,3,7) equals the capacity ✓.",
+       "why": "The same Allocation and Max as the 2025/26 final, with one more instance of each resource. There Available was (0,0,0) and the system was <b>unsafe</b>; here (1,1,1) makes it <b>safe</b>. So never write an answer from memory: run the algorithm. Other safe sequences exist (P2 could go first), and any one of them is a full proof."
+      }
+     ]
+    },
+    {
+     "title": "Third Question (bubble sheet) · Choose the correct answer",
+     "marks": "10 marks · 1 each",
+     "items": [
+      {
+       "type": "mcq",
+       "q": "1. The two separate modes of operating in a system are",
+       "o": [
+        "supervisor mode and system mode",
+        "kernel mode and privileged mode",
+        "physical mode and logical mode",
+        "user mode and kernel mode"
+       ],
+       "a": 3,
+       "why": "Topic 1 dual-mode operation lets the OS protect itself and other components: user mode and kernel mode, told apart by a hardware mode bit. Privileged instructions run only in kernel mode.",
+       "ow": [
+        "Both are other names for kernel mode (a standard textbook fact), so this names one mode twice.",
+        "Privileged mode also means kernel mode, and user mode is missing.",
+        "These are not CPU modes; physical and logical are terms used for addresses and files (Topics 1, 4).",
+        null
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "2. The Windows CreateProcess() system call creates a new process. What is the equivalent system call in UNIX:",
+       "o": [
+        "NTCreateProcess()",
+        "process()",
+        "fork()",
+        "getpid()"
+       ],
+       "a": 2,
+       "why": "Topic 2 process creation: in UNIX fork() creates a new process (a copy of the parent), and exec() is used after it to load a new program; CreateProcess() is the Windows call.",
+       "ow": [
+        "NTCreateProcess() is a Windows NT function, not UNIX.",
+        "process() is not a UNIX system call (Topic 2).",
+        null,
+        "getpid() only returns the ID of the current process; it creates nothing."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "3. The ________ of a process contains temporary data such as function parameters, return addresses, and local variables.",
+       "o": [
+        "text section",
+        "data section",
+        "program counter",
+        "Stack"
+       ],
+       "a": 3,
+       "why": "Topic 2, process in memory: the stack holds temporary data (function parameters, return addresses, local variables) and grows down.",
+       "ow": [
+        "The text section holds the program code (Topic 2).",
+        "The data section holds global and static variables (Topic 2).",
+        "The program counter holds the address of the next instruction, not data (Topic 2).",
+        null
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "4. The list of processes waiting for a particular I/O device is called a(n) ________.",
+       "o": [
+        "standby queue",
+        "ready queue",
+        "waiting queue",
+        "interrupt queue"
+       ],
+       "a": 2,
+       "why": "Topic 2 calls this a device queue: the set of processes waiting for an I/O device. That term is not offered; waiting queue has the same meaning, since these processes are in the waiting state.",
+       "ow": [
+        "Not one of the lecture's queues either (Topic 2).",
+        "The ready queue holds processes waiting for the CPU, not for an I/O device (Topic 2).",
+        null,
+        "Not one of the lecture's queues, which are the job, ready and device queues (Topic 2)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "5. The ________ refers to the number of processes in memory.",
+       "o": [
+        "process count",
+        "long-term scheduler",
+        "degree of multiprogramming",
+        "CPU scheduler"
+       ],
+       "a": 2,
+       "why": "Topic 2: the degree of multiprogramming is the number of processes in memory. The long-term scheduler controls it, and the medium-term scheduler can reduce it by swapping.",
+       "ow": [
+        "Sounds right, but it is not the course's term (Topic 2).",
+        "The trap: it CONTROLS the degree of multiprogramming, but it is not the number itself (Topic 2).",
+        null,
+        "The CPU (short-term) scheduler picks which ready process runs next (Topic 2)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "6. Which of the following memories has less speed in accessing data and volatile?",
+       "o": [
+        "EPROM",
+        "SRAM",
+        "DRAM",
+        "EEPROM"
+       ],
+       "a": 2,
+       "why": "Two of the four are volatile: SRAM and DRAM. DRAM is the slower one because its cells must be refreshed. Earlier papers asked for <b>more</b> speed, where the answer is SRAM: read the word before choosing.",
+       "ow": [
+        "EPROM is non-volatile: it keeps its contents without power (Topic 1).",
+        "SRAM is volatile but it is the fastest one, used for caches. It answers the \"more speed\" version (Topic 1).",
+        null,
+        "EEPROM is non-volatile, so it fails the second half of the question (Topic 1)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "7. The interrupt latency should be ________ for real time operating systems.",
+       "o": [
+        "maximum",
+        "minimal",
+        "dependent on the scheduling",
+        "zero"
+       ],
+       "a": 1,
+       "key": "Not in the lectures; answered from the standard textbook, Silberschatz.",
+       "why": "Interrupt latency is the time from the arrival of an interrupt to the start of its service routine. A real-time system must meet deadlines, so this time must be as small as possible.",
+       "ow": [
+        "A long latency would make the system miss its deadlines.",
+        null,
+        "It must be kept small whatever the scheduling algorithm is.",
+        "Zero is impossible: the CPU must finish the current instruction and save the state first."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "8. Program Initializes all aspects of the system that loads operating system kernel to start execution",
+       "o": [
+        "Dispatcher",
+        "Boot strap",
+        "Compiler",
+        "Application"
+       ],
+       "a": 1,
+       "why": "Topic 1, computer startup: the bootstrap program is loaded at power-up or reboot from ROM or EPROM, initializes all aspects of the system, then loads the kernel and starts it.",
+       "ow": [
+        "The dispatcher gives the CPU to the process the short-term scheduler chose (Topic 3).",
+        null,
+        "A compiler translates source code; it does not start the system (Topic 1).",
+        "Applications run only after the kernel is loaded (Topic 1)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "9. An event generated by a device in a computer to get attention of the CPU",
+       "o": [
+        "Interrupts",
+        "Polling",
+        "System calls",
+        "none of the mentioned"
+       ],
+       "a": 0,
+       "why": "Topics 1 and 8: a device controller informs the CPU that it has finished, or needs service, by causing an interrupt.",
+       "ow": [
+        null,
+        "In polling the CPU keeps asking the device, the opposite direction (Topic 8).",
+        "A system call is a request from a program, not from a device (Topic 1).",
+        "\"None\" is wrong because interrupts fit exactly (Topic 1)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "10. The number of processes completed per unit time is known as ________",
+       "o": [
+        "Throughput",
+        "Output",
+        "Efficiency",
+        "Capacity"
+       ],
+       "a": 0,
+       "why": "Topic 3, scheduling criteria: throughput is the number of processes that complete their execution per time unit. We want to maximize it.",
+       "ow": [
+        null,
+        "\"Output\" is not a scheduling criterion (Topic 3).",
+        "Efficiency is a general word; the measured criterion is throughput (Topic 3).",
+        "Capacity is how much a system can hold, not how many processes finish per time unit."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Third Question · Choose true or false",
+     "marks": "10 marks · 1 each",
+     "items": [
+      {
+       "type": "tf",
+       "q": "1. Processors for most mobile devices run at a slower speed than a processor in a desktop PC.",
+       "a": 0,
+       "key": "The comparison itself is from the standard textbook, Silberschatz; the lecture only says handhelds are resource-poor and optimized for battery life.",
+       "why": "Mobile devices run on batteries, so their processors are smaller, slower and use less power. Topic 1 says handheld computers are resource-poor and optimized for usability and battery life.",
+       "ow": [
+        null,
+        "It is true: battery life and heat limit the speed of a mobile processor."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "2. Solid state disks are considered volatile storage.",
+       "a": 1,
+       "why": "SSDs use flash memory, which is nonvolatile: it keeps its contents without power. In the Topic 1 storage hierarchy the volatile levels are registers, cache and main memory.",
+       "ow": [
+        "True is wrong: an SSD keeps its data when the power is off (Topic 1).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "3. A dual-core system requires each core has its own cache memory.",
+       "a": 1,
+       "key": "No official key, and this one is arguable. The textbook's answer is False; the lecture's figure shows a cache in each core, so a marker who follows the figure could accept True.",
+       "why": "The word is <b>requires</b>. Cores often have their own cache, but they can also share one, so a separate cache is a design choice and not a requirement.",
+       "ow": [
+        "The dual-core figure in Topic 1 draws a cache in each core, which makes True tempting; it shows one common design, not a rule.",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "4. System calls can be run in either user mode or kernel mode.",
+       "a": 1,
+       "why": "Topic 1, dual mode: a program in user mode <i>makes</i> the call, which traps to the OS and sets the mode bit to 0. The system call itself then runs in <b>kernel mode</b> only.",
+       "ow": [
+        "The call is requested from user mode, but it is executed in kernel mode, so \"either\" is wrong (Topic 1).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "5. Application programmers typically use an API rather than directory invoking system calls.",
+       "a": 0,
+       "why": "Programs typically reach system calls through a high-level API (Win32, POSIX, Java API) rather than directly: it is easier to use and more portable (standard textbook; the lectures do not mention APIs).",
+       "ow": [
+        null,
+        "False is wrong: programmers normally call an API, and the API makes the system calls (Silberschatz)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "6. The difference between a program and a process is that a program is an active entity while a process is a passive entity.",
+       "a": 1,
+       "why": "It is swapped. A program is the <b>passive</b> entity (an executable file on disk); a process is the <b>active</b> one (a program in execution) (Topic 2).",
+       "ow": [
+        "The two words are switched: the program is passive and the process is active (Topic 2).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "7. For a single-processor system, there will never be more than one process in the Running state.",
+       "a": 0,
+       "why": "One CPU runs one process at a time; the others are ready or waiting.",
+       "ow": [
+        null,
+        "It is true: one CPU core executes only one process at a time, so all other processes are in the ready or waiting state (Topic 2, Process State)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "8. Allocating and deallocating memory space as needed is not one of the activities of operating system.",
+       "a": 1,
+       "why": "It is explicitly one of the memory-management activities.",
+       "ow": [
+        "The slide lists \"allocating and deallocating memory space as needed\" as one of the OS memory-management activities, so the statement is false (Topic 1).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "9. The Process is a program in execution, it is the active part of the program.",
+       "a": 0,
+       "why": "Topic 2: a process is a program in execution. The program on disk is passive; it becomes an active process when its executable file is loaded into memory.",
+       "ow": [
+        null,
+        "It is true: \"a program in execution\" is the lecture's definition of a process (Topic 2)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "10. Context switch means a process switching from a \"blocked state\" to \"ready state\".",
+       "a": 1,
+       "why": "A context switch is the CPU switching <b>from one process to another</b>: save the state of the old process in its PCB and load the state of the new one (Topic 2). Blocked (waiting) → ready is only a state change when the I/O or event completes.",
+       "ow": [
+        "That move is the arrow \"I/O or event completion\" in the process-state diagram, and the CPU is not given to the process there (Topic 2).",
+        null
+       ]
+      }
+     ]
+    }
+   ]
+  },
   {
    "title": "Final Exam 2025/2026",
    "meta": "First term · 2 hours · 60 marks · Code CS331 · Dr Ahmed Ibrahim, Dr Lamiaa Hassaan",
@@ -6271,20 +6639,20 @@ COURSES.os = {
  ]
 };
 
-// Exam focus for the 2026/2027 final, shown on the course page, the Final page and the Final summary (copied to the manifest by build.mjs).
+// Exam focus, first written for the 2026/2027 final and updated after it, shown on the course page, the Final page and the Final summary (copied to the manifest by build.mjs).
 // essay: what the doctor told the class in December 2026. hot: topics he called important during the lectures, from a classmate's
 // notes (important, not announced as the exam). at = [lecture, note-section index]. drill = index of the
 // "Essay drill" paper in the combined exams list (os.js exams, then papers/os.js).
 COURSES.os.focus = {
- "updated": "December 2026",
+ "updated": "updated after the 2026/27 final",
  "essay": {
   "lecs": [7, 8],
-  "en": "The doctor said the <b>essay questions will focus on Chapters 7 and 8</b> (File-System and I/O Systems). Learn every review question of these two chapters well enough to write it without notes.",
-  "ar": "الدكتور قال إن <b>أسئلة المقالي هتركّز على شابتر 7 و8</b> (الـ File-System والـ I/O Systems). ذاكر كل أسئلة المراجعة بتاعة الشابترين دول لحد ما تقدر تكتبها من غير ما تبص في الملخص."
+  "en": "Before the 2026/27 final the doctor said the <b>essay questions focus on Chapters 7 and 8</b> (File-System and I/O Systems). That paper then asked six essays (answer four): one from each of these chapters, on allocation methods and improving I/O performance, and four from Chapters 1, 2, 3 and 6. So learn the review questions of 7 and 8 first, but do not skip the rest.",
+  "ar": "قبل فاينل <bdi dir=\"ltr\">2026/27</bdi> الدكتور قال إن <b>أسئلة المقالي بتركّز على شابتر 7 و8</b> (الـ File-System والـ I/O Systems). والامتحان جه فيه 6 أسئلة مقالي (جاوب 4): سؤال من كل شابتر فيهم، الـ allocation methods وتحسين الـ I/O performance، و4 أسئلة من شابتر 1 و2 و3 و6. فابدأ بأسئلة المراجعة بتاعة 7 و8، بس ماتسيبش الباقي."
  },
  "hot": {
-  "en": "From a classmate's notes: topics the doctor called important during the lectures. He did not say they are the exam or the essay, only that they are important. Tick each one when you can explain it without notes.",
-  "ar": "من ملاحظات واحد من الدفعة: مواضيع الدكتور قال عليها مهمة أثناء المحاضرات. هو ماقالش إنها الامتحان أو المقالي، بس قال إنها مهمة. علّم على كل واحد لما تعرف تشرحه من غير ما تبص.",
+  "en": "From a classmate's notes: topics the doctor called important during the 2026/27 lectures. All six essay questions of that year's final came from topics on this list (preemptive vs non-preemptive is part of the CPU scheduler). It is a guide, not a promise for the next exam. Tick each one when you can explain it without notes.",
+  "ar": "من ملاحظات واحد من الدفعة: مواضيع الدكتور قال عليها مهمة في محاضرات <bdi dir=\"ltr\">2026/27</bdi>. والـ 6 أسئلة المقالي بتوع الفاينل ده كلهم جم من مواضيع اللستة (الـ preemptive والـ non-preemptive جزء من الـ CPU scheduler). دي بتوجّهك، مش ضمان للامتحان الجاي. علّم على كل واحد لما تعرف تشرحه من غير ما تبص.",
   "items": [
    {"t": "Difference between zombie and orphan", "ar": "الفرق بين الـ zombie والـ orphan", "at": [[2, 4]]},
    {"t": "Process cycle (process states)", "ar": "الـ Process cycle (حالات الـ process)", "at": [[2, 1], [3, 0]]},
@@ -6298,6 +6666,6 @@ COURSES.os.focus = {
    {"t": "CPU scheduler", "ar": "الـ CPU scheduler", "at": [[3, 0]]}
   ]
  },
- "drill": 7,
+ "drill": 8,
  "drillN": 28
 };

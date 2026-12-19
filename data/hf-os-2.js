@@ -307,7 +307,7 @@
             'الفصل اللي فات اتعرفت على الـ <b>operating system</b>، البرنامج اللي ماسك كل حاجة. الفصل ده عن الحاجات اللي هو ماسكها: الـ <b>processes</b>، بتتولد إزاي، وبتقف في الطابور، وبتاخد دورها على الـ CPU، وبتموت، وبتكلّم بعض.')}</${P}>
           <div className="hf-howto hf-in">
             <div className="row"><span>${K.ICON.pencil}</span><span>${X('<b>Five exercises</b> on the page: move a process through its states, count the processes fork() makes, fill a buffer, and two sorting games.', '<b>خمس تمارين</b> على الصفحة: حرّك process بين الـ states، وعدّ الـ processes اللي <code>fork()</code> بتعملها، واملا buffer، ولعبتين ترتيب.')}</span></div>
-            <div className="row"><span style=${{ color: 'var(--hf-red)' }}>${K.ICON.watch}</span><span>${X("<b>Watch it!</b> boxes are exam traps from the course's real papers (Exam 2026 and this year's midterm).", '<b>خلّي بالك!</b> دي فخاخ الامتحان، من امتحانات المادة الحقيقية (امتحان 2026 والميدترم بتاع السنة دي).')}</span></div>
+            <div className="row"><span style=${{ color: 'var(--hf-red)' }}>${K.ICON.watch}</span><span>${X("<b>Watch it!</b> boxes are exam traps from the course's real papers (Exam 2026 and the 2026/27 midterm).", '<b>خلّي بالك!</b> دي فخاخ الامتحان، من امتحانات المادة الحقيقية (امتحان 2026 وميدترم 2026/27).')}</span></div>
             <div className="row"><span className="hf-hand" style=${{ fontSize: '20px' }}>${t('ours', 'من عندنا')}</span><span>${t('Handwritten notes marked "ours" are our own analogies, not the slides.', 'الملاحظات بخط الإيد اللي عليها "من عندنا" تشبيهات مننا، مش من السلايدز.')}</span></div>
           </div>
           <${Grow} />
@@ -704,7 +704,7 @@
 
         // 38–40 · exam corner
         page(html`
-          <${Box} kind="exam" title=${t('Exam corner', 'ركن الامتحان')}><p className="hf-p small">${t("Real questions from Exam 2026 and this year's midterm. Tap an answer to see why it's right or wrong.", 'أسئلة حقيقية من امتحان 2026 والميدترم بتاع السنة دي. دوس على إجابة عشان تعرف ليه صح أو غلط.')}</p></${Box}>
+          <${Box} kind="exam" title=${t('Exam corner', 'ركن الامتحان')}><p className="hf-p small">${t("Real questions from Exam 2026 and the 2026/27 midterm. Tap an answer to see why it's right or wrong.", 'أسئلة حقيقية من امتحان 2026 وميدترم 2026/27. دوس على إجابة عشان تعرف ليه صح أو غلط.')}</p></${Box}>
           ${mq('m-orph', /whose parent is terminated/i)}
           <${Grow} />
           <${Talk} who="proc" flip=${true}>${t('Hint: whose parent is gone?', 'تلميح: مين اللي الـ parent بتاعه مشي؟')}</${Talk}>

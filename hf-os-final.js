@@ -1,5 +1,5 @@
 // Head First final revision for Operating Systems (built on hf.js), English + Egyptian Arabic, same pages in both.
-// The whole course in one book, built around what the final asks: a course map, the anatomy of the five past finals with a hot
+// The whole course in one book, built around what the final asks: a course map, the anatomy of the six past finals with a hot
 // list, every lecture's must-knows with one figure, one trap and one check, then the four problems that come every year
 // (CPU scheduling, first/best/worst fit, page replacement, the banker's algorithm) on the papers' own numbers and on fresh
 // numbers of ours, the essays, cross-lecture showdowns, the doctors' questions, an exam-day page and the bullet points.
@@ -434,6 +434,7 @@
 
   /* ── anatomy of the final ── */
   const PAPERS = [
+    { y: '2026/27', m: 60, segs: [['t', 16], ['p', 24], ['b', 20]], s: ['theory: 4 of 6 (4 each); problems: 3 × 8; MCQ + T/F', 'نظري: 4 من 6 (كل واحد 4)؛ ومسائل: 3 كل واحدة 8؛ واختيار وصح وغلط'] },
     { y: '2025/26', m: 60, segs: [['p', 20], ['t', 20], ['b', 20]], s: ['4 questions × 10 (a problem + a theory part each), then 10 MCQ + 10 T/F', '4 أسئلة كل واحد 10 (مسألة وجزء نظري)، وبعدين 10 اختيار و10 صح وغلط'] },
     { y: '2024/25', m: 60, segs: [['t', 24], ['p', 36]], s: ['theory: answer 4 of 6 (6 each); problems: 3 × 12', 'نظري: جاوب 4 من 6 (كل واحد 6)؛ ومسائل: 3 كل واحدة 12'] },
     { y: '2023/24', m: 60, segs: [['p', 36], ['t', 24]], s: ['problems: answer 3 of 4 (12 each); theory: 4 × 6', 'مسائل: جاوب 3 من 4 (كل واحدة 12)؛ ونظري: 4 كل واحد 6'] },
@@ -452,24 +453,24 @@
         <span className="s">${ar ? p.s[1] : p.s[0]}</span></div>`)}</div>
     </div>`;
   }
-  // how many of the five past finals asked each topic (counted from the papers, 2021/22 to 2025/26)
+  // how many of the six past finals asked each topic (counted from the papers, 2021/22 to 2026/27)
   const HOT = [
-    ['CPU scheduling: Gantt + waiting times', 'الـ CPU scheduling: الـ Gantt والـ waiting', 5, 'all five + midterm 2021/22', 'الخمسة + ميدترم 2021/22', 'cpu'],
-    ['Page faults: FIFO, Optimal, LRU', 'الـ page faults بالـ FIFO والـ Optimal والـ LRU', 5, 'all five', 'الخمسة', 'mem'],
-    ["Banker's: Need + is it safe?", 'الـ Banker\'s: الـ Need وهل هو safe؟', 5, 'all five', 'الخمسة', 'dl'],
-    ['File allocation methods (essay)', 'الـ File allocation methods (مقالي)', 5, 'all five', 'الخمسة', 'io'],
-    ['First / best / worst fit', 'الـ First والـ best والـ worst fit', 4, 'all but 2024/25', 'كلهم إلا 2024/25', 'mem'],
-    ['DMA: six steps or advantages', 'الـ DMA: الـ 6 خطوات أو المميزات', 4, 'all but 2022/23', 'كلهم إلا 2022/23', 'io'],
-    ['Short-, medium-, long-term schedulers', 'الـ schedulers التلاتة', 3, '25/26, 23/24, 22/23', 'في 25/26 و23/24 و22/23', 'cpu'],
-    ['OS definition or goals', 'تعريف الـ OS أو أهدافه', 3, '25/26, 23/24, 22/23', 'في 25/26 و23/24 و22/23', 'base'],
-    ['Four deadlock conditions', 'الـ 4 شروط بتوع الـ deadlock', 3, '24/25, 22/23, 21/22', 'في 24/25 و22/23 و21/22', 'dl']
+    ['CPU scheduling: Gantt + waiting times', 'الـ CPU scheduling: الـ Gantt والـ waiting', 6, 'all six + midterm 2021/22', 'الستة + ميدترم 2021/22', 'cpu'],
+    ['Page faults: FIFO, Optimal, LRU', 'الـ page faults بالـ FIFO والـ Optimal والـ LRU', 6, 'all six', 'الستة', 'mem'],
+    ["Banker's: Need + is it safe?", 'الـ Banker\'s: الـ Need وهل هو safe؟', 6, 'all six', 'الستة', 'dl'],
+    ['File allocation methods (essay)', 'الـ File allocation methods (مقالي)', 6, 'all six', 'الستة', 'io'],
+    ['First / best / worst fit', 'الـ First والـ best والـ worst fit', 4, 'all but 2024/25 and 2026/27', 'كلهم إلا 2024/25 و2026/27', 'mem'],
+    ['DMA: six steps or advantages', 'الـ DMA: الـ 6 خطوات أو المميزات', 4, 'all but 2022/23 and 2026/27', 'كلهم إلا 2022/23 و2026/27', 'io'],
+    ['OS definition or goals', 'تعريف الـ OS أو أهدافه', 4, '26/27, 25/26, 23/24, 22/23', 'في 26/27 و25/26 و23/24 و22/23', 'base'],
+    ['Four deadlock conditions', 'الـ 4 شروط بتوع الـ deadlock', 4, '26/27, 24/25, 22/23, 21/22', 'في 26/27 و24/25 و22/23 و21/22', 'dl'],
+    ['Short-, medium-, long-term schedulers', 'الـ schedulers التلاتة', 3, '25/26, 23/24, 22/23', 'في 25/26 و23/24 و22/23', 'cpu']
   ];
   function HotList() {
     const ar = useAr();
     return html`<div className="hf-osF-hot hf-in">${HOT.map((h, i) => html`<div key=${i}>
       <span className="n">${ar ? h[1] : h[0]}<small>${ar ? h[4] : h[3]}</small></span>
-      <span className="b" aria-label=${h[2] + ' of 5 finals'}>${[0, 1, 2, 3, 4].map(k => html`<i key=${k} className=${k < h[2] ? 'on' : ''} style=${{ '--c': AREA[h[5]], animationDelay: calm() ? '0s' : (i * 0.06 + k * 0.05) + 's' }}></i>`)}</span>
-      <span className="c">${h[2]}/5</span></div>`)}</div>`;
+      <span className="b" aria-label=${h[2] + ' of 6 finals'}>${[0, 1, 2, 3, 4, 5].map(k => html`<i key=${k} className=${k < h[2] ? 'on' : ''} style=${{ '--c': AREA[h[5]], animationDelay: calm() ? '0s' : (i * 0.06 + k * 0.05) + 's' }}></i>`)}</span>
+      <span className="c">${h[2]}/6</span></div>`)}</div>`;
   }
 
   /* ── True/False rapid fire from the doctors' papers ── */
@@ -930,11 +931,11 @@
           <div className="hf-open hf-in"><div className="hf-chap"><span className="hf-osF-star" aria-hidden="true">★</span><span className="t">${A ? html`المراجعة النهائية<br/>Operating Systems` : html`Final revision<br/>Operating Systems`}</span></div>
             <${H1}>${t('Eight Lectures, One Exam', 'تمان محاضرات وامتحان واحد')}</${H1}>
             <p className="hf-hand" style=${{ marginTop: '4px' }}>${t('the whole course in one sitting', 'المادة كلها في قعدة واحدة')}</p></div>
-          <${Talk} who="dev">${t('The final is in three days. Eight lectures. Where do I even start?', 'الفاينال بعد تلات أيام. تمان محاضرات. أبدأ منين أصلًا؟')}</${Talk}>
+          <${Talk} who="dev">${t('One final, eight lectures. Where do I even start?', 'فاينال واحد وتمان محاضرات. أبدأ منين أصلًا؟')}</${Talk}>
           <${Talk} who="os" flip=${true}>${X('With what comes <b>every single year</b>: Gantt charts, page faults, the banker, and the allocation methods. I counted the papers.', 'باللي بييجي <b>كل سنة</b>: الـ Gantt charts، والـ page faults، والـ banker، والـ allocation methods. أنا عدّيت الامتحانات.')}</${Talk}>
           <${Talk} who="cpu">${t("And I'm in half of them. Bring a pencil.", 'وأنا موجود في نصهم. هات قلم.')}</${Talk}>
           <${Grow} />
-          <${P} small=${true}>${X('Five past finals (2021/22 to 2025/26) and this year\'s midterm are inside, with every problem worked on the page.', 'جوّه الكتاب خمس امتحانات فاينال، من 2021/22 لحد 2025/26، وميدترم السنة دي، وكل مسألة محلولة على الصفحة.')}</${P}>
+          <${P} small=${true}>${X('The finals from 2021/22 to 2025/26 and the 2026/27 midterm are inside, with every problem worked on the page. The 2026/27 final is solved in Past papers.', 'جوّه الكتاب امتحانات الفاينال من 2021/22 لحد 2025/26 وميدترم 2026/27، وكل مسألة محلولة على الصفحة. وفاينال 2026/27 محلول في الـ Past papers.')}</${P}>
         `, { sec: t('The final, cracked', 'الفاينال اتفك') }),
 
         // ═════════ 2 · the course map
@@ -964,7 +965,7 @@
           <${H2}>${t('Anatomy of the final', 'تشريح الفاينال')}</${H2}>
           <${Anatomy} />
           <${Grow} />
-          <${Hand} red=${true}>${t('problems are 1/3 to 60% of every paper, always the same four types; in 2025/26 each was only 5 marks', 'المسائل من تلت لـ 60% من أي امتحان، ودايمًا نفس الأربع أنواع؛ وفي 2025/26 كل مسألة كانت 5 درجات بس')}</${Hand}>
+          <${Hand} red=${true}>${t('always the same four problem types', 'المسائل دايمًا من نفس الأربع أنواع')}</${Hand}>
         `, { sec: t('Anatomy of the final', 'تشريح الفاينال') }),
 
         // 5 · hot list
@@ -972,7 +973,7 @@
           <${H2}>${t('The hot list', 'الأكتر تكرارًا')}</${H2}>
           <${HotList} />
           <${Grow} />
-          <${Hand}>${t('2 of 5: process states, paging vs segmentation. 1 of 5: six more essays (see the essay pages)', 'اتنين من 5: الـ process states، والـ paging والـ segmentation. وواحد من 5: ست مقاليات تانية (في صفحات المقالي)')}</${Hand}>
+          <${Hand}>${t('3 of 6: process states. 2 of 6: paging vs segmentation, preemptive vs non-preemptive. 1 of 6: six more essays', 'تلاتة من 6: الـ process states. اتنين من 6: الـ paging والـ segmentation، والـ preemptive والـ non-preemptive. وواحد من 6: ست مقاليات تانية')}</${Hand}>
         `),
 
         // ═════════ L1 · introduction
@@ -1255,7 +1256,7 @@
           <${Fig} name="os-alloc-methods" />
         `),
         page(html`
-          <${Box} kind="watch"><p className="hf-p small">${X('Asked in <b>all five</b> finals. A list of names gets little: compare the methods on the same rows, with the lecture\'s examples.', 'اتسأل في <b>الخمس</b> امتحانات. الأسامي لوحدها بتاخد حاجة بسيطة: قارن على نفس النقط وبأمثلة المحاضرة.')}</p></${Box}>
+          <${Box} kind="watch"><p className="hf-p small">${X('Asked in <b>all six</b> finals. A list of names gets little: compare the methods on the same rows, with the lecture\'s examples.', 'اتسأل في <b>الست</b> امتحانات. الأسامي لوحدها بتاخد حاجة بسيطة: قارن على نفس النقط وبأمثلة المحاضرة.')}</p></${Box}>
           <${H2}>${t('Cover and recall', 'غطّي وافتكر')}</${H2}>
           <${Cover} id="cov" head=${['Contiguous', 'Linked', 'Indexed']} rows=${A ? [
             ['الـ directory', 'الـ start والـ length' + L('tr: 14, 3'), 'الـ start والـ end' + L('jeep: 9 … 25'), 'رقم الـ index block' + L('jeep: 19')],

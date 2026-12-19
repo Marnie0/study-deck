@@ -123,6 +123,10 @@ FINAL.os = {
     [
      "Written questions in past papers: the <b>OS definition</b> (Final 2025/26 Q4-b, Final 2022/23, Midterm 2021/22: intermediary, resource allocator, control program, kernel); the <b>OS goals</b> (Final 2023/24); <b>trap vs interrupt</b> (Final 2021/22); <b>three services that enforce protection</b> between processes (Final 2021/22: dual mode with privileged instructions, memory protection with base and limit registers, the timer); <b>protection vs security</b>, the <b>four components</b> and <b>kernel vs user mode</b> (Midterm 2021/22). The DMA advantages question (Finals 2024/25, 2021/22) is in Lecture 8.",
      "الأسئلة المقالي في الامتحانات اللي فاتت: <b>تعريف الـ OS</b> (Final <bdi dir=\"ltr\">2025/26</bdi> <bdi dir=\"ltr\">Q4-b</bdi>، وFinal <bdi dir=\"ltr\">2022/23</bdi>، وMidterm <bdi dir=\"ltr\">2021/22</bdi>: وسيط، و resource allocator، و control program، والـ kernel)؛ و<b>أهداف الـ OS</b> (Final <bdi dir=\"ltr\">2023/24</bdi>)؛ والفرق بين الـ <b>trap والـ interrupt</b> (Final <bdi dir=\"ltr\">2021/22</bdi>)؛ و<b>تلات services بيحموا الـ processes من بعض</b> (Final <bdi dir=\"ltr\">2021/22</bdi>: الـ dual mode مع الـ privileged instructions، والـ memory protection بالـ base والـ limit registers، والـ timer)؛ والفرق بين الـ <b>protection والـ security</b>، و<b>المكونات الأربعة</b>، والفرق بين الـ <b>kernel والـ user mode</b> (Midterm <bdi dir=\"ltr\">2021/22</bdi>). وسؤال مميزات الـ DMA (Finals <bdi dir=\"ltr\">2024/25</bdi> و <bdi dir=\"ltr\">2021/22</bdi>) موجود في المحاضرة 8."
+    ],
+    [
+     "Final 2026/27: the <b>OS goals</b> (essay). MCQ: less speed and volatile → <b>DRAM</b>; initializes the system and loads the kernel → <b>bootstrap</b>; a device getting the CPU's attention → <b>interrupts</b>; interrupt latency in real-time systems → <b>minimal</b>. T/F: system calls run in either user or kernel mode → <b>False</b> (kernel mode only); a dual-core system requires a cache per core → <b>False</b> (textbook).",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>: <b>أهداف الـ OS</b> (مقالي). اختيار: أبطأ وvolatile هي الـ <b>DRAM</b>؛ واللي بيجهّز السيستم ويحمّل الـ kernel هو الـ <b>bootstrap</b>؛ والـ device بيلفت نظر الـ CPU بالـ <b>interrupts</b>؛ والـ interrupt latency في الـ real-time لازم تبقى <b>minimal</b>. صح وغلط: الـ system calls بتشتغل في الـ user أو الـ kernel mode، <b>False</b> (الـ kernel mode بس)؛ والـ dual-core لازم cache لكل core، <b>False</b> (من الكتاب)."
     ]
    ]
   },
@@ -227,6 +231,10 @@ FINAL.os = {
     [
      "Written questions in past finals: <b>program vs process</b> (Final 2024/25); <b>draw and describe the process states</b> (Finals 2024/25, 2021/22); <b>short-term vs long-term scheduling</b> (Final 2025/26 Q1-b, Midterm 2021/22); <b>short-, medium- and long-term</b> (Finals 2023/24, 2022/23); <b>shared memory vs message passing</b> (Final 2021/22); <b>I/O-bound vs CPU-bound</b> (Midterm 2021/22).",
      "الأسئلة المقالي في الامتحانات اللي فاتت: الفرق بين الـ <b>program والـ process</b> (Final <bdi dir=\"ltr\">2024/25</bdi>)؛ و<b>ارسم واشرح الـ process states</b> (Finals <bdi dir=\"ltr\">2024/25</bdi> و <bdi dir=\"ltr\">2021/22</bdi>)؛ والفرق بين الـ <b>short-term والـ long-term scheduling</b> (Final <bdi dir=\"ltr\">2025/26</bdi> <bdi dir=\"ltr\">Q1-b</bdi>، وMidterm <bdi dir=\"ltr\">2021/22</bdi>)؛ والفرق بين الـ <b>short والـ medium والـ long-term</b> (Finals <bdi dir=\"ltr\">2023/24</bdi> و <bdi dir=\"ltr\">2022/23</bdi>)؛ والـ <b>shared memory مقابل الـ message passing</b> (Final <bdi dir=\"ltr\">2021/22</bdi>)؛ والفرق بين الـ <b><bdi dir=\"ltr\">I/O-bound</bdi> والـ CPU-bound</b> (Midterm <bdi dir=\"ltr\">2021/22</bdi>)."
+    ],
+    [
+     "Final 2026/27: <b>draw and describe the process states</b> (essay). MCQ: temporary data such as function parameters → <b>stack</b>; CreateProcess() in UNIX → <b>fork()</b>; waiting for an I/O device → <b>waiting queue</b>. T/F: a program is active and a process passive → <b>False</b>; a context switch is blocked → ready → <b>False</b>.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>: <b>ارسم واشرح الـ process states</b> (مقالي). اختيار: الداتا المؤقتة زي الـ function parameters في الـ <b>stack</b>؛ والـ CreateProcess() في UNIX هي <b>fork()</b>؛ واللي مستنيين I/O device في الـ <b>waiting queue</b>. صح وغلط: الـ program هو الـ active والـ process هي الـ passive، <b>False</b>؛ والـ context switch هو من blocked لـ ready، <b>False</b>."
     ]
    ]
   },
@@ -335,6 +343,10 @@ FINAL.os = {
     [
      "Essay questions: <b>preemptive vs non-preemptive</b> (Final 2022/23, Midterm 2021/22); the <b>scheduling criteria</b> (Midterm 2021/22); also be ready to describe the 4 scheduling decisions, which algorithms starve (<b>SJF and priority</b>, solution aging), and why the RR quantum matters.",
      "أسئلة مقالي: الفرق بين الـ <b>preemptive والـ non-preemptive</b> (Final <bdi dir=\"ltr\">2022/23</bdi>، وMidterm <bdi dir=\"ltr\">2021/22</bdi>)؛ والـ <b>scheduling criteria</b> (Midterm <bdi dir=\"ltr\">2021/22</bdi>)؛ وكمان خليك جاهز تشرح قرارات الـ scheduling (الحالات الأربعة)، وأنهي algorithms بتعمل starvation (الـ <b>SJF والـ priority</b>، والحل aging)، وليه الـ quantum بتاع الـ RR مهم."
+    ],
+    [
+     "Final 2026/27 Q2-a: the lecture's SRTF data (arrivals 0–3, bursts 8, 4, 9, 5) with q = 3 → <b>FCFS 8.75</b>, <b>SRTF 6.5</b>, <b>RR 13.5</b>. Essay: <b>preemptive vs non-preemptive</b>. MCQ: processes completed per unit time → <b>throughput</b>.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi> سؤال 2-a: أرقام الـ SRTF بتاعة المحاضرة بـ q = 3، والمتوسطات:<span class=\"ltr\">FCFS 8.75, SRTF 6.5, RR 13.5</span>ومقالي: الفرق بين الـ <b>preemptive والـ non-preemptive</b>. واختيار: عدد الـ processes اللي بتخلص في وحدة الزمن هو الـ <b>throughput</b>."
     ]
    ]
   },
@@ -609,6 +621,10 @@ FINAL.os = {
     [
      "To score: show the frame table for each algorithm with the fault row, say which page is evicted at each fault, and give the three totals. LRU can never beat OPT (the minimum), and in every past paper FIFO had the most faults.",
      "عشان تاخد الدرجة: اعرض جدول الـ frames لكل algorithm مع صف الـ faults، وقول أنهي page اتطردت عند كل fault، واكتب الـ 3 أرقام في الآخر. والـ LRU عمره ما يبقى أحسن من الـ OPT (اللي هو أقل حاجة)، وفي كل الامتحانات اللي فاتت الـ FIFO كان عنده أكتر faults."
+    ],
+    [
+     "Final 2026/27 Q2-b: the 2023/24 string again, <code>5,7,6,9,7,3,7,4,9,3,7,3,9,6,9,7,6,5,7,6</code>, 4 frames → <b>FIFO 10, OPT 8, LRU 8</b>.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi> سؤال 2-b: نفس الـ string بتاع 2023/24 بـ 4 frames، والإجابة:<span class=\"ltr\">FIFO 10, OPT 8, LRU 8</span>"
     ]
    ]
   },
@@ -739,6 +755,10 @@ FINAL.os = {
     [
      "Theory: the <b>four necessary conditions</b> (Finals 2024/25, 2021/22) and the conditions <b>plus how to prevent each</b> (Final 2022/23). An Available of all zeros does not mean unsafe: processes with Need 0 finish first and release their resources.",
      "النظري: <b>الـ 4 necessary conditions</b> (Finals <bdi dir=\"ltr\">2024/25</bdi> و <bdi dir=\"ltr\">2021/22</bdi>)، والشروط <b>وإزاي نمنع كل واحد</b> (Final <bdi dir=\"ltr\">2022/23</bdi>). وخد بالك: الـ Available لو كله أصفار مش معناه unsafe؛ الـ processes اللي الـ Need بتاعها صفر بتخلص الأول وتسيب الـ resources بتاعتها."
+    ],
+    [
+     "Final 2026/27 Q2-c: the 2025/26 table with one more of each resource (A = 8, B = 3, C = 7, Available (1,1,1)) → Need P2 = 001 now fits → <b>safe, &lt;P0, P2, P3, P4, P1&gt;</b>. Essay: the <b>four necessary conditions</b>.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi> سؤال 2-c: جدول 2025/26 بزيادة واحد من كل resource، فالـ Available بقى <bdi dir=\"ltr\">(1,1,1)</bdi> والـ P2 بقت تقدر تكمّل، يعني <b>safe</b>:<span class=\"ltr\">&lt;P0, P2, P3, P4, P1&gt;</span>ومقالي: <b>الـ 4 شروط بتوع الـ deadlock</b>."
     ]
    ]
   },
@@ -846,6 +866,10 @@ FINAL.os = {
     [
      "Past papers have nothing else from this lecture. Other questions it supports: the file attributes and operations, single-level vs two-level directories, contiguous allocation, chmod values.",
      "الامتحانات اللي فاتت مفيهاش حاجة تانية من المحاضرة دي. وأسئلة تانية ممكن تيجي منها: الـ file attributes والـ operations، والفرق بين الـ single-level والـ two-level directories، والـ contiguous allocation، وقيم الـ chmod."
+    ],
+    [
+     "Final 2026/27 Q1-e: <b>advantages and disadvantages of contiguous and linked allocation</b>.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi> سؤال 1-e: <b>مميزات وعيوب الـ contiguous والـ linked allocation</b>."
     ]
    ]
   },
@@ -953,6 +977,10 @@ FINAL.os = {
     [
      "<b>What are the performance overheads of servicing an interrupt?</b> (Final 2022/23): saving the process state in its PCB, running the ISR, restoring the state (the context switches), plus data copying.",
      "<b>إيه الـ performance overheads بتوع خدمة الـ interrupt؟</b> (Final <bdi dir=\"ltr\">2022/23</bdi>): حفظ حالة الـ process في الـ PCB، وتشغيل الـ ISR، ورجوع الحالة (الـ context switches)، وكمان الـ data copying."
+    ],
+    [
+     "Final 2026/27 Q1-f: <b>how to improve the performance when using I/O systems</b>: the six bullets above.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi> سؤال 1-f: <b>إزاي نحسّن الـ performance مع الـ I/O systems</b>: الـ 6 نقط اللي فوق."
     ]
    ]
   }

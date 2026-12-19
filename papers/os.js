@@ -292,11 +292,11 @@ PAPERS.os = {
   }
 };
 
-// Essay drill for the 2026/2027 final (Chapters 7 and 8 are the essay focus; Part C = topics called important in the lectures). Arabic in ar/os.js, same order.
+// Essay drill, first written for the 2026/2027 final (Chapters 7 and 8 are the essay focus; Part C = topics called important in the lectures). Arabic in ar/os.js, same order.
 PAPERS.os.exams.push({
  "title": "Essay drill · Ch 7 & 8 + the doctors' list",
- "meta": "Operating Systems final, written part · The doctor said the essay questions focus on Chapters 7 and 8; Part C covers the topics he called important in the lectures (as a classmate noted them). Draft each answer before opening the model answer.",
- "note": "Made for the 2026/2027 final (December 2026), not a real paper. Every model answer comes from this term's slides (Topics 1–8); where the slides do not cover a question (open-file locking), it is marked as the textbook's. Each question says where it was asked before.",
+ "meta": "Operating Systems final, written part · Before the 2026/27 final the doctor said the essay questions focus on Chapters 7 and 8; Part C covers the topics he called important in the lectures (as a classmate noted them). Draft each answer before opening the model answer.",
+ "note": "Practice questions, not a real paper. Five of the six essays in the 2026/27 final are covered here; the sixth, preemptive vs non-preemptive, is inside Part C question 7. Every model answer comes from the 2026/27 slides (Topics 1–8); where the slides do not cover a question (open-file locking), it is marked as the textbook's. Each question says where it was asked before.",
  "focus": true,
  "sections": [
   {
@@ -337,7 +337,7 @@ PAPERS.os.exams.push({
      "type": "written",
      "q": "6. Describe in detail the three allocation methods.",
      "ans": "An allocation method refers to how disk blocks are allocated for files.<br><b>1. Contiguous allocation</b>: each file occupies a set of contiguous blocks.<br>• Best performance in most cases.<br>• Simple: only the <b>starting location (block #) and length</b> (number of blocks) are required (e.g. mail: start 19, length 6).<br>• Problems: finding space for the file, knowing the file size, <b>external fragmentation</b>, need for compaction off-line (downtime) or on-line.<br><b>2. Linked allocation</b>: each file is a linked list of blocks scattered anywhere on the disk.<br>• Each block contains a pointer to the next block; the file ends at a null pointer; the free-space management system is called when a new block is needed.<br>• Advantages: no external fragmentation, no compaction, no need to declare the size at creation.<br>• Disadvantages: reliability (pointers lost or damaged), locating a block can take many I/Os and disk seeks, space is required for pointers.<br>• <b>FAT</b> variation: the links are kept in a table at the start of the volume (test: 217 → 618 → 339).<br><b>3. Indexed allocation</b>: each file has its own <b>index block(s)</b> of pointers to its data blocks (jeep → index block 19: 9, 16, 1, 10, 25, −1 …).<br>• Needs an index table; <b>random access</b>; dynamic access <b>without external fragmentation</b>, but has the <b>overhead of the index block</b>.<br>• Max 256 KB with 512-byte blocks → only 1 index block. Unbounded length (512-word blocks) → <b>linked scheme</b>: link the blocks of the index table (no limit on size).",
-     "why": "Asked in four finals: 2021/22 Q1-7, 2022/23 Q2-f, 2023/24 Q2-c (indexed in detail), 2024/25 Q1-5 (linked and indexed); also Topic 7 review questions 6–7 (slides 26–33). Draw a small figure for each method if you have time."
+     "why": "Asked in five finals: 2021/22 Q1-7, 2022/23 Q2-f, 2023/24 Q2-c (indexed in detail), 2024/25 Q1-5 (linked and indexed), 2026/27 Q1-e (advantages and disadvantages of contiguous and linked); also Topic 7 review questions 6–7 (slides 26–33). Draw a small figure for each method if you have time."
     },
     {
      "type": "written",
@@ -397,7 +397,7 @@ PAPERS.os.exams.push({
      "type": "written",
      "q": "5. How can I/O performance be improved?",
      "ans": "I/O is a major factor in system performance: it demands the CPU to execute device-driver and kernel I/O code, causes <b>context switches due to interrupts</b>, and causes <b>data copying</b>. To improve performance:<br>• <b>Reduce the number of context switches</b><br>• <b>Reduce data copying</b><br>• <b>Reduce interrupts</b> by using large transfers, smart controllers, polling<br>• <b>Use DMA</b><br>• <b>Use smarter hardware devices</b><br>• <b>Balance CPU, memory, bus and I/O performance</b> for the highest throughput",
-     "why": "Topic 8 review question 5 (slide 17). The doctor's list also names \"Performance (how to improve the performance)\". Six bullets, in the slide's order."
+     "why": "Final 2026/27 Q1-f; Topic 8 review question 5 (slide 17). The doctor's list also names \"Performance (how to improve the performance)\". Six bullets, in the slide's order."
     },
     {
      "type": "written",
@@ -445,19 +445,19 @@ PAPERS.os.exams.push({
      "type": "written",
      "q": "2. Draw and describe the process states (the process life cycle).",
      "ans": "<pre>        admitted            interrupt            exit\n  new ─────────► ready ◄──────────── running ─────────► terminated\n                   ▲   ───────────────►  │\n                   │   scheduler dispatch│\n   I/O or event    │                     │ I/O or event wait\n   completion      └────── waiting ◄─────┘</pre><b>new</b>: the process is being created. <b>ready</b>: waiting to be assigned to a processor. <b>running</b>: instructions are being executed. <b>waiting</b>: waiting for some event (I/O completion, signal). <b>terminated</b>: finished execution.",
-     "why": "Final 2021/22 and Final 2024/25; Topic 2 slides 4–5. \"Process cycle\" on the doctor's list. If it says CPU–I/O burst cycle instead, that is Topic 3 slide 2."
+     "why": "Finals 2021/22, 2024/25 and 2026/27; Topic 2 slides 4–5. \"Process cycle\" on the doctor's list. If it says CPU–I/O burst cycle instead, that is Topic 3 slide 2."
     },
     {
      "type": "written",
      "q": "3. What are the four necessary conditions for deadlock, and how is deadlock prevented?",
      "ans": "<b>Conditions</b>: mutual exclusion, hold and wait, no preemption, circular wait (all four simultaneously).<br><b>Prevention</b> (deny one condition):<br>• Mutual exclusion: not required for sharable resources (read-only files), but must hold for non-sharable ones.<br>• Hold and wait: request all resources before execution, or only when holding none (low utilization, starvation).<br>• No preemption: a process that cannot get a requested resource releases all the resources it holds.<br>• Circular wait: total ordering of resource types; request in increasing order.",
-     "why": "Final 2022/23 Q2-e (also 2021/22, 2024/25); Topic 6 slides 3 and 11–13. On the doctor's list."
+     "why": "Final 2022/23 Q2-e (the conditions alone in 2021/22, 2024/25 and 2026/27); Topic 6 slides 3 and 11–13. On the doctor's list."
     },
     {
      "type": "written",
      "q": "4. What is the operating-system definition, and what are its objectives (goals)?",
      "ans": "An operating system is a program that acts as an <b>intermediary between a user of a computer and the computer hardware</b>. There is no universally accepted definition, but:<br>• <b>OS is a resource allocator</b>: manages all resources and decides between conflicting requests for efficient and fair resource use.<br>• <b>OS is a control program</b>: controls execution of programs to prevent errors and improper use of the computer.<br>• \"Everything a vendor ships when you order an operating system\" is a good approximation (but varies wildly).<br>• \"The one program running at all times on the computer\" is the <b>kernel</b>. Everything else is either a system program (ships with the OS) or an application program.<br><br><b>Goals</b>: 1. <b>Execute user programs</b> and make solving user problems easier.<br>2. Make the computer system <b>convenient</b> to use.<br>3. Use the computer hardware in an <b>efficient</b> manner.",
-     "why": "Final 2022/23 and 2025/26 (definition), Final 2023/24 (goals); Topic 1 slides 3 and 7–8. On the doctor's list."
+     "why": "Final 2022/23 and 2025/26 (definition), Finals 2023/24 and 2026/27 (goals); Topic 1 slides 3 and 7–8. On the doctor's list."
     },
     {
      "type": "written",
@@ -487,3 +487,239 @@ PAPERS.os.exams.push({
   }
  ]
 });
+
+// Final 2026/2027 (os.js exams): its questions that were not already in the lecture quizzes. Arabic at the end of ar/os.js, same order.
+PAPERS.os.quiz[1].push(...[
+ {
+  "q": "Which of the following memories has less speed in accessing data and volatile?",
+  "o": [
+   [
+    "EPROM",
+    "EPROM is non-volatile: it keeps its contents without power (Topic 1)."
+   ],
+   [
+    "SRAM",
+    "SRAM is volatile but it is the fastest one, used for caches. It answers the \"more speed\" version (Topic 1)."
+   ],
+   [
+    "DRAM",
+    "Correct. Two of the four are volatile: SRAM and DRAM. DRAM is the slower one because its cells must be refreshed. Earlier papers asked for <b>more</b> speed, where the answer is SRAM: read the word before choosing."
+   ],
+   [
+    "EEPROM",
+    "EEPROM is non-volatile, so it fails the second half of the question (Topic 1)."
+   ]
+  ],
+  "a": 2,
+  "src": "Exam 2026/27"
+ },
+ {
+  "q": "The interrupt latency should be ________ for real time operating systems.",
+  "o": [
+   [
+    "maximum",
+    "A long latency would make the system miss its deadlines."
+   ],
+   [
+    "minimal",
+    "Correct. Interrupt latency is the time from the arrival of an interrupt to the start of its service routine. A real-time system must meet deadlines, so this time must be as small as possible. (Not in the lectures; answered from the standard textbook, Silberschatz.)"
+   ],
+   [
+    "dependent on the scheduling",
+    "It must be kept small whatever the scheduling algorithm is."
+   ],
+   [
+    "zero",
+    "Zero is impossible: the CPU must finish the current instruction and save the state first."
+   ]
+  ],
+  "a": 1,
+  "src": "Exam 2026/27"
+ },
+ {
+  "q": "Program Initializes all aspects of the system that loads operating system kernel to start execution",
+  "o": [
+   [
+    "Dispatcher",
+    "The dispatcher gives the CPU to the process the short-term scheduler chose (Topic 3)."
+   ],
+   [
+    "Boot strap",
+    "Correct. Topic 1, computer startup: the bootstrap program is loaded at power-up or reboot from ROM or EPROM, initializes all aspects of the system, then loads the kernel and starts it."
+   ],
+   [
+    "Compiler",
+    "A compiler translates source code; it does not start the system (Topic 1)."
+   ],
+   [
+    "Application",
+    "Applications run only after the kernel is loaded (Topic 1)."
+   ]
+  ],
+  "a": 1,
+  "src": "Exam 2026/27"
+ },
+ {
+  "q": "An event generated by a device in a computer to get attention of the CPU",
+  "o": [
+   [
+    "Interrupts",
+    "Correct. Topics 1 and 8: a device controller informs the CPU that it has finished, or needs service, by causing an interrupt."
+   ],
+   [
+    "Polling",
+    "In polling the CPU keeps asking the device, the opposite direction (Topic 8)."
+   ],
+   [
+    "System calls",
+    "A system call is a request from a program, not from a device (Topic 1)."
+   ],
+   [
+    "none of the mentioned",
+    "\"None\" is wrong because interrupts fit exactly (Topic 1)."
+   ]
+  ],
+  "a": 0,
+  "src": "Exam 2026/27"
+ },
+ {
+  "q": "True or False: \"Processors for most mobile devices run at a slower speed than a processor in a desktop PC.\"",
+  "o": [
+   [
+    "True",
+    "Correct. Mobile devices run on batteries, so their processors are smaller, slower and use less power. Topic 1 says handheld computers are resource-poor and optimized for usability and battery life. (The comparison itself is from the standard textbook, Silberschatz; the lecture only says handhelds are resource-poor and optimized for battery life.)"
+   ],
+   [
+    "False",
+    "It is true: battery life and heat limit the speed of a mobile processor."
+   ]
+  ],
+  "a": 0,
+  "src": "Exam 2026/27"
+ },
+ {
+  "q": "True or False: \"A dual-core system requires each core has its own cache memory.\"",
+  "o": [
+   [
+    "True",
+    "The dual-core figure in Topic 1 draws a cache in each core, which makes True tempting; it shows one common design, not a rule."
+   ],
+   [
+    "False",
+    "Correct. The word is <b>requires</b>. Cores often have their own cache, but they can also share one, so a separate cache is a design choice and not a requirement. (No official key, and this one is arguable. The textbook's answer is False; the lecture's figure shows a cache in each core, so a marker who follows the figure could accept True.)"
+   ]
+  ],
+  "a": 1,
+  "src": "Exam 2026/27"
+ },
+ {
+  "q": "True or False: \"System calls can be run in either user mode or kernel mode.\"",
+  "o": [
+   [
+    "True",
+    "The call is requested from user mode, but it is executed in kernel mode, so \"either\" is wrong (Topic 1)."
+   ],
+   [
+    "False",
+    "Correct. Topic 1, dual mode: a program in user mode <i>makes</i> the call, which traps to the OS and sets the mode bit to 0. The system call itself then runs in <b>kernel mode</b> only."
+   ]
+  ],
+  "a": 1,
+  "src": "Exam 2026/27"
+ }
+]);
+PAPERS.os.quiz[2].push(...[
+ {
+  "q": "The ________ of a process contains temporary data such as function parameters, return addresses, and local variables.",
+  "o": [
+   [
+    "text section",
+    "The text section holds the program code (Topic 2)."
+   ],
+   [
+    "data section",
+    "The data section holds global and static variables (Topic 2)."
+   ],
+   [
+    "program counter",
+    "The program counter holds the address of the next instruction, not data (Topic 2)."
+   ],
+   [
+    "Stack",
+    "Correct. Topic 2, process in memory: the stack holds temporary data (function parameters, return addresses, local variables) and grows down."
+   ]
+  ],
+  "a": 3,
+  "src": "Exam 2026/27"
+ },
+ {
+  "q": "True or False: \"The difference between a program and a process is that a program is an active entity while a process is a passive entity.\"",
+  "o": [
+   [
+    "True",
+    "The two words are switched: the program is passive and the process is active (Topic 2)."
+   ],
+   [
+    "False",
+    "Correct. It is swapped. A program is the <b>passive</b> entity (an executable file on disk); a process is the <b>active</b> one (a program in execution) (Topic 2)."
+   ]
+  ],
+  "a": 1,
+  "src": "Exam 2026/27"
+ },
+ {
+  "q": "True or False: \"The Process is a program in execution, it is the active part of the program.\"",
+  "o": [
+   [
+    "True",
+    "Correct. Topic 2: a process is a program in execution. The program on disk is passive; it becomes an active process when its executable file is loaded into memory."
+   ],
+   [
+    "False",
+    "It is true: \"a program in execution\" is the lecture's definition of a process (Topic 2)."
+   ]
+  ],
+  "a": 0,
+  "src": "Exam 2026/27"
+ },
+ {
+  "q": "True or False: \"Context switch means a process switching from a 'blocked state' to 'ready state'.\"",
+  "o": [
+   [
+    "True",
+    "That move is the arrow \"I/O or event completion\" in the process-state diagram, and the CPU is not given to the process there (Topic 2)."
+   ],
+   [
+    "False",
+    "Correct. A context switch is the CPU switching <b>from one process to another</b>: save the state of the old process in its PCB and load the state of the new one (Topic 2). Blocked (waiting) → ready is only a state change when the I/O or event completes."
+   ]
+  ],
+  "a": 1,
+  "src": "Exam 2026/27"
+ }
+]);
+PAPERS.os.quiz[3].push(...[
+ {
+  "q": "The number of processes completed per unit time is known as ________",
+  "o": [
+   [
+    "Throughput",
+    "Correct. Topic 3, scheduling criteria: throughput is the number of processes that complete their execution per time unit. We want to maximize it."
+   ],
+   [
+    "Output",
+    "\"Output\" is not a scheduling criterion (Topic 3)."
+   ],
+   [
+    "Efficiency",
+    "Efficiency is a general word; the measured criterion is throughput (Topic 3)."
+   ],
+   [
+    "Capacity",
+    "Capacity is how much a system can hold, not how many processes finish per time unit."
+   ]
+  ],
+  "a": 0,
+  "src": "Exam 2026/27"
+ }
+]);

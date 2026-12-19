@@ -2744,7 +2744,7 @@ AR.os = {
       "الـ <bdi dir=\"ltr\">I/O</bdi> عامل كبير في performance السيستم: بيطلب من الـ CPU ينفذ كود الـ device-driver، وبيعمل <b>context switches بسبب الـ interrupts</b>، وبيعمل <b>نسخ للداتا (data copying)</b>.",
       "<b>الـ overheads بتاعة خدمة الـ interrupt</b>: لما interrupt يحصل، الـ process الشغالة بتتقاطع و<b>الـ state بتاعتها بتتحفظ في الـ PCB بتاعها</b>؛ وبعدين الـ interrupt service routine بتشتغل عشان تتعامل مع الـ interrupt؛ ولما تخلص، <b>الـ state بتاعة الـ process بترجع</b> وبتكمّل. فالـ overheads فيها تكلفة <b>حفظ واسترجاع الـ process state</b> (وكمان تنفيذ الـ ISR والـ context switches اللي فيها).",
       "<b>إزاي نحسّن الـ performance</b>: قلل عدد الـ context switches؛ قلل نسخ الداتا؛ قلل الـ interrupts باستخدام transfers كبيرة وsmart controllers وpolling؛ استخدم DMA؛ استخدم hardware devices أذكى؛ ووازن بين performance الـ CPU والـ memory والـ bus والـ <bdi dir=\"ltr\">I/O</bdi> عشان أعلى throughput.",
-      "<b>أسئلة المراجعة بتاعة الدكاترة للشابتر ده</b> (سلايد 18): (1) مميزات الـ <b>DMA</b>، (2) <b>ارسم</b> الـ <bdi dir=\"ltr\">interrupt-driven I/O cycle</bdi>، (3) الـ <b>6 steps</b> بتوع الـ DMA transfer، (4) الـ <b>overheads بتاعة خدمة الـ interrupt</b>، (5) إزاي <b>نحسّن الـ performance</b>. الـ DMA جه في 4 امتحانات final: الـ 6 steps في 2023/24 و2025/26، والمميزات في 2021/22 و2024/25، والـ interrupt overheads في 2022/23."
+      "<b>أسئلة المراجعة بتاعة الدكاترة للشابتر ده</b> (سلايد 18): (1) مميزات الـ <b>DMA</b>، (2) <b>ارسم</b> الـ <bdi dir=\"ltr\">interrupt-driven I/O cycle</bdi>، (3) الـ <b>6 steps</b> بتوع الـ DMA transfer، (4) الـ <b>overheads بتاعة خدمة الـ interrupt</b>، (5) إزاي <b>نحسّن الـ performance</b>. الـ DMA جه في 4 امتحانات final: الـ 6 steps في 2023/24 و2025/26، والمميزات في 2021/22 و2024/25، والـ interrupt overheads في 2022/23، وتحسين الـ performance في 2026/27."
      ],
      "figH": {
       "os-io-isr-cost": "الـ overheads بتاعة خدمة الـ interrupt، وليه الـ interrupts الأقل أحسن"
@@ -2897,6 +2897,222 @@ AR.os = {
   }
  },
  "exams": [
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "الـ Topic 1، سلايد 3. 3 نقط، سطر لكل واحدة. ونفس السؤال جه في فاينل <bdi dir=\"ltr\">2023/24</bdi>.",
+       "ans": "(1) <b>تشغيل برامج الـ user</b> وتسهيل حل مشاكل الـ user.<br>(2) إن الـ computer system يبقى <b>مريح (convenient)</b> في الاستخدام.<br>(3) استخدام الـ hardware بطريقة <b>efficient</b>."
+      },
+      {
+       "why": "الـ Topic 2. ارسم الـ diagram وكل سهم عليه اسمه، وبعدين عرّف الـ 5 states. جه كمان في فاينل <bdi dir=\"ltr\">2024/25</bdi> و<bdi dir=\"ltr\">2021/22</bdi>. وبعد الـ I/O الـ process بترجع <b>ready</b>، عمرها ما بتروح running على طول.",
+       "ans": "<pre>        admitted            interrupt            exit\n  new ─────────► ready ◄──────────── running ─────────► terminated\n                   ▲   ───────────────►  │\n                   │   scheduler dispatch│\n   I/O or event    │                     │ I/O or event wait\n   completion      └────── waiting ◄─────┘</pre>• الـ <b>new</b>: الـ process بتتعمل.<br>• الـ <b>ready</b>: مستنية تاخد processor.<br>• الـ <b>running</b>: الـ instructions بتتنفذ.<br>• الـ <b>waiting</b>: مستنية event (إن الـ <bdi dir=\"ltr\">I/O</bdi> يخلص، أو signal).<br>• الـ <b>terminated</b>: خلصت تنفيذ."
+      },
+      {
+       "why": "الـ Topic 3، سلايد <bdi dir=\"ltr\">3–5</bdi>. كلمة \"Differentiate\" معناها جدول، والـ 4 حالات بتوع الـ scheduling هما اللي عليهم الدرجات. جه كمان في فاينل <bdi dir=\"ltr\">2022/23</bdi>.",
+       "ans": "الـ <b>Non-preemptive</b>: الـ scheduling بيحصل بس لما الـ process تتحول من running لـ waiting أو تخلص (الحالات 1 و4). أول ما الـ process تاخد الـ CPU بتفضل ماسكاه لحد ما تسيبه. أمثلة: FCFS و SJF و non-preemptive priority.<br>الـ <b>Preemptive</b>: الـ scheduling بيحصل كمان لما الـ process تروح من running لـ ready، أو من waiting لـ ready (الحالات 2 و3)، فالـ CPU ممكن يتاخد منها. أمثلة: RR و SRTF و preemptive priority. ممكن يعمل race conditions على الداتا المشتركة. بيستخدمه Windows وmacOS وLinux وUNIX."
+      },
+      {
+       "why": "الـ Topic 6، سلايد 3. لازم تكتب إنهم <b>مع بعض في نفس الوقت</b>. جه كمان في فاينل <bdi dir=\"ltr\">2024/25</bdi> و<bdi dir=\"ltr\">2022/23</bdi> و<bdi dir=\"ltr\">2021/22</bdi>.",
+       "ans": "الـ Deadlock ممكن يحصل لو الـ 4 شروط اتحققوا <b>مع بعض في نفس الوقت</b>:<br>(1) الـ <b>Mutual exclusion</b>، يعني process واحدة بس في المرة تقدر تستخدم الـ resource.<br>(2) الـ <b>Hold and wait</b>، يعني process ماسكة resource واحد على الأقل ومستنية تاخد resources زيادة ماسكاها processes تانية.<br>(3) الـ <b>No preemption</b>: الـ resource مايتسابش غير بمزاج الـ process اللي ماسكاه، بعد ما تخلّص الـ task بتاعتها.<br>(4) الـ <b>Circular wait</b>: فيه مجموعة <bdi dir=\"ltr\">{P0, …, Pn}</bdi> من الـ processes المستنية فيها P0 مستنية P1، وP1 مستنية P2، …، وPn−1 مستنية Pn وPn مستنية P0."
+      },
+      {
+       "why": "الـ Topic 7. الـ file allocation جه في كل فاينل من <bdi dir=\"ltr\">2021/22</bdi>. السؤال هنا عن الاتنين دول بس، فماتضيعش وقت في الـ indexed.",
+       "ans": "<table><tr><th></th><th dir=\"ltr\">Contiguous allocation</th><th dir=\"ltr\">Linked allocation</th></tr><tr><td>الفكرة</td><td>الـ file بياخد blocks ورا بعض، والـ directory بيحتفظ بالـ start والـ length</td><td>الـ file عبارة عن linked list من blocks متفرقة على الـ disk، وكل block فيه pointer للي بعده</td></tr><tr><td>المميزات</td><td>• أحسن performance في أغلب الحالات<br>• بسيط: محتاج رقم أول block والـ length بس</td><td>• مفيش external fragmentation، فمفيش compaction<br>• مش لازم تعرف حجم الـ file من الأول<br>• أي block فاضي ينفع يتاخد</td></tr><tr><td>العيوب</td><td>• الـ external fragmentation<br>• لازم تلاقي مكان للـ file وتعرف حجمه<br>• محتاج compaction</td><td>• الـ reliability: لو pointer ضاع أو باظ، باقي الـ file بيضيع<br>• بطيء: الوصول لـ block ممكن ياخد I/Os و seeks كتير (sequential access بس)<br>• الـ pointers بتاخد مساحة</td></tr></table>"
+      },
+      {
+       "why": "الـ Topic 8، سلايد 17 (سؤال المراجعة 5 بتاع الشابتر). 6 نقط: قلّل 3 حاجات، استخدم حاجتين، ووازن حاجة.",
+       "ans": "الـ I/O عامل كبير في الـ performance: بيشغّل الـ CPU في كود الـ drivers، وبيعمل <b>context switches بسبب الـ interrupts</b>، وبيعمل <b>data copying</b>. وعشان نحسّن:<br>• <b>نقلل الـ context switches</b><br>• <b>نقلل الـ data copying</b><br>• <b>نقلل الـ interrupts</b> بـ transfers كبيرة وsmart controllers وpolling<br>• <b>نستخدم DMA</b><br>• <b>نستخدم hardware أذكى</b><br>• <b>نوازن</b> بين الـ CPU والـ memory والـ bus والـ I/O عشان أعلى throughput"
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "الـ processes دي هي مثال الـ SRTF بتاع المحاضرة، وجت كمان في فاينل <bdi dir=\"ltr\">2024/25</bdi> (هناك الـ RR كان بـ q = 4 والمتوسط 11.75). السؤال قال \"preemption\"، فالـ SJF هنا هو الـ preemptive. لو عملته non-preemptive:<span class=\"ltr\">P1 0–8, P2 8–12, P4 12–17, P3 17–26 → 7.75</span>وفي الـ RR، الـ P4 بتوصل في نفس اللحظة اللي الـ quantum بتاع P1 بيخلص فيها (عند t = 3)، والمعتاد إن اللي لسه واصل يدخل الأول. لو حطيت P1 قبل P4، الـ P1 هتستنى 13 والـ P4 هتستنى 15، والمتوسط برضه 13.5.",
+       "ans": "الـ <b>FCFS</b><table><tr><th dir=\"ltr\">P1</th><th dir=\"ltr\">P2</th><th dir=\"ltr\">P3</th><th dir=\"ltr\">P4</th></tr><tr><td dir=\"ltr\">0–8</td><td dir=\"ltr\">8–12</td><td dir=\"ltr\">12–21</td><td dir=\"ltr\">21–26</td></tr></table><table><tr><th dir=\"ltr\">Process</th><th dir=\"ltr\">Arrival</th><th dir=\"ltr\">Burst</th><th dir=\"ltr\">Completion</th><th dir=\"ltr\">Turnaround = CT − AT</th><th dir=\"ltr\">Waiting = TAT − BT</th></tr><tr><td dir=\"ltr\">P1</td><td>0</td><td>8</td><td>8</td><td>8</td><td><b>0</b></td></tr><tr><td dir=\"ltr\">P2</td><td>1</td><td>4</td><td>12</td><td>11</td><td><b>7</b></td></tr><tr><td dir=\"ltr\">P3</td><td>2</td><td>9</td><td>21</td><td>19</td><td><b>10</b></td></tr><tr><td dir=\"ltr\">P4</td><td>3</td><td>5</td><td>26</td><td>23</td><td><b>18</b></td></tr><tr><td dir=\"ltr\"><b>Average</b></td><td></td><td></td><td></td><td dir=\"ltr\">61/4 = 15.25</td><td dir=\"ltr\"><b>35/4 = 8.75</b></td></tr></table>الـ <b>RR (q = 3)</b>: عند t = 3 الـ queue بيبقى P2 وP3 وP4 وبعدين P1.<table><tr><th dir=\"ltr\">P1</th><th dir=\"ltr\">P2</th><th dir=\"ltr\">P3</th><th dir=\"ltr\">P4</th><th dir=\"ltr\">P1</th><th dir=\"ltr\">P2</th><th dir=\"ltr\">P3</th><th dir=\"ltr\">P4</th><th dir=\"ltr\">P1</th><th dir=\"ltr\">P3</th></tr><tr><td dir=\"ltr\">0–3</td><td dir=\"ltr\">3–6</td><td dir=\"ltr\">6–9</td><td dir=\"ltr\">9–12</td><td dir=\"ltr\">12–15</td><td dir=\"ltr\">15–16</td><td dir=\"ltr\">16–19</td><td dir=\"ltr\">19–21</td><td dir=\"ltr\">21–23</td><td dir=\"ltr\">23–26</td></tr></table><table><tr><th dir=\"ltr\">Process</th><th dir=\"ltr\">Arrival</th><th dir=\"ltr\">Burst</th><th dir=\"ltr\">Completion</th><th dir=\"ltr\">Turnaround = CT − AT</th><th dir=\"ltr\">Waiting = TAT − BT</th></tr><tr><td dir=\"ltr\">P1</td><td>0</td><td>8</td><td>23</td><td>23</td><td><b>15</b></td></tr><tr><td dir=\"ltr\">P2</td><td>1</td><td>4</td><td>16</td><td>15</td><td><b>11</b></td></tr><tr><td dir=\"ltr\">P3</td><td>2</td><td>9</td><td>26</td><td>24</td><td><b>15</b></td></tr><tr><td dir=\"ltr\">P4</td><td>3</td><td>5</td><td>21</td><td>18</td><td><b>13</b></td></tr><tr><td dir=\"ltr\"><b>Average</b></td><td></td><td></td><td></td><td dir=\"ltr\">80/4 = 20</td><td dir=\"ltr\"><b>54/4 = 13.5</b></td></tr></table>الـ <b>SJF</b> بالـ preemption (يعني SRTF): عند t = 1 الـ P2 (4) أقل من اللي فاضل من P1 وهو 7، فـ P1 بتتعملها preempt. وعند t = 5 الترتيب:<span class=\"ltr\">P4 (5) &lt; P1 (7) &lt; P3 (9)</span><table><tr><th dir=\"ltr\">P1</th><th dir=\"ltr\">P2</th><th dir=\"ltr\">P4</th><th dir=\"ltr\">P1</th><th dir=\"ltr\">P3</th></tr><tr><td dir=\"ltr\">0–1</td><td dir=\"ltr\">1–5</td><td dir=\"ltr\">5–10</td><td dir=\"ltr\">10–17</td><td dir=\"ltr\">17–26</td></tr></table><table><tr><th dir=\"ltr\">Process</th><th dir=\"ltr\">Arrival</th><th dir=\"ltr\">Burst</th><th dir=\"ltr\">Completion</th><th dir=\"ltr\">Turnaround = CT − AT</th><th dir=\"ltr\">Waiting = TAT − BT</th></tr><tr><td dir=\"ltr\">P1</td><td>0</td><td>8</td><td>17</td><td>17</td><td><b>9</b></td></tr><tr><td dir=\"ltr\">P2</td><td>1</td><td>4</td><td>5</td><td>4</td><td><b>0</b></td></tr><tr><td dir=\"ltr\">P3</td><td>2</td><td>9</td><td>26</td><td>24</td><td><b>15</b></td></tr><tr><td dir=\"ltr\">P4</td><td>3</td><td>5</td><td>10</td><td>7</td><td><b>2</b></td></tr><tr><td dir=\"ltr\"><b>Average</b></td><td></td><td></td><td></td><td dir=\"ltr\">52/4 = 13</td><td dir=\"ltr\"><b>26/4 = 6.5</b></td></tr></table><b>أقل average waiting time</b> هو الـ SJF بالـ preemption:<span class=\"ltr\">SRTF 6.5 &lt; FCFS 8.75 &lt; RR 13.5</span>"
+      },
+      {
+       "why": "نفس الـ string ونفس الـ 4 frames بتوع فاينل <bdi dir=\"ltr\">2023/24</bdi>، والإجابة <bdi dir=\"ltr\"><b>10 / 8 / 8</b></bdi>. الـ FIFO بيطلّع أول page دخلت، والـ Optimal بيطلّع اللي هتستخدم أبعد حاجة في المستقبل (بص يمين)، والـ LRU بيطلّع اللي بقالها أطول وقت ماتستخدمتش (بص شمال).",
+       "ans": "الـ <b>FIFO</b> بيدّي <b>10 page faults</b><table><tr><th dir=\"ltr\">Ref</th><th>5</th><th>7</th><th>6</th><th>9</th><th>7</th><th>3</th><th>7</th><th>4</th><th>9</th><th>3</th><th>7</th><th>3</th><th>9</th><th>6</th><th>9</th><th>7</th><th>6</th><th>5</th><th>7</th><th>6</th></tr><tr><td dir=\"ltr\">F1</td><td><b>5</b></td><td>5</td><td>5</td><td>5</td><td>5</td><td><b>3</b></td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td><b>9</b></td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr><tr><td dir=\"ltr\">F2</td><td></td><td><b>7</b></td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td><b>4</b></td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td><b>5</b></td><td>5</td><td>5</td></tr><tr><td dir=\"ltr\">F3</td><td></td><td></td><td><b>6</b></td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td><b>7</b></td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td dir=\"ltr\">F4</td><td></td><td></td><td></td><td><b>9</b></td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td><b>6</b></td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><td dir=\"ltr\">Fault</td><td dir=\"ltr\">F</td><td dir=\"ltr\">F</td><td dir=\"ltr\">F</td><td dir=\"ltr\">F</td><td></td><td dir=\"ltr\">F</td><td></td><td dir=\"ltr\">F</td><td></td><td></td><td dir=\"ltr\">F</td><td></td><td></td><td dir=\"ltr\">F</td><td dir=\"ltr\">F</td><td></td><td></td><td dir=\"ltr\">F</td><td></td><td></td></tr></table><br>الـ <b>Optimal</b> بيدّي <b>8 page faults</b><table><tr><th dir=\"ltr\">Ref</th><th>5</th><th>7</th><th>6</th><th>9</th><th>7</th><th>3</th><th>7</th><th>4</th><th>9</th><th>3</th><th>7</th><th>3</th><th>9</th><th>6</th><th>9</th><th>7</th><th>6</th><th>5</th><th>7</th><th>6</th></tr><tr><td dir=\"ltr\">F1</td><td><b>5</b></td><td>5</td><td>5</td><td>5</td><td>5</td><td><b>3</b></td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td><b>6</b></td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><td dir=\"ltr\">F2</td><td></td><td><b>7</b></td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td dir=\"ltr\">F3</td><td></td><td></td><td><b>6</b></td><td>6</td><td>6</td><td>6</td><td>6</td><td><b>4</b></td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td><b>5</b></td><td>5</td><td>5</td></tr><tr><td dir=\"ltr\">F4</td><td></td><td></td><td></td><td><b>9</b></td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr><tr><td dir=\"ltr\">Fault</td><td dir=\"ltr\">F</td><td dir=\"ltr\">F</td><td dir=\"ltr\">F</td><td dir=\"ltr\">F</td><td></td><td dir=\"ltr\">F</td><td></td><td dir=\"ltr\">F</td><td></td><td></td><td></td><td></td><td></td><td dir=\"ltr\">F</td><td></td><td></td><td></td><td dir=\"ltr\">F</td><td></td><td></td></tr></table><br>الـ <b>LRU</b> بيدّي <b>8 page faults</b><table><tr><th dir=\"ltr\">Ref</th><th>5</th><th>7</th><th>6</th><th>9</th><th>7</th><th>3</th><th>7</th><th>4</th><th>9</th><th>3</th><th>7</th><th>3</th><th>9</th><th>6</th><th>9</th><th>7</th><th>6</th><th>5</th><th>7</th><th>6</th></tr><tr><td dir=\"ltr\">F1</td><td><b>5</b></td><td>5</td><td>5</td><td>5</td><td>5</td><td><b>3</b></td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td><b>5</b></td><td>5</td><td>5</td></tr><tr><td dir=\"ltr\">F2</td><td></td><td><b>7</b></td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr><td dir=\"ltr\">F3</td><td></td><td></td><td><b>6</b></td><td>6</td><td>6</td><td>6</td><td>6</td><td><b>4</b></td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td><b>6</b></td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><td dir=\"ltr\">F4</td><td></td><td></td><td></td><td><b>9</b></td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr><tr><td dir=\"ltr\">Fault</td><td dir=\"ltr\">F</td><td dir=\"ltr\">F</td><td dir=\"ltr\">F</td><td dir=\"ltr\">F</td><td></td><td dir=\"ltr\">F</td><td></td><td dir=\"ltr\">F</td><td></td><td></td><td></td><td></td><td></td><td dir=\"ltr\">F</td><td></td><td></td><td></td><td dir=\"ltr\">F</td><td></td><td></td></tr></table>"
+      },
+      {
+       "why": "نفس الـ Allocation والـ Max بتوع فاينل <bdi dir=\"ltr\">2025/26</bdi>، بس بزيادة واحد من كل resource. هناك الـ Available كان <bdi dir=\"ltr\">(0,0,0)</bdi> والسيستم كان <b>unsafe</b>، وهنا <bdi dir=\"ltr\">(1,1,1)</bdi> بيخليه <b>safe</b>. فماتكتبش الإجابة من الذاكرة، امشي بالـ algorithm. وفيه ترتيبات safe تانية (مثلًا P2 الأول)، وأي واحد فيهم إثبات كامل.",
+       "ans": "<span class=\"ltr\"><b>Need = Max − Allocation</b></span><table><tr><th dir=\"ltr\">Process</th><th dir=\"ltr\">A</th><th dir=\"ltr\">B</th><th dir=\"ltr\">C</th></tr><tr><td dir=\"ltr\">P0</td><td>0</td><td>0</td><td>0</td></tr><tr><td dir=\"ltr\">P1</td><td>2</td><td>0</td><td>2</td></tr><tr><td dir=\"ltr\">P2</td><td>0</td><td>0</td><td>1</td></tr><tr><td dir=\"ltr\">P3</td><td>1</td><td>0</td><td>0</td></tr><tr><td dir=\"ltr\">P4</td><td>0</td><td>0</td><td>2</td></tr></table>تشيك: مجموع columns الـ Allocation بيساوي <bdi dir=\"ltr\">(7, 2, 6)</bdi>، ولما نطرحه من الـ capacity:<span class=\"ltr\">(8,3,7) − (7,2,6) = (1,1,1) = Available ✓</span><b>الـ Safety algorithm</b>، والـ Work بيبدأ <bdi dir=\"ltr\">(1,1,1)</bdi>:<span class=\"ltr\">P0: (0,0,0) ≤ (1,1,1) ✓ → Work = (1,1,1) + (0,1,0) = <b>(1,2,1)</b></span><span class=\"ltr\">P1: (2,0,2) ≤ (1,2,1)? ✗ (A, C)</span><span class=\"ltr\">P2: (0,0,1) ≤ (1,2,1) ✓ → Work = (1,2,1) + (3,0,3) = <b>(4,2,4)</b></span><span class=\"ltr\">P3: (1,0,0) ≤ (4,2,4) ✓ → Work = (4,2,4) + (2,1,1) = <b>(6,3,5)</b></span><span class=\"ltr\">P4: (0,0,2) ≤ (6,3,5) ✓ → Work = (6,3,5) + (0,0,2) = <b>(6,3,7)</b></span><span class=\"ltr\">P1: (2,0,2) ≤ (6,3,7) ✓ → Work = (6,3,7) + (2,0,0) = <b>(8,3,7)</b></span><b>السيستم في safe state.</b> كل الـ processes بتخلص بالترتيب ده:<span class=\"ltr\"><b>&lt;P0, P2, P3, P4, P1&gt;</b></span>وتشيك أخير: آخر Work هو <bdi dir=\"ltr\">(8,3,7)</bdi>، وده الـ capacity ✓."
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "الـ dual-mode operation في Topic 1 بتخلّي الـ OS يحمي نفسه وباقي المكونات: user mode وkernel mode، وبيتفرّقوا بـ mode bit في الـ hardware. والـ privileged instructions بتشتغل في الـ kernel mode بس.",
+       "ow": [
+        "الاتنين أسماء تانية للـ kernel mode (معلومة من الكتاب)، فده نفس الـ mode مرتين.",
+        "الـ privileged mode برضه معناها kernel mode، والـ user mode ناقص.",
+        "دول مش CPU modes؛ physical وlogical مصطلحات للـ addresses والملفات <bdi dir=\"ltr\">(Topics 1, 4)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "إنشاء الـ process في Topic 2: في UNIX الـ <bdi dir=\"ltr\">fork()</bdi> بتعمل process جديدة (نسخة من الـ parent)، و<bdi dir=\"ltr\">exec()</bdi> بتتستخدم بعدها عشان تحمّل برنامج جديد؛ و<bdi dir=\"ltr\">CreateProcess()</bdi> هي نداء Windows.",
+       "ow": [
+        "<bdi dir=\"ltr\">NTCreateProcess()</bdi> دالة في Windows NT، مش UNIX.",
+        "<bdi dir=\"ltr\">process()</bdi> مش system call في UNIX <bdi dir=\"ltr\">(Topic 2)</bdi>.",
+        null,
+        "<bdi dir=\"ltr\">getpid()</bdi> بترجّع ID الـ process الحالية بس؛ مش بتعمل حاجة جديدة."
+       ]
+      },
+      {
+       "why": "الـ Topic 2، الـ process في الـ memory: الـ stack فيه الداتا المؤقتة (function parameters و return addresses و local variables) وبيكبر لتحت.",
+       "ow": [
+        "الـ text section فيه كود البرنامج (Topic 2).",
+        "الـ data section فيه الـ global والـ static variables (Topic 2).",
+        "الـ program counter فيه عنوان الـ instruction الجاية، مش داتا (Topic 2).",
+        null
+       ]
+      },
+      {
+       "why": "Topic 2 بيسميها device queue: مجموعة الـ processes المستنية I/O device. المصطلح ده مش موجود في الاختيارات؛ والـ waiting queue ليها نفس المعنى، لأن الـ processes دي في حالة waiting.",
+       "ow": [
+        "مش من الـ queues بتوع المحاضرة برضه <bdi dir=\"ltr\">(Topic 2)</bdi>.",
+        "الـ ready queue فيها processes مستنية الـ CPU، مش I/O device <bdi dir=\"ltr\">(Topic 2)</bdi>.",
+        null,
+        "مش من الـ queues بتوع المحاضرة، وهم job وready وdevice <bdi dir=\"ltr\">(Topic 2)</bdi>."
+       ]
+      },
+      {
+       "why": "في Topic 2: الـ degree of multiprogramming هو عدد الـ processes في الـ memory. الـ long-term scheduler بيتحكم فيه، والـ medium-term scheduler ممكن يقلله بالـ swapping.",
+       "ow": [
+        "شكلها صح، بس مش مصطلح المادة <bdi dir=\"ltr\">(Topic 2)</bdi>.",
+        "الفخ: هو اللي بيتحكم في الـ degree of multiprogramming، بس مش هو العدد نفسه <bdi dir=\"ltr\">(Topic 2)</bdi>.",
+        null,
+        "الـ CPU (short-term) scheduler بيختار أنهي ready process تشتغل <bdi dir=\"ltr\">(Topic 2)</bdi>."
+       ]
+      },
+      {
+       "why": "اتنين بس من الأربعة volatile: الـ SRAM والـ DRAM. والـ DRAM هي الأبطأ لأن الـ cells بتاعتها محتاجة refresh. الامتحانات اللي قبل كده كانت بتسأل عن <b>more</b> speed وإجابتها SRAM، فاقرا الكلمة كويس قبل ما تختار.",
+       "ow": [
+        "الـ EPROM دي non-volatile، بتحتفظ بالداتا من غير كهربا (Topic 1).",
+        "الـ SRAM دي volatile بس هي الأسرع، وبتستخدم في الـ cache. دي إجابة السؤال لو قال more speed (Topic 1).",
+        null,
+        "الـ EEPROM دي non-volatile، فغلط في نص السؤال التاني (Topic 1)."
+       ]
+      },
+      {
+       "why": "الـ interrupt latency هو الوقت من ساعة ما الـ interrupt يوصل لحد ما الـ service routine بتاعته تبدأ. والـ real-time system لازم يلحق الـ deadlines، فالوقت ده لازم يبقى أقل ما يمكن.",
+       "ow": [
+        "لو الـ latency كبيرة السيستم هيفوّت الـ deadlines.",
+        null,
+        "لازم تبقى صغيرة مهما كان الـ scheduling algorithm.",
+        "الصفر مستحيل: الـ CPU لازم يخلّص الـ instruction الحالية ويحفظ الـ state الأول."
+       ]
+      },
+      {
+       "why": "الـ Topic 1، الـ computer startup: الـ bootstrap program بيتحمّل مع فتح الجهاز أو الـ reboot من الـ ROM أو الـ EPROM، وبيجهّز كل حاجة في السيستم، وبعدين يحمّل الـ kernel ويشغّله.",
+       "ow": [
+        "الـ dispatcher بيدّي الـ CPU للـ process اللي الـ short-term scheduler اختارها (Topic 3).",
+        null,
+        "الـ compiler بيترجم الكود، مش بيشغّل السيستم (Topic 1).",
+        "الـ applications بتشتغل بعد ما الـ kernel يتحمّل (Topic 1)."
+       ]
+      },
+      {
+       "why": "الـ Topics 1 و8: الـ device controller بيبلّغ الـ CPU إنه خلّص أو محتاج خدمة عن طريق interrupt.",
+       "ow": [
+        null,
+        "في الـ polling الـ CPU هو اللي بيفضل يسأل الـ device، يعني العكس (Topic 8).",
+        "الـ system call طلب من برنامج، مش من device (Topic 1).",
+        "«None» غلط لأن الـ interrupts مناسبة بالظبط (Topic 1)."
+       ]
+      },
+      {
+       "why": "الـ Topic 3، الـ scheduling criteria: الـ throughput هو عدد الـ processes اللي بتخلص في وحدة الزمن، وعايزينه أكبر ما يمكن.",
+       "ow": [
+        null,
+        "الـ output مش من الـ scheduling criteria (Topic 3).",
+        "الـ efficiency كلمة عامة، والـ criterion اللي بيتقاس اسمه throughput (Topic 3).",
+        "الـ capacity معناها السيستم يشيل قد إيه، مش كام process بتخلص في وحدة الزمن."
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "الموبايلات شغالة ببطارية، فالـ processors بتاعتها أصغر وأبطأ وبتستهلك أقل. والـ Topic 1 بيقول إن الـ handheld computers مواردها قليلة ومعمولة عشان سهولة الاستخدام وعمر البطارية.",
+       "ow": [
+        null,
+        "الجملة صح: البطارية والحرارة بيحددوا سرعة الـ processor في الموبايل."
+       ]
+      },
+      {
+       "why": "الـ SSDs بتستخدم flash memory، وهي nonvolatile: بتحتفظ بالبيانات من غير كهربا. وفي الـ storage hierarchy في Topic 1 الـ volatile هي الـ registers والـ cache والـ main memory.",
+       "ow": [
+        "True غلط: الـ SSD بيحتفظ ببياناته لما الكهربا تقطع <bdi dir=\"ltr\">(Topic 1)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "الكلمة المهمة هي <b>requires</b>. في الغالب كل core ليه cache بتاعته، بس ممكن الـ cores يشتركوا في cache واحدة، فده اختيار في التصميم مش شرط.",
+       "ow": [
+        "رسمة الـ dual-core في Topic 1 فيها cache جوّه كل core، وده بيخلي True مغرية، بس دي رسمة تصميم شائع مش قاعدة.",
+        null
+       ]
+      },
+      {
+       "why": "الـ Topic 1، الـ dual mode: البرنامج في الـ user mode <i>بيطلب</i> الـ system call، فيحصل trap والـ mode bit يبقى 0. والـ system call نفسها بتتنفذ في الـ <b>kernel mode</b> بس.",
+       "ow": [
+        "الطلب بييجي من الـ user mode بس التنفيذ في الـ kernel mode، فكلمة either غلط (Topic 1).",
+        null
+       ]
+      },
+      {
+       "why": "البرامج عادةً بتوصل للـ system calls عن طريق API عالي المستوى (Win32 وPOSIX وJava API) مش مباشرة: أسهل وأكتر portable (من الكتاب؛ المحاضرات مش بتذكر الـ API).",
+       "ow": [
+        null,
+        "False غلط: المبرمجين عادةً بينادوا API، والـ API هو اللي بيعمل الـ system calls (Silberschatz)."
+       ]
+      },
+      {
+       "why": "الجملة معكوسة. الـ program هو الـ <b>passive</b> entity (ملف على الـ disk)، والـ process هي الـ <b>active</b> (برنامج بيتنفذ) (Topic 2).",
+       "ow": [
+        "الكلمتين متبدلين: الـ program هو الـ passive والـ process هي الـ active (Topic 2).",
+        null
+       ]
+      },
+      {
+       "why": "الـ CPU الواحد بيشغّل process واحدة في المرة؛ والباقي ready أو waiting.",
+       "ow": [
+        null,
+        "الجملة صح: الـ CPU core الواحد بينفذ process واحدة بس في المرة، فكل الـ processes التانية بتبقى في الـ ready أو الـ waiting state (Topic 2، جزء Process State)."
+       ]
+      },
+      {
+       "why": "ده صريح من أنشطة الـ memory-management.",
+       "ow": [
+        "السلايد بيحط \"allocating and deallocating memory space as needed\" كواحد من أنشطة الـ memory management بتاعة الـ OS، فالجملة غلط (Topic 1).",
+        null
+       ]
+      },
+      {
+       "why": "الـ Topic 2: الـ process هي program in execution. البرنامج على الـ disk passive، وبيبقى process active لما الـ executable file يتحمّل في الـ memory.",
+       "ow": [
+        null,
+        "الجملة صح: \"a program in execution\" هو تعريف الـ process في المحاضرة (Topic 2)."
+       ]
+      },
+      {
+       "why": "الـ context switch هو إن الـ CPU يتنقل <b>من process لـ process تانية</b>: يحفظ الـ state بتاعة القديمة في الـ PCB ويحمّل بتاعة الجديدة (Topic 2). أما blocked (waiting) لـ ready فده مجرد تغيير state لما الـ I/O أو الـ event يخلص.",
+       "ow": [
+        "دي حركة سهم \"I/O or event completion\" في رسمة الـ process states، والـ process هناك لسه ماخدتش الـ CPU (Topic 2).",
+        null
+       ]
+      }
+     ]
+    }
+   ]
+  },
   {
    "sections": [
     {
@@ -4465,7 +4681,7 @@ AR.os.exams.push({
      "ans": "<table><tr><th></th><th>Single-level</th><th>Two-level</th></tr><tr><td>الشكل</td><td>directory واحد لـ <b>كل الـ users</b></td><td><b>directory منفصل لكل user</b> (الـ UFD تحت الـ MFD)</td></tr><tr><td>الأسامي</td><td><b>Naming problem</b>: كل الـ files لازم أساميها unique</td><td>users مختلفين ينفع يبقى عندهم <b>نفس الاسم</b>؛ والـ file بيتسمّى بـ <b>path name</b></td></tr><tr><td>الـ Grouping</td><td><b>Grouping problem</b>: مفيش تجميع منطقي</td><td><b>مفيش grouping</b> برضه</td></tr><tr><td>الـ Search</td><td>بيبطأ لما الـ directory يكبر</td><td><b>Search efficient</b></td></tr></table>والخطوة اللي بعدها: الـ <b>tree-structured</b> بيضيف الـ grouping والـ current directory والـ paths."
     },
     {
-     "why": "جه في 4 امتحانات final: 2021/22 و2022/23 و2023/24 (الـ indexed بالتفصيل) و2024/25 (الـ linked والـ indexed)، وكمان أسئلة المراجعة 6 و7. ارسم رسمة صغيرة لكل method لو الوقت يسمح.",
+     "why": "جه في 5 امتحانات final: 2021/22 و2022/23 و2023/24 (الـ indexed بالتفصيل) و2024/25 (الـ linked والـ indexed) و2026/27 (مميزات وعيوب الـ contiguous والـ linked)، وكمان أسئلة المراجعة 6 و7. ارسم رسمة صغيرة لكل method لو الوقت يسمح.",
      "ans": "الـ allocation method هي إزاي الـ disk blocks بتتوزع على الـ files.<br><b>1. Contiguous</b>: كل file واخد blocks ورا بعض.<br>• أحسن performance في أغلب الحالات.<br>• بسيط: محتاجين بس <b>الـ start والـ length</b> (زي mail: يبدأ 19 وطوله 6).<br>• المشاكل: نلاقي مكان، لازم نعرف الحجم مقدمًا، <b>external fragmentation</b>، ومحتاجين compaction (off-line أو on-line).<br><b>2. Linked</b>: كل file عبارة عن linked list من blocks متفرقة.<br>• كل block فيه pointer للي بعده، والـ file بيخلص عند null pointer، ولما نحتاج block جديد بننادي الـ free-space management.<br>• المميزات: مفيش external fragmentation ولا compaction، ومش لازم نعلن الحجم.<br>• العيوب: الـ reliability (pointer يضيع أو يبوظ)، والوصول لـ block محتاج I/Os وseeks كتير، والـ pointers واخدة مساحة.<br>• الـ <b>FAT</b>: نفس الفكرة بس الـ links في table في أول الـ volume (test: 217 → 618 → 339).<br><b>3. Indexed</b>: كل file ليه <b>index block</b> فيه pointers لكل الـ data blocks (jeep → index block 19).<br>• <b>random access</b>، ومن غير external fragmentation، بس فيه <b>overhead الـ index block</b>.<br>• 256 KB و block = 512 byte → index block واحد. ولو الطول مش محدود → <b>linked scheme</b> نربط blocks الـ index ببعض."
     },
     {
@@ -4505,7 +4721,7 @@ AR.os.exams.push({
      "ans": "لما interrupt يحصل، الـ process الشغالة بتتقاطع و<b>الـ state بتاعتها بتتحفظ في الـ PCB بتاعها</b>. وبعدين الـ <b>interrupt service routine</b> بتشتغل عشان تتعامل مع الـ interrupt. لما تخلص، <b>الـ state بتاعة الـ process بترجع</b> والـ process بتكمّل. فالـ overheads هي تكلفة <b>حفظ واسترجاع الـ process state</b> (context switches) وكمان تنفيذ الـ handler (ونسخ الداتا)."
     },
     {
-     "why": "سؤال المراجعة 5 في Topic 8 (سلايد 17)، وكمان في لستة الدكتور \"Performance\". 6 نقط بترتيب السلايد.",
+     "why": "جه في Final 2026/27؛ وسؤال المراجعة 5 في Topic 8 (سلايد 17)، وكمان في لستة الدكتور \"Performance\". 6 نقط بترتيب السلايد.",
      "ans": "الـ I/O عامل كبير في الـ performance: بيشغّل الـ CPU في كود الـ drivers، وبيعمل <b>context switches بسبب الـ interrupts</b>، وبيعمل <b>data copying</b>. وعشان نحسّن:<br>• <b>نقلل الـ context switches</b><br>• <b>نقلل الـ data copying</b><br>• <b>نقلل الـ interrupts</b> بـ transfers كبيرة وsmart controllers وpolling<br>• <b>نستخدم DMA</b><br>• <b>نستخدم hardware أذكى</b><br>• <b>نوازن</b> بين الـ CPU والـ memory والـ bus والـ I/O عشان أعلى throughput"
     },
     {
@@ -4537,15 +4753,15 @@ AR.os.exams.push({
      "ans": "<table><tr><th></th><th>Zombie</th><th>Orphan</th></tr><tr><td>اللي حصل</td><td>الـ <b>child خلص</b>، بس <b>مفيش parent مستنيه</b>: الـ parent لسه ماعملش <code>wait()</code></td><td>الـ <b>parent خلص من غير ما يعمل</b> <code>wait()</code>، فالـ child فضل من غير parent</td></tr><tr><td>لسه شغال؟</td><td>لأ: خلص، والـ status بتاعه بس محفوظ لحد ما الـ parent ياخده</td><td>أيوه، ممكن يكون لسه شغال</td></tr></table>وبعض الـ OSs مش بتسمح للـ child يفضل بعد الـ parent (<b>cascading termination</b>)."
     },
     {
-     "why": "جه في Final 2021/22 وFinal 2024/25. وده \"Process cycle\" اللي في لستة الدكتور؛ ولو قصده الـ CPU–I/O burst cycle يبقى Topic 3 سلايد 2.",
+     "why": "جه في Final 2021/22 وFinal 2024/25 وFinal 2026/27. وده \"Process cycle\" اللي في لستة الدكتور؛ ولو قصده الـ CPU–I/O burst cycle يبقى Topic 3 سلايد 2.",
      "ans": "<pre>        admitted            interrupt            exit\n  new ─────────► ready ◄──────────── running ─────────► terminated\n                   ▲   ───────────────►  │\n                   │   scheduler dispatch│\n   I/O or event    │                     │ I/O or event wait\n   completion      └────── waiting ◄─────┘</pre>• الـ <b>new</b>: الـ process بتتعمل.<br>• الـ <b>ready</b>: مستنية تاخد processor.<br>• الـ <b>running</b>: الـ instructions بتتنفذ.<br>• الـ <b>waiting</b>: مستنية event (إن الـ <bdi dir=\"ltr\">I/O</bdi> يخلص، أو signal).<br>• الـ <b>terminated</b>: خلصت تنفيذ."
     },
     {
-     "why": "جه في Final 2022/23 (وكمان 2021/22 و2024/25). موجود في لستة الدكتور.",
+     "why": "جه في Final 2022/23 (والشروط لوحدها في 2021/22 و2024/25 و2026/27). موجود في لستة الدكتور.",
      "ans": "<b>الشروط</b>: الـ mutual exclusion والـ hold and wait والـ no preemption والـ circular wait (الأربعة مع بعض في نفس الوقت).<br><b>الـ Prevention</b> (امنع شرط واحد):<br>• الـ Mutual exclusion: مش مطلوب للـ resources اللي ينفع تتشارك (read-only files)، بس لازم يتحقق للـ resources اللي ماينفعش تتشارك.<br>• الـ Hold and wait: اطلب كل الـ resources قبل التنفيذ، أو اطلب بس وإنت مش ماسك حاجة (utilization واطي، starvation).<br>• الـ No preemption: الـ process اللي مش قادرة تاخد resource طلبته بتسيب كل الـ resources اللي ماسكاها.<br>• الـ Circular wait: ترتيب كامل (total ordering) للـ resource types؛ والطلب بترتيب تصاعدي."
     },
     {
-     "why": "جه في Final 2022/23 و2025/26 (التعريف) وFinal 2023/24 (الأهداف). موجود في لستة الدكتور.",
+     "why": "جه في Final 2022/23 و2025/26 (التعريف) وFinal 2023/24 و2026/27 (الأهداف). موجود في لستة الدكتور.",
      "ans": "الـ operating system هو برنامج بيقف <b>وسيط بين الـ user بتاع الكمبيوتر والـ hardware</b>. مفيش تعريف واحد متفق عليه، بس:<br>• <b>الـ OS هو resource allocator</b>: بيدير كل الـ resources وبيحكم بين الطلبات المتعارضة عشان الاستخدام يبقى efficient وعادل.<br>• <b>الـ OS هو control program</b>: بيتحكم في تنفيذ البرامج عشان يمنع الأخطاء والاستخدام الغلط للكمبيوتر.<br>• \"كل حاجة الـ vendor بيبعتهالك لما تطلب operating system\" تقريب كويس (بس بيختلف جدًا).<br>• \"البرنامج الوحيد اللي شغال طول الوقت على الكمبيوتر\" هو الـ <b>kernel</b>. وأي حاجة تانية يا system program (جاي مع الـ OS) يا application program.<br><br><b>الأهداف</b>: (1) <b>تشغيل برامج الـ user</b> وتسهيل حل مشاكل الـ user.<br>(2) إن الـ computer system يبقى <b>مريح (convenient)</b> في الاستخدام.<br>(3) استخدام الـ hardware بطريقة <b>efficient</b>."
     },
     {
@@ -4568,3 +4784,71 @@ AR.os.exams.push({
   }
  ]
 });
+
+// Final 2026/2027: Arabic for its copies in the lecture quizzes, in the same order as papers/os.js.
+AR.os.lectures[1].quiz.push(...[
+ [
+  "الـ EPROM دي non-volatile، بتحتفظ بالداتا من غير كهربا (Topic 1).",
+  "الـ SRAM دي volatile بس هي الأسرع، وبتستخدم في الـ cache. دي إجابة السؤال لو قال more speed (Topic 1).",
+  "صح. اتنين بس من الأربعة volatile: الـ SRAM والـ DRAM. والـ DRAM هي الأبطأ لأن الـ cells بتاعتها محتاجة refresh. الامتحانات اللي قبل كده كانت بتسأل عن <b>more</b> speed وإجابتها SRAM، فاقرا الكلمة كويس قبل ما تختار.",
+  "الـ EEPROM دي non-volatile، فغلط في نص السؤال التاني (Topic 1)."
+ ],
+ [
+  "لو الـ latency كبيرة السيستم هيفوّت الـ deadlines.",
+  "صح. الـ interrupt latency هو الوقت من ساعة ما الـ interrupt يوصل لحد ما الـ service routine بتاعته تبدأ. والـ real-time system لازم يلحق الـ deadlines، فالوقت ده لازم يبقى أقل ما يمكن.",
+  "لازم تبقى صغيرة مهما كان الـ scheduling algorithm.",
+  "الصفر مستحيل: الـ CPU لازم يخلّص الـ instruction الحالية ويحفظ الـ state الأول."
+ ],
+ [
+  "الـ dispatcher بيدّي الـ CPU للـ process اللي الـ short-term scheduler اختارها (Topic 3).",
+  "صح. الـ Topic 1، الـ computer startup: الـ bootstrap program بيتحمّل مع فتح الجهاز أو الـ reboot من الـ ROM أو الـ EPROM، وبيجهّز كل حاجة في السيستم، وبعدين يحمّل الـ kernel ويشغّله.",
+  "الـ compiler بيترجم الكود، مش بيشغّل السيستم (Topic 1).",
+  "الـ applications بتشتغل بعد ما الـ kernel يتحمّل (Topic 1)."
+ ],
+ [
+  "صح. الـ Topics 1 و8: الـ device controller بيبلّغ الـ CPU إنه خلّص أو محتاج خدمة عن طريق interrupt.",
+  "في الـ polling الـ CPU هو اللي بيفضل يسأل الـ device، يعني العكس (Topic 8).",
+  "الـ system call طلب من برنامج، مش من device (Topic 1).",
+  "«None» غلط لأن الـ interrupts مناسبة بالظبط (Topic 1)."
+ ],
+ [
+  "صح. الموبايلات شغالة ببطارية، فالـ processors بتاعتها أصغر وأبطأ وبتستهلك أقل. والـ Topic 1 بيقول إن الـ handheld computers مواردها قليلة ومعمولة عشان سهولة الاستخدام وعمر البطارية.",
+  "الجملة صح: البطارية والحرارة بيحددوا سرعة الـ processor في الموبايل."
+ ],
+ [
+  "رسمة الـ dual-core في Topic 1 فيها cache جوّه كل core، وده بيخلي True مغرية، بس دي رسمة تصميم شائع مش قاعدة.",
+  "صح. الكلمة المهمة هي <b>requires</b>. في الغالب كل core ليه cache بتاعته، بس ممكن الـ cores يشتركوا في cache واحدة، فده اختيار في التصميم مش شرط."
+ ],
+ [
+  "الطلب بييجي من الـ user mode بس التنفيذ في الـ kernel mode، فكلمة either غلط (Topic 1).",
+  "صح. الـ Topic 1، الـ dual mode: البرنامج في الـ user mode <i>بيطلب</i> الـ system call، فيحصل trap والـ mode bit يبقى 0. والـ system call نفسها بتتنفذ في الـ <b>kernel mode</b> بس."
+ ]
+]);
+AR.os.lectures[2].quiz.push(...[
+ [
+  "الـ text section فيه كود البرنامج (Topic 2).",
+  "الـ data section فيه الـ global والـ static variables (Topic 2).",
+  "الـ program counter فيه عنوان الـ instruction الجاية، مش داتا (Topic 2).",
+  "صح. الـ Topic 2، الـ process في الـ memory: الـ stack فيه الداتا المؤقتة (function parameters و return addresses و local variables) وبيكبر لتحت."
+ ],
+ [
+  "الكلمتين متبدلين: الـ program هو الـ passive والـ process هي الـ active (Topic 2).",
+  "صح. الجملة معكوسة. الـ program هو الـ <b>passive</b> entity (ملف على الـ disk)، والـ process هي الـ <b>active</b> (برنامج بيتنفذ) (Topic 2)."
+ ],
+ [
+  "صح. الـ Topic 2: الـ process هي program in execution. البرنامج على الـ disk passive، وبيبقى process active لما الـ executable file يتحمّل في الـ memory.",
+  "الجملة صح: \"a program in execution\" هو تعريف الـ process في المحاضرة (Topic 2)."
+ ],
+ [
+  "دي حركة سهم \"I/O or event completion\" في رسمة الـ process states، والـ process هناك لسه ماخدتش الـ CPU (Topic 2).",
+  "صح. الـ context switch هو إن الـ CPU يتنقل <b>من process لـ process تانية</b>: يحفظ الـ state بتاعة القديمة في الـ PCB ويحمّل بتاعة الجديدة (Topic 2). أما blocked (waiting) لـ ready فده مجرد تغيير state لما الـ I/O أو الـ event يخلص."
+ ]
+]);
+AR.os.lectures[3].quiz.push(...[
+ [
+  "صح. الـ Topic 3، الـ scheduling criteria: الـ throughput هو عدد الـ processes اللي بتخلص في وحدة الزمن، وعايزينه أكبر ما يمكن.",
+  "الـ output مش من الـ scheduling criteria (Topic 3).",
+  "الـ efficiency كلمة عامة، والـ criterion اللي بيتقاس اسمه throughput (Topic 3).",
+  "الـ capacity معناها السيستم يشيل قد إيه، مش كام process بتخلص في وحدة الزمن."
+ ]
+]);

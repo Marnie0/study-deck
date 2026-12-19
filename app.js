@@ -41,7 +41,7 @@ function start() {
       lede: 'Only the lectures in each midterm. Read the summary, then answer the doctor’s own questions (past exams, sheets and lecture examples) before the questions written for Study Deck.',
       foot: 'Midterm scope as announced for each course.' },
     fin: { key: 'fin', data: 'final', view: 'final', viz: 'finviz', name: 'final', Name: 'Final', mock: 40, list: FINS,
-      lede: 'Every lecture of each course, for the final exam. Read the summary, replay the animations, then answer the doctors’ own questions (past finals, this year’s midterm, sheets and lecture examples) before the questions written for Study Deck.',
+      lede: 'Every lecture of each course, for the final exam. Read the summary, replay the animations, then answer the doctors’ own questions (past finals, midterms, sheets and lecture examples) before the questions written for Study Deck.',
       foot: 'The final covers every lecture of the course.' }
   };
   const LET = 'ABCDEFGH';
@@ -58,6 +58,8 @@ function start() {
     set(k, v) { cache.set(k, v); try { localStorage.setItem('sd:' + k, JSON.stringify(v)); } catch (e) {} }
   };
   window.addEventListener('storage', e => { if (e.key == null) cache.clear(); else if (e.key.startsWith('sd:')) cache.delete(e.key.slice(3)); window.dispatchEvent(new Event('sd-store')); });
+  // the 2026/27 final was added on top of the OS past papers: keep the paper a returning student had open, once
+  if (!store.get('ospapers27', 0)) { const p = store.get('paper:os', 0); if (p > 0) store.set('paper:os', p + 1); store.set('ospapers27', 1); }
   // HCI was renumbered (this term's lectures 1–4 came first, last year's 1–9 became 5–13): move saved HCI progress with it, once
   (function moveHciProgress() {
     try {
@@ -254,7 +256,7 @@ function start() {
   const FAr = ({ t }) => LANG === 'ar' ? html`<${Ar} t=${t} />` : null;   // the focus texts carry their own Arabic, shown only with the Arabic switch on
   const isEss = (k, n) => { const f = focusOf(k); return !!(f && f.essay && f.essay.lecs.includes(n)); };
   const hotAt = (k, n, i) => { const f = focusOf(k); return f && f.hot ? f.hot.items.filter(h => h.at.some(a => a[0] === n && a[1] === i)) : []; };
-  const EssStamp = ({ small }) => html`<span className=${'ess-stamp' + (small ? ' sm' : '')} title="The doctor said the essay questions focus on this chapter">${small ? 'Essay' : 'Essay focus'}</span>`;
+  const EssStamp = ({ small }) => html`<span className=${'ess-stamp' + (small ? ' sm' : '')} title="Before the 2026/27 final, the doctor said the essay questions focus on this chapter">${small ? 'Essay' : 'Essay focus'}</span>`;
   const scriptOnce = {};
   const loadScript = src => scriptOnce[src] || (scriptOnce[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = () => { s.remove(); res(); }; s.onerror = () => { delete scriptOnce[src]; s.remove(); rej(); }; document.head.appendChild(s); }));
   const loadAr = k => (M[k] && M[k].ar && !(window.AR && window.AR[k])) ? loadScript(dataUrl('ar-' + k)) : Promise.resolve();
@@ -498,7 +500,7 @@ function start() {
     const modeName = { path: 'Path', read: 'Notes', videos: 'Videos', hf: 'Head First', cards: 'Cards', ask: 'Q&A', quiz: 'Quiz', papers: 'Past papers', progress: 'Progress', miss: 'Progress' };
     const openCourse = (k, extra) => { go(Object.assign({ view: 'course', course: k, mode: 'path', lec: lastLec(k), anchor: null, quizPreset: null, cardFocus: null, cardLec: null }, extra || {})); window.scrollTo(0, 0); };
     const dayLetter = d => 'SMTWTFS'[new Date(d * 86400000).getUTCDay()];
-    const vids = levelVideos(), seenV = store.get('seen:videos', []), newVids = vids.some(v => !seenV.includes(v.file));
+    const vids = levelVideos();
     return html`<div className="page home-page">
       <${Topbar} bar=${bar} cur=${null} />
       <main className="content home">
@@ -514,23 +516,23 @@ function start() {
         </div>
         ${vids.length > 0 && html`<button className="vid-ann" onClick=${() => { go({ view: 'videos' }); window.scrollTo(0, 0); }}>
           <span className="va-badge" aria-hidden="true">▶</span>
-          <span className="va-text"><span className="va-k">${newVids ? html`<i>New</i> ` : ''}Videos are here</span>
+          <span className="va-text"><span className="va-k">Videos</span>
             <b>The final exam's essay answers (المقالي), its calculation problems (المسائل) solved step by step, and the lectures explained</b>
-            <span className="ar" dir="rtl" lang="ar">نزّلنا فيديوهات بالعربي: إجابات أسئلة المقالي، وحل مسائل الفاينال خطوة بخطوة، وشرح المحاضرات.</span>
+            <span className="ar" dir="rtl" lang="ar">فيديوهات بالعربي: إجابات أسئلة المقالي، وحل مسائل الفاينال خطوة بخطوة، وشرح المحاضرات.</span>
             <span className="va-sub">${vids.length} video${vids.length === 1 ? '' : 's'} · ${[...new Set(vids.map(v => M[v.k].short))].join(', ')}${vids.some(v => v.kind) ? ' · final exam + lectures' : ''}</span></span>
           <span className="tgo">Watch →</span>
         </button>`}
         <div className="bento">
           ${ORDER.some(([k]) => M[k].fin) && html`<button className="tile t-mid t-fin" onClick=${() => { go({ view: 'final' }); window.scrollTo(0, 0); }}>
             <span className="tm-badge" aria-hidden="true">★</span>
-            <span className="tm-text"><span className="tl">The final is coming</span><b className="tc-title">Final revision</b>
+            <span className="tm-text"><span className="tl">For the final exam</span><b className="tc-title">Final revision</b>
               <span className="tm-sub">${ORDER.filter(([k]) => M[k].fin).length} course${ORDER.filter(([k]) => M[k].fin).length === 1 ? '' : 's'} · every lecture · summaries, animations and ${ORDER.reduce((a, [k]) => a + (M[k].fin ? M[k].fin.prof + M[k].fin.mine : 0), 0)} questions, the doctors’ first</span></span>
             <span className="tm-chips" aria-hidden="true">${ORDER.filter(([k]) => M[k].fin).map(([k]) => html`<i key=${k} className=${'sp-' + k}>${M[k].short}</i>`)}</span>
             <span className="tgo">Open →</span>
           </button>`}
           ${!ORDER.some(([k]) => M[k].fin) && ORDER.some(([k]) => M[k].mid) && html`<button className="tile t-mid" onClick=${() => { go({ view: 'midterm' }); window.scrollTo(0, 0); }}>
             <span className="tm-badge" aria-hidden="true">✎</span>
-            <span className="tm-text"><span className="tl">It’s midterm time</span><b className="tc-title">Midterm revision</b>
+            <span className="tm-text"><span className="tl">For the midterm</span><b className="tc-title">Midterm revision</b>
               <span className="tm-sub">${ORDER.filter(([k]) => M[k].mid).length} course${ORDER.filter(([k]) => M[k].mid).length === 1 ? '' : 's'} · only the midterm lectures · summaries, animations and ${ORDER.reduce((a, [k]) => a + (M[k].mid ? M[k].mid.prof + M[k].mid.mine : 0), 0)} questions, the doctor’s first</span></span>
             <span className="tm-chips" aria-hidden="true">${ORDER.filter(([k]) => M[k].mid).map(([k]) => html`<i key=${k} className=${'sp-' + k}>${M[k].short}</i>`)}</span>
             <span className="tgo">Open →</span>
@@ -1107,7 +1109,7 @@ function start() {
     const [act, setAct] = useState(0);         // the part playing now
     const [, setTick] = useState(0);
     const vref = useRef(null), stage = useRef(null), list = useRef(null), pending = useRef(0);
-    useEffect(() => { arFont(); store.set('seen:videos', [...new Set(store.get('seen:videos', []).concat(all.map(v => v.file)))]); }, [k]);
+    useEffect(() => { arFont(); }, [k]);
     const seen = v => !!store.get(vidKey(v), false);
     const mark = (v, on) => { if (seen(v) !== on) { store.set(vidKey(v), on); setTick(t => t + 1); } };
     const partAt = (v, t) => { let i = 0; (v.chapters || []).forEach((c, j) => { if (c[0] <= t + 0.3) i = j; }); return i; };
