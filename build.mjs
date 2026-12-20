@@ -160,7 +160,8 @@ for (const id of Object.keys(COURSES)) {
 // lecture videos (hosted on Cloudflare R2, not in the repo): videos.json lists them per course; each gets its full URL here
 // { file, title, ar, lecs: [lecture numbers], min, hf?: [chapter, firstPage, lastPage] or [chapter] for the whole chapter, or a list of those,
 //   added?: 'YYYY-MM-DD' (the home page features the course with the newest date, so give it to every new video),
-//   kind?: 'essay' or 'exam' (final exam essays / problems, listed first, essays on top), chapters?: [[startSeconds, en, ar, lecture?]] }
+//   kind?: 'review', 'essay' or 'exam' (final exam review / essays / problems, listed first in that order),
+//   ann?: { en, ar, jump: [[startSeconds, name]] } (announced on top of the home page until it is watched), chapters?: [[startSeconds, en, ar, lecture?]] }
 // its thumbnail is public/vid/<file name>.webp (2:1, a frame of the video's title card); without one the page shows the title
 const posterOf = f => { const p = 'vid/' + f.replace(/\.mp4$/, '.webp'); return existsSync('public/' + p) ? { poster: p + '?v=' + createHash('sha256').update(readFileSync('public/' + p)).digest('hex').slice(0, 8) } : null; };
 if (existsSync('videos.json')) {

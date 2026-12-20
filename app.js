@@ -468,14 +468,31 @@ function start() {
 
   /* ════════════ HOME: video spotlight, a past-paper question, bento tiles ════════════ */
   /* the home's video spotlight: the course whose videos went up last (videos.json "added"), its next unwatched video, then the others */
-  function Spotlight({ vids, go, openCourse }) {
+  /* the announcement on top of the home page: the newest video with an `ann` in videos.json, until it is watched */
+  const annVid = vids => vids.filter(v => v.ann && !store.get(vidKey(v), false)).sort((a, b) => (b.added || '') < (a.added || '') ? -1 : 1)[0] || null;
+  function Announce({ v, openCourse }) {
+    const play = t => { wantVid = { file: v.file, t }; openCourse(v.k, { mode: 'videos' }); };
+    useEffect(() => { arFont(); }, []);
+    return html`<section className="ann" aria-label="Announcement">
+      ${v.poster && html`<button className="ann-poster" onClick=${() => play(0)} aria-label=${'Play: ' + v.title}><img src=${v.poster} alt="" width="880" height="440" decoding="async" /><span className="vt-go" aria-hidden="true">▶</span><span className="vt-min">${v.min} min</span></button>`}
+      <div className="ann-text">
+        <p className="ann-k"><b>★ Important</b><span>${M[v.k].name}</span></p>
+        <h2>${v.title}</h2>
+        <p>${v.ann.en}</p>
+        <p className="vt-ar" dir="rtl" lang="ar">${v.ann.ar}</p>
+        <div className="ann-go"><button className="ann-main" onClick=${() => play(0)}>▶ Watch the review</button>${(v.ann.jump || []).map(([t, n]) => html`<button key=${t} onClick=${() => play(t)}><i>${mmss(t)}</i>${n}</button>`)}</div>
+      </div>
+    </section>`;
+  }
+  function Spotlight({ vids, ann, go, openCourse }) {
     const newest = k => vids.reduce((a, v) => v.k === k && (v.added || '') > a ? v.added : a, '');
     const k = [...new Set(vids.map(v => v.k))].sort((a, b) => newest(b) < newest(a) ? -1 : newest(b) > newest(a) ? 1 : 0)[0];
     const seen = v => !!store.get(vidKey(v), false), by = (a, b) => vidRank(b) && vidRank(a) ? vidRank(a) - vidRank(b) : vidRank(b) - vidRank(a) || a.lecs[0] - b.lecs[0];
     const mine = vids.filter(v => v.k === k).sort(by), rest = vids.filter(v => v.k !== k).sort(by);
-    const v = mine.find(x => !seen(x)) || mine[0], fresh = Date.now() - new Date(newest(k)) < 30 * 86400000;
-    const more = mine.filter(x => x !== v).concat(rest).slice(0, 3);
-    const name = x => x.title.replace(/^Lecture \d+ · /, ''), lec = x => x.kind ? 'Final exam' : (x.lecs.length > 1 ? 'Lectures ' : 'Lecture ') + x.lecs.join(' & ');
+    const main = ann ? mine.filter(x => x.file !== ann.file) : mine;   // the announced video is already above
+    const v = main.find(x => !seen(x)) || main[0] || mine[0], fresh = Date.now() - new Date(newest(k)) < 30 * 86400000;
+    const more = main.filter(x => x !== v).concat(rest).slice(0, 3);
+    const name = x => x.title.replace(/^Lecture \d+ · /, ''), lec = x => x.kind === 'review' ? 'Final review' : x.kind ? 'Final exam' : (x.lecs.length > 1 ? 'Lectures ' : 'Lecture ') + x.lecs.join(' & ');
     const play = (x, t) => { wantVid = { file: x.file, t: t || 0 }; openCourse(x.k, { mode: 'videos' }); };
     // a few parts spread over the video, without its opening and summary
     const ch = (v.chapters || []).slice(1, -1), step = Math.max(1, ch.length / 4), parts = ch.length > 4 ? [0, 1, 2, 3].map(i => ch[Math.floor(i * step + step / 2)]) : ch;
@@ -568,7 +585,7 @@ function start() {
     const modeName = { path: 'Path', read: 'Notes', videos: 'Videos', hf: 'Head First', cards: 'Cards', ask: 'Q&A', quiz: 'Quiz', papers: 'Past papers', progress: 'Progress', miss: 'Progress' };
     const openCourse = (k, extra) => { go(Object.assign({ view: 'course', course: k, mode: 'path', lec: lastLec(k), anchor: null, quizPreset: null, cardFocus: null, cardLec: null }, extra || {})); window.scrollTo(0, 0); };
     const dayLetter = d => 'SMTWTFS'[new Date(d * 86400000).getUTCDay()];
-    const vids = levelVideos();
+    const vids = levelVideos(), ann = annVid(vids);
     // tiles that sit in different places with and without videos on the level
     const contTile = cont ? html`<button className=${'tile t-cont sp-' + cont.course} onMouseEnter=${() => prefetch(cont.course)} onPointerDown=${() => prefetch(cont.course)} onClick=${() => go(Object.assign({}, cont, { view: 'course' }))}>
               <span className="ring" style=${{ '--p': contPct }} aria-hidden="true"><i>${contPct}%</i></span>
@@ -616,8 +633,9 @@ function start() {
             <button className="hsearch" onClick=${openSearch}>${Icon.search}<span>Search notes and papers…</span><kbd>/</kbd></button>
           </div>
         </div>
+        ${ann && html`<${Announce} v=${ann} openCourse=${openCourse} />`}
         <div className="htop">
-          ${vids.length > 0 ? html`<${Spotlight} vids=${vids} go=${go} openCourse=${openCourse} />` : html`<div className="hstack">${contTile}<div>${dueTile}${accTile}</div></div>`}
+          ${vids.length > 0 ? html`<${Spotlight} vids=${vids} ann=${ann} go=${go} openCourse=${openCourse} />` : html`<div className="hstack">${contTile}<div>${dueTile}${accTile}</div></div>`}
           <${HomeQuestion} key=${LEVEL.id} level=${LEVEL.id} lang=${lang} openCourse=${openCourse} />
         </div>
         <div className="bento">
@@ -683,6 +701,7 @@ function start() {
             <li><b>4</b><span>Sit a timed mock ${kd.name}</span></li>
           </ol>
         </div>
+        ${kd.key === 'fin' && rows.filter(r => !focusOf(r.k) && (M[r.k].videos || []).some(isStar)).map(r => html`<div key=${'sv-' + r.k} className=${'fp-wrap sp-' + r.k}><p className="fp-course">${M[r.k].name}</p><${StarVideos} k=${r.k} /></div>`)}
         ${kd.key === 'fin' && rows.filter(r => focusOf(r.k)).map(r => html`<div key=${'fp-' + r.k} className=${'fp-wrap sp-' + r.k}><p className="fp-course">${M[r.k].name}</p><${FocusPanel} k=${r.k} to=${x => open(r.k, x)} /></div>`)}
         <div className="mid-grid">
           ${rows.map(({ k, m, acc, seen, total, rev }) => html`<article key=${k} className=${'mid-card sp-' + k}>
@@ -789,6 +808,7 @@ function start() {
               <button className="btn ghost" onClick=${() => go({ view: kd.view })}>All ${kd.name} courses</button>
             </div>
           </header>
+          ${kd.key === 'fin' && html`<${StarVideos} k=${k} />`}
           ${kd.key === 'fin' && focusOf(k) && html`<${FocusPanel} k=${k} to=${x => { go(x); window.scrollTo(0, 0); }} />`}
           ${lecs.map(l => html`<section key=${l.n} className=${'rev-lec' + (kd.key === 'fin' && isEss(k, l.n) ? ' ess' : '')} id=${kd.key + '-' + l.n}>
             <h3><span className="sec">L${l.n}</span>${l.title}${kd.key === 'fin' && isEss(k, l.n) ? html` <${EssStamp} />` : null}</h3>
@@ -873,6 +893,10 @@ function start() {
 
   /* ════════════ EXAM FOCUS: the essay chapters and the topics the doctors called important ════════════ */
   // to(extra) opens the course with extra nav (mode, lec, anchor…), so the panel works on the course page and on the Final page
+  function StarVideos({ k, go }) {
+    const vs = focusOf(k) ? [] : (M[k].videos || []).filter(isStar);
+    return vs.length ? html`<div className="vidblock starvids">${vs.map(v => html`<${VideoCard} key=${v.file} v=${v} k=${k} go=${go} />`)}</div>` : null;
+  }
   function FocusPanel({ k, to }) {
     const f = focusOf(k);
     const [ok, setOk] = usePersist('focus:' + k, []);
@@ -886,7 +910,7 @@ function start() {
         <p className="eyebrow">Exam focus · ${c.short} final${f.updated ? ' · ' + f.updated : ''}</p>
         <h3>What the doctors pointed at</h3>
       </header>
-      ${(c.videos || []).filter(v => v.kind === 'essay').map(v => html`<div key=${v.file} className="vidblock"><${VideoCard} v=${v} k=${k} /></div>`)}
+      ${(c.videos || []).filter(isStar).map(v => html`<div key=${v.file} className="vidblock"><${VideoCard} v=${v} k=${k} /></div>`)}
       ${f.essay && html`<div className="fp-ess">
         <${EssStamp} />
         <p><${H} h=${f.essay.en} /><${FAr} t=${f.essay.ar} /></p>
@@ -950,6 +974,7 @@ function start() {
       </div>`;
     }
     return html`<section className="path" aria-label="Lecture path">
+      <${StarVideos} k=${k} />
       ${focusOf(k) && html`<${FocusPanel} k=${k} to=${x => { go(x); window.scrollTo(0, 0); }} />`}
       <div className="map">
         <svg className="map-line" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
@@ -1114,7 +1139,8 @@ function start() {
   const vidKey = v => 'vid:' + v.file;
   const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   // every video of the open level, for the Videos page and the home announcement
-  const vidRank = v => v.kind === 'essay' ? 1 : v.kind === 'exam' ? 2 : 0;   // final exam videos: essays, then problems
+  const vidRank = v => v.kind === 'review' ? 1 : v.kind === 'essay' ? 2 : v.kind === 'exam' ? 3 : 0;   // final exam videos: review, essays, then problems
+  const isStar = v => v.kind === 'review' || v.kind === 'essay';   // "watch before the final"
   const levelVideos = () => ORDER.flatMap(([k]) => (M[k].videos || []).map(v => Object.assign({ k }, v)));
   // one video: press to open the player (nothing downloads before that); chapters jump to a part.
   // In a lecture's notes (lecN), that lecture's chapters are marked and offered first.
@@ -1133,12 +1159,12 @@ function start() {
     const chs = v.chapters || [];
     // the Head First chapters it goes with: [chapter] or [chapter, firstPage, lastPage]
     const hfs = v.hf || [], hfPages = hfs.find(h => h.length > 1), hfHere = hfs.filter(h => h[0] === lecN);
-    const mine = lecN != null ? chs.filter(c => c[3] === lecN) : [];
+    const mine = lecN != null ? chs.filter(c => c[3] === lecN).slice(0, v.kind === 'review' ? 1 : 99) : [];
     return html`<div className=${'vidcard' + (open ? ' open' : '') + (seen ? ' seen' : '') + (v.kind ? ' exam' : '')}>
       <div className="vidhead">
         <button className="vidplay" onClick=${() => { pending.current = null; setOpen(o => !o); }} aria-expanded=${String(open)}>
           <span className="vidicon" aria-hidden="true">${open ? '✕' : '▶'}</span>
-          <span className="vidtext">${v.kind === 'essay' && html`<i className="vidstar">★ Watch before the final</i>`}<b>${v.title}</b><span className="ar" dir="rtl" lang="ar">${v.ar}</span>
+          <span className="vidtext">${isStar(v) && html`<i className="vidstar">★ Watch before the final</i>`}<b>${v.title}</b><span className="ar" dir="rtl" lang="ar">${v.ar}</span>
             <small>${v.min} min video${hfPages ? ' · goes with Head First pages ' + hfPages[1] + '–' + hfPages[2] : hfs.length ? ' · also in the Head First chapter' + (hfs.length > 1 ? 's' : '') : ''}${chs.length ? ' · ' + chs.length + ' parts' : ''}</small></span>
         </button>
         <button className=${'btn small readmark' + (seen ? ' on' : '')} aria-pressed=${String(seen)} onClick=${() => mark(!seen)}>${seen ? '✓ Watched' : 'Mark watched'}</button>
@@ -1196,7 +1222,7 @@ function start() {
       </button></li>`;
     const part = (x, c, i, on) => html`<li key=${c[0]}><button className=${on ? 'on' : ''} aria-current=${on ? 'true' : null} onClick=${() => play(x, c[0])}><span className="vt-t">${mmss(c[0])}</span><span>${c[1]}</span></button></li>`;
     const chs = (v && v.chapters) || [];
-    const hfs = v ? (v.hf || []) : [], hot = (feat.chapters || []).filter((c, i) => feat.kind ? c[3] : i > 0).slice(0, 5);
+    const hfs = v ? (v.hf || []) : [], hot = (feat.chapters || []).filter((c, i, a) => feat.kind === 'review' ? c[3] && a.findIndex(x => x[3] === c[3]) === i : feat.kind ? c[3] : i > 0).slice(0, 5);
     return html`<section className="vt" aria-label=${'Videos of ' + M[k].name}>
       <div className="vt-head">
         <div><p className="eyebrow">Videos</p><h2>Watch ${M[k].name}</h2>
@@ -1208,7 +1234,7 @@ function start() {
         ${!v ? html`
           <button className="vt-poster" onClick=${() => play(feat, 0)} aria-label=${'Play: ' + feat.title}>${thumb(feat, true)}<span className="vt-big" aria-hidden="true">▶</span></button>
           <div className="vt-info">
-            <p className="vt-tag">${feat.kind === 'essay' ? '★ Watch before the final' : done ? 'Up next' : 'Start here'}</p>
+            <p className="vt-tag">${isStar(feat) ? '★ Watch before the final' : done ? 'Up next' : 'Start here'}</p>
             <h3>${feat.title}</h3><p className="vt-ar" dir="rtl" lang="ar">${feat.ar}</p>
             ${hot.length > 0 && html`<ol className="vt-parts">${hot.map((c, i) => part(feat, c, i, false))}</ol>`}
             <button className="vt-btn main" onClick=${() => play(feat, 0)}>▶ Play · ${feat.min} min</button>
@@ -1228,7 +1254,7 @@ function start() {
           </div>`}
       </div>
 
-      ${ex.length > 0 && html`<div className="vt-sec"><h3>The final exam</h3><span className="vt-ar" dir="rtl" lang="ar">المقالي والمسائل</span></div><ol className="vt-grid two">${ex.map(card)}</ol>`}
+      ${ex.length > 0 && html`<div className="vt-sec"><h3>The final exam</h3><span className="vt-ar" dir="rtl" lang="ar">${ex.some(x => x.kind === 'review') ? 'مراجعة أهم المواضيع' : 'المقالي والمسائل'}</span></div><ol className="vt-grid two">${ex.map(card)}</ol>`}
       ${lv.length > 0 && html`<div className="vt-sec"><h3>Lecture by lecture</h3><span className="vt-ar" dir="rtl" lang="ar">شرح المحاضرات</span></div><ol className="vt-grid">${lv.map(card)}</ol>`}
     </section>`;
   }
@@ -1246,8 +1272,8 @@ function start() {
           <div className="row mid-links"><button className="linkbtn mid-back" onClick=${() => go({ view: 'shelf' })}>← Home</button></div>
           <p className="hello-k">${LEVEL.name} · ${LEVEL.sem}</p>
           <h1>Videos</h1>
-          <p>${all.length} video${all.length === 1 ? '' : 's'} · ${mins} minutes · explained in Egyptian Arabic. The final exam's essay questions with the answers to write, its calculation problems solved step by step, and the lectures.</p>
-          <p className="ar" dir="rtl" lang="ar">فيديوهات بالعربي: إجابات أسئلة المقالي، وحل مسائل الفاينال خطوة بخطوة، وشرح المحاضرات.</p>
+          <p>${all.length} video${all.length === 1 ? '' : 's'} · ${mins} minutes · explained in Egyptian Arabic. Reviews of the important topics, the final exam's essay questions and calculation problems solved, and the lectures.</p>
+          <p className="ar" dir="rtl" lang="ar">فيديوهات بالعربي: مراجعة أهم المواضيع، وإجابات أسئلة المقالي، وحل مسائل الفاينال خطوة بخطوة، وشرح المحاضرات.</p>
         </div>
         ${ks.map(k => html`<section key=${k} className=${'vid-course sp-' + k}><${CourseVideos} k=${k} go=${go} /></section>`)}
       </main>
