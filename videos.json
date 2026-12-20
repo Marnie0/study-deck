@@ -764,6 +764,27 @@
           [699.3, "Two essay questions from the book", "مقالي من الكتاب"],
           [728, "The book's questions, and five on the whole lecture", "أسئلة الكتاب · وخمسة على المحاضرة كلها"],
           [844.8, "Summary", "الخلاصة"]
+        ] },
+      { "file": "QA-L6-final.mp4", "added": "2026-12-20", "title": "Lecture 6 · Software Quality Assurance (SQA)", "ar": "المحاضرة 6 · Software Quality Assurance", "lecs": [6], "hf": [6], "min": 13,
+        "chapters": [
+          [0, "Software quality assurance: what this lecture is about", "مقدمة المحاضرة"],
+          [23.6, "What quality is", "يعني إيه quality"],
+          [45.8, "The eight quality factors", "الـ 8 quality factors"],
+          [95.8, "Try it yourself: which factor is it?", "جرّب بنفسك: أنهي factor؟"],
+          [129.4, "SQA vs SQC", "SQA / SQC"],
+          [162.7, "Testing vs QA, and the tasks of each", "Testing / QA · مهام كل واحد"],
+          [234.5, "ITSM: service support and service delivery", "ITSM · Support / Delivery"],
+          [269.3, "Quality management in organizations", "Quality management"],
+          [290.6, "Three team structures: who the testers report to", "الـ 3 structures · الـ testers تبع مين"],
+          [354.4, "Metrics vs indicators, and the two types of metrics", "Metrics / Indicators · أنواع الـ metrics"],
+          [394.3, "The nine common metrics, explained", "الـ 9 metrics · شرحهم"],
+          [447.5, "Final 2025/2026 essay: the nine metrics, with the model answer", "سؤال الفاينال المقالي: الـ 9 metrics · محلول"],
+          [497.5, "The nine quality indicators", "الـ 9 indicators"],
+          [553.1, "Defect indicators: an example with numbers", "مثال بالأرقام"],
+          [580.4, "Two essay questions from the book", "مقالي من الكتاب"],
+          [606.8, "Exam and book questions: multiple choice", "أسئلة الامتحانات والكتاب: اختياري"],
+          [684.6, "The book's true/false questions", "أسئلة الكتاب: صح وغلط"],
+          [731.1, "Summary", "الخلاصة"]
         ] }
     ]
   }
