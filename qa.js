@@ -6,6 +6,34 @@ COURSES.qa = {
  "short": "Quality",
  "code": "22H211-CS-EN-T1",
  "by": "Prof. Dr. Arabi Keshk, Prof. Mahmoud Gadallah",
+ "focus": {
+  "hot": {
+   "en": "From classmates' notes: topics the doctor called important during the 2026/27 lectures. They all come from <b>Lectures 6 to 10</b>. In the 2025/2026 final, four of the eight written questions were on these topics (marked below); the other four came from <b>Lectures 3, 4 and 5</b>: branch and condition coverage, the triangle test cases, the queue, and web page testing. So start here, but do not skip those. It is a guide, not a promise for the next exam. Tick each one when you can explain it without notes.",
+   "ar": "من ملاحظات زمايل من الدفعة: مواضيع الدكتور قال عليها مهمة في محاضرات <bdi dir=\"ltr\">2026/27</bdi>، وكلها من <b>المحاضرات 6 لـ 10</b>. في فاينال <bdi dir=\"ltr\">2025/2026</bdi>، 4 من الـ 8 أسئلة المقالي كانوا من المواضيع دي (متعلّم عليهم تحت)، والـ 4 التانيين من <b>المحاضرات 3 و4 و5</b>: الـ branch والـ condition coverage، والـ test cases بتاعة المثلث، والـ queue، والـ web page testing. فابدأ من هنا، بس ماتسيبش دول. دي بتوجّهك، مش ضمان للامتحان الجاي. علّم على كل واحد لما تعرف تشرحه من غير ما تبص.",
+   "items": [
+    {"t": "CMM: what it is and its components", "ar": "الـ CMM: يعني إيه، والـ components بتاعته", "at": [[7, 1], [7, 2]], "vid": ["QA-L7-final.mp4", 47.2], "g": "CMM and ISO 9000", "g_ar": "الـ CMM والـ ISO 9000"},
+    {"t": "The five levels of CMM", "ar": "الـ 5 levels بتوع الـ CMM", "at": [[7, 3]], "vid": ["QA-L7-final.mp4", 125.2], "came": "Final 2025/26 essay"},
+    {"t": "ISO 9000 and its 20 elements", "ar": "الـ ISO 9000 والـ 20 elements بتوعه", "at": [[7, 5], [7, 6]], "vid": ["QA-L7-final.mp4", 416], "came": "Final 2025/26 essay"},
+    {"t": "The eight quality management principles", "ar": "الـ 8 quality management principles", "at": [[7, 7]], "vid": ["QA-L7-final.mp4", 590.6]},
+    {"t": "Software engineering standards", "ar": "الـ Software engineering standards", "at": [[7, 9]], "vid": ["QA-L7-final.mp4", 629.5]},
+    {"t": "Six Sigma: the definitions", "ar": "تعريفات الـ Six Sigma", "at": [[8, 0]], "vid": ["QA-L8-final.mp4", 22.2], "g": "Six Sigma", "g_ar": "الـ Six Sigma"},
+    {"t": "The methodology: DMAIC", "ar": "الـ methodology: الـ DMAIC", "at": [[8, 3], [10, 1]], "vid": ["QA-L8-final.mp4", 180.3], "came": "Final 2025/26 essay"},
+    {"t": "The principles of Six Sigma", "ar": "الـ principles بتوع الـ Six Sigma", "at": [[8, 5]], "vid": ["QA-L8-final.mp4", 458.7]},
+    {"t": "Six Sigma belts", "ar": "الـ Six Sigma belts", "at": [[8, 7], [10, 7]], "vid": ["QA-L8-final.mp4", 505.9]},
+    {"t": "Six Sigma tools", "ar": "الـ Six Sigma tools", "at": [[8, 8], [10, 7]], "vid": ["QA-L8-final.mp4", 529.5]},
+    {"t": "Lean and Six Sigma", "ar": "الـ Lean والـ Six Sigma", "at": [[10, 0], [10, 3], [10, 4]], "vid": ["QA-L10-final.mp4", 103.7]},
+    {"t": "What quality is", "ar": "يعني إيه quality", "at": [[6, 0]], "vid": ["QA-L6-final.mp4", 23.6], "g": "Software Quality Assurance", "g_ar": "الـ SQA"},
+    {"t": "The eight quality factors", "ar": "الـ 8 quality factors", "at": [[6, 1]], "vid": ["QA-L6-final.mp4", 45.8]},
+    {"t": "SQA vs SQC", "ar": "الفرق بين الـ SQA والـ SQC", "at": [[6, 2]], "vid": ["QA-L6-final.mp4", 129.4]},
+    {"t": "Testing vs QA", "ar": "الفرق بين الـ testing والـ QA", "at": [[6, 3]], "vid": ["QA-L6-final.mp4", 162.7]},
+    {"t": "The tasks and role of testing", "ar": "الـ tasks والـ role بتوع الـ testing", "at": [[6, 3]], "vid": ["QA-L6-final.mp4", 162.7]},
+    {"t": "Quality metrics", "ar": "الـ quality metrics", "at": [[6, 6]], "vid": ["QA-L6-final.mp4", 394.3], "came": "Final 2025/26 essay"},
+    {"t": "Quality indicators", "ar": "الـ quality indicators", "at": [[6, 7]], "vid": ["QA-L6-final.mp4", 497.5]},
+    {"t": "The four types of maintenance", "ar": "الـ 4 types بتوع الـ maintenance", "at": [[9, 3], [9, 4]], "vid": ["QA-L9-final.mp4", 156.4], "came": "Midterm 2026/27", "g": "Software maintenance", "g_ar": "الـ Software maintenance"},
+    {"t": "The maintenance process, with its drawing", "ar": "الـ maintenance process والرسمة بتاعتها", "at": [[9, 8]], "vid": ["QA-L9-final.mp4", 477.1]}
+   ]
+  }
+ },
  "lectures": [
   {
    "n": 1,

@@ -79,6 +79,7 @@ const originOf = q => !q.src ? 'extra' : /^(exam|midterm)\b/i.test(q.src) ? 'exa
 mkdirSync('data', { recursive: true });
 const manifest = {};
 for (const [id, c] of Object.entries(COURSES)) {
+  for (const h of (c.focus && c.focus.hot || { items: [] }).items) for (const [n, i] of h.at) if (!c.lectures.some(l => l.n === n && l.notes[i])) throw new Error(`focus of ${id}: "${h.t}" points at no section ${n}/${i}`);
   const json = JSON.stringify(c);
   writeFileSync(`data/${id}.js`, `(window.COURSES=window.COURSES||{})[${JSON.stringify(id)}]=JSON.parse(${JSON.stringify(json)});\n`);
   manifest[id] = {
@@ -168,6 +169,7 @@ if (existsSync('videos.json')) {
   const V = JSON.parse(readFileSync('videos.json', 'utf8'));
   for (const [id, list] of Object.entries(V.courses)) {
     if (!manifest[id]) throw new Error('videos.json: no course ' + id);
+    for (const h of (manifest[id].focus && manifest[id].focus.hot || { items: [] }).items) if (h.vid && !list.some(v => v.file === h.vid[0] && (v.chapters || []).some(c => c[0] === h.vid[1]))) throw new Error(`focus of ${id}: "${h.t}" points at no video part`);
     manifest[id].videos = list.map(v => Object.assign({ src: V.base + encodeURIComponent(v.file) }, posterOf(v.file), v, v.hf && { hf: Array.isArray(v.hf[0]) ? v.hf : [v.hf] })); // the page always gets a list
   }
 }

@@ -251,7 +251,8 @@ function start() {
   const arCard = (k, id) => { const m = /^(\d+)-(\d+)$/.exec(id || ''); const L = m && arLec(k, m[1]); return (L && L.cards && L.cards[+m[2]]) || null; };
   const Ar = ({ t, cls }) => t ? html`<span className=${'ar' + (cls ? ' ' + cls : '')} dir="rtl" lang="ar" dangerouslySetInnerHTML=${{ __html: t }}></span>` : null;
   /* exam focus (a course's `focus`, copied to the manifest): the chapters the doctors said the essay questions focus on,
-     and topics they called important in the lectures, each pointing at its note sections ([lecture, section index]) */
+     and topics they called important in the lectures, each pointing at its note sections (at: [lecture, section index]);
+     an item can also carry vid: [file, second] (a part of a lecture video), came: the exam that asked it, g: the group it starts */
   const focusOf = k => (M[k] && M[k].focus) || null;
   const FAr = ({ t }) => LANG === 'ar' ? html`<${Ar} t=${t} />` : null;   // the focus texts carry their own Arabic, shown only with the Arabic switch on
   const isEss = (k, n) => { const f = focusOf(k); return !!(f && f.essay && f.essay.lecs.includes(n)); };
@@ -926,11 +927,11 @@ function start() {
       ${f.hot && html`<div className="fp-hot">
         <div className="fp-hot-h"><h4>Called important in the lectures</h4><span className="fp-count">${ok.filter(i => i < f.hot.items.length).length} of ${f.hot.items.length} ready</span></div>
         <p className="fp-src"><${H} h=${f.hot.en} /><${FAr} t=${f.hot.ar} /></p>
-        <ol>${f.hot.items.map((h, i) => html`<li key=${i} className=${ok.includes(i) ? 'done' : ''}>
+        <ol>${f.hot.items.map((h, i) => html`<${React.Fragment} key=${i}>${h.g && html`<li className="fp-g">${h.g}<${FAr} t=${h.g_ar} /></li>`}<li className=${ok.includes(i) ? 'done' : ''}>
           <button className="fp-tick" aria-pressed=${String(ok.includes(i))} title="I can explain this without notes" onClick=${() => tick(i)}>${ok.includes(i) ? '✓' : ''}</button>
-          <span className="fp-t"><${H} h=${h.t} />${isEssTopic(k, h) ? html` <${EssStamp} small />` : null}<${FAr} t=${h.ar} /></span>
-          <span className="fp-links">${h.at.map(([n, si], j) => html`<button key=${j} className="fp-link" onClick=${() => to({ mode: 'read', lec: n, anchor: 'sec-' + n + '-' + si })}>L${n} §${si + 1}</button>`)}</span>
-        </li>`)}</ol>
+          <span className="fp-t"><${H} h=${h.t} />${isEssTopic(k, h) ? html` <${EssStamp} small />` : null}${h.came && html` <span className="fp-came">${h.came}</span>`}<${FAr} t=${h.ar} /></span>
+          <span className="fp-links">${h.at.map(([n, si], j) => html`<button key=${j} className="fp-link" onClick=${() => to({ mode: 'read', lec: n, anchor: 'sec-' + n + '-' + si })}>L${n} §${si + 1}</button>`)}${h.vid && html`<button className="fp-link vid" aria-label=${'Watch: ' + strip(h.t)} onClick=${() => { wantVid = { file: h.vid[0], t: h.vid[1] }; to({ mode: 'videos' }); }}>▶ ${mmss(h.vid[1])}</button>`}</span>
+        </li></${React.Fragment}>`)}</ol>
       </div>`}
     </section>`;
   }
