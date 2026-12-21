@@ -863,6 +863,30 @@
           [569.4, "Final and midterm questions", "أسئلة الفاينال والـ midterm"],
           [602.9, "Practice: multiple choice, true/false", "تدريب: اختياري · صح وغلط"],
           [673.2, "Summary", "الخلاصة"]
+        ] },
+      { "file": "QA-L9-final.mp4", "added": "2026-12-21", "title": "Lecture 9 · Software Maintenance", "ar": "المحاضرة 9 · Software Maintenance", "lecs": [9], "hf": [9], "min": 12,
+        "chapters": [
+          [0, "Software maintenance: what this lecture is about", "مقدمة المحاضرة"],
+          [20.8, "Maintenance in the software life cycle, and its definition", "الـ life cycle · تعريف الـ maintenance"],
+          [69.9, "Cost distribution of the life cycle", "Cost distribution"],
+          [97.7, "The three reasons, the four aims, and the need for maintenance", "3 reasons · 4 aims · Need for maintenance"],
+          [156.4, "The four types of maintenance", "الـ 4 types"],
+          [173.5, "Corrective maintenance", "1. Corrective"],
+          [198.6, "Adaptive maintenance", "2. Adaptive"],
+          [225, "Perfective maintenance", "3. Perfective"],
+          [248.6, "Preventive maintenance", "4. Preventive"],
+          [269.4, "Choosing the type, and comparing the four types", "اختار الـ type · مقارنة الـ 4 types"],
+          [312.9, "Which type takes the most effort (midterm question)", "Maintenance effort · سؤال midterm"],
+          [336.1, "Exercise: which type is it?", "تمرين: أنهي type؟"],
+          [371.1, "The hardest sheet question, solved", "أصعب سؤال في الـ sheet · محلول"],
+          [419.7, "Software evolution, maintenance problems and the three solutions", "Software evolution · المشاكل · 3 solutions"],
+          [477.1, "Drawing the maintenance process, step by step", "رسمة الـ maintenance process"],
+          [522.1, "The ripple effect, and a memory trick for the phases", "Ripple effect · حيلة الرسمة"],
+          [544.3, "Sheet question: draw the maintenance process, solved", "سؤال الرسم من الـ sheet · محلول"],
+          [581.9, "Expected essay questions", "المقالي المتوقع"],
+          [598.6, "Midterm questions", "أسئلة الـ midterm"],
+          [639.7, "Practice: multiple choice, true/false", "تدريب: اختياري · صح وغلط"],
+          [710, "Summary", "الخلاصة"]
         ] }
     ]
   }
