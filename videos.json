@@ -694,26 +694,6 @@
           [974.1, "What to study first if time is short", "ذاكر المقالي بالترتيب ده"],
           [995.9, "Summary in numbers", "الخلاصة بالأرقام"]
         ] },
-      { "file": "QA-Assignments-Solved-final.mp4", "added": "2026-12-21", "kind": "assign", "title": "The course assignments, solved step by step", "ar": "حل أسايمنتات الـ Quality خطوة بخطوة", "lecs": [4, 9], "min": 12,
-        "chapters": [
-          [0, "The three assignments: what this video covers", "مقدمة الأسايمنتات"],
-          [22.2, "Assignment 1 · The triangle problem: what is asked (Final 2025/26 essay)", "أسايمنت 1 · المثلث: المطلوب", 4],
-          [48.2, "Function testing: the five groups of test cases, solved", "Function testing · محلول"],
-          [129.2, "Running the code by hand, and the control flow graph", "نشغّل الكود · Control flow graph"],
-          [178.3, "Statement coverage: two test cases are enough", "Statement coverage · محلول"],
-          [237.6, "Branch coverage: three test cases", "Branch coverage"],
-          [272.8, "Condition coverage: the 11 conditions", "Condition coverage"],
-          [302.4, "Path coverage: the eight possible paths", "Path coverage · محلول"],
-          [376.8, "Assignment 2 · OOP testing: the four questions, answered", "أسايمنت 2 · أسئلة الـ OOP testing · محلولة", 4],
-          [431.4, "The Queue's states", "Queue states"],
-          [459.1, "Assignment 2 · The Queue: MM and the 14 function pairs (Final 2025/26 essay)", "أسايمنت 2 · الـ Queue: الـ MM والـ FP · محلول", 4],
-          [524.2, "The 14 pairs, written as in the exam", "زي ورقة الامتحان"],
-          [543.1, "Assignment 3 · Maintenance sheet: which type is the exception?", "أسايمنت 3 · Maintenance: مين الاستثناء؟ · محلول", 9],
-          [591.3, "Definition and reasons, aims, and cost distribution, answered", "التعريف والأسباب · الـ aims · الـ cost · محلول"],
-          [643.1, "Assignment 3 · Maintenance process: the drawing, solved", "أسايمنت 3 · رسمة الـ maintenance process · محلولة", 9],
-          [694.6, "Four common mistakes that lose marks", "4 غلطات مشهورة"],
-          [718.3, "Summary", "الخلاصة"]
-        ] },
       { "file": "QA-L1-final.mp4", "added": "2026-12-19", "title": "Lecture 1 · Introduction to Software Testing", "ar": "المحاضرة 1 · Introduction to Software Testing", "lecs": [1], "hf": [1], "min": 16,
         "chapters": [
           [0, "Software testing: what this lecture is about", "مقدمة المحاضرة"],
