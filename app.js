@@ -493,7 +493,7 @@ function start() {
     const main = ann ? mine.filter(x => x.file !== ann.file) : mine;   // the announced video is already above
     const v = main.find(x => !seen(x)) || main[0] || mine[0], fresh = Date.now() - new Date(newest(k)) < 30 * 86400000;
     const more = main.filter(x => x !== v).concat(rest).slice(0, 3);
-    const name = x => x.title.replace(/^Lecture \d+ · /, ''), lec = x => x.kind === 'review' ? 'Final review' : x.kind ? 'Final exam' : (x.lecs.length > 1 ? 'Lectures ' : 'Lecture ') + x.lecs.join(' & ');
+    const name = x => x.title.replace(/^Lecture \d+ · /, ''), lec = x => x.kind === 'review' ? 'Final review' : x.kind === 'assign' ? 'Solved assignments' : x.kind ? 'Final exam' : (x.lecs.length > 1 ? 'Lectures ' : 'Lecture ') + x.lecs.join(' & ');
     const play = (x, t) => { wantVid = { file: x.file, t: t || 0 }; openCourse(x.k, { mode: 'videos' }); };
     // a few parts spread over the video, without its opening and summary
     const ch = (v.chapters || []).slice(1, -1), step = Math.max(1, ch.length / 4), parts = ch.length > 4 ? [0, 1, 2, 3].map(i => ch[Math.floor(i * step + step / 2)]) : ch;
@@ -505,7 +505,7 @@ function start() {
         <div className="spot-info">
           <p className="spot-tag">${fresh ? html`<b>New</b>` : null}<span>${M[k].short} videos · ${mine.filter(seen).length}/${mine.length} watched</span></p>
           <h2>${name(v)}</h2>
-          <p className="vt-ar" dir="rtl" lang="ar">شرح ${v.kind ? 'أسئلة الفاينال' : 'المحاضرة ' + v.lecs.join(' و ')} بالعربي، وحل أسئلة الامتحانات</p>
+          <p className="vt-ar" dir="rtl" lang="ar">${v.kind === 'assign' ? 'حل أسايمنتات المادة بالعربي، خطوة بخطوة' : 'شرح ' + (v.kind ? 'أسئلة الفاينال' : 'المحاضرة ' + v.lecs.join(' و ')) + ' بالعربي، وحل أسئلة الامتحانات'}</p>
           <div className="spot-go"><button className="vt-btn main" onClick=${() => play(v)}>▶ Watch ${lec(v).toLowerCase()}</button>
             ${!v.kind && html`<button className="vt-btn" onClick=${() => openCourse(k, { mode: 'read', lec: v.lecs[0] })}>Read the notes</button>`}</div>
         </div>
@@ -1140,7 +1140,7 @@ function start() {
   const vidKey = v => 'vid:' + v.file;
   const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   // every video of the open level, for the Videos page and the home announcement
-  const vidRank = v => v.kind === 'review' ? 1 : v.kind === 'essay' ? 2 : v.kind === 'exam' ? 3 : 0;   // final exam videos: review, essays, then problems
+  const vidRank = v => v.kind === 'review' ? 1 : v.kind === 'essay' ? 2 : v.kind === 'exam' ? 3 : v.kind === 'assign' ? 4 : 0;   // final exam videos: review, essays, problems; then the solved assignments
   const isStar = v => v.kind === 'review' || v.kind === 'essay';   // "watch before the final"
   const levelVideos = () => ORDER.flatMap(([k]) => (M[k].videos || []).map(v => Object.assign({ k }, v)));
   // one video: press to open the player (nothing downloads before that); chapters jump to a part.
@@ -1218,7 +1218,7 @@ function start() {
     const thumb = (x, eager) => html`<span className="vt-img">${x.poster ? html`<img src=${x.poster} alt="" width="880" height="440" loading=${eager ? 'eager' : 'lazy'} decoding="async" />` : html`<b>${name(x)}</b>`}</span>`;
     const card = x => html`<li key=${x.file}><button className=${'vt-card' + (seen(x) ? ' seen' : '') + (cur === x.file ? ' now' : '')} aria-current=${cur === x.file ? 'true' : null} onClick=${() => play(x, 0)}>
         <span className="vt-thumb">${thumb(x)}<span className="vt-go" aria-hidden="true">▶</span><span className="vt-min">${x.min} min</span>${cur === x.file ? html`<span className="vt-flag">Now playing</span>` : seen(x) ? html`<span className="vt-flag ok">✓ Watched</span>` : null}</span>
-        <span className="vt-k">${x.kind ? 'Final exam · ' + lecs(x) : lecs(x)}</span>
+        <span className="vt-k">${x.kind === 'assign' ? 'Solved assignments · ' + lecs(x) : x.kind ? 'Final exam · ' + lecs(x) : lecs(x)}</span>
         <b>${name(x)}</b><span className="vt-ar" dir="rtl" lang="ar">${x.ar}</span>
       </button></li>`;
     const part = (x, c, i, on) => html`<li key=${c[0]}><button className=${on ? 'on' : ''} aria-current=${on ? 'true' : null} onClick=${() => play(x, c[0])}><span className="vt-t">${mmss(c[0])}</span><span>${c[1]}</span></button></li>`;
@@ -1248,14 +1248,14 @@ function start() {
           <div className="vt-bar">
             <div className="vt-now"><h3>${v.title}</h3><p className="vt-ar" dir="rtl" lang="ar">${v.ar}</p></div>
             <button className=${'vt-btn' + (seen(v) ? ' ok' : '')} aria-pressed=${String(seen(v))} onClick=${() => mark(v, !seen(v))}>${seen(v) ? '✓ Watched' : 'Mark watched'}</button>
-            ${!v.kind && v.lecs.map(n => html`<button key=${n} className="vt-btn" onClick=${() => leave({ mode: 'read', lec: n })}>Lecture ${n} notes</button>`)}
+            ${(!v.kind || v.kind === 'assign') && v.lecs.map(n => html`<button key=${n} className="vt-btn" onClick=${() => leave({ mode: 'read', lec: n })}>Lecture ${n} notes</button>`)}
             ${hfs.map(h => html`<button key=${'h' + h[0]} className="vt-btn" onClick=${() => leave({ mode: 'videos', hf: h[0] })}>Head First ${h[0]}</button>`)}
             ${next && html`<button className="vt-btn main" onClick=${() => play(next, 0)}>Next: ${name(next)} →</button>`}
             <button className="vt-btn" onClick=${() => setCur(null)}>✕ Close</button>
           </div>`}
       </div>
 
-      ${ex.length > 0 && html`<div className="vt-sec"><h3>The final exam</h3><span className="vt-ar" dir="rtl" lang="ar">${ex.some(x => x.kind === 'review') ? 'مراجعة أهم المواضيع' : 'المقالي والمسائل'}</span></div><ol className="vt-grid two">${ex.map(card)}</ol>`}
+      ${ex.length > 0 && html`<div className="vt-sec"><h3>${ex.some(x => x.kind === 'assign') ? 'Final exam and assignments' : 'The final exam'}</h3><span className="vt-ar" dir="rtl" lang="ar">${ex.some(x => x.kind === 'assign') ? 'مراجعة الفاينال وحل الأسايمنتات' : ex.some(x => x.kind === 'review') ? 'مراجعة أهم المواضيع' : 'المقالي والمسائل'}</span></div><ol className="vt-grid two">${ex.map(card)}</ol>`}
       ${lv.length > 0 && html`<div className="vt-sec"><h3>Lecture by lecture</h3><span className="vt-ar" dir="rtl" lang="ar">شرح المحاضرات</span></div><ol className="vt-grid">${lv.map(card)}</ol>`}
     </section>`;
   }
@@ -1273,8 +1273,8 @@ function start() {
           <div className="row mid-links"><button className="linkbtn mid-back" onClick=${() => go({ view: 'shelf' })}>← Home</button></div>
           <p className="hello-k">${LEVEL.name} · ${LEVEL.sem}</p>
           <h1>Videos</h1>
-          <p>${all.length} video${all.length === 1 ? '' : 's'} · ${mins} minutes · explained in Egyptian Arabic. Reviews of the important topics, the final exam's essay questions and calculation problems solved, and the lectures.</p>
-          <p className="ar" dir="rtl" lang="ar">فيديوهات بالعربي: مراجعة أهم المواضيع، وإجابات أسئلة المقالي، وحل مسائل الفاينال خطوة بخطوة، وشرح المحاضرات.</p>
+          <p>${all.length} video${all.length === 1 ? '' : 's'} · ${mins} minutes · explained in Egyptian Arabic. Reviews of the important topics, the final exam's essay questions and calculation problems solved, the assignments solved, and the lectures.</p>
+          <p className="ar" dir="rtl" lang="ar">فيديوهات بالعربي: مراجعة أهم المواضيع، وإجابات أسئلة المقالي، وحل مسائل الفاينال والأسايمنتات خطوة بخطوة، وشرح المحاضرات.</p>
         </div>
         ${ks.map(k => html`<section key=${k} className=${'vid-course sp-' + k}><${CourseVideos} k=${k} go=${go} /></section>`)}
       </main>
