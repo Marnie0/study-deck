@@ -887,6 +887,29 @@
           [598.6, "Midterm questions", "أسئلة الـ midterm"],
           [639.7, "Practice: multiple choice, true/false", "تدريب: اختياري · صح وغلط"],
           [710, "Summary", "الخلاصة"]
+        ] },
+      { "file": "QA-L10-final.mp4", "added": "2026-12-21", "title": "Lecture 10 · Lean Six Sigma", "ar": "المحاضرة 10 · Lean Six Sigma", "lecs": [10], "hf": [10], "min": 13,
+        "chapters": [
+          [0, "Lean Six Sigma: what this lecture is about", "مقدمة المحاضرة"],
+          [26.4, "Two problems in one shop: waste and variation", "مشكلتين: waste و variation"],
+          [48.6, "Six Sigma, a quick reminder", "مراجعة الـ Six Sigma"],
+          [63.4, "Lean: what it is, and the Lean model", "يعني إيه Lean · Lean model"],
+          [103.7, "Lean vs Six Sigma, and combining them", "Lean / Six Sigma · Lean Six Sigma"],
+          [146.7, "Exercise: Lean or Six Sigma?", "تمرين: أنهي واحدة؟"],
+          [183.2, "The eight wastes: TIMWOODS", "الـ 8 wastes · TIMWOODS"],
+          [201.7, "Transportation, inventory, motion and waiting", "Transportation · Inventory · Motion · Waiting"],
+          [252.1, "Overproduction, over-processing, defects and skills", "Overproduction · Over-processing · Defects · Skills"],
+          [292.7, "Wastes that are easy to confuse, and an exercise", "اللي بيتلخبط · أنهي waste؟"],
+          [345.4, "Expected essay: the eight wastes with examples, with the model answer", "سؤال مقالي متوقع: الـ 8 wastes · محلول"],
+          [390.9, "DMAIC: the question and tools of each stage", "DMAIC tools"],
+          [431.2, "The fishbone diagram and the 5 whys", "Fishbone · 5 Whys"],
+          [459.5, "Exercise: which DMAIC stage?", "تمرين: أنهي stage؟"],
+          [493, "Applications, and the two slide examples", "Applications · مثالين من السلايدز"],
+          [543, "The six phases, the belts and the eight tools", "الـ 6 phases · الـ belts · الـ 8 tools"],
+          [601.3, "Expected essay questions", "المقالي المتوقع"],
+          [620.3, "Midterm questions", "أسئلة الـ midterm"],
+          [652, "Practice: multiple choice, true/false", "تدريب: اختياري · صح وغلط"],
+          [723.2, "Summary", "الخلاصة"]
         ] }
     ]
   }
