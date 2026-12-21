@@ -1273,8 +1273,8 @@ function start() {
           <div className="row mid-links"><button className="linkbtn mid-back" onClick=${() => go({ view: 'shelf' })}>← Home</button></div>
           <p className="hello-k">${LEVEL.name} · ${LEVEL.sem}</p>
           <h1>Videos</h1>
-          <p>${all.length} video${all.length === 1 ? '' : 's'} · ${mins} minutes · explained in Egyptian Arabic. Reviews of the important topics, the final exam's essay questions and calculation problems solved, and the lectures.</p>
-          <p className="ar" dir="rtl" lang="ar">فيديوهات بالعربي: مراجعة أهم المواضيع، وإجابات أسئلة المقالي، وحل مسائل الفاينال خطوة بخطوة، وشرح المحاضرات.</p>
+          <p>${all.length} video${all.length === 1 ? '' : 's'} · ${mins} minutes · explained in Egyptian Arabic. Reviews of the important topics, the final exam's essay questions and calculation problems solved, the assignments solved, and the lectures.</p>
+          <p className="ar" dir="rtl" lang="ar">فيديوهات بالعربي: مراجعة أهم المواضيع، وإجابات أسئلة المقالي، وحل مسائل الفاينال والأسايمنتات خطوة بخطوة، وشرح المحاضرات.</p>
         </div>
         ${ks.map(k => html`<section key=${k} className=${'vid-course sp-' + k}><${CourseVideos} k=${k} go=${go} /></section>`)}
       </main>
