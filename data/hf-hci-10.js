@@ -2,7 +2,7 @@
 // Forms (continued): the 3-color palette, consistent alert messages, Close vs Cancel, error messages, system notices;
 // Layout: above the fold, grouping by frame / separator / color, logical order, the logo in the same place, a plain background;
 // Navigation: a clear CTA, where users are (breadcrumbs), Home and category links on every page, tabs at the top, an obvious
-// hover change, the logo links home, Red Routes. From last year's slides. Every fact comes from the lecture's notes; examples,
+// hover change, the logo links home, Red Routes. This term's Lecture 8 file, plus error messages, system notice and Red Routes from last year's slides. Every fact comes from the lecture's notes; examples,
 // analogies and jokes are marked as ours. The lecture has none of the doctors' questions, so the exam corner uses the site's own
 // practice questions and says so.
 // lectures: [10]
@@ -354,8 +354,8 @@
         // 0 · how this chapter works (faces the opener)
         page(html`
           <${H2}>${t('Last chapter, last stretch', 'آخر فصل، آخر مشوار')}</${H2}>
-          <${P} small=${true}>${X('Chapter 9 ended with a list of <b>form design guidelines</b>: important commands as buttons, breadcrumbs and progress bars, error messages next to the field, hints in the fields. This chapter <b>finishes that list</b>, then steps back to the whole page: its <b>layout</b> and its <b>navigation</b>. Like Lectures 7 to 9, it comes from <b>last year\'s slides</b>.',
-            'الفصل 9 خلص بلستة <b>إرشادات تصميم الـ forms</b>: الأوامر المهمة buttons، والـ breadcrumbs والـ progress bars، ورسايل الـ error جنب الـ field. الفصل ده <b>بيكمّل اللستة دي</b>، وبعدين يبص على الصفحة كلها: الـ <b>layout</b> بتاعها والـ <b>navigation</b>. وزي محاضرات 7 لـ 9، جاي من <b>سلايدز السنة اللي فاتت</b>.')}</${P}>
+          <${P} small=${true}>${X('Chapter 9 ended with a list of <b>form design guidelines</b>: important commands as buttons, breadcrumbs and progress bars, error messages next to the field, hints in the fields. This chapter <b>finishes that list</b>, then steps back to the whole page: its <b>layout</b> and its <b>navigation</b>. It follows <b>this term\'s slides</b> (the doctor\'s Lecture 8 file); only the error messages, the system notice and Red Routes are from last year\'s.',
+            'الفصل 9 خلص بلستة <b>إرشادات تصميم الـ forms</b>: الأوامر المهمة buttons، والـ breadcrumbs والـ progress bars، ورسايل الـ error جنب الـ field. الفصل ده <b>بيكمّل اللستة دي</b>، وبعدين يبص على الصفحة كلها: الـ <b>layout</b> بتاعها والـ <b>navigation</b>. وهو ماشي على <b>سلايدز الترم ده</b> (ملف المحاضرة 8 بتاع الدكتورة)، وبس رسايل الـ error والـ system notice والـ Red Routes من السنة اللي فاتت.')}</${P}>
           <div className="hf-howto hf-in">
             <div className="row"><span>${K.ICON.pencil}</span><span>${X('<b>Exercises</b> on the page: a palette toy, label the button, order an error message, line up fields, spot the violations on a page, sort and match.', '<b>تمارين</b> على الصفحة: لعبة الألوان، سمّي الزرار، رتّب الـ error message، رتّب الـ fields، طلّع الغلطات في صفحة، وفرز وتوصيل.')}</span></div>
             <div className="row"><span style=${{ color: 'var(--hf-red)' }}>${K.ICON.watch}</span><span>${X('<b>Watch it!</b> boxes are traps the practice questions love.', '<b>خلّي بالك!</b> دي فخاخ بتحبها أسئلة التدريب.')}</span></div>

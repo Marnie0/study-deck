@@ -450,9 +450,9 @@
           <${Hand} red=${true}>${X("Focus on people's goals, usability, and user experience goals.", 'ركّز على أهداف الناس (goals)، والـ usability، والـ user experience goals.')}</${Hand}>
         `),
 
-        // 23 · research by WHEN (last year)
+        // 23 · research by WHEN (also in this term's Lecture 6 slides)
         page(html`
-          <${Ly} />
+          
           <${H2}>${t('Types of user research by WHEN', 'أنواع الـ user research حسب إمتى')}</${H2}>
           <div className="hf-hci2-when hf-in">
             <div><span className="wh">${t('before', 'قبل')}</span><span className="nm">Foundational</span><span className="al">strategic / generative</span><span className="gl">${t('before anything is designed: find user problems and what to build; talk about pain points', 'قبل أي تصميم: مشاكل الـ users وإيه اللي هنبنيه، والـ pain points')}</span></div>
@@ -487,9 +487,9 @@
           ]} />
         `),
 
-        // 25 · research by WHO (last year)
+        // 25 · research by WHO (also in this term's Lecture 6 slides)
         page(html`
-          <${Ly} />
+          
           <${H2}>${t('Types of user research by WHO', 'أنواع الـ user research حسب مين')}</${H2}>
           <div className="hf-hci2-src hf-in">
             <div><b>Primary</b><p>${X('research <b>you conduct yourself</b>: interviews, focus groups, surveys, usability studies, participant observations.', 'research <b>إنت بتعمله بنفسك</b>: الـ interviews والـ focus groups والـ surveys والـ usability studies والـ participant observations.')}</p></div>

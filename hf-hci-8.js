@@ -1,5 +1,5 @@
 // Head First chapter for Human Computer Interaction Lecture 8 (built on hf.js), English + Egyptian Arabic, same pages in both.
-// Design alternatives and prototyping (last year's slides): Joyner's two biggest design mistakes, the design alternatives phase
+// Design alternatives and prototyping (prototyping: this term's Lecture 7 file; mistakes and alternatives: last year's slides only): Joyner's two biggest design mistakes, the design alternatives phase
 // (captured by the current interface, distance yourself during brainstorming, as many as you can, the first Microsoft mouse's
 // 100+ prototypes, the final design as a combination), and prototyping (the designers' definition, Klemmer's two lines, Joyner's
 // iterative process, what makes a good prototype, prototypes that teach nothing waste the process).
@@ -203,7 +203,7 @@
             <div className="row"><span className="hf-hand" style=${{ fontSize: '20px' }}>${t('ours', 'من عندنا')}</span><span>${t('Notes and examples marked "ours" are our own, not the slides\'.', 'الملاحظات والأمثلة اللي عليها "من عندنا" مننا، مش من السلايدز.')}</span></div>
           </div>
           <${Grow} />
-          <${Hand} red=${true}>${t("Lectures 7 to 10 come from last year's slides.", 'المحاضرات من 7 لـ 10 من سلايدز السنة اللي فاتت.')}</${Hand}>
+          <${Hand} red=${true}>${t("Prototyping is in this term's slides (the doctor's Lecture 7 file). Joyner's two mistakes and design alternatives are only in last year's.", 'الـ prototyping في سلايدز الترم ده (ملف المحاضرة 7 بتاع الدكتورة). أكبر غلطتين عند Joyner والـ design alternatives في سلايدز السنة اللي فاتت بس.')}</${Hand}>
         `, { sec: t('Before we start', 'قبل ما نبدأ') }),
 
         // 1 · opener

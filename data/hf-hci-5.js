@@ -1,7 +1,7 @@
 // Head First chapter for Human Computer Interaction Lecture 5 (built on hf.js), English + Egyptian Arabic, same pages in both.
 // UI vs UX (definitions, the two wheels, what each designer focuses on, the pizza app, skills and Figma), the invisible interface
 // (pointer to L1), the UX design process (three components and the slide's cycle), user research (users, tasks, earlier research),
-// surveys (what they are, where they fit, tips), and from last year's slides: secondary research benefits, quantitative vs
+// surveys (what they are, where they fit, tips), and the doctor's Lecture 6 file: secondary research benefits, quantitative vs
 // qualitative, primary vs secondary, general tips for research methods, privacy and security (PII vs SPII).
 // Every fact comes from the lecture's notes; scenarios in the exercises and analogies are marked as ours.
 // ‡ the survey-tips slide prints "response rate reliability of data" with the "and" missing (the notes flag it).
@@ -166,7 +166,7 @@
       const mq = (id, re) => { const r = q(re); return html`<${MCQ} id=${id} q=${r.q} why=${r.why} />`; };
       const page = (el, o) => Object.assign({ el }, o || {});
       const exam = t('Exam corner', 'ركن الامتحان');
-      const ly = t("from last year's slides", 'من سلايدز السنة اللي فاتت');
+      const ly = t("in the doctor's Lecture 6 file", 'في ملف المحاضرة 6 بتاع الدكتورة');
 
       return [
         // 0 · how this chapter works (faces the opener)
@@ -181,8 +181,8 @@
             <div className="row"><span className="mk">‡</span><span>${t('marks a slip on the slides; we say what was meant.', 'معناها غلطة في السلايدز، وبنقول المقصود.')}</span></div>
             <div className="row"><span className="hf-hand" style=${{ fontSize: '20px' }}>${t('ours', 'من عندنا')}</span><span>${t('Handwritten notes and exercise scenarios marked "ours" are our own, not the slides\'.', 'الملاحظات بخط الإيد والأمثلة اللي عليها "من عندنا" مننا، مش من السلايدز.')}</span></div>
           </div>
-          <${P} small=${true}>${X('The second half (secondary research, quantitative vs qualitative, primary vs secondary, general tips, privacy) is <b>from last year\'s slides</b>.',
-            'النص التاني (الـ secondary research، والـ quantitative والـ qualitative، والـ primary والـ secondary، والنصايح العامة، والـ privacy) <b>من سلايدز السنة اللي فاتت</b>.')}</${P}>
+          <${P} small=${true}>${X('The second half (secondary research, quantitative vs qualitative, primary vs secondary, general tips, privacy) is in <b>the doctor\'s Lecture 6 file</b> too.',
+            'النص التاني (الـ secondary research، والـ quantitative والـ qualitative، والـ primary والـ secondary، والنصايح العامة، والـ privacy) <b>في ملف المحاضرة 6 بتاع الدكتورة</b> كمان.')}</${P}>
           <${Grow} />
           <${Hand}>${t('Tap the page edges, swipe, or use the arrow keys to turn pages.', 'اضغط على طرف الصفحة، أو اسحب، أو استخدم الأسهم عشان تقلّب.')}</${Hand}>
         `, { sec: t('Before we start', 'قبل ما نبدأ') }),

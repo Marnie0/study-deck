@@ -1,5 +1,5 @@
 // Head First chapter for Human Computer Interaction Lecture 7 (built on hf.js), English + Egyptian Arabic, same pages in both.
-// Interviews and starting design (last year's slides): interviews as the most common research technique (deeper understanding,
+// Interviews and starting design (interviews: this term's Lecture 6 file; the last two parts: last year's slides only): interviews as the most common research technique (deeper understanding,
 // the 6 Ws, follow-ups, rare events; fewer users; more expensive: synchronous and incentives; surveys and interviews in sequence in
 // either order), tips for a good interview (plan ahead; listen well and take notes; leave time between interviews), interviewing
 // individuals vs groups (the notes' table), the challenges of data gathered by asking questions (planning, qualitative analysis,
@@ -174,7 +174,7 @@
           <${H2}>${t('Before we start', 'قبل ما نبدأ')}</${H2}>
           <${P} small=${true}>${X('Last chapter you learned to write survey questions that are <b>clear, concise, specific, expressive, unbiased and usable</b>. A survey is research method number 1. This chapter is method number 2: <b>the interview</b>. Then we take the first step into <b>design</b>.',
             'الفصل اللي فات اتعلمت تكتب أسئلة survey تبقى <b>clear و concise و specific و expressive و unbiased و usable</b>. الـ survey هو الـ research method رقم 1، والفصل ده عن رقم 2: <b>الـ interview</b>. وبعدين ناخد أول خطوة في الـ <b>design</b>.')}</${P}>
-          <${Hand} red=${true}>${t("Lectures 7 to 10 come from last year's slides.", 'المحاضرات من 7 لـ 10 من سلايدز السنة اللي فاتت.')}</${Hand}>
+          <${Hand} red=${true}>${t("The last two parts are only in last year's slides.", 'آخر جزئين بس من سلايدز السنة اللي فاتت.')}</${Hand}>
           <div className="hf-howto hf-in">
             <div className="row"><span>${K.ICON.pencil}</span><span>${X('<b>Do the exercises</b> on the page: match, sort, and coach a bad interview.', '<b>حل التمارين</b> على الصفحة: توصيل وتصنيف، وكمان هتدرّب interviewer بيغلط.')}</span></div>
             <div className="row"><span style=${{ color: 'var(--hf-red)' }}>${K.ICON.watch}</span><span>${X("<b>Watch it!</b> boxes are exam traps, from the doctors' papers.", '<b>خلّي بالك!</b> دي فخاخ الامتحان، من امتحانات الدكاترة.')}</span></div>

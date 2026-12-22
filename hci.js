@@ -1,6 +1,8 @@
 // Human Computer Interaction (CS314, Dr. Mona Samir Lackousha).
-// Lectures 1–4 follow this term's slides; last year's slides that are not in this term's are kept inside them as sections marked ly (shown as "Last year's slides").
-// Lectures 5–6 follow this term's Lecture 5 slides (split over two lectures), with last year's parts marked ly; lectures 7–10 are last year's, not yet replaced.
+// Lectures 1–4 follow this term's slides 1–4; last year's slides that are not in this term's are kept inside them as sections marked ly (shown as "Last year's slides").
+// Lectures 5–6 follow this term's Lecture 5 slides (split over two lectures). This term's Lecture 6 (interviews, research types, privacy) is in 2, 5 and 7;
+// its Lecture 7 (prototyping, fidelity, brainstorming, design-development process, wireframes) in 8–9; its Lecture 8 (forms, layout, navigation) in 9–10.
+// Whatever is only in last year's slides is marked ly (a whole section) or carries an inline "Last year's slides" badge (one point). Checked against all 8 PDFs on 2026-12-22.
 window.COURSES = window.COURSES || {};
 COURSES.hci = {
  "id": "hci",
@@ -1517,7 +1519,6 @@ COURSES.hci = {
     },
     {
      "h": "Types of user research by WHEN",
-     "ly": 1,
      "pts": [
       "<b>1. Foundational (strategic / generative)</b>: happens <b>before anything is designed</b>. The goal is to identify user problems and what to build. It involves talking to users about their pain points and reveals opportunities the team would not think of.",
       "<b>2. Tactical (design)</b>: happens <b>during the design phase</b>. It informs how the product should be built and needs user feedback on prototypes.",
@@ -1526,12 +1527,11 @@ COURSES.hci = {
     },
     {
      "h": "Types of user research by WHO",
-     "ly": 1,
      "pts": [
       "<b>Primary research</b>: research you conduct yourself. Methods: interviews, focus groups, surveys, usability studies, participant observations.",
       "<b>Secondary research</b>: research done by someone else. Sources: books, journals and similar.",
       "Secondary research is important early to gather statistics, facts and figures. It saves effort and time and backs up primary findings. It is often done by experienced researchers at credible organizations, which is hard to replicate.",
-      "Many practitioners do not know how to use it. Courses (psychology, cognition) and HCI/UX communities help."
+      "Many practitioners do not know how to use it. Courses (psychology, cognition) and HCI/UX communities help. <span class='srcbadge summary' title='From last year&#39;s slides, not in this term&#39;s'>Last year's slides</span>"
      ]
     },
     {
@@ -3834,7 +3834,6 @@ COURSES.hci = {
       "Answers questions about <b>human abilities and limitations</b>. Example: designing for color-blind users using color-blindness facts.",
       "Answers questions about <b>user groups with common issues</b>. Example: an app for a poor country where users likely have <b>low-end devices</b>."
      ],
-     "ly": 1
     },
     {
      "h": "Types of user research by WHAT",
@@ -3848,7 +3847,6 @@ COURSES.hci = {
      "figH": {
       "hc-qual-quant": "Quantitative or qualitative? Sort the kinds of data"
      },
-     "ly": 1
     },
     {
      "h": "Primary vs secondary research",
@@ -3890,7 +3888,6 @@ COURSES.hci = {
      "figH": {
       "hc-primary-secondary": "Primary or secondary research? Sort the methods, then compare them"
      },
-     "ly": 1
     },
     {
      "h": "General tips for research methods",
@@ -3901,7 +3898,6 @@ COURSES.hci = {
       "<b>Testing and iteration</b> improve any technique.",
       "<b>Privacy and security</b> of user data are essential."
      ],
-     "ly": 1
     },
     {
      "h": "Privacy and security",
@@ -3916,7 +3912,6 @@ COURSES.hci = {
      "figH": {
       "hc-pii-spii": "PII or sensitive PII? Sort the user data"
      },
-     "ly": 1
     }
    ],
    "cards": [
@@ -4634,7 +4629,7 @@ COURSES.hci = {
   },
   {
    "n": 7,
-   "title": "Interviews and Starting Design (last year's slides)",
+   "title": "Interviews: Tips, and Individuals vs Groups",
    "notes": [
     {
      "h": "2) Interviews",
@@ -4699,6 +4694,7 @@ COURSES.hci = {
     },
     {
      "h": "Challenges of data gathered by asking questions",
+     "ly": 1,
      "pts": [
       "Planning takes more time and effort than the team may have.",
       "Analysis of qualitative data is not easy.",
@@ -4715,6 +4711,7 @@ COURSES.hci = {
     },
     {
      "h": "Design: can I?",
+     "ly": 1,
      "pts": [
       "Scott Klemmer: \"Designing great user interfaces requires enormous creativity and a lot of hard work…\", but pretty good interfaces are easy if you know basic methods, techniques and principles.",
       "Joyner: \"design is very hard\".",
@@ -4921,10 +4918,11 @@ COURSES.hci = {
   },
   {
    "n": 8,
-   "title": "Design Alternatives and Prototyping (last year's slides)",
+   "title": "Design Alternatives and Prototyping",
    "notes": [
     {
      "h": "Biggest mistakes a designer can make (Joyner)",
+     "ly": 1,
      "pts": [
       "<b>Biggest mistake</b>: jumping straight to designing an interface <b>without understanding the users or the task</b>.",
       "<b>Second biggest</b>: settling on a <b>single design idea</b> or a single genre of ideas <b>too early</b>."
@@ -4938,6 +4936,7 @@ COURSES.hci = {
     },
     {
      "h": "Design alternatives",
+     "ly": 1,
      "pts": [
       "A separate phase in Joyner's cycle. Explore a wide range of alternatives instead of focusing on one from the start.",
       "The mistake is common when <b>enhancing an existing system</b>, because you are captured by its current interface. Advice: <b>distance yourself from existing solutions</b>, at least during brainstorming.",
@@ -5166,7 +5165,7 @@ COURSES.hci = {
   },
   {
    "n": 9,
-   "title": "Fidelity, Brainstorming, Wireframes and Forms (last year's slides)",
+   "title": "Fidelity, Brainstorming, Wireframes and Forms",
    "notes": [
     {
      "h": "Prototypes and fidelity",
@@ -5196,7 +5195,7 @@ COURSES.hci = {
     {
      "h": "Design activities and brainstorming",
      "pts": [
-      "Every design activity either helps the <b>designer think and visualize</b>, or helps <b>team members and stakeholders visualize and communicate</b>, or both.",
+      "Every design activity either helps the <b>designer think and visualize</b>, or helps <b>team members and stakeholders visualize and communicate</b>, or both. <span class='srcbadge summary' title='From last year&#39;s slides, not in this term&#39;s'>Last year's slides</span>",
       "Brainstorming aims to generate a lot of ideas. Joyner: <b>start with individual brainstorming</b>, because groups coalesce on ideas too early.",
       "Tips:<br>• write as many ideas as you can<br>• each idea is a few words or a sentence<br>• <b>aim for 20</b><br>• <b>do not evaluate or exclude</b> any idea<br>• take breaks or use several sessions<br>• team sessions are for sharing and adding ideas, not narrowing."
      ],
@@ -5210,7 +5209,7 @@ COURSES.hci = {
     {
      "h": "Why study design? And the design-development process",
      "pts": [
-      "• Some students will shine as designers.<br>• Developers often do design when there are no designers.<br>• Developers work better with designers when they understand the process.",
+      "• Some students will shine as designers.<br>• Developers often do design when there are no designers.<br>• Developers work better with designers when they understand the process. <span class='srcbadge summary' title='From last year&#39;s slides, not in this term&#39;s'>Last year's slides</span>",
       "<b>Handoff process</b>: design finishes, then it is handed over to development (sequential).",
       "<b>Handshake process</b>: design and development run <b>in parallel</b> with frequent sync points."
      ],
@@ -5226,7 +5225,7 @@ COURSES.hci = {
      "pts": [
       "A <b>schematic for the basic outline of a screen</b>. It is built from lines and basic shapes (rectangles, circles) with some text, and the lines look like wires.",
       "It intentionally has <b>no colors or font styles</b>, to focus on structure. Wireframe = <b>skeleton with placeholders</b>.",
-      "Google calls it a \"key part of the design process\".",
+      "Google calls it a \"key part of the design process\". <span class='srcbadge summary' title='From last year&#39;s slides, not in this term&#39;s'>Last year's slides</span>",
       "Wireframes are not art. They organize and communicate information clearly.",
       "Purposes:<br>(1) decide the basic page structure before colors and images<br>(2) get the team on the same page early, saving time and resources<br>(3) direct feedback to the right level (structure and function, not colors and typography)<br>(4) catch forgotten or disorganized elements early.",
       "When: <b>after foundational user research</b>, as soon as there is an initial <b>site map</b> (content hierarchy)."
@@ -5238,7 +5237,7 @@ COURSES.hci = {
       "Standards:<br>• text as horizontal lines or placeholder text<br>• images as rectangles or circles with an <b>X</b><br>• calls to action as rectangles or circles<br>• proper <b>annotation</b>.",
       "Process:<br>• start with <b>pen and paper</b>. The first goal is <b>reaching</b> a design, not showing one.<br>• sketch <b>at least 5 versions</b> per screen.<br>• iterate with feedback.<br>• the second goal is to move an idea from your mind to paper quickly, so ignore straight lines, spacing and alignment at this stage.",
       "Then use tools: <b>Figma, Adobe XD, Sketch, Balsamiq, Pencil</b>.",
-      "Example in the lecture: a dog-walking app."
+      "Example in the lecture: a dog-walking app. <span class='srcbadge summary' title='From last year&#39;s slides, not in this term&#39;s'>Last year's slides</span>"
      ],
      "fig": [
       "hc-wireframe"
@@ -5561,7 +5560,7 @@ COURSES.hci = {
   },
   {
    "n": 10,
-   "title": "Forms, Layout and Navigation Guidelines (last year's slides)",
+   "title": "Forms, Layout and Navigation Guidelines",
    "notes": [
     {
      "h": "Forms (continued)",
@@ -5569,8 +5568,8 @@ COURSES.hci = {
       "<b>Stick to a simple 3-color palette.</b> More than 3 primary colors is difficult and confuses users.",
       "<b>Alert messages are consistent</b> across the whole site. Do not change color, style or placement.",
       "<b>Close vs Cancel</b>: if there is only one button it should be <b>\"Close\"</b>. With two buttons (an Action button and one to dismiss) use <b>\"Cancel\"</b>, not \"Close\". Cancel is most commonly placed <b>to the right</b> and is <b>not eye-catching</b>.",
-      "<b>Error messages</b>:<br>• state the problem in the <b>title</b><br>• describe briefly <b>why it happened</b> under the title<br>• when possible link to <b>complete the task or return</b> to the previous state<br>• give recommendations for the <b>next course of action</b>.",
-      "<b>System notice</b>:<br>• an \"Action\" button<br>• a \"Remind me later\" button<br>• a \"Don't show again\" box.<br>Notice messages should not be lengthy or generic."
+      "<b>Error messages</b>:<br>• state the problem in the <b>title</b><br>• describe briefly <b>why it happened</b> under the title<br>• when possible link to <b>complete the task or return</b> to the previous state<br>• give recommendations for the <b>next course of action</b>. <span class='srcbadge summary' title='From last year&#39;s slides, not in this term&#39;s'>Last year's slides</span>",
+      "<b>System notice</b>:<br>• an \"Action\" button<br>• a \"Remind me later\" button<br>• a \"Don't show again\" box.<br>Notice messages should not be lengthy or generic. <span class='srcbadge summary' title='From last year&#39;s slides, not in this term&#39;s'>Last year's slides</span>"
      ],
      "fig": [
       "hc-close-cancel",
@@ -5610,7 +5609,7 @@ COURSES.hci = {
       "<b>Navigation tabs are at the top</b> of the page.",
       "There is an <b>obvious change on hover</b> over anything clickable.",
       "The <b>company logo links to the homepage</b>.",
-      "Map out <b>\"Red Routes\"</b>: the series of pages or actions customers most often use to complete tasks."
+      "Map out <b>\"Red Routes\"</b>: the series of pages or actions customers most often use to complete tasks. <span class='srcbadge summary' title='From last year&#39;s slides, not in this term&#39;s'>Last year's slides</span>"
      ],
      "fig": [
       "hc-navigation"

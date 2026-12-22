@@ -1,5 +1,5 @@
 // Head First chapter for Human Computer Interaction Lecture 9 (built on hf.js), English + Egyptian Arabic, same pages in both.
-// Fidelity, Brainstorming, Wireframes and Forms (last year's slides): the four audiences of prototypes, fidelity (lo-fi vs hi-fi)
+// Fidelity, Brainstorming, Wireframes and Forms (this term's Lecture 7 and 8 files): the four audiences of prototypes, fidelity (lo-fi vs hi-fi)
 // and the power of lo-fi (Konstan, Google), what design activities are for, brainstorming by Joyner's tips (individual first,
 // aim for 20, judge nothing), why study design, the handoff and handshake processes, wireframes (definition, purposes, when,
 // standards, process, tools; the lecture's dog-walking example) and the form design guidelines (buttons vs links, breadcrumbs
@@ -139,8 +139,8 @@
           <${H2}>${t('Before we start', 'قبل ما نبدأ')}</${H2}>
           <${P} small=${true}>${X('Last chapter, Joyner warned you about the two biggest mistakes: designing <b>without understanding the users or the task</b>, and settling on <b>a single idea too early</b>. You learned to explore <b>as many alternatives as you can</b>, and that a prototype is about <b>feedback and iteration</b>, not the artifact.',
             'في الفصل اللي فات Joyner حذّرك من أكبر غلطتين: إنك تصمم <b>من غير ما تفهم الـ users أو الـ task</b>، وإنك تمسك في <b>فكرة واحدة بدري أوي</b>. واتعلمت تستكشف <b>alternatives على قد ما تقدر</b>، وإن الـ prototype هدفه <b>الـ feedback والـ iteration</b>، مش الـ artifact نفسه.')}</${P}>
-          <${P} small=${true}>${X('This chapter asks <i>how polished</i> a prototype should be, how to get ideas, and how to draw and design real screens and forms. Like Lectures 7 to 10, it comes from <b>last year\'s slides</b>.',
-            'الفصل ده بيسأل الـ prototype يبقى <i>متشطّب قد إيه</i>، وإزاي تطلّع أفكار، وإزاي ترسم وتصمم شاشات وforms بجد. وزي محاضرات 7 لـ 10، هو من <b>سلايدز السنة اللي فاتت</b>.')}</${P}>
+          <${P} small=${true}>${X('This chapter asks <i>how polished</i> a prototype should be, how to get ideas, and how to draw and design real screens and forms. It follows <b>this term\'s slides</b> (files 7 and 8).',
+            'الفصل ده بيسأل الـ prototype يبقى <i>متشطّب قد إيه</i>، وإزاي تطلّع أفكار، وإزاي ترسم وتصمم شاشات وforms بجد. وهو من <b>سلايدز الترم ده</b> (ملفات 7 و8).')}</${P}>
           <div className="hf-howto hf-in">
             <div className="row"><span>${K.ICON.pencil}</span><span>${X('<b>Do the exercises.</b> You will sort, spot, order and match right on the page.', '<b>حل التمارين.</b> هتصنّف وتمسك الغلط وترتّب وتوصّل على الصفحة نفسها.')}</span></div>
             <div className="row"><span>${K.ICON.brain}</span><span>${X('<b>Brain Power</b>: stop and think before you turn the page.', '<b>شغّل مخك</b>: وقّف فكّر شوية قبل ما تقلب الصفحة.')}</span></div>

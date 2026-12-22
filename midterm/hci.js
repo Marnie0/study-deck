@@ -439,12 +439,12 @@ MIDTERM.hci = {
   },
   {
    "lec": 5,
-   "h": "From last year's slides (not in this term's deck)",
-   "ar_h": "من slides السنة اللي فاتت (مش في الـ deck بتاعة السنة دي)",
+   "h": "Research types, privacy and tips (the doctor's Lecture 6 file)",
+   "ar_h": "أنواع الـ research والـ privacy والنصايح (ملف المحاضرة 6 بتاع الدكتورة)",
    "pts": [
     [
-     "These sections stay in L5 with a \"Last year's slides\" tag, and past exams ask about them: <b>Quantitative</b> = numeric data (easier for engineers); <b>Qualitative</b> = why and how, often interviews.",
-     "الأجزاء دي موجودة في <bdi dir=\"ltr\">L5</bdi> وعليها tag <bdi dir=\"ltr\">\"Last year's slides\"</bdi>، وامتحانات قديمة سألت منها: الـ <b>Quantitative</b> هو data رقمية (أسهل للـ engineers)، والـ <b>Qualitative</b> عن ليه وإزاي وغالباً من interviews."
+     "These sections are in L5. They came from last year's slides and are in this term's Lecture 6 file too, and past exams ask about them: <b>Quantitative</b> = numeric data (easier for engineers); <b>Qualitative</b> = why and how, often interviews.",
+     "الأجزاء دي موجودة في <bdi dir=\"ltr\">L5</bdi>، وكانت في slides السنة اللي فاتت وموجودة كمان في ملف المحاضرة 6 بتاع الترم ده، وامتحانات قديمة سألت منها: الـ <b>Quantitative</b> هو data رقمية (أسهل للـ engineers)، والـ <b>Qualitative</b> عن ليه وإزاي وغالباً من interviews."
     ],
     [
      "<b>Primary</b> = you collect it (specific, costs more); <b>Secondary</b> = someone else collected it (cheap and quick, may be old or not specific).",

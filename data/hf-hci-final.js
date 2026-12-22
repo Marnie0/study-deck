@@ -650,7 +650,7 @@
       const pq = (id, re) => { const r = find(re, false); return html`<${MCQ} id=${id} q=${r.q} why=${r.why} />`; };
       const page = (el, o) => Object.assign({ el }, o || {});
       const Tag = ({ children, red }) => html`<span className=${'hf-hciF-tag hf-in' + (red ? ' red' : '')}>${children}</span>`;
-      const LT = ({ n }) => html`<${Tag}>${t('Lecture ' + n, 'محاضرة ' + n)}${n >= 7 ? t(" · last year's slides", ' · slides السنة اللي فاتت') : ''}</${Tag}>`;
+      const LT = ({ n }) => html`<${Tag}>${t('Lecture ' + n, 'محاضرة ' + n)}</${Tag}>`;
       const sec = n => t('L' + n + ' · ' + LEC[n - 1].en, 'محاضرة ' + n + ' · ' + LEC[n - 1].ar);
       return [
         // 0 · how to use this book
@@ -673,7 +673,7 @@
             <p className="hf-hand" style=${{ marginTop: '4px' }}>${t('ten lectures, built around what the final asks', 'عشر محاضرات، متبنية على اللي الفاينل بيسأله')}</p></div>
           <${Talk} who="bug">${X("Two finals, 120 marks, and I hid in the same places both years: a swapped UI and UX, <i>tactical research after design</i>, and a design question nobody planned.", 'فاينلين، و<bdi>120</bdi> درجة، وأنا استخبيت في نفس الأماكن السنتين: الـ UI والـ UX متبدلين، والـ <i>tactical research بعد الـ design</i>، وسؤال design محدش حضّر له.')}</${Talk}>
           <${Talk} who="lens" flip=${true}>${X('Then we hunt you the HCI way: evidence first. Every page here comes from the notes and the real papers.', 'يبقى هنصطادك بطريقة الـ HCI: الدليل الأول. كل صفحة هنا من النوتس ومن الامتحانات الحقيقية.')}</${Talk}>
-          <${P} small=${true}>${X("Lectures 7 to 10 come from last year's slides (the notes say so). Both past finals ask them, so they are here in full.", 'المحاضرات من <bdi>7</bdi> لـ <bdi>10</bdi> من slides السنة اللي فاتت (النوتس قايلة كده). والفاينلين اللي فاتوا سألوا فيها، فهي هنا كاملة.')}</${P}>
+          <${P} small=${true}>${X("Lectures 7 to 10 match this term's slides (the doctor's Lecture 6, 7 and 8 files), and both past finals ask them, so they are here in full.", 'المحاضرات من <bdi>7</bdi> لـ <bdi>10</bdi> ماشية على slides الترم ده (ملفات المحاضرة 6 و7 و8 بتاعة الدكتورة)، والفاينلين اللي فاتوا سألوا فيها، فهي هنا كاملة.')}</${P}>
         `, { sec: t('Opener', 'البداية') }),
 
         // 2 · the course map
@@ -968,17 +968,16 @@
           <${Kn} items=${A ? [
             'الـ <b>UX design process</b>: الـ user research ثم الـ design and prototyping ثم الـ UI evaluation (improvement). والـ user research بيتعلم عن الـ users (skills وتشتيت واحتياجات خاصة) ومهامهم وأبحاث قبل كده.',
             'الـ <b>surveys</b>: ردود سريعة من users كتير (broad view)، غالباً online، و<b>من أرخص الطرق</b>. وممكن تيجي قبل أو بعد الـ interviews. والنصايح: خليه صغير على قد ما تقدر، واسأل أقل عدد، وخلّي بالك من الـ bias، وخد feedback من المشاركين.',
-            '~الـ <b>quantitative</b> رقمي (مقاييس وأعداد) وأسهل للمهندسين، والـ <b>qualitative</b> عن ليه وإزاي، وغالباً من الـ interviews.',
-            '~الـ <b>PII</b>: الاسم والعنوان والإيميل والتليفون. والـ <b>SPII</b>: الـ SSN والرخصة والباسبور وأرقام الحسابات وتاريخ الميلاد. اجمع اللي محتاجه بس، ومتربطوش بالـ PII، وامسحه لما تخلص.',
-            '~خطط بدري (script للـ interview، بس الـ script مش كتاب مقدس)، واستخدم كذا طريقة بترتيب، واختبر وكرر، واحمي الـ privacy.'
+            'الـ <b>quantitative</b> رقمي (مقاييس وأعداد) وأسهل للمهندسين، والـ <b>qualitative</b> عن ليه وإزاي، وغالباً من الـ interviews.',
+            'الـ <b>PII</b>: الاسم والعنوان والإيميل والتليفون. والـ <b>SPII</b>: الـ SSN والرخصة والباسبور وأرقام الحسابات وتاريخ الميلاد. اجمع اللي محتاجه بس، ومتربطوش بالـ PII، وامسحه لما تخلص.',
+            'خطط بدري (script للـ interview، بس الـ script مش كتاب مقدس)، واستخدم كذا طريقة بترتيب، واختبر وكرر، واحمي الـ privacy.'
           ] : [
             '<b>UX design process</b>: user research → design and prototyping → UI evaluation (improvement). Research learns the users (skills, distractions, special needs), their tasks, and earlier research.',
             '<b>Surveys</b>: quick answers from many users (broad view), often online, <b>one of the cheapest</b> methods; before or after interviews. Tips: keep it small, ask the minimum, beware of bias, get participants\' feedback.',
-            '~<b>Quantitative</b>: numeric (measures, counts), easier for engineers. <b>Qualitative</b>: why and how, often interviews.',
-            '~<b>PII</b>: names, home address, email, phone. <b>SPII</b>: SSN, driver\'s licence, passport, financial account numbers, date of birth. Collect only what you need, don\'t link it to PII/SPII, delete it when done.',
-            '~Plan ahead (an interview script; "the script is not a bible"), combine methods in a relevant order, test and iterate, protect privacy.'
+            '<b>Quantitative</b>: numeric (measures, counts), easier for engineers. <b>Qualitative</b>: why and how, often interviews.',
+            '<b>PII</b>: names, home address, email, phone. <b>SPII</b>: SSN, driver\'s licence, passport, financial account numbers, date of birth. Collect only what you need, don\'t link it to PII/SPII, delete it when done.',
+            'Plan ahead (an interview script; "the script is not a bible"), combine methods in a relevant order, test and iterate, protect privacy.'
           ]} />
-          <${Hand}>${t("dashed bar = last year's slides; both finals still ask them", "الخط المتقطع = slides السنة اللي فاتت، والفاينلين سألوا فيها")}</${Hand}>
         `),
 
         // 22 · figure
