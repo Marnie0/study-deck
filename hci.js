@@ -6178,7 +6178,7 @@ COURSES.hci = {
   {
    "title": "Final Exam 2024/2025",
    "meta": "First term · 2 hours · 60 marks · Dr. Mona Lackousha, Dr. Mohamed Awad",
-   "note": "The official solved paper marks T/F #2 and #7 as True and MCQ #3 as \"Survey\". These conflict with the lectures. Both the key and the lecture-based answer are shown for those questions.",
+   "note": "The solved paper shared with the class (a student's solution) marks T/F #2 and #7 as True and MCQ #3 as \"Survey\". These conflict with the lectures. Both that answer and the lecture-based answer are shown for those questions. The ticks on the shared photo of the paper agree with the lectures on those three, but circle (d) \"gathering data\" for MCQ #5; the lectures give (b) qualitative data.",
    "sections": [
     {
      "title": "Q1-A · True or False",
@@ -6198,8 +6198,8 @@ COURSES.hci = {
        "type": "tf",
        "q": "Tactical research takes place after the design phase.",
        "a": 1,
-       "key": "Official key: True (√)",
-       "why": "L2 says tactical research \"takes place during the design phase\". After the design phase would be post-launch research. The key likely reads \"after\" loosely; answer from the lecture unless your doctor says otherwise.",
+       "key": "Student solution: True (√)",
+       "why": "L2 says tactical research \"takes place during the design phase\". After the design phase would be post-launch research. The student solution likely reads \"after\" loosely; answer from the lecture unless your doctor says otherwise.",
        "ow": [
         "Tactical (design) research happens during the design phase, using feedback on prototypes. Research after it is post-launch research (L2, Types by WHEN).",
         null
@@ -6249,8 +6249,8 @@ COURSES.hci = {
        "type": "tf",
        "q": "\"Be biased\" is important point for a good survey.",
        "a": 1,
-       "key": "Official key: True (√)",
-       "why": "The principle is \"Be UNbiased\". The key probably treats this as a typo for \"Be unbiased\". As written, the statement is false.",
+       "key": "Student solution: True (√)",
+       "why": "The principle is \"Be UNbiased\". The student solution probably treats this as a typo for \"Be unbiased\". As written, the statement is false.",
        "ow": [
         "One of the six principles is \"Be Unbiased\" (avoid leading and loaded questions, allow \"Other\"), so being biased is never good for a survey (L6).",
         null
@@ -6388,11 +6388,11 @@ COURSES.hci = {
         "none of the above"
        ],
        "a": 0,
-       "key": "Official key: (b) Survey",
-       "why": "L7's \"Tips for good interview\" begins \"Plan ahead and prepare your questions before the interview time\", and L5 says to write an interview script. The lecture wording matches \"Interview\". The key marks Survey, so mention the lecture sentence if asked.",
+       "key": "Student solution: (b) Survey",
+       "why": "L7's \"Tips for good interview\" begins \"Plan ahead and prepare your questions before the interview time\", and L5 says to write an interview script. The lecture wording matches \"Interview\". The student solution marks Survey, so mention the lecture sentence if asked.",
        "ow": [
         null,
-        "Surveys must be planned too, but this sentence is the interview tip: \"Plan ahead and prepare your questions before the interview\" (L7). The official key reportedly marks this option.",
+        "Surveys must be planned too, but this sentence is the interview tip: \"Plan ahead and prepare your questions before the interview\" (L7). The student solution marks this option.",
         "Observation is not what this sentence is about. The tip quoted is from the interview tips: prepare your questions before the interview (L7).",
         "An answer is in the lecture: the interview tips start with \"Plan ahead and prepare your questions before the interview\" (L7)."
        ]
@@ -6425,6 +6425,7 @@ COURSES.hci = {
         "gathering data"
        ],
        "a": 1,
+       "key": "Circled on the shared photo of the paper: (d) gathering data",
        "why": "Interviewees' descriptions explain why and how things happen, which is the lecture's definition of qualitative data; quantitative data is numeric (measures, counts) (L5, Types by WHAT).",
        "ow": [
         "Quantitative data is numeric (measures, counts). Descriptions from interviewees explain why and how, so they are qualitative (L5).",

@@ -4207,7 +4207,7 @@ AR.hci = {
        ]
       },
       {
-       "why": "الـ <bdi dir=\"ltr\">L2</bdi> بتقول إن الـ <bdi dir=\"ltr\">tactical research \"takes place during the design phase\"</bdi> يعني أثناء الـ design. اللي بعد الـ design phase يبقى post-launch research. الـ key غالباً كاتب <bdi dir=\"ltr\">\"after\"</bdi> بشكل مش دقيق؛ جاوب من المحاضرة إلا لو الدكتور قال غير كده.",
+       "why": "الـ <bdi dir=\"ltr\">L2</bdi> بتقول إن الـ <bdi dir=\"ltr\">tactical research \"takes place during the design phase\"</bdi> يعني أثناء الـ design. اللي بعد الـ design phase يبقى post-launch research. حل الطالب غالباً كاتب <bdi dir=\"ltr\">\"after\"</bdi> بشكل مش دقيق؛ جاوب من المحاضرة إلا لو الدكتور قال غير كده.",
        "ow": [
         "الـ Tactical (design) research بيحصل <b>أثناء</b> مرحلة الـ design، باستخدام feedback على الـ prototypes. اللي بييجي بعدها اسمه post-launch research (L2, Types by WHEN).",
         null
@@ -4242,7 +4242,7 @@ AR.hci = {
        ]
       },
       {
-       "why": "المبدأ هو \"Be UNbiased\". الـ key غالباً معتبرها typo وأصلها \"Be unbiased\". بس زي ما هي مكتوبة، الجملة غلط.",
+       "why": "المبدأ هو \"Be UNbiased\". حل الطالب غالباً معتبرها typo وأصلها \"Be unbiased\". بس زي ما هي مكتوبة، الجملة غلط.",
        "ow": [
         "واحد من الـ six principles هو \"Be Unbiased\" (ابعد عن الأسئلة الـ leading والـ loaded، واسمح بـ \"Other\")، فإنك تبقى biased عمره ما يبقى كويس للـ survey (L6).",
         null
@@ -4327,10 +4327,10 @@ AR.hci = {
        ]
       },
       {
-       "why": "الـ <bdi dir=\"ltr\">\"Tips for good interview\"</bdi> في <bdi dir=\"ltr\">L7</bdi> بتبدأ بـ:<span class=\"ltr\">\"Plan ahead and prepare your questions before the interview time\"</span>و <bdi dir=\"ltr\">L5</bdi> بتقول اكتب interview script. كلام المحاضرة بيطابق <bdi dir=\"ltr\">\"Interview\"</bdi>. الـ key معلّم على Survey، فاذكر جملة المحاضرة لو اتسألت.",
+       "why": "الـ <bdi dir=\"ltr\">\"Tips for good interview\"</bdi> في <bdi dir=\"ltr\">L7</bdi> بتبدأ بـ:<span class=\"ltr\">\"Plan ahead and prepare your questions before the interview time\"</span>و <bdi dir=\"ltr\">L5</bdi> بتقول اكتب interview script. كلام المحاضرة بيطابق <bdi dir=\"ltr\">\"Interview\"</bdi>. حل الطالب معلّم على Survey، فاذكر جملة المحاضرة لو اتسألت.",
        "ow": [
         null,
-        "الـ Surveys لازم يتخطط لها برضه، بس الجملة دي نصيحة الـ interview <bdi dir=\"ltr\">(L7)</bdi> اللي بتقول:<span class=\"ltr\">\"Plan ahead and prepare your questions before the interview\"</span>وبيتقال إن الـ key الرسمي معلّم على الاختيار ده.",
+        "الـ Surveys لازم يتخطط لها برضه، بس الجملة دي نصيحة الـ interview <bdi dir=\"ltr\">(L7)</bdi> اللي بتقول:<span class=\"ltr\">\"Plan ahead and prepare your questions before the interview\"</span>وحل الطالب معلّم على الاختيار ده.",
         "الـ Observation مش موضوع الجملة دي. النصيحة المقتبسة من tips الـ interview: حضّر أسئلتك قبل الـ interview (L7).",
         "الإجابة موجودة في المحاضرة: tips الـ interview بتبدأ بـ <bdi dir=\"ltr\">\"Plan ahead and prepare your questions before the interview\"</bdi> <bdi dir=\"ltr\">(L7)</bdi>."
        ]
@@ -5421,5 +5421,805 @@ AR.hci.lectures["10"].extra = (AR.hci.lectures["10"].extra || []).concat([
   "صح. هنا الـ Cancel على الشمال ولافت للنظر، عكس القاعدة.",
   "زرارين مش بيكسروا قاعدة الـ palette؛ المشكلة مكان الـ Cancel وشكله (L10, Forms).",
   "الـ dialog قصير؛ الطول مش المشكلة (L10, Forms)."
+ ]
+]);
+
+// Midterm set 2 and the re-sit (papers/hci.js): the two exams, then the quiz copies of their new questions after each lecture's earlier paper questions.
+AR.hci.exams.push({
+ "sections": [
+  {
+   "items": [
+    {
+     "why": "الـ invisible interface (idle concept): المستخدم بيقضّي وقت قليل مع الـ interface ويركّز في الـ task، وبيحس إنه بيتعامل مع الـ task نفسها والـ interface بيختفي <bdi dir=\"ltr\">(L1, L5)</bdi>.",
+     "ow": [
+      "الـ prompts طول الوقت بتشد الانتباه للـ interface، عكس الـ invisible <bdi dir=\"ltr\">(L1)</bdi>.",
+      null,
+      "invisible مش معناها مستخبي: الوظايف موجودة، بس المستخدم بيفكر في الـ task مش الأداة <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الإدخال اليدوي الكتير بيخلّي المستخدم يفكر في الأداة مش الـ task <bdi dir=\"ltr\">(L1)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ interaction design عملية iterative: تكتشف الـ requirements وتصمم وتعمل prototype وتقيّم، وترجع لو فيه حاجة غلط. الـ user research معمول عشان تشتغل مع المستخدمين بدل ما تخمّن، فالفهم الغلط بيتصلّح قبل التصميم <bdi dir=\"ltr\">(L2)</bdi>.",
+     "ow": [
+      null,
+      "الـ research معمول عشان يحط اللي المستخدمين محتاجينه مكان التخمين؛ لو تجاهلته يبقى ضيّعته <bdi dir=\"ltr\">(L2)</bdi>.",
+      "لو نزّلت منتج مبني على فهم غلط هتحل المشكلة الغلط <bdi dir=\"ltr\">(L2)</bdi>.",
+      "الخطة الأصلية هي اللي الـ research لسه مبيّن إنها غلط <bdi dir=\"ltr\">(L2)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ HCI مجال multidisciplinary عن تصميم التكنولوجيا والتفاعل بين الإنسان والكمبيوتر، ودلوقتي بيغطي تقريباً كل أشكال تصميم الـ information technology. هو عن الناس وهي بتستخدم الأنظمة، مش تصميم الـ hardware <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "الـ HCI بيدرس الإنسان والتكنولوجيا والتفاعل بينهم، وأغلبه عن الـ software interfaces؛ الـ hardware مش تركيزه <bdi dir=\"ltr\">(L1)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الـ design process ليه 3 components: 1- User research، 2- Design and prototyping، 3- Evaluation (improvement). الـ research الأول <bdi dir=\"ltr\">(L2, L5)</bdi>.",
+     "ow": [
+      "الـ Evaluation (improvement) هو الـ component التالت <bdi dir=\"ltr\">(L2)</bdi>.",
+      "الـ Design and prototyping هو التاني، ومبني على اللي الـ research لقاه <bdi dir=\"ltr\">(L2)</bdi>.",
+      null,
+      "الـ Implementation مش من التلات components اللي على السلايد <bdi dir=\"ltr\">(L2)</bdi>."
+     ]
+    },
+    {
+     "why": "رسمة الـ interaction design بتعدّد الـ academic disciplines: Ergonomics وPsychology/Cognitive Science وInformatics وEngineering وComputer Science/Software Engineering وSocial Sciences <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "الـ Graphic design من الـ design practices <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ Product design من الـ design practices <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ Film industry من الـ design practices <bdi dir=\"ltr\">(L1)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الذاكرة محدودة (7 ± 2 بتاعة Miller)، والـ design implications بتقول قلّل الـ cognitive load وابعد عن الخطوات الطويلة المعقدة. اختيارات أقل في نفس الوقت يعني حاجات أقل تشيلها في دماغك <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ow": [
+      "معكوسة: الاختيارات الكتير هي اللي بتلخبط <bdi dir=\"ltr\">(L4)</bdi>.",
+      "إنك تعرض اختيارات أقل عن الـ load، مش عن إخفاء المعلومات <bdi dir=\"ltr\">(L4)</bdi>.",
+      null,
+      "معكوسة: الهدف interface أبسط <bdi dir=\"ltr\">(L4)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ pull-down menu بتفتح لستة تحت عنوانها: هي نفسها الـ drop-down menu. المحاضرة 4 بتسأل \"place only 7 items on a pull down menu\" <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ow": [
+      null,
+      "الـ text box مكان بتكتب فيه، مش menu <bdi dir=\"ltr\">(L9)</bdi>.",
+      "الـ toolbar صف icons، والسلايد بيذكره لوحده (\"7 icons on a tool bar\") <bdi dir=\"ltr\">(L4)</bdi>.",
+      "الـ search engine أداة تدوّر بيها على معلومات، مش menu."
+     ]
+    },
+    {
+     "why": "ده post-launch research، الـ user research حسب \"When\": بعد النزول بيسأل \"Did we succeed? Does the system meet user needs?\" <bdi dir=\"ltr\">(L2)</bdi>.",
+     "ow": [
+      null,
+      "معكوسة: الـ reviews بتلاقي مشاكل تتصلّح في الإصدار الجاي <bdi dir=\"ltr\">(L2)</bdi>.",
+      "الـ reviews بتلاقي إيه اللي يتصلّح، مش features تتشال <bdi dir=\"ltr\">(L2)</bdi>.",
+      "جمع الـ reviews هو نفسه تواصل مع العملاء <bdi dir=\"ltr\">(L2)</bdi>."
+     ]
+    },
+    {
+     "why": "العملية المعرفية السادسة في المحاضرة 3 هي problem-solving وplanning وreasoning وdecision-making. اختيار الإجابة معناه توزن الاختيارات وتختار واحد، والمحاضرة 4 بتسمي ده reflective cognition <bdi dir=\"ltr\">(L3, L4)</bdi>.",
+     "ow": [
+      "النوم حالة جسمانية، مش عملية معرفية.",
+      null,
+      "الهضم عملية جسمانية، مش معرفية.",
+      "التنفس عملية جسمانية، مش معرفية."
+     ]
+    },
+    {
+     "why": "إنك تطلّع alternatives وتختار بينهم حاجة أساسية: الناس بتمسك في اللي شغال، والـ alternatives بتساعدك تلاقي تصميم أحسن <bdi dir=\"ltr\">(L2, L8)</bdi>.",
+     "ow": [
+      "معكوسة: الـ alternatives بتيجي من الـ flair والـ creativity وتبادل الأفكار <bdi dir=\"ltr\">(L2)</bdi>.",
+      null,
+      "لسه محتاج المستخدمين يقيّموا ويختاروا بين الـ alternatives <bdi dir=\"ltr\">(L2)</bdi>.",
+      "مفيش حاجة بتضمن أول فكرة؛ عشان كده بتقارن <bdi dir=\"ltr\">(L2)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ problem-solving والـ planning والـ reasoning والـ decision-making كلهم reflective cognition: تفكر تعمل إيه وإيه الاختيارات والنتايج. الـ reasoning يعني تفكير منطقي <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ow": [
+      "الحركة مش cognitive process <bdi dir=\"ltr\">(L3)</bdi>.",
+      "السمع perception/listening، مش reasoning <bdi dir=\"ltr\">(L3, L4)</bdi>.",
+      "النوم مش cognitive process <bdi dir=\"ltr\">(L3)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "جدول \"What skills do you need?\" في المحاضرة 5 بيحط مهارات الـ UX: user research وproblem-solving وinformation architecture وuser flows وjourney maps وwireframing وusability testing <bdi dir=\"ltr\">(L5)</bdi>.",
+     "ow": [
+      "الـ visual design مهارة UI في نفس الجدول <bdi dir=\"ltr\">(L5)</bdi>.",
+      "الـ layout and composition مهارة UI في نفس الجدول <bdi dir=\"ltr\">(L5)</bdi>.",
+      "الـ color theory مهارة UI في نفس الجدول <bdi dir=\"ltr\">(L5)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الـ design practices اللي بتساهم في الـ interaction design: Graphic design وProduct design وArtist-design وIndustrial design والـ Film industry <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "الـ Sociology من الـ social sciences، يعني academic discipline <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ Engineering academic discipline <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ Psychology academic discipline <bdi dir=\"ltr\">(L1)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "السلايد بيعدّد قاعدة الـ 7 من 7 ± 2 بتاعة Miller: \"Have no more than 7 bullets in a list\" <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ow": [
+      "معكوسة: bullets أكتر يعني load أكتر <bdi dir=\"ltr\">(L4)</bdi>.",
+      null,
+      "القاعدة بتحدد عدد اللستة، مش بتشيلها <bdi dir=\"ltr\">(L4)</bdi>.",
+      "الـ 10 أكتر من الـ 7 اللي في السلايد <bdi dir=\"ltr\">(L4)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ problem-solving والـ planning والـ reasoning والـ decision-making كلهم فيهم reflective cognition: تفكر تعمل إيه، وإيه الاختيارات، وإيه النتايج <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ow": [
+      "الراحة مش cognition <bdi dir=\"ltr\">(L3)</bdi>.",
+      "الحاجات الأوتوماتيك عكس التفكير الـ reflective <bdi dir=\"ltr\">(L4)</bdi>.",
+      null,
+      "استقبال الأصوات perception/listening <bdi dir=\"ltr\">(L3, L4)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ UX Design (User Experience) بيغطي التجربة الكاملة للمستخدم مع المنتج أو الموقع <bdi dir=\"ltr\">(L5)</bdi>.",
+     "ow": [
+      null,
+      "مش مصطلح من المحاضرات؛ الـ U معناها User <bdi dir=\"ltr\">(L5)</bdi>.",
+      "الـ usability هدف للتصميم، بس الـ UX هي User Experience <bdi dir=\"ltr\">(L5)</bdi>.",
+      "مش مصطلح من المحاضرات <bdi dir=\"ltr\">(L5)</bdi>."
+     ]
+    },
+    {
+     "why": "في الـ pie chart بتاع التلات أجزاء، الـ Interaction فيه الـ interaction design: \"designing interactive products to support the way people communicate and interact\" <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "الـ Operating system تحت Computer <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ Human factors تحت Human <bdi dir=\"ltr\">(L1)</bdi>.",
+      null,
+      "الـ Social science تحت Human <bdi dir=\"ltr\">(L1)</bdi>."
+     ]
+    },
+    {
+     "why": "Be Expressive: استخدم ranges بدل أسئلة yes/no، وادّي مستويات تكرار أو موافقة. إجابة yes/no مفيهاش تفاصيل <bdi dir=\"ltr\">(L6)</bdi>.",
+     "ow": [
+      "إجابات yes/no هي اللي المحاضرة بتقول بدّلها بـ ranges، عشان مفيهاش تفاصيل <bdi dir=\"ltr\">(L6)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الـ attention بيخلّينا نركّز في المعلومة المهمة للي بنعمله، بالسمع أو النظر <bdi dir=\"ltr\">(L3)</bdi>، والـ listening من الـ cognitive processes: \"reading, speaking and listening\" <bdi dir=\"ltr\">(L3)</bdi>.",
+     "ow": [
+      "الـ planning ده reflective cognition، عملية تانية <bdi dir=\"ltr\">(L3, L4)</bdi>.",
+      "دي وظايف جسم، مش cognitive processes <bdi dir=\"ltr\">(L3)</bdi>.",
+      null,
+      "الـ memory بتساعد بعدين، بس الاستماع محتاج attention وlistening، مش memory \"بس\" <bdi dir=\"ltr\">(L3)</bdi>."
+     ]
+    },
+    {
+     "why": "Miller (1956): الذاكرة الفورية بتشيل 7 ± 2. والسلايد بيطبّقها: \"Present only 7 options on a menu\" <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ow": [
+      "أكتر من الـ 7 اللي في السلايد <bdi dir=\"ltr\">(L4)</bdi>.",
+      "رقم السلايد 7؛ الـ 5 أقل حد في 7 ± 2 بس <bdi dir=\"ltr\">(L4)</bdi>.",
+      "مش في السلايد <bdi dir=\"ltr\">(L4)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "رسمة الـ interaction design بتحط Computer-Supported Cooperative Work (CSCW) في الـ interdisciplinary fields <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "مش الاسم اللي على السلايد <bdi dir=\"ltr\">(L1)</bdi>.",
+      null,
+      "مش الاسم اللي على السلايد <bdi dir=\"ltr\">(L1)</bdi>.",
+      "مش الاسم اللي على السلايد <bdi dir=\"ltr\">(L1)</bdi>."
+     ]
+    },
+    {
+     "why": "سلايد الـ Google Design Sprint فيه الخمس خطوات (Unpack وSketch وDecide وPrototype وTest) ودايرة مكتوب عليها \"Iterate\" بترجع عليهم كلهم <bdi dir=\"ltr\">(L2)</bdi>.",
+     "ow": [
+      "الدورة كلها بتتكرر، مش Test بس <bdi dir=\"ltr\">(L2)</bdi>.",
+      "الدورة كلها بتتكرر، مش Sketch بس <bdi dir=\"ltr\">(L2)</bdi>.",
+      "الدايرة اللي في السلايد مكتوب عليها \"Iterate\" <bdi dir=\"ltr\">(L2)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الـ software development هو research: كمان عملية إنك تتعلم تعمل الـ software الأنسب لغرضه <bdi dir=\"ltr\">(L1)</bdi>. والتعلّم محتاج دليل موثوق، والـ testing هو اللي بيدّيه؛ وفي الـ design process التقييم مع المستخدمين هو اللي بيحسّن التصميم <bdi dir=\"ltr\">(L2)</bdi>.",
+     "ow": [
+      "معكوسة: الـ prototypes معمولة عشان تتختبر وتجيب feedback <bdi dir=\"ltr\">(L8)</bdi>.",
+      "طول الكود مش سبب للـ testing.",
+      "معكوسة: الـ testing بيلاقي المشاكل بدري وهي رخيصة في التصليح.",
+      null
+     ]
+    },
+    {
+     "why": "سلايد \"When creating an interface, should the designer…\" بيطبّق الـ 7 على كل عنصر: 7 options في الـ menu، و7 icons في الـ tool bar، و7 bullets في اللستة، و7 items في الـ pull-down menu، و7 tabs في الموقع <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ow": [
+      "السلايد بيقول 7 tabs، مش 2 <bdi dir=\"ltr\">(L4)</bdi>.",
+      null,
+      "السلايد بيحدد الـ icons في الـ tool bar بـ 7؛ مش بيشيلها <bdi dir=\"ltr\">(L4)</bdi>.",
+      "معكوسة: السلايد بيقلّل الاختيارات <bdi dir=\"ltr\">(L4)</bdi>."
+     ]
+    },
+    {
+     "why": "من أهداف الـ interaction design إنك تعمل usable products: الـ usability معناها سهل تتعلمه، فعّال، وتجربته ممتعة <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      null,
+      "الـ usability أول هدف للـ interaction design على السلايد <bdi dir=\"ltr\">(L1)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ HCI مجال multidisciplinary. الرسمة حوالين الـ interaction design فيها academic disciplines (psychology/cognitive science وcomputer science…) وdesign practices (graphic وproduct design…) وinterdisciplinary fields <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      null,
+      "المحاضرة بتقول إن الـ HCI multidisciplinary وبتحط حواليه الـ psychology والـ design practices والـ computer science <bdi dir=\"ltr\">(L1)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ pie chart في المحاضرة 1، \"The three parts of HCI\": Human (communication theory وindustrial design وsocial science وcognitive psychology وhuman factors)، وComputer (computer graphics وoperating system وprogramming language)، وInteraction (interaction design) <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "دي مواد دراسية؛ الـ cognitive psychology عنصر تحت Human، والرياضيات مش موجودة في الرسمة <bdi dir=\"ltr\">(L1)</bdi>.",
+      "دي أنشطة تطوير؛ والـ programming language عنصر واحد تحت Computer <bdi dir=\"ltr\">(L1)</bdi>.",
+      null,
+      "دي أجزاء نظام كمبيوتر؛ ناقصها الإنسان والتفاعل <bdi dir=\"ltr\">(L1)</bdi>."
+     ]
+    },
+    {
+     "why": "صفحة البحث المرئي في الـ ICDL (بحث باللون والشكل والإحساس…) كانت تصميم كويس: أكتر من 3 مليون زائر، والمستخدمين فضّلوا البحث المرئي (71% من عمليات البحث) <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "التصميم البسيط المرئي للأطفال هو اللي نجح <bdi dir=\"ltr\">(L1)</bdi>.",
+      "صفحة الـ ICDL تفاعلية واستخدمها ملايين <bdi dir=\"ltr\">(L1)</bdi>.",
+      "التصميم نجح عشان معتمد على الصور، مش الكلام الطويل <bdi dir=\"ltr\">(L1)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "في المحاضرة 1: الـ HCI هو التفاعل بين المستخدم والكمبيوتر، أو العلاقة بين المستخدمين والأنظمة. بيدرس الإنسان، والتقنيات اللي بتحسّن تفاعله مع الكمبيوتر، وطرق المستخدمين وتفضيلاتهم والصعوبات اللي بتقابلهم <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "مش هدف للـ HCI؛ بالعكس، هو عايز أنظمة أبسط وأسهل.",
+      "ده networking أو distributed systems، ومفيش إنسان في الصورة.",
+      null,
+      "ده computer engineering؛ الـ HCI عن الناس وهي بتستخدم الأنظمة، مش السرعة <bdi dir=\"ltr\">(L1)</bdi>."
+     ]
+    },
+    {
+     "why": "المحاضرة 2: المستخدمين نادرًا ما يعرفوا إيه الممكن، فاستكشف الـ problem space، واعرف مين المستخدمين، وادرس أنشطتهم عشان تشوف إيه ممكن يتحسّن. غير كده ممكن تعمل حل كويس لمشكلة غلط. وعشان كده الـ sprint بيبدأ بـ Unpack ودورة Joyner بتبدأ بـ need finding <bdi dir=\"ltr\">(L2)</bdi>.",
+     "ow": [
+      "البحث عشان تفهم المستخدمين، مش تقلّلهم؛ منتجات كتير معمولة لـ «everybody» <bdi dir=\"ltr\">(L2)</bdi>.",
+      "البحث مش بديل للاختبار؛ الدورة لسه بتخلص بـ Test/Evaluate وبتعيد <bdi dir=\"ltr\">(L2)</bdi>.",
+      "البحث بيزوّد خطوة في الأول؛ بيوفّر إعادة شغل بعدين بس مبيخلّصش حاجة على طول.",
+      null
+     ]
+    }
+   ]
+  }
+ ]
+});
+AR.hci.exams.push({
+ "sections": [
+  {
+   "items": [
+    {
+     "why": "الـ 7 ± 2 بتاعة Miller: الذاكرة الفورية بتشيل حوالي 7 حاجات، واتطبّقت كـ \"Present only 7 options on a menu\" <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ow": [
+      "أكتر من 7 <bdi dir=\"ltr\">(L4)</bdi>.",
+      "رقم القاعدة 7 <bdi dir=\"ltr\">(L4)</bdi>.",
+      null,
+      "معكوسة: القاعدة بتحدد الاختيارات <bdi dir=\"ltr\">(L4)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ design practices اللي بتساهم في الـ interaction design: Graphic design وProduct design وArtist-design وIndustrial design والـ Film industry <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "الـ Informatics academic discipline <bdi dir=\"ltr\">(L1)</bdi>.",
+      null,
+      "الـ Anthropology من الـ social sciences، academic discipline <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ Psychology/Cognitive Science academic discipline <bdi dir=\"ltr\">(L1)</bdi>."
+     ]
+    },
+    {
+     "why": "نصايح الـ survey: خليه صغير على قد ما تقدر، عشان الأسئلة الكتير بتأثر على الـ response rate والـ reliability بتاعة الداتا <bdi dir=\"ltr\">(L5)</bdi>.",
+     "ow": [
+      "أسئلة أكتر يعني داتا أكتر تتحلل، مش تحليل أسرع <bdi dir=\"ltr\">(L5)</bdi>.",
+      "معكوسة: الـ surveys الطويلة بتخلّي الناس تبطّل تجاوب <bdi dir=\"ltr\">(L5)</bdi>.",
+      null,
+      "الأسئلة الكتير بتقلّل الـ reliability، مش بتزوّد الدقة <bdi dir=\"ltr\">(L5)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ ICDL مكتبة لأطفال العالم. نجاحها جه من إن التصميم معمول حوالين الأطفال: بحث مرئي (باللون والشكل والإحساس) فضّلوه عن الكلام (71% من البحث) <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "الأطفال استخدموا البحث المرئي، مش اختيارات كلام <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ ICDL بتحترم الثقافات المختلفة بكتب من كل العالم <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الدرس عن فهم المستخدمين، مش الـ algorithms <bdi dir=\"ltr\">(L1)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الـ HCI اتوسّع من الكمبيوتر لتقريباً كل أشكال تصميم الـ information technology، والـ \"web design\" من المصطلحات اللي المحاضرة بتحطها تحت الـ interaction design <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "المحاضرة بتعدّ الـ web design من أنواع الـ interaction design، فمبادئ الـ HCI بتنطبق عليه <bdi dir=\"ltr\">(L1)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "ده post-launch research، الـ user research حسب \"When\": بعد النزول بيسأل \"Did we succeed? Does the system meet user needs?\" <bdi dir=\"ltr\">(L2)</bdi>.",
+     "ow": [
+      "معكوسة: الـ reviews بتلاقي مشاكل تتصلّح في الإصدار الجاي <bdi dir=\"ltr\">(L2)</bdi>.",
+      "جمع الـ reviews هو نفسه تواصل مع العملاء <bdi dir=\"ltr\">(L2)</bdi>.",
+      "الـ reviews بتلاقي إيه اللي يتصلّح، مش features تتشال <bdi dir=\"ltr\">(L2)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الـ HCI قايم على تصميم منتجات تفاعلية الناس تعرف تستخدمها: الـ usability <bdi dir=\"ltr\">(L1)</bdi>، والـ user interface والـ user experience <bdi dir=\"ltr\">(L5)</bdi>. الـ machine learning مجال تاني في علوم الحاسب؛ ممكن المنتج يستخدمه، بس مش من العوامل الأساسية في الـ HCI.",
+     "ow": [
+      null,
+      "الـ usability عامل أساسي: سهل تتعلمه، فعّال، وتجربته ممتعة <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ UX عامل أساسي: التجربة الكاملة للمستخدم مع المنتج <bdi dir=\"ltr\">(L5)</bdi>.",
+      "الـ UI عامل أساسي: شكل الشاشة وإحساسها والتفاعل معاها <bdi dir=\"ltr\">(L5)</bdi>."
+     ]
+    },
+    {
+     "why": "من أهداف الـ interaction design إنك تعمل usable products: الـ usability معناها سهل تتعلمه، فعّال، وتجربته ممتعة <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      null,
+      "الـ usability أول هدف للـ interaction design على السلايد <bdi dir=\"ltr\">(L1)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ memory معناها إنك تفتكر أنواع معرفة مختلفة: الأول encode وبعدين retrieve <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ow": [
+      "الـ speaking جزء من reading, speaking and listening <bdi dir=\"ltr\">(L4)</bdi>.",
+      "الـ attention بيختار تركّز في إيه <bdi dir=\"ltr\">(L3)</bdi>.",
+      null,
+      "الـ perception بيحوّل المعلومة من العالم لتجربة <bdi dir=\"ltr\">(L3)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ decision-making ده reflective cognition: تفكر في الاختيارات والنتايج، وتوزن الـ alternatives، وتقرر أحسن اختيار <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ow": [
+      "القرار بيواجه المشكلة، مش بيهرب منها <bdi dir=\"ltr\">(L4)</bdi>.",
+      null,
+      "معكوسة: الـ decision-making بيوزن الـ alternatives <bdi dir=\"ltr\">(L4)</bdi>.",
+      "جمع المعلومات قبل القرار؛ القرار هو الاختيار <bdi dir=\"ltr\">(L4)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ UI Design (User Interface) هو التفاعل وشكل وإحساس شاشة المنتج أو صفحة الويب <bdi dir=\"ltr\">(L5)</bdi>.",
+     "ow": [
+      "مش مصطلح من المحاضرات <bdi dir=\"ltr\">(L5)</bdi>.",
+      null,
+      "مش مصطلح من المحاضرات <bdi dir=\"ltr\">(L5)</bdi>.",
+      "مش مصطلح من المحاضرات <bdi dir=\"ltr\">(L5)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ Human Computer Interaction (HCI): التفاعل بين المستخدم والكمبيوتر، أو العلاقة بين المستخدمين والأنظمة <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "الـ I معناها Interaction مش Interface؛ الـ interface ده معنى الـ UI <bdi dir=\"ltr\">(L1, L5)</bdi>.",
+      "مش مصطلح من المحاضرات <bdi dir=\"ltr\">(L1)</bdi>.",
+      null,
+      "مش مصطلح من المحاضرات <bdi dir=\"ltr\">(L1)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ surveys طريقة قوية تجيب ردود سريعة في وقت قصير من عدد كبير من المستخدمين (broad view)، وغالباً online وسهل تعمله <bdi dir=\"ltr\">(L5)</bdi>.",
+     "ow": [
+      "الـ surveys بتدّي صورة عامة؛ لسه محتاج interviews للفهم الأعمق <bdi dir=\"ltr\">(L5, L7)</bdi>.",
+      "كل method محتاجة تحليل <bdi dir=\"ltr\">(L5)</bdi>.",
+      null,
+      "المحاضرة بتقارن الـ surveys بالوصول والتكلفة مش الدقة؛ والـ methods بتتجمع مش بتترتب <bdi dir=\"ltr\">(L5)</bdi>."
+     ]
+    },
+    {
+     "why": "سلايد المحاضرة 4 بيطبّق 7 ± 2 بتاعة Miller: \"Present only 7 options on a menu\". سبع اختيارات يبقى rule of 7 <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ow": [
+      "مش في السلايد <bdi dir=\"ltr\">(L4)</bdi>.",
+      null,
+      "مش في السلايد <bdi dir=\"ltr\">(L4)</bdi>.",
+      "مش في السلايد؛ الـ 5 أقل حد في 7 ± 2 بس <bdi dir=\"ltr\">(L4)</bdi>."
+     ]
+    },
+    {
+     "why": "نصايح الـ research methods: الـ methods مش alternatives في خطوة واحدة؛ استخدم combination منهم بترتيب مناسب <bdi dir=\"ltr\">(L5)</bdi>.",
+     "ow": [
+      "الترتيب مهم: النصيحة بتقول \"relevant order\" <bdi dir=\"ltr\">(L5)</bdi>.",
+      null,
+      "النصيحة بتقول اجمع أكتر من method <bdi dir=\"ltr\">(L5)</bdi>.",
+      "ده بالظبط اللي النصيحة بتقول إنهم مش كده <bdi dir=\"ltr\">(L5)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ user research مهم: أول نسخة من جهاز Qualcomm لسواقين التريلات كان فيها زراير صغيرة. الـ research لقى إن السواقين إيديهم كبيرة وبيلبسوا جوانتيات، فالتصميم الأحسن كان شاشة touch كبيرة وقلم stylus <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "الشاشة الكبيرة هي التصميم الأحسن اللي جه بعد الـ research <bdi dir=\"ltr\">(L1)</bdi>.",
+      null,
+      "مش في السلايد <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الجهاز كان فيه شاشة؛ المشكلة كانت الزراير الصغيرة <bdi dir=\"ltr\">(L1)</bdi>."
+     ]
+    },
+    {
+     "why": "في حالة Office في المحاضرة 1، الـ menus والـ toolbars كانت مليانة لدرجة إن الناس حسّت إنها مش متحكمة؛ والـ adaptive menus عرضت قايمة قصيرة بالأوامر اللي غالبًا هتستخدمها. الاختيارات القليلة أسهل تتقري وتتفكر، وده مربوط كمان بـ Miller's 7 ± 2 في المحاضرة 4 <bdi dir=\"ltr\">(L1, L4)</bdi>.",
+     "ow": [
+      "عدد عناصر الـ menu مبيغيرش حجم الشاشة؛ السبب هو محدودية ذاكرة وانتباه المستخدم.",
+      null,
+      "بالعكس: الـ menus المزحومة هي اللي بتلخبط، والتقليل بيقلل اللخبطة <bdi dir=\"ltr\">(L1)</bdi>.",
+      "التقليل معناه تعرض اختيارات أقل، مش صفر. الـ adaptive menus خلّت كل الأوامر موجودة وعرضت المتوقع الأول <bdi dir=\"ltr\">(L1)</bdi>."
+     ]
+    },
+    {
+     "why": "المحاضرة 1 بتعدّد الـ academic disciplines اللي بتساهم في الـ interaction design. الـ psychology والـ cognitive science هما اللي بيدرسوا الناس بتفكر إزاي: attention وperception وmemory وlearning وdecision-making <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "الـ informatics عن المعلومات وإزاي الأنظمة بتعالجها، مش تفكير الإنسان.",
+      "الـ engineering عن بناء الأنظمة التقنية.",
+      "الـ industrial design من الـ design practices، عن شكل واستخدام المنتجات المادية <bdi dir=\"ltr\">(L1)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "جدول المهارات: الـ UI design محتاج visual design وcolor theory وtypography وlayout and composition وdesign systems وأدوات زي Figma <bdi dir=\"ltr\">(L5)</bdi>.",
+     "ow": [
+      "الـ Usability testing مهارة UX (\"wireframing and usability testing\") <bdi dir=\"ltr\">(L5)</bdi>.",
+      "الـ user flows والـ journey maps مهارة UX <bdi dir=\"ltr\">(L5)</bdi>.",
+      null,
+      "الـ User research أول مهارة UX في الجدول <bdi dir=\"ltr\">(L5)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ software development هو research: كمان عملية إنك تتعلم تعمل الـ software الأنسب لغرضه <bdi dir=\"ltr\">(L1)</bdi>. والتعلّم محتاج دليل موثوق، والـ testing هو اللي بيدّيه؛ وفي الـ design process التقييم مع المستخدمين هو اللي بيحسّن التصميم <bdi dir=\"ltr\">(L2)</bdi>.",
+     "ow": [
+      "معكوسة: الـ prototypes معمولة عشان تتختبر وتجيب feedback <bdi dir=\"ltr\">(L8)</bdi>.",
+      "معكوسة: الـ testing بيلاقي المشاكل بدري وهي رخيصة في التصليح.",
+      null,
+      "طول الكود مش سبب للـ testing."
+     ]
+    },
+    {
+     "why": "رسمة الـ interaction design بتعدّد الـ interdisciplinary fields: Human Factors (HF) وCognitive Engineering وHCI وCognitive Ergonomics وCSCW وInformation Systems <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "الـ design practices هي graphic وproduct وartist وindustrial design والأفلام <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ Social sciences discipline واحدة، مش category <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ Ergonomics لوحدها academic discipline؛ الـ Cognitive Ergonomics interdisciplinary field <bdi dir=\"ltr\">(L1)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الـ Google Design Sprint: Unpack ← Sketch ← Decide ← Prototype ← Test. في الـ Sketch الفريق بيطلّع حلول ويرسمها، وبعدين Decide بيختار واحد <bdi dir=\"ltr\">(L2)</bdi>.",
+     "ow": [
+      "الاختبار آخر خطوة، Test <bdi dir=\"ltr\">(L2)</bdi>.",
+      null,
+      "الـ feedback بيتجمع في Test <bdi dir=\"ltr\">(L2)</bdi>.",
+      "النزول مش خطوة في الـ sprint <bdi dir=\"ltr\">(L2)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ UX Design (User Experience) بيغطي التجربة الكاملة للمستخدم مع المنتج أو الموقع <bdi dir=\"ltr\">(L5)</bdi>.",
+     "ow": [
+      "مش مصطلح من المحاضرات <bdi dir=\"ltr\">(L5)</bdi>.",
+      "مش مصطلح من المحاضرات؛ الـ U معناها User <bdi dir=\"ltr\">(L5)</bdi>.",
+      "الـ usability هدف للتصميم، بس الـ UX هي User Experience <bdi dir=\"ltr\">(L5)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الـ prototype هو \"rapidly creating an approximation of a design so that you can quickly get feedback\" <bdi dir=\"ltr\">(L8)</bdi>. وفي الـ sprint، الـ Prototype بيبني نموذج للفكرة اللي اتختارت في Decide، والـ Test بيحطه قدام المستخدمين <bdi dir=\"ltr\">(L2)</bdi>.",
+     "ow": [
+      "الـ prototype تقريب، مش المنتج النهائي <bdi dir=\"ltr\">(L8)</bdi>.",
+      "مش خطوة في الـ sprint <bdi dir=\"ltr\">(L2)</bdi>.",
+      "مش خطوة في الـ sprint <bdi dir=\"ltr\">(L2)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الـ pie chart: الـ Human فيه communication theory وindustrial design وsocial science وcognitive psychology وhuman factors <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "الـ Computer graphics تحت Computer <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ Operating system تحت Computer <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ Programming language تحت Computer <bdi dir=\"ltr\">(L1)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الـ lifecycle model ودورة Joyner الاتنين iterative: تصمم وتعمل prototype وتقيّم وتعيد باللي اتعلمته. Klemmer: الـ prototype عن الـ feedback والـ iteration <bdi dir=\"ltr\">(L2, L8)</bdi>.",
+     "ow": [
+      "إنك تمسك في فكرة واحدة بدري من أكبر أخطاء Joyner <bdi dir=\"ltr\">(L8)</bdi>.",
+      "التقييم جزء من كل دورة <bdi dir=\"ltr\">(L2)</bdi>.",
+      "الـ iteration يعني تغيّر التصميم بالـ feedback <bdi dir=\"ltr\">(L2)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الرسمة في المحاضرة 1 للمجالات اللي حوالين الـ interaction design بتحط Human Factors (HF) في الـ Interdisciplinary Fields (أسهم في الاتجاهين مع الـ ID)، مع cognitive engineering وHCI وcognitive ergonomics وCSCW وinformation systems <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      null,
+      "الـ Design Practices هي graphic design وproduct design وartist-design وindustrial design وfilm industry <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ film industry عنصر واحد تحت Design Practices، مش category <bdi dir=\"ltr\">(L1)</bdi>.",
+      "ده الفخ: الـ HF بياخد من الـ ergonomics والـ psychology والـ engineering، بس الرسمة بتحطه مع الـ interdisciplinary fields مش الـ academic disciplines <bdi dir=\"ltr\">(L1)</bdi>."
+     ]
+    },
+    {
+     "why": "الـ pie chart في المحاضرة 1 بيحط operating system تحت Computer، مع computer graphics وprogramming language <bdi dir=\"ltr\">(L1)</bdi>.",
+     "ow": [
+      "الـ social science تحت Human <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ communication theory تحت Human في الـ pie chart <bdi dir=\"ltr\">(L1)</bdi>.",
+      "الـ human factors تحت Human <bdi dir=\"ltr\">(L1)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الـ learning هو تراكم المهارات والمعرفة، وبيعتمد على الـ memory؛ وممكن يبقى incidental أو intentional <bdi dir=\"ltr\">(L4)</bdi>.",
+     "ow": [
+      "مش cognitive process <bdi dir=\"ltr\">(L3)</bdi>.",
+      "معكوسة: الـ learning بياخد المعلومة <bdi dir=\"ltr\">(L4)</bdi>.",
+      "معكوسة: ده النسيان <bdi dir=\"ltr\">(L4)</bdi>.",
+      null
+     ]
+    },
+    {
+     "why": "الـ design process ليه 3 components: 1- User research، 2- Design and prototyping، 3- Evaluation (improvement). الـ research الأول <bdi dir=\"ltr\">(L2, L5)</bdi>.",
+     "ow": [
+      "الـ Evaluation (improvement) هو الـ component التالت <bdi dir=\"ltr\">(L2)</bdi>.",
+      "الـ Implementation مش من التلات components اللي على السلايد <bdi dir=\"ltr\">(L2)</bdi>.",
+      null,
+      "الـ Design and prototyping هو التاني، ومبني على اللي الـ research لقاه <bdi dir=\"ltr\">(L2)</bdi>."
+     ]
+    }
+   ]
+  }
+ ]
+});
+AR.hci.lectures[1].quiz.splice(43, 0, ...[
+ [
+  "الـ prompts طول الوقت بتشد الانتباه للـ interface، عكس الـ invisible <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صح. الـ invisible interface (idle concept): المستخدم بيقضّي وقت قليل مع الـ interface ويركّز في الـ task، وبيحس إنه بيتعامل مع الـ task نفسها والـ interface بيختفي <bdi dir=\"ltr\">(L1, L5)</bdi>.",
+  "invisible مش معناها مستخبي: الوظايف موجودة، بس المستخدم بيفكر في الـ task مش الأداة <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الإدخال اليدوي الكتير بيخلّي المستخدم يفكر في الأداة مش الـ task <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "الـ HCI بيدرس الإنسان والتكنولوجيا والتفاعل بينهم، وأغلبه عن الـ software interfaces؛ الـ hardware مش تركيزه <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صح. الـ HCI مجال multidisciplinary عن تصميم التكنولوجيا والتفاعل بين الإنسان والكمبيوتر، ودلوقتي بيغطي تقريباً كل أشكال تصميم الـ information technology. هو عن الناس وهي بتستخدم الأنظمة، مش تصميم الـ hardware <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "الـ Graphic design من الـ design practices <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ Product design من الـ design practices <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ Film industry من الـ design practices <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صح. رسمة الـ interaction design بتعدّد الـ academic disciplines: Ergonomics وPsychology/Cognitive Science وInformatics وEngineering وComputer Science/Software Engineering وSocial Sciences <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "الـ Sociology من الـ social sciences، يعني academic discipline <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ Engineering academic discipline <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ Psychology academic discipline <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صح. الـ design practices اللي بتساهم في الـ interaction design: Graphic design وProduct design وArtist-design وIndustrial design والـ Film industry <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "الـ Operating system تحت Computer <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ Human factors تحت Human <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صح. في الـ pie chart بتاع التلات أجزاء، الـ Interaction فيه الـ interaction design: \"designing interactive products to support the way people communicate and interact\" <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ Social science تحت Human <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "مش الاسم اللي على السلايد <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صح. رسمة الـ interaction design بتحط Computer-Supported Cooperative Work (CSCW) في الـ interdisciplinary fields <bdi dir=\"ltr\">(L1)</bdi>.",
+  "مش الاسم اللي على السلايد <bdi dir=\"ltr\">(L1)</bdi>.",
+  "مش الاسم اللي على السلايد <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "معكوسة: الـ prototypes معمولة عشان تتختبر وتجيب feedback <bdi dir=\"ltr\">(L8)</bdi>.",
+  "معكوسة: الـ testing بيلاقي المشاكل بدري وهي رخيصة في التصليح.",
+  "صح. الـ software development هو research: كمان عملية إنك تتعلم تعمل الـ software الأنسب لغرضه <bdi dir=\"ltr\">(L1)</bdi>. والتعلّم محتاج دليل موثوق، والـ testing هو اللي بيدّيه؛ وفي الـ design process التقييم مع المستخدمين هو اللي بيحسّن التصميم <bdi dir=\"ltr\">(L2)</bdi>.",
+  "طول الكود مش سبب للـ testing."
+ ],
+ [
+  "صح. من أهداف الـ interaction design إنك تعمل usable products: الـ usability معناها سهل تتعلمه، فعّال، وتجربته ممتعة <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ usability أول هدف للـ interaction design على السلايد <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "صح. الـ HCI مجال multidisciplinary. الرسمة حوالين الـ interaction design فيها academic disciplines (psychology/cognitive science وcomputer science…) وdesign practices (graphic وproduct design…) وinterdisciplinary fields <bdi dir=\"ltr\">(L1)</bdi>.",
+  "المحاضرة بتقول إن الـ HCI multidisciplinary وبتحط حواليه الـ psychology والـ design practices والـ computer science <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "التصميم البسيط المرئي للأطفال هو اللي نجح <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صفحة الـ ICDL تفاعلية واستخدمها ملايين <bdi dir=\"ltr\">(L1)</bdi>.",
+  "التصميم نجح عشان معتمد على الصور، مش الكلام الطويل <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صح. صفحة البحث المرئي في الـ ICDL (بحث باللون والشكل والإحساس…) كانت تصميم كويس: أكتر من 3 مليون زائر، والمستخدمين فضّلوا البحث المرئي (71% من عمليات البحث) <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "الـ Informatics academic discipline <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صح. الـ design practices اللي بتساهم في الـ interaction design: Graphic design وProduct design وArtist-design وIndustrial design والـ Film industry <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ Anthropology من الـ social sciences، academic discipline <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ Psychology/Cognitive Science academic discipline <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "الأطفال استخدموا البحث المرئي، مش اختيارات كلام <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ ICDL بتحترم الثقافات المختلفة بكتب من كل العالم <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صح. الـ ICDL مكتبة لأطفال العالم. نجاحها جه من إن التصميم معمول حوالين الأطفال: بحث مرئي (باللون والشكل والإحساس) فضّلوه عن الكلام (71% من البحث) <bdi dir=\"ltr\">(L1)</bdi>.",
+  null
+ ],
+ [
+  "المحاضرة بتعدّ الـ web design من أنواع الـ interaction design، فمبادئ الـ HCI بتنطبق عليه <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صح. الـ HCI اتوسّع من الكمبيوتر لتقريباً كل أشكال تصميم الـ information technology، والـ \"web design\" من المصطلحات اللي المحاضرة بتحطها تحت الـ interaction design <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "الـ I معناها Interaction مش Interface؛ الـ interface ده معنى الـ UI <bdi dir=\"ltr\">(L1, L5)</bdi>.",
+  "مش مصطلح من المحاضرات <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صح. الـ Human Computer Interaction (HCI): التفاعل بين المستخدم والكمبيوتر، أو العلاقة بين المستخدمين والأنظمة <bdi dir=\"ltr\">(L1)</bdi>.",
+  "مش مصطلح من المحاضرات <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "الـ design practices هي graphic وproduct وartist وindustrial design والأفلام <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ Social sciences discipline واحدة، مش category <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ Ergonomics لوحدها academic discipline؛ الـ Cognitive Ergonomics interdisciplinary field <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صح. رسمة الـ interaction design بتعدّد الـ interdisciplinary fields: Human Factors (HF) وCognitive Engineering وHCI وCognitive Ergonomics وCSCW وInformation Systems <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "الـ Computer graphics تحت Computer <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ Operating system تحت Computer <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ Programming language تحت Computer <bdi dir=\"ltr\">(L1)</bdi>.",
+  "صح. الـ pie chart: الـ Human فيه communication theory وindustrial design وsocial science وcognitive psychology وhuman factors <bdi dir=\"ltr\">(L1)</bdi>."
+ ]
+]);
+AR.hci.lectures[2].quiz.splice(37, 0, ...[
+ [
+  "صح. الـ interaction design عملية iterative: تكتشف الـ requirements وتصمم وتعمل prototype وتقيّم، وترجع لو فيه حاجة غلط. الـ user research معمول عشان تشتغل مع المستخدمين بدل ما تخمّن، فالفهم الغلط بيتصلّح قبل التصميم <bdi dir=\"ltr\">(L2)</bdi>.",
+  "الـ research معمول عشان يحط اللي المستخدمين محتاجينه مكان التخمين؛ لو تجاهلته يبقى ضيّعته <bdi dir=\"ltr\">(L2)</bdi>.",
+  "لو نزّلت منتج مبني على فهم غلط هتحل المشكلة الغلط <bdi dir=\"ltr\">(L2)</bdi>.",
+  "الخطة الأصلية هي اللي الـ research لسه مبيّن إنها غلط <bdi dir=\"ltr\">(L2)</bdi>."
+ ],
+ [
+  "صح. ده post-launch research، الـ user research حسب \"When\": بعد النزول بيسأل \"Did we succeed? Does the system meet user needs?\" <bdi dir=\"ltr\">(L2)</bdi>.",
+  "معكوسة: الـ reviews بتلاقي مشاكل تتصلّح في الإصدار الجاي <bdi dir=\"ltr\">(L2)</bdi>.",
+  "الـ reviews بتلاقي إيه اللي يتصلّح، مش features تتشال <bdi dir=\"ltr\">(L2)</bdi>.",
+  "جمع الـ reviews هو نفسه تواصل مع العملاء <bdi dir=\"ltr\">(L2)</bdi>."
+ ],
+ [
+  "معكوسة: الـ alternatives بتيجي من الـ flair والـ creativity وتبادل الأفكار <bdi dir=\"ltr\">(L2)</bdi>.",
+  "صح. إنك تطلّع alternatives وتختار بينهم حاجة أساسية: الناس بتمسك في اللي شغال، والـ alternatives بتساعدك تلاقي تصميم أحسن <bdi dir=\"ltr\">(L2, L8)</bdi>.",
+  "لسه محتاج المستخدمين يقيّموا ويختاروا بين الـ alternatives <bdi dir=\"ltr\">(L2)</bdi>.",
+  "مفيش حاجة بتضمن أول فكرة؛ عشان كده بتقارن <bdi dir=\"ltr\">(L2)</bdi>."
+ ],
+ [
+  "الدورة كلها بتتكرر، مش Test بس <bdi dir=\"ltr\">(L2)</bdi>.",
+  "الدورة كلها بتتكرر، مش Sketch بس <bdi dir=\"ltr\">(L2)</bdi>.",
+  "الدايرة اللي في السلايد مكتوب عليها \"Iterate\" <bdi dir=\"ltr\">(L2)</bdi>.",
+  "صح. سلايد الـ Google Design Sprint فيه الخمس خطوات (Unpack وSketch وDecide وPrototype وTest) ودايرة مكتوب عليها \"Iterate\" بترجع عليهم كلهم <bdi dir=\"ltr\">(L2)</bdi>."
+ ],
+ [
+  "الاختبار آخر خطوة، Test <bdi dir=\"ltr\">(L2)</bdi>.",
+  "صح. الـ Google Design Sprint: Unpack ← Sketch ← Decide ← Prototype ← Test. في الـ Sketch الفريق بيطلّع حلول ويرسمها، وبعدين Decide بيختار واحد <bdi dir=\"ltr\">(L2)</bdi>.",
+  "الـ feedback بيتجمع في Test <bdi dir=\"ltr\">(L2)</bdi>.",
+  "النزول مش خطوة في الـ sprint <bdi dir=\"ltr\">(L2)</bdi>."
+ ],
+ [
+  "الـ prototype تقريب، مش المنتج النهائي <bdi dir=\"ltr\">(L8)</bdi>.",
+  "مش خطوة في الـ sprint <bdi dir=\"ltr\">(L2)</bdi>.",
+  "مش خطوة في الـ sprint <bdi dir=\"ltr\">(L2)</bdi>.",
+  "صح. الـ prototype هو \"rapidly creating an approximation of a design so that you can quickly get feedback\" <bdi dir=\"ltr\">(L8)</bdi>. وفي الـ sprint، الـ Prototype بيبني نموذج للفكرة اللي اتختارت في Decide، والـ Test بيحطه قدام المستخدمين <bdi dir=\"ltr\">(L2)</bdi>."
+ ],
+ [
+  "إنك تمسك في فكرة واحدة بدري من أكبر أخطاء Joyner <bdi dir=\"ltr\">(L8)</bdi>.",
+  "التقييم جزء من كل دورة <bdi dir=\"ltr\">(L2)</bdi>.",
+  "الـ iteration يعني تغيّر التصميم بالـ feedback <bdi dir=\"ltr\">(L2)</bdi>.",
+  "صح. الـ lifecycle model ودورة Joyner الاتنين iterative: تصمم وتعمل prototype وتقيّم وتعيد باللي اتعلمته. Klemmer: الـ prototype عن الـ feedback والـ iteration <bdi dir=\"ltr\">(L2, L8)</bdi>."
+ ]
+]);
+AR.hci.lectures[3].quiz.splice(23, 0, ...[
+ [
+  "الـ planning ده reflective cognition، عملية تانية <bdi dir=\"ltr\">(L3, L4)</bdi>.",
+  "دي وظايف جسم، مش cognitive processes <bdi dir=\"ltr\">(L3)</bdi>.",
+  "صح. الـ attention بيخلّينا نركّز في المعلومة المهمة للي بنعمله، بالسمع أو النظر <bdi dir=\"ltr\">(L3)</bdi>، والـ listening من الـ cognitive processes: \"reading, speaking and listening\" <bdi dir=\"ltr\">(L3)</bdi>.",
+  "الـ memory بتساعد بعدين، بس الاستماع محتاج attention وlistening، مش memory \"بس\" <bdi dir=\"ltr\">(L3)</bdi>."
+ ]
+]);
+AR.hci.lectures[4].quiz.splice(23, 0, ...[
+ [
+  "معكوسة: الاختيارات الكتير هي اللي بتلخبط <bdi dir=\"ltr\">(L4)</bdi>.",
+  "إنك تعرض اختيارات أقل عن الـ load، مش عن إخفاء المعلومات <bdi dir=\"ltr\">(L4)</bdi>.",
+  "صح. الذاكرة محدودة (7 ± 2 بتاعة Miller)، والـ design implications بتقول قلّل الـ cognitive load وابعد عن الخطوات الطويلة المعقدة. اختيارات أقل في نفس الوقت يعني حاجات أقل تشيلها في دماغك <bdi dir=\"ltr\">(L4)</bdi>.",
+  "معكوسة: الهدف interface أبسط <bdi dir=\"ltr\">(L4)</bdi>."
+ ],
+ [
+  "صح. الـ pull-down menu بتفتح لستة تحت عنوانها: هي نفسها الـ drop-down menu. المحاضرة 4 بتسأل \"place only 7 items on a pull down menu\" <bdi dir=\"ltr\">(L4)</bdi>.",
+  "الـ text box مكان بتكتب فيه، مش menu <bdi dir=\"ltr\">(L9)</bdi>.",
+  "الـ toolbar صف icons، والسلايد بيذكره لوحده (\"7 icons on a tool bar\") <bdi dir=\"ltr\">(L4)</bdi>.",
+  "الـ search engine أداة تدوّر بيها على معلومات، مش menu."
+ ],
+ [
+  "الحركة مش cognitive process <bdi dir=\"ltr\">(L3)</bdi>.",
+  "السمع perception/listening، مش reasoning <bdi dir=\"ltr\">(L3, L4)</bdi>.",
+  "النوم مش cognitive process <bdi dir=\"ltr\">(L3)</bdi>.",
+  "صح. الـ problem-solving والـ planning والـ reasoning والـ decision-making كلهم reflective cognition: تفكر تعمل إيه وإيه الاختيارات والنتايج. الـ reasoning يعني تفكير منطقي <bdi dir=\"ltr\">(L4)</bdi>."
+ ],
+ [
+  "معكوسة: bullets أكتر يعني load أكتر <bdi dir=\"ltr\">(L4)</bdi>.",
+  "صح. السلايد بيعدّد قاعدة الـ 7 من 7 ± 2 بتاعة Miller: \"Have no more than 7 bullets in a list\" <bdi dir=\"ltr\">(L4)</bdi>.",
+  "القاعدة بتحدد عدد اللستة، مش بتشيلها <bdi dir=\"ltr\">(L4)</bdi>.",
+  "الـ 10 أكتر من الـ 7 اللي في السلايد <bdi dir=\"ltr\">(L4)</bdi>."
+ ],
+ [
+  "الراحة مش cognition <bdi dir=\"ltr\">(L3)</bdi>.",
+  "الحاجات الأوتوماتيك عكس التفكير الـ reflective <bdi dir=\"ltr\">(L4)</bdi>.",
+  "صح. الـ problem-solving والـ planning والـ reasoning والـ decision-making كلهم فيهم reflective cognition: تفكر تعمل إيه، وإيه الاختيارات، وإيه النتايج <bdi dir=\"ltr\">(L4)</bdi>.",
+  "استقبال الأصوات perception/listening <bdi dir=\"ltr\">(L3, L4)</bdi>."
+ ],
+ [
+  "أكتر من الـ 7 اللي في السلايد <bdi dir=\"ltr\">(L4)</bdi>.",
+  "رقم السلايد 7؛ الـ 5 أقل حد في 7 ± 2 بس <bdi dir=\"ltr\">(L4)</bdi>.",
+  "مش في السلايد <bdi dir=\"ltr\">(L4)</bdi>.",
+  "صح. Miller (1956): الذاكرة الفورية بتشيل 7 ± 2. والسلايد بيطبّقها: \"Present only 7 options on a menu\" <bdi dir=\"ltr\">(L4)</bdi>."
+ ],
+ [
+  "السلايد بيقول 7 tabs، مش 2 <bdi dir=\"ltr\">(L4)</bdi>.",
+  "صح. سلايد \"When creating an interface, should the designer…\" بيطبّق الـ 7 على كل عنصر: 7 options في الـ menu، و7 icons في الـ tool bar، و7 bullets في اللستة، و7 items في الـ pull-down menu، و7 tabs في الموقع <bdi dir=\"ltr\">(L4)</bdi>.",
+  "السلايد بيحدد الـ icons في الـ tool bar بـ 7؛ مش بيشيلها <bdi dir=\"ltr\">(L4)</bdi>.",
+  "معكوسة: السلايد بيقلّل الاختيارات <bdi dir=\"ltr\">(L4)</bdi>."
+ ],
+ [
+  "أكتر من 7 <bdi dir=\"ltr\">(L4)</bdi>.",
+  "رقم القاعدة 7 <bdi dir=\"ltr\">(L4)</bdi>.",
+  "صح. الـ 7 ± 2 بتاعة Miller: الذاكرة الفورية بتشيل حوالي 7 حاجات، واتطبّقت كـ \"Present only 7 options on a menu\" <bdi dir=\"ltr\">(L4)</bdi>.",
+  "معكوسة: القاعدة بتحدد الاختيارات <bdi dir=\"ltr\">(L4)</bdi>."
+ ],
+ [
+  "الـ speaking جزء من reading, speaking and listening <bdi dir=\"ltr\">(L4)</bdi>.",
+  "الـ attention بيختار تركّز في إيه <bdi dir=\"ltr\">(L3)</bdi>.",
+  "صح. الـ memory معناها إنك تفتكر أنواع معرفة مختلفة: الأول encode وبعدين retrieve <bdi dir=\"ltr\">(L4)</bdi>.",
+  "الـ perception بيحوّل المعلومة من العالم لتجربة <bdi dir=\"ltr\">(L3)</bdi>."
+ ],
+ [
+  "القرار بيواجه المشكلة، مش بيهرب منها <bdi dir=\"ltr\">(L4)</bdi>.",
+  "صح. الـ decision-making ده reflective cognition: تفكر في الاختيارات والنتايج، وتوزن الـ alternatives، وتقرر أحسن اختيار <bdi dir=\"ltr\">(L4)</bdi>.",
+  "معكوسة: الـ decision-making بيوزن الـ alternatives <bdi dir=\"ltr\">(L4)</bdi>.",
+  "جمع المعلومات قبل القرار؛ القرار هو الاختيار <bdi dir=\"ltr\">(L4)</bdi>."
+ ],
+ [
+  "مش في السلايد <bdi dir=\"ltr\">(L4)</bdi>.",
+  "صح. سلايد المحاضرة 4 بيطبّق 7 ± 2 بتاعة Miller: \"Present only 7 options on a menu\". سبع اختيارات يبقى rule of 7 <bdi dir=\"ltr\">(L4)</bdi>.",
+  "مش في السلايد <bdi dir=\"ltr\">(L4)</bdi>.",
+  "مش في السلايد؛ الـ 5 أقل حد في 7 ± 2 بس <bdi dir=\"ltr\">(L4)</bdi>."
+ ],
+ [
+  "مش cognitive process <bdi dir=\"ltr\">(L3)</bdi>.",
+  "معكوسة: الـ learning بياخد المعلومة <bdi dir=\"ltr\">(L4)</bdi>.",
+  "معكوسة: ده النسيان <bdi dir=\"ltr\">(L4)</bdi>.",
+  "صح. الـ learning هو تراكم المهارات والمعرفة، وبيعتمد على الـ memory؛ وممكن يبقى incidental أو intentional <bdi dir=\"ltr\">(L4)</bdi>."
+ ]
+]);
+AR.hci.lectures[5].quiz.splice(13, 0, ...[
+ [
+  "صح. الـ UX Design (User Experience) بيغطي التجربة الكاملة للمستخدم مع المنتج أو الموقع <bdi dir=\"ltr\">(L5)</bdi>.",
+  "مش مصطلح من المحاضرات؛ الـ U معناها User <bdi dir=\"ltr\">(L5)</bdi>.",
+  "الـ usability هدف للتصميم، بس الـ UX هي User Experience <bdi dir=\"ltr\">(L5)</bdi>.",
+  "مش مصطلح من المحاضرات <bdi dir=\"ltr\">(L5)</bdi>."
+ ],
+ [
+  "مش مصطلح من المحاضرات <bdi dir=\"ltr\">(L5)</bdi>.",
+  "صح. الـ UI Design (User Interface) هو التفاعل وشكل وإحساس شاشة المنتج أو صفحة الويب <bdi dir=\"ltr\">(L5)</bdi>.",
+  "مش مصطلح من المحاضرات <bdi dir=\"ltr\">(L5)</bdi>.",
+  "مش مصطلح من المحاضرات <bdi dir=\"ltr\">(L5)</bdi>."
+ ],
+ [
+  "الـ surveys بتدّي صورة عامة؛ لسه محتاج interviews للفهم الأعمق <bdi dir=\"ltr\">(L5, L7)</bdi>.",
+  "كل method محتاجة تحليل <bdi dir=\"ltr\">(L5)</bdi>.",
+  "صح. الـ surveys طريقة قوية تجيب ردود سريعة في وقت قصير من عدد كبير من المستخدمين (broad view)، وغالباً online وسهل تعمله <bdi dir=\"ltr\">(L5)</bdi>.",
+  "المحاضرة بتقارن الـ surveys بالوصول والتكلفة مش الدقة؛ والـ methods بتتجمع مش بتترتب <bdi dir=\"ltr\">(L5)</bdi>."
+ ],
+ [
+  "الترتيب مهم: النصيحة بتقول \"relevant order\" <bdi dir=\"ltr\">(L5)</bdi>.",
+  "صح. نصايح الـ research methods: الـ methods مش alternatives في خطوة واحدة؛ استخدم combination منهم بترتيب مناسب <bdi dir=\"ltr\">(L5)</bdi>.",
+  "النصيحة بتقول اجمع أكتر من method <bdi dir=\"ltr\">(L5)</bdi>.",
+  "ده بالظبط اللي النصيحة بتقول إنهم مش كده <bdi dir=\"ltr\">(L5)</bdi>."
+ ],
+ [
+  "الـ Usability testing مهارة UX (\"wireframing and usability testing\") <bdi dir=\"ltr\">(L5)</bdi>.",
+  "الـ user flows والـ journey maps مهارة UX <bdi dir=\"ltr\">(L5)</bdi>.",
+  "صح. جدول المهارات: الـ UI design محتاج visual design وcolor theory وtypography وlayout and composition وdesign systems وأدوات زي Figma <bdi dir=\"ltr\">(L5)</bdi>.",
+  "الـ User research أول مهارة UX في الجدول <bdi dir=\"ltr\">(L5)</bdi>."
+ ]
+]);
+AR.hci.lectures[6].quiz.splice(10, 0, ...[
+ [
+  "إجابات yes/no هي اللي المحاضرة بتقول بدّلها بـ ranges، عشان مفيهاش تفاصيل <bdi dir=\"ltr\">(L6)</bdi>.",
+  "صح. Be Expressive: استخدم ranges بدل أسئلة yes/no، وادّي مستويات تكرار أو موافقة. إجابة yes/no مفيهاش تفاصيل <bdi dir=\"ltr\">(L6)</bdi>."
  ]
 ]);
