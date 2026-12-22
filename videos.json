@@ -968,7 +968,342 @@
           [910.3, "Drill: true or false", "تدريب: صح وغلط"],
           [959.6, "Drill: multiple choice from the midterms", "تدريب: اختيار من الميدترمين"],
           [1037.8, "Summary", "الخلاصة"]
-        ] }
+        ] },
+      {
+        "file": "HCI-L1-Introduction-v.mp4",
+        "added": "2026-12-22",
+        "title": "Lecture 1 · Introduction to HCI and Interaction Design",
+        "ar": "المحاضرة 1 · مقدمة في الـ HCI والـ Interaction Design",
+        "lecs": [
+          1
+        ],
+        "hf": [
+          1
+        ],
+        "min": 15,
+        "chapters": [
+          [
+            0,
+            "Lecture 1: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            26.9,
+            "What the course studies",
+            "هنتعلم إيه"
+          ],
+          [
+            57.5,
+            "What is HCI?",
+            "يعني إيه HCI"
+          ],
+          [
+            97.8,
+            "The three parts of HCI",
+            "الـ 3 parts"
+          ],
+          [
+            132.1,
+            "HCI, HMI and MMI",
+            "HCI · HMI · MMI"
+          ],
+          [
+            160.8,
+            "What is interaction design?",
+            "Interaction design"
+          ],
+          [
+            191.9,
+            "Goals of interaction design and objectives of HCI",
+            "الأهداف"
+          ],
+          [
+            240.9,
+            "The invisible interface",
+            "Invisible interface"
+          ],
+          [
+            276.2,
+            "Bad design: elevator and vending machine",
+            "تصميم وحش"
+          ],
+          [
+            316,
+            "Good design and the smart TV",
+            "تصميم كويس و Smart TV"
+          ],
+          [
+            372,
+            "User research: Qualcomm truckers",
+            "Qualcomm truckers"
+          ],
+          [
+            397,
+            "UI design process and MS Office",
+            "UI design process و Office"
+          ],
+          [
+            467,
+            "From guesswork to data",
+            "From guesswork to data"
+          ],
+          [
+            499.4,
+            "Online book library and ICDL",
+            "Book library و ICDL"
+          ],
+          [
+            564.3,
+            "Bad user experience: the doctor's form",
+            "الـ form بتاعة الدكتور"
+          ],
+          [
+            594,
+            "Design considerations",
+            "Design considerations"
+          ],
+          [
+            622.7,
+            "UI vs UX vs HCI",
+            "UI vs UX vs HCI"
+          ],
+          [
+            655.6,
+            "Interaction design and other fields",
+            "المجالات"
+          ],
+          [
+            722.8,
+            "True/False",
+            "صح وغلط"
+          ],
+          [
+            768,
+            "MCQ from the exams",
+            "اختيار"
+          ],
+          [
+            844.4,
+            "Summary",
+            "الخلاصة"
+          ]
+        ]
+      },
+      {
+        "file": "HCI-L2-Process-v.mp4",
+        "added": "2026-12-22",
+        "title": "Lecture 2 · The Process of Interaction Design",
+        "ar": "المحاضرة 2 · The Process of Interaction Design",
+        "lecs": [
+          2
+        ],
+        "hf": [
+          2
+        ],
+        "min": 12,
+        "chapters": [
+          [
+            0,
+            "Lecture 2: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            32,
+            "What is involved in interaction design?",
+            "What is involved?"
+          ],
+          [
+            52.3,
+            "The three components of the process",
+            "الـ 3 components"
+          ],
+          [
+            79.2,
+            "User-centered design",
+            "User-centered design"
+          ],
+          [
+            94,
+            "The double diamond",
+            "الـ double diamond"
+          ],
+          [
+            122.7,
+            "The four activities and the lifecycle model",
+            "الـ 4 activities"
+          ],
+          [
+            148.6,
+            "Google Design Sprints",
+            "Google Design Sprints"
+          ],
+          [
+            182.9,
+            "Joyner and Google's user-centered design",
+            "Joyner و Google"
+          ],
+          [
+            214,
+            "Where is user research?",
+            "فين الـ user research؟"
+          ],
+          [
+            244.1,
+            "Who does UI/UX design?",
+            "مين بيعمل الـ UI/UX؟"
+          ],
+          [
+            273.8,
+            "Practical issues and who the users are",
+            "مين الـ users"
+          ],
+          [
+            315.4,
+            "Users' needs",
+            "احتياجات الـ users"
+          ],
+          [
+            338.6,
+            "User research by WHEN",
+            "Research by WHEN"
+          ],
+          [
+            377.1,
+            "User research by WHO",
+            "Research by WHO"
+          ],
+          [
+            414.6,
+            "Generating and choosing alternatives",
+            "الـ alternatives"
+          ],
+          [
+            473,
+            "Essay: research based on When",
+            "سؤال مقالي"
+          ],
+          [
+            529,
+            "Activity: a football app",
+            "Activity"
+          ],
+          [
+            558.6,
+            "True/False",
+            "صح وغلط"
+          ],
+          [
+            599.6,
+            "MCQ from the midterms",
+            "اختيار"
+          ],
+          [
+            679.2,
+            "Summary",
+            "الخلاصة"
+          ]
+        ]
+      },
+      {
+        "file": "HCI-L3-Cognition-v.mp4",
+        "added": "2026-12-22",
+        "title": "Lecture 3 · Cognition: Attention and Perception",
+        "ar": "المحاضرة 3 · Cognition: Attention و Perception",
+        "lecs": [
+          3
+        ],
+        "hf": [
+          3
+        ],
+        "min": 10,
+        "chapters": [
+          [
+            0,
+            "Lecture 3: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            28.7,
+            "What is cognition?",
+            "يعني إيه cognition"
+          ],
+          [
+            48.6,
+            "Fast vs slow thinking",
+            "Fast vs slow"
+          ],
+          [
+            97.7,
+            "How understanding cognition helps",
+            "بيفيدنا بإيه"
+          ],
+          [
+            120.4,
+            "The cognitive processes",
+            "الـ cognitive processes"
+          ],
+          [
+            144.9,
+            "Attention",
+            "Attention"
+          ],
+          [
+            171.3,
+            "Find the price: Tullis 1987",
+            "Tullis 1987"
+          ],
+          [
+            215.7,
+            "Multitasking",
+            "Multitasking"
+          ],
+          [
+            262.5,
+            "Generating alternatives",
+            "الـ alternatives"
+          ],
+          [
+            278.7,
+            "Phones and driving, hands-free",
+            "الموبايل والسواقة"
+          ],
+          [
+            337.1,
+            "Design implications for attention",
+            "Design for attention"
+          ],
+          [
+            360.7,
+            "Perception",
+            "Perception"
+          ],
+          [
+            381,
+            "Borders vs color contrast: Weller 2004",
+            "Weller 2004"
+          ],
+          [
+            408.8,
+            "Easiest to read and color contrast",
+            "الألوان"
+          ],
+          [
+            453.7,
+            "True/False",
+            "صح وغلط"
+          ],
+          [
+            494.7,
+            "MCQ from the midterms and the lecture",
+            "اختيار"
+          ],
+          [
+            565.9,
+            "Summary",
+            "الخلاصة"
+          ]
+        ]
+      }
     ]
   }
 }
