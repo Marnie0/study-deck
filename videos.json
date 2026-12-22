@@ -931,6 +931,44 @@
           [652, "Practice: multiple choice, true/false", "تدريب: اختياري · صح وغلط"],
           [723.2, "Summary", "الخلاصة"]
         ] }
+    ],
+    "hci": [
+      { "file": "HCI-Final-Review-v.mp4", "added": "2026-12-22", "kind": "review", "title": "Final review: the doctor's important slides, essays and the design question", "ar": "مراجعة الفاينال: الأسلايدز المهمة والمقالي وسؤال التصميم", "lecs": [1, 2, 3, 4, 5, 6, 7, 9, 10], "min": 18, "ann": {"en": "The slides the doctor marked as important, the expected essays, three solved design questions (Moodle, food delivery, Uber) and a drill from the midterms.", "ar": "الأسلايدز اللي الدكتورة قالت عليها مهمة، والمقالي المتوقع، وحل سؤال التصميم (Moodle وتوصيل أكل و Uber)، وتدريب من الميدترمين.", "jump": [[34.3, "Important slides"], [638.9, "Essays"], [723.8, "Design question"], [910.3, "True/False and MCQ"]]},
+        "chapters": [
+          [0, "The exam: what comes and how many marks", "شكل الامتحان والدرجات"],
+          [34.3, "HCI: the three components", "الـ HCI: 3 مكونات", 1],
+          [64, "The design process and invisible interfaces", "الـ design process والـ invisible interfaces", 2],
+          [95.5, "The double diamond of design", "الـ double diamond", 2],
+          [125.6, "The four basic activities", "الـ 4 activities", 2],
+          [150.6, "Design sprints and Joyner's design life cycle", "الـ sprints و Joyner", 2],
+          [183.5, "The cognitive processes", "الـ cognitive processes", 3],
+          [206.2, "Attention and perception", "Attention و Perception", 3],
+          [231.7, "Memory and learning", "Memory و Learning", 4],
+          [261.3, "Reading, speaking, listening and problem-solving", "Reading/speaking/listening و Problem-solving", 4],
+          [286.3, "UI vs UX", "UI vs UX", 5],
+          [318.3, "Tips for a good survey", "Tips for a good survey", 5],
+          [340.6, "Good survey questions: the six principles", "الـ 6 مبادئ", 6],
+          [368.4, "Be clear, be concise", "Be clear و Be concise", 6],
+          [397.6, "Be specific, be expressive", "Be specific و Be expressive", 6],
+          [430.5, "Be unbiased, be usable", "Be unbiased و Be usable", 6],
+          [454.5, "Tips for a good interview", "Tips for a good interview", 7],
+          [482.3, "Interviewing individuals vs groups", "Individuals vs groups", 7],
+          [504.6, "User research based on When", "الـ research حسب When", 2],
+          [533.8, "Based on Who and What", "حسب Who و What", 5],
+          [564.3, "Primary vs secondary research", "Primary vs secondary", 5],
+          [592.6, "Privacy and security: PII and SPII", "Privacy: PII و SPII", 5],
+          [617.6, "Design-development: handoff vs handshake", "Handoff vs handshake", 9],
+          [638.9, "Expected essay questions", "المقالي المتوقع"],
+          [664.4, "Solved essay: evaluate the survey questions", "حل المقالي: evaluate the survey questions", 6],
+          [723.8, "The design question: how to answer it", "إزاي تحل سؤال التصميم", 10],
+          [760, "Guidelines to write beside the drawing", "الـ guidelines اللي هتكتبها", 10],
+          [788.7, "Design: a site like Moodle", "تصميم: موقع زي Moodle", 10],
+          [848.2, "Design: a food delivery app", "تصميم: تطبيق توصيل أكل", 10],
+          [882.5, "Design: an app like Uber", "تصميم: تطبيق زي Uber", 10],
+          [910.3, "Drill: true or false", "تدريب: صح وغلط"],
+          [959.6, "Drill: multiple choice from the midterms", "تدريب: اختيار من الميدترمين"],
+          [1037.8, "Summary", "الخلاصة"]
+        ] }
     ]
   }
 }

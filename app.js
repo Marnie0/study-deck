@@ -469,8 +469,8 @@ function start() {
 
   /* ════════════ HOME: video spotlight, a past-paper question, bento tiles ════════════ */
   /* the home's video spotlight: the course whose videos went up last (videos.json "added"), its next unwatched video, then the others */
-  /* the announcement on top of the home page: the newest video with an `ann` in videos.json, until it is watched */
-  const annVid = vids => vids.filter(v => v.ann && !store.get(vidKey(v), false)).sort((a, b) => (b.added || '') < (a.added || '') ? -1 : 1)[0] || null;
+  /* the announcements on top of the home page: every video with an `ann` in videos.json, newest first, each until it is watched */
+  const annVids = vids => vids.filter(v => v.ann && !store.get(vidKey(v), false)).sort((a, b) => (b.added || '') < (a.added || '') ? -1 : 1);
   function Announce({ v, openCourse }) {
     const play = t => { wantVid = { file: v.file, t }; openCourse(v.k, { mode: 'videos' }); };
     useEffect(() => { arFont(); }, []);
@@ -487,10 +487,11 @@ function start() {
   }
   function Spotlight({ vids, ann, go, openCourse }) {
     const newest = k => vids.reduce((a, v) => v.k === k && (v.added || '') > a ? v.added : a, '');
-    const k = [...new Set(vids.map(v => v.k))].sort((a, b) => newest(b) < newest(a) ? -1 : newest(b) > newest(a) ? 1 : 0)[0];
+    const left = vids.filter(v => !ann.some(a => a.file === v.file));   // a course whose only video is announced above gets no spotlight
+    const k = [...new Set((left.length ? left : vids).map(v => v.k))].sort((a, b) => newest(b) < newest(a) ? -1 : newest(b) > newest(a) ? 1 : 0)[0];
     const seen = v => !!store.get(vidKey(v), false), by = (a, b) => vidRank(b) && vidRank(a) ? vidRank(a) - vidRank(b) : vidRank(b) - vidRank(a) || a.lecs[0] - b.lecs[0];
     const mine = vids.filter(v => v.k === k).sort(by), rest = vids.filter(v => v.k !== k).sort(by);
-    const main = ann ? mine.filter(x => x.file !== ann.file) : mine;   // the announced video is already above
+    const main = mine.filter(x => !ann.some(a => a.file === x.file));   // the announced videos are already above
     const v = main.find(x => !seen(x)) || main[0] || mine[0], fresh = Date.now() - new Date(newest(k)) < 30 * 86400000;
     const more = main.filter(x => x !== v).concat(rest).slice(0, 3);
     const name = x => x.title.replace(/^Lecture \d+ · /, ''), lec = x => x.kind === 'review' ? 'Final review' : x.kind === 'assign' ? 'Solved assignments' : x.kind ? 'Final exam' : (x.lecs.length > 1 ? 'Lectures ' : 'Lecture ') + x.lecs.join(' & ');
@@ -586,7 +587,7 @@ function start() {
     const modeName = { path: 'Path', read: 'Notes', videos: 'Videos', hf: 'Head First', cards: 'Cards', ask: 'Q&A', quiz: 'Quiz', papers: 'Past papers', progress: 'Progress', miss: 'Progress' };
     const openCourse = (k, extra) => { go(Object.assign({ view: 'course', course: k, mode: 'path', lec: lastLec(k), anchor: null, quizPreset: null, cardFocus: null, cardLec: null }, extra || {})); window.scrollTo(0, 0); };
     const dayLetter = d => 'SMTWTFS'[new Date(d * 86400000).getUTCDay()];
-    const vids = levelVideos(), ann = annVid(vids);
+    const vids = levelVideos(), ann = annVids(vids);
     // tiles that sit in different places with and without videos on the level
     const contTile = cont ? html`<button className=${'tile t-cont sp-' + cont.course} onMouseEnter=${() => prefetch(cont.course)} onPointerDown=${() => prefetch(cont.course)} onClick=${() => go(Object.assign({}, cont, { view: 'course' }))}>
               <span className="ring" style=${{ '--p': contPct }} aria-hidden="true"><i>${contPct}%</i></span>
@@ -634,7 +635,7 @@ function start() {
             <button className="hsearch" onClick=${openSearch}>${Icon.search}<span>Search notes and papers…</span><kbd>/</kbd></button>
           </div>
         </div>
-        ${ann && html`<${Announce} v=${ann} openCourse=${openCourse} />`}
+        ${ann.map(a => html`<${Announce} key=${a.file} v=${a} openCourse=${openCourse} />`)}
         <div className="htop">
           ${vids.length > 0 ? html`<${Spotlight} vids=${vids} ann=${ann} go=${go} openCourse=${openCourse} />` : html`<div className="hstack">${contTile}<div>${dueTile}${accTile}</div></div>`}
           <${HomeQuestion} key=${LEVEL.id} level=${LEVEL.id} lang=${lang} openCourse=${openCourse} />
