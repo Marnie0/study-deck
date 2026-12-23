@@ -12,6 +12,8 @@
 /* Layout: a top bar with the courses; home is a grid of tiles (bento); each course is a coloured band with a path of
    lecture stops; quizzes and card review open full screen, one thing at a time (focus mode). One family (Outfit),
    soft grey desk, white tiles, one saturated colour per course. */
+/* Level 1 courses take the Level 3 colours (dark mode follows on its own) */
+:root{ --k-ics:var(--k-compiler); --s-ics:var(--s-compiler); --k-cp:var(--k-os); --s-cp:var(--s-os); --k-calc:var(--k-mm); --s-calc:var(--s-mm); --k-phy:var(--k-qa); --s-phy:var(--s-qa); --k-is:var(--k-hci); --s-is:var(--s-hci); --k-ba:var(--k-fp); --s-ba:var(--s-fp); --k-hr:var(--k-ms); --s-hr:var(--s-ms); }
 :root{
   --desk:#EEF0F4; --desk-2:#E6E9EF; --paper:#FFFFFF; --paper-2:#F5F6F9;
   --ink:#111827; --graphite:#4B5563; --faint:#7C8493; --line:#E2E5EB; --rule:#EDEFF3;
@@ -69,14 +71,14 @@
   --tile-bg:#232937; --tile-ink:#EEF1F6; --bk-bg:#09090B; --bk-edge:#2E3236;
   --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 32px -14px rgba(0,0,0,.7);
 }
-body[data-course="compiler"], body[data-course="dm"]{ --c:var(--k-compiler); --s:var(--s-compiler); --on-s:#FFFFFF; }
-body[data-course="os"], body[data-course="or"]{ --c:var(--k-os); --s:var(--s-os); --on-s:#FFFFFF; }
-body[data-course="mm"], body[data-course="ds"]{ --c:var(--k-mm); --s:var(--s-mm); --on-s:#FFFFFF; }
-body[data-course="qa"], body[data-course="web"]{ --c:var(--k-qa); --s:var(--s-qa); --on-s:#FFFFFF; }
-body[data-course="hci"], body[data-course="micro"]{ --c:var(--k-hci); --s:var(--s-hci); --on-s:#FFFFFF; }
-body[data-course="fp"], body[data-course="sa"]{ --c:var(--k-fp); --s:var(--s-fp); --on-s:#FFFFFF; }
-body[data-course="ms"]{ --c:var(--k-ms); --s:var(--s-ms); --on-s:#FFFFFF; }
-.sp-compiler, .sp-dm{ --sp:var(--k-compiler); --spd:var(--s-compiler); } .sp-os, .sp-or{ --sp:var(--k-os); --spd:var(--s-os); } .sp-mm, .sp-ds{ --sp:var(--k-mm); --spd:var(--s-mm); } .sp-qa, .sp-web{ --sp:var(--k-qa); --spd:var(--s-qa); } .sp-hci, .sp-micro{ --sp:var(--k-hci); --spd:var(--s-hci); } .sp-fp, .sp-sa{ --sp:var(--k-fp); --spd:var(--s-fp); } .sp-ms{ --sp:var(--k-ms); --spd:var(--s-ms); }
+body[data-course="compiler"], body[data-course="dm"], body[data-course="ics"]{ --c:var(--k-compiler); --s:var(--s-compiler); --on-s:#FFFFFF; }
+body[data-course="os"], body[data-course="or"], body[data-course="cp"]{ --c:var(--k-os); --s:var(--s-os); --on-s:#FFFFFF; }
+body[data-course="mm"], body[data-course="ds"], body[data-course="calc"]{ --c:var(--k-mm); --s:var(--s-mm); --on-s:#FFFFFF; }
+body[data-course="qa"], body[data-course="web"], body[data-course="phy"]{ --c:var(--k-qa); --s:var(--s-qa); --on-s:#FFFFFF; }
+body[data-course="hci"], body[data-course="micro"], body[data-course="is"]{ --c:var(--k-hci); --s:var(--s-hci); --on-s:#FFFFFF; }
+body[data-course="fp"], body[data-course="sa"], body[data-course="ba"]{ --c:var(--k-fp); --s:var(--s-fp); --on-s:#FFFFFF; }
+body[data-course="ms"], body[data-course="hr"]{ --c:var(--k-ms); --s:var(--s-ms); --on-s:#FFFFFF; }
+.sp-compiler, .sp-dm, .sp-ics{ --sp:var(--k-compiler); --spd:var(--s-compiler); } .sp-os, .sp-or, .sp-cp{ --sp:var(--k-os); --spd:var(--s-os); } .sp-mm, .sp-ds, .sp-calc{ --sp:var(--k-mm); --spd:var(--s-mm); } .sp-qa, .sp-web, .sp-phy{ --sp:var(--k-qa); --spd:var(--s-qa); } .sp-hci, .sp-micro, .sp-is{ --sp:var(--k-hci); --spd:var(--s-hci); } .sp-fp, .sp-sa, .sp-ba{ --sp:var(--k-fp); --spd:var(--s-fp); } .sp-ms, .sp-hr{ --sp:var(--k-ms); --spd:var(--s-ms); }
 
 /* ───── base ───── */
 *{ box-sizing:border-box; }
@@ -137,7 +139,7 @@ kbd{ font-family:var(--body); font-weight:500; font-size:.75rem; border:1px soli
 .hello .hello-k{ margin:0 0 2px; font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#7C3AED; }
 :root[data-theme="dark"] .hello .hello-k{ color:#C4B5FD; }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hello .hello-k{ color:#C4B5FD; } }
-/* Level switch: Level 2 and Level 3 share one site; Level 2 courses reuse the Level 3 course colours in the same order */
+/* Level switch: the levels share one site; Level 1 and Level 2 courses reuse the Level 3 course colours in the same order */
 .lvls{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; padding:5px; border-radius:16px; background:var(--glass); box-shadow:0 0 0 1px rgba(124,58,237,.22), var(--shadow-sm); width:max-content; max-width:100%; }
 .lvls button{ display:flex; flex-direction:column; align-items:flex-start; gap:1px; min-height:44px; padding:6px 16px; border:0; border-radius:11px; background:transparent; color:var(--ink); font:inherit; text-align:left; cursor:pointer; transition:background .15s ease; }
 .lvls button b{ font-size:.95rem; font-weight:700; }
@@ -655,7 +657,8 @@ code, pre, kbd, .formula{ font-variant-ligatures:none; font-feature-settings:"li
 .askitem:last-child{ border-bottom:0; }
 .askq{ display:grid; grid-template-columns:32px minmax(0, 1fr) auto; gap:8px; align-items:start; }
 .askq .qn{ font-family:var(--mono); font-size:.75rem; color:var(--faint); padding-top:3px; }
-.askq p{ margin:0; font-weight:500; }
+.askq p{ margin:0; font-weight:500; min-width:0; } .askq p:has(math){ overflow-x:auto; overflow-y:hidden; padding-bottom:2px; scrollbar-width:thin; }
+@media (max-width:700px){ .askq:has(p math){ grid-template-columns:32px minmax(0, 1fr); row-gap:2px; } .askq:has(p math) > :last-child{ grid-column:2; justify-self:start; } }
 .askans{ margin:10px 0 0 40px; padding:10px 14px; background:var(--paper-2); border-radius:var(--radius-sm); white-space:pre-wrap; max-width:75ch; }
 
 /* ───── quiz ───── */
@@ -700,7 +703,7 @@ code, pre, kbd, .formula{ font-variant-ligatures:none; font-feature-settings:"li
 .opt.answer .mark path{ stroke:var(--ok); }
 .mark[aria-label="your wrong answer"] path{ stroke:var(--pen); }
 .why{ margin:6px 0 4px 42px; font-size:.88rem; color:var(--graphite); max-width:72ch; }
-.why b{ font-size:.75rem; font-weight:600; margin-right:6px; text-transform:uppercase; letter-spacing:.04em; }
+.why > b{ font-size:.75rem; font-weight:600; margin-inline-end:6px; text-transform:uppercase; letter-spacing:.04em; }
 .why.right b{ color:var(--ok); } .why.wrong b{ color:var(--pen); }
 .why.right{ color:var(--ink); }
 .qfoot{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:22px; padding-top:16px; border-top:1px solid var(--line); }
@@ -1330,6 +1333,15 @@ h2 .ess-stamp, h3 .ess-stamp{ margin-left:8px; }
 .hotbadge{ display:inline-flex; align-items:center; vertical-align:middle; font-size:.72rem; font-weight:700; color:var(--ess-2); background:color-mix(in srgb, var(--ess-2) 10%, transparent); border:1px solid color-mix(in srgb, var(--ess-2) 35%, transparent); border-radius:99px; padding:3px 10px; white-space:normal; line-height:1.3; }
 @media (max-width:600px){ .focus-panel{ padding:14px; } .note.hot::before{ left:-8px; } }
 
+/* ───── maths: MathML made at build time (math.mjs) ───── */
+@font-face{ font-family:"STIX Two Math"; src:url(vendor/fonts/stix-two-math-400.woff2) format("woff2"); font-display:swap; }
+math{ font-family:"STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size:1.12em; font-style:normal; font-weight:400; direction:ltr; unicode-bidi:isolate; }
+.mw{ direction:ltr; unicode-bidi:isolate; } .mw-d{ display:block; text-align:center; margin:.5em 0; line-height:2; } .mw > math{ vertical-align:baseline; }
+math.tml-display{ display:block; width:100%; margin:.5em 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+/* ───── a course taught in Arabic (Human Rights): its own text runs right to left ───── */
+[dir="rtl"]{ font-family:"IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+.rtl-course .note, .rtl-course .eq > div, .rtl-course .terms, .rtl-course .askq p, .rtl-course .askans, .rtl-course .face .fbody, .rtl-course .bflow{ direction:rtl; text-align:right; font-family:"IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+.opts:has(.otext > [dir="rtl"]), .ask ol:has(button > [dir="rtl"]), ol:has(> li > button > i + [dir="rtl"]), .f-opts:has(.f-opt [dir="rtl"]:not(.ar)){ direction:rtl; } .f-opts:has(.f-opt [dir="rtl"]:not(.ar)) .f-opt{ text-align:right; } .opts:has(.otext > [dir="rtl"]) .opt, ol:has(> li > button > i + [dir="rtl"]) button{ text-align:right; }
 /* ───── Egyptian Arabic explanations (under the English) ───── */
 .ar{ display:block; direction:rtl; text-align:right; unicode-bidi:isolate; font-family:"IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; font-weight:400; font-size:.95em; line-height:1.85; color:var(--ink);
   margin-top:.35em; padding:.15em .75em .15em 0; border-right:2px solid color-mix(in srgb, var(--c) 45%, transparent); letter-spacing:0; text-transform:none; }

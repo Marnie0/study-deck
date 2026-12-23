@@ -4,7 +4,7 @@
 
 <h1>Study Deck</h1>
 
-<p><b>One place to study every Level 2 and Level 3, Semester 1 Computer Science course.</b><br>
+<p><b>One place to study every Level 1, Level 2 and Level 3, Semester 1 Computer Science course.</b><br>
 Notes, flashcards, Q&amp;A, quizzes with an explanation for every choice, and solved past papers, with Egyptian Arabic explanations when you need them.</p>
 
 <p>
@@ -23,12 +23,12 @@ Notes, flashcards, Q&amp;A, quizzes with an explanation for every choice, and so
 <!-- stats:start -->
 <table>
 <tr>
-<td align="center"><h2>13</h2>courses</td>
-<td align="center"><h2>112</h2>lectures</td>
-<td align="center"><h2>1,902</h2>flashcards</td>
-<td align="center"><h2>4,622</h2>quiz questions</td>
-<td align="center"><h2>712</h2>Q&amp;A pairs</td>
-<td align="center"><h2>84</h2>solved past papers</td>
+<td align="center"><h2>20</h2>courses</td>
+<td align="center"><h2>179</h2>lectures</td>
+<td align="center"><h2>3,319</h2>flashcards</td>
+<td align="center"><h2>7,401</h2>quiz questions</td>
+<td align="center"><h2>1,345</h2>Q&amp;A pairs</td>
+<td align="center"><h2>140</h2>solved past papers</td>
 </tr>
 </table>
 <!-- stats:end -->
@@ -53,7 +53,7 @@ Revising for six exams a term from scattered PDFs, slides and old papers is slow
 
 <img src="docs/screenshots/home-light.png" alt="Home dashboard with the level and semester picker, continue reading, cards due, quiz accuracy, course tiles, weak spots, past papers and the Arabic switch">
 
-A bento dashboard that answers *"what should I study now?"* Pick **Level 2** or **Level 3** at the top (each shows its semester), and every tile follows.
+A bento dashboard that answers *"what should I study now?"* Pick **Level 1**, **Level 2** or **Level 3** at the top (each shows its semester), and every tile follows.
 
 | Tile | What it does |
 |---|---|
@@ -134,7 +134,7 @@ Rate each card **Again**, **Hard** or **Good**. A small SM-2-style scheduler bri
 - Highlighted key terms, three text sizes and a distraction-free focus mode
 - **Book view**: read a lecture as a two-page book with a real page-turn animation and pinch-to-zoom
 - **Head First**: a lecture retold the Head First way, as a book with hand-laid pages: a chatty voice, characters who argue (Fireside Chats, interviews), Brain Power questions, "Watch it!" exam traps from past exams, exercises you answer on the page, and the lecture's animated visuals. Opens from its own tab or the Notes toolbar, in English or Egyptian Arabic (an English / العربي switch on the tab and in the book; the Arabic book reads and turns right to left). So far: every Compiler Design, Operating Systems, Multimedia, Software Quality, HCI, File Processing and Modeling & Simulation lecture (`hf.js` is the book; `hf-<course>.js` and `hf-<course>-<n>.js` hold the chapters, a chapter in its own file loads only when it is opened). Each of those courses also has a **Head First final revision** (`hf-<course>-final.js`): the whole course in one book of 67–85 pages, with a self-rating per lecture, an animated course map, the shape of the final and its most-asked topics, every lecture in a few pages, the past finals' written problems as step-by-step exercises with a fresh variant each, cross-lecture Fireside Chats, an exam corner of the doctors' questions, an exam-day plan and a one-page sheet; it opens from a cover on the Head First tab and from the Final revision page
-- **Final revision**: every Level 3 course, all lectures, for the final exam: an exam-focused summary per lecture in English and Egyptian Arabic ending with what the doctors ask (past finals and this year's midterm), every animation with a reviewed tick, the doctors' questions first, then more practice, and a timed 40-question mock final. The midterm revision is still one click away
+- **Final revision**: every Level 1 and Level 3 course, all lectures, for the final exam: an exam-focused summary per lecture in English and Egyptian Arabic ending with what the doctors ask (past finals and this year's midterm), every animation with a reviewed tick, the doctors' questions first, then more practice, and a timed 40-question mock final. The midterm revision is still one click away
 - Instant search across every course with <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd>
 
 ### Animated diagrams
@@ -170,6 +170,18 @@ Follows your system theme or your own choice. Every screen is checked at phone, 
 Pick your level on the home page. Course pills, tiles, cards due, weak spots, past papers and search all follow it, and the site remembers your choice.
 
 <!-- courses:start -->
+### Level 1 · Semester 1
+
+| Course | Code | Lectures | Cards | Questions | Past papers | Arabic |
+|---|---|:-:|:-:|:-:|:-:|:-:|
+| 🔵 Introduction to Computer Science | CS 101 | 10 | 213 | 435 | 6 | ✓ |
+| 🟣 Computer Programming | CS102 | 9 | 190 | 383 | 12 | ✓ |
+| 🔴 Calculus | BS101 | 10 | 211 | 450 | 12 | ✓ |
+| 🟩 Physics: Electricity and Magnetism | BS121 | 10 | 199 | 422 | 5 | ✓ |
+| 🟢 Introduction to Information Systems | CS104 | 12 | 262 | 446 | 11 | ✓ |
+| 🟠 Business Administration | H 103 | 8 | 174 | 287 | 3 | ✓ |
+| 🟡 حقوق الإنسان | H106 | 8 | 168 | 314 | 5 | taught in Arabic |
+
 ### Level 2 · Semester 1
 
 | Course | Code | Lectures | Cards | Questions | Past papers | Arabic |
@@ -216,6 +228,8 @@ study-deck/
 ├── app.js              # the whole React app
 ├── compiler.js … ms.js # Level 3 course sources: notes, cards, Q&A, quiz, exams
 ├── dm.js … sa.js       # Level 2 course sources, same format
+├── ics.js … hr.js      # Level 1 course sources, same format
+├── math.mjs            # turns the formulas (TeX) into MathML when the site is built
 ├── extra/              # extra practice questions, per lecture
 ├── papers/             # more solved past papers, merged into the courses
 ├── midterm/ final/    # midterm and final revision: scope and exam-focused summaries (English + Arabic)
@@ -276,7 +290,7 @@ Every option carries its own explanation, and `src` marks where the question cam
 
 ## 🙏 Acknowledgements
 
-Course content is summarised from the lectures, revision sheets and past papers of the Level 2 and Level 3, Semester 1 Computer Science courses at Modern Academy, shared on the MA Platform. Thanks to the course lecturers: Dr. Lamiaa Hassaan, Dr. Ahmed Ibrahim, Prof. Shereen Magdy, Prof. Marwa, Prof. Shreef, Dr. Abbass Rostomme, Prof. Dr. Mahmoud Gadalla, Prof. Dr. Arabi Keshk, Dr. Mona Samir Lackousha and Dr. M. AbdelFattah.
+Course content is summarised from the lectures, revision sheets and past papers of the Level 1, Level 2 and Level 3, Semester 1 Computer Science courses at Modern Academy, shared on the MA Platform. Thanks to the course lecturers: Dr. Lamiaa Hassaan, Dr. Ahmed Ibrahim, Prof. Shereen Magdy, Prof. Marwa, Prof. Shreef, Dr. Abbass Rostomme, Prof. Dr. Mahmoud Gadalla, Prof. Dr. Arabi Keshk, Dr. Mona Samir Lackousha, Dr. M. AbdelFattah, Dr. Mohamed Elnabawy, Dr. Hatem Keshk, Prof. Dr. Sherif Mohram, Dr. Marwa Yahya, Dr. Doaa Mohammed Ibrahiem, Dr. Tamer Rizk, Dr. Mohamed Awad, Dr. Marwa Fahim, أ.د/ هدى نايل and د/ ناجي الشاذلي.
 
 This is an unofficial study aid made by a student. When in doubt, the lecture slides and your lecturers have the final word.
 

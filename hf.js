@@ -42,7 +42,7 @@
 .hf-tilt{ transform:rotate(-2deg); } .hf-tilt2{ transform:rotate(1.5deg); }
 .hf-def{ border:2px solid var(--hf-line); padding:9px 11px; font-size:15.5px; line-height:1.38; background:var(--paper); box-shadow:4px 4px 0 var(--hf-grey2); }
 .hf-def b{ font-weight:600; }
-.hf-code{ font:500 14px/1.5 var(--mono); background:var(--hf-grey); border-left:3px solid var(--hf-k); padding:7px 10px; margin:0; white-space:pre; color:var(--ink); overflow:hidden; }
+.hf-code{ font:500 14px/1.5 var(--mono); background:var(--hf-grey); border-left:3px solid var(--hf-k); padding:7px 10px; margin:0; white-space:pre; color:var(--ink); overflow:hidden; font-variant-ligatures:none; }
 .hf-code > div{ min-height:1.5em; display:flex; gap:10px; align-items:baseline; }
 .hf-code .c{ color:var(--hf-hand); font-family:"Caveat", cursive; font-size:18px; font-weight:600; white-space:normal; line-height:1; }
 /* boxes */
@@ -131,6 +131,7 @@
 .hf-mcq .hf-opts button{ text-align:left; font:500 13.5px/1.25 var(--body); padding:6px 9px; min-height:32px; border-radius:7px; border:1.5px solid var(--faint); background:var(--paper); color:var(--ink); cursor:pointer; }
 .hf-mcq .hf-opts button.ok{ border-color:var(--ok); background:color-mix(in srgb, var(--ok) 12%, var(--paper)); }
 .hf-mcq .hf-opts button.no{ border-color:var(--hf-red); background:color-mix(in srgb, var(--hf-red) 10%, var(--paper)); }
+.hf-mcq .hf-opts.blocks.two{ grid-template-columns:1fr 1fr; align-items:start; } .hf-mcq .hf-opts.blocks button{ min-width:0; } .hf-mcq .hf-opts.blocks pre{ margin:3px 0 0; padding:5px 8px; font-size:12px; line-height:1.35; }
 .hfp.hf-tight .hf-mcq.done .hf-opts button:not(.ok):not(.no){ display:none; }
 .hf-mcq .hf-why{ font-size:13.5px; line-height:1.32; margin:5px 0 0; padding-left:9px; border-left:3px solid var(--hf-k); }
 /* the lecture's visuals on a page */
@@ -203,9 +204,11 @@
 .hf-ar .hf-ul > li{ margin-right:-1.1em; padding-right:1.1em; background:radial-gradient(circle, var(--hf-k) 2.6px, transparent 3.1px) no-repeat right .25em top .62em / 7px 7px; }
 .hf-ar .hf-bullets li{ padding-left:0; padding-right:16px; } .hf-ar .hf-bullets li::before{ left:auto; right:2px; top:.6em; }
 .hf-ar .hf-mcq .hf-why[dir="rtl"]{ font-family:"IBM Plex Sans Arabic", var(--body); padding-left:0; padding-right:9px; border-left:0; border-right:3px solid var(--hf-k); text-align:right; }
+.hf-ar .hf-mcq[dir="rtl"]{ direction:rtl; } .hf-ar .hf-mcq[dir="rtl"] .q, .hf-ar .hf-mcq[dir="rtl"] .src, .hf-ar .hf-mcq[dir="rtl"] .hf-opts button{ font-family:"IBM Plex Sans Arabic", var(--body); line-height:1.5; letter-spacing:0; }
+.hf-ar .hf-mcq[dir="rtl"] .hf-opts button{ text-align:right; } .hf-mcq .oar{ direction:rtl; unicode-bidi:isolate; }
 .hf-ar .hf-code, .hf-ar .hf-tok, .hf-ar .hf-line pre, .hf-ar .hf-line .tr{ direction:ltr; text-align:left; }
 .hf-ar .hf-code{ border-left:3px solid var(--hf-k); }
-.hf-ar .hf-toks, .hf-ar .hf-line .chips, .hf-ar .hf-mcq{ direction:ltr; }
+.hf-ar .hf-toks, .hf-ar .hf-line .chips, .hf-ar .hf-mcq:not([dir="rtl"]){ direction:ltr; }
 .hf-ar .hf-code .c{ font-family:"Aref Ruqaa", "Caveat", cursive; direction:rtl; font-size:16px; }
 .hf-ar code, .hf-ar bdi{ direction:ltr; unicode-bidi:isolate; }
 .hf-ar .ltr{ display:block; direction:ltr; unicode-bidi:isolate; text-align:left; }
@@ -256,6 +259,13 @@
     bug: html`<svg viewBox="0 0 64 64" className="who-svg" aria-hidden="true"><path d="M26 14l-6-8M38 14l6-8M14 30H4M14 40l-9 5M50 30h10M50 40l9 5M16 22l-8-5M48 22l8-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/><ellipse cx="32" cy="38" rx="18" ry="21" ...${S}/><path d="M32 22v37" stroke="currentColor" strokeWidth="1.6"/><circle cx="25" cy="31" r="2.6" fill="currentColor"/><circle cx="39" cy="31" r="2.6" fill="currentColor"/><path d="M26 41c3 2 9 2 12 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>`,
     lens: html`<svg viewBox="0 0 64 64" className="who-svg" aria-hidden="true"><path d="M40 42l16 16" stroke="currentColor" strokeWidth="6" strokeLinecap="round"/><circle cx="27" cy="27" r="21" ...${S}/><circle cx="20" cy="24" r="2.6" fill="currentColor"/><circle cx="34" cy="24" r="2.6" fill="currentColor"/><path d="M21 33c3 3 9 3 12 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>`,
     // a disk: a cylinder with a face
+    // physics: an electron, a proton and a light bulb; calculus: a curve with its tangent; law: a pair of scales; business: a manager
+    elec: html`<svg viewBox="0 0 64 64" className="who-svg" aria-hidden="true"><circle cx="32" cy="34" r="20" ...${S}/><path d="M26 45h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/><circle cx="25" cy="30" r="2.8" fill="currentColor"/><circle cx="39" cy="30" r="2.8" fill="currentColor"/><path d="M27 37c3 3 7 3 10 0M6 14c8-8 18-10 28-8M4 22l2-8 8 1" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg>`,
+    prot: html`<svg viewBox="0 0 64 64" className="who-svg" aria-hidden="true"><circle cx="32" cy="34" r="24" ...${S}/><path d="M26 47h12M32 41v12" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/><circle cx="24" cy="28" r="2.8" fill="currentColor"/><circle cx="40" cy="28" r="2.8" fill="currentColor"/><path d="M26 35h12M20 22l7 2M44 22l-7 2" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg>`,
+    bulb: html`<svg viewBox="0 0 64 64" className="who-svg" aria-hidden="true"><path d="M24 46c0-6-9-10-9-22a17 17 0 0 1 34 0c0 12-9 16-9 22z" ...${S}/><path d="M25 51h14M27 57h10" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"/><circle cx="26" cy="24" r="2.6" fill="currentColor"/><circle cx="38" cy="24" r="2.6" fill="currentColor"/><path d="M27 32c3 3 7 3 10 0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg>`,
+    curve: html`<svg viewBox="0 0 64 64" className="who-svg" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="8" ...${S}/><path d="M12 48c10 2 14-6 19-18s10-16 21-15" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/><path d="M20 52L44 10" stroke="currentColor" strokeWidth="1.6" strokeDasharray="3 3"/><circle cx="18" cy="22" r="2.8" fill="currentColor"/><circle cx="28" cy="18" r="2.8" fill="currentColor"/></svg>`,
+    scales: html`<svg viewBox="0 0 64 64" className="who-svg" aria-hidden="true"><path d="M32 8v46M20 56h24M10 16h44" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"/><path d="M4 36l8-20 8 20c-2 6-14 6-16 0zM44 36l8-20 8 20c-2 6-14 6-16 0z" ...${S}/><circle cx="32" cy="10" r="4.5" fill="currentColor"/></svg>`,
+    mgr: html`<svg viewBox="0 0 64 64" className="who-svg" aria-hidden="true"><path d="M10 62c0-12 9-18 22-18s22 6 22 18" ...${S}/><path d="M32 45l-4 5 4 11 4-11z" fill="currentColor"/><circle cx="32" cy="25" r="15" ...${S}/><path d="M17 22c1-10 8-14 15-14s14 4 15 14c-7-1-11-3-14-6-4 4-9 6-16 6z" fill="currentColor"/><circle cx="26" cy="28" r="2.2" fill="currentColor"/><circle cx="38" cy="28" r="2.2" fill="currentColor"/><path d="M27 34c3 2 7 2 10 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>`,
     dice: html`<svg viewBox="0 0 64 64" className="who-svg" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="9" ...${S}/><circle cx="20" cy="20" r="2.6" fill="currentColor"/><circle cx="44" cy="20" r="2.6" fill="currentColor"/><circle cx="20" cy="44" r="2.6" fill="currentColor"/><circle cx="44" cy="44" r="2.6" fill="currentColor"/><circle cx="26" cy="31" r="3" fill="currentColor"/><circle cx="38" cy="31" r="3" fill="currentColor"/><path d="M27 39c3 2.4 7 2.4 10 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>`,
     clock: html`<svg viewBox="0 0 64 64" className="who-svg" aria-hidden="true"><path d="M26 6h12M32 6v6M50 14l4-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"/><circle cx="32" cy="36" r="23" ...${S}/><path d="M32 18v4M32 50v4M14 36h4M46 36h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><circle cx="25" cy="31" r="2.8" fill="currentColor"/><circle cx="39" cy="31" r="2.8" fill="currentColor"/><path d="M32 36l7 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/><path d="M26 45c3.5 2.4 8.5 2.4 12 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>`,
     cust: html`<svg viewBox="0 0 64 64" className="who-svg" aria-hidden="true"><path d="M14 62c0-11 8-17 18-17s18 6 18 17" ...${S}/><circle cx="32" cy="25" r="14" ...${S}/><circle cx="27" cy="24" r="2.6" fill="currentColor"/><circle cx="37" cy="24" r="2.6" fill="currentColor"/><path d="M27 31h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><rect x="40" y="46" width="16" height="12" rx="2" ...${S}/><path d="M44 46v-3a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="2"/><text x="32" y="11" textAnchor="middle" fontSize="7" fontWeight="800" fill="currentColor" fontFamily="var(--mono)">#7</text></svg>`,
@@ -284,7 +294,12 @@
   }
 
   /* ── building blocks for chapter pages ── */
-  const T = s => html`<span dangerouslySetInnerHTML=${{ __html: s }}></span>`;
+  // an all-English text that starts with a number ("1. Encoder") would show as "Encoder .1" on an Arabic page: keep it left to right
+  // "2's", "2D", "5R" in an Arabic line would show as "s'2", "D2": a left-to-right mark before the number keeps the token whole
+  const lrm = s => typeof s === 'string' && /[\u0600-\u06ff]/.test(s) ? s.replace(/<[^>]*>|(?<![A-Za-z0-9.\u200e&#])\d+(?:[.,]\d+)?['’-]?[A-Za-z]/g, m => m[0] === '<' ? m : '\u200e' + m) : s;
+  // a text with no Arabic in it keeps its own left-to-right order on an Arabic page ("7, 12, 999", "97 in ASCII is 'a'")
+  const ltrOnly = s => typeof s === 'string' && /[A-Za-z0-9]/.test(s) && !/[\u0600-\u06ff]/.test(s) && !/<(div|p|ul|ol|table|pre|math|svg)\b|\\[([]/i.test(s);
+  const T = s => html`<span dangerouslySetInnerHTML=${{ __html: typeof s === 'string' && /^(<b>)?\d+[.)]\s*[A-Za-z]/.test(s) && !/[\u0600-\u06ff]/.test(s) ? `<bdi dir="ltr">${s}</bdi>` : ltrOnly(s) ? `<bdi dir="ltr">${s}</bdi>` : lrm(s) }}></span>`;
   const K = {
     html, calm, T, Arrow, Who, ICON, useSlot, useState, useEffect, useRef,
     H1: ({ children, cls }) => html`<h2 className=${'hf-h1 hf-in' + (cls ? ' ' + cls : '')}>${children}</h2>`,
@@ -296,12 +311,15 @@
       ${arrow && !after && html`<${Arrow} d=${arrow} />`}<p className=${'hf-hand' + (red ? ' red' : '') + (big ? ' hf-big' : '')}>${children}</p>${arrow && after && html`<${Arrow} d=${arrow} />`}</div>`,
     Def: ({ children }) => html`<div className="hf-def hf-in">${children}</div>`,
     Code: ({ lines }) => html`<div className="hf-code hf-in">${lines.map((l, i) => { const [c, n] = [].concat(l); return html`<div key=${i}>${c}${n ? html`<span className="c">${n}</span>` : null}</div>`; })}</div>`,
-    Box: ({ kind, title, children }) => {
-      const ar = useAr();
+    Box: ({ kind, title: own, children }) => {
+      const ar = useAr(), at = useRef(null), [asked, setAsked] = useState(true);
+      // a question box says "From past exams" only if one of its questions really came in an exam; otherwise its questions are the lectures' and sheets' own
+      useLayoutEffect(() => { if (kind !== 'exam' || own || !at.current) return; const src = [...at.current.querySelectorAll('.src')]; setAsked(!src.length || src.some(x => /exam(?!ple)|midterm|final|نهائي|فاينل|ميدتيرم|امتحان/i.test(x.textContent))); });
+      const title = own || (asked ? own : ar ? 'من المحاضرات والشيتات' : 'Lectures and sheets');
       const tag = ar
         ? { brain: [ICON.brain, 'شغّل مخك'], watch: [ICON.watch, 'خلّي بالك!'], relax: [ICON.relax, 'ريّح دماغك'], pencil: [ICON.pencil, 'امسك القلم'], exam: [ICON.exam, title || 'من الامتحانات اللي فاتت'], bullets: [ICON.bullets, 'الخلاصة'] }[kind]
         : { brain: [ICON.brain, 'Brain Power'], watch: [ICON.watch, 'Watch it!'], relax: [ICON.relax, 'Relax'], pencil: [ICON.pencil, 'Sharpen your pencil'], exam: [ICON.exam, title || 'From past exams'], bullets: [ICON.bullets, 'Bullet points'] }[kind];
-      return html`<div className=${'hf-box hf-in hf-' + kind}>
+      return html`<div ref=${at} className=${'hf-box hf-in hf-' + kind}>
         ${tag && html`<p className="hf-tag">${tag[0]}<span>${title && kind !== 'exam' ? title : tag[1]}</span></p>`}
         ${children}</div>`;
     },
@@ -453,10 +471,10 @@
     const strip = s => String(s).replace(/<[^>]+>/g, '');
     // the book has little room: long source notes ("Student summary "…" …, listed there as a midterm question; answer checked…") keep only their gist
     const shortSrc = s => { const h = s.split(';')[0].trim(); if (!/^Student summary/.test(h)) return h; const m = h.match(/listed there as (?:an? )?(.*)$/); return 'Student summary' + (m ? ': ' + m[1] : ''); };
-    return html`<div ref=${box} className=${'hf-mcq hf-in' + (p != null ? ' done' : '')} dir="ltr">
+    return html`<div ref=${box} className=${'hf-mcq hf-in' + (p != null ? ' done' : '')} dir=${/[\u0600-\u06FF]/.test(strip(q.q).slice(0, 12)) ? 'rtl' : 'ltr'}>
       ${q.src && html`<p className="src">${shortSrc(strip(q.src))}</p>`}
       <p className="q">${T(q.q)}</p>
-      <div className="hf-opts">${q.o.map((o, j) => html`<button key=${j} className=${p == null ? '' : j === q.a ? 'ok' : j === p ? 'no' : ''} onClick=${() => p == null && setP(j)} aria-pressed=${String(p === j)}>${String.fromCharCode(65 + j)}. ${T(o[0])}${p != null && j === q.a ? ' ✓' : ''}</button>`)}</div>
+      <div className=${'hf-opts' + (q.o.some(o => /<pre/.test(o[0])) ? ' blocks' + (q.o.every(o => strip(String(o[0]).replace(/&\w+;/g, '.')).split('\n').every(l => l.length < 16)) ? ' two' : '') : '')}>${q.o.map((o, j) => html`<button key=${j} className=${p == null ? '' : j === q.a ? 'ok' : j === p ? 'no' : ''} onClick=${() => p == null && setP(j)} aria-pressed=${String(p === j)}>${String.fromCharCode(65 + j)}. ${/[\u0600-\u06FF]/.test(strip(o[0])) ? html`<span className="oar">${T(o[0])}</span>` : T(o[0])}${p != null && j === q.a ? ' ✓' : ''}</button>`)}</div>
       ${p != null && (ar && why && why[p] ? html`<p className="hf-why" dir="rtl" lang="ar">${T(why[p])}</p>` : html`<p className="hf-why" dir="ltr">${T(q.o[p][1])}</p>`)}
     </div>`;
   };
@@ -677,10 +695,10 @@
         </div>
       </div>
       <footer className="bfoot">
-        <button className="bturn" onClick=${prev} disabled=${atStart} aria-label=${ar ? 'الصفحة اللي فاتت' : 'Previous page'}>${ar ? '›' : '‹'}</button>
+        <button className="bturn" dir="ltr" onClick=${prev} disabled=${atStart} aria-label=${ar ? 'الصفحة اللي فاتت' : 'Previous page'}>${ar ? '›' : '‹'}</button>
         <input type="range" min="0" max=${Math.max(0, total - 1)} step="1" value=${page} aria-label="Page" onInput=${e => turnTo(+e.target.value)} />
         <span className="bplabel" aria-label=${label}><span className="lf">${label}</span><span className="ls" dir="ltr">${shortLabel}</span></span>
-        <button className="bturn" onClick=${next} disabled=${atEnd} aria-label=${ar ? 'الصفحة الجاية' : 'Next page'}>${ar ? '‹' : '›'}</button>
+        <button className="bturn" dir="ltr" onClick=${next} disabled=${atEnd} aria-label=${ar ? 'الصفحة الجاية' : 'Next page'}>${ar ? '‹' : '›'}</button>
       </footer>
       ${vidOpen && html`<div className="vidmodal" role="dialog" aria-modal="true" aria-label=${vidOpen.title} onClick=${e => { if (e.target === e.currentTarget) setVidOpen(null); }}>
         <div className="vidbox">

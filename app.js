@@ -25,6 +25,7 @@ function start() {
   const M = window.MANIFEST || {};                   // names and counts only, loaded up front
   // each level lists its courses as [id, elective]; ORDER is the level on screen, set by App on every render
   const LEVELS = [
+    { id: 'l1', name: 'Level 1', sem: 'Semester 1', order: [['ics', 0], ['cp', 0], ['calc', 0], ['phy', 0], ['is', 0], ['ba', 0], ['hr', 0]] },
     { id: 'l2', name: 'Level 2', sem: 'Semester 1', order: [['dm', 0], ['or', 0], ['ds', 0], ['web', 0], ['micro', 0], ['sa', 0]] },
     { id: 'l3', name: 'Level 3', sem: 'Semester 1', order: [['compiler', 0], ['os', 0], ['mm', 0], ['qa', 0], ['hci', 1], ['fp', 1], ['ms', 1]] }
   ].map(v => Object.assign(v, { order: v.order.filter(([k]) => M[k]) })).filter(v => v.order.length);
@@ -35,6 +36,8 @@ function start() {
   const MIDS = LEVELS.flatMap(v => v.order.map(o => o[0])).filter(k => M[k] && M[k].mid);
   // courses with a final-exam revision section (every lecture), in level order
   const FINS = LEVELS.flatMap(v => v.order.map(o => o[0])).filter(k => M[k] && M[k].fin);
+  // the revision pages show the level picked on the home page, or the newest level that has that section
+  const revLevel = (list, id) => { const has = LEVELS.filter(v => v.order.some(o => list.includes(o[0]))); return has.find(v => v.id === id) || has[has.length - 1]; };
   // the two revision sections share one page, summary sheet and animations list
   const KD = {
     mid: { key: 'mid', data: 'midterm', view: 'midterm', viz: 'midviz', name: 'midterm', Name: 'Midterm', mock: 20, list: MIDS,
@@ -134,7 +137,13 @@ function start() {
     .concat((l.extra || []).map((x, i) => Object.assign({ id: 'x' + l.n + '-' + i, lec: l.n, xtra: true }, x)))));
   const quizById = k => memo['m' + k] || (memo['m' + k] = new Map(quizOf(k).map(q => [q.id, q])));
   const lecTitle = (k, n) => (M[k].lectures.find(l => l.n === n) || {}).title || '';
-  const H = ({ h, as, className }) => React.createElement(as || 'span', { className, dangerouslySetInnerHTML: { __html: h == null ? '' : String(h) } });
+  // cards and Q&A are plain text, except the ones with maths (the build turns TeX into MathML)
+  const hasMath = s => typeof s === 'string' && s.includes('<math');
+  const Tx = ({ t, max }) => hasMath(t) ? html`<${H} h=${t} />` : max && t.length > max ? t.slice(0, max - 2) + '…' : t;
+  // a course taught in Arabic (Human Rights, rtl in its data) has Arabic main text: those pieces run right to left on their own
+  const isRtl = k => !!(M[k] && M[k].rtl);
+  const dirOf = s => /^(<[^>]*>|[^A-Za-z\u0600-\u06FF])*[\u0600-\u06FF]/.test(s) ? 'rtl' : undefined;
+  const H = ({ h, as, className }) => React.createElement(as || 'span', { className, dir: h == null ? undefined : dirOf(String(h)), dangerouslySetInnerHTML: { __html: h == null ? '' : String(h) } });
   const pad = n => String(n).padStart(2, '0');
   const shortTitle = (t, n) => {
     if (t.length <= n) return t;
@@ -188,17 +197,20 @@ function start() {
     c: 'auto break case catch class const continue default delete do else enum extern false for friend if include define inline int long new nullptr operator private protected public return short signed sizeof static struct switch template this throw true try typedef typename union unsigned using virtual void volatile while bool char double float string cin cout endl NULL namespace std',
     js: 'async await break case catch class const continue default delete do else export extends false finally for function if import in instanceof let new null of return super switch this throw true try typeof undefined var void while with NaN Infinity document window console',
     php: 'abstract and array as break case catch class clone const continue declare default do echo else elseif empty endfor endforeach endif endwhile extends false final for foreach function global if implements include include_once instanceof isset list new null or print private protected public require require_once return static switch throw true try unset use var while xor',
+    py: 'False None True and as assert break class continue def del elif else except finally for from global if import in is lambda not or pass raise return try while with yield',
     asm: 'mov movs movsb movsw add adc sub sbb mul imul div idiv inc dec neg cmp and or xor not test shl shr sal sar rol ror rcl rcr push pop pusha popa pushf popf lea lds les lss xchg jmp je jne jz jnz jg jge jl jle ja jae jb jbe jc jnc jo jno js jns jcxz loop loope loopne loopz loopnz call ret int iret nop hlt cld std cli sti lods lodsb lodsw lodsd stos stosb stosw stosd ins insb insw insd outs outsb outsw cmps scas rep repe repne in out org db dw dd equ proc endp end offset ptr byte word dword segment ends assume main',
     reg: 'ax bx cx dx al ah bl bh cl ch dl dh si di bp sp ip cs ds ss es fs gs eax ebx ecx edx esi edi ebp esp eip flags eflags'
   };
   const kwSet = {}; Object.keys(KW).forEach(k => { kwSet[k] = new Set(KW[k].split(' ')); });
   const escHtml = t => t.replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]));
   function codeLang(t) {
+    if (/^\s*#\s*include\b|^\s*using namespace \w+;/m.test(t)) return 'c';   // before the HTML test: <iostream> is not a tag
     if (/^\s*(?:[a-z_]\w*:\s*)?(mov|add|sub|push|pop|inc|dec|jmp|lea|int|call|loop|cmp|org|lods\w*|stos\w*|shl|shr|rol|ror|xchg|mul|div)\s+[\w\[]/im.test(t) && !/[{};]\s*$/m.test(t.replace(/;.*$/gm, ''))) return 'asm';
     if (/<\?php|\$[a-z_]\w*/i.test(t)) return 'php';
     if (/<\/?[a-z][\w-]*[\s>\/]/i.test(t) || /^\s*<!DOCTYPE/i.test(t)) return 'html';
     if (/#include|\bcout\b|\bcin\b|\bint\s+main|\bstruct\s+\w+|->|::/.test(t)) return 'c';
     if (/^\s*[\w.#:\-\s,>*\[\]="]+\{[^}]*:[^}]*\}/m.test(t) && !/\bfunction\b|=>|\bvar\b|\blet\b/.test(t)) return 'css';
+    if (!/[;{}]\s*$/m.test(t) && /^\s*(def \w+\s*\(.*:|elif .+:|for \w+ in .+:|import \w+$|print\(|\w+ = (int|float|input)\()/m.test(t)) return 'py';
     return 'js';
   }
   const TOKEN = /(\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|(<\/?[A-Za-z!][\w-]*|\/?>|<\?php|\?>)|(\$[A-Za-z_]\w*)|(\b0x[\da-fA-F]+\b|\b\d[\da-fA-F]*[hH]\b|\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w-]*)/g;
@@ -210,10 +222,11 @@ function start() {
     let out = '', last = 0, inTag = false, m;
     const src = text;
     // assembly: ';' starts a comment, so pull comments out line by line first
-    const re = asm ? /(;[^\n]*)|("(?:[^"\n])*"|'(?:[^'\n])*')|([^\s\S])|([^\s\S])|(\b0x[\da-fA-F]+\b|\b\d[\da-fA-F]*[hHbB]?\b)|([A-Za-z_][\w]*)/g : TOKEN;
+    const re = asm ? /(;[^\n]*)|("(?:[^"\n])*"|'(?:[^'\n])*')|([^\s\S])|([^\s\S])|(\b0x[\da-fA-F]+\b|\b\d[\da-fA-F]*[hHbB]?\b)|([A-Za-z_][\w]*)/g : lang === 'py' ? /(#[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|([^\s\S])|([^\s\S])|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g : TOKEN;
     re.lastIndex = 0;
     while ((m = re.exec(src))) {
       out += escHtml(src.slice(last, m.index)); last = re.lastIndex;
+      if (m[3] && lang === 'c') { out += escHtml(src[m.index]); last = re.lastIndex = m.index + 1; continue; }   // a<b and <iostream> are not tags
       const t = m[0];
       if (m[1]) out += span('com', t);
       else if (m[2]) out += span(inTag ? 'val' : 'str', t);
@@ -238,7 +251,7 @@ function start() {
   function highlightPres(root) {
     root.querySelectorAll('pre:not([data-hl])').forEach(p => {
       p.setAttribute('data-hl', '');
-      if (p.children.length) return;            // already marked up by hand: leave it
+      if (p.children.length || p.closest('[data-fig]')) return;            // already marked up by hand, or inside a live visual that React keeps updating: leave it
       const t = p.textContent; if (!t.trim()) return;
       p.innerHTML = codeHtml(t);
     });
@@ -386,12 +399,13 @@ function start() {
     LANG = lang;
     const [levelId, setLevel] = usePersist('level', 'l3');
     // an open course shows its own level; otherwise the one picked on the home page
-    LEVEL = (nav.view === 'course' && levelOf(nav.course)) || (nav.view === 'midterm' && MIDS.length && levelOf(MIDS[0])) || (nav.view === 'final' && FINS.length && levelOf(FINS[0])) || LEVELS.find(v => v.id === levelId) || LEVELS[LEVELS.length - 1];
+    LEVEL = (nav.view === 'course' && levelOf(nav.course)) || (nav.view === 'midterm' && MIDS.length && revLevel(MIDS, levelId)) || (nav.view === 'final' && FINS.length && revLevel(FINS, levelId)) || LEVELS.find(v => v.id === levelId) || LEVELS[LEVELS.length - 1];
     ORDER = LEVEL.order;
     useEffect(() => { if (LEVEL.id !== levelId) setLevel(LEVEL.id); }, [LEVEL.id]);
     useEffect(() => { releaseExcept(new Set(LEVEL.order.map(o => o[0]).concat(nav.course ? [nav.course] : []))); }, [LEVEL.id]);
     const [, setArTick] = useState(0);
     useEffect(() => {
+      if (nav.view === 'course' && isRtl(nav.course)) arFont();   // its own text needs the Arabic face
       if (lang !== 'ar') return;
       arFont();
       if (nav.view === 'course' && M[nav.course]) loadAr(nav.course).then(() => setArTick(t => t + 1), () => {});
@@ -422,6 +436,7 @@ function start() {
       if (nav.view === 'course') store.set('last', keep);
       if (nav.view === 'course' && typeof nav.lec === 'number') store.set('lastlec:' + nav.course, nav.lec);
       document.body.dataset.course = nav.view === 'course' ? nav.course : '';
+      document.body.classList.toggle('rtl-course', nav.view === 'course' && isRtl(nav.course));
     }, [nav.view, nav.course, nav.mode, nav.lec]);
 
     useEffect(() => {
@@ -690,8 +705,8 @@ function start() {
       <main className="content home mid">
         <div className="mid-hero">
           <div className="row mid-links"><button className="linkbtn mid-back" onClick=${() => go({ view: 'shelf' })}>← Home</button>
-            ${kd.key === 'fin' && MIDS.length > 0 && html`<button className="linkbtn mid-back" onClick=${() => { go({ view: 'midterm' }); window.scrollTo(0, 0); }}>Midterm revision →</button>`}
-            ${kd.key === 'mid' && FINS.length > 0 && html`<button className="linkbtn mid-back" onClick=${() => { go({ view: 'final' }); window.scrollTo(0, 0); }}>Final revision →</button>`}</div>
+            ${kd.key === 'fin' && ORDER.some(o => MIDS.includes(o[0])) && html`<button className="linkbtn mid-back" onClick=${() => { go({ view: 'midterm' }); window.scrollTo(0, 0); }}>Midterm revision →</button>`}
+            ${kd.key === 'mid' && ORDER.some(o => FINS.includes(o[0])) && html`<button className="linkbtn mid-back" onClick=${() => { go({ view: 'final' }); window.scrollTo(0, 0); }}>Final revision →</button>`}</div>
           <p className="hello-k">${LEVEL.name} · ${LEVEL.sem} · ${kd.Name}</p>
           <h1>${kd.Name} revision</h1>
           <p className="mid-lede">${kd.lede}</p>
@@ -1083,7 +1098,7 @@ function start() {
     const [ready, setReady] = useState(() => !!window.FIGS);
     const [failed, setFailed] = useState(false);
     // names like 'qa-…' live in figs-qa.js, which builds on figs.js
-    const extra = /^([a-z]+)-/.exec(name), file = extra && extra[1] !== 'hci' && ['qa', 'mm', 'os', 'cc', 'fp', 'hc', 'ms', 'dm', 'or', 'ds', 'wb', 'mp', 'sa'].includes(extra[1]) ? 'figs-' + extra[1] : null;
+    const extra = /^([a-z]+)-/.exec(name), file = extra && extra[1] !== 'hci' && ['qa', 'mm', 'os', 'cc', 'fp', 'hc', 'ms', 'dm', 'or', 'ds', 'wb', 'mp', 'sa', 'ic', 'cp', 'ca', 'ph', 'is', 'ba', 'hr'].includes(extra[1]) ? 'figs-' + extra[1] : null;
     const [ready2, setReady2] = useState(() => !file || !!(window.FIGS && window.FIGS[name]));
     const [near, setNear] = useState(!figIO);
     const host = useRef(null);
@@ -1596,9 +1611,9 @@ function start() {
       <div className="stack f-stack">
         <button className=${'icard' + (flip ? ' flipped' : '')} onClick=${() => setFlip(f => !f)} aria-label=${flip ? 'Show the question side' : 'Show the answer side'}>
           <span className="in">
-            <span className="face front"><span className="fbody"><span className="term">${card.f}</span></span><span className="ftip">tap or press Space to flip</span></span>
-            <span className="face back"><span className="fhead"><span className="l">${card.f.length > 60 ? card.f.slice(0, 58) + '…' : card.f}</span><span>Answer</span></span>
-              <span className="fbody"><span className="ans">${card.b}</span><${Ar} t=${arCard(k, card.id)} /></span></span>
+            <span className="face front"><span className="fbody"><span className="term"><${Tx} t=${card.f} /></span></span><span className="ftip">tap or press Space to flip</span></span>
+            <span className="face back"><span className="fhead"><span className="l"><${Tx} t=${card.f} max=${60} /></span><span>Answer</span></span>
+              <span className="fbody"><span className="ans"><${Tx} t=${card.b} /></span><${Ar} t=${arCard(k, card.id)} /></span></span>
           </span>
         </button>
       </div>
@@ -1680,12 +1695,12 @@ function start() {
               <span className="in">
                 <span className="face front">
                   <span className="fhead"><span className="l">L${card.lec} · ${lecTitle(k, card.lec)}</span><span>Card ${at + 1}</span></span>
-                  <span className="fbody"><span className="term">${card.f}</span></span>
+                  <span className="fbody"><span className="term"><${Tx} t=${card.f} /></span></span>
                   <span className="ftip">tap to flip</span>
                 </span>
                 <span className="face back">
-                  <span className="fhead"><span className="l">${card.f.length > 60 ? card.f.slice(0, 58) + '…' : card.f}</span><span>Answer</span></span>
-                  <span className="fbody"><span className="ans">${card.b}</span><${Ar} t=${arCard(k, card.id)} /></span>
+                  <span className="fhead"><span className="l"><${Tx} t=${card.f} max=${60} /></span><span>Answer</span></span>
+                  <span className="fbody"><span className="ans"><${Tx} t=${card.b} /></span><${Ar} t=${arCard(k, card.id)} /></span>
                 </span>
               </span>
             </button>
@@ -1724,9 +1739,9 @@ function start() {
           ${lecs.map(l => html`<section key=${l.n} className="askgroup">
             <h3><span className="sec">L${l.n}</span>${l.title}</h3>
             ${l.qa.map((x, i) => { const id = l.n + '-' + i; return html`<div key=${id} className="askitem">
-              <div className="askq"><span className="qn">Q${i + 1}</span><p>${x[0]}${x[2] && (/^student summary/i.test(x[2]) || !/sheet|revision|quiz/i.test(x[2]) ? html` <span className="srcbadge summary" title=${x[2]}>Student summary</span>` : html` <span className="srcbadge prof" title=${x[2]}>${x[2]}</span>`)}</p>
+              <div className="askq"><span className="qn">Q${i + 1}</span><p><${Tx} t=${x[0]} />${x[2] && (/^student summary/i.test(x[2]) || !/sheet|revision|quiz|^(book|exam|final|midterm|lecture|lab)\b/i.test(x[2]) ? html` <span className="srcbadge summary" title=${x[2]}>Student summary</span>` : html` <span className="srcbadge prof" title=${x[2]}>${x[2]}</span>`)}</p>
                 <button className="linkbtn" aria-expanded=${String(!!open[id])} onClick=${() => setOpen(o => Object.assign({}, o, { [id]: !o[id] }))}>${open[id] ? 'Hide' : 'Show answer'}</button></div>
-              ${open[id] && html`<div className="askans">${x[1]}<${Ar} t=${(arLec(k, l.n) || {}).qa && arLec(k, l.n).qa[i]} /></div>`}
+              ${open[id] && html`<div className="askans"><${Tx} t=${x[1]} /><${Ar} t=${(arLec(k, l.n) || {}).qa && arLec(k, l.n).qa[i]} /></div>`}
             </div>`; })}
           </section>`)}
         </div>
@@ -2179,7 +2194,7 @@ function start() {
       ${c.lectures.map((l, i) => { const formulas = l.notes.filter(s => s.formula).flatMap(s => s.formula); const exam = l.quiz.filter(isExam);
         return html`<section key=${l.n} className="bsec" data-i=${i}>
           <div className="bkeep"><p className="bsn">Lecture ${l.n}</p><h2>${cleanTitle(l.title)}</h2></div>
-          <dl className="bterms">${l.cards.map((x, j) => html`<div key=${j}><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`)}</dl>
+          <dl className="bterms">${l.cards.map((x, j) => html`<div key=${j}><dt><${Tx} t=${x[0]} /></dt><dd><${Tx} t=${x[1]} /></dd></div>`)}</dl>
           ${formulas.length > 0 && html`<div className="formula">${formulas.join('\n')}</div>`}
           ${exam.length > 0 && html`<p className="bk-small">From past papers</p><ul>${exam.map((q, j) => html`<li key=${j}><${H} h=${q.q} /> <b>→ <${H} h=${q.o[q.a][0]} /></b></li>`)}</ul>`}
         </section>`; })}
@@ -2191,7 +2206,8 @@ function start() {
   const loadHF = (k, n) => loadScript(dataUrl('figs')).then(() => loadScript(dataUrl('hf'))).then(() => loadScript(dataUrl(M[k].hfx && M[k].hfx.includes(n) ? 'hf-' + k + '-' + n : 'hf-' + k)));
   // the language a Head First chapter opens in (English or Egyptian Arabic), chosen on the Head First tab or inside the book
   function HeadFirstHost({ k, n, go }) {
-    const [lang, setLang] = usePersist('hflang', 'en');
+    const [picked, setLang] = usePersist('hflang', 'en');
+    const lang = isRtl(k) ? 'ar' : picked;   // the Arabic course has one book, in Arabic
     const has = () => !!(window.HF && window.HF.Book && window.HF.chapters && window.HF.chapters[k] && window.HF.chapters[k][n]);
     const arReady = () => lang !== 'ar' || !(M[k] && M[k].ar) || !!(window.AR && window.AR[k]);
     const [ready, setReady] = useState(() => has() && arReady());
@@ -2208,14 +2224,15 @@ function start() {
     useEffect(() => { if (!failed) return; const t = setTimeout(close, 2600); return () => clearTimeout(t); }, [failed]);
     if (failed || (ready && !has())) return html`<div className="bookmode hfwait"><p>The Head First chapter didn't load. Check your connection and try again.</p></div>`;
     if (!ready) return html`<div className="bookmode hfwait" aria-busy="true"><p>Opening the Head First chapter…</p></div>`;
-    return html`<${window.HF.Book} key=${k + ":" + n} k=${k} n=${n} kit=${kit} lang=${lang} setLang=${setLang} onClose=${close} />`;
+    return html`<${window.HF.Book} key=${k + ":" + n} k=${k} n=${n} kit=${kit} lang=${lang} setLang=${isRtl(k) ? null : setLang} onClose=${close} />`;
   }
   function HeadFirstShelf({ k, go }) {
     const c = C[k], have = new Set(M[k].hf || []);
     const [lang, setLang] = usePersist('hflang', 'en');
     // the language can also be switched inside the open book, so follow the stored value
     useEffect(() => { const f = () => setLang(store.get('hflang', 'en')); window.addEventListener('sd-store', f); return () => window.removeEventListener('sd-store', f); }, []);
-    const ar = lang === 'ar';
+    const ar = lang === 'ar' || isRtl(k);
+    useEffect(() => { if (isRtl(k)) arFont(); }, [k]);
     const warm = n => { loadHF(k, n).catch(() => {}); if (ar) { arFont(); loadAr(k).catch(() => {}); } };
     return html`<section className=${'hfshelf' + (ar ? ' ar-on' : '')} aria-label="Head First chapters">
       <div className="hfs-top">
@@ -2226,10 +2243,10 @@ function start() {
           : html`<h2>The lectures, the Head First way</h2>
             <p>Pictures first, a chatty voice, characters who argue, Brain Power questions, "Watch it!" exam traps, exercises you do right on the page, and the lecture's animated visuals. Each chapter opens as a book you flip through.</p>`}
         </div>
-        <div className="hfs-lang" role="tablist" aria-label="Language of the chapters">
+        ${!isRtl(k) && html`<div className="hfs-lang" role="tablist" aria-label="Language of the chapters">
           <button role="tab" aria-selected=${String(!ar)} onClick=${() => setLang('en')} lang="en">English</button>
           <button role="tab" aria-selected=${String(ar)} onClick=${() => { arFont(); setLang('ar'); }} lang="ar">العربي</button>
-        </div>
+        </div>`}
       </div>
       ${M[k].hfin && html`<button className="hfcover hfc-final" onClick=${() => go({ hf: 'final' })} onPointerEnter=${() => warm('final')} onFocus=${() => warm('final')}>
         <span className="hfc-top"><span className="hfc-hf">Head First</span><span className="hfc-n">★</span></span>
@@ -2571,7 +2588,7 @@ function start() {
           </header>
           ${data.map(({ l, formulas, exam }) => html`<section key=${l.n} className="rev-lec" id=${'rev-' + l.n}>
             <h3><span className="sec">L${l.n}</span>${l.title}</h3>
-            <dl className="terms">${l.cards.map((x, i) => { const id = 'c' + l.n + '-' + i; return html`<div key=${i} className="term"><dt>${x[0]}</dt><dd ...${coverProps(id)}>${x[1]}<${Ar} t=${arCard(k, l.n + '-' + i)} /></dd></div>`; })}</dl>
+            <dl className="terms">${l.cards.map((x, i) => { const id = 'c' + l.n + '-' + i; return html`<div key=${i} className="term"><dt><${Tx} t=${x[0]} /></dt><dd ...${coverProps(id)}><${Tx} t=${x[1]} /><${Ar} t=${arCard(k, l.n + '-' + i)} /></dd></div>`; })}</dl>
             ${formulas.length > 0 && html`<div className="formula">${formulas.join('\n')}</div>`}
             ${exam.length > 0 && html`<div className="rev-exam"><p className="flabel">From past papers</p><ul>
               ${exam.map(q => html`<li key=${q.id}><${H} h=${q.q} /> <span className="arrow">→</span> <b ...${coverProps('q' + q.id)}><${H} h=${q.o[q.a][0]} /></b></li>`)}
@@ -2690,7 +2707,7 @@ function start() {
           ${failed && html`<p className="small" style=${{ padding: '8px 18px', color: 'var(--pen)' }}>Some courses didn't load, so their results are missing. Check your connection and reopen search.</p>`}
           ${!ready && !failed && html`<p className="muted small" style=${{ padding: '8px 18px' }}>${loaded ? 'Searching ' + loaded + ' of ' + ORDER.length + ' courses, the rest are still loading…' : 'Loading the courses for search…'}</p>`}
           ${!loaded ? null
-            : q.trim().length < 2 ? html`<p className="muted small" style=${{ padding: '8px 18px' }}>Try ${LEVEL.id === 'l2' ? '"simplex", "linked list", "DFD", "MOV" or "flexbox"' : '"Belady", "FIRST set", "wireframe", "Nyquist" or "cyclomatic"'}.</p>`
+            : q.trim().length < 2 ? html`<p className="muted small" style=${{ padding: '8px 18px' }}>Try ${LEVEL.id === 'l1' ? '"two’s complement", "for loop", "chain rule", "Coulomb" or "planning"' : LEVEL.id === 'l2' ? '"simplex", "linked list", "DFD", "MOV" or "flexbox"' : '"Belady", "FIRST set", "wireframe", "Nyquist" or "cyclomatic"'}.</p>`
             : !results.length ? html`<p className="muted small" style=${{ padding: '8px 18px' }}>${ready ? 'Nothing matches "' + q + '". Try a shorter word.' : 'Nothing yet for "' + q + '".'}</p>`
             : results.map((r, i) => html`<button key=${i} className=${'res sp-' + r.k + (i === sel ? ' on' : '')} onMouseEnter=${() => setSel(i)} onClick=${() => choose(r)}>
                 <span className="chipdot"></span>

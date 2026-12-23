@@ -5,9 +5,10 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
+import { texAll, texSource } from './math.mjs';
 
-// Level 3 then Level 2
-const SOURCES = ['compiler', 'os', 'multimedia', 'qa', 'hci', 'fp', 'ms', 'dm', 'or', 'ds', 'web', 'micro', 'sa'];
+// Level 3, Level 2, then Level 1
+const SOURCES = ['compiler', 'os', 'multimedia', 'qa', 'hci', 'fp', 'ms', 'dm', 'or', 'ds', 'web', 'micro', 'sa', 'ics', 'cp', 'calc', 'phy', 'is', 'ba', 'hr'].filter(f => existsSync(`${f}.js`));
 const ctx = {};
 ctx.window = ctx; // the sources use window as the global object, like a browser
 vm.createContext(ctx);
@@ -73,6 +74,7 @@ for (const [id, c] of Object.entries(COURSES)) {
   const F = FINAL[id]; if (!F) continue;
   c.final = { lecs: F.lecs, scope: F.scope, sections: F.sections.map(s => ({ lec: s.lec, h: s.h, pts: s.pts.map(p => p[0]) })) };
 }
+for (const [id, c] of Object.entries(COURSES)) texAll(c, id); // TeX in the notes and questions becomes MathML
 // where a quiz question came from: the professor (exam, sheet, lecture example), a student summary, or the site itself
 const originOf = q => !q.src ? 'extra' : /^(exam|midterm)\b/i.test(q.src) ? 'exam' : /sheet|revision/i.test(q.src) ? 'sheet' : /^lecture\b/i.test(q.src) ? 'lecture' : /summary/i.test(q.src) ? 'summary' : /^book\b/i.test(q.src) ? 'book' : 'extra';
 
@@ -83,7 +85,7 @@ for (const [id, c] of Object.entries(COURSES)) {
   const json = JSON.stringify(c);
   writeFileSync(`data/${id}.js`, `(window.COURSES=window.COURSES||{})[${JSON.stringify(id)}]=JSON.parse(${JSON.stringify(json)});\n`);
   manifest[id] = {
-    name: c.name, short: c.short, code: c.code, by: c.by,
+    name: c.name, rtl: c.rtl, short: c.short, code: c.code, by: c.by,
     lectures: c.lectures.map(l => ({ n: l.n, title: l.title })),
     cards: c.lectures.reduce((a, l) => a + l.cards.length, 0),
     quiz: c.lectures.reduce((a, l) => a + l.quiz.length + l.extra.length, 0),
@@ -105,7 +107,7 @@ for (const [id, c] of Object.entries(COURSES)) {
   console.log(`data/${id}.js`.padEnd(20), (json.length / 1024).toFixed(0).padStart(5), 'KB');
 }
 // the home page's exam question: up to 16 past-paper questions per course, spread over its lectures, one small file per level
-const L2 = ['dm', 'or', 'ds', 'web', 'micro', 'sa'], ASK = { l2: {}, l3: {} };
+const L1 = ['ics', 'cp', 'calc', 'phy', 'is', 'ba', 'hr'], L2 = ['dm', 'or', 'ds', 'web', 'micro', 'sa'], ASK = { l1: {}, l2: {}, l3: {} };
 const LEANS = /\b(above|below|following (code|figure|table|program|diagram)|previous question|shown|given (figure|table|diagram))\b/i;
 function askPick(id, ar) {
   const seen = new Set(), all = COURSES[id].lectures.flatMap(l => l.quiz.map((q, i) => ({ id: l.n + '-' + i, n: l.n, q: q.q, o: q.o, a: q.a, src: q.src, ar: ar && ar.lectures[l.n] && ar.lectures[l.n].quiz && ar.lectures[l.n].quiz[i] })))
@@ -126,7 +128,8 @@ for (const id of Object.keys(COURSES)) {
   if (M) actx.window.AR[id].midterm = M.sections.map(s => ({ h: s.ar_h, pts: s.pts.map(p => p[1]) }));
   const F = FINAL[id];
   if (F) actx.window.AR[id].final = F.sections.map(s => ({ h: s.ar_h, pts: s.pts.map(p => p[1]) }));
-  ASK[L2.includes(id) ? 'l2' : 'l3'][id] = askPick(id, actx.window.AR[id]);
+  texAll(actx.window.AR[id], 'ar.' + id);
+  ASK[L1.includes(id) ? 'l1' : L2.includes(id) ? 'l2' : 'l3'][id] = askPick(id, actx.window.AR[id]);
   const json = JSON.stringify(actx.window.AR[id]);
   writeFileSync(`data/ar-${id}.js`, `(window.AR=window.AR||{})[${JSON.stringify(id)}]=JSON.parse(${JSON.stringify(json)});\n`);
   manifest[id].ar = true;
@@ -134,7 +137,7 @@ for (const id of Object.keys(COURSES)) {
 }
 for (const [lv, qs] of Object.entries(ASK)) { const json = JSON.stringify(qs); writeFileSync(`data/ask-${lv}.js`, `(window.ASK=window.ASK||{}).${lv}=JSON.parse(${JSON.stringify(json)});\n`); console.log(`data/ask-${lv}.js`.padEnd(20), (json.length / 1024).toFixed(0).padStart(5), 'KB'); }
 // the diagram engine is served from data/ so it gets the same content-hash URL and year-long caching as the course files
-for (const f of ['figs-qa.js', 'figs-mm.js', 'figs-os.js', 'figs-cc.js', 'figs-fp.js', 'figs-hc.js', 'figs-ms.js', 'figs-dm.js', 'figs-or.js', 'figs-ds.js', 'figs-wb.js', 'figs-mp.js', 'figs-sa.js']) if (existsSync(f)) { writeFileSync('data/' + f, readFileSync(f)); console.log(('data/' + f).padEnd(20), (readFileSync(f).length / 1024).toFixed(0).padStart(5), 'KB'); }
+for (const f of ['figs-qa.js', 'figs-mm.js', 'figs-os.js', 'figs-cc.js', 'figs-fp.js', 'figs-hc.js', 'figs-ms.js', 'figs-dm.js', 'figs-or.js', 'figs-ds.js', 'figs-wb.js', 'figs-mp.js', 'figs-sa.js', 'figs-ic.js', 'figs-cp.js', 'figs-ca.js', 'figs-ph.js', 'figs-is.js', 'figs-ba.js', 'figs-hr.js']) if (existsSync(f)) { writeFileSync('data/' + f, texSource(readFileSync(f, 'utf8'))); console.log(('data/' + f).padEnd(20), (readFileSync(f).length / 1024).toFixed(0).padStart(5), 'KB'); }
 if (existsSync('figs.js')) { writeFileSync('data/figs.js', readFileSync('figs.js')); console.log('data/figs.js'.padEnd(20), (readFileSync('figs.js').length / 1024).toFixed(0).padStart(5), 'KB'); }
 if (existsSync('viz.js')) { writeFileSync('data/viz.js', readFileSync('viz.js')); console.log('data/viz.js'.padEnd(20), (readFileSync('viz.js').length / 1024).toFixed(0).padStart(5), 'KB'); }
 // Head First chapters: hf.js is the book, hf-<course>.js holds a course's chapters; its header comment lists them ("// lectures: [1, 2]")
@@ -144,16 +147,16 @@ for (const id of Object.keys(COURSES)) {
   const own = readdirSync('.').map(x => new RegExp('^hf-' + id + '-(\\d+)\\.js$').exec(x)).filter(Boolean).map(x => +x[1]).sort((a, b) => a - b);
   // the course's Head First final revision (every lecture), hf-<course>-final.js, chapter key 'final'
   const fin = existsSync(`hf-${id}-final.js`);
-  if (fin) { const src = readFileSync(`hf-${id}-final.js`, 'utf8'); writeFileSync(`data/hf-${id}-final.js`, src); console.log(`data/hf-${id}-final.js`.padEnd(20), (src.length / 1024).toFixed(0).padStart(5), 'KB'); }
+  if (fin) { const src = texSource(readFileSync(`hf-${id}-final.js`, 'utf8')); writeFileSync(`data/hf-${id}-final.js`, src); console.log(`data/hf-${id}-final.js`.padEnd(20), (src.length / 1024).toFixed(0).padStart(5), 'KB'); }
   const f = `hf-${id}.js`; if (!existsSync(f) && !own.length) { if (fin) Object.assign(manifest[id], { hf: [], hfx: ['final'], hfin: true }); continue; }
   let hf = [];
   if (existsSync(f)) {
-    const src = readFileSync(f, 'utf8'), m = /^\/\/ lectures: \[([\d,\s]*)\]/m.exec(src);
+    const src = texSource(readFileSync(f, 'utf8')), m = /^\/\/ lectures: \[([\d,\s]*)\]/m.exec(src);
     if (!m) throw new Error(f + ' needs a "// lectures: [n, ...]" line');
     hf = m[1].split(',').map(x => +x.trim()).filter(Boolean);
     writeFileSync('data/' + f, src); console.log(('data/' + f).padEnd(20), (src.length / 1024).toFixed(0).padStart(5), 'KB');
   }
-  for (const n of own) { const g = `hf-${id}-${n}.js`, src = readFileSync(g, 'utf8'); writeFileSync('data/' + g, src); console.log(('data/' + g).padEnd(20), (src.length / 1024).toFixed(0).padStart(5), 'KB'); }
+  for (const n of own) { const g = `hf-${id}-${n}.js`, src = texSource(readFileSync(g, 'utf8')); writeFileSync('data/' + g, src); console.log(('data/' + g).padEnd(20), (src.length / 1024).toFixed(0).padStart(5), 'KB'); }
   manifest[id].hf = [...new Set(hf.concat(own))].sort((a, b) => a - b);
   if (own.length || fin) manifest[id].hfx = own.concat(fin ? ['final'] : []);
   if (fin) manifest[id].hfin = true;
