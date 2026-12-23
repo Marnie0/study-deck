@@ -1303,6 +1303,701 @@
             "الخلاصة"
           ]
         ]
+      },
+      {
+        "file": "HCI-L4-Memory-v.mp4",
+        "added": "2026-12-23",
+        "title": "Lecture 4 · Cognition (part 2): memory, learning, language and reflective cognition",
+        "ar": "المحاضرة 4 · Cognition (الجزء 2): memory و learning و language",
+        "lecs": [
+          4
+        ],
+        "hf": [
+          4
+        ],
+        "min": 10,
+        "chapters": [
+          [
+            0,
+            "Lecture 4: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            31,
+            "Memory",
+            "Memory"
+          ],
+          [
+            55.1,
+            "How memory works",
+            "الـ memory بتشتغل إزاي"
+          ],
+          [
+            86.2,
+            "Context is important",
+            "الـ context مهم"
+          ],
+          [
+            114,
+            "Activity: which is easier to remember?",
+            "Activity"
+          ],
+          [
+            148.6,
+            "Miller: 7 ± 2",
+            "Miller: 7 ± 2"
+          ],
+          [
+            183.9,
+            "Should the designer use the 7 ± 2 rule?",
+            "قاعدة الـ 7 ± 2"
+          ],
+          [
+            222.8,
+            "Design implications for memory",
+            "Design for memory"
+          ],
+          [
+            251.5,
+            "Learning",
+            "Learning"
+          ],
+          [
+            285.8,
+            "Design implications for learning",
+            "Design for learning"
+          ],
+          [
+            303.4,
+            "Reading, speaking and listening",
+            "Language"
+          ],
+          [
+            326.1,
+            "Applications for language",
+            "Applications"
+          ],
+          [
+            347.8,
+            "Design implications for language",
+            "Design for language"
+          ],
+          [
+            366.3,
+            "Problem-solving and decision-making",
+            "Reflective cognition"
+          ],
+          [
+            400.6,
+            "True/False",
+            "صح وغلط"
+          ],
+          [
+            440.7,
+            "MCQ from the midterms",
+            "اختيار"
+          ],
+          [
+            520.3,
+            "The expected essay",
+            "المقالي المتوقع"
+          ],
+          [
+            547.6,
+            "Summary",
+            "الخلاصة"
+          ]
+        ]
+      },
+      {
+        "file": "HCI-L5-Research-v.mp4",
+        "added": "2026-12-23",
+        "title": "Lecture 5 · UI vs UX, User Research and Surveys",
+        "ar": "المحاضرة 5 · UI vs UX والـ User Research والـ Surveys",
+        "lecs": [
+          5
+        ],
+        "hf": [
+          5
+        ],
+        "min": 12,
+        "chapters": [
+          [
+            0,
+            "Lecture 5: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            37.5,
+            "UI vs UX",
+            "UI vs UX"
+          ],
+          [
+            78.4,
+            "What each one focuses on",
+            "كل واحد بيركز على إيه"
+          ],
+          [
+            107.1,
+            "A food delivery app",
+            "تطبيق delivery"
+          ],
+          [
+            141.4,
+            "What skills do you need?",
+            "المهارات"
+          ],
+          [
+            171.5,
+            "The invisible interface",
+            "Invisible interface"
+          ],
+          [
+            188.2,
+            "The UX design process",
+            "UX design process"
+          ],
+          [
+            209.9,
+            "User research",
+            "User research"
+          ],
+          [
+            237.7,
+            "Surveys",
+            "Surveys"
+          ],
+          [
+            270.2,
+            "Tips for a good survey",
+            "نصايح للـ survey"
+          ],
+          [
+            304,
+            "Benefits of secondary research",
+            "Secondary research"
+          ],
+          [
+            325.3,
+            "Research by What",
+            "Research by What"
+          ],
+          [
+            354,
+            "Primary vs secondary research",
+            "Primary vs secondary"
+          ],
+          [
+            395.8,
+            "General tips",
+            "General tips"
+          ],
+          [
+            422.1,
+            "Privacy and security",
+            "Privacy و security"
+          ],
+          [
+            460.6,
+            "True/False",
+            "صح وغلط"
+          ],
+          [
+            506.7,
+            "MCQ from the exams",
+            "اختيار"
+          ],
+          [
+            577.5,
+            "Essay: primary vs secondary research",
+            "سؤال مقالي"
+          ],
+          [
+            638.8,
+            "The expected essay",
+            "المقالي المتوقع"
+          ],
+          [
+            663.8,
+            "Summary",
+            "الخلاصة"
+          ]
+        ]
+      },
+      {
+        "file": "HCI-L6-Survey-Questions-v.mp4",
+        "added": "2026-12-23",
+        "title": "Lecture 6 · How to Ask Good Survey Questions",
+        "ar": "المحاضرة 6 · إزاي تسأل أسئلة survey كويسة",
+        "lecs": [
+          6
+        ],
+        "hf": [
+          6
+        ],
+        "min": 10,
+        "chapters": [
+          [
+            0,
+            "Lecture 6: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            32.4,
+            "The six principles",
+            "الـ 6 principles"
+          ],
+          [
+            59.3,
+            "Be clear: label the scale",
+            "Be Clear"
+          ],
+          [
+            79.7,
+            "Overlapping ranges",
+            "Overlapping ranges"
+          ],
+          [
+            103.3,
+            "Extra detail",
+            "Extra detail"
+          ],
+          [
+            118.1,
+            "Timebox frequency",
+            "Timebox"
+          ],
+          [
+            137.1,
+            "Be concise: plain language",
+            "Be Concise"
+          ],
+          [
+            152.8,
+            "Be specific: super-big ideas",
+            "Be Specific"
+          ],
+          [
+            169.9,
+            "Double-barrel questions",
+            "Double-barrel"
+          ],
+          [
+            189.8,
+            "Internal conflict",
+            "Internal conflict"
+          ],
+          [
+            207.4,
+            "Be expressive: the user's opinion",
+            "Be Expressive"
+          ],
+          [
+            220.3,
+            "Ranges, not yes/no",
+            "Ranges"
+          ],
+          [
+            245.8,
+            "Levels",
+            "Levels"
+          ],
+          [
+            260.1,
+            "Multiple selections",
+            "Multiple selections"
+          ],
+          [
+            275.4,
+            "Be unbiased: nominal categories",
+            "Be Unbiased"
+          ],
+          [
+            290.2,
+            "Leave it open",
+            "Leave it open"
+          ],
+          [
+            306.8,
+            "Leading questions",
+            "Leading questions"
+          ],
+          [
+            326.8,
+            "Loaded questions",
+            "Loaded questions"
+          ],
+          [
+            345.7,
+            "Be usable",
+            "Be Usable"
+          ],
+          [
+            363.3,
+            "Exercise: evaluate the survey questions",
+            "تمرين: قيّم الأسئلة"
+          ],
+          [
+            437.6,
+            "True/False",
+            "صح وغلط"
+          ],
+          [
+            475.8,
+            "MCQ from the exams",
+            "اختيار"
+          ],
+          [
+            513,
+            "Essay: points for good survey questions",
+            "سؤال مقالي"
+          ],
+          [
+            574.8,
+            "Summary",
+            "الخلاصة"
+          ]
+        ]
+      },
+      {
+        "file": "HCI-L7-Interviews-v.mp4",
+        "added": "2026-12-23",
+        "title": "Lecture 7 · Interviews: Tips, and Individuals vs Groups",
+        "ar": "المحاضرة 7 · Interviews: نصايح، و Individuals vs Groups",
+        "lecs": [
+          7
+        ],
+        "hf": [
+          7
+        ],
+        "min": 8,
+        "chapters": [
+          [
+            0,
+            "Lecture 7: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            36.2,
+            "Interviews",
+            "Interviews"
+          ],
+          [
+            67.2,
+            "Interviews vs surveys: the cost",
+            "التكلفة"
+          ],
+          [
+            96.8,
+            "Tips for a good interview",
+            "نصايح للـ interview"
+          ],
+          [
+            137.6,
+            "Individuals vs groups",
+            "Individuals vs groups"
+          ],
+          [
+            171.9,
+            "Challenges of asking questions",
+            "Challenges"
+          ],
+          [
+            200.7,
+            "Research by When",
+            "Research by When"
+          ],
+          [
+            241.9,
+            "Research by Who",
+            "Research by Who"
+          ],
+          [
+            273,
+            "True/False",
+            "صح وغلط"
+          ],
+          [
+            314.9,
+            "MCQ from the exams",
+            "اختيار"
+          ],
+          [
+            352.6,
+            "Essay: tips for a good interview",
+            "مقالي 1"
+          ],
+          [
+            402.2,
+            "Essay: research based on When",
+            "مقالي 2"
+          ],
+          [
+            459.8,
+            "Summary",
+            "الخلاصة"
+          ]
+        ]
+      },
+      {
+        "file": "HCI-L8-Prototyping-v.mp4",
+        "added": "2026-12-23",
+        "title": "Lecture 8 · Design Alternatives and Prototyping",
+        "ar": "المحاضرة 8 · Design Alternatives والـ Prototyping",
+        "lecs": [
+          8
+        ],
+        "hf": [
+          8
+        ],
+        "min": 5,
+        "chapters": [
+          [
+            0,
+            "Lecture 8: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            27.8,
+            "Joyner: the biggest design mistakes",
+            "أكبر غلطتين"
+          ],
+          [
+            50.5,
+            "Design alternatives",
+            "Design alternatives"
+          ],
+          [
+            84.8,
+            "What is prototyping?",
+            "يعني إيه prototyping"
+          ],
+          [
+            110.8,
+            "Feedback and iteration",
+            "Feedback و iteration"
+          ],
+          [
+            141.8,
+            "Prototypes are questions",
+            "Prototypes are questions"
+          ],
+          [
+            159.4,
+            "True/False",
+            "صح وغلط"
+          ],
+          [
+            207.3,
+            "MCQ from the lecture quiz",
+            "اختيار"
+          ],
+          [
+            245.5,
+            "The expected essay",
+            "المقالي المتوقع"
+          ],
+          [
+            264.5,
+            "Summary",
+            "الخلاصة"
+          ]
+        ]
+      },
+      {
+        "file": "HCI-L9-Wireframes-v.mp4",
+        "added": "2026-12-23",
+        "title": "Lecture 9 · Fidelity, Brainstorming, Wireframes and Forms",
+        "ar": "المحاضرة 9 · Fidelity و Brainstorming و Wireframes و Forms",
+        "lecs": [
+          9
+        ],
+        "hf": [
+          9
+        ],
+        "min": 11,
+        "chapters": [
+          [
+            0,
+            "Lecture 9: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            26.9,
+            "Four audiences",
+            "الـ 4 audiences"
+          ],
+          [
+            49.1,
+            "Fidelity",
+            "Fidelity"
+          ],
+          [
+            79.7,
+            "The power of lo-fi",
+            "Power of lo-fi"
+          ],
+          [
+            127,
+            "Essay: the power of lo-fi",
+            "مقالي 1"
+          ],
+          [
+            180.4,
+            "Brainstorming",
+            "Brainstorming"
+          ],
+          [
+            209.6,
+            "Brainstorming tips",
+            "نصايح للـ brainstorming"
+          ],
+          [
+            244.3,
+            "Handoff vs handshake",
+            "Handoff vs handshake"
+          ],
+          [
+            274,
+            "Essay: types of design–development process",
+            "مقالي 2"
+          ],
+          [
+            323.2,
+            "Wireframes",
+            "Wireframes"
+          ],
+          [
+            352.9,
+            "Essay: define wireframes",
+            "مقالي 3"
+          ],
+          [
+            397,
+            "Wireframes are not art",
+            "Not art"
+          ],
+          [
+            432.2,
+            "When to wireframe, and standards",
+            "When و standards"
+          ],
+          [
+            460.5,
+            "The wireframing process",
+            "Wireframing process"
+          ],
+          [
+            495.7,
+            "Form design guidelines",
+            "Form guidelines"
+          ],
+          [
+            527.7,
+            "Errors, fields and CTAs",
+            "Errors و fields و CTAs"
+          ],
+          [
+            556.9,
+            "True/False",
+            "صح وغلط"
+          ],
+          [
+            608.1,
+            "MCQ from the finals and the quiz",
+            "اختيار"
+          ],
+          [
+            651.4,
+            "Summary",
+            "الخلاصة"
+          ]
+        ]
+      },
+      {
+        "file": "HCI-L10-Layout-Navigation-v.mp4",
+        "added": "2026-12-23",
+        "title": "Lecture 10 · Forms, Layout and Navigation Guidelines",
+        "ar": "المحاضرة 10 · Forms و Layout و Navigation Guidelines",
+        "lecs": [
+          10
+        ],
+        "hf": [
+          10
+        ],
+        "min": 7,
+        "chapters": [
+          [
+            0,
+            "Lecture 10: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            28.3,
+            "The 3-color palette",
+            "الـ 3 colors"
+          ],
+          [
+            46.3,
+            "Consistent alerts",
+            "Consistent alerts"
+          ],
+          [
+            66.2,
+            "Close vs Cancel",
+            "Close vs Cancel"
+          ],
+          [
+            88,
+            "Error messages and notices",
+            "Error messages"
+          ],
+          [
+            117.2,
+            "Above the fold",
+            "Above the fold"
+          ],
+          [
+            134.8,
+            "Grouping",
+            "Grouping"
+          ],
+          [
+            155.1,
+            "Order, logo and background",
+            "Order و logo و background"
+          ],
+          [
+            178.8,
+            "Call-to-action and breadcrumbs",
+            "CTA و breadcrumbs"
+          ],
+          [
+            202.4,
+            "Navigation guidelines",
+            "Navigation guidelines"
+          ],
+          [
+            235.8,
+            "True/False",
+            "صح وغلط"
+          ],
+          [
+            276.7,
+            "MCQ from the lecture quiz",
+            "اختيار"
+          ],
+          [
+            315.4,
+            "Design question: an online shopping site",
+            "سؤال الـ design"
+          ],
+          [
+            404.1,
+            "Summary",
+            "الخلاصة"
+          ]
+        ]
       }
     ]
   }
