@@ -1,6 +1,47 @@
 {
   "base": "https://pub-e41a1a6691854a578e513f23d6f94a4c.r2.dev/",
   "courses": {
+    "compiler": [
+      { "file": "Compiler-Revision-Sheet-v.mp4", "added": "2026-12-23", "kind": "review", "quiet": true, "title": "Revision sheet 2026/2027, solved: every answer and the tricky questions explained", "ar": "حل الـ revision sheet: شرح كل إجابة والأسئلة اللي فيها فخ", "lecs": [1, 2, 3, 4, 6, 7, 8, 9], "min": 34,
+        "chapters": [
+          [0, "The revision sheet: 51 MCQ, 15 True/False and 17 problems", "الـ revision sheet"],
+          [43.6, "MCQ · Who does what (Q1, 2, 7, 9, 11, 19, 30)", "اختيار · مين بيعمل إيه", 1],
+          [93.7, "MCQ · The symbol table: a phase or not?", "اختيار · الـ symbol table", 1],
+          [137.8, "MCQ · Grammar and parsing", "اختيار · الـ grammar والـ parsing", 4],
+          [191.6, "MCQ · 'a and b' and 'Both A and C'", "اختيار · a and b و Both A and C", 2],
+          [251, "MCQ · Type checking: the famous trap", "اختيار · فخ الـ type checking", 7],
+          [285.3, "MCQ · Derivations: top-down and bottom-up", "اختيار · الـ derivations", 4],
+          [328, "MCQ · What a compiler is (Q4, Q20)", "اختيار · صفات الـ compiler", 1],
+          [373, "MCQ · CFG symbols and ambiguity", "اختيار · الـ CFG والـ ambiguity", 4],
+          [433.3, "MCQ · The annotated tree", "اختيار · الـ annotated tree", 7],
+          [490.8, "MCQ · Attributes and SDT", "اختيار · الـ attributes والـ SDT", 7],
+          [529.3, "MCQ · Scope and binding", "اختيار · الـ scope والـ binding", 8],
+          [559.9, "MCQ · Runtime storage", "اختيار · الـ storage", 9],
+          [598.4, "MCQ · Optimization and intermediate code", "اختيار · الـ optimization", 9],
+          [655, "True/False · Compiler and interpreter", "صح وغلط · الـ compiler والـ interpreter", 1],
+          [701.4, "True/False · Trees and attributes", "صح وغلط · الـ trees والـ attributes", 7],
+          [752, "True/False · Symbol tables and optimization", "صح وغلط · الـ symbol table والـ optimization", 8],
+          [808.1, "Problem 1 · Phases of the compiler", "مسألة 1 · الـ phases", 1],
+          [855, "Problem 2 · Derive 001101: ambiguous or not?", "مسألة 2 · 001101", 4],
+          [930.5, "Problem 3 · Memory layout", "مسألة 3 · الـ memory layout", 9],
+          [975, "Problem 4 · Optimize the loop", "مسألة 4 · الـ loop", 9],
+          [1025.4, "Problem 5 · Two leftmost derivations for aab", "مسألة 5 · aab", 4],
+          [1065.1, "Problem 6 · aabbccdd: two derivations and two parse trees", "مسألة 6 · aabbccdd", 4],
+          [1168, "Problem 7 · Regular expression to finite automaton", "مسألة 7 · RE لـ FA", 2],
+          [1232.5, "Problem 8 · Synthesized vs inherited attributes", "مسألة 8 · synthesized و inherited", 7],
+          [1271, "Problem 9 · Static vs dynamic binding", "مسألة 9 · static و dynamic", 8],
+          [1358.6, "Problem 10 · Compiler vs interpreter", "مسألة 10 · compiler و interpreter", 1],
+          [1401.2, "Problem 11 · Why is it an NFA? Convert it to a DFA", "مسألة 11 · NFA لـ DFA", 3],
+          [1486, "Problem 12 · By value, by result and by value-result", "مسألة 12 · parameter passing", 9],
+          [1639.7, "Problem 13 · The purpose of SDT", "مسألة 13 · الـ SDT", 7],
+          [1676.3, "Problem 14 · Finite automaton to regular expression", "مسألة 14 · FA لـ RE", 2],
+          [1741.6, "Problem 15 · Ambiguity of E → E+E | E-E | id", "مسألة 15 · id-id+id", 4],
+          [1804.2, "Problem 16 · NFA with ε to DFA", "مسألة 16 · NFA فيها ε", 3],
+          [1886.7, "Problem 17 · LL(1) parser for abd", "مسألة 17 · LL(1)", 6],
+          [2031.8, "Summary: the traps to remember", "الخلاصة"]
+        ]
+      }
+    ],
     "os": [
       {
         "file": "OS-Essay-final.mp4", "added": "2026-12-18",

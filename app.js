@@ -485,7 +485,9 @@ function start() {
       </div>
     </section>`;
   }
-  function Spotlight({ vids, ann, go, openCourse }) {
+  function Spotlight({ vids: every, ann, go, openCourse }) {
+    // a video marked "quiet" in videos.json is on its course's Videos tab but not featured here, until it is announced
+    const vids = every.some(v => !v.quiet) ? every.filter(v => !v.quiet) : every;
     const newest = k => vids.reduce((a, v) => v.k === k && (v.added || '') > a ? v.added : a, '');
     const left = vids.filter(v => !ann.some(a => a.file === v.file));   // a course whose only video is announced above gets no spotlight
     const k = [...new Set((left.length ? left : vids).map(v => v.k))].sort((a, b) => newest(b) < newest(a) ? -1 : newest(b) > newest(a) ? 1 : 0)[0];
@@ -514,7 +516,7 @@ function start() {
       ${parts.length > 0 && html`<div className="spot-parts"><span>Jump to</span>${parts.map(c => html`<button key=${c[0]} onClick=${() => play(v, c[0])}><i>${mmss(c[0])}</i>${c[1].split(/[,:] /)[0]}</button>`)}</div>`}
       <div className="spot-more">
         ${more.map(x => html`<button key=${x.file} className=${'sp-' + x.k} onClick=${() => play(x)}><span className="spot-th">${thumb(x)}<span className="vt-min">${x.min} min</span></span><small>${M[x.k].short} · ${lec(x)}</small><b>${name(x)}</b></button>`)}
-        <button className="spot-all" onClick=${() => { go({ view: 'videos' }); window.scrollTo(0, 0); }}><b>${vids.length}</b><span>All videos →</span></button>
+        <button className="spot-all" onClick=${() => { go({ view: 'videos' }); window.scrollTo(0, 0); }}><b>${every.length}</b><span>All videos →</span></button>
       </div>
     </section>`;
   }
