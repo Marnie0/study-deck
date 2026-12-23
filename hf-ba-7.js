@@ -393,7 +393,7 @@
 
         page(html`
           <${H2}>${t('Exam corner: principles', 'ركن الامتحان: المبادئ')}</${H2}>
-          <${Box} kind="exam">${mq('e-act', /Principle of Action/)}</${Box}>`, t('Exam corner', 'ركن الامتحان')),
+          <${Box} kind="exam">${mq('e-act', /Principle of Action.*essential principles/)}</${Box}>`, t('Exam corner', 'ركن الامتحان')),
 
         page(html`<${Box} kind="exam">${mq('e-fut', /Match the term.*Future-Directed/)}</${Box}>`),
 

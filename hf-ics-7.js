@@ -132,8 +132,8 @@
 
         page(html`
           <${H2}>${t('Files, disks, and what is NOT its job', 'الملفات والـ disk، واللي مش شغله')}</${H2}>
-          <${Two} a=${[t('Managing files ‡', 'إدارة الملفات ‡'), t('Create, delete, copy and move files and folders, and <b>back up files</b> on stable storage media.', 'إنشاء ومسح ونسخ ونقل الملفات والفولدرات، وكمان <b>الـ backup</b> على وسيط تخزين ثابت.')]} b=${[t('Disk management ‡', 'إدارة الـ disk ‡'), t('<b>Free space management</b>, <b>storage allocation</b>, <b>disk scheduling</b>.', 'تلاتة: <b>المساحة الفاضية</b>، و <b>توزيع التخزين</b>، و <b>ترتيب طلبات القرص</b>.')]} />
-          <${P} small=${true}>${X('Disk management was asked in the exam but is not in the slides. Learn the three words.', 'الـ disk management جه في الامتحان ومش في السلايدات. احفظهم بالإنجليزي:<span class="ltr">free space management, storage allocation, disk scheduling</span>')}</${P}>
+          <${Two} a=${[t('Managing files', 'إدارة الملفات'), t('Create, delete, copy and move files and folders, and <b>back up files</b> on stable storage media.', 'إنشاء ومسح ونسخ ونقل الملفات والفولدرات، وكمان <b>الـ backup</b> على وسيط تخزين ثابت.')]} b=${[t('Disk management', 'إدارة الـ disk'), t('<b>Free space management</b>, <b>storage allocation</b>, <b>disk scheduling</b>.', 'تلاتة: <b>المساحة الفاضية</b>، و <b>توزيع التخزين</b>، و <b>ترتيب طلبات القرص</b>.')]} />
+          <${P} small=${true}>${X('Disk management was asked in the exam. It is in the course book (Ch. 5), not in the slides. Learn the three words.', 'الـ disk management جه في الامتحان، وهو في كتاب الكورس (شابتر 5) مش السلايدات. احفظهم بالإنجليزي:<span class="ltr">free space management, storage allocation, disk scheduling</span>')}</${P}>
           <${Grow} />
           <${Box} kind="watch">${S('<b>Removing viruses is not an OS function.</b> Virus detection is a <b>utility program</b>. This trap came in 2025/26 <b>and</b> in 2022/23. And backup is <b>not</b> disk management.', '<b>مسح الفيروسات مش من وظايف الـ OS.</b> ده شغل <b>utility program</b>. الفخ ده جه في <bdi dir="ltr">2025/26</bdi> وفي <bdi dir="ltr">2022/23</bdi>. والـ backup <b>مش</b> من الـ disk management.')}</${Box}>`),
 
@@ -145,7 +145,7 @@
         page(html`
           <${H1}>${t('How you talk, how programs talk', 'إنت بتكلمه إزاي، والبرامج بتكلمه إزاي')}</${H1}>
           <${P} small=${true}>${X('<b>User interface</b>, two kinds:', 'الـ <b>User interface</b> نوعين:')}</${P}>
-          <${Two} a=${[t('Command-based', 'الـ Command-based'), t('You <b>type commands</b>.', '<b>بتكتب أوامر</b>.')]} b=${['GUI', t('<b>Graphical User Interface</b>: windows, icons and a mouse. Most systems today. ‡', 'اسمه <b>Graphical User Interface</b>: شبابيك وأيقونات وماوس. ومعظم الأنظمة النهارده كده. ‡')]} />
+          <${Two} a=${[t('Command-based', 'الـ Command-based'), t('You <b>type commands</b>.', '<b>بتكتب أوامر</b>.')]} b=${['GUI', t('<b>Graphical User Interface</b>: windows, icons and a mouse. Most systems today.', 'اسمه <b>Graphical User Interface</b>: شبابيك وأيقونات وماوس. ومعظم الأنظمة النهارده كده.')]} />
           <${Def}>${X('<b>Hardware independence:</b> the <b>Application Program Interface (API)</b> links application software to the operating system.', 'الـ <b>Hardware independence</b>: الـ <b>API</b> بيربط الـ application software بالـ operating system.<span class="ltr">API = Application Program Interface</span>')}</${Def}>
           <${P} small=${true}>${X('Figure 4.3, top to bottom: application software, API links, operating system, computer system hardware. The programmer writes for the API, not for one particular hardware. ‡', 'ترتيب Figure 4.3 من فوق لتحت: application، وبعده API، وبعده OS، وبعده hardware. فالمبرمج بيكتب للـ API مش لجهاز بعينه. ‡')}</${P}>
           <${Grow} />
@@ -157,7 +157,7 @@
 
         page(html`
           <${H2}>${t('Managing memory', 'إدارة الـ memory')}</${H2}>
-          <${P} small=${true}>${X('It means deciding <b>which</b> program and data sit in memory, and <b>where</b>. Programs use <b>logical (relative) addresses</b>, and the system maps them to real ones. ‡', 'يعني مين يقعد في الـ memory و <b>فين</b>. البرامج بتستخدم عناوين <b>logical (relative)</b>، والنظام بيحوّلها لعناوين حقيقية. ‡')}</${P}>
+          <${P} small=${true}>${X('It means deciding <b>which</b> program and data sit in memory, and <b>where</b>. The course book: to be executed, a program must be <b>mapped to absolute addresses</b> and loaded into memory.', 'يعني مين يقعد في الـ memory و <b>فين</b>. وكتاب الكورس بيقول إن البرنامج عشان يتنفذ لازم <b>يتربط بـ absolute addresses</b> ويتحمل في الـ memory.')}</${P}>
           <${Exam}>${mq('e-abs', /absolute addresses to programs/)}</${Exam}>`),
 
         page(html`<${Fig} name="ic-os-request" head=${t('The price of TIBA35, down and back', 'سعر TIBA35: نازل وراجع')} />`),

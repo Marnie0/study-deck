@@ -222,8 +222,8 @@ FINAL.phy = {
      "كثافة الخطوط بتقول قوة المجال: قريبة يعني قوي وبعيدة يعني ضعيف."
     ],
     [
-     "Lines leave + and end on −. The number of lines is proportional to the charge ‡: 6 lines into \\(q_1\\), 18 out of \\(q_2\\), so \\(q_1/q_2=-1/3\\).",
-     "الخطوط من الموجب للسالب وعددها على قد الشحنة ‡، والنسبة في مسألة 7 تلت بالسالب."
+     "Lines leave + and end on −. The number of lines is proportional to the charge: 6 lines into \\(q_1\\), 18 out of \\(q_2\\), so \\(q_1/q_2=-1/3\\).",
+     "الخطوط من الموجب للسالب وعددها على قد الشحنة، والنسبة في مسألة 7 تلت بالسالب."
     ]
    ]
   },
@@ -345,8 +345,8 @@ FINAL.phy = {
      "ليه \\(r\\) في البسط جوه؟ لأن الشحنة اللي جوه بس \\(Qr^3/a^3\\) وبتتقسم على المساحة \\(4\\pi r^2\\)."
     ],
     [
-     "<b>Example:</b> \\(Q=26\\ \\mathrm{\\mu C}\\), \\(a=0.4\\ \\mathrm m\\). At 0: 0. At 0.1 m: \\(365\\ \\mathrm{kN/C}\\). At 0.4 m: \\(1.46\\ \\mathrm{MN/C}\\). At 0.6 m: \\(649\\ \\mathrm{kN/C}\\) (the book and the bank print 469 ‡).",
-     "<b>مثال:</b> \\(Q=26\\ \\mathrm{\\mu C}\\) و\\(a=0.4\\ \\mathrm m\\). في المركز صفر، وعند 10 سم \\(365\\ \\mathrm{kN/C}\\)، وعند 40 سم \\(1.46\\ \\mathrm{MN/C}\\)، وعند 60 سم \\(649\\ \\mathrm{kN/C}\\) (الكتاب والبنك كاتبين 469 ‡)."
+     "<b>Example:</b> \\(Q=26\\ \\mathrm{\\mu C}\\), \\(a=0.4\\ \\mathrm m\\). At 0: 0. At 0.1 m: \\(365\\ \\mathrm{kN/C}\\). At 0.4 m: \\(1.46\\ \\mathrm{MN/C}\\). At 0.6 m: \\(649\\ \\mathrm{kN/C}\\) (the book and the bank print 469; the slides print 649).",
+     "<b>مثال:</b> \\(Q=26\\ \\mathrm{\\mu C}\\) و\\(a=0.4\\ \\mathrm m\\). في المركز صفر، وعند 10 سم \\(365\\ \\mathrm{kN/C}\\)، وعند 40 سم \\(1.46\\ \\mathrm{MN/C}\\)، وعند 60 سم \\(649\\ \\mathrm{kN/C}\\) (الكتاب والبنك كاتبين 469، والسلايد كاتب 649)."
     ]
    ]
   },
@@ -358,6 +358,10 @@ FINAL.phy = {
     [
      "<b>Infinite rod:</b> \\(E=2k_e\\lambda/r\\), gaussian cylinder, \\(q_{in}=\\lambda\\ell\\), area \\(2\\pi r\\ell\\).",
      "<b>قضيب لا نهائي:</b> \\(E=2k_e\\lambda/r\\)، وسطح جاوس أسطوانة مساحتها \\(2\\pi r\\ell\\) والشحنة جواها \\(\\lambda\\ell\\)."
+    ],
+    [
+     "<b>Filament (slide example):</b> \\(\\lambda=90\\ \\mathrm{\\mu C/m}\\): 16.2 MN/C at 10 cm, 8.09 MN/C at 20 cm, 1.62 MN/C at 100 cm.",
+     "<b>مثال الفتيلة (السلايد):</b> \\(\\lambda=90\\ \\mathrm{\\mu C/m}\\)، والمجال بالميجا: 16.2 عند 10 سم، و8.09 عند 20 سم، و1.62 عند 100 سم."
     ],
     [
      "<b>Insulating sheet:</b> \\(E=\\sigma/2\\varepsilon_0\\) (two ends). <b>Conducting plate</b>, and <b>between two opposite plates:</b> \\(E=\\sigma/\\varepsilon_0\\).",
@@ -803,6 +807,10 @@ FINAL.phy = {
     [
      "Every one of the five papers found has one Kirchhoff problem (5 to 10 marks).",
      "كل ورقة من الخمسة اللي معانا فيها مسألة كيرشوف، فاتدرب عليها كويس."
+    ],
+    [
+     "<b>RC charging and time constant</b> came only in the two 2022/23 papers. The three newer papers do not ask them, and the December 2023 slides leave the RC part out, but the 2023-24 book and Sheet 5 keep it: revise it after Kirchhoff.",
+     "الـ RC جه في ورقتين <bdi dir=\"ltr\">2022/23</bdi> بس، والتلات ورق الأحدث مجابوهوش، وسلايدز ديسمبر 2023 مش فيها الجزء ده. بس لسه في كتاب <bdi dir=\"ltr\">2023-24</bdi> وشيت 5، فراجعه بعد كيرشوف."
     ]
    ]
   },
@@ -961,6 +969,10 @@ FINAL.phy = {
     [
      "The 2400 V electron with a new field, 1.9 T: \\(8.8\\times10^{-12}\\ \\mathrm{N}\\) (Exam January 2023/24). \"Torque is the force to rotate an object about some axis\" is the slide's sentence (Exam January 2022/23).",
      "مسألة الـ 2400 V جت بمجال جديد 1.9 T والناتج \\(8.8\\times10^{-12}\\ \\mathrm{N}\\). وجملة الـ torque بتاعة السلايد جت صح وغلط في <bdi dir=\"ltr\">2022/23</bdi>."
+    ],
+    [
+     "<b>Torque and dipole moment</b> came only in the two 2022/23 papers. The three newer papers do not ask them, and the December 2023 slides and Sheet 6 leave them out, but the 2023-24 book keeps them: revise them after the force on a charge and on a wire.",
+     "الـ torque والـ dipole moment جم في ورقتين <bdi dir=\"ltr\">2022/23</bdi> بس. التلات ورق الأحدث مجابوهمش، وسلايدز وشيت 6 بتوع ديسمبر 2023 مش فيهم الجزء ده. بس لسه في كتاب <bdi dir=\"ltr\">2023-24</bdi>، فراجعهم بعد القوة على الشحنة والسلك."
     ]
    ]
   },

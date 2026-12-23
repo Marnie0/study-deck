@@ -25,10 +25,10 @@ Notes, flashcards, Q&amp;A, quizzes with an explanation for every choice, and so
 <tr>
 <td align="center"><h2>20</h2>courses</td>
 <td align="center"><h2>179</h2>lectures</td>
-<td align="center"><h2>3,319</h2>flashcards</td>
-<td align="center"><h2>7,401</h2>quiz questions</td>
-<td align="center"><h2>1,345</h2>Q&amp;A pairs</td>
-<td align="center"><h2>140</h2>solved past papers</td>
+<td align="center"><h2>3,361</h2>flashcards</td>
+<td align="center"><h2>7,516</h2>quiz questions</td>
+<td align="center"><h2>1,391</h2>Q&amp;A pairs</td>
+<td align="center"><h2>142</h2>solved past papers</td>
 </tr>
 </table>
 <!-- stats:end -->
@@ -174,12 +174,12 @@ Pick your level on the home page. Course pills, tiles, cards due, weak spots, pa
 
 | Course | Code | Lectures | Cards | Questions | Past papers | Arabic |
 |---|---|:-:|:-:|:-:|:-:|:-:|
-| 🔵 Introduction to Computer Science | CS 101 | 10 | 213 | 435 | 6 | ✓ |
-| 🟣 Computer Programming | CS102 | 9 | 190 | 383 | 12 | ✓ |
-| 🔴 Calculus | BS101 | 10 | 211 | 450 | 12 | ✓ |
-| 🟩 Physics: Electricity and Magnetism | BS121 | 10 | 199 | 422 | 5 | ✓ |
-| 🟢 Introduction to Information Systems | CS104 | 12 | 262 | 446 | 11 | ✓ |
-| 🟠 Business Administration | H 103 | 8 | 174 | 287 | 3 | ✓ |
+| 🔵 Introduction to Computer Science | CS 101 | 10 | 233 | 471 | 8 | ✓ |
+| 🟣 Computer Programming | CS102 | 9 | 203 | 397 | 12 | ✓ |
+| 🔴 Calculus | BS101 | 10 | 213 | 456 | 12 | ✓ |
+| 🟩 Physics: Electricity and Magnetism | BS121 | 10 | 199 | 425 | 5 | ✓ |
+| 🟢 Introduction to Information Systems | CS104 | 12 | 269 | 459 | 11 | ✓ |
+| 🟠 Business Administration | H 103 | 8 | 174 | 330 | 3 | ✓ |
 | 🟡 حقوق الإنسان | H106 | 8 | 168 | 314 | 5 | taught in Arabic |
 
 ### Level 2 · Semester 1

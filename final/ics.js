@@ -168,6 +168,10 @@ FINAL.ics = {
     [
      "The finals 2025/26 and 2022/23 have no question from this lecture. The digital revolution, informatics and the computer science fields are in this year's LEC 1 and its exercises, and no paper has asked them yet, so learn them as likely questions.",
      "امتحانات <bdi dir=\"ltr\">2025/26</bdi> و <bdi dir=\"ltr\">2022/23</bdi> مفيهمش أسئلة من المحاضرة دي. الـ digital revolution والـ informatics والمجالات في محاضرة السنة دي وتمارينها ولسه مجوش في ورق، فذاكرهم كأسئلة متوقعة."
+    ],
+    [
+     "Written in Midterm 2021/22 Form B: the <b>four primary operations</b> (input, processing, output, storage) and the <b>six types</b> by physical size and processing power, 5 marks each.",
+     "جه مقالي في ميدتيرم <bdi dir=\"ltr\">2021/22</bdi> نموذج B: <b>الأربع عمليات</b> و <b>الست أنواع</b> حسب الحجم وقوة المعالجة، وكل سؤال بخمس درجات."
     ]
    ]
   },
@@ -293,24 +297,24 @@ FINAL.ics = {
      "<b>مكونات الكمبيوتر وقارن بينهم</b>: الـ hardware والـ software (فاينل 2023/24). و<b>جملة عن كل hardware component</b>: الوحدات الخمسة (ميدترم 2023/24)."
     ],
     [
-     "<b>Factors that define the performance of a microprocessor</b>, explain two (Exam 2024/25): clock speed, word size, cache.",
-     "<b>العوامل اللي بتحدد أداء الـ microprocessor</b> واشرح اتنين (امتحان 2024/25): الـ clock speed والـ word size والـ cache."
+     "<b>Factors that define the performance of a microprocessor</b> (Exam 2024/25) and <b>factors that speed up the CPU</b> (Midterm 2021/22 Form A): clock speed, word size, cache, bus width and speed; the book adds architecture and memory.",
+     "<b>عوامل أداء الـ microprocessor</b> (فاينل 2024/25) و<b>عوامل تسريع الـ CPU</b> (ميدتيرم 2021/22): الـ clock والـ word size والـ cache والـ bus. والكتاب بيزود الـ architecture والـ memory."
     ],
     [
-     "<b>Order of the machine cycle</b> (Exams 2025/26, 2024/25, 2022/23).",
-     "<b>ترتيب الـ machine cycle</b> (امتحانات 2025/26 و 2024/25 و 2022/23)."
+     "<b>The machine cycle:</b> its order (Exams 2025/26, 2024/25, 2022/23), and \"What is a machine cycle?\" written (Midterm 2021/22 Form B). <b>The parts of the CPU</b>, written (Midterm 2021/22 Form A).",
+     "الـ <b>machine cycle</b>: ترتيبه (امتحانات 2025/26 و 2024/25 و 2022/23)، وتعريفه مقالي (ميدتيرم 2021/22 نموذج B). و<b>أجزاء الـ CPU</b> مقالي (نموذج A)."
     ],
     [
      "<b>Which unit or memory is it?</b> CU, ALU, registers, RAM, ROM, hard disk by their slide sentences (Exams 2025/26, 2023/24, 2022/23, 2021/22). Learn the sentences word for word.",
      "<b>دي أنهي وحدة أو ذاكرة؟</b> بيجيبوا جملة الـ slide بالنص عن الـ CU والـ ALU والـ registers والـ RAM والـ ROM والـ hard disk (في أغلب الامتحانات)، فاحفظ الجمل زي ما هي."
     ],
     [
-     "<b>True/False traps</b>: monitor is input (False), software is the physical equipment (False), magnetic disks use lasers (False), ROM is erasable (False), ink-jet is better than laser (False ‡), ASCII uses 6 bits (False ‡).",
-     "<b>فخاخ True/False</b> وكلها False: إن الـ monitor جهاز إدخال، وإن الـ software هو الأجزاء المادية، وإن الـ magnetic disk بالليزر، وإن الـ ROM بتتمسح، وإن الـ ink-jet أحسن من الـ laser ‡، وإن الـ ASCII بيستخدم 6 bits ‡."
+     "<b>True/False traps</b>: monitor is input (False), software is the physical equipment (False), magnetic disks use lasers (False), ROM is erasable (False), ink-jet is better than laser (False), ASCII uses 6 bits (False ‡).",
+     "<b>فخاخ True/False</b> وكلها False: إن الـ monitor جهاز إدخال، وإن الـ software هو الأجزاء المادية، وإن الـ magnetic disk بالليزر، وإن الـ ROM بتتمسح، وإن الـ ink-jet أحسن من الـ laser، وإن الـ ASCII بيستخدم 6 bits ‡."
     ],
     [
-     "<b>From outside the slides</b>: speech recognition, hybrid drive, cluster, pipelining, heat, UPC, SSD. They are in these notes with the mark ‡ (Exams 2025/26, 2024/25, 2022/23).",
-     "<b>من بره الـ slides</b> جم الـ speech recognition والـ hybrid drive والـ cluster والـ pipelining والحرارة والـ UPC والـ SSD، وكلهم في النوتس بعلامة ‡."
+     "<b>From the course book, not the slides:</b> speech recognition, cluster, pipelining, heat, UPC, SSD, and the hybrid drive ‡ (Exams 2025/26, 2024/25, 2022/23). <b>True/False sentences are copied from the exercises at the end of each book chapter</b>: eight of the ten in Exam 2025/26. Solve them all; they are in this quiz.",
+     "<b>من كتاب الكورس مش من الـ slides</b>: الـ speech recognition والـ cluster والـ pipelining والحرارة والـ UPC والـ SSD، والـ hybrid ‡. و<b>جمل True/False منقولة من تمارين آخر كل شابتر في الكتاب</b>: تمانية من عشرة في فاينل 2025/26. حلهم كلهم، موجودين في الـ quiz هنا."
     ]
    ]
   },
@@ -404,16 +408,16 @@ FINAL.ics = {
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
     [
-     "<b>Number systems are in all six papers</b>, mostly as conversions with written steps. In Exam 2024/25 the conversions come as the decimal check of the arithmetic (Lecture 4).",
-     "الـ number systems موجودة في الست امتحانات، وأغلبها تحويلات بالخطوات. في 2024/25 جت كمراجعة لناتج العمليات الحسابية بتاعة محاضرة 4."
+     "<b>Number systems are in every paper we have</b>, mostly as conversions with written steps. In Exam 2024/25 the conversions come as the decimal check of the arithmetic (Lecture 4).",
+     "الـ number systems موجودة في كل الامتحانات اللي معانا، وأغلبها تحويلات بالخطوات. في 2024/25 جت كمراجعة لناتج العمليات الحسابية بتاعة محاضرة 4."
     ],
     [
      "<b>Binary to decimal</b> is the most repeated: Exam 2023/24 and Midterm 2023/24 (whole numbers), Exam 2025/26 and Exam 2022/23 (with a fraction).",
      "التحويل من binary لـ decimal هو أكتر واحد بيتكرر، ومرتين جه بكسر (2025/26 و2022/23)."
     ],
     [
-     "<b>Decimal to binary with a fraction</b> (Exam 2023/24, Midterm 2023/24), decimal to octal (Exam 2025/26), decimal to hexadecimal (Exam 2022/23).",
-     "التحويل من decimal: لـ binary بكسر (2023/24 والميدترم)، ولـ octal في 2025/26، ولـ hexadecimal في 2022/23."
+     "<b>Decimal to octal</b>: (736)<sub>10</sub> and (756)<sub>10</sub> (Midterm 2021/22, Forms A and B, 5 marks) and Exam 2025/26. Decimal to binary with a fraction (Exam 2023/24, Midterm 2023/24), decimal to hexadecimal (Exam 2022/23).",
+     "التحويل من decimal: لـ <b>octal</b> في ميدتيرم 2021/22 بالنموذجين (الرقمين 736 و 756) وفي 2025/26، ولـ binary بكسر (2023/24 والميدترم)، ولـ hexadecimal في 2022/23."
     ],
     [
      "<b>Octal to hexadecimal</b> (Exam 2023/24, Midterm 2023/24) and hexadecimal to octal (Exam 2021/22): show the binary step.",
@@ -539,8 +543,8 @@ FINAL.ics = {
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
     [
-     "Arithmetic came in three of the five finals: 2025/26 (4 marks), 2024/25 (16 marks) and 2022/23 (9 marks).",
-     "العمليات الحسابية جت في 3 فاينالات من 5: <bdi dir=\"ltr\">2025/26</bdi> (4 درجات)، و<bdi dir=\"ltr\">2024/25</bdi> (16 درجة)، و<bdi dir=\"ltr\">2022/23</bdi> (9 درجات)."
+     "Arithmetic came in three of the five finals: 2025/26 (4 marks), 2024/25 (16 marks) and 2022/23 (9 marks), and in both forms of Midterm 2021/22 (5 marks of 20: one addition, one subtraction).",
+     "العمليات الحسابية جت في 3 فاينالات من 5: <bdi dir=\"ltr\">2025/26</bdi> (4 درجات)، و<bdi dir=\"ltr\">2024/25</bdi> (16 درجة)، و<bdi dir=\"ltr\">2022/23</bdi> (9 درجات). وفي نموذجين ميدتيرم <bdi dir=\"ltr\">2021/22</bdi> بخمس درجات من 20."
     ],
     [
      "Plain binary addition and subtraction (Exam 2025/26).",
@@ -681,8 +685,8 @@ FINAL.ics = {
    "ar_h": "أسئلة متوقعة",
    "pts": [
     [
-     "Databases are in <b>none of the six papers we have</b>, so revise this lecture last, but do not skip it: it is taught material.",
-     "الـ databases <b>مجتش في أي ورقة من الستة اللي عندنا</b>. راجعها في الآخر بس متسيبهاش، لأنها جزء من المنهج."
+     "Databases are in <b>none of the papers we have</b> (five finals and three midterm papers), so revise this lecture last, but do not skip it: it is taught material.",
+     "الـ databases <b>مجتش في أي ورقة من اللي عندنا</b> (خمس finals وتلات ورقات ميدتيرم). راجعها في الآخر بس متسيبهاش، لأنها جزء من المنهج."
     ],
     [
      "MCQ and True/False style: one definition with the terms swapped (select and project, DDL and DML, distributed and replicated, warehouse and mart).",
@@ -747,16 +751,16 @@ FINAL.ics = {
      "الـ point-to-point اتنين بس، والـ multipoint كذا مستقبل لنفس الإرسال."
     ],
     [
-     "<b>Hub</b> sends to all, <b>switch</b> only to the appropriate device. <b>Bridge</b> joins similar networks, <b>gateway</b> dissimilar ones. <b>NIC</b> connects a computer to a network ‡.",
-     "الـ hub للكل والـ switch للمقصود بس. والـ bridge للمتشابه والـ gateway للمختلف. والـ NIC بيوصل الكمبيوتر بالشبكة ‡."
+     "<b>Hub</b> sends to all, <b>switch</b> only to the appropriate device. <b>Bridge</b> joins similar networks, <b>gateway</b> dissimilar ones. <b>NIC</b> connects a computer to a network.",
+     "الـ hub للكل والـ switch للمقصود بس. والـ bridge للمتشابه والـ gateway للمختلف. والـ NIC بيوصل الكمبيوتر بالشبكة."
     ],
     [
-     "<b>Classes of networks</b> ‡: by size PAN, LAN, MAN, WAN; by topology mesh, star, bus, ring; by architecture client-server, peer-to-peer.",
-     "التقسيمات ‡: بالمساحة، وبالـ topology، وبالـ architecture اللي هي client-server و peer-to-peer."
+     "<b>Classes of networks</b>: by size PAN, LAN, MAN, WAN; by topology mesh, star, bus, ring; by architecture client-server, peer-to-peer.",
+     "التقسيمات: بالمساحة، وبالـ topology، وبالـ architecture اللي هي client-server و peer-to-peer."
     ],
     [
-     "<b>Synchronous</b>: data in timed blocks. <b>Asynchronous</b>: each piece when ready, with start and stop bits ‡.",
-     "الـ synchronous في blocks بتوقيت معروف، والـ asynchronous كل حتة لوحدها بـ start و stop ‡."
+     "<b>Synchronous</b>: at regular, specified intervals. <b>Asynchronous</b>: sent when ready.",
+     "الـ synchronous في مواعيد منتظمة ومحددة، والـ asynchronous وقت ما يجهز."
     ]
    ]
   },
@@ -847,24 +851,24 @@ FINAL.ics = {
      "المقالي: قارن الـ PAN والـ LAN والـ MAN والـ WAN في <bdi dir=\"ltr\">2024/25</bdi>، وقارن الـ bus والـ star في <bdi dir=\"ltr\">2023/24</bdi>، واشرح أنواع الـ topology في <bdi dir=\"ltr\">2021/22</bdi>."
     ],
     [
-     "<b>Client-server and peer-to-peer are classes by architecture</b> ‡: the same MCQ in three papers (Exams 2025/26, 2024/25, 2022/23).",
-     "سؤال client-server و peer-to-peer اتكرر بنفس الصيغة في تلات امتحانات، والإجابة <b>architecture</b> ‡."
+     "<b>Client-server and peer-to-peer are classes by architecture</b>: the same MCQ in three papers (Exams 2025/26, 2024/25, 2022/23).",
+     "سؤال client-server و peer-to-peer اتكرر بنفس الصيغة في تلات امتحانات، والإجابة <b>architecture</b>."
     ],
     [
-     "<b>Devices</b> ‡: the NIC connects a computer to a network (Exams 2025/26, 2022/23); the switch sends to just the appropriate device (Exam 2022/23); bridge for similar networks, gateway for different ones (Exam 2025/26).",
-     "الأجهزة ‡: الـ NIC والـ switch والـ bridge والـ gateway، وكلها من بره الـ slides بس بتيجي."
+     "<b>Devices</b> (Book, Ch. 7): the NIC connects a computer to a network (Exams 2025/26, 2022/23); the switch sends to just the appropriate device (Exam 2022/23); bridge for similar networks, gateway for dissimilar ones (Exam 2025/26).",
+     "الأجهزة: الـ NIC والـ switch والـ bridge والـ gateway، وكلها من كتاب الكورس (شابتر 7) مش من الـ slides، وبتيجي."
     ],
     [
      "<b>True/False traps</b>: \"the Internet is a LAN\" is False (Exam 2025/26); \"wired networks use radio waves\" is False (Exams 2024/25, 2022/23); \"a gateway connects similar networks\" is False (Exam 2025/26).",
      "فخاخ صح وغلط: إن الـ Internet شبكة LAN، وإن الـ wired بتستخدم radio waves، وإن الـ gateway للشبكات المتشابهة. التلاتة غلط."
     ],
     [
-     "<b>Exam 2021/22</b> also asked: half-duplex, synchronous transmission ‡, twisted-pair for home telephones ‡, fiber-optic for high speed ‡, and what WAN stands for.",
+     "<b>Exam 2021/22</b> also asked: half-duplex, synchronous transmission, twisted-pair for home telephones, fiber-optic for high speed, and what WAN stands for.",
      "امتحان <bdi dir=\"ltr\">2021/22</bdi> سأل كمان عن الـ half-duplex والـ synchronous والـ twisted-pair في البيوت والـ fiber-optic والاسم الكامل للـ WAN."
     ],
     [
-     "<b>\"Telecommunication system consists of\"</b>: both hardware and software ‡ (Exam 2025/26).",
-     "سؤال مكونات نظام الـ telecommunication جه في <bdi dir=\"ltr\">2025/26</bdi>، والإجابة hardware و software مع بعض ‡."
+     "<b>\"Telecommunication system consists of\"</b>: both hardware and software (Exam 2025/26).",
+     "سؤال مكونات نظام الـ telecommunication جه في <bdi dir=\"ltr\">2025/26</bdi>، والإجابة hardware و software مع بعض."
     ],
     [
      "Not asked yet in these papers, but taught: network criteria, protocol elements, HTTP and URLs.",
@@ -894,12 +898,12 @@ FINAL.ics = {
      "الـ <b>Multitasking</b> أكتر من برنامج. الـ <b>Time-sharing</b> أكتر من مستخدم. الـ <b>Scalability</b> يستحمل الزيادة بسهولة."
     ],
     [
-     "<b>Interfaces</b>: command-based and GUI; most systems today use a GUI. ‡ <b>Access</b>: protection against unauthorized access, logins and passwords.",
-     "الـ <b>Interfaces</b> نوعين: أوامر و GUI، والأغلب النهارده GUI. ‡ والـ <b>Access</b> حماية و logins و passwords."
+     "<b>Interfaces</b>: command-based and GUI; most systems today use a GUI. <b>Access</b>: protection against unauthorized access, logins and passwords.",
+     "الـ <b>Interfaces</b> نوعين: أوامر و GUI، والأغلب النهارده GUI. والـ <b>Access</b> حماية و logins و passwords."
     ],
     [
-     "<b>Disk management</b>: free space management, storage allocation, disk scheduling. Backup of files belongs to file management. ‡",
-     "الـ <b>Disk management</b>: المساحة الفاضية وتوزيع التخزين وترتيب طلبات القرص. والـ backup تبع إدارة الملفات. ‡"
+     "<b>Disk management</b>: free space management, storage allocation, disk scheduling. Backup of files belongs to file management.",
+     "الـ <b>Disk management</b>: المساحة الفاضية وتوزيع التخزين وترتيب طلبات القرص. والـ backup تبع إدارة الملفات."
     ]
    ]
   },
@@ -925,8 +929,8 @@ FINAL.ics = {
      "كلمة <b>Load</b> يعني نقل للـ <b>memory</b> مش للـ hardware. والـ <b>kernel</b> بيتحمّل في الخطوة 3."
     ],
     [
-     "<b>Utilities</b>: compression, screen saver, virus detection; uninstall utility removes a program with no pieces left. ‡ They are not the core of the OS. ‡",
-     "الـ <b>Utilities</b>: ضغط و screen saver واكتشاف فيروسات. والـ uninstall بيشيل البرنامج من غير بواقي. ‡ ومش من قلب الـ OS. ‡"
+     "<b>Utilities</b>: compression, screen saver, virus detection; uninstall utility removes a program with no pieces left. They are not the core of the OS. ‡",
+     "الـ <b>Utilities</b>: ضغط و screen saver واكتشاف فيروسات. والـ uninstall بيشيل البرنامج من غير بواقي. ومش من قلب الـ OS. ‡"
     ]
    ]
   },
@@ -1021,8 +1025,8 @@ FINAL.ics = {
      "المقالي: الفرق بين الـ compiler والـ assembler (2023/24). وصح وغلط: الـ compiler بيترجم <bdi dir=\"ltr\">C++</bdi> لـ machine code (صح) (2021/22)."
     ],
     [
-     "<b>From outside the slides</b> ‡: firewall prevents unauthorized access; utilities are not the OS core (False); absolute addresses (False) (Exam 2024/25). Uninstall utility, and \"more than one task\" without multitasking: closest is multiprocessing (Exam 2025/26 and Exam 2022/23).",
-     "حاجات من بره السلايدات ‡: الـ firewall بيمنع الدخول غير المصرح، والـ utilities مش قلب الـ OS، والـ absolute addresses غلط (2024/25). والـ uninstall utility، ولو مفيش multitasking الأقرب multiprocessing (2025/26 و 2022/23)."
+     "<b>From the course book, not the slides:</b> firewall prevents unauthorized access; programs are mapped to <b>absolute addresses</b> (True) (Exam 2024/25). Uninstall utility, and \"more than one task\" without multitasking: closest is multiprocessing (Exam 2025/26 and Exam 2022/23). Utilities are not the OS core (False) ‡. <b>The six booting steps</b> came written in Midterm 2021/22 Form A.",
+     "حاجات من <b>كتاب الكورس</b> مش السلايدات: الـ firewall بيمنع الدخول غير المصرح، والبرامج بتتربط بـ <b>absolute addresses</b> وده صح (2024/25). والـ uninstall utility، ولو مفيش multitasking الأقرب multiprocessing (2025/26 و 2022/23). والـ utilities مش قلب الـ OS ‡. و<b>خطوات الـ booting الستة</b> جت مقالي في ميدتيرم 2021/22."
     ]
    ]
   },
@@ -1071,8 +1075,8 @@ FINAL.ics = {
      "ارسم من فوق لتحت، والـ diamond له مخرجين مكتوب عليهم Yes و No."
     ],
     [
-     "<b>Three constructs</b>: sequence, selection, repetition ‡. Input, process and output are the parts of the problem.",
-     "التركيبات تلاتة: تتابع واختيار وتكرار ‡."
+     "<b>Three constructs</b>: sequence, selection, repetition. Input, process and output are the parts of the problem.",
+     "التركيبات تلاتة: تتابع واختيار وتكرار."
     ],
     [
      "Relational operators: &gt; &lt; = ≥ ≤ ≠. <b>mod</b> (%) is the remainder: 17 mod 5 = 2.",
@@ -1275,8 +1279,8 @@ FINAL.ics = {
    "ar_h": "أسئلة متوقعة",
    "pts": [
     [
-     "<b>No paper we have asks Python</b> (five finals and one midterm). It is lab work, so revise Lectures 1 to 4 and 6 to 8 first, and treat these as a guess.",
-     "<b>مفيش ولا امتحان معانا سأل في Python</b>. ده شغل معمل، فذاكر المحاضرات من 1 لـ 4 ومن 6 لـ 8 الأول، واعتبر اللي جاي ده توقع."
+     "<b>No paper we have asks Python</b> (five finals and the midterms). It is lab work and Chapter 9 of the course book, so revise Lectures 1 to 4 and 6 to 8 first, and treat these as a guess.",
+     "<b>مفيش ولا امتحان معانا سأل في Python</b>. ده شغل معمل وشابتر 9 في الكتاب، فذاكر المحاضرات من 1 لـ 4 ومن 6 لـ 8 الأول، واعتبر اللي جاي ده توقع."
     ],
     [
      "\"What is the output?\" on a slice, on round and ceil, or on a list after append, insert and pop.",
@@ -1383,8 +1387,8 @@ FINAL.ics = {
    "ar_h": "أسئلة متوقعة",
    "pts": [
     [
-     "No past paper we have (five finals and one midterm) asks Python. It is lab work and an objective of this year's course, so it may still enter the new exams.",
-     "مفيش ولا امتحان من اللي معانا (خمسة final وواحد midterm) سأل في Python. بس هو شغل المعمل وهدف من أهداف كورس السنة دي، فممكن يدخل."
+     "No past paper we have (five finals and the midterms) asks Python. It is lab work, Chapter 9 of the course book and an objective of this year's course, so it may still enter the new exams.",
+     "مفيش ولا امتحان من اللي معانا (خمسة final والـ midterms) سأل في Python. بس هو شغل المعمل وشابتر 9 في الكتاب وهدف من أهداف كورس السنة دي، فممكن يدخل."
     ],
     [
      "Most likely form: the output of a short loop (break, continue, range), or a program from the labs: squares, star shapes, calculator, even numbers.",

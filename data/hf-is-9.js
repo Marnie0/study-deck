@@ -118,14 +118,14 @@
           <${Def}>${X('<b>DBA</b> (database administrator): works with <b>users</b> to decide the <b>content</b> of the database, and with <b>programmers</b> as they build applications, to ensure that their programs comply with DBMS <b>standards and conventions</b>.', 'الـ <b>DBA</b> (اختصار database administrator): بيشتغل مع الـ <b>users</b> عشان يقرروا <b>محتوى</b> الـ database، ومع الـ <b>programmers</b> وهما بيبنوا البرامج، عشان يتأكد إنها ماشية على الـ <b>standards والـ conventions</b> بتاعة الـ DBMS.')}</${Def}>
           <${Def}>${X('<b>Data administrator:</b> responsible for defining and implementing <b>consistent principles</b> for a variety of <b>data issues</b>.', 'الـ <b>data administrator</b>: مسؤول يحدد ويطبّق <b>مبادئ ثابتة</b> لموضوعات الداتا المختلفة.<span class="ltr">"defining and implementing consistent principles for a variety of data issues"</span>')}</${Def}>
           <${Grow} />
-          <${Hand} red=${true}>${t('DBA: close to the database. Data administrator: the general rules ‡', 'الـ DBA قريب من الـ database، والتاني بيحط القواعد العامة ‡')}</${Hand}>`),
+          <${Hand} red=${true}>${t('DBA: close to the database. Data administrator: the general rules', 'الـ DBA قريب من الـ database، والتاني بيحط القواعد العامة')}</${Hand}>`),
 
         page(html`
           <${H2}>${t('Two doors, two people (our scene)', 'مكتبين وشخصين (من عندنا)')}</${H2}>
           <${Talk} who="dev">${X('My program writes dates in its own way. Is that a problem?', 'البرنامج بتاعي بيكتب التاريخ بطريقته هو. فيها مشكلة؟')}</${Talk}>
           <${Talk} who="table" flip=${true}>${X('<b>DBA:</b> yes. Programs must follow the DBMS standards. Let us fix it together.', 'الـ <b>DBA</b>: أيوه. البرامج لازم تمشي على standards الـ DBMS. تعال نظبطها سوا.')}</${Talk}>
           <${Talk} who="cust">${X('Sales says "customer" is anyone who asked for a price. Finance says only people who paid.', 'قسم المبيعات بيقول إن customer هو أي حد سأل على سعر، والحسابات بتقول اللي دفع بس.')}</${Talk}>
-          <${Talk} who="scales" flip=${true}>${X('<b>Data administrator:</b> one word, one meaning, in every department ‡.', 'الـ <b>data administrator</b>: كلمة واحدة بمعنى واحد في كل الأقسام ‡.')}</${Talk}>
+          <${Talk} who="scales" flip=${true}>${X('<b>Data administrator:</b> one word, one meaning, in every department.', 'الـ <b>data administrator</b>: كلمة واحدة بمعنى واحد في كل الأقسام.')}</${Talk}>
           <${Grow} />
           <${Box} kind="watch">${S('With users: the <b>content</b>. With programmers: the <b>standards</b>. Do not swap them.', 'مع الـ users على <b>المحتوى</b>، ومع الـ programmers على الـ <b>standards</b>. متبدّلش بينهم.')}</${Box}>`),
 
@@ -142,7 +142,7 @@
           <${H1}>${t('Rent the database: DaaS', 'أجّر الـ database: الـ DaaS')}</${H1}>
           <${P} small=${true}>${X('Popular DBMSs for <b>end users</b>: Microsoft\'s <b>Access</b>, and <b>FileMaker Pro</b>. The slide marks them <b>small scale</b>. What if you do not want to own servers at all?', 'أشهر DBMSs للـ <b>end users</b>: برنامج Microsoft <b>Access</b> وبرنامج <b>FileMaker Pro</b>. والسلايد كاتب عليهم <b>small scale</b>. طب لو مش عايز سيرفرات خالص؟')}</${P}>
           <${Def}>${X('<b>Database as a Service (DaaS):</b> an emerging database system. Database <b>administration is provided by the service provider</b>. The database is <b>stored on a service provider\'s servers</b> and accessed by the client <b>over a network</b>.', 'الـ <b>DaaS</b> (اختصار Database as a Service): نظام database لسه طالع. <b>الإدارة على الـ service provider</b>، والـ database <b>متخزنة على سيرفراته</b>، والعميل بيدخل عليها <b>من خلال network</b>.')}</${Def}>
-          <${UL} items=${A ? ['شيت 4 بيقول إن الـ network هي <b>الإنترنت</b>.', 'كلمة emerging كانت صح وقت الكتاب. النهارده الـ DaaS منتشر جدًا ‡.', 'مثال: خدمة Amazon RDS ‡.'] : ['Sheet 4 adds that the network is <b>the Internet</b>.', '"Emerging" was true when the book was written. Today DaaS is very common ‡.', 'Example: Amazon RDS ‡.']} />
+          <${UL} items=${A ? ['شيت 4 بيقول إن الـ network هي <b>الإنترنت</b>.', 'كلمة emerging كانت صح وقت الكتاب. النهارده الـ DaaS منتشر جدًا ‡.', 'مثال: خدمة Amazon RDS.'] : ['Sheet 4 adds that the network is <b>the Internet</b>.', '"Emerging" was true when the book was written. Today DaaS is very common ‡.', 'Example: Amazon RDS.']} />
           <${Grow} />
           <${Hand}>${t('their servers + their administration + a network', 'سيرفراته + إدارته + network')}</${Hand}>`, 'DaaS'),
 
@@ -217,10 +217,18 @@
           <${H1}>${t('One big store: the data warehouse', 'المخزن الكبير: الـ data warehouse')}</${H1}>
           <${Def}>${X('<b>Data warehouse:</b> a database that holds <b>business information from many sources in the enterprise</b>.', 'الـ <b>data warehouse</b>: هي database فيها <b>معلومات الشغل من مصادر كتير في الشركة كلها</b>.<span class="ltr">"a database that holds business information from many sources in the enterprise"</span>')}</${Def}>
           <${P} small=${true}>${X('The chapter summary adds the purpose: relational database management systems <b>specifically designed to support management decision making</b>.', 'ملخص الشابتر بيزوّد الهدف: relational DBMSs معمولة مخصوص عشان <b>تساعد الإدارة في اتخاذ القرار</b>.')}</${P}>
-          <${Def}>${X('<b>Data mart:</b> a <b>subset of a data warehouse</b>. Example: only the sales part, for the sales department ‡.', 'الـ <b>data mart</b>: <b>جزء (subset) من الـ data warehouse</b>. مثال: جزء المبيعات بس ‡.')}</${Def}>
+          <${Def}>${X('<b>Data mart:</b> a <b>subset of a data warehouse</b>. Example: only the sales part, for the sales department.', 'الـ <b>data mart</b>: <b>جزء (subset) من الـ data warehouse</b>. مثال: جزء المبيعات بس.')}</${Def}>
           <${Grow} />
           <${Talk} who="table">${X('I came from three different files. Here I finally meet my family.', 'جينا من تلات ملفات، وأخيرًا اتقابلنا هنا.')}</${Talk}>
           <${Hand}>${t('Doctors\' board list before the final: OLAP, data mining, data warehouse', 'قايمة السبورة: OLAP و mining و warehouse')}</${Hand}>`, t('The data warehouse', 'الـ data warehouse')),
+
+        page(html`
+          <${H2}>${t('How does the data get in?', 'الداتا بتدخل إزاي؟')}</${H2}>
+          <${P} small=${true}>${X('From the class lecture notes book: the <b>ETL</b> process.', 'من كتاب المحاضرات: عملية اسمها <b>ETL</b>.')}</${P}>
+          <${TB} cols="auto 1fr" rows=${[['1. Extract', t('take the raw data from many sources', 'نسحب الداتا الخام من مصادر كتير')], ['2. Transform', t('change it into a format that supports the analysis', 'نحوّلها لشكل ينفع للتحليل')], ['3. Load', t('put it into the data warehouse', 'نحطها في الـ data warehouse')]]} />
+          <${Def}>${X('<b>Data lake:</b> a "<b>store everything</b>" approach to big data. It saves all the data in its <b>raw and unaltered form</b>.', 'الـ <b>data lake</b>: بيخزن <b>كل حاجة</b> بشكلها <b>الخام من غير أي تغيير</b>.')}</${Def}>
+          <${Grow} />
+          <${Talk} who="table">${X('In the warehouse I must be clean first. In the lake I jump in as I am.', 'في الـ warehouse لازم أنضف الأول. وفي الـ lake بنط زي ما أنا.')}</${Talk}>`),
 
         page(html`<${Fig} name="is-warehouse" head=${t('Figure 5.22, Elements of a Data Warehouse', 'شكل 5.22: عناصر الـ data warehouse')} />`),
 
@@ -413,8 +421,8 @@
 
         page(html`
           <${H2}>${t('Three links on the slide', 'تلات لينكات في السلايد')}</${H2}>
-          <${P} small=${true}>${X('"Related data topics" gives only three links, with no text. In one line each ‡:', 'السلايد فيه 3 لينكات بس من غير شرح. كل واحد في سطر ‡:')}</${P}>
-          <${TB} cols="auto 1fr" rows=${A ? [['NoSQL', 'أنظمة بتخزن الداتا بأشكال غير الجداول العلائقية'], ['Big data', 'داتا أكبر وأعقد من إن الأدوات التقليدية تتعامل معاها'], ['Hadoop', 'برنامج <b>open source</b> بيخزن ويعالج الـ big data على أجهزة كتير شغالة مع بعض']] : [['NoSQL', 'databases that store data in forms other than relational tables'], ['Big data', 'data sets too large and complex for traditional data-processing tools'], ['Hadoop', 'open-source software that stores and processes big data on many computers working together']]} />
+          <${P} small=${true}>${X('"Related data topics" gives only three links, with no text. The class lecture notes book explains them:', 'السلايد فيه 3 لينكات بس من غير شرح. وكتاب المحاضرات بيشرحهم:')}</${P}>
+          <${TB} cols="auto 1fr" rows=${A ? [['NoSQL', 'بيخزن الداتا بأشكال <b>غير الجداول</b>. أربع أنواع: key-value و document و graph و column'], ['Big data', 'داتا أكبر وأعقد من إن الأدوات التقليدية تتعامل معاها'], ['Hadoop', 'برنامج <b>open source</b> بيخزن ويعالج داتا ضخمة على سيرفرات كتير. جزئين: MapReduce للمعالجة و HDFS للتخزين']] : [['NoSQL', 'stores data by means <b>other than two-dimensional tables</b>. Four types: key-value, document, graph, column'], ['Big data', 'data sets too large and complex for traditional data-processing tools'], ['Hadoop', 'open-source framework for extremely large data sets on many servers. Two parts: MapReduce (processing) and HDFS (storage)']]} />
           <${Dumb} qa=${A ? [['الـ data mart هو distributed database؟', 'لأ. الـ mart <b>جزء</b> من الـ warehouse. والـ distributed داتا <b>متوزعة</b> على كذا database متوصلين.'], ['والـ DaaS هو distributed؟', 'مش بالضرورة ‡. الـ DaaS عن <b>مين</b> بيخزن ويدير: الـ service provider.']] : [['Is a data mart a distributed database?', 'No. A mart is a <b>subset</b> of the warehouse. Distributed means the data is <b>spread</b> across several connected databases.'], ['Is DaaS a distributed database?', 'Not necessarily ‡. DaaS is about <b>who</b> stores and administers it: the service provider.']]} />
           <${Grow} />`),
 

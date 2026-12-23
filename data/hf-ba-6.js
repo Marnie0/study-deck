@@ -78,7 +78,7 @@
       const strip = s => String(s).replace(/<[^>]+>/g, '');
       const ask = (id, re, src) => { for (const k of ['quiz', 'extra']) { const i = (lec[k] || []).findIndex(x => (src ? x.src && src.test(x.src) : !x.src) && re.test(strip(x.q))); if (i >= 0) return html`<${MCQ} id=${id} q=${lec[k][i]} why=${(arL[k] || [])[i]} />`; } return null; };
       const mq = (id, re, src) => ask(id, re, src || /^Exam/);   // the doctors' final papers
-      const sq = (id, re) => ask(id, re, /sheet/i);              // the "Wrong questions" sheet
+      const sq = (id, re) => ask(id, re, /sheet/i);              // the course coordinator's final revision sheet
       const pq = (id, re) => ask(id, re);                        // the site's own practice questions
       const page = (el, sec) => sec ? { el, sec } : { el };
       const p = (en, ar) => html`<${P} small=${true}>${X(en, ar)}</${P}>`;
@@ -220,7 +220,7 @@
             ['نظرية التوقع بتختلف إزاي عن Maslow؟', 'هرم Maslow من نوع <b>need-based (content)</b>، وبيشرح <b>إيه</b> اللي بيحفز. والتوقع من نوع <b>process-based</b>، وبتشرح التحفيز بيحصل <b>إزاي</b>.'],
             ['أعرفها في الامتحان بإيه؟', 'بكلمة <b>expects</b> وبالسلسلة: مجهود وأداء ومكافأة واحتياج.']]
             : [['Are expectancy and contingency the same?', 'No. Expectancy is about motivation. The contingency theory (Lecture 2) is choosing the best method for a <b>particular situation</b>.'],
-              ['And goal setting?', 'That is about <b>specific, difficult, accepted</b> goals. The "Wrong questions" sheet puts the expectancy chain under the name "Goal Theory": False.'],
+              ['And goal setting?', 'That is about <b>specific, difficult, accepted</b> goals. The final revision sheet puts the expectancy chain under the name "Goal Theory": False.'],
               ['How is it different from Maslow?', 'Maslow is <b>need-based (content)</b>: <b>what</b> motivates people. Expectancy is <b>process-based</b>: <b>how</b> motivation occurs.'],
               ['How do I recognize it in the exam?', 'By the word <b>expects</b> and the chain effort, performance, reward, need.']]} />`),
 
@@ -398,7 +398,7 @@
           <${Box} kind="grey">${bp('<b>2022/23:</b> the four elements of communication. <b>2024/25:</b> draw the process.', '<b>فاينل 2022/23:</b> عناصر التواصل الأربعة. <b>وفاينل 2024/25:</b> ارسم العملية.')}
             <${Reveal} id="s3">${bp('Encoder (sender), message, decoder (receiver), feedback. Three boxes, arrows to the right, and a feedback line back to the sender.', 'المرسل (encoder) والرسالة والمستقبل (decoder) والـ feedback. تلات مربعات بأسهم، وسهم feedback راجع للمرسل.')}</${Reveal}></${Box}>`),
         page(html`
-          <${Box} kind="exam" title=${t('From the "Wrong questions" sheet', 'من شيت الأسئلة الغلط')}>${bp('A student summary sheet, not an exam paper. Every statement has one wrong word.', 'ده شيت ملخص طلبة، مش ورقة امتحان. كل جملة فيها كلمة غلط.')}</${Box}>
+          <${Box} kind="exam" title=${t('From the final revision sheet', 'من شيت مراجعة الفاينل')}>${bp('The course coordinator\'s sheet, with printed answers. Find the wrong word in each.', 'شيت منسقة المادة وإجاباته مطبوعة. طلّع الكلمة الغلط في كل جملة.')}</${Box}>
           ${sq('q1', /Motivation.*directing the behavior/)}<${Gap} h=${2} />${sq('q2', /Democratic leaders always/)}`),
         page(html`${sq('q3', /Goal Theory/)}<${Grow} /><${Hand}>${t('"expects" = expectancy', 'كلمة expects يعني expectancy')}</${Hand}>`),
         page(html`

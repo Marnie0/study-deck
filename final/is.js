@@ -332,6 +332,10 @@ FINAL.is = {
     [
      "<b>IS and organizations:</b> organizations of every size use information systems to improve business operations.",
      "كل المؤسسات بكل الأحجام بتستخدم الـ IS عشان تحسّن شغلها."
+    ],
+    [
+     "<b>Organization:</b> a group of people that is structured and managed to meet its mission or set of group goals. <b>Virtual team:</b> members in different places who work together through information systems.",
+     "المؤسسة مجموعة ناس <b>متنظمة وليها إدارة</b> عشان تحقق أهدافها. والـ virtual team ناس في أماكن مختلفة بيشتغلوا سوا بنظم المعلومات."
     ]
    ]
   },
@@ -349,12 +353,12 @@ FINAL.is = {
      "الخمسة الأساسية: استلام، وتصنيع، وتوصيل، وبيع، وخدمة."
     ],
     [
-     "<b>Support activities:</b> firm infrastructure (management, accounting, finance), human resource management, technology development, procurement ‡.",
-     "الأربعة المساعدة: إدارة وحسابات، وموارد بشرية، وتطوير التكنولوجيا، ومشتريات ‡."
+     "<b>Support activities:</b> technology infrastructure (R&amp;D, IS hardware, software, networks), human resource management, accounting and finance, procurement.",
+     "الأربعة المساعدة: بنية التكنولوجيا، والموارد البشرية، والحسابات والتمويل، والمشتريات."
     ],
     [
-     "<b>SCM in one line:</b> right product, right customer, right quantity, right time, right cost ‡.",
-     "الـ SCM في سطر: المنتج والعميل والكمية والوقت والتكلفة، كلهم <b>صح</b> ‡."
+     "<b>SCM in one line:</b> right product, right customer, right quantity, right time, right cost.",
+     "الـ SCM في سطر: المنتج والعميل والكمية والوقت والتكلفة، كلهم <b>صح</b>."
     ]
    ]
   },
@@ -364,12 +368,12 @@ FINAL.is = {
    "ar_h": "حاجات بتتلخبط مع بعض",
    "pts": [
     [
-     "<b>Reengineering</b> = radical, from the beginning. <b>Continuous improvement</b> = small, constant steps ‡.",
-     "الأول جذري من الأول خالص، والتاني خطوات صغيرة مستمرة ‡."
+     "<b>Reengineering</b> = radical, from the beginning. <b>Continuous improvement</b> = small, constant steps.",
+     "الأول جذري من الأول خالص، والتاني خطوات صغيرة مستمرة."
     ],
     [
-     "<b>Outsourcing</b> = work goes to an expert company. <b>On-demand computing</b> = rented computer resources ‡. <b>Downsizing</b> = fewer employees ‡.",
-     "الشغل بره، أو قدرة كمبيوتر بالإيجار ‡، أو موظفين أقل ‡."
+     "<b>Outsourcing</b> = work goes to an expert company. <b>On-demand computing</b> = rented computer resources ‡. <b>Downsizing</b> = fewer employees.",
+     "الشغل بره، أو قدرة كمبيوتر بالإيجار ‡، أو موظفين أقل."
     ],
     [
      "<b>Inbound</b> = materials come in. <b>Outbound</b> = products go out.",
@@ -774,8 +778,8 @@ FINAL.is = {
      "الـ API وصلة بين البرامج والـ OS، وبيدي استقلال عن الـ hardware."
     ],
     [
-     "<b>Virtual memory</b> ‡: swapping parts of programs and data between memory and magnetic disks. Example: 4 GB RAM, programs need 6 GB, so at least 2 GB waits on the disk.",
-     "الـ virtual memory ‡ تبديل بين الـ memory والـ disk. مثال: الـ RAM <bdi dir=\"ltr\">4 GB</bdi> والبرامج <bdi dir=\"ltr\">6 GB</bdi>، يبقى <bdi dir=\"ltr\">2 GB</bdi> على الأقل على الـ disk."
+     "<b>Virtual memory</b>: swapping parts of programs and data between memory and magnetic disks. Example: 4 GB RAM, programs need 6 GB, so at least 2 GB waits on the disk.",
+     "الـ virtual memory تبديل بين الـ memory والـ disk. مثال: الـ RAM <bdi dir=\"ltr\">4 GB</bdi> والبرامج <bdi dir=\"ltr\">6 GB</bdi>، يبقى <bdi dir=\"ltr\">2 GB</bdi> على الأقل على الـ disk."
     ]
    ]
   },
@@ -905,8 +909,8 @@ FINAL.is = {
      "الـ <b>enterprise</b>: بيفيد المؤسسة كلها زي المرتبات. والـ <b>ERP</b>: برامج متكاملة بتدير العمليات الحيوية لمؤسسة عالمية متعددة المواقع."
     ],
     [
-     "<b>SaaS</b> (sheet only): subscribe to Web-delivered application software for a monthly or per-use fee ‡. <b>Cloud</b>: software and data storage on the Internet rather than on local computers.",
-     "الـ <b>SaaS</b> في الشيت بس: اشتراك في برنامج عن طريق الويب ‡. والـ <b>cloud</b>: البرامج والتخزين على الإنترنت بدل جهازك."
+     "<b>SaaS</b> (sheet only): subscribe to Web-delivered application software for a monthly or per-use fee. <b>Cloud</b>: software and data storage on the Internet rather than on local computers.",
+     "الـ <b>SaaS</b> في الشيت بس: اشتراك في برنامج عن طريق الويب. والـ <b>cloud</b>: البرامج والتخزين على الإنترنت بدل جهازك."
     ]
    ]
   },
@@ -1055,8 +1059,8 @@ FINAL.is = {
      "الـ <b>logical</b> نموذج مجرد، والـ <b>physical</b> بيظبطه للأداء والتكلفة، والـ planned redundancy تكرار مقصود للسرعة."
     ],
     [
-     "<b>Data model</b> = diagram of entities and their relationships. <b>Enterprise data modeling</b> starts at the strategic level. <b>ER diagram</b> uses basic graphical symbols; the branched end means “many” ‡.",
-     "الـ <b>data model</b> رسمة entities وعلاقات، والـ enterprise بيبدأ من المستوى الاستراتيجي، والـ <b>ER diagram</b> برموز بسيطة والطرف المتفرع معناه كتير ‡."
+     "<b>Data model</b> = diagram of entities and their relationships. <b>Enterprise data modeling</b> starts at the strategic level. <b>ER diagram</b> uses basic graphical symbols; the branched end means “many”.",
+     "الـ <b>data model</b> رسمة entities وعلاقات، والـ enterprise بيبدأ من المستوى الاستراتيجي، والـ <b>ER diagram</b> برموز بسيطة والطرف المتفرع معناه كتير."
     ],
     [
      "<b>Data center</b> = climate-controlled building(s) housing database servers and mission-critical systems.",
@@ -1425,6 +1429,29 @@ FINAL.is = {
   },
   {
    "lec": 10,
+   "h": "Sheet 5: Internet and Web terms",
+   "ar_h": "مصطلحات Sheet 5 عن الإنترنت والويب",
+   "pts": [
+    [
+     "<b>IP</b>: the rules that move packets on the Internet. <b>IP address</b>: identifies each computer. <b>URL</b> (Uniform Resource Locator): the exact address of a Web page.",
+     "الـ <b>IP</b> قواعد نقل الـ packets، والـ <b>IP address</b> عنوان الجهاز، والـ <b>URL</b> عنوان الصفحة."
+    ],
+    [
+     "<b>CSS</b> = design and layout, <b>XML</b> = content, <b>HTML</b> = joins the two. <b>Intranet</b> = internal corporate network with Web standards.",
+     "الـ <b>CSS</b> للشكل، والـ <b>XML</b> للمحتوى، والـ <b>HTML</b> بيجمعهم. والـ <b>intranet</b> شبكة جوه الشركة."
+    ],
+    [
+     "<b>Network operating system</b>: controls the devices on a network and lets them communicate. <b>SDN</b> ‡: control from one central program.",
+     "الـ <b>network operating system</b> بيتحكم في أجهزة الشبكة، والـ <b>SDN</b> ‡ تحكم من برنامج مركزي واحد."
+    ],
+    [
+     "<b>Cloud deployment</b>: public, private, hybrid. <b>IoT</b>: watch for missing data, and build security in from the start.",
+     "الـ <b>cloud</b> تلات طرق: عام وخاص وخليط. والـ <b>IoT</b> خد بالك من الداتا الناقصة وابني الـ security من الأول."
+    ]
+   ]
+  },
+  {
+   "lec": 10,
    "h": "What the doctors ask",
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
@@ -1447,6 +1474,10 @@ FINAL.is = {
     [
      "The final revision board for Chapter 6 lists: topology and its types; PAN, LAN, MAN, WAN by distance between nodes; client/server and peer-to-peer; bandwidth definition with narrowband and broadband. Chapter 6 never came in a midterm in the papers we have.",
      "سبورة مراجعة الفاينل كان عليها: الـ topology، وأنواع الشبكات حسب المسافة، والـ client/server والـ peer-to-peer، والـ bandwidth بنوعيه. والشابتر ده مجاش في أي ميدتيرم من اللي معانا."
+    ],
+    [
+     "<b>Sheet 5</b> covers this chapter: its choices ask the media categories, channel bandwidth, topology, guided media, network operating system, IP, URL, CSS with XML and HTML, intranet, and IoT security.",
+     "الـ <b>Sheet 5</b> هو شيت الشابتر، واختياراته عن الـ media والـ bandwidth والـ topology والـ IP والـ URL والـ CSS والـ intranet وأمان الـ IoT."
     ]
    ]
   },

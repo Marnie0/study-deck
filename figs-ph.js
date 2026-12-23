@@ -471,8 +471,8 @@
         ${Vec(pt[0], pt[1], u / Math.hypot(u, v) * len, v / Math.hypot(u, v) * len, 'r', 3.4)}<circle cx=${pt[0]} cy=${pt[1]} r="5" fill="var(--pen)" /></svg>
       <${Rng} label="Walk along the coloured line" val=${k + '%'} min="0" max="100" step="2" value=${k} onInput=${e => setK(+e.target.value)} />
       </${Fr}>
-      <${Cap} en=${(m === 'p' ? '<b>Positive:</b> radially <b>outward</b>.' : m === 'n' ? '<b>Negative:</b> radially <b>inward</b>.' : 'Lines <b>begin on +</b> and <b>end on −</b> ‡.') + ' The red arrow is E: always <b>tangent</b> to the line, and longer where the lines are <b>close together</b>.'}
-        ar=${(m === 'p' ? 'الشحنة <b>الموجبة</b>: الخطوط طالعة <b>لبره</b>.' : m === 'n' ? 'الشحنة <b>السالبة</b>: الخطوط داخلة <b>لجوه</b>.' : 'الخطوط <b>بتبدأ من الموجب</b> و <b>بتنتهي عند السالب</b> ‡.') + ' السهم الأحمر هو المجال: دايمًا <b>مماس</b> للخط، وأطول في المكان اللي الخطوط فيه <b>قريبة من بعض</b>.'} showAr=${ar} />
+      <${Cap} en=${(m === 'p' ? '<b>Positive:</b> radially <b>outward</b>.' : m === 'n' ? '<b>Negative:</b> radially <b>inward</b>.' : 'Lines <b>begin on +</b> and <b>end on −</b>.') + ' The red arrow is E: always <b>tangent</b> to the line, and longer where the lines are <b>close together</b>.'}
+        ar=${(m === 'p' ? 'الشحنة <b>الموجبة</b>: الخطوط طالعة <b>لبره</b>.' : m === 'n' ? 'الشحنة <b>السالبة</b>: الخطوط داخلة <b>لجوه</b>.' : 'الخطوط <b>بتبدأ من الموجب</b> و <b>بتنتهي عند السالب</b>.') + ' السهم الأحمر هو المجال: دايمًا <b>مماس</b> للخط، وأطول في المكان اللي الخطوط فيه <b>قريبة من بعض</b>.'} showAr=${ar} />
       <${Reset} f=${() => { setM('p'); setK(30); }} /></figure>`;
   }
 
@@ -772,7 +772,7 @@
       { en: 'Figure 2.7. A long rod with λ on each metre. The gaussian surface is a <b>cylinder</b> around it.', ar: 'شكل 2.7. قضيب طويل، كل متر عليه λ. وسطح جاوس <b>أسطوانة</b> حواليه.' },
       { en: 'The charge inside the cylinder is only the piece of length ℓ: <b>q<sub>in</sub> = λℓ</b>.', ar: 'الشحنة اللي جوه هي الحتة اللي طولها ℓ بس: ' + L('q = λ ℓ') },
       { en: '<b>Curved surface:</b> E is along dA, θ = 0, and E is constant. The area is 2πrℓ, so the flux is <b>E(2πrℓ)</b>.', ar: '<b>السطح الجانبي:</b> المجال مع dA والزاوية صفر والمجال ثابت: ' + L('Φ = E (2πrℓ)') },
-      { en: '<b>The two flat ends:</b> E runs along them, perpendicular to dA, so they give <b>no flux</b> ‡.', ar: '<b>القاعدتين:</b> المجال عمودي على dA، فالفيض منهم <b>صفر</b> ‡.' },
+      { en: '<b>The two flat ends:</b> E runs along them, perpendicular to dA, so they give <b>no flux</b>.', ar: '<b>القاعدتين:</b> المجال عمودي على dA، فالفيض منهم <b>صفر</b>.' },
       { en: 'Gauss: E(2πrℓ) = λℓ/ε₀. ℓ cancels: <b>E = λ/(2πε₀r) = 2k<sub>e</sub>λ/r</b>. The field falls as 1/r.', ar: 'قانون جاوس، والـ ℓ بتروح مع بعضها: ' + L('E (2πrℓ) = λℓ/ε₀') + L('E = λ/(2πε₀r) = 2kλ/r') },
       { en: 'Our example: λ = 6 × 10⁻⁹ C/m, r = 0.3 m. E = 2(8.99 × 10⁹)(6 × 10⁻⁹)/0.3 = <b>360 N/C</b>.', ar: 'مثال من عندنا: ' + L('λ = 6 × 10⁻⁹ C/m,  r = 0.3 m') + L('E = 2kλ/r = 360 N/C') }
     ];

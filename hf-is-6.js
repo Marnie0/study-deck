@@ -48,7 +48,7 @@
     { a: 0, en: 'The word you wrote goes to the printer, and the document is stored on the disk.', ar: 'الكلام اللي كتبته راح للطابعة، والمستند اتخزن على الـ disk.', w: 'storing data on disks and displaying information on a printer are two of the four functions.', wa: 'التخزين على الـ disk والعرض على الطابعة اتنين من الوظايف الأربعة.' },
     { a: 4, en: 'Thirty employees use one computer system at the same time.', ar: 'تلاتين موظف بيستخدموا نفس الكمبيوتر في نفس الوقت.', w: 'this is time-sharing, one of the approaches to task management.', wa: 'دي time-sharing، واحدة من أساليب إدارة المهام.' },
     { a: 2, en: 'The programmer never asks which company made your disk. The program still works.', ar: 'المبرمج عمره ما سأل الـ disk بتاعك من شركة مين، والبرنامج شغال برضه.', w: 'the program goes through the API, without concern for the hardware below ‡.', wa: 'البرنامج بيعدّي على الـ API، ومش شايل هم الـ hardware اللي تحته ‡.' },
-    { a: 3, en: 'Parts of a program that are not needed now wait on the disk.', ar: 'أجزاء من البرنامج مش محتاجينها دلوقتي مستنية على الـ disk.', w: 'this is virtual memory ‡: the memory activity, even if the disk helps.', wa: 'دي virtual memory ‡، يعني نشاط الـ memory حتى لو الـ disk بيساعد.' }
+    { a: 3, en: 'Parts of a program that are not needed now wait on the disk.', ar: 'أجزاء من البرنامج مش محتاجينها دلوقتي مستنية على الـ disk.', w: 'this is virtual memory: the memory activity, even if the disk helps.', wa: 'دي virtual memory، يعني نشاط الـ memory حتى لو الـ disk بيساعد.' }
   ];
   function ActGame() {
     const ar = useAr(), [k, setK] = H.K.useSlot('act:k', 0), [pick, setPick] = H.K.useSlot('act', {});
@@ -210,7 +210,7 @@
         page(html`
           <${H2}>${t('Sheet 3 wants five interfaces', 'الشيت عايز خمس واجهات')}</${H2}>
           ${S('The slides teach only <b>two</b>. Complete the answer with three more:', 'السلايدات فيها <b>اتنين</b> بس. كمّل الإجابة بتلاتة:')}
-          <${TB} cols="132px 1fr" rows=${[[L('Command-based'), t('text commands', 'أوامر نصية')], [L('GUI'), t('icons and menus', 'أيقونات وقوايم')], [L('Speech (voice) ‡'), t('you speak the commands', 'بتتكلم بصوتك')], [L('Touch ‡'), t('you touch the screen', 'بتلمس الشاشة')], [L('Sight ‡'), t('a camera follows your eyes', 'كاميرا بتتابع عينك بتبص فين')]]} />
+          <${TB} cols="132px 1fr" rows=${[[L('Command-based'), t('text commands', 'أوامر نصية')], [L('GUI'), t('icons and menus', 'أيقونات وقوايم')], [L('Speech (voice)'), t('you speak the commands', 'بتتكلم بصوتك')], [L('Touch'), t('you touch the screen', 'بتلمس الشاشة')], [L('Sight'), t('it acts depending on where you look', 'بيتصرف حسب عينك بتبص فين')]]} />
           <${Grow} />
           <${Box} kind="exam" title=${t('Practice question', 'سؤال تدريب')}>${pq('p-gui', /opening a menu and clicking/)}</${Box}>`),
 
@@ -218,7 +218,7 @@
           <${H1}>${t('Activity 4: memory', 'النشاط 4: الـ memory')}</${H1}>
           <${Def}>${X('<b>Memory management:</b> control how memory is <b>accessed</b> and <b>maximize available memory and storage</b>.', 'الـ <b>memory management</b>: يتحكم في <b>الوصول</b> للـ memory و <b>يستغل المساحة المتاحة لأقصى حد</b>.')}</${Def}>
           <${Def}>${X('<b>Virtual memory:</b> <b>swapping</b> parts of programs and data between <b>memory and magnetic disks</b>.', 'الـ <b>virtual memory</b>: <b>تبديل</b> أجزاء من البرامج والداتا بين الـ <b>memory والـ magnetic disks</b>.')}</${Def}>
-          ${S('These are the words of Exam 2024/25; the term is not in the slides we have ‡. The OS uses part of the disk <b>as if it were extra RAM</b>: needed parts stay in RAM, the others wait on the disk and are swapped in when needed ‡.', 'ده نص امتحان <bdi dir="ltr">2024/25</bdi>، والمصطلح مش في السلايدات اللي معانا ‡. الـ OS بيعامل حتة من الـ disk <b>كأنها RAM زيادة</b>: اللي محتاجينه يفضل في الـ RAM، والباقي يستنى على الـ disk لحد ما نحتاجه ‡.')}
+          ${S('These are the words of Exam 2024/25. The newer class slide calls the swapping <b>paging</b>. The OS uses part of the disk <b>as if it were extra RAM</b>: needed parts stay in RAM, the others wait on the disk and are swapped in when needed.', 'ده نص امتحان <bdi dir="ltr">2024/25</bdi>، والسلايد الأحدث بتسمي التبديل ده <b>paging</b>. الـ OS بيعامل حتة من الـ disk <b>كأنها RAM زيادة</b>: اللي محتاجينه يفضل في الـ RAM، والباقي يستنى على الـ disk لحد ما نحتاجه.')}
           <${Grow} />
           <${Hand}>${t('Our analogy: your desk is the RAM, the shelf is the disk. The desk is small, so books you are not reading go back to the shelf.', 'تشبيه من عندنا: المكتب هو الـ RAM، والرف هو الـ disk. المكتب صغير، فالكتاب اللي مش بتقراه يرجع الرف.')}</${Hand}>`, t('Memory', 'الـ memory')),
 
@@ -226,8 +226,8 @@
 
         page(html`
           <${H2}>${t('Do the sum', 'احسبها')}</${H2}>
-          <${TB} cols="1fr 90px" rows=${[[t('Open programs need', 'البرامج المفتوحة محتاجة'), L('6 GB')], [t('RAM', 'الـ RAM'), L('4 GB')], [t('At least this waits on the disk ‡', 'أقل حاجة تستنى على الـ disk ‡'), L('6 − 4 = 2 GB')]]} />
-          <${Two} a=${[t('The advantage ‡', 'الميزة ‡'), t('Run <b>more or larger programs</b> than RAM alone allows.', 'تشغّل <b>برامج أكتر أو أكبر</b> من حجم الـ RAM.')]} b=${[t('The price ‡', 'التمن ‡'), t('The disk is <b>much slower</b>. Too much swapping makes the computer slow.', 'الـ disk <b>أبطأ بكتير</b>. التبديل الزيادة بيبطّأ الجهاز.')]} />
+          <${TB} cols="1fr 90px" rows=${[[t('Open programs need', 'البرامج المفتوحة محتاجة'), L('6 GB')], [t('RAM', 'الـ RAM'), L('4 GB')], [t('At least this waits on the disk', 'أقل حاجة تستنى على الـ disk'), L('6 − 4 = 2 GB')]]} />
+          <${Two} a=${[t('The advantage', 'الميزة'), t('Run <b>more or larger programs</b> than RAM alone allows.', 'تشغّل <b>برامج أكتر أو أكبر</b> من حجم الـ RAM.')]} b=${[t('The price ‡', 'التمن ‡'), t('The disk is <b>much slower</b>. Too much swapping makes the computer slow.', 'الـ disk <b>أبطأ بكتير</b>. التبديل الزيادة بيبطّأ الجهاز.')]} />
           <${Box} kind="exam" title=${t('Practice question', 'سؤال تدريب')}>${pq('p-vm', /adding more RAM chips/)}</${Box}>`),
 
         examP('q-vm', /Swapping parts of programs/),
@@ -258,15 +258,15 @@
         page(html`
           <${H2}>${t('Sheet 3 wants five approaches', 'الشيت عايز خمس أساليب')}</${H2}>
           ${S('The slides teach the first <b>three</b>. Two more complete the answer:', 'السلايدات فيها أول <b>تلاتة</b>. واتنين كمان يكمّلوا الإجابة:')}
-          <${TB} cols="132px 1fr" rows=${[[L('Multiuser (time-sharing)'), t('more than one <b>person</b>', 'أكتر من <b>شخص</b>')], [L('Multiprocessing'), t('more than one <b>CPU</b>', 'أكتر من <b>CPU</b>')], [L('Multitasking'), t('more than one <b>program</b>', 'أكتر من <b>برنامج</b>')], [L('Multithreading ‡'), t('different threads (parts) of <b>one program</b> run concurrently', 'أجزاء من <b>نفس البرنامج</b> شغالة مع بعض')], [L('Real time ‡'), t('the system responds to input <b>instantly</b>', 'النظام بيرد على الـ input <b>فورًا</b>')]]} />
+          <${TB} cols="132px 1fr" rows=${[[L('Multiuser (time-sharing)'), t('more than one <b>person</b>', 'أكتر من <b>شخص</b>')], [L('Multiprocessing'), t('more than one <b>CPU</b>', 'أكتر من <b>CPU</b>')], [L('Multitasking'), t('more than one <b>program</b>', 'أكتر من <b>برنامج</b>')], [L('Multithreading'), t('different threads (parts) of <b>one program</b> run concurrently', 'أجزاء من <b>نفس البرنامج</b> شغالة مع بعض')], [L('Real time'), t('the system responds to input <b>instantly</b>', 'النظام بيرد على الـ input <b>فورًا</b>')]]} />
           <${Grow} />
           <${Talk} who="proc">${X('Three of me, one program. Multitasking?', 'فيه تلاتة مني شغالين جوه برنامج واحد. دي multitasking؟')}</${Talk}>
-          <${Talk} who="os" flip=${true}>${X('No. One program, many parts: <b>multithreading</b> ‡.', 'لأ. برنامج واحد وأجزاء كتير: دي <b>multithreading</b> ‡.')}</${Talk}>
+          <${Talk} who="os" flip=${true}>${X('No. One program, many parts: <b>multithreading</b>.', 'لأ. برنامج واحد وأجزاء كتير: دي <b>multithreading</b>.')}</${Talk}>
           <${Box} kind="watch">${S('Scalability is an <b>ability</b>, not one of the five.', 'الـ scalability <b>قدرة</b> في النظام، مش من الخمس أساليب.')}</${Box}>`),
 
         page(html`
           <${Box} kind="pencil" title=${t('Who is who?', 'مين فيهم؟')}>${S('Tap a name, then its scene (scenes: ours).', 'دوس على الاسم وبعدها على موقفه (المواقف من عندنا).')}</${Box}>
-          <${Match} id="m1" left=${['Multitasking', 'Time-sharing', 'Multiprocessing', 'Scalability', 'Real time ‡']} right=${A ? ['مستخدمين الموقع زادوا جدًا، ولسه ماشي كويس', 'رد فوري على الـ input', 'أغاني وكتابة على جهازك مع بعض', 'برنامج واحد على كذا CPU', 'تلاتين موظف على نفس الكمبيوتر'] : ['The site grows to 10,000 users and stays smooth', 'An instant answer to every input', 'Music and writing on your computer together', 'One program on four CPUs', 'Thirty employees on one computer system']} answer=${[2, 4, 3, 0, 1]} />`),
+          <${Match} id="m1" left=${['Multitasking', 'Time-sharing', 'Multiprocessing', 'Scalability', 'Real time']} right=${A ? ['مستخدمين الموقع زادوا جدًا، ولسه ماشي كويس', 'رد فوري على الـ input', 'أغاني وكتابة على جهازك مع بعض', 'برنامج واحد على كذا CPU', 'تلاتين موظف على نفس الكمبيوتر'] : ['The site grows to 10,000 users and stays smooth', 'An instant answer to every input', 'Music and writing on your computer together', 'One program on four CPUs', 'Thirty employees on one computer system']} answer=${[2, 4, 3, 0, 1]} />`),
 
         examP('q-mt', /seemingly simultaneous/),
 
@@ -332,8 +332,8 @@
 
         page(html`
           <${H2}>${t('A computer hidden inside', 'كمبيوتر مستخبي جوه')}</${H2}>
-          <${Def}>${X('<b>Embedded system:</b> a computer system, hardware and software, placed <b>inside another device to control it</b> ‡.', 'الـ <b>embedded system</b>: كمبيوتر بالـ hardware والـ software بتوعه، محطوط <b>جوه جهاز تاني عشان يتحكم فيه</b> ‡.')}</${Def}>
-          ${S('Sheet 3 asks for three examples. Choose from ‡:', 'الشيت طالب تلات أمثلة. اختار من دول ‡:')}
+          <${Def}>${X('<b>Embedded system:</b> a computer system, with some sort of processor, <b>implanted in another device and dedicated to controlling it</b>.', 'الـ <b>embedded system</b>: كمبيوتر بالـ hardware والـ software بتوعه، محطوط <b>جوه جهاز تاني ومخصص للتحكم فيه</b>.')}</${Def}>
+          ${S('Sheet 3 asks for three examples. Choose from:', 'الشيت طالب تلات أمثلة. اختار من دول:')}
           <${UL} items=${A ? ['ساعة ديجيتال', 'كاميرا ديجيتال', 'آلة حاسبة', 'غسالة', 'وحدة التحكم في موتور العربية'] : ['a digital watch', 'a digital camera', 'a calculator', 'a washing machine', 'the engine controller of a car']} />
           <${Grow} />
           <${Talk} who="cust">${X('My washing machine has an operating system?', 'يعني الغسالة بتاعتي جواها كمبيوتر؟')}</${Talk}>
@@ -341,7 +341,7 @@
           <${Hand}>${t('The slide\'s photo shows a handheld (pocket) computer.', 'صورة السلايد جهاز صغير بيتمسك في الإيد.')}</${Hand}>`),
 
         page(html`
-          <${Def}>${X('<b>Virtual server</b> ‡: <b>simulates a computer\'s hardware architecture in software</b>, so a single server can run several operating systems.', 'الـ <b>virtual server</b> ‡: سيرفر <b>بيقلد الـ hardware بالـ software</b>، فسيرفر واحد يشغّل كذا operating system.')}</${Def}>
+          <${Def}>${X('<b>Virtual server</b>: <b>simulates a computer\'s hardware architecture in software</b>, so a single server can run several operating systems.', 'الـ <b>virtual server</b>: سيرفر <b>بيقلد الـ hardware بالـ software</b>، فسيرفر واحد يشغّل كذا operating system.')}</${Def}>
           <${Box} kind="exam">${mq('q-vs', /server simulates/)}</${Box}>`),
 
         page(html`

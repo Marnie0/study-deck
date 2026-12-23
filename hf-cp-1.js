@@ -501,6 +501,25 @@
             ${S('Side 4, length 5, width 3 print <b>16 and 15</b>. Flowchart: the same steps, no diamond. The Lab 2 solution uses Length as the side of the square; both are right. The C++ is in Lecture 2.', 'ضلع 4 وطول 5 وعرض 3 يطلعوا <b>16 و 15</b>. والـ flowchart نفس الخطوات من غير diamond. حل Lab 2 بيستخدم الـ Length كضلع، والاتنين صح. الكود في المحاضرة 2.')}</${Reveal}>`, 6),
 
         page(html`
+          <${H2}>${t('Two more symbols', 'رمزين زيادة')}</${H2}>
+          <${P} small=${true}>${X('The course also has a printed <b>lecture notes book</b>. It lists <b>seven</b> flowchart symbols. These two are not on the slides:', 'المادة ليها كمان <b>مذكرة مطبوعة</b> فيها <b>سبع</b> رموز. الاتنين دول مش في السلايدات:')}</${P}>
+          <${TB} cols="1fr 1.5fr" rows=${[[t('Symbol', 'الرمز'), t('Shape and purpose', 'الشكل والمعنى')],
+            ['Off-page connector', t('A small box with a pointed bottom: the logic continues on a <b>different page</b>.', 'مربع صغير آخره مدبب: الرسم بيكمل في <b>صفحة تانية</b>.')],
+            ['Predefined process', t('A rectangle with double side lines: a ready process, like a function.', 'مستطيل بخطين على الجنب: عملية جاهزة زي function.')]]} />
+          <${P} small=${true}>${X('In pseudocode a ready block is called with <b>PERFORM</b>:', 'وفي الـ pseudocode بننادي على الخطوات الجاهزة بـ <b>PERFORM</b>:')}</${P}>
+          <${Code} lines=${['IF hours_worked > 40 THEN', '  PERFORM overtime_pay', 'ELSE', '  PERFORM regular_pay', 'ENDIF']} />
+          <${Hand}>${t('one way in, one way out', 'دخول واحد وخروج واحد')}</${Hand}>`, t('From the lecture notes book', 'من مذكرة المادة')),
+
+        page(html`
+          <${H2}>${t('Sort three numbers', 'رتّب 3 أرقام')}</${H2}>
+          <${P} small=${true}>${X('A solved example of the lecture notes book. Compare neighbours, and swap with a third box, <code>temp</code>:', 'مثال محلول في المذكرة. قارن كل اتنين جنب بعض، وبدّل بخانة تالتة اسمها <code>temp</code>:')}</${P}>
+          <${Code} lines=${['IF a > b THEN swap a, b', 'IF b > c THEN swap b, c', 'IF a > b THEN swap a, b', 'DISPLAY a, b, c']} />
+          <${P} small=${true}>${X('Try 9, 7, 4 on paper first.', 'جرّب 9 و 7 و 4 على الورق الأول.')}</${P}>
+          <${Reveal} id="sort3"><${TB} mono=${true} cols="1.6fr 1fr" rows=${[['check', 'a b c'], ['start', '9 7 4'], ['9 &gt; 7 swap', '7 9 4'], ['9 &gt; 4 swap', '7 4 9'], ['7 &gt; 4 swap', '4 7 9']]} />
+            ${S('After the second check the <b>largest</b> is in place. The third check puts the first two in order.', 'بعد تاني سؤال <b>الأكبر</b> بقى في مكانه. والسؤال التالت بيرتب أول اتنين.')}</${Reveal}>
+          <${Hand}>${t('swap: temp = a, a = b, b = temp', 'التبديل: خزّن الأول في temp قبل ما تمسحه')}</${Hand}>`, t('From the lecture notes book', 'من مذكرة المادة')),
+
+        page(html`
           <${Bullets} items=${A ? ['الكمبيوتر: input ثم processing ثم output. والـ compiler <b>system</b> software.', 'الـ machine والـ assembly <b>low level</b>. الـ assembler للـ assembly، والـ compiler أو الـ interpreter للـ high level.', 'السبع خطوات: افهم، خطط، اكتب، ترجم، اختبر، شغّل، صيانة.', 'الـ logic error <b>أصعب</b> من الـ syntax error.', 'الـ oval بداية ونهاية، والـ parallelogram إدخال وإخراج، والـ rectangle حساب، والـ diamond سؤال، والدايرة توصيل.', 'الأشكال تلاتة: sequence و selection و repetition.', 'الـ while ممكن 0 مرة، والـ do while <b>مرة على الأقل</b>.', 'العدّادات بصفر <b>قبل</b> الـ loop، والطباعة بعدها.', 'الـ pseudocode مالوش syntax ومايتعملهوش compile.', 'الـ WHILE بتكمّل طول ما الشرط true، والـ UNTIL بتقف لما يبقى true.'] : ['Computer: input, processing, output. The compiler is <b>system</b> software.', 'Machine and assembly are <b>low level</b>. Assembler for assembly; compiler or interpreter for high level.', '7 steps: understand, plan, write, translate, test, production, maintain.', 'Logic errors are <b>harder</b> to find than syntax errors.', 'Oval start/stop, parallelogram input/output, rectangle processing, diamond decision, circle connector.', '3 structures: sequence, selection, repetition.', 'While may run 0 times; do while runs <b>at least once</b>.', 'Counters are 0 <b>before</b> the loop; print after it.', 'Pseudocode has no syntax and cannot be compiled.', 'WHILE continues while true; UNTIL stops when true.']} />
 `, 0),
 

@@ -3,7 +3,7 @@
 // papers and a hot list counted from them, every lecture in a few dense pages (key ideas, its most useful visual, the worst
 // trap, one quick check), the written questions of the finals to try first and then uncover point by point, cross-lecture
 // showdowns, an exam corner of the doctors' questions, an exam-day plan and the bullet points. Every fact comes from the
-// lecture notes and the final summary; model answers follow the site's worked answers (there is no official key); our
+// lecture notes and the final summary; model answers follow the site's worked answers (no paper has an official key; the coordinator's Final Revision Sheet agrees with them); our
 // examples, links and advice are marked as ours.
 (function () {
   const H = window.HF; H.chapters.ba = H.chapters.ba || {};
@@ -573,8 +573,19 @@
           <${Paper} />
           <${Grow} />
           <${Hand}>${t('the class files have no midterm paper, and one page of the 2022/23 final is missing', 'مفيش ورقة ميدترم في ملفات الدفعة، وفيه صفحة ناقصة من فاينل 2022/23')}</${Hand}>
-          ${p('In every one (oldest paper first): scientific terms (10 marks), True or False (24, 21, 15), written answers (20, 20, 30) and <b>at least one diagram</b>. No official answer key exists.', 'في كل مرة (من الأقدم للأحدث): مصطلحات (10 درجات)، وصح وغلط (24 ثم 21 ثم 15)، ومقالي (20 ثم 20 ثم 30)، و<b>رسمة على الأقل</b>. ومفيش نموذج إجابة رسمي.')}
+          ${p('In every one (oldest paper first): scientific terms (10 marks), True or False (24, 21, 15), written answers (20, 20, 30) and <b>at least one diagram</b>. No paper has an official key, but see the next page.', 'في كل مرة (من الأقدم للأحدث): مصطلحات (10 درجات)، وصح وغلط (24 ثم 21 ثم 15)، ومقالي (20 ثم 20 ثم 30)، و<b>رسمة على الأقل</b>. ومفيش نموذج إجابة رسمي للامتحانات، بس شوف الصفحة الجاية.')}
         `, { sec: t('Anatomy of the final', 'تشريح الفاينل') }),
+
+        // the coordinator's Final Revision Sheet compared with the papers (counted question by question)
+        page(html`
+          <${H2}>${t('The sheet behind the papers', 'الشيت اللي وراه الامتحانات')}</${H2}>
+          ${p('The course coordinator\'s <b>Final Revision Sheet</b> has 70 True/False, 15 choices, 20 terms and 21 essays, with answers for most. Compare it with the papers:', 'منسقة المادة ليها <b>شيت مراجعة للفاينل</b>: 70 صح وغلط، و 15 اختياري، و 20 مصطلح، و 21 مقالي، وأغلبهم بإجاباتهم. قارنه بالامتحانات:')}
+          <${Kv} rows=${A ? [['2022/23', 'كل المصطلحات وكل المقالي فيه، و 2 من 4 اختياري (من غير الصفحة الناقصة)'], ['2023/24', 'التوصيل والمصطلحات والمقالي كلهم فيه، وكل عبارات الصح والغلط من جمله وقوايمه'], ['2024/25', 'كله منه تقريبًا، ما عدا سؤال عناصر التنظيم الستة']]
+            : [['2022/23', 'all the terms and all the essays, and 2 of the 4 choices (without the missing page)'], ['2023/24', 'the matching, terms and essays; every True/False uses its sentences or lists'], ['2024/25', 'almost everything, except the six elements of organizing']]} />
+          ${watch('They change <b>one word</b>. The four steps of organizing were called "steps of <b>planning</b>" on the sheet, "principles of <b>planning</b>" in 2023/24, and "steps of <b>motivation</b>" in 2024/25. False each time.', 'بيغيّروا <b>كلمة واحدة</b>. خطوات التنظيم الأربعة اتسمّت خطوات <b>planning</b> في الشيت، ومبادئ <b>planning</b> في 2023/24، وخطوات <b>motivation</b> في 2024/25. وغلط في كل مرة.')}
+          <${Grow} />
+          <${Hand}>${t('its questions are in the Quiz of each lecture', 'أسئلته موجودة في الـ Quiz بتاع كل محاضرة')}</${Hand}>
+        `),
 
         // what repeats
 
@@ -1350,7 +1361,7 @@
         page(html`
           <${H2}>${t('Exam corner: people', 'ركن الامتحان: الناس')}</${H2}>
           ${mq('e10', /are the basic functions of HRM/)}
-          ${mq('e11', /common barriers to successful/)}
+          ${mq('e11', /is one of the common barriers to successful/)}
         `),
         page(html`
           <${H2}>${t('Exam corner: controlling', 'ركن الامتحان: الرقابة')}</${H2}>

@@ -4,10 +4,11 @@ MIDTERM.ics = {
  "lecs": [
   1,
   2,
-  3
+  3,
+  4
  ],
- "scope": "Lectures 1 to 3",
- "scope_ar": "من المحاضرة 1 لـ 3",
+ "scope": "Lectures 1 to 4",
+ "scope_ar": "من المحاضرة 1 لـ 4",
  "sections": [
   {
    "lec": 1,
@@ -161,6 +162,10 @@ MIDTERM.ics = {
     [
      "The finals 2025/26 and 2022/23 have no question from this lecture. The digital revolution, informatics and the computer science fields are in this year's LEC 1 and its exercises, and no paper has asked them yet, so learn them as likely questions.",
      "امتحانات <bdi dir=\"ltr\">2025/26</bdi> و <bdi dir=\"ltr\">2022/23</bdi> مفيهمش أسئلة من المحاضرة دي. الـ digital revolution والـ informatics والمجالات في محاضرة السنة دي وتمارينها ولسه مجوش في ورق، فذاكرهم كأسئلة متوقعة."
+    ],
+    [
+     "Written in Midterm 2021/22 Form B: the <b>four primary operations</b> (input, processing, output, storage) and the <b>six types</b> by physical size and processing power, 5 marks each.",
+     "جه مقالي في ميدتيرم <bdi dir=\"ltr\">2021/22</bdi> نموذج B: <b>الأربع عمليات</b> و <b>الست أنواع</b> حسب الحجم وقوة المعالجة، وكل سؤال بخمس درجات."
     ]
    ]
   },
@@ -286,24 +291,24 @@ MIDTERM.ics = {
      "<b>مكونات الكمبيوتر وقارن بينهم</b>: الـ hardware والـ software (فاينل 2023/24). و<b>جملة عن كل hardware component</b>: الوحدات الخمسة (ميدترم 2023/24)."
     ],
     [
-     "<b>Factors that define the performance of a microprocessor</b>, explain two (Exam 2024/25): clock speed, word size, cache.",
-     "<b>العوامل اللي بتحدد أداء الـ microprocessor</b> واشرح اتنين (امتحان 2024/25): الـ clock speed والـ word size والـ cache."
+     "<b>Factors that define the performance of a microprocessor</b> (Exam 2024/25) and <b>factors that speed up the CPU</b> (Midterm 2021/22 Form A): clock speed, word size, cache, bus width and speed; the book adds architecture and memory.",
+     "<b>عوامل أداء الـ microprocessor</b> (فاينل 2024/25) و<b>عوامل تسريع الـ CPU</b> (ميدتيرم 2021/22): الـ clock والـ word size والـ cache والـ bus. والكتاب بيزود الـ architecture والـ memory."
     ],
     [
-     "<b>Order of the machine cycle</b> (Exams 2025/26, 2024/25, 2022/23).",
-     "<b>ترتيب الـ machine cycle</b> (امتحانات 2025/26 و 2024/25 و 2022/23)."
+     "<b>The machine cycle:</b> its order (Exams 2025/26, 2024/25, 2022/23), and \"What is a machine cycle?\" written (Midterm 2021/22 Form B). <b>The parts of the CPU</b>, written (Midterm 2021/22 Form A).",
+     "الـ <b>machine cycle</b>: ترتيبه (امتحانات 2025/26 و 2024/25 و 2022/23)، وتعريفه مقالي (ميدتيرم 2021/22 نموذج B). و<b>أجزاء الـ CPU</b> مقالي (نموذج A)."
     ],
     [
      "<b>Which unit or memory is it?</b> CU, ALU, registers, RAM, ROM, hard disk by their slide sentences (Exams 2025/26, 2023/24, 2022/23, 2021/22). Learn the sentences word for word.",
      "<b>دي أنهي وحدة أو ذاكرة؟</b> بيجيبوا جملة الـ slide بالنص عن الـ CU والـ ALU والـ registers والـ RAM والـ ROM والـ hard disk (في أغلب الامتحانات)، فاحفظ الجمل زي ما هي."
     ],
     [
-     "<b>True/False traps</b>: monitor is input (False), software is the physical equipment (False), magnetic disks use lasers (False), ROM is erasable (False), ink-jet is better than laser (False ‡), ASCII uses 6 bits (False ‡).",
-     "<b>فخاخ True/False</b> وكلها False: إن الـ monitor جهاز إدخال، وإن الـ software هو الأجزاء المادية، وإن الـ magnetic disk بالليزر، وإن الـ ROM بتتمسح، وإن الـ ink-jet أحسن من الـ laser ‡، وإن الـ ASCII بيستخدم 6 bits ‡."
+     "<b>True/False traps</b>: monitor is input (False), software is the physical equipment (False), magnetic disks use lasers (False), ROM is erasable (False), ink-jet is better than laser (False), ASCII uses 6 bits (False ‡).",
+     "<b>فخاخ True/False</b> وكلها False: إن الـ monitor جهاز إدخال، وإن الـ software هو الأجزاء المادية، وإن الـ magnetic disk بالليزر، وإن الـ ROM بتتمسح، وإن الـ ink-jet أحسن من الـ laser، وإن الـ ASCII بيستخدم 6 bits ‡."
     ],
     [
-     "<b>From outside the slides</b>: speech recognition, hybrid drive, cluster, pipelining, heat, UPC, SSD. They are in these notes with the mark ‡ (Exams 2025/26, 2024/25, 2022/23).",
-     "<b>من بره الـ slides</b> جم الـ speech recognition والـ hybrid drive والـ cluster والـ pipelining والحرارة والـ UPC والـ SSD، وكلهم في النوتس بعلامة ‡."
+     "<b>From the course book, not the slides:</b> speech recognition, cluster, pipelining, heat, UPC, SSD, and the hybrid drive ‡ (Exams 2025/26, 2024/25, 2022/23). <b>True/False sentences are copied from the exercises at the end of each book chapter</b>: eight of the ten in Exam 2025/26. Solve them all; they are in this quiz.",
+     "<b>من كتاب الكورس مش من الـ slides</b>: الـ speech recognition والـ cluster والـ pipelining والحرارة والـ UPC والـ SSD، والـ hybrid ‡. و<b>جمل True/False منقولة من تمارين آخر كل شابتر في الكتاب</b>: تمانية من عشرة في فاينل 2025/26. حلهم كلهم، موجودين في الـ quiz هنا."
     ]
    ]
   },
@@ -397,16 +402,16 @@ MIDTERM.ics = {
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
     [
-     "<b>Number systems are in all six papers</b>, mostly as conversions with written steps. In Exam 2024/25 the conversions come as the decimal check of the arithmetic (Lecture 4).",
-     "الـ number systems موجودة في الست امتحانات، وأغلبها تحويلات بالخطوات. في 2024/25 جت كمراجعة لناتج العمليات الحسابية بتاعة محاضرة 4."
+     "<b>Number systems are in every paper we have</b>, mostly as conversions with written steps. In Exam 2024/25 the conversions come as the decimal check of the arithmetic (Lecture 4).",
+     "الـ number systems موجودة في كل الامتحانات اللي معانا، وأغلبها تحويلات بالخطوات. في 2024/25 جت كمراجعة لناتج العمليات الحسابية بتاعة محاضرة 4."
     ],
     [
      "<b>Binary to decimal</b> is the most repeated: Exam 2023/24 and Midterm 2023/24 (whole numbers), Exam 2025/26 and Exam 2022/23 (with a fraction).",
      "التحويل من binary لـ decimal هو أكتر واحد بيتكرر، ومرتين جه بكسر (2025/26 و2022/23)."
     ],
     [
-     "<b>Decimal to binary with a fraction</b> (Exam 2023/24, Midterm 2023/24), decimal to octal (Exam 2025/26), decimal to hexadecimal (Exam 2022/23).",
-     "التحويل من decimal: لـ binary بكسر (2023/24 والميدترم)، ولـ octal في 2025/26، ولـ hexadecimal في 2022/23."
+     "<b>Decimal to octal</b>: (736)<sub>10</sub> and (756)<sub>10</sub> (Midterm 2021/22, Forms A and B, 5 marks) and Exam 2025/26. Decimal to binary with a fraction (Exam 2023/24, Midterm 2023/24), decimal to hexadecimal (Exam 2022/23).",
+     "التحويل من decimal: لـ <b>octal</b> في ميدتيرم 2021/22 بالنموذجين (الرقمين 736 و 756) وفي 2025/26، ولـ binary بكسر (2023/24 والميدترم)، ولـ hexadecimal في 2022/23."
     ],
     [
      "<b>Octal to hexadecimal</b> (Exam 2023/24, Midterm 2023/24) and hexadecimal to octal (Exam 2021/22): show the binary step.",
@@ -419,6 +424,137 @@ MIDTERM.ics = {
     [
      "<b>MCQ and True/False:</b> base of octal, two digits in binary, how many letters hexadecimal has (six) (Exam 2021/22), 0s and 1s as the state of a switch (Exam 2023/24).",
      "الاختياري والصح والغلط: أساس الـ octal، وعدد أرقام الـ binary، وعدد حروف الـ hexadecimal وهو ستة (2021/22)، والـ 0 والـ 1 كحالة مفتاح (2023/24)."
+    ]
+   ]
+  },
+  {
+   "lec": 4,
+   "h": "Add and subtract in binary",
+   "ar_h": "الجمع والطرح في الـ binary",
+   "pts": [
+    [
+     "Line up from the right, <b>point under point</b>, and fill empty places with 0.",
+     "رص الأرقام من اليمين و<b>العلامة تحت العلامة</b>، والفاضي املاه أصفار."
+    ],
+    [
+     "Add: 1 + 1 = 10 (write 0 carry 1), 1 + 1 + 1 = 11 (write 1 carry 1). Write the last carry.",
+     "الجمع: لو المجموع اتنين اكتب 0 وشيل 1، ولو تلاتة اكتب 1 وشيل 1. وآخر carry بيتكتب."
+    ],
+    [
+     "Example: 1011 + 111 = <b>10010</b> (11 + 7 = 18).",
+     "مثال على الجمع:<span class=\"ltr\">1011 + 111 = <b>10010</b></span><span class=\"ltr\">11 + 7 = 18</span>"
+    ],
+    [
+     "Subtract: 0 − 1 borrows, so the 0 becomes 2. Zeros passed on the way become 1 and the 1 that lent becomes 0.",
+     "الطرح: صفر ناقص 1 نستلف فيبقى 2. الأصفار اللي في السكة تبقى 1، والـ 1 اللي سلف يبقى 0."
+    ],
+    [
+     "Example: 1001 − 11 = <b>110</b>, top digits after borrowing 0 1 2 1 (9 − 3 = 6).",
+     "مثال على الطرح، والأرقام اللي فوق بعد الاستلاف <bdi dir=\"ltr\">0 1 2 1</bdi><span class=\"ltr\">1001 − 11 = <b>110</b></span><span class=\"ltr\">9 − 3 = 6</span>"
+    ]
+   ]
+  },
+  {
+   "lec": 4,
+   "h": "Subtract with complements",
+   "ar_h": "الطرح بالـ complement",
+   "pts": [
+    [
+     "<b>1's complement</b> = invert all bits. <b>2's complement</b> = invert all bits, then add 1 at the last place. By eye: copy up to the first 1 from the right, invert the rest.",
+     "الـ <b>‎1's</b> نعكس كل الخانات. والـ <b>‎2's</b> نعكس ونجمع 1 على آخر خانة. وبالنظر: ننزل لحد أول 1 من اليمين ونعكس الباقي."
+    ],
+    [
+     "Same length first, complement <b>the second number only</b>, then add.",
+     "نفس الطول الأول، والـ complement <b>للرقم التاني بس</b>، وبعدين نجمع."
+    ],
+    [
+     "Final carry <b>1 = positive</b>: 1's method adds the 1, 2's method drops it.",
+     "الـ final carry <b>لو 1 يبقى موجب</b>: في الـ ‎1's نجمعه، وفي الـ ‎2's نحذفه."
+    ],
+    [
+     "Final carry <b>0 = negative</b>: complement the result the same way and write a <b>minus</b>.",
+     "الـ final carry <b>لو 0 يبقى سالب</b>: نجيب نفس نوع الـ complement للناتج ونحط <b>سالب</b>."
+    ],
+    [
+     "1's example: 1100 − 0101: 1100 + 1010 = (1) 0110, + 1 = <b>0111</b> (12 − 5 = 7).",
+     "مثال الـ ‎1's:<span class=\"ltr\">1100 + 1010 = (1) 0110</span><span class=\"ltr\">0110 + 1 = <b>0111</b></span>"
+    ],
+    [
+     "2's example: 10110 − 11010: 10110 + 00110 = (0) 11100, 2's complement 00100, answer <b>−00100</b> (22 − 26 = −4).",
+     "مثال الـ ‎2's وناتجه سالب:<span class=\"ltr\">10110 + 00110 = (0) 11100</span><span class=\"ltr\">11100 → 00100</span><span class=\"ltr\"><b>−00100</b></span>"
+    ]
+   ]
+  },
+  {
+   "lec": 4,
+   "h": "Multiply and divide in binary",
+   "ar_h": "الضرب والقسمة في الـ binary",
+   "pts": [
+    [
+     "Multiply: one row per digit, each shifted one place left; a 0 gives a zero row that still counts as a shift. Then add.",
+     "الضرب: صف لكل رقم وكل صف متزحلق خانة شمال، والصفر ليه صف أصفار بيتحسب في الزحلقة. وبعدين نجمع."
+    ],
+    [
+     "Example: 1011 × 101 = 1011 + 00000 + 101100 = <b>110111</b> (11 × 5 = 55).",
+     "مثال على الضرب:<span class=\"ltr\">1011 + 00000 + 101100 = <b>110111</b></span><span class=\"ltr\">11 × 5 = 55</span>"
+    ],
+    [
+     "Fractions: multiply without the points, then count the digits after both points from the right.",
+     "الكسور: اضرب من غير العلامة، وبعدين عد الخانات اللي بعد العلامة في الرقمين من اليمين."
+    ],
+    [
+     "Divide ‡: fits, write 1 and subtract; does not fit, write 0; bring down the next digit. Example: 11011 ÷ 11 = <b>1001</b> (27 ÷ 3 = 9).",
+     "القسمة ‡: لو يدخل اكتب 1 واطرح، لو لا اكتب 0، ونزّل اللي بعده. مثال:<span class=\"ltr\">11011 ÷ 11 = <b>1001</b></span><span class=\"ltr\">27 ÷ 3 = 9</span>"
+    ]
+   ]
+  },
+  {
+   "lec": 4,
+   "h": "Octal and hexadecimal",
+   "ar_h": "الـ octal والـ hexadecimal",
+   "pts": [
+    [
+     "Add: when a column reaches 8 (octal) or 16 (hexadecimal), subtract the base, write the rest, carry 1.",
+     "الجمع: لو العمود وصل 8 في الـ octal أو 16 في الـ hexadecimal، اطرح الأساس واكتب الباقي وشيل 1."
+    ],
+    [
+     "Subtract: a borrowed 1 is worth 8 (octal) or 16 (hexadecimal), and the lender goes down by 1.",
+     "الطرح: المستلف بـ 8 في الـ octal و16 في الـ hexadecimal، والخانة اللي سلفت تنقص 1."
+    ],
+    [
+     "Octal example: 6225 − 3276 = <b>2727</b> (3221 − 1726 = 1495).",
+     "مثال octal:<span class=\"ltr\">6225 − 3276 = <b>2727</b></span>"
+    ],
+    [
+     "Hexadecimal example: A10C + 8162 = <b>1226E</b> (41228 + 33122 = 74350).",
+     "مثال hexadecimal:<span class=\"ltr\">A10C + 8162 = <b>‎1226E</b></span>"
+    ]
+   ]
+  },
+  {
+   "lec": 4,
+   "h": "What the doctors ask",
+   "ar_h": "الدكاترة بيسألوا في إيه",
+   "pts": [
+    [
+     "Arithmetic came in three of the five finals: 2025/26 (4 marks), 2024/25 (16 marks) and 2022/23 (9 marks), and in both forms of Midterm 2021/22 (5 marks of 20: one addition, one subtraction).",
+     "العمليات الحسابية جت في 3 فاينالات من 5: <bdi dir=\"ltr\">2025/26</bdi> (4 درجات)، و<bdi dir=\"ltr\">2024/25</bdi> (16 درجة)، و<bdi dir=\"ltr\">2022/23</bdi> (9 درجات). وفي نموذجين ميدتيرم <bdi dir=\"ltr\">2021/22</bdi> بخمس درجات من 20."
+    ],
+    [
+     "Plain binary addition and subtraction (Exam 2025/26).",
+     "جمع وطرح binary عادي <bdi dir=\"ltr\">(Exam 2025/26)</bdi>"
+    ],
+    [
+     "Multiplication with fractions, two subtractions <b>by the 2's complement</b> (one positive, one negative) and a division, each with a decimal check (Exam 2024/25).",
+     "ضرب بكسور، وطرحين <b>بالـ ‎2's complement</b> واحد موجب وواحد سالب، وقسمة، وكل واحدة معاها تأكد بالعشري <bdi dir=\"ltr\">(Exam 2024/25)</bdi>"
+    ],
+    [
+     "Binary multiplication, one octal addition and one hexadecimal addition; the last two are word for word from Sheet 2 Q2 (Exam 2022/23).",
+     "ضرب binary، وجمع octal، وجمع hexadecimal، والاتنين الأخيرين بالنص من Sheet 2 <bdi dir=\"ltr\">(Exam 2022/23)</bdi>"
+    ],
+    [
+     "Marks are lost on: a missing minus sign, different lengths before the complement, and dropping the carry in the 1's method.",
+     "الدرجات بتضيع في: نسيان علامة السالب، ونسيان توحيد الطول قبل الـ complement، وحذف الـ carry في طريقة الـ ‎1's."
     ]
    ]
   }

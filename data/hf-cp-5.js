@@ -572,6 +572,13 @@
             ${S('25 marks of 60 and 25 of 80: the average is exactly 70, so <b>Good performance</b>.', 'مع 25 درجة بـ 60 و 25 بـ 80 المتوسط 70 بالظبط، فيطبع <b>Good performance</b>.')}</${Reveal}>`, 13),
 
         page(html`
+          <${H2}>${t('One too many: off-by-one', 'لفة زيادة: الـ off-by-one')}</${H2}>
+          <${P} small=${true}>${X('An <b>off-by-one error</b>: the loop runs one time more or less than it should. It compiles, so nobody warns you.', 'الـ <b>off-by-one error</b>: الـ loop بتلف مرة زيادة أو ناقصة. بيعمل compile عادي، فمحدش هينبهك.')}</${P}>
+          <${TB} mono=${true} cols="1.5fr 1fr" rows=${[['header, 5 wanted', 'times'], ['i = 0; i &lt; 5', '5'], ['i = 1; i &lt;= 5', '5'], ['i = 0; i &lt;= 5', '6'], ['i = 1; i &lt; 5', '4']]} />
+          <${Box} kind="watch">${S('A typed solution of the 50 numbers question (final 2022/23, first term) starts the counter at 0 and writes <code>counter &lt;= 50</code>. It reads <b>51</b> numbers. Write <code>counter &lt; 50</code>.', 'فيه حل مكتوب لسؤال الـ 50 رقم (فاينل <bdi dir="ltr">2022/23</bdi> ترم أول) بادئ العداد من صفر والشرط <code>counter &lt;= 50</code>، فبيقرا <b>51</b> رقم. اكتب <code>counter &lt; 50</code>.')}</${Box}>
+          <${Hand}>${t('from 0: less than. From 1: less or equal', 'من صفر: أصغر بس. من واحد: أصغر أو يساوي')}</${Hand}>`, t('From the lecture notes book', 'من مذكرة المادة')),
+
+        page(html`
           <${Box} kind="exam" title=${t('Midterm (undated), set 1', 'امتحان midterm من غير سنة، set 1')}>${Q('Design a flowchart then write C++ program that inputs 50 numbers and outputs the average of the positive numbers and the count of negative numbers.')}</${Box}>
           <${Reveal} id="w-pos"><${Code} lines=${C.posneg} /><${Gap} />
             ${S('-10 to 39 gives 19.5 and 10. 0 counts with the positives, as in the printed solution. That one keeps sum as int and loses the fraction.', 'الأرقام من <bdi dir="ltr">-10</bdi> لـ 39 بتدي 19.5 و 10. والصفر مع الموجب زي الحل المطبوع، بس sum عنده int فالكسر بيضيع.')}</${Reveal}>`, 13),

@@ -430,6 +430,30 @@
           <${Reveal} id="s-b5"><${P} small=${true}>${X('The operator is <b>&gt;=</b>, not =&gt;. The message does not match either: write "c is greater than or equal to 7", or change the condition to <code>c &lt; 7</code>.', 'العلامة الصح <code>&gt;=</code>. والرسالة مش ماشية مع الشرط: غيّر الرسالة لـ greater than or equal to 7، أو خلي الشرط <code>c &lt; 7</code>.')}</${P}></${Reveal}>`, 13),
 
         page(html`
+          <${H2}>${t('Lab 7: the sum of each row', 'مثال Lab 7: مجموع كل صف')}</${H2}>
+          <${P} small=${true}>${X('3 students, 5 marks each. Print one sum for each student:', 'عندنا 3 طلبة، وكل واحد ليه 5 درجات. اطبع مجموع لكل طالب:')}</${P}>
+          <${Code} lines=${['int sum = 0;', 'for (int i = 0; i < 3; i++) {', '  for (int j = 0; j < 5; j++)', '    sum += arr[i][j];', '  cout << sum << endl;', '  sum = 0;', '}']} />
+          <${Box} kind="brain">${S('The rows add up to 280, 411 and 434. What prints if you forget <code>sum = 0;</code> at the end?', 'مجاميع الصفوف 280 و 411 و 434. لو نسيت <code>sum = 0;</code> في الآخر هيطبع إيه؟')}</${Box}>
+          <${Reveal} id="rowsum"><${Out} lines=${['280', '691', '1125']} />${S('Each row is added on top of the rows before it.', 'كل صف بيتجمع على اللي قبله.')}</${Reveal}>`, t('Lab 7', 'من Lab 7')),
+
+        page(html`
+          <${H2}>${t('Lab 7: the biggest element', 'مثال Lab 7: أكبر عنصر')}</${H2}>
+          <${Code} lines=${['int max = arr[0][0];', 'for (int i = 0; i < 2; i++)', '  for (int j = 0; j < 3; j++)', '    if (max < arr[i][j])', '      max = arr[i][j];', 'cout << max;']} />
+          <${P} small=${true}>${X('With 1 2 3 and 10 100 4 it prints <b>100</b>. Start from a real element, <code>arr[0][0]</code>, not from 0.', 'مع الصفين دول بيطبع <b>100</b>. ابدأ بعنصر حقيقي <code>arr[0][0]</code> مش بصفر.<span class="ltr">1 2 3 / 10 100 4</span>')}</${P}>
+          <${Talk} who="dev">${t('And the smallest?', 'والأصغر؟')}</${Talk}>
+          <${Talk} who="table" flip=${true}>${t('Turn the comparison around. Nothing else changes.', 'اعكس علامة المقارنة، والباقي زي ما هو.')}</${Talk}>`, t('Lab 7', 'من Lab 7')),
+
+        page(html`
+          <${H2}>${t('struct, union, enum', 'الـ struct والـ union والـ enum')}</${H2}>
+          <${P} small=${true}>${X('Only in the lecture notes book; no paper we have asks it. An array holds one type. A <b>struct</b> groups <b>different</b> types:', 'دي في المذكرة بس، ومفيش امتحان عندنا سأل عنها. الـ array نوع واحد، والـ <b>struct</b> بتجمع أنواع <b>مختلفة</b>:')}</${P}>
+          <${Code} lines=${['struct product {', '  int weight;', '  float price;', '};', 'product apple;', 'apple.price = 12.5;']} />
+          <${TB} cols="62px 1fr" rows=${[['', t('In one line', 'في سطر')],
+            ['struct', t('Every member has its own place. Reach it with a dot.', 'كل جزء ليه مكانه، وبتوصله بنقطة.')],
+            ['union', t('All members share <b>one</b> place: one value at a time.', 'كل الأجزاء في مكان <b>واحد</b>: قيمة واحدة في المرة.')],
+            ['enum', t('A list of names, numbered from 0.', 'أسماء مترقمة من صفر.')]]} />
+          <${Hand}>${t('enum {black, blue, green}: green is 2', 'لو الألوان black و blue و green يبقى آخر واحد رقمه 2')}</${Hand}>`, t('From the lecture notes book', 'من مذكرة المادة')),
+
+        page(html`
           <${Bullets} items=${A ? ['الـ 2D array هي list من الـ 1D arrays، وكل العناصر نوع واحد.', 'الـ <code>int a[3][4];</code> معناها 3 صفوف و 4 أعمدة و 12 عنصر.', 'العد من 0: أول عنصر <code>a[0][0]</code> وآخر عنصر <code>a[2][3]</code>.', 'القيمة الناقصة 0، والزيادة compilation error، والأقواس الداخلية اختيارية.', 'الـ i للصفوف والـ j للأعمدة، والـ endl بعد الـ loop الداخلية.', 'الجمع: نفس الحجم ونفس المكان و 2 loops.', 'الضرب: أعمدة A زي صفوف B، و 3 loops، وصفّر قبل الـ k.', 'المجموع بيبدأ من 0 قبل الـ loops ويتطبع بعدهم.', 'القطر لما <code>i == j</code>، والقطر التاني مجموع رقمينه N ناقص 1 ‡.'] : ['A 2D array is a list of 1D arrays; all elements have one type.', '<code>int a[3][4];</code> is 3 rows, 4 columns, 12 elements.', 'Count from 0: first <code>a[0][0]</code>, last <code>a[2][3]</code>.', 'Missing values are 0, too many is a compilation error, inner braces are optional.', 'i over rows, j over columns, endl after the inner loop.', 'Add: same size, same position, 2 loops.', 'Multiply: columns of A = rows of B, 3 loops, 0 before the k loop.', 'A sum starts at 0 before the loops and is printed after them.', 'Diagonal: <code>i == j</code>. The other one: i + j == N − 1 ‡.']} />`, 13),
 
         page(html`

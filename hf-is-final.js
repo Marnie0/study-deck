@@ -461,7 +461,7 @@
           <${Talk} who="bug">${X('Five finals and I always hide in the same places: a swapped <b>intranet</b>, a grid called a <b>cloud</b>, a <b>freeware</b> with open source code.', 'خمس فاينلات وأنا بستخبى في نفس الأماكن: كلمة <b>intranet</b> متبدلة، و grid اسمها <b>cloud</b>، و <b>freeware</b> مصدره مفتوح.')}</${Talk}>
           <${Talk} who="lens" flip=${true}>${X('Good. Then we know where to look.', 'حلو. يبقى إحنا عارفين ندوّر فين.')}</${Talk}>
           ${p('Everything here comes from the lectures and from <b>eleven real papers</b>: five finals and six midterms. No official key exists for the finals: their answers are ours, checked against the lectures.', 'كل اللي هنا من المحاضرات ومن <b>11 ورقة امتحان</b>: خمس فاينلات وست ميدتيرمات. الفاينلات مالهاش إجابة رسمية، فإجاباتها من عندنا ومتراجعة على المحاضرات.')}
-          ${p('<b>‡</b> means: not in the course files. It comes from the textbook or from general knowledge.', 'علامة <b>‡</b> معناها إن المعلومة مش في ملفات المادة، وجاية من الكتاب أو من المعروف في المجال.')}`),
+          ${p('<b>‡</b> means: not in the course files. It comes from general knowledge.', 'علامة <b>‡</b> معناها إن المعلومة مش في ملفات المادة، وجاية من المعروف في المجال.')}`),
 
         // the map
         page(html`<${H2}>${t('The whole course on one line', 'المادة كلها على خط واحد')}</${H2}><${CourseMap} />
@@ -476,7 +476,7 @@
             ['The written questions follow the chapters: Q1 is Chapters 1 and 2, Q2 is hardware and software, Q3 is databases and networks.', 'المقالي ماشي بترتيب الـ chapters: السؤال الأول أول فصلين، والتاني hardware و software، والتالت databases وشبكات.'],
             ['Midterms are 1 hour, 20 marks, and stop at Chapter 3 (our Lectures 1, 2, 4 and 5). Their questions come back in finals.', 'الميدتيرم ساعة و 20 درجة، وآخره Chapter 3 (عندنا محاضرات 1 و 2 و 4 و 5). وأسئلته بترجع في الفاينل.'],
             ['<b>No paper asks the labs</b> (Lectures 11 and 12). They have their own 10 marks.', '<b>مفيش ورقة سألت في اللابات</b> (محاضرة 11 و 12). ليها درجاتها العشرة لوحدها.'],
-            ['Lecture 3 appears in the three newest finals only, and has no class slides.', 'محاضرة 3 جت في آخر تلات فاينلات بس، ومالهاش سلايدز.']])} />
+            ['Lecture 3 appears in the three newest finals only, and has no slides this term.', 'محاضرة 3 جت في آخر تلات فاينلات بس، ومالهاش سلايدز الترم ده.']])} />
           <${Hand}>${t('so: learn definitions word for word, and drawings by hand', 'يعني: احفظ التعريفات بالنص، وارسم بإيدك')}</${Hand}>`),
         page(html`<${H2}>${t('The hot list', 'قايمة الأكتر تكرارًا')}</${H2}><${Hot} />
           <div className="hf-isF-legend"><span><i className="hf-isF-c24"></i>${t('finals (of 5)', 'فاينل (من 5)')}</span><span><i className="hf-isF-c25"></i>${t('midterms (of 6)', 'ميدتيرم (من 6)')}</span></div>`, t('The hot list', 'قايمة الأكتر تكرارًا')),
@@ -541,19 +541,19 @@
           ${watch('"Always outsource" is <b>false</b>: it is an option. "DSS is mostly for executives" is <b>false</b> ‡. Both came in 2024/25.', 'كلمة <b>always</b> مع الـ outsourcing تبقى <b>غلط</b>. وإن الـ DSS للإدارة العليا بس، <b>غلط</b> برضه ‡. الاتنين جم في فاينل 24/25.')}`),
 
         // Lecture 3
-        know(3, ['The chapter with no slides', 'المحاضرة اللي مالهاش سلايدز'], [
+        know(3, ['No slides, but in the last three finals', 'مالهاش سلايدز، بس جت في آخر تلات فاينلات'], [
           ['<b>Value chain</b>: a series of activities that an organization performs to transform inputs into outputs in such a way that the value of the input is increased.', 'الـ <b>value chain</b> سلسلة أنشطة بتحوّل الـ inputs لـ outputs بحيث إن قيمة الـ input تزيد.'],
           ['<b>Reengineering</b>: fundamental rethinking and radical redesign of business processes to improve cost, quality, speed and service.', 'الـ <b>reengineering</b> إعادة تفكير وتصميم جذري للشغل عشان التكلفة والجودة والسرعة والخدمة.'],
           ['<b>Culture</b>: shared values, beliefs and behaviors within an organization.', 'الـ <b>culture</b> قيم ومعتقدات وسلوكيات مشتركة جوه المؤسسة.'],
           ['<b>Competitive advantage</b>: a long-term, significant benefit over competitors.', 'الـ <b>competitive advantage</b> ميزة كبيرة وطويلة المدى على المنافسين.'],
           ['Organizations of <b>every size</b> use IS to improve business operations.', 'المؤسسات <b>بكل الأحجام</b> بتستخدم الـ IS عشان تحسّن شغلها.'],
           ['<b>Five primary activities</b>: inbound logistics, operations, outbound logistics, marketing and sales, service.', 'الخمس أنشطة الأساسية: استلام، وتصنيع، وتوصيل، وتسويق وبيع، وخدمة.'],
-          ['Support ‡: infrastructure, human resources, technology development, procurement.', 'المساعدة ‡: إدارة، وموارد بشرية، وتطوير تكنولوجيا، ومشتريات.']], true),
+          ['Support: technology infrastructure, human resources, accounting and finance, procurement.', 'المساعدة: بنية التكنولوجيا، وموارد بشرية، وحسابات، ومشتريات.']], true),
         fig('is-supply-chain', 'Final 2024/25, 5 marks: draw the supply chain activities', 'جه مقالي بـ 5 درجات في 24/25: ارسم أنشطة الـ supply chain'),
         page(html`<${LT} n=${3} /><${H2}>${t('Pairs, forces and three numbers', 'أزواج وقوى وتلات أرقام')}</${H2}>
           <${Kn} items=${L([
-            ['<b>Reengineering</b> is one radical jump; <b>continuous improvement</b> is small constant steps ‡.', 'الـ <b>reengineering</b> قفزة جذرية، والـ <b>continuous improvement</b> خطوات صغيرة مستمرة ‡.'],
-            ['<b>Outsourcing</b>: work goes out. <b>On-demand computing</b>: rented resources ‡. <b>Downsizing</b>: fewer employees ‡.', 'الـ <b>outsourcing</b> الشغل بره. والـ <b>on-demand</b> موارد بالإيجار ‡. والـ <b>downsizing</b> موظفين أقل ‡.'],
+            ['<b>Reengineering</b> is one radical jump; <b>continuous improvement</b> is small constant steps.', 'الـ <b>reengineering</b> قفزة جذرية، والـ <b>continuous improvement</b> خطوات صغيرة مستمرة.'],
+            ['<b>Outsourcing</b>: work goes out. <b>On-demand computing</b>: rented resources ‡. <b>Downsizing</b>: fewer employees.', 'الـ <b>outsourcing</b> الشغل بره. والـ <b>on-demand</b> موارد بالإيجار ‡. والـ <b>downsizing</b> موظفين أقل.'],
             ['<b>Five forces</b>: rivalry, new entrants, customers\' power, substitutes ‡, suppliers\' power ‡.', 'القوى الخمسة: المنافسة، والداخلين الجداد، وقوة العملاء، والبدائل ‡، وقوة الموردين ‡.'],
             ['<b>Productivity</b> ‡ = output / input: 30 billed hours of 40 = 75%. <b>ROI</b> ‡: 20,000 profit on 100,000 = 20%.', 'الـ <b>productivity</b> ‡: 30 ساعة من 40 يعني <bdi dir="ltr">75%</bdi>. والـ <b>ROI</b> ‡: ربح 20,000 على 100,000 يعني <bdi dir="ltr">20%</bdi>.'],
             ['<b>TCO</b> ‡: all costs over the system\'s life, not only the price.', 'الـ <b>TCO</b> ‡: كل التكاليف طول عمر النظام، مش السعر بس.']])} />
@@ -608,7 +608,7 @@
           ['<b>Spheres</b>: personal, workgroup, enterprise. <b>Linux</b> runs in all three (1991, open source).', 'الـ <b>spheres</b> تلاتة: شخصي، وفريق، ومؤسسة. والـ <b>Linux</b> بيشتغل فيهم كلهم.'],
           ['<b>Kernel</b>: the heart of the OS. <b>Platform</b>: hardware configuration + systems software.', 'الـ <b>kernel</b> قلب الـ OS. والـ <b>platform</b> هي الـ hardware ومعاه الـ systems software.'],
           ['<b>API</b>: applications request OS services through it. It gives hardware independence.', 'الـ <b>API</b> البرامج بتطلب من خلاله خدمات الـ OS، وبيدي استقلال عن الـ hardware.'],
-          ['<b>Virtual memory</b> ‡: swapping parts of programs and data between memory and disk.', 'الـ <b>virtual memory</b> ‡ تبديل أجزاء بين الـ memory والـ disk.'],
+          ['<b>Virtual memory</b>: swapping parts of programs and data between memory and disk.', 'الـ <b>virtual memory</b> تبديل أجزاء بين الـ memory والـ disk.'],
           ['<b>Middleware</b>: messaging that lets different applications communicate. Its use: EAI.', 'الـ <b>middleware</b> رسايل بتخلي البرامج المختلفة تتكلم. واستخدامه اسمه EAI.'],
           ['Interfaces: command-based (text) or GUI (icons, menus).', 'الواجهة نوعين: أوامر نصية، أو GUI بأيقونات وقوايم.']], true),
         fig('is-os-layers', 'Figure 4.4: where the OS stands', 'رسمة 4.4: الـ OS واقف فين'),
@@ -626,7 +626,7 @@
           ['<b>Syntax</b>: the set of rules of a programming language. <b>Compiler</b>: converts source code into machine language, then it is executed.', 'الـ <b>syntax</b> قواعد لغة البرمجة. والـ <b>compiler</b> بيحوّل الـ source code لـ machine language، وبعدها يتنفذ.'],
           ['<b>Generations</b>: machine, assembly, high-level, query and database, natural and intelligent.', 'الأجيال الخمسة:<span class="ltr">machine, assembly, high-level, query/database, natural</span>'],
           ['<b>Bug</b>: a defect that keeps a program from performing as designed.', 'الـ <b>bug</b> عيب بيمنع البرنامج يشتغل زي ما اتصمم.'],
-          ['<b>SaaS</b> ‡: subscribe to software delivered over the Web.', 'الـ <b>SaaS</b> ‡ اشتراك في برنامج عن طريق الويب.']], true),
+          ['<b>SaaS</b>: subscribe to software delivered over the Web.', 'الـ <b>SaaS</b> اشتراك في برنامج عن طريق الويب.']], true),
         fig('is-free-days', 'Free of charge is not free to modify', 'ببلاش مش معناها مسموح تعدّل'),
         page(html`<${LT} n=${7} /><${H2}>${t('Read the license', 'اقرا الـ license')}</${H2}>
           <${Match} id="l7m" left=${['Per server', 'Per seat', 'Site', 'Perpetual', 'Subscription']}
@@ -802,7 +802,7 @@
           <${Cmp} id="w11" heads=${['', 'RAM', 'ROM']} rows=${[
             [t('Power off', 'الكهربا قطعت'), t('Volatile: contents lost', 'بتتمسح (volatile)'), t('Nonvolatile: contents stay', 'بتفضل (nonvolatile)')],
             [t('Work', 'الشغل'), t('Read and write', 'قراية وكتابة'), t('Mainly read', 'قراية بس في العادي')],
-            [t('Use', 'الاستخدام'), t('Programs and data in use now', 'البرامج والداتا الشغالة دلوقتي'), t('Fixed start-up instructions ‡', 'تعليمات البداية الثابتة ‡')],
+            [t('Use', 'الاستخدام'), t('Programs and data in use now', 'البرامج والداتا الشغالة دلوقتي'), t('Fixed start-up instructions', 'تعليمات البداية الثابتة')],
             [t('Types', 'الأنواع'), 'SRAM, DRAM, SDRAM (DDR), EDO', 'ROM, PROM, EPROM']]} />
           ${watch('"State the types" is half the question. Do not stop after "volatile".', 'جملة "state the types" نص السؤال. ماتقفش عند كلمة volatile.')}`),
         page(html`<${Tag}>${t('Summer Exam 2026/2027 · 5 marks', 'امتحان الصيف 26/27 · خمس درجات')}</${Tag}><${H2}>${t('Primary and secondary storage', 'الـ primary والـ secondary')}</${H2}>

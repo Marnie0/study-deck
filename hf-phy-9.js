@@ -170,11 +170,12 @@
           <${Talk} who="dev">${X('Flux, field... it is one letter in my notes. Same thing?', 'فيض، مجال... عندي في الكشكول نفس الحاجة تقريبًا. مش كده؟')}</${Talk}>
           <${Talk} who="lens" flip=${true}>${X('One word, one mark. The flux also contains the <b>area</b> and the <b>angle</b>.', 'كلمة بدرجة. الفيض جواه كمان <b>المساحة</b> و <b>الزاوية</b>.')}</${Talk}>
           <${Box} kind="watch">${S('"Proportional to the rate of change of the magnetic <b>field</b>" is <b>False</b>. A loop that <b>turns</b> in a constant field has an emf although the field never changes.', 'جملة "معدل تغيّر الـ magnetic <b>field</b>" تبقى <b>False</b>. لفة <b>بتلف</b> في مجال ثابت فيها emf مع إن المجال متغيّرش خالص.')}
-            ${S('The question bank also counts "magnetic field" as a wrong choice. Some student copies mark the sentence True.', 'بنك الأسئلة كمان حاطط الاختيار ده غلط. وفيه نسخ طلبة معلّمة على الجملة True.')}</${Box}>
+            ${S('The slides and the book print <b>flux</b>, and the question bank counts "magnetic field" as a wrong choice. Some student copies mark the sentence True.', 'السلايدز والكتاب كاتبين <b>flux</b>، وبنك الأسئلة حاطط الاختيار ده غلط. وفيه نسخ طلبة معلّمة على الجملة True.')}</${Box}>
           <${Grow} />
           <${Hand} red=${true}>${t('Circle the last word of the sentence before you answer.', 'حط دايرة على آخر كلمة في الجملة قبل ما تجاوب.')}</${Hand}>`),
 
-        two(t('Find the one word', 'دوّر على الكلمة'), mq('e-flux', /rate of change of the magnetic flux\./), mq('e-field', /rate of change of the magnetic field\./)),
+        two(t('Find the one word', 'دوّر على الكلمة'), mq('e-flux', /rate of change of the magnetic flux\./)),
+        page(html`<${Box} kind="exam">${mq('e-field', /rate of change of the magnetic field\./)}</${Box}>`),
         page(html`
           <${H2}>${t('Four times faster', 'أسرع 4 مرات')}</${H2}>
           ${S('A coil of fixed area, with the field along its normal:', 'ملف مساحته ثابتة والمجال مع العمودي عليه:')}
@@ -434,7 +435,7 @@
           ${S('<b>Q1.</b> A 2.00 H inductor carries 0.500 A. The switch is opened and the current is zero after 10.0 ms.', '<b>س1.</b> ملف <bdi dir="ltr">2.00 H</bdi> تياره <bdi dir="ltr">0.500 A</bdi>. فتحنا المفتاح والتيار بقى صفر بعد <bdi dir="ltr">10.0 ms</bdi>.')}
           ${M(tex`\varepsilon_L = -2\times\dfrac{-0.5}{10\times10^{-3}} = 100\ \mathrm{V}`)}
           <${Grow} />
-          <${Box} kind="relax">${S("Sheet 9 is missing from the course files, so the book's sheet stands in for it. It has no solutions: these are ours. Its Q3 and Q4 are printed copies of Q1 and Q2.", 'شيت 9 مش موجود في ملفات المادة، فشيت الكتاب مكانه. وملوش حل، فالحل من عندنا. و س3 و س4 فيه نسخة من س1 و س2.')}</${Box}>`),
+          <${Box} kind="relax">${S("These are the problems of <b>Sheet 9</b>, printed in the book without solutions: the solutions are ours. Q3 and Q4 are printed copies of Q1 and Q2.", 'دي مسائل <b>شيت 9</b>، وهو مطبوع في الكتاب من غير حل، فالحل من عندنا. و س3 و س4 فيه نسخة من س1 و س2.')}</${Box}>`),
         page(html`
           <${H2}>${t('Sheet Q2: the flux of one turn', 'الشيت س2: فيض لفة واحدة')}</${H2}>
           ${S('300 turns, 7.20 mH, 10.0 mA. The flux through the area enclosed by the coil?', 'ملف 300 لفة و <bdi dir="ltr">7.20 mH</bdi> وتياره <bdi dir="ltr">10.0 mA</bdi>. الفيض خلال مساحته كام؟')}

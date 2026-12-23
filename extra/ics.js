@@ -1515,33 +1515,33 @@ EXTRA.ics = {
    "a": 1
   },
   {
-   "q": "An office network must be joined to another company's network that uses a completely different protocol. Which device is needed? ‡",
+   "q": "An office network must be joined to another company's network that uses a completely different protocol. Which device is needed?",
    "o": [
     [
      "Hub",
-     "A hub only repeats signals between devices of one network and cannot translate any protocol. ‡"
+     "A hub only repeats signals between devices of one network and cannot translate any protocol."
     ],
     [
      "Bridge",
-     "A bridge joins similar networks, that is, networks that already use the same protocol. ‡"
+     "A bridge joins similar networks, that is, networks that already use the same protocol."
     ],
     [
      "Gateway",
-     "Correct. A gateway joins dissimilar networks because it converts between their protocols. ‡"
+     "Correct. A gateway joins dissimilar networks because it converts between their protocols."
     ],
     [
      "Repeater",
-     "A repeater regenerates a weak signal so it can travel further; it understands no protocol. ‡"
+     "A repeater regenerates a weak signal so it can travel further; it understands no protocol."
     ]
    ],
    "a": 2
   },
   {
-   "q": "Computer 1 sends a message to computer 5. All 10 computers are connected to one <b>hub</b>. How many computers receive the signal from the hub? ‡",
+   "q": "Computer 1 sends a message to computer 5. All 10 computers are connected to one <b>hub</b>. How many computers receive the signal from the hub?",
    "o": [
     [
      "1",
-     "Only computer 5 would receive it if the device were a switch; a hub does not choose. ‡"
+     "Only computer 5 would receive it if the device were a switch; a hub does not choose."
     ],
     [
      "5",
@@ -1549,11 +1549,11 @@ EXTRA.ics = {
     ],
     [
      "10",
-     "Ten includes computer 1 itself, but the hub repeats the data to the other devices. ‡"
+     "Ten includes computer 1 itself, but the hub repeats the data to the other devices."
     ],
     [
      "9",
-     "Correct. A hub repeats the data to all the other connected devices: 10 − 1 = 9. ‡"
+     "Correct. A hub repeats the data to all the other connected devices: 10 − 1 = 9."
     ]
    ],
    "a": 3

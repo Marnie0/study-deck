@@ -217,8 +217,8 @@ MIDTERM.phy = {
      "كثافة الخطوط بتقول قوة المجال: قريبة يعني قوي وبعيدة يعني ضعيف."
     ],
     [
-     "Lines leave + and end on −. The number of lines is proportional to the charge ‡: 6 lines into \\(q_1\\), 18 out of \\(q_2\\), so \\(q_1/q_2=-1/3\\).",
-     "الخطوط من الموجب للسالب وعددها على قد الشحنة ‡، والنسبة في مسألة 7 تلت بالسالب."
+     "Lines leave + and end on −. The number of lines is proportional to the charge: 6 lines into \\(q_1\\), 18 out of \\(q_2\\), so \\(q_1/q_2=-1/3\\).",
+     "الخطوط من الموجب للسالب وعددها على قد الشحنة، والنسبة في مسألة 7 تلت بالسالب."
     ]
    ]
   },
@@ -340,8 +340,8 @@ MIDTERM.phy = {
      "ليه \\(r\\) في البسط جوه؟ لأن الشحنة اللي جوه بس \\(Qr^3/a^3\\) وبتتقسم على المساحة \\(4\\pi r^2\\)."
     ],
     [
-     "<b>Example:</b> \\(Q=26\\ \\mathrm{\\mu C}\\), \\(a=0.4\\ \\mathrm m\\). At 0: 0. At 0.1 m: \\(365\\ \\mathrm{kN/C}\\). At 0.4 m: \\(1.46\\ \\mathrm{MN/C}\\). At 0.6 m: \\(649\\ \\mathrm{kN/C}\\) (the book and the bank print 469 ‡).",
-     "<b>مثال:</b> \\(Q=26\\ \\mathrm{\\mu C}\\) و\\(a=0.4\\ \\mathrm m\\). في المركز صفر، وعند 10 سم \\(365\\ \\mathrm{kN/C}\\)، وعند 40 سم \\(1.46\\ \\mathrm{MN/C}\\)، وعند 60 سم \\(649\\ \\mathrm{kN/C}\\) (الكتاب والبنك كاتبين 469 ‡)."
+     "<b>Example:</b> \\(Q=26\\ \\mathrm{\\mu C}\\), \\(a=0.4\\ \\mathrm m\\). At 0: 0. At 0.1 m: \\(365\\ \\mathrm{kN/C}\\). At 0.4 m: \\(1.46\\ \\mathrm{MN/C}\\). At 0.6 m: \\(649\\ \\mathrm{kN/C}\\) (the book and the bank print 469; the slides print 649).",
+     "<b>مثال:</b> \\(Q=26\\ \\mathrm{\\mu C}\\) و\\(a=0.4\\ \\mathrm m\\). في المركز صفر، وعند 10 سم \\(365\\ \\mathrm{kN/C}\\)، وعند 40 سم \\(1.46\\ \\mathrm{MN/C}\\)، وعند 60 سم \\(649\\ \\mathrm{kN/C}\\) (الكتاب والبنك كاتبين 469، والسلايد كاتب 649)."
     ]
    ]
   },
@@ -353,6 +353,10 @@ MIDTERM.phy = {
     [
      "<b>Infinite rod:</b> \\(E=2k_e\\lambda/r\\), gaussian cylinder, \\(q_{in}=\\lambda\\ell\\), area \\(2\\pi r\\ell\\).",
      "<b>قضيب لا نهائي:</b> \\(E=2k_e\\lambda/r\\)، وسطح جاوس أسطوانة مساحتها \\(2\\pi r\\ell\\) والشحنة جواها \\(\\lambda\\ell\\)."
+    ],
+    [
+     "<b>Filament (slide example):</b> \\(\\lambda=90\\ \\mathrm{\\mu C/m}\\): 16.2 MN/C at 10 cm, 8.09 MN/C at 20 cm, 1.62 MN/C at 100 cm.",
+     "<b>مثال الفتيلة (السلايد):</b> \\(\\lambda=90\\ \\mathrm{\\mu C/m}\\)، والمجال بالميجا: 16.2 عند 10 سم، و8.09 عند 20 سم، و1.62 عند 100 سم."
     ],
     [
      "<b>Insulating sheet:</b> \\(E=\\sigma/2\\varepsilon_0\\) (two ends). <b>Conducting plate</b>, and <b>between two opposite plates:</b> \\(E=\\sigma/\\varepsilon_0\\).",

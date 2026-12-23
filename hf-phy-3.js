@@ -197,6 +197,14 @@
 
         page(html`<${Fig} name="ph-flux-cube" head=${t('Figure 2.5, face by face', 'شكل 2.5 وش وش')} />`),
 
+        page(html`
+          <${H2}>${t('Slide example: a closed cylinder', 'مثال السلايد: أسطوانة مقفولة')}</${H2}>
+          ${S('A closed cylinder of radius R is immersed in a uniform field parallel to its axis. The flux? Add three parts, with A = πR² for each end.', 'أسطوانة مقفولة نصف قطرها R جوه مجال منتظم موازي لمحورها. الفيض كام؟ اجمع 3 أجزاء، ومساحة كل قاعدة <bdi dir="ltr">A = πR²</bdi>.')}
+          ${TB('1fr 58px 76px', A ? [['الجزء', 'الزاوية', 'الفيض'], ['قاعدة المجال داخل منها', '<bdi dir="ltr">180°</bdi>', '<bdi dir="ltr">−EA</bdi>'], ['الجنب المنحني', '<bdi dir="ltr">90°</bdi>', '<b>صفر</b>'], ['قاعدة المجال خارج منها', '<bdi dir="ltr">0°</bdi>', '<bdi dir="ltr">+EA</bdi>']] : [['Part', 'θ', 'Flux'], ['the end where E enters', '180°', '−EA'], ['the curved side', '90°', '0'], ['the end where E leaves', '0°', '+EA']])}
+          ${M(tex`\Phi_E = -EA + 0 + EA = 0`)}
+          <${Grow} />
+          <${Hand}>${t('Cube or cylinder: closed surface, uniform field, no charge inside, zero net flux.', 'مكعب أو أسطوانة: سطح مقفول ومجال منتظم ومفيش شحنة جوه، يبقى الفيض الكلي صفر.')}</${Hand}>`),
+
         page(html`<${H2}>${t('Zero flux, zero field?', 'فيض صفر يعني مجال صفر؟')}</${H2}><${Box} kind="exam">${mq('x-cube', /oriented in the x direction/)}</${Box}><${Box} kind="exam" title=${prac}>${pq('p-zero', /must be zero at every point/)}</${Box}>`),
 
         page(html`
@@ -322,7 +330,7 @@
           ${S('Now the gaussian sphere holds <b>less than Q</b>. With ρ the charge per unit volume:', 'دلوقتي سطح جاوس جواه <b>أقل من Q</b>. والرمز ρ هو الشحنة في وحدة الحجم:')}
           ${M(tex`q_{in} = \rho\,\tfrac43\pi r^3`, tex`E\,(4\pi r^2) = \dfrac{\rho\,\frac43\pi r^3}{\varepsilon_0}`, tex`E = \dfrac{\rho r}{3\varepsilon_0}`)}
           <${Grow} />
-          <${Box} kind="watch">${S('The book prints 4ρr/3ε₀ in the middle line. The 4 cancels; its final equation is right ‡.', 'الكتاب كاتب في السطر اللي في النص <bdi dir="ltr">4ρr/3ε₀</bdi>. الـ 4 بتروح، والمعادلة الأخيرة عنده صح ‡.')}</${Box}>`),
+          <${Box} kind="watch">${S('The book prints 4ρr/3ε₀ in the middle line. The 4 cancels: the slides print ρr/3ε₀, and the final equation is the same.', 'الكتاب كاتب في السطر اللي في النص <bdi dir="ltr">4ρr/3ε₀</bdi>. الـ 4 بتروح: السلايد كاتب <bdi dir="ltr">ρr/3ε₀</bdi>، والمعادلة الأخيرة واحدة.')}</${Box}>`),
 
         page(html`
           <${H2}>${t('Put Q back', 'رجّع الـ Q')}</${H2}>
@@ -340,14 +348,14 @@
           ${S('Solid sphere, a = 40.0 cm, Q = 26.0 µC (also Sheet 2, Q15). Find E at (a) 0, (b) 10.0, (c) 40.0 and (d) 60.0 cm from the centre.', 'كرة مصمتة (وهي كمان س15 في شيت 2): <span class="ltr">a = 40.0 cm,  Q = 26.0 µC</span>هات المجال على بعد 0 و 10 و 40 و 60 سم من المركز.')}
           ${Sol(['<b>r = 0:</b> no charge inside, so E = 0.', '<b>في المركز:</b> مفيش شحنة جوه، فالمجال صفر.'], ['<b>r = 0.1 &lt; 0.4:</b> inside.', '<b>عند 0.1:</b> أقل من 0.4، يعني جوه.', tex`E = \dfrac{k_eQ\,r}{a^3}`, tex`= \dfrac{(8.99\times10^9)(26\times10^{-6})(0.1)}{(0.4)^3}`, tex`E = 3.65\times10^5 = 365\ \mathrm{kN/C}`])}
           <${Grow} />
-          <${Box} kind="watch">${S('The book prints (0.1)² in this line. It must be 0.1: only then is the result 365 ‡.', 'الكتاب كاتب <bdi dir="ltr">(0.1)²</bdi> في السطر ده. الصح 0.1 بس، وبيها بس الناتج يطلع 365 ‡.')}</${Box}>`, t('Example 2.8', 'مثال 2.8')),
+          <${Box} kind="watch">${S('The book prints (0.1)² in this line. It must be 0.1, as in the slides: only then is the result 365.', 'الكتاب كاتب <bdi dir="ltr">(0.1)²</bdi> في السطر ده. الصح 0.1 بس زي السلايد، وبيها بس الناتج يطلع 365.')}</${Box}>`, t('Example 2.8', 'مثال 2.8')),
 
         page(html`
           <${H2}>${t('Example 2.8, the other two', 'مثال 2.8: الاتنين الباقيين')}</${H2}>
           ${Sol(['<b>r = 0.4 = a:</b> at the surface.', '<b>عند 0.4:</b> على السطح بالظبط.', tex`E = \dfrac{(8.99\times10^9)(26\times10^{-6})}{(0.4)^2}`, tex`E = 1.46\times10^6 = 1.46\ \mathrm{MN/C}`], ['<b>r = 0.6 &gt; 0.4:</b> outside.', '<b>عند 0.6:</b> أكبر من 0.4، يعني بره.', tex`E = \dfrac{(8.99\times10^9)(26\times10^{-6})}{(0.6)^2}`, tex`E = 6.49\times10^5 = 649\ \mathrm{kN/C}`])}
           ${S('Direction: <b>radially outward</b>, because Q is positive.', 'الاتجاه: <b>لبره في اتجاه نصف القطر</b>، لأن الشحنة موجبة.')}
           <${Grow} />
-          <${Box} kind="watch">${S('<b>649, not 469.</b> The book and the question bank (Q27, key C) print 469: two digits are swapped. The solved sheet and the exam papers print 649. If a paper shows only 469, that is the choice they mean ‡.', '<b>الصح 649 مش 469.</b> الكتاب والبنك (س27، المفتاح C) كاتبين 469: رقمين اتبدلوا. الشيت المحلول والامتحانات كاتبين 649. لو ورقتك فيها 469 بس، يبقى هي اللي يقصدوها ‡.')}</${Box}>`),
+          <${Box} kind="watch">${S('<b>649, not 469.</b> The book and the question bank (Q27, key C) print 469: two digits are swapped. The slides, the solved sheet and the exam papers print 649. If a paper shows only 469, that is the choice they mean.', '<b>الصح 649 مش 469.</b> الكتاب والبنك (س27، المفتاح C) كاتبين 469: رقمين اتبدلوا. السلايد والشيت المحلول والامتحانات كاتبين 649. لو ورقتك فيها 469 بس، يبقى هي اللي يقصدوها.')}</${Box}>`),
 
         two(t('Question bank: inside and surface', 'البنك: جوه وعلى السطح'), mq('b-10', /at 10 cm/), mq('b-40', /at 40 cm/)),
         two(t('Past exams: outside, twice', 'الامتحانات: بره، مرتين'), mq('e-06', /radius 0\.4 m/), mq('e-60', /at 60 cm/)),
@@ -376,11 +384,20 @@
         page(html`
           <${H1}>${t('The infinite rod', 'القضيب اللا نهائي')}</${H1}>
           ${S('A rod of infinite length, charge per unit length λ (C/m). Find E at distance r. Gaussian surface: a <b>cylinder</b> of radius r and length ℓ (Figure 2.7).', 'قضيب طوله لا نهائي وشحنة وحدة الطول λ (وحدتها <bdi dir="ltr">C/m</bdi>). هات المجال على بعد r. سطح جاوس: <b>أسطوانة</b> نصف قطرها r وطولها ℓ (شكل 2.7).')}
-          ${Sol(['Charge inside:', 'الشحنة جوه:', tex`\sum q_{in} = \lambda\ell`], ['Curved surface only: E is along dA and constant, area 2πrℓ. The two ends give no flux ‡.', 'السطح الجانبي بس: المجال مع dA وثابت، والمساحة <bdi dir="ltr">2πrℓ</bdi>. القاعدتين فيضهم صفر ‡.'], ['Gauss:', 'قانون جاوس:', tex`E\,(2\pi r\ell) = \dfrac{\lambda\ell}{\varepsilon_0}`, tex`E = \dfrac{\lambda}{2\pi\varepsilon_0r} = 2k_e\dfrac{\lambda}{r}`])}
+          ${Sol(['Charge inside:', 'الشحنة جوه:', tex`\sum q_{in} = \lambda\ell`], ['Curved surface only: E is along dA and constant, area 2πrℓ. The two ends give no flux: E is parallel to them.', 'السطح الجانبي بس: المجال مع dA وثابت، والمساحة <bdi dir="ltr">2πrℓ</bdi>. القاعدتين فيضهم صفر: المجال موازي لسطحهم.'], ['Gauss:', 'قانون جاوس:', tex`E\,(2\pi r\ell) = \dfrac{\lambda\ell}{\varepsilon_0}`, tex`E = \dfrac{\lambda}{2\pi\varepsilon_0r} = 2k_e\dfrac{\lambda}{r}`])}
           <${Grow} />
           <${Hand} red=${true}>${t('It falls as 1/r, not 1/r².', html`المجال بيقل مع <bdi dir="ltr">1/r</bdi> مش <bdi dir="ltr">1/r²</bdi>.`)}</${Hand}>`, t('The rod', 'القضيب')),
 
         page(html`<${Fig} name="ph-gauss-rod" head=${t('Figure 2.7: which part of the cylinder counts?', 'شكل 2.7: أنهي جزء من الأسطوانة بيتحسب؟')} />`),
+
+        page(html`
+          <${H2}>${t('Slide example: the filament', 'مثال السلايد: الفتيلة')}</${H2}>
+          ${S('A long, straight filament has 90 µC/m. Find E at (a) 10.0 cm, (b) 20.0 cm and (c) 100 cm from it, measured perpendicular to its length.', 'فتيلة طويلة مستقيمة عليها <bdi dir="ltr">90 µC/m</bdi>. هات المجال على بعد <bdi dir="ltr">10.0 cm</bdi> و <bdi dir="ltr">20.0 cm</bdi> و <bdi dir="ltr">100 cm</bdi>، والمسافة عمودي على طولها.')}
+          ${Sol(['Rod law, r in metres. At 10.0 cm:', 'قانون القضيب والمسافة بالمتر. عند <bdi dir="ltr">10.0 cm</bdi>:', tex`E = \dfrac{2(8.99\times10^9)(90\times10^{-6})}{0.100}`, tex`E = 1.62\times10^7\ \mathrm{N/C} = 16.2\ \mathrm{MN/C}`], ['At 20.0 cm, twice as far, half the field:', 'عند <bdi dir="ltr">20.0 cm</bdi>، ضعف المسافة ونص المجال:', tex`E = 8.09\ \mathrm{MN/C}`], ['At 100 cm, ten times as far, one tenth:', 'عند <bdi dir="ltr">100 cm</bdi>، عشر أضعاف المسافة وعُشر المجال:', tex`E = 1.62\ \mathrm{MN/C}`])}
+          <${Grow} />
+          <${Hand}>${t('Compute once, then use 1/r.', html`احسب مرة، وبعدها استخدم <bdi dir="ltr">1/r</bdi>.`)}</${Hand}>`),
+
+        one(t('The filament as a choice question', 'الفتيلة كسؤال اختياري'), mq('l-fil', /long, straight filament/), undefined, t('Lecture example', 'مثال المحاضرة')),
 
         page(html`
           <${H2}>${t('Sheet 2, Q16: a cylindrical shell', 'شيت 2 س16: قشرة أسطوانية')}</${H2}>

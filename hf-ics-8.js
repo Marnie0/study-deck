@@ -168,7 +168,7 @@
           ${mq('q-con', /three algorithm constructs/)}`),
         page(html`
           <${Fig} name="ic-constructs" head=${t('The three constructs', 'التلات تركيبات')} />
-          <${Box} kind="watch">${S('The circulated solution of Sheet 3 marks "Input, output, process". Those are the parts of a <b>problem</b>, not the constructs ‡.', 'حل Sheet 3 المتداول معلّم على "المدخلات والمخرجات والعملية": دي أجزاء <b>المشكلة</b> ‡.')}</${Box}>`),
+          <${Box} kind="watch">${S('The printed solution of Sheet 3 marks "Input, output, process". The course book (Ch. 8) names <b>sequence, selection, repetition</b>.', 'حل Sheet 3 المطبوع معلّم على "المدخلات والمخرجات والعملية". وكتاب الكورس (شابتر 8) بيقول <b>التتابع والاختيار والتكرار</b>.')}</${Box}>`),
 
         page(html`
           <${H2}>${t('Flowchart', 'الـ flowchart')}</${H2}>
@@ -442,8 +442,8 @@
 
 
         page(html`
-          <${Bullets} items=${A ? ['الـ <b>algorithm</b>: حل متسلسل لأي مشكلة، وله 6 خصائص.', 'مرحلتين: حل المشكلة وبعدها التنفيذ. و 7 خطوات برمجة.', 'الـ <b>pseudocode</b> بالكلام، والـ <b>flowchart</b> بالرسم. 6 مميزات و 4 عيوب.', 'الـ oval بداية ونهاية، والـ parallelogram إدخال وإخراج، والـ rectangle حساب، والـ diamond قرار.', 'تلات تركيبات: sequence و selection و repetition ‡.', 'الـ diamond ليه خطين: Yes و No.', 'التقديرات من <b>أعلى حد وانزل</b>.', 'الـ loop: بداية، وشرط، وتغيير. Sum و Count بصفر، و Fact بواحد.', 'جاوب <b>بالاتنين</b>، وجرّب بأرقام سهلة.']
-            : ['<b>Algorithm:</b> a sequential solution of any problem, with 6 properties.', 'Two phases: problem solving, then implementation. 7 programming steps.', '<b>Pseudocode</b> is textual, a <b>flowchart</b> is schematic. 6 merits, 4 demerits.', 'Oval start/end, parallelogram input/output, rectangle process, diamond decision.', 'Three constructs: sequence, selection, repetition ‡.', 'A diamond has two exits, marked Yes and No.', 'Grades: from the <b>highest limit down</b>.', 'A loop: start, condition, change. Sum and Count start at 0, Fact at 1.', 'Give <b>both</b> forms, and test with easy numbers.']} />`, t('Bullet points', 'الخلاصة')),
+          <${Bullets} items=${A ? ['الـ <b>algorithm</b>: حل متسلسل لأي مشكلة، وله 6 خصائص.', 'مرحلتين: حل المشكلة وبعدها التنفيذ. و 7 خطوات برمجة.', 'الـ <b>pseudocode</b> بالكلام، والـ <b>flowchart</b> بالرسم. 6 مميزات و 4 عيوب.', 'الـ oval بداية ونهاية، والـ parallelogram إدخال وإخراج، والـ rectangle حساب، والـ diamond قرار.', 'تلات تركيبات: sequence و selection و repetition.', 'الـ diamond ليه خطين: Yes و No.', 'التقديرات من <b>أعلى حد وانزل</b>.', 'الـ loop: بداية، وشرط، وتغيير. Sum و Count بصفر، و Fact بواحد.', 'جاوب <b>بالاتنين</b>، وجرّب بأرقام سهلة.']
+            : ['<b>Algorithm:</b> a sequential solution of any problem, with 6 properties.', 'Two phases: problem solving, then implementation. 7 programming steps.', '<b>Pseudocode</b> is textual, a <b>flowchart</b> is schematic. 6 merits, 4 demerits.', 'Oval start/end, parallelogram input/output, rectangle process, diamond decision.', 'Three constructs: sequence, selection, repetition.', 'A diamond has two exits, marked Yes and No.', 'Grades: from the <b>highest limit down</b>.', 'A loop: start, condition, change. Sum and Count start at 0, Fact at 1.', 'Give <b>both</b> forms, and test with easy numbers.']} />`, t('Bullet points', 'الخلاصة')),
 
         page(html`
           <div className="hf-end">

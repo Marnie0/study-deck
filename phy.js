@@ -275,7 +275,8 @@ COURSES.phy = {
       "<b>Stable?</b> Yes, <b>if the third bead has a positive charge</b>: moved toward one end, that end repels it more strongly and pushes it back. A negative bead moved toward one end is attracted there more strongly and runs away, so it is unstable ‡.",
       "<b>Q4. Given (figure):</b> equilateral triangle, side 0.50 m: 2.00 µC at the origin, −4.00 µC on the +x axis, 7.00 µC at the top. Force on the <b>7.00 µC</b>. From 2.00 µC (repulsion, up and right): \\[F_1=\\frac{8.99\\times10^9(7\\times10^{-6})(2\\times10^{-6})}{(0.5)^2}=0.503\\ \\mathrm N\\] From −4.00 µC (attraction, down and right): \\[F_2=\\frac{8.99\\times10^9(7\\times10^{-6})(4\\times10^{-6})}{(0.5)^2}=1.01\\ \\mathrm N\\]",
       "<b>Components:</b> \\[F_x=0.503\\cos60^\\circ+1.01\\cos60^\\circ\\] \\[F_x=0.755\\ \\mathrm N\\] \\[F_y=0.503\\sin60^\\circ-1.01\\sin60^\\circ\\] \\[F_y=-0.436\\ \\mathrm N\\]",
-      "<b>Result:</b> \\[\\vec F=(0.755\\,\\hat i-0.436\\,\\hat j)\\ \\mathrm N\\] \\[F=\\sqrt{0.755^2+0.436^2}=0.872\\ \\mathrm N\\] at an angle of 330° (30° below the +x axis)."
+      "<b>Result:</b> \\[\\vec F=(0.755\\,\\hat i-0.436\\,\\hat j)\\ \\mathrm N\\] \\[F=\\sqrt{0.755^2+0.436^2}=0.872\\ \\mathrm N\\] at an angle of 330° (30° below the +x axis).",
+      "<b>Q4 in the 2023-24 book.</b> The same triangle, but the force on the <b>−4.00 µC</b> charge. Both other charges are positive, so both <b>attract</b> it. From 2.00 µC (left): \\[F_1=\\frac{8.99\\times10^9(4\\times10^{-6})(2\\times10^{-6})}{(0.5)^2}=0.288\\ \\mathrm N\\] From 7.00 µC (up and left, 60° above the −x axis): \\[F_2=\\frac{8.99\\times10^9(4\\times10^{-6})(7\\times10^{-6})}{(0.5)^2}=1.01\\ \\mathrm N\\] \\[F_x=-0.288-1.01\\cos60^\\circ=-0.791\\ \\mathrm N\\] \\[F_y=1.01\\sin60^\\circ=0.872\\ \\mathrm N\\] \\[F=\\sqrt{0.791^2+0.872^2}=1.18\\ \\mathrm N\\] at 132° from the +x axis (47.8° above the −x axis). The book gives no solution; this one is ours."
      ],
      "fig": [
       "ph-bead"
@@ -878,6 +879,29 @@ COURSES.phy = {
      "src": "Sheet (question bank)"
     },
     {
+     "q": "Three point charges are at the corners of an equilateral triangle of side 0.50 m: 2.00 µC at the origin, 7.00 µC at the top corner and −4.00 µC on the +x axis. The magnitude of the resultant electric force on the −4.00 µC charge is:",
+     "o": [
+      [
+       "\\(0.872\\ \\mathrm N\\)",
+       "This is the resultant on the 7.00 µC charge (Sheet 1, Q4 in the 2022-23 book). Here it is only the y component, \\(F_y=1.01\\sin60^\\circ\\)."
+      ],
+      [
+       "\\(1.29\\ \\mathrm N\\)",
+       "This adds the two sizes, 0.288 + 1.01. The forces are 60° apart, so they must be added as vectors."
+      ],
+      [
+       "\\(0.719\\ \\mathrm N\\)",
+       "This subtracts the two sizes, 1.01 − 0.288. Both charges attract the −4.00 µC charge, so nothing cancels in x."
+      ],
+      [
+       "\\(1.18\\ \\mathrm N\\)",
+       "Correct. \\(F_x=-0.288-1.01\\cos60^\\circ=-0.791\\) and \\(F_y=1.01\\sin60^\\circ=0.872\\), so \\(F=1.18\\ \\mathrm N\\), up and to the left."
+      ]
+     ],
+     "a": 3,
+     "src": "Book sheet 1"
+    },
+    {
      "q": "Electrical force exerted by two-point charges on each other is inversely proportional to:",
      "o": [
       [
@@ -1105,7 +1129,7 @@ COURSES.phy = {
     {
      "h": "Example 2.2: field of two charges at P(0, 0.4)",
      "pts": [
-      "<b>Given.</b> \\(q_1=7\\ \\mu\\mathrm C\\) at the origin, \\(q_2=-5\\ \\mu\\mathrm C\\) on the x axis 0.30 m from the origin. Find \\(\\vec E\\) at \\(P(0,\\,0.4)\\ \\mathrm m\\). (The book's question prints \\(q_2=5\\ \\mu\\mathrm C\\), but its figure and solution use \\(-5\\ \\mu\\mathrm C\\) ‡.)",
+      "<b>Given.</b> \\(q_1=7\\ \\mu\\mathrm C\\) at the origin, \\(q_2=-5\\ \\mu\\mathrm C\\) on the x axis 0.30 m from the origin. Find \\(\\vec E\\) at \\(P(0,\\,0.4)\\ \\mathrm m\\). (The 2022-23 book prints \\(q_2=5\\ \\mu\\mathrm C\\) in the question; the slides and the 2023-24 book print \\(-5\\ \\mu\\mathrm C\\), as the figure and the solution do.)",
       "<b>Distances.</b> \\(r_1=0.4\\ \\mathrm m\\). \\(r_2\\) is the hypotenuse: \\[r_2=\\sqrt{0.3^2+0.4^2}=0.5\\ \\mathrm m\\] so \\(\\cos\\theta=\\frac35\\) and \\(\\sin\\theta=\\frac45\\).",
       "<b>Sizes.</b> \\[E_1=\\frac{8.99\\times10^9\\times7\\times10^{-6}}{(0.4)^2}\\] \\[E_1=3.9\\times10^5\\ \\mathrm{N/C}\\] \\[E_2=\\frac{8.99\\times10^9\\times5\\times10^{-6}}{(0.5)^2}\\] \\[E_2=1.8\\times10^5\\ \\mathrm{N/C}\\]",
       "<b>Components.</b> \\(\\vec E_1\\) has only a y component, upward (away from +7 µC). \\(\\vec E_2\\) points toward the −5 µC charge: x component \\(+\\frac35E_2\\), y component \\(-\\frac45E_2\\). \\[\\vec E_1=3.9\\times10^5\\,\\hat j\\] \\[\\vec E_2=1.1\\times10^5\\,\\hat i-1.4\\times10^5\\,\\hat j\\]",
@@ -1151,7 +1175,7 @@ COURSES.phy = {
       "<b>Step 4, the exact field.</b> \\[E=k_e\\frac{2qa}{(y^2+a^2)^{3/2}}\\]",
       "<b>Step 5, far away.</b> Because \\(y\\gg a\\) we can neglect \\(a^2\\) compared to \\(y^2\\), and \\((y^2)^{3/2}=y^3\\): \\[\\boxed{E=k_e\\frac{2qa}{y^3}}\\] Direction: along +x, parallel to the line from +q to −q.",
       "Far from a dipole the field falls as \\(1/y^3\\), <b>faster</b> than the \\(1/r^2\\) of a single charge, because the two opposite charges nearly cancel ‡. If the positions are swapped (+q on the right), only the direction is reversed ‡.",
-      "<b>Same idea, other axis.</b> +q at (0, 1), −q at (0, −1), point (1, 0): the x parts cancel and the y parts add, so the field is along the <b>negative y axis</b>, again from the + side toward the − side."
+      "<b>Same idea, other axis (slide example, and True/False in January 2025/26).</b> +q at (0, 1), −q at (0, −1), point (1, 0): the x parts cancel and the y parts add, so the field is along the <b>negative y axis</b>, again from the + side toward the − side. The slide's choices are \\(\\hat i+\\hat j\\), \\(\\hat i-\\hat j\\), \\(-\\hat j\\) and \\(-\\hat i\\): the answer is \\(-\\hat j\\)."
      ],
      "fig": [
       "ph-dipole-proof"
@@ -1170,8 +1194,9 @@ COURSES.phy = {
       "<b>Rule 1 (direction).</b> The electric field vector \\(\\vec E\\) is <b>tangent</b> to the electric field line at each point. The line has a direction, shown by an arrowhead, the same as that of the electric field vector.",
       "<b>Rule 2 (strength).</b> The <b>number of lines per unit area</b> through a surface perpendicular to the lines is <b>proportional to the magnitude</b> of the field in that region. So the lines are <b>close together where the field is strong</b> and <b>far apart where it is weak</b>.",
       "<b>Figure 2.3, one point charge.</b> (a) For a <b>positive</b> point charge the lines are directed <b>radially outward</b>. (b) For a <b>negative</b> point charge they are directed <b>radially inward</b>. The figure shows only the lines that lie in the plane of the page.",
-      "<b>Two rules needed to read the figures of the sheet and the bank ‡:</b><br>(1) Lines <b>begin on positive charges and end on negative charges</b> (or go to infinity when there is extra charge).<br>(2) The <b>number of lines</b> leaving a + charge or entering a − charge is <b>proportional to the size of the charge</b>.",
-      "Two field lines <b>never cross</b>: at a crossing point the field would have two directions, which is impossible ‡."
+      "<b>Two rules needed to read the figures of the sheet and the bank (slides):</b><br>(1) The lines must <b>begin on positive charges and end on negative charges</b> (or at infinity).<br>(2) The <b>number of lines</b> leaving a positive charge, or approaching a negative charge, is <b>proportional to the magnitude of the charge</b>.",
+      "Electric field lines <b>cannot cross</b> (slides and 2023-24 book): only one line can pass through a single point. At a crossing point the field would have two directions.",
+      "<b>Slide figure, two charges.</b> <b>Like charges (+ +):</b> the lines of the two charges bend away from each other and none joins them. <b>Opposite charges (+ −):</b> the lines leave the + charge and end on the − charge; this pair is called an <b>electric dipole</b>. In both, \\(\\vec E\\) at any point is the tangent to the line there. As we move away from a charge, the <b>density of the lines decreases</b>, so the field gets weaker."
      ],
      "fig": [
       "ph-field-lines"
@@ -2142,7 +2167,8 @@ COURSES.phy = {
       "The number of lines per unit area (the line density) is proportional to the magnitude of the field. So the total number of lines through the surface is proportional to the product \\(EA\\).",
       "<b>Definition:</b> the product of the magnitude of the electric field \\(E\\) and the surface area \\(A\\) perpendicular to the field is called the <b>electric flux</b> \\(\\Phi_E\\): \\[\\Phi_E=EA\\]",
       "<b>Unit:</b> newton-metre squared per coulomb, \\(\\mathrm{N\\cdot m^2/C}\\).",
-      "<b>Electric flux is proportional to the number of electric field lines penetrating some surface.</b> (The book prints this sentence in bold.)"
+      "<b>Electric flux is a measure of the number of electric field lines penetrating some surface of area A.</b> (The slides and the 2023-24 book print this sentence; the 2022-23 book writes \"is proportional to the number\".)",
+      "<b>Line of force</b> (another name for a field line): an <b>imaginary line</b> drawn so that its direction at any point is the same as the direction of the field at that point."
      ],
      "fig": [
       "ph-flux-lines"
@@ -2162,7 +2188,8 @@ COURSES.phy = {
       "<b>Trap:</b> \\(\\theta\\) is measured from the <b>normal</b>, not from the surface. If a problem gives the angle between the field and the surface itself, use \\(90^\\circ\\) minus that angle ‡",
       "<b>General definition.</b> For a small element of area \\(dA\\): \\[d\\Phi_E=E\\,dA\\cos\\theta\\] For a <b>closed surface</b> the number of elements approaches infinity and the sum becomes an integral: \\[\\Phi_E=\\oint d\\Phi_E=\\oint E\\,dA\\cos\\theta\\]",
       "The scalar product of two vectors is \\(\\vec A\\cdot\\vec B=AB\\cos\\theta\\), so the same definition is written \\[\\Phi_E=\\oint\\vec E\\cdot d\\vec A\\] The vector \\(d\\vec A\\) is perpendicular to the surface, and on a closed surface it points <b>outward</b>, as the arrows of Figure 2.5 show.",
-      "<b>Sign of the flux:</b> <b>positive</b> when \\(\\theta=0^\\circ\\) (lines leave the closed surface), <b>negative</b> when \\(\\theta=180^\\circ\\) (lines enter it), <b>zero</b> when \\(\\theta=90^\\circ\\) (lines slide along the surface)."
+      "<b>Sign of the flux:</b> <b>positive</b> when \\(\\theta=0^\\circ\\) (lines leave the closed surface), <b>negative</b> when \\(\\theta=180^\\circ\\) (lines enter it), <b>zero</b> when \\(\\theta=90^\\circ\\) (lines slide along the surface).",
+      "<b>The slides sort the flux into three cases.</b> Case one: a plane surface <b>perpendicular</b> to a uniform field, \\(\\Phi_E=EA\\). Case two: a plane surface whose normal makes an angle \\(\\theta\\) with a uniform field, \\(\\Phi_E=EA\\cos\\theta\\). Case three: the field is <b>nonuniform</b> over the surface, so integrate the normal component of the field, \\(\\Phi_E=\\oint E\\,dA\\cos\\theta\\)."
      ],
      "formula": [
       "flux = E A cos(theta)",
@@ -2181,14 +2208,15 @@ COURSES.phy = {
      }
     },
     {
-     "h": "Example 2.5: net flux through a cube in a uniform field",
+     "h": "Net flux in a uniform field: the cube (Example 2.5) and the closed cylinder",
      "pts": [
       "<b>Question:</b> a uniform electric field \\(E\\) is oriented in the \\(x\\) direction. Find the net electric flux through the surface of a cube of edge length \\(\\ell\\) (Figure 2.5).",
       "<b>Idea:</b> the net flux is the <b>sum of the fluxes through all six faces</b>. The field is uniform, so \\(E\\) comes out of each integral and \\(\\int dA=A\\), where \\(A=\\ell^2\\).",
       "<b>Face 1</b> (the field enters): \\(\\vec E\\) is anti-parallel to \\(d\\vec A\\), \\(\\theta=180^\\circ\\), \\(\\cos180^\\circ=-1\\), so the flux is \\(-EA\\).",
       "<b>Face 2</b> (the field leaves): \\(\\vec E\\) is parallel to \\(d\\vec A\\), \\(\\theta=0^\\circ\\), \\(\\cos0^\\circ=1\\), so the flux is \\(+EA\\).",
       "<b>Faces 3, 4, 5 and 6:</b> \\(\\vec E\\) is perpendicular to \\(d\\vec A\\), \\(\\theta=90^\\circ\\), \\(\\cos90^\\circ=0\\), so each flux is 0.",
-      "<b>Total over the six faces:</b> \\[\\Phi_E=-EA+EA+0+0+0+0=0\\] Every line that enters the cube also leaves it, because there is no charge inside."
+      "<b>Total over the six faces:</b> \\[\\Phi_E=-EA+EA+0+0+0+0=0\\] Every line that enters the cube also leaves it, because there is no charge inside.",
+      "<b>Slide example, closed cylinder.</b> What is the electric flux for a closed cylinder of radius \\(R\\) immersed in a uniform electric field that is parallel to its axis? Add three parts, each flat end having area \\(A=\\pi R^2\\):<br>(1) the end where the field enters, \\(\\theta=180^\\circ\\): \\(-EA\\)<br>(2) the curved side, \\(\\theta=90^\\circ\\): 0<br>(3) the end where the field leaves, \\(\\theta=0^\\circ\\): \\(+EA\\) \\[\\Phi_E=-EA+0+EA=0\\] Any closed surface in a uniform field gives zero when no charge is inside it."
      ],
      "fig": [
       "ph-flux-cube"
@@ -2210,7 +2238,7 @@ COURSES.phy = {
       "<b>Step 2.</b> The field lines are directed radially outward, so they are perpendicular to the surface at every point: \\(\\vec E\\) is parallel to \\(d\\vec A\\) and \\(\\cos\\theta=1\\).",
       "<b>Step 3.</b> Multiply by the area of the sphere, \\(4\\pi r^2\\), and use \\(k_e=\\frac1{4\\pi\\varepsilon_0}\\): \\[\\Phi_E=EA=\\frac{k_eq}{r^2}\\,(4\\pi r^2)\\] \\[\\Phi_E=\\frac{q}{4\\pi\\varepsilon_0r^2}\\,(4\\pi r^2)=\\frac q{\\varepsilon_0}\\] The radius cancels, so the size of the sphere does not matter.",
       "<b>Many charges:</b> the field is the vector sum \\(\\vec E_1+\\vec E_2+\\vec E_3+\\dots\\), so the fluxes add: \\[\\Phi_E=\\oint(\\vec E_1+\\vec E_2+\\dots)\\cdot d\\vec A\\] \\[\\Phi_E=\\frac{q_1}{\\varepsilon_0}+\\frac{q_2}{\\varepsilon_0}+\\frac{q_3}{\\varepsilon_0}+\\dots=\\frac{\\sum q_{in}}{\\varepsilon_0}\\]",
-      "<b>Add the charges with their signs.</b> A charge <b>outside</b> the closed surface gives zero net flux: each of its lines that enters also leaves. It still changes the field \\(E\\) at points on the surface ‡"
+      "<b>Add the charges with their signs.</b> A charge <b>outside</b> the closed surface gives <b>zero net flux</b>: the number of field lines entering the surface equals the number leaving it, because the surface surrounds no electric charge (slide). It still changes the field \\(E\\) at points on the surface ‡"
      ],
      "fig": [
       "ph-gauss-radius"
@@ -2248,10 +2276,10 @@ COURSES.phy = {
      "h": "Using Gauss's law to find E: the solid sphere, outside and inside",
      "pts": [
       "<b>The method in four steps:</b> (1) choose a gaussian surface with the symmetry of the charge, so that \\(E\\) is constant on it; (2) write the flux as \\(E\\) times the area where \\(\\theta=0\\); (3) find the charge inside, \\(q_{in}\\); (4) put flux \\(=q_{in}/\\varepsilon_0\\) and solve for \\(E\\).",
-      "<b>The problem (2.6.1):</b> an <b>insulating solid sphere</b> of radius \\(a\\) carries a total positive charge \\(Q\\), spread uniformly in its volume. The section title in the book says \"spherical conductors\", but the text, the figures and the results are for an insulating sphere ‡",
+      "<b>The problem (\"volume charge distribution\"):</b> an <b>insulating solid sphere</b> of radius \\(a\\) carries a total positive charge \\(Q\\), spread uniformly in its volume. The section title in the book says \"spherical conductors\", but the text, the figures and the results are for an insulating sphere ‡",
       "<b>(A) Outside, \\(r\\gt a\\).</b> The charge is spherically symmetric, so take a gaussian sphere of radius \\(r\\) around it (Figure 2.6a). \\(E\\) is constant on it, and all of \\(Q\\) is inside: \\[E\\,(4\\pi r^2)=\\frac Q{\\varepsilon_0}\\] \\[E=\\frac Q{4\\pi\\varepsilon_0r^2}=\\frac{k_eQ}{r^2}\\quad(r\\gt a)\\] It is the same as the field of a point charge \\(Q\\) at the centre.",
       "<b>(B) Inside, \\(r\\lt a\\).</b> Take a smaller gaussian sphere of radius \\(r\\), concentric with the charged one (Figure 2.6b). Its volume is \\(V^*\\), and the charge inside it is <b>less than \\(Q\\)</b>. With \\(\\rho\\) the charge per unit volume: \\[q_{in}=\\rho V^*=\\rho\\,\\tfrac43\\pi r^3\\]",
-      "Gauss's law then gives \\[E\\,(4\\pi r^2)=\\frac{\\rho\\,\\frac43\\pi r^3}{\\varepsilon_0}\\] \\[E=\\frac{\\rho r}{3\\varepsilon_0}\\] The book prints this middle line as \\(4\\rho r/3\\varepsilon_0\\); the 4 cancels with the 4 of \\(4\\pi r^2\\), and the book's final equation is right ‡",
+      "Gauss's law then gives \\[E\\,(4\\pi r^2)=\\frac{\\rho\\,\\frac43\\pi r^3}{\\varepsilon_0}\\] \\[E=\\frac{\\rho r}{3\\varepsilon_0}\\] The book prints this middle line as \\(4\\rho r/3\\varepsilon_0\\); the 4 cancels with the 4 of \\(4\\pi r^2\\). The slide has it right, \\(\\rho r/3\\varepsilon_0\\), and the final equation is the same in both.",
       "Now put \\(\\rho=\\frac{Q}{\\frac43\\pi a^3}\\) and \\(k_e=\\frac1{4\\pi\\varepsilon_0}\\): \\[E=\\frac{Qr}{4\\pi\\varepsilon_0a^3}=k_e\\frac Q{a^3}\\,r\\quad(r\\lt a)\\] The field inside is <b>proportional to \\(r\\)</b>, and \\(E\\to0\\) as \\(r\\to0\\).",
       "<b>(C) At the surface, \\(r=a\\).</b> Coming from the outside or from the inside gives the same value: \\[E=\\lim_{r\\to a}\\frac{k_eQ}{r^2}=\\frac{k_eQ}{a^2}\\] \\[E=\\lim_{r\\to a}k_e\\frac Q{a^3}r=\\frac{k_eQ}{a^2}\\]",
       "<b>Graph of \\(E\\) against \\(r\\)</b> (it follows from the two formulas ‡): a straight line from 0 at the centre up to the greatest value \\(k_eQ/a^2\\) at the surface, then a curve that falls as \\(1/r^2\\)."
@@ -2278,22 +2306,23 @@ COURSES.phy = {
       "<b>Question:</b> a solid sphere of radius 40.0 cm has a total positive charge of \\(26.0\\ \\mathrm{\\mu C}\\) uniformly distributed throughout its volume. Calculate the magnitude of the electric field (a) 0 cm, (b) 10.0 cm, (c) 40.0 cm and (d) 60.0 cm from the centre.",
       "<b>Given:</b> \\(a=0.4\\ \\mathrm m\\), \\(Q=26\\times10^{-6}\\ \\mathrm C\\), \\(k_e=8.99\\times10^9\\ \\mathrm{N\\cdot m^2/C^2}\\). <b>First compare \\(r\\) with \\(a\\)</b> to choose the law.",
       "<b>(a)</b> \\(r=0\\), inside: \\[E=\\frac{k_eQ}{a^3}\\,(0)=0\\]",
-      "<b>(b)</b> \\(r=0.1\\lt 0.4\\), inside: \\[E=\\frac{k_eQ\\,r}{a^3}\\] \\[E=\\frac{(8.99\\times10^9)(26\\times10^{-6})(0.1)}{(0.4)^3}\\] \\[E=3.65\\times10^5\\ \\mathrm{N/C}=365\\ \\mathrm{kN/C}\\] The book prints \\((0.1)^2\\) in this line; it must be 0.1, and 365 is right only with 0.1 ‡",
+      "<b>(b)</b> \\(r=0.1\\lt 0.4\\), inside: \\[E=\\frac{k_eQ\\,r}{a^3}\\] \\[E=\\frac{(8.99\\times10^9)(26\\times10^{-6})(0.1)}{(0.4)^3}\\] \\[E=3.65\\times10^5\\ \\mathrm{N/C}=365\\ \\mathrm{kN/C}\\] The book prints \\((0.1)^2\\) in this line; it must be 0.1, as in the slide and the solved sheet, and 365 is right only with 0.1.",
       "<b>(c)</b> \\(r=a=0.4\\), at the surface: \\[E=\\frac{k_eQ}{r^2}=\\frac{(8.99\\times10^9)(26\\times10^{-6})}{(0.4)^2}\\] \\[E=1.46\\times10^6\\ \\mathrm{N/C}=1.46\\ \\mathrm{MN/C}\\]",
       "<b>(d)</b> \\(r=0.6\\gt 0.4\\), outside: \\[E=\\frac{k_eQ}{r^2}=\\frac{(8.99\\times10^9)(26\\times10^{-6})}{(0.6)^2}\\] \\[E=6.49\\times10^5\\ \\mathrm{N/C}=649\\ \\mathrm{kN/C}\\]",
-      "<b>649, not 469.</b> The book's example and the question bank (Q27, key C) print <b>469</b>: two digits are swapped. The solved Sheet 2 and the exam papers print <b>649</b>, and the calculation gives 649. If a paper shows only 469, that is the choice they mean ‡",
+      "<b>649, not 469.</b> The book's example and the question bank (Q27, key C) print <b>469</b>: two digits are swapped. The slides, the solved Sheet 2 and the exam papers print <b>649</b>, and the calculation gives 649. If a paper shows only 469, that is the choice they mean.",
       "<b>Direction</b> of the field in every part where it is not zero: <b>radially outward</b>, because \\(Q\\) is positive.",
       "<b>The version in the book's own sheet (Q15):</b> \\(a=50\\ \\mathrm{cm}\\), same \\(Q\\), at 0, 20, 50 and 60 cm.<br>(a) 0. (b) inside: \\[E=\\frac{(8.99\\times10^9)(26\\times10^{-6})(0.2)}{(0.5)^3}=374\\ \\mathrm{kN/C}\\] (c) surface: \\[E=\\frac{(8.99\\times10^9)(26\\times10^{-6})}{(0.5)^2}=935\\ \\mathrm{kN/C}\\] (d) outside: \\(E=649\\ \\mathrm{kN/C}\\) again, because outside only \\(Q\\) and \\(r\\) matter, not \\(a\\)."
      ]
     },
     {
-     "h": "Infinite rod (line of charge)",
+     "h": "Infinite rod (line of charge) and the filament example",
      "pts": [
-      "<b>The problem (2.6.2):</b> a rod of infinite length is uniformly charged, with charge per unit length \\(\\lambda\\). Find the field at distance \\(r\\) from it.",
+      "<b>The problem (2.6.2, \"linear charge distribution\"):</b> a rod of infinite length is uniformly charged, with charge per unit length \\(\\lambda\\). Find the field at distance \\(r\\) from it.",
       "<b>Gaussian surface:</b> a <b>cylinder</b> of radius \\(r\\) and length \\(\\ell\\) around the rod (Figure 2.7). The charge inside it is \\(\\sum q_{in}=\\lambda\\ell\\).",
-      "<b>Flux:</b> on the curved surface \\(\\vec E\\) has the same direction as \\(d\\vec A\\), so \\(\\theta=0\\), \\(\\cos0=1\\), and \\(E\\) is constant. The area of the curved surface is \\(A=2\\pi r\\ell\\). The two flat ends give no flux, because there \\(\\vec E\\) is perpendicular to \\(d\\vec A\\) ‡",
+      "<b>Flux:</b> on the curved surface \\(\\vec E\\) has the same direction as \\(d\\vec A\\), so \\(\\theta=0\\), \\(\\cos0=1\\), and \\(E\\) is constant. The area of the curved surface is \\(A=2\\pi r\\ell\\). The two flat ends give no flux, because \\(\\vec E\\) is parallel to those surfaces, so it is perpendicular to their \\(d\\vec A\\).",
       "<b>Result:</b> \\[E\\,(2\\pi r\\ell)=\\frac{\\lambda\\ell}{\\varepsilon_0}\\] \\[E=\\frac{\\lambda}{2\\pi\\varepsilon_0r}=2k_e\\frac\\lambda r\\] The length \\(\\ell\\) cancels, and the field falls as \\(1/r\\), not \\(1/r^2\\).",
-      "<b>Worked example (ours):</b> \\(\\lambda=6\\times10^{-9}\\ \\mathrm{C/m}\\), \\(r=0.3\\ \\mathrm m\\): \\[E=\\frac{2(8.99\\times10^9)(6\\times10^{-9})}{0.3}=360\\ \\mathrm{N/C}\\]"
+      "<b>Worked example (ours):</b> \\(\\lambda=6\\times10^{-9}\\ \\mathrm{C/m}\\), \\(r=0.3\\ \\mathrm m\\): \\[E=\\frac{2(8.99\\times10^9)(6\\times10^{-9})}{0.3}=360\\ \\mathrm{N/C}\\]",
+      "<b>Slide example.</b> The charge per unit length on a long, straight filament is \\(90\\ \\mathrm{\\mu C/m}\\). Find the electric field (a) 10.0 cm, (b) 20.0 cm and (c) 100 cm from the filament, where distances are measured perpendicular to the length of the filament.<br><b>Law:</b> \\(E=2k_e\\lambda/r\\), with \\(r\\) in metres.<br><b>(a)</b> \\[E=\\frac{2(8.99\\times10^9)(90\\times10^{-6})}{0.100}\\] \\[E=1.62\\times10^7\\ \\mathrm{N/C}=16.2\\ \\mathrm{MN/C}\\] <b>(b)</b> \\[E=\\frac{2(8.99\\times10^9)(90\\times10^{-6})}{0.200}=8.09\\ \\mathrm{MN/C}\\] <b>(c)</b> \\[E=\\frac{2(8.99\\times10^9)(90\\times10^{-6})}{1.00}=1.62\\ \\mathrm{MN/C}\\] Twice the distance gives half the field, and ten times the distance gives one tenth."
      ],
      "formula": [
       "q_in = lambda * L",
@@ -2313,7 +2342,7 @@ COURSES.phy = {
     {
      "h": "Infinite sheets and plates",
      "pts": [
-      "<b>Thin infinite insulating sheet (2.6.3),</b> uniform surface charge density \\(\\sigma\\) (charge per unit area). The gaussian surface is a <b>cylinder</b> of base area \\(A\\) that passes through the sheet (Figure 2.8).",
+      "<b>Thin infinite insulating sheet (2.6.3, \"surface charge distribution\"),</b> uniform surface charge density \\(\\sigma\\) (charge per unit area). The gaussian surface is a <b>cylinder</b> of base area \\(A\\) that passes through the sheet (Figure 2.8).",
       "The field is perpendicular to the sheet and points outward, so the flux through the <b>curved surface is zero</b>. The field is parallel to \\(d\\vec A\\) at the bases, so each end gives \\(EA\\). Two ends: \\[\\Phi_E=2EA=\\frac{\\sigma A}{\\varepsilon_0}\\] \\[E=\\frac{\\sigma}{2\\varepsilon_0}\\]",
       "The distance does not appear in the formula: the field of an infinite sheet is <b>the same at every distance</b> ‡",
       "<b>Thin infinite conducting plate, charged uniformly (2.6.4,</b> Figure 2.9): \\[\\Phi_E=EA=\\frac{\\sigma A}{\\varepsilon_0}\\] \\[E=\\frac{\\sigma}{\\varepsilon_0}\\] Only one end counts: the other end of the cylinder lies inside the conductor, where the field is zero. Here \\(\\sigma\\) is the charge per unit area of <b>one face</b> ‡",
@@ -2577,6 +2606,11 @@ COURSES.phy = {
      "Determine the magnitude of the electric field at the surface of a lead-208 nucleus, which contains 82 protons and 126 neutrons. Assume the lead nucleus has a volume 208 times that of one proton, and consider a proton to be a sphere of radius \\(1.2\\times10^{-15}\\) m.",
      "Radius of the nucleus (volume goes with the cube of the radius): \\[a=\\sqrt[3]{208}\\,(1.2\\times10^{-15})=7.11\\times10^{-15}\\ \\mathrm m\\] Charge (protons only): \\[Q=82(1.6\\times10^{-19})=1.31\\times10^{-17}\\ \\mathrm C\\] Field at the surface of a uniformly charged sphere: \\[E=\\frac{k_eQ}{a^2}=\\frac{(8.99\\times10^9)(1.312\\times10^{-17})}{(7.11\\times10^{-15})^2}\\] \\[E=2.33\\times10^{21}\\ \\mathrm{N/C}\\]",
      "Book Sheet 2, Q19"
+    ],
+    [
+     "The charge per unit length on a long, straight filament is 90 µC/m. Find the electric field (a) 10.0 cm, (b) 20.0 cm, and (c) 100 cm from the filament, where distances are measured perpendicular to the length of the filament.",
+     "Infinite line of charge: \\(E=2k_e\\lambda/r\\), r in metres. (a) \\[E=\\frac{2(8.99\\times10^9)(90\\times10^{-6})}{0.100}\\] \\[E=1.62\\times10^7\\ \\mathrm{N/C}=16.2\\ \\mathrm{MN/C}\\] (b) \\[E=\\frac{2(8.99\\times10^9)(90\\times10^{-6})}{0.200}=8.09\\ \\mathrm{MN/C}\\] (c) \\[E=\\frac{2(8.99\\times10^9)(90\\times10^{-6})}{1.00}=1.62\\ \\mathrm{MN/C}\\] The field is directed outward from the filament, because the charge is positive.",
+     "Lecture example"
     ]
    ],
    "quiz": [
@@ -3019,6 +3053,52 @@ COURSES.phy = {
       ]
      ],
      "a": 2
+    },
+    {
+     "q": "The charge per unit length on a long, straight filament is \\(90\\ \\mathrm{\\mu C/m}\\). The electric field 10.0 cm from the filament, measured perpendicular to its length, is:",
+     "o": [
+      [
+       "\\(8.09\\ \\mathrm{MN/C}\\)",
+       "This leaves out the 2 of \\(2k_e\\lambda/r\\). It is also the field at 20.0 cm, twice the distance asked for."
+      ],
+      [
+       "\\(16.2\\ \\mathrm{MN/C}\\)",
+       "Correct. This is an infinite line of charge, with r in metres: \\(E=2k_e\\lambda/r=2(8.99\\times10^9)(90\\times10^{-6})/0.100=1.62\\times10^7\\ \\mathrm{N/C}\\)."
+      ],
+      [
+       "\\(162\\ \\mathrm{MN/C}\\)",
+       "This divides by \\(r^2\\), the law of a point charge. The field of a line of charge falls as \\(1/r\\)."
+      ],
+      [
+       "\\(0.162\\ \\mathrm{MN/C}\\)",
+       "This puts r = 10 in centimetres. The distance must be in metres, 0.100 m."
+      ]
+     ],
+     "a": 1,
+     "src": "Lecture example"
+    },
+    {
+     "q": "What is the electric flux for a closed cylinder of radius R immersed in a uniform electric field E parallel to its axis?",
+     "o": [
+      [
+       "\\(2\\pi R^2E\\)",
+       "This adds the two ends with the same sign. The field enters one end, so that end gives \\(-E\\pi R^2\\)."
+      ],
+      [
+       "\\(\\pi R^2E\\)",
+       "This is the flux through one end only. The surface is closed, so the other end must be added with its sign."
+      ],
+      [
+       "Zero",
+       "Correct. The ends give \\(-EA\\) and \\(+EA\\), and the curved side gives 0 because the field runs along it. No charge is inside."
+      ],
+      [
+       "\\(-\\pi R^2E\\)",
+       "This is only the end where the field enters, \\(\\theta=180^\\circ\\). The same lines leave through the other end."
+      ]
+     ],
+     "a": 2,
+     "src": "Lecture example"
     },
     {
      "q": "\"The Total electric flux through any closed surface is equal to the charge inside the surface divided by permittivity\". This is:",
@@ -9398,7 +9478,7 @@ COURSES.phy = {
       "For one loop: \\[\\varepsilon=-\\frac{d\\Phi_B}{dt}\\]",
       "For a coil of N loops of the same area, the loops are in series, so their emfs add: \\[\\varepsilon=-N\\frac{d\\Phi_B}{dt}\\] Here \\(\\Phi_B\\) is the flux through <b>one</b> loop.",
       "<b>Magnetic flux</b> through the loop: \\[\\Phi_B=\\int\\vec B\\cdot d\\vec A\\] The slide and the book print a closed integral \\(\\oint\\). The loop's surface is open, so the right sign is \\(\\int\\); over a closed surface the magnetic flux is always zero ‡. Its unit is the weber, \\(1\\ \\mathrm{Wb}=1\\ \\mathrm{T\\cdot m^2}\\) ‡.",
-      "<b>Exam trap:</b> the law says magnetic <b>flux</b>. The sentence \"an induced emf is proportional to the rate of change of the magnetic <b>field</b>\" is <b>False</b>: flux also contains the area and the angle, so a loop that turns in a constant field has an emf although the field never changes. The question bank also counts \"magnetic field\" as a wrong choice. Some student copies mark the sentence True.",
+      "<b>Exam trap:</b> the law says magnetic <b>flux</b>. The sentence \"an induced emf is proportional to the rate of change of the magnetic <b>field</b>\" is <b>False</b>: flux also contains the area and the angle, so a loop that turns in a constant field has an emf although the field never changes. The question bank also counts \"magnetic field\" as a wrong choice. Both sets of slides and both editions of the book state the law with the word <b>flux</b>. They also say \"an emf can be induced by a changing magnetic field\": that is true, but it is the introduction, not the law. Some student copies mark the exam sentence True.",
       "Units check: \\(1\\ \\mathrm{T\\cdot m^2/s}=1\\ \\mathrm{V}\\), as the lecture example uses. The minus sign gives the direction (Lenz's law). When a problem asks for the magnitude, drop it."
      ]
     },
@@ -9636,9 +9716,9 @@ COURSES.phy = {
      }
     },
     {
-     "h": "Inductance sheet of the book, solved, and the book's MCQs",
+     "h": "Sheet 9 (inductance), solved, and the book's MCQs",
      "pts": [
-      "Sheet 9 is missing from the course files. The book's sheet for this chapter stands in for it. It has no solutions, so these are ours. Its Q3 and Q4 are printed copies of Q1 and Q2.",
+      "These are the nine problems of <b>Sheet 9</b>, which is in the book (the 2023-24 edition prints its number; there is no separate solved file). The book gives no solutions, so these are ours. Q3 and Q4 are printed copies of Q1 and Q2.",
       "<b>Q1 (and Q3).</b> A 2.00 H inductor carries a steady current of 0.500 A. When the switch in the circuit is opened, the current is effectively zero after 10.0 ms. What is the average induced emf in the inductor during this time?<br>Given: \\(L=2\\ \\mathrm{H},\\ \\Delta I=0-0.5=-0.5\\ \\mathrm{A}\\)<br>Law: \\(\\varepsilon_L=-L\\frac{\\Delta I}{\\Delta t}\\)<br>Substitute: \\(\\varepsilon_L=-2\\times\\frac{-0.5}{10\\times10^{-3}}\\)<br>Result: \\(\\varepsilon_L=100\\ \\mathrm{V}\\)",
       "<b>Q2 (and Q4).</b> Calculate the magnetic flux through the area enclosed by a 300-turn, 7.20 mH coil when the current in the coil is 10.0 mA.<br>Law: \\(L=\\frac{N\\Phi_B}{I}\\ \\Rightarrow\\ \\Phi_B=\\frac{LI}{N}\\)<br>Substitute: \\(\\Phi_B=\\frac{7.2\\times10^{-3}\\times10\\times10^{-3}}{300}\\)<br>Result: \\(\\Phi_B=2.40\\times10^{-7}\\ \\mathrm{Wb}\\ (\\mathrm{T\\cdot m^2})\\)",
       "<b>Q5.</b> A 40.0 mA current is carried by a uniformly wound air-core solenoid with 450 turns, a 15.0 mm diameter, and 12.0 cm length. Compute (a) the magnetic field inside the solenoid, (b) the magnetic flux through each turn, and (c) the inductance of the solenoid. (d) If the current were different, which of these quantities would change?<br>(a) Field: \\(B=\\frac{\\mu_0NI}{\\ell}=\\frac{4\\pi\\times10^{-7}\\times450\\times0.04}{0.12}\\)<br>So: \\(B=1.88\\times10^{-4}\\ \\mathrm{T}=188\\ \\mathrm{\\mu T}\\)<br>Area (radius 7.5 mm): \\(A=\\pi(7.5\\times10^{-3})^2=1.77\\times10^{-4}\\ \\mathrm{m^2}\\)<br>(b) Flux through each turn: \\(\\Phi_B=BA=3.33\\times10^{-8}\\ \\mathrm{Wb}\\)<br>(c) Inductance: \\(L=\\frac{N\\Phi_B}{I}=\\frac{450\\times3.33\\times10^{-8}}{0.04}\\)<br>So: \\(L=3.75\\times10^{-4}\\ \\mathrm{H}=0.375\\ \\mathrm{mH}\\)<br>(d) The field and the flux are proportional to the current, so they change. The inductance depends only on the geometry, so it stays the same: \\(L=\\frac{\\mu_0N^2A}{\\ell}\\)",
@@ -10283,7 +10363,7 @@ COURSES.phy = {
       ],
       [
        "False",
-       "Correct. The law says the rate of change of the magnetic <b>flux</b>, \\(\\varepsilon=-N\\frac{d\\Phi_B}{dt}\\) (L9, Faraday's law). The question bank (Q92) lists \"magnetic field\" as a wrong choice. Doubtful item: student copies mark it True, because when the area and the angle are fixed a changing field does change the flux, but as a statement of the law it is False."
+       "Correct. The law says the rate of change of the magnetic <b>flux</b>, \\(\\varepsilon=-N\\frac{d\\Phi_B}{dt}\\) (L9, Faraday's law). The slides and both editions of the book print \"flux\" in the law. The question bank (Q92) lists \"magnetic field\" as a wrong choice. Doubtful item: student copies mark it True, because when the area and the angle are fixed a changing field does change the flux, but as a statement of the law it is False."
       ]
      ],
      "a": 1,
@@ -12000,7 +12080,7 @@ COURSES.phy = {
        "type": "tf",
        "q": "Faraday's law states that an induced emf is proportional to the rate of change of the magnetic field.",
        "a": 1,
-       "why": "The law says the rate of change of the magnetic <b>flux</b>, \\(\\varepsilon=-N\\frac{d\\Phi_B}{dt}\\) (L9, Faraday's law). The question bank (Q92) lists \"magnetic field\" as a wrong choice. Doubtful item: student copies mark it True, because when the area and the angle are fixed a changing field does change the flux, but as a statement of the law it is False.",
+       "why": "The law says the rate of change of the magnetic <b>flux</b>, \\(\\varepsilon=-N\\frac{d\\Phi_B}{dt}\\) (L9, Faraday's law). The slides and both editions of the book print \"flux\" in the law. The question bank (Q92) lists \"magnetic field\" as a wrong choice. Doubtful item: student copies mark it True, because when the area and the angle are fixed a changing field does change the flux, but as a statement of the law it is False.",
        "ow": [
         "Flux also depends on the area and the angle. A loop that turns in a constant field has an emf although the field never changes, so the word \"field\" breaks the law.",
         null
@@ -12429,7 +12509,7 @@ COURSES.phy = {
        "type": "tf",
        "q": "Faraday's law states that an induced emf is proportional to the rate of change of the magnetic field.",
        "a": 1,
-       "why": "The law says the rate of change of the magnetic <b>flux</b>, \\(\\varepsilon=-N\\frac{d\\Phi_B}{dt}\\) (L9, Faraday's law). The question bank (Q92) lists \"magnetic field\" as a wrong choice. Doubtful item: student copies mark it True, because when the area and the angle are fixed a changing field does change the flux, but as a statement of the law it is False.",
+       "why": "The law says the rate of change of the magnetic <b>flux</b>, \\(\\varepsilon=-N\\frac{d\\Phi_B}{dt}\\) (L9, Faraday's law). The slides and both editions of the book print \"flux\" in the law. The question bank (Q92) lists \"magnetic field\" as a wrong choice. Doubtful item: student copies mark it True, because when the area and the angle are fixed a changing field does change the flux, but as a statement of the law it is False.",
        "ow": [
         "Flux also depends on the area and the angle. A loop that turns in a constant field has an emf although the field never changes, so the word \"field\" breaks the law.",
         null
@@ -13515,7 +13595,7 @@ COURSES.phy = {
        "type": "tf",
        "q": "Faraday's law states that an induced emf is proportional to the rate of change of the magnetic field.",
        "a": 1,
-       "why": "The law says the rate of change of the magnetic <b>flux</b>, \\(\\varepsilon=-N\\frac{d\\Phi_B}{dt}\\) (L9, Faraday's law). The question bank (Q92) lists \"magnetic field\" as a wrong choice. Doubtful item: student copies mark it True, because when the area and the angle are fixed a changing field does change the flux, but as a statement of the law it is False.",
+       "why": "The law says the rate of change of the magnetic <b>flux</b>, \\(\\varepsilon=-N\\frac{d\\Phi_B}{dt}\\) (L9, Faraday's law). The slides and both editions of the book print \"flux\" in the law. The question bank (Q92) lists \"magnetic field\" as a wrong choice. Doubtful item: student copies mark it True, because when the area and the angle are fixed a changing field does change the flux, but as a statement of the law it is False.",
        "ow": [
         "Flux also depends on the area and the angle. A loop that turns in a constant field has an emf although the field never changes, so the word \"field\" breaks the law.",
         null

@@ -250,7 +250,7 @@
 
         page(html`
           <${H2}>${t('Bits, bytes, and big numbers', 'الـ bits والـ bytes والأرقام الكبيرة')}</${H2}>
-          <${P} small=${true}>${X('A <b>bit</b> is a <b>binary digit</b> (Exam 2025/26): 0 or 1 ‡. <b>Eight bits together form a byte (B).</b> Then each unit is <b>1,024 times</b> the one before it:', 'الـ <b>bit</b> اختصار <b>binary digit</b> (امتحان <bdi dir="ltr">2025/26</bdi>): صفر أو واحد ‡. وكل <b><bdi dir="ltr">8 bits</bdi></b> بيعملوا <b>byte</b>. وبعدها كل وحدة <b>1,024 مرة</b> قد اللي قبلها:')}</${P}>
+          <${P} small=${true}>${X('A <b>bit</b> is a <b>binary digit</b> (Exam 2025/26): 0 or 1. <b>Eight bits together form a byte (B).</b> Then each unit is <b>1,024 times</b> the one before it:', 'الـ <b>bit</b> اختصار <b>binary digit</b> (امتحان <bdi dir="ltr">2025/26</bdi>): صفر أو واحد ‡. وكل <b><bdi dir="ltr">8 bits</bdi></b> بيعملوا <b>byte</b>. وبعدها كل وحدة <b>1,024 مرة</b> قد اللي قبلها:')}</${P}>
           <div className="hf-is4-lad hf-in">${[['B', 'Byte', '1'], ['KB', 'Kilobyte', '2<sup>10</sup> = 1,024 bytes'], ['MB', 'Megabyte', '2<sup>20</sup>, about 1 million'], ['GB', 'Gigabyte', '2<sup>30</sup>, about 1 billion'], ['TB', 'Terabyte', '2<sup>40</sup>, about 1 trillion'], ['PB', 'Petabyte', '2<sup>50</sup>, about 1 quadrillion'], ['EB', 'Exabyte', '2<sup>60</sup>, about 1 quintillion']].map((r, i) => html`<div key=${i}><b>${r[0]}</b><span>${r[1]}</span><span>${T(r[2])}</span></div>`)}</div>
           <${Box} kind="watch">${S('Slide slip ‡: Table 3.1 says a kilobyte is "approximately" 1,024 bytes. 2<sup>10</sup> is <b>exactly</b> 1,024. It is approximately 1,000.', 'غلطة في الـ slide ‡: الجدول قال إن الـ kilobyte "تقريبًا" 1,024 بايت. الصح إنه <b>بالظبط</b> 1,024، وتقريبًا 1,000.')}</${Box}>
           <${Grow} />
@@ -284,7 +284,7 @@
         page(html`
           <${H2}>${t('SRAM or DRAM? Look at the end', 'تفرّق بين SRAM و DRAM إزاي؟')}</${H2}>
           <${P} small=${true}>${X('Their two sentences are almost the same. Only the <b>use</b> differs: SRAM for <b>registers and caches</b>, DRAM for the <b>main memory</b>.', 'الجملتين شبه بعض جدًا. الفرق في <b>الاستخدام</b> بس: الـ SRAM للـ <b>registers والـ caches</b>، والـ DRAM للـ <b>main memory</b>.')}</${P}>
-          <${P} small=${true}>${X('The newer slide writes DDR as "double rate". The full name is <b>double data rate</b> ‡.', 'الـ slide الجديدة كاتبة DDR على إنها "double rate"، والاسم الكامل <b>double data rate</b> ‡.')}</${P}>
+          <${P} small=${true}>${X('The newer slide writes DDR as "double rate". The full name is <b>double data rate</b>.', 'الـ slide الجديدة كاتبة DDR على إنها "double rate"، والاسم الكامل <b>double data rate</b>.')}</${P}>
           <${Grow} />
           <${Box} kind="exam" title=${PRAC}>${pq('p-ddr', /improved form of DRAM/)}</${Box}>`),
 

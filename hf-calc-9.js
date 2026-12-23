@@ -71,7 +71,7 @@
       const S = (en, ar) => html`<p className="hf-p small">${X(en, ar)}</p>`;
       const ex = (tt, lines, k) => html`<${Ex} t=${tt} k=${k}>${lines}</${Ex}>`;
       const exam = (el, title) => html`<${Box} kind="exam" title=${title}>${el}</${Box}>`;
-      const fromLec = t('From the lecture', 'من أمثلة المحاضرة'), from4 = t('From Sheet 4', 'من أسئلة شيت 4'), from3 = t('From Sheet 3', 'من أسئلة شيت 3');
+      const fromLec = t('From the lecture', 'من أمثلة المحاضرة'), from4 = t('From Sheet 4', 'من أسئلة شيت 4'), from3 = t('From Sheet 3', 'من أسئلة شيت 3'), fromBook = t('From the course book', 'من أمثلة الكتاب');
       const it = (l, m) => t(l + ') ' + m, 'المسألة ' + l + ': ' + m);
       const let_ = (u, d) => t('Let ' + u + ', so ' + d + '.', 'خد ' + u + '، يبقى ' + d + '.');
       const uv = (u, v) => t('By parts: ' + u + ', ' + v + '.', 'بالتجزئة: ' + u + ' و ' + v + '.');
@@ -164,6 +164,12 @@
         page(html`<${Fig} name="ca-usub" head=${t('Five lines, four examples', 'خمس سطور وأربع أمثلة')} />`),
 
         page(html`
+          <${H2}>${t('The course book says it like this', 'الكتاب بيقولها كده')}</${H2}>
+          <${Def}>${X('If ' + tex`u=g(x)` + ' is differentiable, its range is an interval I, and f is continuous on I:' + texd`\int f(g(x))\,g'(x)\,dx=\int f(u)\,du`, 'لو ' + tex`u=g(x)` + ' قابلة للاشتقاق ومداها فترة I، و f متصلة على I:' + texd`\int f(g(x))\,g'(x)\,dx=\int f(u)\,du`)}</${Def}>
+          <${P} small=${true}>${X('It is the <b>chain rule read backwards</b>.', 'يعني الـ <b>chain rule بالعكس</b>.')}</${P}>
+          ${ex(t('Book Example 1: ', 'مثال الكتاب 1: ') + tex`\int\sec^2(5x+1)\cdot5\,dx`, [let_(tex`u=5x+1`, tex`du=5\,dx`), t('The 5 is already there.', 'والـ 5 موجودة أصلا.'), texd`=\int\sec^2u\,du=\tan u+c`, texd`=\tan(5x+1)+c`], true)}`),
+
+        page(html`
           <${H2}>${t('A big power below is not ln', 'أس كبير تحت مش معناه ln')}</${H2}>
           ${ex(tex`\int\frac{x}{(x^2+9)^4}\,dx`, [let_(tex`u=x^2+9`, tex`x\,dx=\frac12\,du`), texd`=\frac12\int u^{-4}\,du=\frac12\cdot\frac{u^{-3}}{-3}+c`, texd`=-\frac{1}{6(x^2+9)^3}+c`, t('Move the bracket up as a <b>negative power</b>, then add 1. ln comes only when the power below is 1.', 'طلّع القوس فوق بأس <b>سالب</b> وزوّد واحد. الـ ln بتيجي بس لو الأس اللي تحت 1.')], true)}
 `),
@@ -249,16 +255,22 @@
 
         page(html`
           <${H2}>${t('Two cousins of the method', 'اتنين قرايب الطريقة')}</${H2}>
-          ${ex(t('Under a root, with a minus: ', 'تحت جذر ومعاها سالب: ') + tex`\int\frac{dx}{\sqrt{5+4x-x^2}}` + ' ‡', [t('Take the minus out first. It becomes ' + tex`\sin^{-1}` + ' (formula 14).', 'طلّع السالب بره الأول. الشكل بيبقى ' + tex`\sin^{-1}` + ' (قانون 14).'), texd`5+4x-x^2=9-(x-2)^2`, texd`=\sin^{-1}\left(\tfrac{x-2}{3}\right)+c`], true)}
+          ${ex(t('Under a root, with a minus: ', 'تحت جذر ومعاها سالب: ') + tex`\int\frac{dx}{\sqrt{5+4x-x^2}}`, [t('Take the minus out first. It becomes ' + tex`\sin^{-1}` + ' (formula 14).', 'طلّع السالب بره الأول. الشكل بيبقى ' + tex`\sin^{-1}` + ' (قانون 14).'), texd`5+4x-x^2=9-(x-2)^2`, texd`=\sin^{-1}\left(\tfrac{x-2}{3}\right)+c`], true)}
           ${ex(t('An x on the top: ', 'فيه x في البسط: ') + tex`\int\frac{2x+3}{x^2+4x+5}\,dx` + ' ‡', [t('First make the derivative of the bottom:', 'اعمل مشتقة المقام الأول:'), texd`2x+3=(2x+4)-1`, t('Then ln for the first part, a square for the number left.', 'بعدها ln للجزء الأول، وإكمال مربع للرقم اللي فضل.'), texd`=\ln(x^2+4x+5)-\tan^{-1}(x+2)+c`], true)}
           <${Hand}>${t('In the arcsine form nothing stands in front.', 'في شكل الـ arcsine مفيش رقم بيطلع قدام.')}</${Hand}>`),
+
+        page(html`${exam(rq('r-bk1', 2, /∫18x−x2dx/, /∫352x−3x2−3x\+1dx/), fromBook)}`, t('From the course book', 'من الكتاب')),
+
+        page(html`
+          ${ex(t('Book Example 3: ', 'مثال الكتاب 3: ') + tex`\int\frac{1}{\sqrt{8x-x^2}}\,dx`, [texd`8x-x^2=-(x^2-8x)`, texd`=-\left((x-4)^2-4^2\right)=4^2-(x-4)^2`, let_(tex`u=x-4`, tex`du=dx`), texd`\int\frac{du}{\sqrt{4^2-u^2}}=\sin^{-1}\left(\tfrac{x-4}{4}\right)+c`], true)}
+          ${ex(t('Book Example 2: ', 'مثال الكتاب 2: ') + tex`\int_3^5\frac{2x-3}{\sqrt{x^2-3x+1}}\,dx`, [let_(tex`u=x^2-3x+1`, tex`du=(2x-3)\,dx`), t('New limits: ' + tex`x=3` + ' gives 1, ' + tex`x=5` + ' gives 11.', 'الحدود الجديدة: ' + tex`x=3` + ' تدّي 1، و ' + tex`x=5` + ' تدّي 11.'), texd`\int_1^{11}u^{-1/2}\,du=\Big[2u^{1/2}\Big]_1^{11}`, texd`=2(\sqrt{11}-1)\approx4.633`], true)}`),
 
         page(html`
           <${H1}>${t('A product? Share the work', 'ضرب؟ قسّموا الشغل')}</${H1}>
           <${P} small=${true}>${X('Use it for a <b>product</b> of two different kinds of function, when substitution does not work. The sheet calls it the <b>"Per Partes"</b> formula.', 'استخدمها لما يبقى فيه <b>ضرب</b> دالتين من نوعين مختلفين والتعويض مش نافع. الشيت مسميها <bdi dir="ltr"><b>"Per Partes"</b></bdi>.')}</${P}>
           <${Def}>${X('<b>Integration by parts</b>' + texd`\int u\,dv=uv-\int v\,du`, '<b>التكامل بالتجزئة</b> <bdi dir="ltr">(by parts)</bdi>' + texd`\int u\,dv=uv-\int v\,du`)}</${Def}>
           <${OL} items=${A ? ['سمّي جزء <b>u</b>، وكل الباقي ومعاه dx هو <b>dv</b>.', 'اشتق u، وكامل dv.', 'عوّض في القانون، وحل التكامل الجديد.'] : ['Call one part <b>u</b>; all the rest, with dx, is <b>dv</b>.', 'Differentiate u, integrate dv.', 'Put them in the formula and solve the new integral.']} />
-          ${ex(t('Where it comes from ‡', 'جاية منين؟ ‡'), [t('The product rule, read backwards:', 'قاعدة الضرب بالعكس:'), texd`(uv)'=u\,v'+v\,u'`, t('Integrate both sides and move one integral over.', 'كامل الطرفين، وانقل تكامل منهم للناحية التانية.')])}
+          ${ex(t('Where it comes from (course book)', 'جاية منين؟ (من الكتاب)'), [t('The product rule, read backwards:', 'قاعدة الضرب بالعكس:'), texd`(uv)'=u\,v'+v\,u'`, t('Integrate both sides and move one integral over.', 'كامل الطرفين، وانقل تكامل منهم للناحية التانية.')])}
           <${Talk} who="dev">${X('So I trade one integral for another?', 'يعني ببدّل تكامل بتكامل؟')}</${Talk}>`, t('Integration by parts', 'التكامل بالتجزئة')),
 
         page(html`
@@ -322,6 +334,20 @@
           ${ex(t('Assignment 2: ', 'واجب 2: ') + tex`\int(\ln x)^2\,dx`, [uv(tex`u=(\ln x)^2`, tex`v=x`) + ' ' + tex`du=\frac{2\ln x}{x}\,dx`, texd`=x(\ln x)^2-2\int\ln x\,dx`, texd`=x(\ln x)^2-2x\ln x+2x+c`])}
           <${Hand} red=${true}>${t('Trig stays u both times, or you get I = I.', 'الـ trig تفضل u في المرتين، وإلا هيطلع I = I.')}</${Hand}>`),
 
+        page(html`${exam(rq('r-bk2', [2, 1], /∫x3exdx/, /∫xtan−1xdx/), fromBook)}`, t('By parts in the course book', 'التجزئة في الكتاب')),
+
+        page(html`
+          ${ex(t('Book Example 3: ', 'مثال الكتاب 3: ') + tex`\int x^3e^x\,dx`, [t('By parts three times, and u is the power of x every time.', 'تجزئة تلات مرات، والـ u كل مرة هي أس x.'), texd`=x^3e^x-3\int x^2e^x\,dx`, texd`=x^3e^x-3x^2e^x+6\int xe^x\,dx`, texd`=x^3e^x-3x^2e^x+6(xe^x-e^x)+c`, texd`=(x^3-3x^2+6x-6)e^x+c`], true)}
+          <${P} small=${true}>${X('‡ The book’s last line prints ' + tex`6[x^2e^x-e^x]` + '. It must be ' + tex`6[xe^x-e^x]` + '.', '‡ آخر سطر في الكتاب مطبوع ' + tex`6[x^2e^x-e^x]` + '، والصح ' + tex`6[xe^x-e^x]` + '.')}</${P}>`),
+
+        page(html`
+          ${ex(t('Book exercise, no solution there: ', 'تمرين الكتاب، من غير حل: ') + tex`\int x^2e^{3x}\,dx`, [t('Left: ', 'الشمال: ') + tex`x^2,\ 2x,\ 2,\ 0`, t('Right: ', 'اليمين: ') + tex`\frac13e^{3x},\ \frac19e^{3x},\ \frac{1}{27}e^{3x}`, texd`=\tfrac13x^2e^{3x}-\tfrac29xe^{3x}+\tfrac{2}{27}e^{3x}+c`], true)}
+          ${ex(t('Book Example 5: ', 'مثال الكتاب 5: ') + tex`\int x^2\sin x\,dx`, [uv(tex`u=x^2`, tex`v=-\cos x`), texd`=-x^2\cos x+2\int x\cos x\,dx`, texd`=-x^2\cos x+2x\sin x+2\cos x+c`])}`),
+
+        page(html`
+          ${ex(t('Book Example 6: ', 'مثال الكتاب 6: ') + tex`\int x\tan^{-1}x\,dx`, [uv(tex`u=\tan^{-1}x`, tex`v=\frac{x^2}{2}`), texd`=\frac{x^2}{2}\tan^{-1}x-\frac12\int\frac{x^2}{1+x^2}\,dx`, t('Add and subtract 1 on the top:', 'زوّد 1 واطرح 1 في البسط:'), texd`\frac{x^2}{1+x^2}=1-\frac{1}{1+x^2}`, texd`=\tfrac12\left[x^2\tan^{-1}x-x+\tan^{-1}x\right]+c`], true)}
+          <${Hand}>${t('The inverse function is always u.', 'الدالة العكسية دايما هي u.')}</${Hand}>`),
+
         page(html`${exam(rq('r-p', 2, /∫xsinxdx/, /∫lnxx2dx/), from4)}`, t('Sheet 4: by parts', 'شيت 4: التجزئة')),
         page(html`${exam(mq('q-2x5', /∫\(2x−5\)sin3xdx/), from4)}`),
 
@@ -379,8 +405,8 @@
 
         page(html`
           <${H2}>${t('Linear factors, all different', 'عوامل خطية مختلفة')}</${H2}>
-          ${ex(t('Section 1: ', 'السكشن 1: ') + tex`\int\frac{x+1}{x^2-3x+2}\,dx`, [texd`x+1=A(x-2)+B(x-1)`, t('At ', 'عند ') + tex`x=1` + ': ' + tex`A=-2` + t('. At ', '. وعند ') + tex`x=2` + ': ' + tex`B=3`, texd`=-2\ln|x-1|+3\ln|x-2|+c`])}
-          ${ex(t('Section 2: ', 'السكشن 2: ') + tex`\int\frac{x+1}{x^3+x^2-6x}\,dx`, [t('Take x out first:', 'طلّع x عامل مشترك الأول:'), texd`x(x^2+x-6)=x(x-2)(x+3)`, texd`x+1=A(x-2)(x+3)+Bx(x+3)+Cx(x-2)`, t('At ', 'عند ') + tex`x=0` + ': ' + tex`1=-6A,\ A=-\tfrac16`, t('At ', 'عند ') + tex`x=2` + ': ' + tex`3=10B,\ B=\tfrac{3}{10}`, t('At ', 'عند ') + tex`x=-3` + ': ' + tex`-2=15C,\ C=-\tfrac{2}{15}`, texd`-\tfrac16\ln|x|+\tfrac{3}{10}\ln|x-2|-\tfrac{2}{15}\ln|x+3|+c`], true)}`),
+          ${ex(t('Section 1, book Ex 2: ', 'السكشن 1، والكتاب مثال 2: ') + tex`\int\frac{x+1}{x^2-3x+2}\,dx`, [texd`x+1=A(x-2)+B(x-1)`, t('At ', 'عند ') + tex`x=1` + ': ' + tex`A=-2` + t('. At ', '. وعند ') + tex`x=2` + ': ' + tex`B=3`, texd`=-2\ln|x-1|+3\ln|x-2|+c`])}
+          ${ex(t('Section 2, book Ex 1: ', 'السكشن 2، والكتاب مثال 1: ') + tex`\int\frac{x+1}{x^3+x^2-6x}\,dx`, [t('Take x out first:', 'طلّع x عامل مشترك الأول:'), texd`x(x^2+x-6)=x(x-2)(x+3)`, texd`x+1=A(x-2)(x+3)+Bx(x+3)+Cx(x-2)`, t('At ', 'عند ') + tex`x=0` + ': ' + tex`1=-6A,\ A=-\tfrac16`, t('At ', 'عند ') + tex`x=2` + ': ' + tex`3=10B,\ B=\tfrac{3}{10}`, t('At ', 'عند ') + tex`x=-3` + ': ' + tex`-2=15C,\ C=-\tfrac{2}{15}`, texd`-\tfrac16\ln|x|+\tfrac{3}{10}\ln|x-2|-\tfrac{2}{15}\ln|x+3|+c`], true)}`),
 
         page(html`
           <${H2}>${t('Lecture Example 1: three equations', 'مثال المحاضرة 1: تلات معادلات')}</${H2}>
@@ -400,6 +426,19 @@
         page(html`
           ${ex(t('Example 2, a repeated factor: ', 'مثال 2، عامل مكرر: ') + tex`\int\frac{6x+7}{(x+2)^2}\,dx`, [texd`\frac{6x+7}{(x+2)^2}=\frac{A}{x+2}+\frac{B}{(x+2)^2}`, texd`6x+7=A(x+2)+B=Ax+(2A+B)`, tex`A=6` + t(', and ', '، و ') + tex`12+B=7` + t(' gives ', ' يعني ') + tex`B=-5`, texd`=6\int\frac{dx}{x+2}-5\int(x+2)^{-2}dx`, texd`=6\ln|x+2|+5(x+2)^{-1}+c`].map((x, i) => i === 2 && A ? 'يبقى ' + x : x), true)}
           <${Box} kind="watch">${S('<b>Why +5?</b> ' + tex`\int(x+2)^{-2}dx=\frac{(x+2)^{-1}}{-1}` + ', so −5 becomes +5. Only the <b>first</b> power gives ln; the second gives a fraction.', '<b>ليه موجب 5؟</b> لأن ' + tex`\int(x+2)^{-2}dx=\frac{(x+2)^{-1}}{-1}` + '، فالسالب بقى موجب. الأس <b>الأول</b> بس بيدّي ln، والتاني بيدّي كسر.')}</${Box}>`),
+
+        page(html`${exam(rq('r-bk3', [1, 2], /∫x2\+1\(x\+2\)3dx/, /^Inx\(x−1\)\(x\+1\)2=/), fromBook)}`, t('Repeated factors in the book', 'عوامل مكررة من الكتاب')),
+
+        page(html`
+          ${ex(t('Book Example 3: ', 'مثال الكتاب 3: ') + tex`\int\frac{3x+5}{x^3-x^2-x+1}\,dx`, [t('Factor by grouping:', 'حلل بالتجميع:'), texd`x^2(x-1)-(x-1)=(x-1)^2(x+1)`, texd`\frac{A}{x+1}+\frac{B}{x-1}+\frac{C}{(x-1)^2}`, t('Clear the fractions and compare:', 'شيل المقامات وقارن المعاملات:'), texd`A+B=0,\quad-2A+C=3`, texd`A-B+C=5`, texd`A=\tfrac12,\quad B=-\tfrac12,\quad C=4`, texd`=\tfrac12\ln|x+1|-\tfrac12\ln|x-1|-\frac{4}{x-1}+c`], true)}`),
+
+        page(html`
+          ${ex(t('Book Example 4: ', 'مثال الكتاب 4: ') + tex`\int\frac{x^2+1}{(x+2)^3}\,dx`, [texd`x^2+1=A(x+2)^2+B(x+2)+C`, t('At ', 'عند ') + tex`x=-2` + ': ' + tex`C=5`, t('Compare ', 'قارن ') + tex`x^2` + ': ' + tex`A=1` + t('. Compare x: ', '. وقارن x: ') + tex`0=4A+B` + t(', so ', ' يبقى ') + tex`B=-4`, texd`\int\left(\tfrac{1}{x+2}-\tfrac{4}{(x+2)^2}+\tfrac{5}{(x+2)^3}\right)dx`, texd`=\ln|x+2|+\frac{4}{x+2}-\frac{5}{2(x+2)^2}+c`], true)}
+          <${P} small=${true}>${X('‡ Some lines of the book print ' + tex`(x+1)^3` + '. The question is with ' + tex`(x+2)^3` + '.', '‡ في كام سطر الكتاب طابع ' + tex`(x+1)^3` + '، والسؤال على ' + tex`(x+2)^3` + '.')}</${P}>`),
+
+        page(html`
+          ${ex(t('Book Example 5: ', 'مثال الكتاب 5: ') + tex`\int\frac{x}{(x-1)(x+1)^2}\,dx`, [texd`\frac{A}{x-1}+\frac{B_1}{x+1}+\frac{B_2}{(x+1)^2}`, texd`x=A(x+1)^2`, texd`\quad+B_1(x-1)(x+1)+B_2(x-1)`, texd`A+B_1=0,\quad2A+B_2=1`, texd`A-B_1-B_2=0`, texd`A=\tfrac14,\quad B_1=-\tfrac14,\quad B_2=\tfrac12`, texd`\tfrac14\ln|x-1|-\tfrac14\ln|x+1|-\frac{1}{2(x+1)}+c`], true)}
+          <${Hand}>${t('Two ln, then one fraction.', 'اتنين ln وبعدهم كسر واحد.')}</${Hand}>`),
 
         page(html`
           <${H2}>${t('Example 5: a repeated quadratic', 'مثال 5: تربيعي مكرر')}</${H2}>

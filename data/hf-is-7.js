@@ -315,21 +315,21 @@
 
         page(html`
           <${H1}>${t('Rent it: SaaS and the cloud', 'أجّره: الـ SaaS والـ cloud')}</${H1}>
-          ${S('Both are asked in <b>Sheet 3</b>, but have <b>no slide in Chapter 4</b>.', 'الاتنين في <b>Sheet 3</b>، بس <b>مالهمش slide في Chapter 4</b>.')}
+          ${S('Both are asked in <b>Sheet 3</b>, but have <b>no slide in Chapter 4</b>. The class lecture notes book explains them.', 'الاتنين في <b>Sheet 3</b>، بس <b>مالهمش slide في Chapter 4</b>. كتاب المحاضرات بيشرحهم.')}
           <${Def}>${X('<b>Software as a service (SaaS):</b> a service that allows organizations to <b>subscribe to Web-delivered application software</b>.', 'الـ <b>software as a service (SaaS)</b>: خدمة بتخلي المؤسسات <b>تشترك في application software بيوصل عن طريق الويب</b>.')}</${Def}>
-          ${S('In most cases the company pays a <b>monthly service charge or a per-use fee</b>, instead of buying and installing the software ‡.', 'وغالبًا بتدفع <b>اشتراك شهري أو على قد الاستخدام</b>، بدل ما تشتري البرنامج وتسطبه ‡.')}
+          ${S('In most cases the company pays a <b>monthly service charge or a per-use fee</b>, instead of buying and installing the software.', 'وغالبًا بتدفع <b>اشتراك شهري أو على قد الاستخدام</b>، بدل ما تشتري البرنامج وتسطبه.')}
           <${Def}>${X('<b>Cloud computing:</b> the use of computing resources, <b>including software and data storage, on the Internet, rather than on local computers</b>.', 'الـ <b>cloud computing</b>: استخدام موارد الكمبيوتر، <b>زي البرامج وتخزين الداتا، على الإنترنت بدل الأجهزة اللي عندك</b>.')}</${Def}>
           ${S('Example: Google Drive.', 'مثال: Google Drive.')}
           <${Grow} />
-          <${Hand}>${t('SaaS is one way to use the cloud: you rent a complete application ‡.', 'الـ SaaS شكل من أشكال الـ cloud: بتأجر برنامج كامل ‡.')}</${Hand}>`, t('SaaS and cloud', 'الـ SaaS والـ cloud')),
+          <${Hand}>${t('SaaS is one way to use the cloud: you rent a complete application.', 'الـ SaaS شكل من أشكال الـ cloud: بتأجر برنامج كامل.')}</${Hand}>`, t('SaaS and cloud', 'الـ SaaS والـ cloud')),
 
         page(html`
           <${H2}>${t('Cloud: pros and cons', 'الـ cloud: المميزات والعيوب')}</${H2}>
-          <div className="hf-is7-two hf-in"><div className="k"><b className="t">${t('Pros', 'المميزات')}</b><ul>${(A ? ['التعاون سهل: بتشارك المستندات على الإنترنت', 'توصل لملفاتك وبرامجك من أي جهاز متصل ‡', 'أجهزة وبرامج أقل تشتريها وتسطبها وتصونها ‡'] : ['easy collaboration by sharing documents on the Internet', 'files and programs reachable from any connected device ‡', 'less software and hardware to buy, install, and maintain ‡']).map((x, i) => html`<li key=${i}>${T(x)}</li>`)}</ul></div>
-          <div><b className="t">${t('Cons', 'العيوب')}</b><ul>${(A ? ['المعلومات ممكن يوصلها موظفين مش مصرح لهم أو hackers', 'لازم يكون الإنترنت شغال ‡', 'معتمد على مقدم الخدمة في الخدمة والتحكم في الداتا بتاعتك ‡'] : ['information can be compromised by unauthorized employees or hackers', 'needs a working Internet connection ‡', 'you depend on the provider for service and control of your data ‡']).map((x, i) => html`<li key=${i}>${T(x)}</li>`)}</ul></div></div>
+          <div className="hf-is7-two hf-in"><div className="k"><b className="t">${t('Pros', 'المميزات')}</b><ul>${(A ? ['التعاون سهل: بتشارك المستندات على الإنترنت', 'توفير: الشركة هي اللي بتدفع تمن الأجهزة في الأول', 'تزود أو تقلل الخدمة حسب الطلب'] : ['easy collaboration by sharing documents on the Internet', 'cost savings: the provider pays the high initial cost', 'easy to scale up or down with the demand']).map((x, i) => html`<li key=${i}>${T(x)}</li>`)}</ul></div>
+          <div><b className="t">${t('Cons', 'العيوب')}</b><ul>${(A ? ['المعلومات ممكن يوصلها موظفين مش مصرح لهم أو hackers', 'أجهزة مقدم الخدمة ممكن تقف، أو تحصل عنده كارثة', 'صعب أحيانًا تربطه ببرامجك الموجودة'] : ['information can be compromised by unauthorized employees or hackers', 'the provider\'s computers may go down, or a disaster may stop them', 'hard to integrate with some existing software']).map((x, i) => html`<li key=${i}>${T(x)}</li>`)}</ul></div></div>
           <${Grow} />
           <${Talk} who="disk">${X('So nobody needs me anymore?', 'يعني خلاص محدش محتاجني؟')}</${Talk}>
-          <${Talk} who="dev" flip=${true}>${X('We do. Your cousins are working in the provider\'s building. ‡ (our joke)', 'محتاجينك. ولاد عمك شغالين في مبنى مقدم الخدمة ‡. (هزار من عندنا)')}</${Talk}>`),
+          <${Talk} who="dev" flip=${true}>${X('We do. Your cousins are working in the provider\'s building. (our joke)', 'محتاجينك. ولاد عمك شغالين في مبنى مقدم الخدمة. (هزار من عندنا)')}</${Talk}>`),
 
         examP('q-cloud', /computing refers to the use of computing resources/),
         page(html`

@@ -1,5 +1,5 @@
 // Head First final revision for Introduction to Computer Science (built on hf.js), English + Egyptian Arabic, same pages in both.
-// The whole course (10 lectures) in one book, built around what the five past finals and the one midterm ask: a course map, the anatomy of the paper, a hot list
+// The whole course (10 lectures) in one book, built around what the five past finals and the midterms ask: a course map, the anatomy of the paper, a hot list
 // counted from the papers, every lecture in 3 or 4 fast pages, then the heart of the book: the written problems of the papers worked interactively (conversions with
 // the ladder, the weights and the groups; binary, octal and hexadecimal arithmetic column by column; the 2's complement; flowcharts and pseudocode built line by line
 // and traced), each followed by a fresh variant labelled as ours. The arithmetic components compute their own answers from the operands.
@@ -68,7 +68,7 @@
 .hfb .hf-icsF-kv > span.k{ font:800 13px/1.3 var(--body); color:var(--hf-k); background:var(--hf-grey); }
 .hf-ar .hf-icsF-kv > span{ font-family:"IBM Plex Sans Arabic", var(--body); line-height:1.45; }
 .hfb .hf-icsF-hot{ display:grid; gap:5px; }
-.hfb .hf-icsF-hot .r{ display:grid; grid-template-columns:minmax(0,1fr) 78px 24px 56px; gap:6px; align-items:center; }
+.hfb .hf-icsF-hot .r{ display:grid; grid-template-columns:minmax(0,1fr) 62px 24px 72px; gap:6px; align-items:center; }
 .hfb .hf-icsF-hot .t{ font:600 13px/1.2 var(--body); color:var(--ink); }
 .hfb .hf-icsF-hot .t small{ font:700 13px var(--mono); color:var(--hf-k); }
 .hfb .hf-icsF-hot .bar{ height:13px; background:var(--hf-grey); border-radius:3px; overflow:hidden; }
@@ -215,12 +215,12 @@
         <text className=${ar ? 'fa' : ''} x=${n[0] + W / 2} y=${n[1] + 37} textAnchor="middle" fontSize="14" fontWeight="700">${ar ? n[4] : n[3]}</text></g>`)}</svg>`;
   }
 
-  // the hot list: questions per topic over the six papers, dots = papers that asked it
+  // the hot list: questions per topic over the eight papers (each form of Midterm 2021/22 counts as one), dots = papers that asked it
   function Hot({ rows }) {
     const ar = useAr(), mx = Math.max(...rows.map(r => r[2]));
     return html`<div className="hf-icsF-hot hf-in">${rows.map((r, i) => html`<div key=${i} className="r"><span className="t">${T(ar ? r[1] : r[0])}</span>
         <span className="bar"><i style=${{ width: (r[2] / mx * 100) + '%', animationDelay: calm() ? '0s' : (0.1 + i * 0.08) + 's' }}></i></span>
-        <span className="mk">${r[2]}</span><span className="pp" role="img" aria-label=${r[3] + ' of 6 papers'}>${[0, 1, 2, 3, 4, 5].map(j => html`<i key=${j} className=${j < r[3] ? 'on' : ''}></i>`)}</span></div>`)}</div>`;
+        <span className="mk">${r[2]}</span><span className="pp" role="img" aria-label=${r[3] + ' of 8 papers'}>${[0, 1, 2, 3, 4, 5, 6, 7].map(j => html`<i key=${j} className=${j < r[3] ? 'on' : ''}></i>`)}</span></div>`)}</div>`;
   }
 
   // add or subtract column by column. sets = { tab, a, b, op, base, done }; binary cells change with a tap, octal and hexadecimal cells are typed
@@ -403,15 +403,22 @@
           <${Hand} red=${true}>${t('a design question in EVERY final', 'سؤال التصميم في كل فاينال')}</${Hand}>`, t('Anatomy of the final', 'تشريح الفاينال')),
 
         page(html`
+          <${H2}>${t('Midterm 2021/22, both forms', 'ميدتيرم 2021/22 بالنموذجين')}</${H2}>
+          ${S('One hour, 20 marks, all written. The staff solution is printed on it.', 'ساعة واحدة و 20 درجة، وكله مقالي. وحل الدكاترة مطبوع عليه.')}
+          ${tb([t('Form A', 'نموذج A'), t('Form B', 'نموذج B')], A ? [['أجزاء الـ CPU: الـ ALU والـ CU والـ interface unit والـ bus', 'العمليات الأربعة: input و processing و output و storage'], ['خطوات الـ booting الستة', 'أنواع الكمبيوتر الستة حسب الحجم والقوة'], ['العدد 736 لـ octal: <b>1340</b>', 'العدد 756 لـ octal: <b>1364</b>'], ['عوامل سرعة الـ CPU: الـ clock والـ word size والـ cache والـ bus', 'الـ machine cycle: fetch و decode و execute و store'], ['جمع: 1101101 و 0111011 يساوي <b>10101000</b>', 'طرح: 1101101 ناقص 1001011 يساوي <b>100010</b>']] : [['Parts of the CPU: ALU, CU, interface unit, bus', 'Four operations: input, processing, output, storage'], ['The six booting steps', 'The six types by size and processing power'], ['736 to octal: <b>1340</b>', '756 to octal: <b>1364</b>'], ['What speeds up the CPU: clock, word size, cache, bus', 'Machine cycle: fetch, decode, execute, store'], ['1101101 + 0111011 = <b>10101000</b>', '1101101 − 1001011 = <b>100010</b>']])}
+          <${Grow} />
+          <${Hand} red=${true}>${t('each row is a question worth learning', 'كل سطر سؤال يستاهل تحفظه')}</${Hand}>`),
+
+        page(html`
           <${H2}>${t('What repeats, word for word', 'اللي بيتكرر بالنص')}</${H2}>
           <${UL} items=${A ? ['الـ <b>registry</b> والـ <b>driver</b> والـ <b>BIOS</b>: نفس السؤال في ورقتين.', 'ترتيب الـ <b>machine cycle</b>: في 3 ورقات.', 'الـ <b>client-server</b> والـ peer-to-peer حسب الـ <b>architecture</b>: في 3 ورقات.', 'السؤال "إلا": <b>إزالة الفيروسات</b> مش من وظايف نظام التشغيل.', 'صح وغلط: كمبيوتر <b>من غير نظام تشغيل</b>، غلط.', 'مسألة الـ hexadecimal بتاعة ' + B('5BA9 + D058') + ' هي نفسها اللي في الشيت التاني.', 'سؤال المستطيل والدايرة هو نفسه سؤال 4 في Exercise 3.'] : ['<b>Registry, driver, BIOS</b>: the same MCQs in two papers.', 'The order of the <b>machine cycle</b>: three papers.', '<b>Client-server and peer-to-peer</b> are classes by <b>architecture</b>: three papers.', '"All are functions of an OS except": <b>removing viruses</b>.', 'True/False: a computer can run <b>without an OS</b>. False, twice.', '5BA9 + D058 came straight from Sheet 2.', 'The rectangle and circle design is Exercise 3, Q4.']} />
           <${Grow} />
-          <${Talk} who="clock">${X('So solve the <b>sheets</b> and the <b>old papers</b> first.', 'يعني ابدأ بـ <b>الشيتات</b> و <b>الورق القديم</b>.')}</${Talk}>`),
+          <${Talk} who="clock">${X('So solve the <b>sheets</b>, the <b>old papers</b> and the <b>exercises of the course book</b> first: 8 of the 10 True/False of 2025/26 are from the book.', 'يعني ابدأ بـ <b>الشيتات</b> و <b>الورق القديم</b> و <b>تمارين كتاب الكورس</b>: 8 من 10 صح وغلط في ' + B('2025/26') + ' من الكتاب.')}</${Talk}>`),
 
         page(html`
           <${H2}>${t('The hot list', 'أكتر حاجات بتتسأل')}</${H2}>
-          ${S('How many questions in the six papers. Dots: how many papers asked it.', 'عدد الأسئلة في الست ورقات. والنقط: كام ورقة سألت.')}
-          <${Hot} rows=${[['CPU: parts, registers, cycle <small>L2</small>', 'الـ CPU وأجزاؤه <small>L2</small>', 22, 6], ['Operating systems <small>L7</small>', 'نظام التشغيل <small>L7</small>', 17, 6], ['Conversions, written <small>L3</small>', 'التحويلات المقالي <small>L3</small>', 14, 5], ['Hardware or software? <small>L2</small>', 'الـ hardware والـ software <small>L2</small>', 14, 5], ['Design, written <small>L8</small>', 'التصميم المقالي <small>L8</small>', 10, 5], ['Arithmetic, written <small>L4</small>', 'الحساب المقالي <small>L4</small>', 9, 3], ['NIC, switch, client-server <small>L6</small>', 'أجهزة الشبكة وأنواعها <small>L6</small>', 9, 3], ['Topologies <small>L6</small>', 'الـ topologies <small>L6</small>', 8, 5], ['RAM and ROM <small>L2</small>', 'الـ RAM والـ ROM <small>L2</small>', 8, 4], ['Compiler and friends <small>L7</small>', 'الـ compiler وإخواته <small>L7</small>', 6, 5], ['Types of computers <small>L1</small>', 'أنواع الكمبيوتر <small>L1</small>', 6, 4], ['BIOS, registry, driver <small>L7</small>', 'الـ BIOS والـ registry <small>L7</small>', 6, 2]]} />
+          ${S('How many questions in the 8 papers: 5 finals, 3 midterms. Dots: how many papers asked it.', 'عدد الأسئلة في 8 ورقات: 5 فاينال و 3 ميدتيرم. والنقط: كام ورقة سألت.')}
+          <${Hot} rows=${[['CPU: parts, registers, cycle <small>L2</small>', 'الـ CPU وأجزاؤه <small>L2</small>', 25, 8], ['Operating systems <small>L7</small>', 'نظام التشغيل <small>L7</small>', 18, 7], ['Conversions, written <small>L3</small>', 'التحويلات المقالي <small>L3</small>', 16, 7], ['Hardware or software? <small>L2</small>', 'الـ hardware والـ software <small>L2</small>', 14, 5], ['Arithmetic, written <small>L4</small>', 'الحساب المقالي <small>L4</small>', 11, 5], ['Design, written <small>L8</small>', 'التصميم المقالي <small>L8</small>', 10, 5], ['NIC, switch, client-server <small>L6</small>', 'أجهزة الشبكة وأنواعها <small>L6</small>', 9, 3], ['Topologies <small>L6</small>', 'الـ topologies <small>L6</small>', 8, 5], ['RAM and ROM <small>L2</small>', 'الـ RAM والـ ROM <small>L2</small>', 8, 4], ['Types of computers <small>L1</small>', 'أنواع الكمبيوتر <small>L1</small>', 7, 5], ['Compiler and friends <small>L7</small>', 'الـ compiler وإخواته <small>L7</small>', 6, 5], ['BIOS, registry, driver <small>L7</small>', 'الـ BIOS والـ registry <small>L7</small>', 6, 2]]} />
           <${Hand} red=${true}>${t('few design questions, but the most marks', 'أسئلة التصميم قليلة، بس عليها أكتر درجات')}</${Hand}>`),
 
         /* ── Lecture 1 ── */
@@ -505,17 +512,17 @@
         page(html`
           <${H2}>${t('Which device?', 'أنهي جهاز؟')}</${H2}>
           <${Match} id="dev" left=${['NIC', 'Hub', 'Switch', 'Bridge', 'Gateway']} right=${A ? ['بيبعت للجهاز المقصود بس', 'بيوصّل شبكات متشابهة', 'بيوصّل الكمبيوتر بالشبكة', 'بيوصّل شبكات مختلفة', 'بيبعت لكل الأجهزة'] : ['sends to the appropriate device only', 'connects similar networks', 'connects a computer to a network', 'connects different networks', 'sends to all devices']} answer=${[2, 4, 0, 1, 3]} />
-          <${Hand}>${t('all five are ‡: in the papers, not in the slides', 'الخمسة ‡: في الامتحانات ومش في السلايدات')}</${Hand}>`),
+          <${Hand}>${t('all five are in the course book (Ch. 7), not in the slides', 'الخمسة في كتاب الكورس (شابتر 7) مش في السلايدات')}</${Hand}>`),
 
         /* ── Lecture 7 ── */
         page(html`
           <${H2}>${t('What an operating system does', 'نظام التشغيل بيعمل إيه')}</${H2}>
           ${OL(A ? ['وظايف الـ <b>hardware</b> المشتركة', 'الـ <b>user interface</b>', 'الاستقلال عن الـ hardware', 'إدارة <b>الذاكرة</b>', 'إدارة <b>المعالجة</b>', 'التحكم في <b>الوصول</b> للموارد', 'إدارة <b>الملفات</b>'] : ['common <b>hardware</b> functions', 'the <b>user interface</b>', 'hardware independence', '<b>memory</b> management', '<b>processing</b> management', '<b>access</b> to system resources', '<b>file</b> management'])}
           ${kv(A ? [['Multitasking', 'أكتر من <b>برنامج</b> على processor واحد'], ['Time-sharing', 'أكتر من <b>مستخدم</b> على processor واحد'], ['Scalability', 'يستحمل مستخدمين أو مهام أكتر بسهولة']] : [['Multitasking', 'more than one <b>program</b>, single processor'], ['Time-sharing', 'multiple <b>users</b>, single processor'], ['Scalability', 'easy adaptation to more users or tasks']])}
-          ${watch('Two papers offer no "multitasking" for "more than one program (task) at one time". The closest choice is <b>Multiprocessing</b> ‡.', 'في ورقتين اختيار multitasking مش موجود أصلًا. أقرب اختيار هو <b>Multiprocessing</b> ‡.')}`, ls(7, 'software', 'الـ software')),
+          ${watch('Two papers offer no "multitasking" for "more than one program (task) at one time". The closest choice is <b>Multiprocessing</b>.', 'في ورقتين اختيار multitasking مش موجود أصلًا. أقرب اختيار هو <b>Multiprocessing</b>.')}`, ls(7, 'software', 'الـ software')),
         page(html`
           <${H2}>${t('Three names in every MCQ', 'تلات أسامي في كل اختياري')}</${H2}>
-          ${kv(A ? [['BIOS', 'التعليمات اللي الكمبيوتر بياخد بيها <b>input ويطلّع output</b>'], ['Registry', 'هي <b>database</b> عن الـ peripherals والـ software'], ['Driver', 'برنامج utility <b>بيشغّل الـ peripheral</b> صح'], ['POST', 'بيختبر الأجزاء أول ما تفتح'], ['Uninstall ‡', 'بيشيل البرنامج من غير ما يسيب بواقي']] : [['BIOS', 'instructions the computer uses to accept <b>input and output</b>'], ['Registry', 'a <b>database</b> about peripherals and software'], ['Driver', 'a utility that makes <b>peripherals function properly</b>'], ['POST', 'tests the parts at power on'], ['Uninstall ‡', 'removes a program with no pieces left']])}
+          ${kv(A ? [['BIOS', 'التعليمات اللي الكمبيوتر بياخد بيها <b>input ويطلّع output</b>'], ['Registry', 'هي <b>database</b> عن الـ peripherals والـ software'], ['Driver', 'برنامج utility <b>بيشغّل الـ peripheral</b> صح'], ['POST', 'بيختبر الأجزاء أول ما تفتح'], ['Uninstall', 'بيشيل البرنامج من غير ما يسيب بواقي']] : [['BIOS', 'instructions the computer uses to accept <b>input and output</b>'], ['Registry', 'a <b>database</b> about peripherals and software'], ['Driver', 'a utility that makes <b>peripherals function properly</b>'], ['POST', 'tests the parts at power on'], ['Uninstall', 'removes a program with no pieces left']])}
           <${Def}>${X('<b>Six booting steps:</b> BIOS and setup, POST, the OS loads, system configuration, system utilities, users authenticated.', 'خطوات الـ <b>booting</b> الستة:' + L('1. BIOS and setup, 2. POST') + L('3. OS loads, 4. configuration') + L('5. utilities, 6. authentication'))}</${Def}>`),
         page(html`
           <${H2}>${t('Compiler or assembler?', 'الـ compiler ولا الـ assembler؟')}</${H2}>

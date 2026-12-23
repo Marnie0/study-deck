@@ -298,7 +298,7 @@
           <${Def}>${X('<b>Entity-relationship (ER) diagrams:</b> data models that use <b>basic graphical symbols</b> to show the organization of and relationships between data.', 'الـ <b>ER diagrams</b>: نوع data models بيستخدم <b>رموز رسومية بسيطة</b> عشان يوضح تنظيم الداتا والعلاقات بينها.')}</${Def}>
           <${Def}>${X('<b>Purpose:</b> helps ensure that the logical structure of application programs is <b>consistent with the data relationships</b> in the database.', 'الغرض منها: بتساعد إن الـ logical structure بتاع البرامج يبقى <b>متوافق مع علاقات الداتا</b> في الـ database.')}</${Def}>
           <svg className="hf-in" viewBox="0 0 330 96" style=${{ width: '100%', maxWidth: '340px', direction: 'ltr', display: 'block', margin: '0 auto' }} role="img" aria-label="A plain end means one, a three-branched end means many"><g fill="var(--paper)" stroke="var(--ink)" strokeWidth="1.8"><rect x="4" y="22" width="92" height="38" rx="5" /><rect x="234" y="22" width="92" height="38" rx="5" /></g><path d="M96 41H234M214 41L234 28M214 41L234 54" fill="none" stroke="var(--hf-k)" strokeWidth="2.6" /><g fill="var(--ink)" fontSize="15" fontWeight="700" textAnchor="middle" fontFamily="var(--body)"><text x="50" y="46">Customer</text><text x="280" y="46">Orders</text><text x="160" y="32" fill="var(--hf-k)">Places</text><text x="112" y="84" fill="var(--hf-red)">one ‡</text><text x="216" y="84" fill="var(--hf-red)">many ‡</text></g></svg>
-          ${S('Box = entity. Word on the line = relationship. Three branches (<b>crow’s foot</b> ‡) = <b>many</b>, not the number 3.', 'المربع entity، والكلمة على الخط هي العلاقة. والتلات فروع (<b>crow’s foot</b> ‡) معناها <b>كتير</b>، مش الرقم 3.')}
+          ${S('Box = entity. Word on the line = relationship. Three branches (<b>crow’s foot</b>) = <b>many</b>, not the number 3.', 'المربع entity، والكلمة على الخط هي العلاقة. والتلات فروع (<b>crow’s foot</b>) معناها <b>كتير</b>، مش الرقم 3.')}
           <${Grow} />
           <${Talk} who="cust">${X('I place many orders. Each order is mine alone. See, you can read it already.', 'أنا بعمل طلبات كتير، وكل طلب بتاعي لوحدي. شفت؟ إنت بتقراها خلاص.')}</${Talk}>`),
 
@@ -399,7 +399,7 @@
           <${Talk} who="table" flip=${true}>${X('Now there is only <b>one</b>. It is stored in one place, so it cannot disagree with itself.', 'دلوقتي مفيش غير رقم <b>واحد</b>. متخزن في مكان واحد، فمش هيختلف مع نفسه.')}</${Talk}>
           <${Box} kind="exam" title=${prac}>${pq('p-dues', /From Table 5.5/)}</${Box}>
           <${Grow} />
-          <${Hand}>${t('cleanup is also called data cleansing, cleaning or scrubbing ‡', 'أسماء تانية للـ cleanup: cleansing و cleaning و scrubbing ‡')}</${Hand}>`),
+          <${Hand}>${t('cleanup is also called data cleansing, cleaning or scrubbing', 'أسماء تانية للـ cleanup: cleansing و cleaning و scrubbing')}</${Hand}>`),
 
         page(html`
           <${H1}>${t('Three types of database', 'تلات أنواع databases')}</${H1}>
@@ -465,7 +465,7 @@
           <${Talk} who="proc">${X('I read 10. I am working on it.', 'أنا قريت 10. وشغال عليها.')}</${Talk}>
           <${Talk} who="cpu" flip=${true}>${X('Funny. I read 10 too.', 'غريبة. أنا كمان قريت 10.')}</${Talk}>`),
 
-        page(html`<${Fig} name="is-lost-update" head=${t('The lost update ‡', 'التعديل اللي ضاع ‡')} />`),
+        page(html`<${Fig} name="is-lost-update" head=${t('The lost update', 'التعديل اللي ضاع')} />`),
 
         page(html`
           <${H1}>${t('Talking to the data', 'نكلّم الداتا إزاي')}</${H1}>
@@ -525,7 +525,7 @@
           <${P} small=${true}>${X('<b>What is a schema, and how is it used?</b>', 'يعني إيه <b>schema</b> وبيستخدم إزاي؟')}</${P}>
           <${Reveal} id="s3">${S('It describes the entire database. Written with a DDL; the DBMS references it to find the requested data.', 'بيوصف الـ database كلها. بيتكتب بالـ DDL، والـ DBMS بيرجعله عشان يلاقي الداتا.')}</${Reveal}>
           <${P} small=${true}>${X('<b>What is concurrency control? Why is it important?</b>', 'يعني إيه <b>concurrency control</b> وليه مهم؟')}</${P}>
-          <${Reveal} id="s4">${S('It deals with two or more users needing the same record at the same time. Without it, updates can be lost ‡.', 'بيتعامل مع اتنين أو أكتر محتاجين نفس الـ record في نفس الوقت. ومن غيره فيه تعديلات بتضيع ‡.')}</${Reveal}>`),
+          <${Reveal} id="s4">${S('It deals with two or more users needing the same record at the same time. Without it, updates can be lost.', 'بيتعامل مع اتنين أو أكتر محتاجين نفس الـ record في نفس الوقت. ومن غيره فيه تعديلات بتضيع.')}</${Reveal}>`),
 
         page(html`
           <${Bullets} items=${A ? [

@@ -625,6 +625,11 @@ COURSES.ba = {
      "How can you apply the systems approach to management?",
      "Treat the organization as an open system that interacts with its external environment (David Easton's input-output model):\nInputs: resources (human and managerial, financial, physical and technical, informational) and the demands of claimants (customers, stockholders, employees, suppliers, government, community).\nTransformation process: the managerial functions (planning, organizing, staffing, leading, controlling).\nOutputs: products, profits, salaries.\nFeedback: satisfaction in the internal and external environment returns to the inputs.\nThe manager transforms the inputs effectively and efficiently and reconciles the contradicting goals of the claimants.",
      "Book, discussion questions"
+    ],
+    [
+     "Write the scientific term: 1. The process of using different resources to achieve specific objectives through carrying out the managerial functions. 2. The person who is responsible for the work performance of other people. 3. The collection of people who work together to attain desired future outcomes. 4. The measure of how effectively and efficiently the managers use the available resources to achieve the organizational goals. 5. The process of determining tasks (jobs) that must be performed to attain the organizational goals. 6. The process of assigning the tasks developed during planning to different members, and establishing orderly uses for all resources in the organization. 7. The process by which an organization creates a pool of applicants and makes a choice from that pool to provide the right person in the right place at the right time. 8. The process of guiding the activities of the organization and its members in appropriate directions, and it includes leading, motivating, and communicating with people. 9. The process of measuring and correcting performance in order to make sure that the organizational objectives are accomplished. 10. Doing the right things, so it is concerned about meeting the planned goals. 11. Doing things right, so it is concerned about reducing costs (time-money-effort).",
+     "1. Management.\n2. Manager.\n3. Organization.\n4. Organizational performance.\n5. Planning.\n6. Organizing.\n7. Staffing.\n8. Influencing.\n9. Controlling.\n10. Managerial effectiveness.\n11. Managerial efficiency.",
+     "Revision sheet (final), scientific terms 1-11"
     ]
    ],
    "quiz": [
@@ -997,6 +1002,156 @@ COURSES.ba = {
      "a": 1
     },
     {
+     "q": "Management is a clear example of natural sciences.",
+     "o": [
+      [
+       "True",
+       "Natural sciences are fields like physics and biology. Management studies people at work, so it cannot be as exact as they are."
+      ],
+      [
+       "False",
+       "Correct. Management is a social science, together with psychology, sociology, and economics."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Management is aided, but not replaced by computers.",
+     "o": [
+      [
+       "True",
+       "Correct. This is one of the five characteristics on the slide: the computer supplies information, but the manager decides."
+      ],
+      [
+       "False",
+       "The sentence does not deny that computers help; it says they help and cannot take the place of the manager."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "We need management in all organizations, but only at the upper/ top level of the organization.",
+     "o": [
+      [
+       "True",
+       "The first half is right, and that is the trap. The words \"only at the upper/ top level\" make the whole statement wrong."
+      ],
+      [
+       "False",
+       "Correct. Management is needed in all organizations and at all levels: top, middle, and first-line."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "The chief executive officer (CEO) is an example of the lower management.",
+     "o": [
+      [
+       "True",
+       "Lower (first-line) management is, for example, the office manager who supervises the workers directly."
+      ],
+      [
+       "False",
+       "Correct. The CEO is at the top (upper/ senior) level, with the chairman and the president."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "We have to consider the order of the different managerial functions.",
+     "o": [
+      [
+       "True",
+       "Correct. The functions come in order: planning, organizing, staffing, influencing, controlling. Organizing, for example, assigns the tasks that planning produced."
+      ],
+      [
+       "False",
+       "The functions are interrelated, but that does not cancel their order: you cannot organize tasks that were not planned."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Both the new manager and the old manager hide information.",
+     "o": [
+      [
+       "True",
+       "Only half of it is right: hiding information is the old manager. The word \"both\" makes it wrong."
+      ],
+      [
+       "False",
+       "Correct. The old manager hides information, and the new manager shares it."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Effectiveness is concerned with meeting planned goals.",
+     "o": [
+      [
+       "True",
+       "Correct. Effectiveness is doing the right things, so it is concerned about meeting the planned goals."
+      ],
+      [
+       "False",
+       "You may be thinking of efficiency, which is concerned about reducing costs. Goals belong to effectiveness."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Employment security is not one of the key managerial practices of successful organizations.",
+     "o": [
+      [
+       "True",
+       "It is the first practice on the slide: workers do not feel a constant threat of being laid off. Watch the word \"not\"."
+      ],
+      [
+       "False",
+       "Correct. Employment security is one of the eight key practices, so the word \"not\" makes the statement wrong."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Low standards in selecting personnel is considered one of the key managerial practices of successful organizations.",
+     "o": [
+      [
+       "True",
+       "One word was swapped: the practice is <b>high</b> standards in selecting personnel, to get highly qualified candidates."
+      ],
+      [
+       "False",
+       "Correct. Successful organizations use high standards in selecting personnel, not low ones."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Companies should take into account “Corporate Social Responsibility (CSR) &amp; Sustainable Development” considerations in their activities.",
+     "o": [
+      [
+       "True",
+       "Correct. Social responsibility and sustainable development are one of the modern management challenges, so a company cannot ignore them."
+      ],
+      [
+       "False",
+       "Making profit does not free the company from its duty to society and the environment: the slide lists this among the modern challenges."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
      "q": "__________ are among the new challenges of management:",
      "o": [
       [
@@ -1058,7 +1213,7 @@ COURSES.ba = {
       ],
       [
        "False",
-       "Correct. \"Social process\" means that management <b>takes place through people</b> (book p. 38). Aiming at predetermined objectives is a different characteristic of management (book p. 43). The lecturer's revision sheet asks the same point and marks \"it takes place through people\" as the right answer."
+       "Correct. \"Social process\" means that management <b>takes place through people</b> (book p. 38). Aiming at predetermined objectives is a different characteristic of management (book p. 43). The lecturer's revision sheet asks the same point and marks \"it takes place through people\" as the right answer. The course coordinator's Final Revision Sheet prints this very statement with the answer <b>False</b>."
       ]
      ],
      "a": 1,
@@ -2017,6 +2172,112 @@ COURSES.ba = {
      "a": 0
     },
     {
+     "q": "\"Man is rational and has his own psychological and social needs\" is the main assumption of the “Behavioral School”.",
+     "o": [
+      [
+       "True",
+       "The needs are right but the first word is not: the behavioral school says man is <b>social</b>. \"Rational\" belongs to the classical school."
+      ],
+      [
+       "False",
+       "Correct. Two schools are mixed: \"rational\" is classical, while \"psychological and social needs\" is behavioral."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "One of the major criticisms of the “Classical School” is that it dealt with people as machines.",
+     "o": [
+      [
+       "True",
+       "Correct. This is the first criticism of the classical school in the table; the second is that it saw financial incentives as the most important motivator."
+      ],
+      [
+       "False",
+       "The criticism of the behavioral school is different: it neglected the external environment. \"People as machines\" is for the classical school."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Frederick Taylor was interested in using the scientific method in performing work \"Time &amp; motion study\" in order to reach the \"one best way\" that enables workers to increase their productivity.",
+     "o": [
+      [
+       "True",
+       "Correct. All the parts belong to Taylor: scientific method, time and motion study, one best way, and higher productivity."
+      ],
+      [
+       "False",
+       "Nothing was swapped here. If the name were Elton Mayo, or the result were \"human relations\", it would be false."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Choosing the best method for a particular situation is the concept of the “Expectancy Theory”.",
+     "o": [
+      [
+       "True",
+       "The two names look alike. The expectancy theory is about motivation: effort, performance, reward, need (Lecture 6)."
+      ],
+      [
+       "False",
+       "Correct. This is the concept of the contingency theory, also called the situational approach."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "According to the “Behavioral School” assumptions:",
+     "o": [
+      [
+       "man is social and has his own psychological and social needs.",
+       "Correct. This is the first assumption of the behavioral school in the comparison table."
+      ],
+      [
+       "any organization is considered as an open system.",
+       "This is the assumption of the contemporary developments school, which looks at the external environment."
+      ],
+      [
+       "man is rational and has his own financial and physical needs.",
+       "This is the assumption of the classical school, which saw money as the main motivator."
+      ],
+      [
+       "none of the above.",
+       "The first choice is the exact sentence of the lecture, so \"none of the above\" cannot be right."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Choosing the best method for a particular situation is the concept of the:",
+     "o": [
+      [
+       "decision making theory.",
+       "That theory studies how a choice is made between alternatives. It does not say that the best method depends on the situation."
+      ],
+      [
+       "contingency theory.",
+       "True, but not complete: choice (c) is another name of the same theory, so look for the choice that takes both."
+      ],
+      [
+       "situational approach.",
+       "True, but not complete: this is another name of the contingency theory in choice (b)."
+      ],
+      [
+       "both (b) &amp; (c).",
+       "Correct. The contingency theory and the situational approach are two names of one idea."
+      ]
+     ],
+     "a": 3,
+     "src": "Revision sheet (final)"
+    },
+    {
      "q": "One of the major criticisms of the “Classical School” in management is that it:",
      "o": [
       [
@@ -2345,7 +2606,8 @@ COURSES.ba = {
       "<b>The six characteristics (slide):</b> (1) <b>Clear</b>. (2) <b>Accurate</b>. (3) <b>Achievable</b>. (4) <b>Divisible</b>. (5) <b>Challenging</b>. (6) <b>Team-member participation</b> in setting and achieving them.",
       "<b>Meaning:</b> clear and accurate goals leave no doubt about what is wanted; achievable goals are realistic; divisible goals can be split into smaller parts; challenging goals push people to work harder; participation makes the team part of the goal ‡.",
       "Achievable and challenging go together: the book says goals that are <b>specific and moderately difficult</b> can motivate people to work harder, especially if reaching them is likely to bring rewards (pp. 144-145).",
-      "The revision sheet lists the first five in its model answer; the slide and the book also have the sixth. If the question asks for all, write six."
+      "The revision sheet lists the first five in its model answer; the slide and the book also have the sixth. If the question asks for all, write six.",
+      "The final revision sheet has a True statement with two other words: \"clear, accurate, achievable, <b>acceptable</b>, challenging, and <b>measurable</b>\". In True/False accept it; in an essay write the slide's six."
      ]
     },
     {
@@ -3030,6 +3292,126 @@ COURSES.ba = {
      "a": 1
     },
     {
+     "q": "Prediction is the essence of planning which is related to possible events in the future.",
+     "o": [
+      [
+       "True",
+       "Correct. Planning means taking decisions about the future, so it needs prediction."
+      ],
+      [
+       "False",
+       "Planning is about the future, not about recording the past, so it cannot work without prediction."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Long-term planning is called “strategic planning”.",
+     "o": [
+      [
+       "True",
+       "Correct. Strategic is long-term, intermediate is medium-term, and operational is short-term."
+      ],
+      [
+       "False",
+       "You may be mixing it with operational planning, which is the short-term one."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Medium-term planning is called “operational planning”.",
+     "o": [
+      [
+       "True",
+       "Operational planning is the short-term one: the details of how the strategic plan will be implemented."
+      ],
+      [
+       "False",
+       "Correct. Medium-term planning is called intermediate planning."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "The principle of “Spread of Planning” means that all managers plan but on different levels.",
+     "o": [
+      [
+       "True",
+       "Correct. Planning is spread over all managers: each one plans for his or her own level."
+      ],
+      [
+       "False",
+       "\"Spread\" does not mean that one department plans for everybody; it means that every manager plans."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "The principle of “Effectiveness of Planning” means that planning should precede all the other managerial functions.",
+     "o": [
+      [
+       "True",
+       "\"Precede\" is the keyword of another principle, the primacy of planning."
+      ],
+      [
+       "False",
+       "Correct. That is the primacy of planning. Effectiveness/ efficiency is measured by the amount the plan contributes to objectives in lower costs."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "The “mission” is considered as one of the essential types of plans, which means what the organization is existing to do.",
+     "o": [
+      [
+       "True",
+       "Correct. The purpose (mission) is the top of the hierarchy of plans: the reason why the organization exists."
+      ],
+      [
+       "False",
+       "The mission looks like a slogan, but the slide puts it at the top of the seven types of plans."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Refuse of change, shortage of information, and lack of attention to periodic revision are not some of the critical problems of planning.",
+     "o": [
+      [
+       "True",
+       "All three are on the slide as limitations of planning. The word \"not\" is the trap."
+      ],
+      [
+       "False",
+       "Correct. They are three of the five limitations; the other two are procedural inflexibilities, and time and expenses."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Effective goals and objectives should be clear, accurate, achievable, acceptable, challenging, and measurable.",
+     "o": [
+      [
+       "True",
+       "Correct, as the sheet marks it. The slide's own six are: clear, accurate, achievable, divisible, challenging, and team-member participation."
+      ],
+      [
+       "False",
+       "The words \"acceptable\" and \"measurable\" are not on the slide, but they do not contradict it, and the sheet marks the statement True."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
      "q": "Planning has two major purposes, which are protective and affirmative.",
      "o": [
       [
@@ -3287,7 +3669,8 @@ COURSES.ba = {
       "<b>Job specialization</b> is the degree to which the overall task of the organization is broken down and divided into smaller component parts. It evolved from division of labor. <b>Adam Smith</b> (18th century economist) described a pin factory: one man drew the wire, another straightened it, a third cut it, a fourth ground the point, and so on.",
       "The numbers: ten men working this way made <b>48,000 pins in a day</b>, whereas each man working alone could produce only <b>20 pins per day</b>. That is 48,000 / 10 = 4,800 pins per man, which is 4,800 / 20 = <b>240 times</b> as many. A more recent example is the automobile assembly line pioneered by <b>Henry Ford</b> (mass production at low cost).",
       "<b>Four benefits</b> of job specialization: (1) workers performing small, simple tasks become very proficient; (2) transfer time between tasks decreases; (3) the more narrowly defined a job is, the easier it is to develop specialized equipment for it; (4) when an employee is absent or resigns, someone new can be trained at relatively low cost.",
-      "<b>Drawbacks:</b> the foremost criticism is that workers may become <b>bored and dissatisfied</b>, because the job offers no challenge or stimulation. So some specialization is necessary, but it should not be carried to extremes."
+      "<b>Drawbacks:</b> the foremost criticism is that workers may become <b>bored and dissatisfied</b>, because the job offers no challenge or stimulation. So some specialization is necessary, but it should not be carried to extremes.",
+      "The final revision sheet marks the same definition True under the name <b>\"job description\"</b> too. In a term or an essay write \"job design\" (designing jobs), as the slide does."
      ]
     },
     {
@@ -3640,6 +4023,11 @@ COURSES.ba = {
     [
      "Which factors influence the span of management, and in which direction?",
      "1) Similarity of functions: the more similarity, the greater the span.\n2) Complexity of functions: the more complexity, the smaller the span.\n3) Coordination: the more time spent on it, the smaller the span.\n4) Height of the organizational chart: the more the height, the smaller the span."
+    ],
+    [
+     "Write the scientific term: 1. The formal organizational relationships among members of the organization through lines of authority. 2. The informal organizational relationships among members of the organization. 3. The diagram representing the organizational structure of a company.",
+     "1. Formal structure.\n2. Informal structure.\n3. Organizational chart/ map.",
+     "Revision sheet (final), scientific terms 15-17"
     ]
    ],
    "quiz": [
@@ -3655,7 +4043,8 @@ COURSES.ba = {
        "Correct. The first purpose of organizing is the opposite: it minimizes duplication of efforts, cost overruns, and idle organizational resources."
       ]
      ],
-     "a": 1
+     "a": 1,
+     "src": "Revision sheet (final)"
     },
     {
      "q": "\"Formal Structure\" refers to the informal organizational relationships among members of the organization.",
@@ -3669,7 +4058,8 @@ COURSES.ba = {
        "Correct. The formal structure is the formal relationships among members through lines of authority; the sentence describes the informal structure."
       ]
      ],
-     "a": 1
+     "a": 1,
+     "src": "Revision sheet (final)"
     },
     {
      "q": "The major issues involved in establishing reporting relationships between jobs are delegation and decentralization.",
@@ -3683,7 +4073,8 @@ COURSES.ba = {
        "Correct. The major issues in reporting relationships are the chain of commands and the span of management. Delegation and decentralization belong to distributing authority."
       ]
      ],
-     "a": 1
+     "a": 1,
+     "src": "Revision sheet (final)"
     },
     {
      "q": "Designing jobs, establishing reporting relationships, coordinating activities, and training employees are some of the main aspects of organizing.",
@@ -3697,7 +4088,8 @@ COURSES.ba = {
        "Correct. The first three are elements of organizing, but training employees is not one of the six; it belongs to human resources (staffing)."
       ]
      ],
-     "a": 1
+     "a": 1,
+     "src": "Revision sheet (final)"
     },
     {
      "q": "Complete: Organizing is the process of assigning the tasks developed during ______ to different members.",
@@ -3990,6 +4382,127 @@ COURSES.ba = {
       ]
      ],
      "a": 0
+    },
+    {
+     "q": "The structure is developed to establish how the organization operates and assists it in obtaining its goals.",
+     "o": [
+      [
+       "True",
+       "Correct. The organizational structure identifies each job, its functions, and where it reports to, so that the organization can reach its goals."
+      ],
+      [
+       "False",
+       "The structure is not only a drawing: it decides how the work goes, and its aim is to help in obtaining the goals."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "The “Organizational Chart” is a diagram illustrating the organizational structure of a company.",
+     "o": [
+      [
+       "True",
+       "Correct. The structure is the system, and the chart (or map) is the diagram that shows it."
+      ],
+      [
+       "False",
+       "Do not mix the two: the structure is the system itself, and the chart is its drawing. The statement says exactly this."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "“Job Description” is the determination of an individual’s work-related responsibilities.",
+     "o": [
+      [
+       "True",
+       "Correct, as the sheet marks it. The slide and the book give the same definition to \"job design\" (designing jobs), so accept both names."
+      ],
+      [
+       "False",
+       "You may know this sentence as the definition of job design. It is, but the sheet also marks it True for \"job description\"."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Some of the most common bases for departmentalization are function, product, customer, and location.",
+     "o": [
+      [
+       "True",
+       "Correct. These are the four most common bases for grouping jobs; time and sequence are other forms."
+      ],
+      [
+       "False",
+       "All four are right. A false version would add something that is not a base, such as \"salary\"."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "The “Line Position” is a position in the direct chain of commands, which is responsible for the achievement of an organizational goal.",
+     "o": [
+      [
+       "True",
+       "Correct. \"Direct chain of commands\" and \"achievement of a goal\" are the two keywords of the line position."
+      ],
+      [
+       "False",
+       "The staff position is the other one: it provides expertise, advice, and support for line positions."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "“Designing Jobs” is the:",
+     "o": [
+      [
+       "process of directing the behavior of others toward the accomplishment of objectives.",
+       "This is the definition of leadership (Lecture 6), not of designing jobs."
+      ],
+      [
+       "determination of an individual’s work-related responsibilities.",
+       "Correct. This is the first of the six elements of organizing."
+      ],
+      [
+       "internal state which causes an individual to behave in a way that ensures the achievement of goals and objectives.",
+       "\"Internal state\" is the keyword of motivation (Lecture 6)."
+      ],
+      [
+       "choice that has been made between two or more available alternatives.",
+       "This is the definition of a decision (Lecture 8)."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "The major issue involved in establishing reporting relationships between jobs is:",
+     "o": [
+      [
+       "applying the principle of specialization and division of labor.",
+       "Specialization and division of labor belong to designing jobs, element (a)."
+      ],
+      [
+       "clarifying the chain of commands and span of management.",
+       "Correct. These two issues answer the question \"who reports to whom?\"."
+      ],
+      [
+       "differentiating between delegation and decentralization.",
+       "Delegation and decentralization belong to distributing authority among jobs, element (d)."
+      ],
+      [
+       "none of the above.",
+       "The second choice is the exact wording of the lecture, so this cannot be right."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
     },
     {
      "q": "“Staff Position” is the position:",
@@ -5701,6 +6214,16 @@ COURSES.ba = {
      "Identify the different forms of organizational communication, and determine the most important communication skills for managers as senders and receivers.",
      "Interpersonal forms: oral and written.\nOrganizational forms: formal (vertical: upward and downward; horizontal/ lateral) that follows the lines of the organizational chart, and informal that does not follow them.\nSkills as senders: send messages that are clear and complete; encode messages in symbols that the receiver understands; select a medium that is appropriate for the message; select a medium that the receiver monitors; avoid filtering and information distortion; ensure that a feedback mechanism is built into messages; provide accurate information to ensure that misleading rumors are not spread.\nSkills as receivers: pay attention; be a good listener; be empathetic.",
      "Book discussion questions"
+    ],
+    [
+     "Discuss the “Expectancy Theory” in motivation.",
+     "The expectancy theory explains motivation as a chain of expectations. A person will be motivated if he expects that:\n1. effort will lead to performance,\n2. performance will lead to a reward,\n3. the reward will satisfy an important need,\nand the need satisfaction is important enough to make the effort seem worthwhile.\nIf one link of the chain is broken, motivation falls. For example, an employee who works harder and reaches the target, but expects no bonus, will not be motivated.\nDo not mix it with the goal setting theory (specific, difficult, accepted goals) or the contingency theory (the best method for a particular situation).",
+     "Revision sheet (final), essay (s)"
+    ],
+    [
+     "Write the scientific term: 1. The process of directing the behavior of others toward the accomplishment of objectives. 2. The internal state that causes an individual to behave in a way that ensures the accomplishment of goals and objectives. 3. The process of sharing information between two or more individuals or groups to reach a common understanding.",
+     "1. Leadership.\n2. Motivation.\n3. Interpersonal communication.",
+     "Revision sheet (final), scientific terms 18-20"
     ]
    ],
    "quiz": [
@@ -5717,7 +6240,7 @@ COURSES.ba = {
       ]
      ],
      "a": 1,
-     "src": "Student summary · Wrong questions sheet"
+     "src": "Revision sheet (final)"
     },
     {
      "q": "Democratic leaders always make their decisions independently.",
@@ -5732,7 +6255,7 @@ COURSES.ba = {
       ]
      ],
      "a": 1,
-     "src": "Student summary · Wrong questions sheet"
+     "src": "Revision sheet (final)"
     },
     {
      "q": "According to the \"Goal Theory,\" a person will be motivated if he expects that effort will lead to performance, and performance will lead to a reward, and the reward will satisfy an important need.",
@@ -5747,7 +6270,7 @@ COURSES.ba = {
       ]
      ],
      "a": 1,
-     "src": "Student summary · Wrong questions sheet"
+     "src": "Revision sheet (final)"
     },
     {
      "q": "Which of the following is <b>NOT</b> one of the three activities of influencing given in the lecture?",
@@ -6054,6 +6577,112 @@ COURSES.ba = {
       ]
      ],
      "a": 1
+    },
+    {
+     "q": "Leaders who provide little guidance to the group members and leave them take decisions are called “Delegative leaders”.",
+     "o": [
+      [
+       "True",
+       "Correct. Delegative (Laissez-Faire) leaders offer little or no guidance and leave decision making up to the group members."
+      ],
+      [
+       "False",
+       "Democratic leaders also let members speak, but they offer guidance and keep the final say. Little guidance means delegative."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Abraham Maslow developed a famous theory named “Maslow's hierarchy of controls”.",
+     "o": [
+      [
+       "True",
+       "The name of the scholar is right, and that is the trap. The last word was changed."
+      ],
+      [
+       "False",
+       "Correct. The theory is Maslow's hierarchy of <b>needs</b>, a theory of motivation."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "According to \"Maslow’s Hierarchy of Needs\"; when a person's needs are satisfied at one level, he or she looks towards satisfaction at a higher level.",
+     "o": [
+      [
+       "True",
+       "Correct. This is the rule of movement in the pyramid: from the base up, one level after the other."
+      ],
+      [
+       "False",
+       "A satisfied need no longer motivates, so the person does not stay at the same level or go down; he or she looks up."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Low motivation and interest, inappropriate language, information overload, and poor communication skills are regarded as some of the most common barriers to successful communication.",
+     "o": [
+      [
+       "True",
+       "Correct. They are four of the seven barriers. Exams change \"barriers\" to \"skills\", and then the statement is False."
+      ],
+      [
+       "False",
+       "All four stop the message from arriving well, so they are barriers. Only the version that calls them \"skills\" is false."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Self respect and respect from others are examples of:",
+     "o": [
+      [
+       "physiological needs.",
+       "Physiological needs are the needs of the body: food, water, and rest."
+      ],
+      [
+       "social needs.",
+       "Social needs are friendship and affiliation: being with others, not being respected by them."
+      ],
+      [
+       "esteem needs.",
+       "Correct. Esteem is about respect: self respect and respect from others."
+      ],
+      [
+       "self-actualization needs.",
+       "Self-actualization is one level higher: achievement and success."
+      ]
+     ],
+     "a": 2,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Food, water, and rest are examples of:",
+     "o": [
+      [
+       "physiological needs.",
+       "Correct. They are the needs of the body, at the base of the hierarchy."
+      ],
+      [
+       "social needs.",
+       "Social needs are friendship and affiliation, the third level from the base."
+      ],
+      [
+       "esteem needs.",
+       "Esteem needs are self respect and respect from others."
+      ],
+      [
+       "self-actualization needs.",
+       "Self-actualization needs are achievement and success, at the top."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
     },
     {
      "q": "Friendship and affiliation are examples of:",
@@ -7104,6 +7733,96 @@ COURSES.ba = {
       ]
      ],
      "a": 0
+    },
+    {
+     "q": "The purpose of controlling is to help managers in improving the success of the overall management system.",
+     "o": [
+      [
+       "True",
+       "Correct. The slide says the same with the word \"enhance\": to help managers enhance the success of the overall management system."
+      ],
+      [
+       "False",
+       "Controlling is not there only to punish mistakes; its purpose is the success of the whole management system."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "The “Principle of Action” in controlling means the more the control system is based on feed forward of information, the more the managers can detect deviations from plans before they occur.",
+     "o": [
+      [
+       "True",
+       "\"Feed forward\" and \"before they occur\" are the keywords of the principle of future-directed controls."
+      ],
+      [
+       "False",
+       "Correct. The principle of action says that controlling is justified only if deviations from plans are corrected."
+      ]
+     ],
+     "a": 1,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "The “Principle of Exception” in controlling means the more the managers concentrate control efforts on exceptions, the more successful will be the results.",
+     "o": [
+      [
+       "True",
+       "Correct. The word \"exceptions\" is in the name and in the definition: study closely only the cases that are far from the plan."
+      ],
+      [
+       "False",
+       "The definition was not swapped here: \"exceptions\" is exception, \"corrected\" is action, \"feed forward\" is future-directed."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Controlling begins with setting meaningful standards that are accepted by the people doing the measuring and those being measured.",
+     "o": [
+      [
+       "True",
+       "Correct. Setting standards is the first of the four steps, and both sides should accept them."
+      ],
+      [
+       "False",
+       "The first step is not measuring: you cannot judge a number before you have a standard to compare it with."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "To measure actual performance, agreement must be reached on the aspects of performance to be measured, the degree of accuracy needed, and who will implement this measurement.",
+     "o": [
+      [
+       "True",
+       "Correct. These are the three agreements of step 2, measuring performance: what, how accurate, and who."
+      ],
+      [
+       "False",
+       "All three parts are in the lecture's sentence about step 2, and nothing was changed."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
+    },
+    {
+     "q": "Taking corrective action aims at bringing the organizational performance up to the level of performance standards.",
+     "o": [
+      [
+       "True",
+       "Correct. This is the aim of step 4, for example by modifying past plans."
+      ],
+      [
+       "False",
+       "Do not mix it with \"revise the standards\": the normal aim is to raise the performance to the standard."
+      ]
+     ],
+     "a": 0,
+     "src": "Revision sheet (final)"
     },
     {
      "q": "The purpose of controlling is to increase duplication of efforts and cost overrun in the organization.",
@@ -8184,7 +8903,7 @@ COURSES.ba = {
   {
    "title": "Final Exam 2024/2025",
    "meta": "1st term (Final) · 2 hrs · 60 marks · H 103 · 3 questions, 3 pages · no aids · Examination board: Ass. Prof. Dr. Marwa Fahim and a second examiner",
-   "note": "Transcribed word for word from two clear photos (all 3 pages). There is no official answer key: every question is solved here from the lectures and the course book. The marks printed on the paper are 20 + 30 + 10. The name of the second examiner is too small in the photo to read surely.",
+   "note": "Transcribed word for word from two clear photos (all 3 pages). There is no official answer key: every question is solved here from the lectures and the course book. The marks printed on the paper are 20 + 30 + 10. The name of the second examiner is too small in the photo to read surely. The course coordinator's Final Revision Sheet (70 True/False, 15 choices, 20 terms, 21 essays, with printed answers for most) is not the key of this paper, but nearly every question here comes from it, word for word or with a word or two changed, and its answers agree with ours.",
    "sections": [
     {
      "title": "Question 1 · First: Choose the right/ best answer",
@@ -8206,7 +8925,8 @@ COURSES.ba = {
         "Being \"in the direct chain of commands\" is the mark of a line position. A staff position stands beside that chain and only advises it.",
         "This describes the line position: in the direct chain of commands and responsible for the achievement of the organization's goals.",
         "Joining \"setting\" to \"implementing\" does not help: anything in the direct chain of commands is a line position, not a staff position."
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (MCQ 10) prints the same question with the same answer: which provides expertise, advice, and support for line positions."
       },
       {
        "type": "mcq",
@@ -8224,7 +8944,8 @@ COURSES.ba = {
         null,
         "This is the criticism of the Behavioral School: it looked at the internal variables and neglected the external environment.",
         "It cannot be \"none\", because choice b is written word for word in the Classical School column of the comparison table."
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (MCQ 5) prints the same question with the same answer: considered financial incentives as the most important factor which motivates people to perform their work."
       },
       {
        "type": "mcq",
@@ -8242,7 +8963,8 @@ COURSES.ba = {
         null,
         "Esteem needs are one level higher. Their examples are self respect and respect from others.",
         "Self-actualization needs are the top of the hierarchy. Their examples are achievement and success."
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (MCQ 13) prints the same question with the same answer: social needs."
       },
       {
        "type": "mcq",
@@ -8260,7 +8982,8 @@ COURSES.ba = {
         "True, but not complete: these are two points of the list, and choices a and c are in the same list.",
         "True, but not complete: it is only one point of the list, and choices a and b are challenges too.",
         null
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (MCQ 1) prints the same question with the same answer: all of the above."
       },
       {
        "type": "mcq",
@@ -8278,7 +9001,8 @@ COURSES.ba = {
         "True, but the hierarchy of management is only the last part of the definition. Choices a and c are in it too.",
         "True, but responsibilities and relationships are only the middle of the definition. Choices a and b are in it too.",
         null
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (MCQ 7) prints the same question with the same answer: all of the above."
       }
      ]
     },
@@ -8324,7 +9048,8 @@ COURSES.ba = {
        "ow": [
         "The title is real but the name is wrong: it belongs to Frederick Taylor, who used \"time and motion study\" to reach the One Best Way.",
         null
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (True/False 25) prints the same question with the same answer: False"
       },
       {
        "type": "tf",
@@ -8334,7 +9059,8 @@ COURSES.ba = {
        "ow": [
         null,
         "Both names and the number two are exactly as in the lecture. Nothing was swapped, so there is no reason to mark it false."
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (True/False 33) prints the same question with the same answer: True"
       },
       {
        "type": "tf",
@@ -8344,7 +9070,8 @@ COURSES.ba = {
        "ow": [
         null,
         "The list is complete and correct: the book gives exactly these five components, and nothing foreign was added to them."
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (True/False 53) prints the same question with the same answer: True"
       },
       {
        "type": "tf",
@@ -8354,7 +9081,8 @@ COURSES.ba = {
        "ow": [
         null,
         "The timing is right. \"While work is being performed\" is concurrent control and \"after work\" is feedback control; \"before work\" is preventive."
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (True/False 69) prints the same question with the same answer: True"
       },
       {
        "type": "tf",
@@ -8414,7 +9142,8 @@ COURSES.ba = {
        "ow": [
         null,
         "The four adjectives (clear, accurate, suitable, flexible) are the lecture's own words for the standards of effective controls, so nothing is wrong here."
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (True/False 63) prints the same question with the same answer: True"
       },
       {
        "type": "tf",
@@ -8434,7 +9163,8 @@ COURSES.ba = {
        "ow": [
         null,
         "The meaning fits the name. The usual swap is with \"Primacy of Planning\", which means that planning precedes all managerial functions."
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (True/False 35) prints the same question with the same answer: True"
       }
      ]
     },
@@ -8527,7 +9257,7 @@ COURSES.ba = {
   {
    "title": "Final Exam 2023/2024",
    "meta": "1st term (Final) · 2 hrs · 60 marks · H 103 · 2 questions, 3 pages · no aids · Examination board: Ass. Prof. Dr. Marwa Fahim and a second examiner",
-   "note": "Transcribed word for word from a photo of pages 1 and 2 and a photo of page 3. There is no official answer key. A handwritten solution by a student exists: it agrees with the answers here in everything except True/False number 2, where the lecturer's own revision sheet decides. The matching table is first given exactly as printed (nine choices for six terms), then again one term at a time with six of the nine choices, so that you can practise it.",
+   "note": "Transcribed word for word from a photo of pages 1 and 2 and a photo of page 3. There is no official answer key. A handwritten solution by a student exists: it agrees with the answers here in everything except True/False number 2, where the lecturer's own revision sheet decides. The matching table is first given exactly as printed (nine choices for six terms), then again one term at a time with six of the nine choices, so that you can practise it. The course coordinator's Final Revision Sheet (70 True/False, 15 choices, 20 terms, 21 essays, with printed answers for most) is not the key of this paper, but nearly every question here comes from it, word for word or with a word or two changed, and its answers agree with ours. It prints True/False number 2 itself, with the answer False.",
    "sections": [
     {
      "title": "Question 1 · First: Match the following two columns",
@@ -8696,12 +9426,12 @@ COURSES.ba = {
        "type": "tf",
        "q": "Management is a social process means that it aims at achieving predetermined objectives.",
        "a": 1,
-       "why": "\"Social process\" means that management <b>takes place through people</b> (book p. 38). Aiming at predetermined objectives is a different characteristic of management (book p. 43). The lecturer's revision sheet asks the same point and marks \"it takes place through people\" as the right answer.",
+       "why": "\"Social process\" means that management <b>takes place through people</b> (book p. 38). Aiming at predetermined objectives is a different characteristic of management (book p. 43). The lecturer's revision sheet asks the same point and marks \"it takes place through people\" as the right answer. The course coordinator's Final Revision Sheet prints this very statement with the answer <b>False</b>.",
        "ow": [
         "Management does aim at predetermined objectives, but this is not what \"social process\" means. The question tests the meaning of the word \"social\": through people.",
         null
        ],
-       "key": "A student's handwritten solution marks it True. The lecturer's revision sheet (question 1) supports False."
+       "key": "A student's handwritten solution marks it True. The lecturer's revision sheet (question 1) supports False. The course coordinator's Final Revision Sheet (True/False 2) prints the same question with the same answer: False"
       },
       {
        "type": "tf",
@@ -8741,7 +9471,8 @@ COURSES.ba = {
        "ow": [
         null,
         "The list is complete and correct: the book gives exactly these five components, and nothing foreign was added to them."
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (True/False 53) prints the same question with the same answer: True"
       },
       {
        "type": "tf",
@@ -8751,7 +9482,8 @@ COURSES.ba = {
        "ow": [
         null,
         "The focus is right. Work is the focus of the Classical School and workers are the focus of the Behavioral School; the external environment is contemporary."
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (True/False 24) prints the same question with the same answer: True"
       },
       {
        "type": "tf",
@@ -8761,7 +9493,8 @@ COURSES.ba = {
        "ow": [
         "The word \"only\" makes it false. Not-for-profit organizations also have goals and people to coordinate, so they need management too.",
         null
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (True/False 5) prints the same question with the same answer: False"
       },
       {
        "type": "tf",
@@ -8771,7 +9504,8 @@ COURSES.ba = {
        "ow": [
         "The timing was swapped. \"Concurrent\" means at the same time as the work; \"after the work\" is feedback control.",
         null
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (True/False 70) prints the same question with the same answer: False"
       },
       {
        "type": "tf",
@@ -8791,7 +9525,8 @@ COURSES.ba = {
        "ow": [
         "The Hawthorne studies were about workers and their relationships at work. Teaching management was not one of their conclusions.",
         null
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (True/False 27) prints the same question with the same answer: False"
       },
       {
        "type": "tf",
@@ -8811,7 +9546,8 @@ COURSES.ba = {
        "ow": [
         null,
         "The definition fits the name. \"Linking the activities of the departments\" is coordination, not grouping jobs or distributing authority."
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (True/False 50) prints the same question with the same answer: True"
       },
       {
        "type": "tf",
@@ -8821,7 +9557,8 @@ COURSES.ba = {
        "ow": [
         null,
         "It covers both sides: strengths and weaknesses are inside the organization, opportunities and threats are in its external environment."
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (True/False 30) prints the same question with the same answer: True"
       }
      ]
     },
@@ -8892,7 +9629,7 @@ COURSES.ba = {
   {
    "title": "Final Exam 2022/2023",
    "meta": "2nd term (Final) · 2 hrs · 60 marks · H 103 · 2 questions, 3 pages · no aids · Examination board: Ass. Prof. Dr. Marwa Fahim and a second examiner",
-   "note": "Transcribed word for word from photos of pages 1 and 2. Page 3 of this paper is missing from the class files: it held the True/False part of Question 2 (24 of the 30 marks; the student's solution lists 16 answers without the statements), so that part cannot be shown. There is no official answer key. A handwritten solution by a student agrees with the answers here for the terms and the choices.",
+   "note": "Transcribed word for word from photos of pages 1 and 2. Page 3 of this paper is missing from the class files: it held the True/False part of Question 2 (24 of the 30 marks; the student's solution lists 16 answers without the statements), so that part cannot be shown. There is no official answer key. A handwritten solution by a student agrees with the answers here for the terms and the choices. The course coordinator's Final Revision Sheet (70 True/False, 15 choices, 20 terms, 21 essays, with printed answers for most) is not the key of this paper, but all the terms and essays and two of the four choices on these two pages come from it. The 16 missing statements may come from it too, but nothing shows which ones, so practise them all: the Quiz of each lecture has them, or their exam version.",
    "sections": [
     {
      "title": "Question 1 · First: Mention the (scientific term) for each of the following definitions",
@@ -8994,7 +9731,8 @@ COURSES.ba = {
         "True, but the hierarchy of management is only the last part of the definition. Choices a and c are in it too.",
         "True, but responsibilities and relationships are only the middle of the definition. Choices a and b are in it too.",
         null
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (MCQ 7) prints the same question with the same answer: all of the above."
       },
       {
        "type": "mcq",
@@ -9030,7 +9768,8 @@ COURSES.ba = {
         "This is the principle of exception. The key words are \"concentrate control efforts on exceptions\".",
         null,
         "This is true, but it comes from the definition of controlling. It is not the meaning of the principle of action."
-       ]
+       ],
+       "key": "The course coordinator's Final Revision Sheet (MCQ 14) prints the same question with the same answer: controlling is justified only if deviations from plans are corrected."
       }
      ]
     }

@@ -146,6 +146,10 @@ FINAL.ba = {
     [
      "The revision sheet adds: old versus new manager, definitions with the wrong function name, functions of the organization, and centralization versus decentralization. The book-only parts were never asked in the papers we have.",
      "شيت المراجعة زوّد: المدير القديم والحديث، وتعريفات عليها اسم وظيفة غلط، ووظايف المنظمة، واللا مركزية. والأجزاء اللي من الكتاب بس مجتش في أي امتحان عندنا."
+    ],
+    [
+     "<b>Final revision sheet</b> (course coordinator, with answers): \"only at the top level\", \"natural sciences\", \"both managers hide information\", and \"low standards\" are all False; 11 of its 20 scientific terms are from this lecture.",
+     "شيت مراجعة الفاينل بإجاباته: \"المستوى الأعلى بس\" و\"علوم طبيعية\" و\"الاتنين بيخبوا المعلومات\" و\"معايير قليلة\" كلهم غلط. و11 مصطلح من الـ 20 بتوعه من المحاضرة دي."
     ]
    ]
   },
@@ -254,6 +258,10 @@ FINAL.ba = {
     [
      "Fayol, Weber, and McGregor are in the book only and were not asked in the papers we have. Study them after the comparison table.",
      "العلماء Fayol وكمان Weber وكمان McGregor في الكتاب بس، ومجوش في الامتحانات اللي عندنا. ذاكرهم بعد جدول المقارنة."
+    ],
+    [
+     "<b>Final revision sheet</b>: compare the three schools, and the contributions of Taylor and Mayo. If both \"contingency theory\" and \"situational approach\" are choices, take \"both\".",
+     "شيت مراجعة الفاينل: قارن بين التلات مدارس، وإسهامات Taylor و Mayo. ولو لقيت contingency theory و situational approach مع بعض اختار الاتنين."
     ]
    ]
   },
@@ -393,6 +401,10 @@ FINAL.ba = {
     [
      "<b>Revision sheet:</b> the same ideas with swapped names: strategic / operational, protective / affirmative, primacy / contribution, SWOT internal only.",
      "ورقة المراجعة فيها نفس الأفكار بتبديل الأسماء، فاحفظ كل اسم مع معناه."
+    ],
+    [
+     "<b>Final revision sheet</b>: the steps of the planning process and the hierarchy of plans as essays; in True/False, \"effectiveness of planning\" with the meaning of primacy is False.",
+     "شيت مراجعة الفاينل: خطوات التخطيط وهرم الخطط مقالي. وفي الصح والغلط، الـ effectiveness بمعنى الـ primacy إجابتها غلط."
     ]
    ]
   },
@@ -516,6 +528,10 @@ FINAL.ba = {
     [
      "No paper we have asks the book-only details (Graicunas, interdependence, delegation steps, the cases). (One page of 16 True/False statements from Exam 2022/23 is missing.) Learn the slides first.",
      "مفيش ورقة عندنا سألت في تفاصيل الكتاب زي جرايكوناس وخطوات التفويض والحالات، بس فيه صفحة صح وغلط ناقصة من امتحان 2022/23. ابدأ بالسلايدات الأول."
+    ],
+    [
+     "<b>Final revision sheet</b>: the importance of organizing, the two structures, and the steps as essays; \"delegation and decentralization\" for reporting relationships is False.",
+     "شيت مراجعة الفاينل: أهمية التنظيم والنوعين والخطوات مقالي. وربط التفويض واللامركزية بالـ reporting relationships غلط."
     ]
    ]
   },
@@ -797,6 +813,10 @@ FINAL.ba = {
     [
      "The book extras (power, traits, Herzberg, equity, situational theories) were not asked in the three papers we have.",
      "زيادات الكتاب زي القوة والصفات ونظرية العاملين مجتش في التلات امتحانات اللي معانا، فابدأ بالـ slides الأول."
+    ],
+    [
+     "<b>Final revision sheet</b>: leadership styles, Maslow with a diagram, the communication elements with a drawing, the expectancy theory, and the barriers, all as essays.",
+     "شيت مراجعة الفاينل: أنواع القيادة، وهرم Maslow بالرسم، وعناصر التواصل بالرسم، ونظرية التوقع، والعوائق، كلهم مقالي."
     ]
    ]
   },
@@ -925,6 +945,10 @@ FINAL.ba = {
     [
      "The book-only parts (budgets, operations, structural and strategic control) were not asked in the papers we have, but budgets and techniques are in the course specification. Study the core first, then these.",
      "الأجزاء اللي في الكتاب بس (زي الميزانيات والأساليب) مجتش في الامتحانات اللي معانا، بس موجودة في توصيف المقرر. ذاكر الأساسي الأول وبعده دول."
+    ],
+    [
+     "<b>Final revision sheet</b>: the steps with the diagram, the three types, and the principles as essays; the \"principle of action\" with the meaning of future-directed controls is False.",
+     "شيت مراجعة الفاينل: الخطوات بالرسم والأنواع التلاتة والمبادئ مقالي. والـ principle of action بمعنى الـ future-directed إجابتها غلط."
     ]
    ]
   },

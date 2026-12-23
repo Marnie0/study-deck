@@ -194,7 +194,7 @@
         page(html`<${Box} kind="exam">${mq('e-rab', /is the main assumption of the/)}</${Box}>
           <${Box} kind="exam" title=${t('Practice question', 'سؤال تدريب')}>${pq('p-case', /the method depends on the case/)}</${Box}>`),
         page(html`<${Box} kind="exam">${mq('e-crb', /criticisms of the "Behavioral School"/)}</${Box}>`),
-        page(html`<${Box} kind="exam">${mq('e-crc', /criticisms of the “Classical School”/)}</${Box}>`),
+        page(html`<${Box} kind="exam">${mq('e-crc', /criticisms of the “Classical School” in management/)}</${Box}>`),
         page(html`<${Box} kind="exam">${mq('e-mac', /criticisms of the behavioral school in management is that it dealt/)}</${Box}>
           <${Box} kind="exam" title=${t('Practice question', 'سؤال تدريب')}>${pq('p-con', /criticism of the Contemporary/)}</${Box}>`),
 

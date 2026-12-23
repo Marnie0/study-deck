@@ -574,7 +574,7 @@
     ['Loops are used when we need our program to make a choice between two or more items.', false, 'Choice = if and switch. Loops repeat.', 'الاختيار شغل if و switch. الـ loop بتكرر.'],
     ['It is possible to have a function that has no parameters and no return value.', true, 'void f() is legal.', 'ينفع، وبتبقى void وقوسها فاضي.'],
     ['A program must have a main function.', true, 'Execution starts there.', 'التنفيذ بيبدأ منها.'],
-    ['Comments are statements in C++.', true, 'The slide says "non executable statement".', 'السلايد: statement مابتتنفذش.']
+    ['Comments are statements in C++.', true, 'Slide: "non executable statement". But a typed key says False: ask.', 'السلايد مسميها statement. بس فيه إجابة مكتوبة بتقول False: اسأل.']
   ];
 
   H.chapters.cp.final = {
@@ -935,7 +935,8 @@
         corner(4, mq('x7', /printing the address of the first/), mq('x8', /^Number of elements in an array/)),
         corner(5, mq('x9', /^What would be printed by the following statements/)),
         corner(6, mq('x10', /^Which is a correct function declaration/), mq('x6', /^The amount of memory used/)),
-        page(html`<${Tag}>${t('Exam corner · true or false', 'ركن الامتحان · صح وغلط')}</${Tag}><${TFq} id="xtf" items=${TF} />`),
+        page(html`<${Tag}>${t('Exam corner · true or false', 'ركن الامتحان · صح وغلط')}</${Tag}><${TFq} id="xtf" items=${TF.slice(0, 3)} />`),
+        page(html`<${TFq} id="xtf2" items=${TF.slice(3)} />`),
 
         // ── exam day ──
         page(html`<${H2}>${t('Exam day: 120 minutes', 'يوم الامتحان: 120 دقيقة')}</${H2}>

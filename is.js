@@ -15,7 +15,7 @@ COURSES.is = {
      "h": "The course, the marks and why we study information systems",
      "pts": [
       "The marks add up to 100: attendance and participation 5, midterm 20, lab 10, assignment 5, final 60.",
-      "You study from three sources: (1) the textbook, \"Principles of Information Systems\" by Ralph Stair and George Reynolds, (2) the course presentation, (3) your own lecture notes. The slide says Sixth Edition, but later slides of the course carry the name of the Tenth Edition. ‡",
+      "You study from four sources: (1) the textbook, \"Principles of Information Systems\" by Ralph Stair and George Reynolds, (2) the course presentation, (3) the class's own <b>lecture notes book</b> (2023/24, Chapters 1 to 5, built on the 2018 thirteenth edition), (4) your own notes. The slide says Sixth Edition, but later slides carry the name of the Tenth Edition: the ideas are the same.",
       "The outline has two parts. <b>Part 1, Information Systems in Perspective:</b> an introduction to information systems in organizations, then business information systems (electronic and mobile commerce and enterprise systems; information and decision support systems; knowledge management and specialized information systems; systems development). <b>Part 2, Technology:</b> hardware, software, database systems with data centers and business intelligence, and telecommunications with the Internet, intranets and extranets.",
       "Chapter numbers: the outline slide calls hardware Chapter 2, but the sheets and the exams call it Chapter 3 (software 4, databases 5, networks 6). Use the numbers of the sheets. ‡",
       "<b>Who uses information systems?</b> Sales representatives, managers and financial advisors.",
@@ -367,7 +367,30 @@ COURSES.is = {
       "<b>Personal IS:</b> includes information systems that improve the <b>productivity of individual users</b>.",
       "<b>Group IS:</b> includes information systems that improve communications and support <b>collaboration among members of a workgroup</b>.",
       "<b>Enterprise IS:</b> includes information systems that organizations use to define <b>structured interactions</b> among their own employees and/or external customers, suppliers, government agencies, etc.",
-      "Quick test: one person = personal; one team = group; the whole organization and the outside parties it deals with = enterprise."
+      "Quick test: one person = personal; one team = group; the whole organization and the outside parties it deals with = enterprise.",
+      "<b>Organizational complements</b> are what the organization must have beside the technology to get the benefit: <b>well-trained workers, better teamwork, redesigned processes, new decision rights</b>. A personal IS gives partial benefits without them, a group IS needs at least some of them when it starts, and an enterprise IS needs <b>all of them</b> in place (lecture notes book 2023/24)."
+     ],
+     "table": [
+      [
+       "Type",
+       "Examples",
+       "Main benefit"
+      ],
+      [
+       "Personal IS",
+       "Word processing, spreadsheet, presentation software",
+       "Improved productivity"
+      ],
+      [
+       "Group IS",
+       "Email, instant messaging, Web conferencing, project management software",
+       "Increased collaboration"
+      ],
+      [
+       "Enterprise IS",
+       "Transaction processing, enterprise and interorganizational systems",
+       "Standardization and the ability to monitor work"
+      ]
      ],
      "fig": [
       "is-types"
@@ -382,12 +405,13 @@ COURSES.is = {
     {
      "h": "IS versus IT, and the extra terms of Sheet 1",
      "pts": [
-      "The lecture slides do not cover these questions, so the parts marked ‡ come from general knowledge of the field.",
+      "The lecture slides do not cover these questions. The class's lecture notes book (2023/24) explains big data, cloud computing, IoT and IoE; only the parts marked ‡ come from general knowledge of the field.",
       "<b>IS</b> is the whole system: technology plus <b>people and procedures</b>, working to meet an objective. <b>IT</b> is the technology part: hardware, software, databases and networks used to store, process and move data. ‡",
       "IS can be manual or computerized; IT always means technology such as computers and networks. Example: the servers and the network of a university are IT; the course registration system with its students, employees, rules and reports is an IS. ‡",
-      "<b>Big data:</b> data collections so large and complex that traditional data management software, hardware and analysis methods cannot deal with them. It is often described by volume, velocity and variety. ‡",
-      "<b>Cloud computing</b> (hardware lecture): uses a giant cluster of computers, that serves as a host, to run applications that require high-performance computing. In simple words: you use computing and storage over the Internet from a provider, such as saving files on Google Drive. ‡",
-      "<b>Internet of Things (IoT):</b> physical objects with sensors and software that connect and exchange data. <b>Internet of Everything (IoE):</b> wider, it connects <b>people, processes, data and things</b>. So IoT is a part of IoE. ‡",
+      "<b>Big data:</b> data collections <b>so enormous</b> (petabytes, terabytes or larger) <b>and complex</b> (from sensor data to social media data) that traditional data management software, hardware and analysis processes are <b>incapable of dealing with them</b>. Its three characteristics: <b>volume, velocity, variety</b>.",
+      "<b>Cloud computing</b> (hardware lecture): uses a giant cluster of computers, that serves as a host, to run applications that require high-performance computing. In simple words: you use computing and storage over the Internet from a provider, such as saving files on Google Drive.",
+      "<b>Public cloud computing</b> (lecture notes book 2023/24): a service provider organization <b>owns and manages</b> the hardware, software, networking and storage devices, and the cloud user organizations, called <b>tenants</b>, access slices of the shared resources <b>via the Internet</b>. It suits an organization whose computing needs vary greatly.",
+      "<b>Internet of Things (IoT):</b> a network of <b>physical objects or things</b> embedded with sensors, processors, software and network connectivity, so they can exchange data with the manufacturer, device operators and other connected devices. <b>Internet of Everything (IoE):</b> wider; it covers not only <b>machine-to-machine</b> but also <b>people-to-people and people-to-machine</b> connections. So IoT is a part of IoE.",
       "<b>Computer security</b> (sheet question): cyberterrorism is a growing concern, information systems give cybercriminals a new and profitable venue, security must be balanced against other business needs, and <b>educating end users is a key part</b> of any security program.",
       "The lab overview also defines MIS, DSS, artificial intelligence, expert systems and virtual reality. They are the subject of Lecture 2."
      ]
@@ -516,17 +540,17 @@ COURSES.is = {
     ],
     [
      "Define the term \"big data.\"",
-     "Big data is a term for data collections that are so large and complex that traditional data management software, hardware, and analysis processes cannot deal with them. It is often described by three features: volume (huge amount), velocity (it arrives fast) and variety (text, images, audio, video). Example: the posts, photos and clicks of a social network in one day ‡.",
+     "Big data is a term for data collections that are so large and complex that traditional data management software, hardware, and analysis processes cannot deal with them. It is often described by three features: volume (huge amount), velocity (it arrives fast) and variety (text, images, audio, video). Example: the posts, photos and clicks of a social network in one day.",
      "Sheet 1 (extra question)"
     ],
     [
      "What is cloud computing?",
-     "The hardware lecture says that cloud computing uses a giant cluster of computers, that serves as a host, to run applications that require high-performance computing; it supports a wider variety of applications than grid computing; and it pools computing resources so they can be managed primarily by software rather than people.\nIn simple words, computing power, storage and programs are provided over the Internet, so the user does not need to own them. Example: storing files online on Google Drive ‡.",
+     "The hardware lecture says that cloud computing uses a giant cluster of computers, that serves as a host, to run applications that require high-performance computing; it supports a wider variety of applications than grid computing; and it pools computing resources so they can be managed primarily by software rather than people.\nIn simple words, computing power, storage and programs are provided over the Internet, so the user does not need to own them. Example: storing files online on Google Drive.",
      "Sheet 1 (extra question)"
     ],
     [
      "How is the Internet of Everything different from the Internet of Things?",
-     "The Internet of Things (IoT) is a network of physical objects that have sensors, software and connectivity, so they can exchange data. It connects things.\nThe Internet of Everything (IoE) is wider: it connects people, processes, data and things.\nSo the IoT is one part of the IoE. Example: a smart watch that sends the heart rate is IoT; the watch, the patient, the hospital staff and the treatment steps connected together are IoE ‡.",
+     "The Internet of Things (IoT) is a network of physical objects embedded with sensors, processors, software and network connectivity, so they can exchange data with other connected devices. It connects machines with machines.\nThe Internet of Everything (IoE) is wider: it covers not only machine-to-machine but also people-to-people and people-to-machine connections.\nSo the IoT is one part of the IoE. Example: a smart watch that sends the heart rate to a server is IoT; the watch, the patient and the nurse connected together are IoE.",
      "Sheet 1 (extra question)"
     ],
     [
@@ -1594,7 +1618,8 @@ COURSES.is = {
       "<b>Enterprise resource planning (ERP):</b> a <b>set of integrated programs</b> that <b>manages the vital business operations</b> for an <b>entire multisite, global organization</b>.",
       "Three parts to write in the exam: (1) set of integrated programs, (2) manages the vital business operations, (3) for an entire multisite, global organization.",
       "<b>Meaning:</b> instead of a separate program for each department, sales, accounting, inventory and human resources work through one connected system. A company that links these departments with one system is using an ERP.",
-      "TPS and ERP are taught together under the title <b>Enterprise Systems</b>, the base of the pyramid. MIS and DSS come under <b>Information and Decision Support Systems</b>, the middle."
+      "TPS and ERP are taught together under the title <b>Enterprise Systems</b>, the base of the pyramid. MIS and DSS come under <b>Information and Decision Support Systems</b>, the middle.",
+      "<b>Information silo</b> (lecture notes book 2023/24): an isolated information system that is <b>not easily capable of exchanging information</b> with other systems. ERP removes the silos, because its modules share one database: supply chain, customer relationship, product lifecycle, maintenance and repair, accounting, and human resource management."
      ]
     },
     {
@@ -1604,7 +1629,8 @@ COURSES.is = {
       "<b>Figure 1.10:</b> a <b>common database</b> is in the middle. The <b>TPS</b> feeds it with a <b>one-way arrow</b> going in. Around it are four functional systems with two-way arrows: <b>marketing MIS, manufacturing MIS, financial MIS, and other MISs</b>.<pre> Marketing      Manufacturing\n    MIS              MIS\n       ↘↖          ↗↙\n        Common database\n       ↗↙          ↘↖\n Financial        Other\n    MIS            MISs\n             ↑\n            TPS</pre>",
       "<b>Caption of the figure:</b> functional management information systems <b>draw data from the organization's transaction processing system</b>.",
       "<b>Example (ours):</b> the TPS records every sale of the month. The marketing MIS turns these records into a monthly sales report for the marketing manager.",
-      "<b>Sheet 1 trap (C4):</b> \"provides routine information to managers and decision makers\" is the <b>MIS</b>. A student solution that goes around marks ERP: that is wrong, the sentence is the lecture's MIS definition word for word."
+      "<b>Sheet 1 trap (C4):</b> \"provides routine information to managers and decision makers\" is the <b>MIS</b>. A student solution that goes around marks ERP: that is wrong, the sentence is the lecture's MIS definition word for word.",
+      "<b>Kinds of MIS reports</b> (lecture notes book 2023/24): <b>periodic</b> (every day, week or month), <b>exception</b> (only what is unusual), <b>summary</b>, <b>drill-down</b> (more and more detail) and <b>on-demand</b> (when a manager asks)."
      ],
      "fig": [
       "is-mis"
@@ -1701,7 +1727,7 @@ COURSES.is = {
      "pts": [
       "<b>Knowledge management system (KMS), lecture:</b> an organized collection of people, procedures, software, databases, and devices to <b>create, store, share, and use the organization's knowledge and experience</b>.",
       "<b>Sheet 1 B4 wording:</b> an organized collection of people, procedures, software, databases, and devices that <b>stores and retrieves knowledge, improves collaboration, locates knowledge sources, and captures and uses knowledge</b>. Both sentences describe the same system.",
-      "<b>How might it be used?</b> (Sheet 1 question 9) Examples ‡: a searchable store of solutions to old customer problems, a guide of best practices written by experienced employees, and a directory that shows which employee is an expert in what. New employees learn faster and knowledge stays when people leave.",
+      "<b>How might it be used?</b> (Sheet 1 question 9) The lecture notes book (2023/24) gives two examples: consulting firms capture the <b>collective knowledge of their consultants</b>, so nobody has to \"re-invent the wheel\" for a new client; NASA documents the knowledge of employees <b>before they retire</b>. More uses ‡: a searchable store of solutions to old customer problems, and a directory of who is an expert in what.",
       "In the pyramid, knowledge management sits at the <b>top</b> with the special-purpose systems."
      ]
     },
@@ -1918,7 +1944,7 @@ COURSES.is = {
     ],
     [
      "What is knowledge management? How might it be used?",
-     "Knowledge management is creating, storing, sharing, and using the organization's knowledge and experience. It is done through a knowledge management system (KMS): an organized collection of people, procedures, software, databases, and devices to create, store, share, and use the organization's knowledge and experience. Uses (examples ‡): keep solutions of old customer problems in a searchable store, share best practices between branches, locate the employee who is an expert in a subject, and train new employees faster.",
+     "Knowledge management is creating, storing, sharing, and using the organization's knowledge and experience. It is done through a knowledge management system (KMS): an organized collection of people, procedures, software, databases, and devices to create, store, share, and use the organization's knowledge and experience. Uses: a consulting firm shares the knowledge of all its consultants, so that similar problems are not solved again from the beginning; an organization documents the knowledge of employees before they retire; a company keeps solutions of old customer problems in a searchable store; new employees are trained faster.",
      "Sheet 1"
     ],
     [
@@ -2919,11 +2945,11 @@ COURSES.is = {
    "title": "Chapter 2: Information Systems in Organizations",
    "notes": [
     {
-     "h": "Read this first: a chapter with no slides, but with exam marks",
+     "h": "Read this first: where this chapter comes from, and what the exams asked",
      "pts": [
-      "<b>The course folder has no slides and no sheet for Chapter 2 of the textbook</b> (Information Systems in Organizations), but <b>the final exams have asked about it in every paper since 2024/25</b>. No earlier paper and no midterm asks it.",
-      "This lecture is therefore built from: (1) the exam sentences and their answers, (2) the students' list of points stressed before the 2026/2027 exam, (3) the supply chain figure in the software lecture (Lecture 7, Figure 4.15), and (4) the standard content of this textbook chapter.",
-      "<b>The mark ‡ means the fact is not in the files of the course.</b> It comes from the textbook chapter or from general knowledge of the subject. Learn the unmarked points first, because the papers asked them.",
+      "<b>This term's slides have no file for Chapter 2 of the textbook</b> (Information Systems in Organizations), and there is no sheet for it. But the class's own <b>lecture notes book of 2023/24 has the whole chapter</b>, and <b>the final exams have asked about it in every paper since 2024/25</b>. No earlier paper and no midterm asks it.",
+      "This lecture is built from: (1) the exam sentences and their answers, (2) Chapter 2 of the class lecture notes book 2023/24, (3) the students' list of points stressed before the 2026/2027 exam, (4) the supply chain figure in the software lecture (Lecture 7, Figure 4.15).",
+      "<b>The mark ‡ means the fact is not in the files of the course</b>: it comes from general knowledge of the subject. Everything without the mark is in the lecture notes book, in an exam or in a class file. The book is from 2023/24, so if a slide of this term says something else, follow the slide.",
       "The students' list names two points for this chapter: <b>organizational culture</b> and <b>competitive advantage</b>. The table shows everything the papers have asked so far."
      ],
      "table": [
@@ -2948,13 +2974,14 @@ COURSES.is = {
     {
      "h": "Organizations and information systems",
      "pts": [
-      "<b>Organization:</b> a formal collection of people and other resources established to accomplish a set of goals ‡.",
-      "An organization is itself a <b>system</b>: inputs (people, money, materials, data, equipment) go through processes and become outputs (goods and services), with feedback to correct the work ‡.",
+      "<b>Organization:</b> a <b>group of people</b> that is <b>structured and managed</b> to meet its <b>mission or set of group goals</b>. \"Structured\" means there are defined relationships between the members, with roles, responsibilities and authority. The main goal of an organization is to <b>provide value to a stakeholder</b>: a customer, supplier, partner, shareholder or employee.",
+      "<b>General model of an organization (Figure 2.1):</b> an organization is an <b>open system</b>: it affects its environment and is affected by it.<br>(1) <b>Inputs</b>: capital, equipment, facilities, materials, supplies, labor, knowledge.<br>(2) <b>Transformation process</b>: alteration, manufacture, transportation, storage.<br>(3) <b>Outputs</b>: goods, services.<br>(4) <b>Monitoring and control</b> takes <b>feedback</b> data and sends back <b>corrective actions</b>.<br>(5) <b>Environment</b> around it: customers, suppliers, technology, competition, shareholders, governments, the economy, business partners, the industry.",
       "<b>Relationship between IS and organizations (Summer 2026/27):</b> organizations <b>use information systems to improve business operations</b>. The first lecture says it as: businesses can use information systems to increase revenues and reduce costs.",
       "<b>IS and customer service:</b> information systems improve it, for example by online ordering, order tracking and faster answers. So \"IS usage has <b>no</b> impact on customer service\" is <b>false</b> (Exam 2025/26).",
       "<b>Who uses them:</b> organizations of <b>every size</b>, and individuals too. \"<b>Only</b> large corporations use information systems\" is <b>false</b> (Exam 2025/26).",
-      "<b>Two views of the role of an IS ‡:</b> in the traditional view the IS stays <b>outside</b> the process and monitors or controls it; in the contemporary view the IS is <b>part of the process itself</b>.",
-      "<b>Efficiency</b> is output compared with the resources consumed; <b>effectiveness</b> is how far the system achieves its goals ‡."
+      "<b>Two views of the role of an IS:</b> in the <b>traditional</b> view the IS is <b>external</b> to the process and serves to monitor or control it; in the <b>contemporary</b> view the IS is so intimately involved that it is <b>part of the process itself</b>: it provides input, aids the transformation, or produces output.",
+      "<b>Efficiency</b> is output compared with the resources consumed; <b>effectiveness</b> is how far the system achieves its goals ‡.",
+      "<b>Virtual team:</b> a group of individuals whose members are <b>distributed geographically</b>, but who <b>collaborate and complete work through information systems</b>. The members can be from one organization or from several. Example: a design team in three countries that meets by video and shares files online."
      ],
      "fig": [
       "is-org-system"
@@ -2969,11 +2996,11 @@ COURSES.is = {
     {
      "h": "The value chain",
      "pts": [
-      "<b>Value chain:</b> a series of activities that an organization performs to transform inputs into outputs in such a way that <b>the value of the input is increased</b> (word for word in the finals of 2024/25 and 2025/26: True).",
+      "<b>Value chain:</b> a series of activities that an organization performs to transform inputs into outputs in such a way that <b>the value of the input is increased</b> (word for word in the finals of 2024/25 and 2025/26: True). It was first described by <b>Michael Porter</b> in a 1985 Harvard Business Review article.",
       "The key words are <b>series of activities</b>, <b>inputs into outputs</b> and <b>value increased</b>. If a sentence says the value is decreased or only kept the same, it is false.",
-      "<b>Primary activities</b> (five): (1) inbound logistics, (2) operations, (3) outbound logistics, (4) marketing and sales, (5) service. They are directly concerned with creating and delivering the product ‡.",
-      "<b>Support activities</b> help the primary ones: firm infrastructure (general management, accounting, finance), human resource management, technology development, and procurement ‡.",
-      "<b>Example (a bakery) ‡:</b> flour worth little becomes bread worth more, because each step (receiving, baking, delivering, selling, serving the customer) adds something the customer pays for.",
+      "<b>Primary activities</b> (five), with the details of Figure 2.2:<br>(1) <b>inbound logistics</b>: suppliers, raw material, transportation, storage<br>(2) <b>operations</b>: receiving, storage, manufacturing<br>(3) <b>outbound logistics</b>: storage, shipping<br>(4) <b>marketing and sales</b>: advertising, promoting, selling<br>(5) <b>service</b>: customer service.<br>They are directly concerned with the <b>creation and/or delivery</b> of the product or service.",
+      "<b>Support activities</b> (four) help the primary ones: (1) <b>technology infrastructure</b> (research and development, plus the IS hardware, software, databases and networks), (2) <b>human resource management</b>, (3) <b>accounting and finance</b>, (4) <b>procurement</b>. Other textbooks write \"firm infrastructure\" and \"technology development\" ‡; use the names of the class book.",
+      "<b>Example (a bakery) ‡:</b> flour worth little becomes bread worth more, because each step (receiving, baking, delivering, selling, serving the customer) adds something the customer pays for. The book's own example is a gift wrapped by the shop: the customer pays more for it. The value chain also fits <b>service companies</b>, such as restaurants, tax preparers, publishers and law firms.",
       "<b>IS along the chain ‡:</b> the table gives one system for each primary activity."
      ],
      "table": [
@@ -3021,12 +3048,13 @@ COURSES.is = {
     {
      "h": "Supply chain management (the 5-mark question)",
      "pts": [
-      "<b>Supply chain management (SCM)</b> covers all the activities required to get the <b>right product</b> to the <b>right customer</b>, in the <b>right quantity</b>, at the <b>right time</b> and at the <b>right cost</b>, from acquiring raw materials to customer delivery ‡.",
+      "<b>Supply chain management (SCM)</b> encompasses <b>all the activities required to get the right product into the right consumer's hands, in the right quantity, at the right time and at the right cost</b>, from the identification of suppliers and the acquisition of raw materials through manufacture and customer delivery.",
+      "<b>Two flows link the organizations of a supply chain:</b><br>(1) <b>physical flows</b>: the transformation, movement and storage of supplies and raw materials<br>(2) <b>information flows</b>: they let the members communicate their plans, coordinate their work, and manage the flow of goods up and down the chain.<br>Example (Figure 2.3): a car maker's suppliers can see its inventory system and send new parts automatically.",
       "<b>The figure to draw</b> (Lecture 7, Figure 4.15, Use of Integrated Supply Chain Management Software) has <b>eight boxes joined by arrows, in this order</b>. The figure's caption is \"Integrated Enterprise Software to Support Supply Chain Management\".",
       "<b>Eight steps or five activities?</b> Both are right. The exam of 2025/26 gives the short list: inbound logistics, operations, outbound logistics, marketing and sales, and service. The table shows how the eight boxes fit into the five.",
       "<b>What SCM decides ‡:</b> (1) which supplies are required, (2) what quantities are needed to meet customer demand, (3) how the supplies are processed into finished goods and services, (4) how the shipment of supplies and products to customers is scheduled, monitored and controlled.",
       "<b>Upstream</b> is the side of the raw materials and inbound logistics; <b>downstream</b> is the side of the finished product, from its storage to the customer ‡.",
-      "<b>Supply chain or value chain?</b> The value chain looks at how each activity <b>adds value</b> inside an organization; the supply chain looks at the <b>flow of the goods</b> and usually crosses several companies: suppliers, manufacturer, distributors ‡. This textbook treats the supply chain as a key value chain, so the exam's sentence \"primary activities of supply chain management include inbound logistics, ...\" is <b>true</b>.",
+      "<b>Supply chain or value chain?</b> The value chain looks at how each activity <b>adds value</b> inside an organization; the supply chain looks at the <b>flow of the goods</b> and usually crosses several companies: suppliers, manufacturer, distributors ‡. The lecture notes book says that in a manufacturing organization the supply chain is a <b>key value chain</b> with these five primary activities, so the exam's sentence \"primary activities of supply chain management include inbound logistics, ...\" is <b>true</b>.",
       "<b>Customer relationship management (CRM)</b> programs help a company manage all aspects of its dealings with customers: marketing, sales, service, and collecting feedback to improve products ‡."
      ],
      "formula": [
@@ -3078,13 +3106,14 @@ COURSES.is = {
     {
      "h": "Organizational culture, structure and change",
      "pts": [
-      "<b>Organizational culture:</b> the <b>major understandings and assumptions</b> within an organization that <b>influence its information systems</b> (the students' list before the 2026/27 exam).",
+      "<b>Culture</b> is a set of major understandings and assumptions <b>shared by a group</b>. <b>Organizational culture:</b> the <b>major understandings and assumptions</b> for a business or organization; the students' list before the 2026/27 exam adds \"that <b>influence its information systems</b>\". It can include common beliefs, values and approaches to decision making, and it is often <b>not stated or documented</b>.",
       "The summer paper of 2026/27 words it as <b>shared values, beliefs, and behaviors within an organization</b>. Both wordings mean the same thing, so recognise either one.",
       "Culture is <b>not</b> equipment, financial reports or the number of employees: those were the wrong choices in the exam.",
       "<b>Why it matters to an IS ‡:</b> if employees are used to paper and distrust computers, a good new system can still fail; if they share the habit of using data, the same system succeeds.",
       "<b>Organizational structure ‡:</b> the organizational subunits and the way they relate to the overall organization. Types: <b>traditional</b> (hierarchical, by function), <b>project</b> (around products or services), <b>team</b> (work groups) and <b>virtual</b> (people or units in different places linked by technology). A <b>flat</b> structure has fewer levels of management.",
-      "<b>Organizational change ‡:</b> how organizations plan for, implement and handle change. The change model has three stages: <b>unfreezing</b> (leaving old habits), <b>moving</b> (learning new methods), <b>refreezing</b> (making the new way normal).",
-      "<b>Innovation ‡:</b> applying new ideas to the products, processes and activities of a firm so that value increases. <b>Sustaining</b> innovation improves an existing product; <b>disruptive</b> innovation starts simpler or weaker, improves, and can replace the old product (digital cameras replaced film)."
+      "<b>Organizational change:</b> how organizations <b>successfully plan for, implement and handle change</b>. The causes can be <b>internal</b> (such as the employees) or <b>external</b> (competitors, stockholders, laws, community regulations, natural disasters, the economy). A change succeeds only when people <b>accept the need for it</b> and believe that it helps them work or serves customers better; otherwise they resist the new system.<br>A well-known change model has three stages ‡: <b>unfreezing</b> (leaving old habits), <b>moving</b> (learning new methods), <b>refreezing</b> (making the new way normal).",
+      "<b>Innovation:</b> the application of <b>new ideas</b> to the products, processes and activities of a firm, leading to <b>increased value</b>. It may be sustaining or disruptive. <b>Sustaining</b> innovation improves an existing product; <b>disruptive</b> innovation starts simpler or weaker, improves, and can replace the old product (digital cameras replaced film) ‡.",
+      "<b>Organizational learning:</b> with time, organizations <b>adapt to new conditions or alter their practices</b>. The changes can be small and continuous (continuous improvement) or radical (reengineering)."
      ],
      "fig": [
       "is-structures",
@@ -3103,8 +3132,9 @@ COURSES.is = {
      "h": "Reengineering and continuous improvement",
      "pts": [
       "<b>Reengineering</b> (business process redesign, business process reengineering): the <b>fundamental rethinking and radical redesign of business processes</b> to achieve improvements in <b>cost, quality, speed and service</b> (asked in the finals of 2024/25 and 2025/26).",
+      "<b>The book's wording of reengineering</b> (also called process redesign or business process reengineering, BPR): it involves the <b>radical redesign of business processes, organizational structures, information systems, and values of the organization</b> to achieve a <b>breakthrough in business results</b>. Figure 2.5 joins these four things by two-way arrows. It can reduce delivery time, increase quality and customer satisfaction, and raise revenues. The exam uses the sentence above; both are right.",
       "The key words are <b>fundamental</b>, <b>radical</b> and <b>redesign</b>. The four targets are cost, quality, speed, service.",
-      "<b>Continuous improvement ‡:</b> constantly seeking ways to improve business processes and add value to products and services. The change is small, gradual and never stops.",
+      "<b>Continuous improvement</b> (<b>Kaizen</b>, a Japanese word): a form of innovation that <b>constantly seeks ways to improve business processes and add value to products and services</b>. The change is small, gradual and never stops.",
       "<b>How to choose in an exam:</b> \"radical\", \"rethinking\", \"from the beginning\" point to reengineering; \"constantly\", \"gradual\", \"small steps\" point to continuous improvement ‡.",
       "<b>Example ‡:</b> a university cancels the paper registration queue and builds online registration with new steps: reengineering. The same university shortens one form every term: continuous improvement.",
       "<b>Quality ‡</b> is the ability of a product or service to meet or exceed customer expectations. <b>Total quality management (TQM)</b> is a commitment to quality across the whole organization; <b>Six Sigma</b> is a statistical method that aims at almost no defects."
@@ -3149,11 +3179,11 @@ COURSES.is = {
     {
      "h": "Outsourcing, on-demand computing and downsizing",
      "pts": [
-      "<b>Outsourcing</b> allows a company to <b>focus on what it does best</b> and delegate other functions to companies with the expertise (Lecture 2 says this for systems development). In general it is contracting with outside professional services to meet specific business needs ‡.",
-      "<b>Benefits ‡:</b> lower cost, access to skills the company lacks, focus on the core business. <b>Risks ‡:</b> less control, less flexibility, loss of in-house knowledge.",
+      "<b>Outsourcing:</b> a <b>long-term business arrangement</b> in which a company <b>contracts for services with an outside organization that has expertise</b> in providing a specific function. It lets the company <b>focus on its core business</b>, on what it does best (Lecture 2 says the same for systems development). Often outsourced: call centers, payroll, IS operations, computer support, security.",
+      "<b>Benefits:</b> focus on the core business, and the work can be done <b>better, faster and cheaper</b> by experts. <b>Risks ‡:</b> less control, less flexibility, loss of in-house knowledge.<br><b>Offshore outsourcing:</b> the organization that provides the service is in a <b>different country</b>.",
       "Outsourcing is an <b>option</b>, not a rule: \"system development projects should <b>always</b> be outsourced\" is <b>false</b> (Exam 2024/25, filed under Lecture 2).",
       "<b>On-demand computing ‡</b> (on-demand business, utility computing): contracting for computer resources so that the company can respond quickly as its need for them varies. It pays for what it uses, as with electricity.",
-      "<b>Downsizing ‡</b> (rightsizing): reducing the number of employees to cut costs. Side effects can be weak communication and low morale.",
+      "<b>Downsizing</b> (rightsizing): <b>reducing the number of employees to cut costs</b>. Side effects can be lower quality and low morale among the employees who stay.",
       "<b>Do not mix them ‡:</b> outsourcing moves the <b>work</b> outside, on-demand computing rents <b>computer power</b>, downsizing cuts <b>jobs</b>, reengineering changes the <b>process</b>."
      ],
      "fig": [
@@ -3226,8 +3256,9 @@ COURSES.is = {
       "<b>Return on investment (ROI) ‡:</b> the additional profits or benefits generated as a percentage of the investment in IS technology. Example: a system costs 100,000 and brings 20,000 additional profit: 20,000 / 100,000 × 100% = <b>20%</b>.",
       "<b>Total cost of ownership (TCO) ‡:</b> the sum of all costs over the life of the information system, not only the price: hardware, software, support, training. Example: purchase 50,000 + training 10,000 + support 8,000 a year for 5 years = 50,000 + 10,000 + 40,000 = <b>100,000</b>.",
       "<b>Other measures ‡:</b> growth in earnings, market share, customer awareness and satisfaction.",
-      "<b>The IS department has three main functions ‡:</b> <b>operations</b> (running the equipment), <b>systems development</b> (building and maintaining systems), <b>support</b> (helping and training users, looking after the data).",
-      "<b>Typical jobs ‡:</b> the <b>chief information officer (CIO)</b> uses the IS department's equipment and personnel to help the organization attain its goals; the systems analyst studies the needs and designs systems; the programmer writes the programs; the database administrator (DBA) looks after the databases; the LAN administrator sets up and manages the local network."
+      "<b>The IS department has three main functions</b> (Figure 2.14):<br>(1) <b>operations</b>: running the equipment<br>(2) <b>development</b>: building and maintaining systems<br>(3) <b>support</b>: helping users and looking after the data.<br>The <b>CIO</b> is above all three, with the <b>CTO</b> under the CIO. The table shows who works where.",
+      "<b>Two senior jobs:</b> the <b>chief information officer (CIO)</b> uses the IS department's equipment and personnel to help the organization attain its goals. The <b>chief technology officer (CTO)</b> works under the CIO and looks after the networks and related equipment.",
+      "<b>Shadow IT:</b> information systems and solutions <b>built and used by departments other than the IS department</b>. Example: a sales team that starts using an online tool without telling the IS department.<br><b>Certification:</b> a process for testing skills and knowledge that ends with a statement by the certifying authority that the person can perform certain tasks. Examples: CISSP for security, and the Oracle certificates."
      ],
      "formula": [
       "Productivity = (Output / Input) x 100% ‡",
@@ -3235,6 +3266,24 @@ COURSES.is = {
       "      x 100% ‡",
       "TCO = sum of all costs over the",
       "      life of the system ‡"
+     ],
+     "table": [
+      [
+       "Function",
+       "Jobs in Figure 2.14"
+      ],
+      [
+       "Operations",
+       "Data center manager, system operator, IS security analyst, LAN administrator (sets up and manages the local network)"
+      ],
+      [
+       "Development",
+       "Software developer, systems analyst (studies the needs and designs), programmer (writes the programs), Web developer"
+      ],
+      [
+       "Support",
+       "Database administrator (looks after the databases), help desk or system support specialist"
+      ]
      ],
      "fig": [
       "is-measures"
@@ -3258,11 +3307,11 @@ COURSES.is = {
     ],
     [
      "Support activities of the value chain",
-     "Firm infrastructure (management, accounting, finance), human resource management, technology development, procurement ‡"
+     "Technology infrastructure (R&D, IS hardware, software, databases, networks), human resource management, accounting and finance, procurement."
     ],
     [
      "Supply chain management (SCM)",
-     "All the activities required to get the right product to the right customer, in the right quantity, at the right time and at the right cost, from raw materials to delivery ‡"
+     "All the activities required to get the right product into the right consumer's hands, in the right quantity, at the right time and at the right cost, from finding suppliers to customer delivery."
     ],
     [
      "The eight boxes of the supply chain figure",
@@ -3278,7 +3327,7 @@ COURSES.is = {
     ],
     [
      "Continuous improvement",
-     "Constantly seeking ways to improve business processes and add value to products and services ‡"
+     "Constantly seeking ways to improve business processes and add value to products and services"
     ],
     [
      "Competitive advantage",
@@ -3298,7 +3347,7 @@ COURSES.is = {
     ],
     [
      "Outsourcing",
-     "Lets a company focus on what it does best and delegate other functions to companies with the expertise."
+     "A long-term arrangement: a company contracts for services with an outside organization that has expertise in a specific function, and focuses on its core business."
     ],
     [
      "On-demand computing",
@@ -3306,11 +3355,11 @@ COURSES.is = {
     ],
     [
      "Downsizing",
-     "Reducing the number of employees to cut costs ‡"
+     "Reducing the number of employees to cut costs"
     ],
     [
      "Organization",
-     "A formal collection of people and other resources established to accomplish a set of goals ‡"
+     "A group of people that is structured and managed to meet its mission or set of group goals."
     ],
     [
      "Productivity",
@@ -3326,18 +3375,30 @@ COURSES.is = {
     ],
     [
      "CIO",
-     "Chief information officer: uses the IS department's equipment and personnel to help the organization attain its goals ‡"
+     "Chief information officer: uses the IS department's equipment and personnel to help the organization attain its goals"
+    ],
+    [
+     "Virtual team",
+     "People in different places who collaborate and complete work through information systems."
+    ],
+    [
+     "Traditional view and contemporary view of an IS",
+     "Traditional: the IS is outside the process and monitors or controls it. Contemporary: the IS is part of the process itself."
+    ],
+    [
+     "Three functions of the IS department",
+     "Operations, development, support."
     ]
    ],
    "qa": [
     [
      "What are activities encompassed by supply chain management?",
-     "SCM covers all the activities required to get the right product to the right customer, in the right quantity, at the right time and at the right cost ‡. The activities in order are: 1) raw materials, 2) inbound logistics (receiving materials), 3) warehouse and storage, 4) production (operations), 5) finished product storage, 6) outbound logistics (delivery), 7) marketing and sales, 8) customer service. In short, the five primary activities are inbound logistics, operations, outbound logistics, marketing and sales, and service. Draw the eight boxes with arrows between them.",
+     "SCM encompasses all the activities required to get the right product into the right consumer's hands, in the right quantity, at the right time and at the right cost, from the identification of suppliers and the acquisition of raw materials through manufacture and customer delivery. The activities in order are: 1) raw materials, 2) inbound logistics (receiving materials), 3) warehouse and storage, 4) production (operations), 5) finished product storage, 6) outbound logistics (delivery), 7) marketing and sales, 8) customer service. In short, the five primary activities are inbound logistics, operations, outbound logistics, marketing and sales, and service. Draw the eight boxes with arrows between them.",
      "Exam 2024/25"
     ],
     [
      "Define the value chain and list its primary and support activities.",
-     "A value chain is a series of activities that an organization performs to transform inputs into outputs in such a way that the value of the input is increased. Primary activities: inbound logistics, operations, outbound logistics, marketing and sales, service. Support activities: firm infrastructure (management, accounting, finance), human resource management, technology development, procurement ‡."
+     "A value chain is a series of activities that an organization performs to transform inputs into outputs in such a way that the value of the input is increased. Primary activities: inbound logistics, operations, outbound logistics, marketing and sales, service. Support activities: technology infrastructure (including research and development), human resource management, accounting and finance, procurement."
     ],
     [
      "What is organizational culture, and why does it matter to an information system?",
@@ -3349,7 +3410,7 @@ COURSES.is = {
     ],
     [
      "What is reengineering? Compare it with continuous improvement.",
-     "Reengineering is the fundamental rethinking and radical redesign of business processes to achieve improvements in cost, quality, speed and service. Continuous improvement is constantly seeking ways to improve business processes and add value ‡. Reengineering is a radical change, driven from the top, broad across departments, and aims at a major breakthrough; continuous improvement is a series of small changes, often driven by the workers, narrow in scope, and aims at gradual gains ‡."
+     "Reengineering is the fundamental rethinking and radical redesign of business processes to achieve improvements in cost, quality, speed and service. Continuous improvement is constantly seeking ways to improve business processes and add value to products and services; it is also called Kaizen. Reengineering is a radical change, driven from the top, broad across departments, and aims at a major breakthrough; continuous improvement is a series of small changes, often driven by the workers, narrow in scope, and aims at gradual gains ‡."
     ],
     [
      "How do organizations benefit from information systems? Is this only for large corporations?",
@@ -3357,11 +3418,15 @@ COURSES.is = {
     ],
     [
      "Differentiate between outsourcing, on-demand computing and downsizing.",
-     "Outsourcing delegates functions to outside companies with the expertise, so that the company focuses on what it does best. On-demand computing is contracting for computer resources that grow and shrink with the company's needs ‡. Downsizing is reducing the number of employees to cut costs ‡. The first moves work outside, the second rents computer power, the third cuts jobs."
+     "Outsourcing is a long-term arrangement in which a company contracts for services with an outside organization that has the expertise, so that it can focus on its core business. On-demand computing is contracting for computer resources that grow and shrink with the company's needs ‡. Downsizing is reducing the number of employees to cut costs. The first moves work outside, the second rents computer power, the third cuts jobs."
     ],
     [
      "A company pays 200,000 for a new information system and earns 30,000 additional profit from it. Calculate the ROI. Why is the purchase price alone not enough to judge the cost?",
      "ROI = additional profit / investment x 100% = 30,000 / 200,000 x 100% = 15% ‡. The purchase price is only a part of the cost: the total cost of ownership (TCO) is the sum of all costs over the life of the system, such as support, training, software and upgrades ‡."
+    ],
+    [
+     "Describe the general model of an organization. What is the difference between the traditional and the contemporary view of the role of an information system in it?",
+     "An organization is an open system: inputs (capital, equipment, facilities, materials, supplies, labor, knowledge) go through a transformation process (alteration, manufacture, transportation, storage) and become outputs (goods and services). A monitoring and control part receives feedback and sends corrective actions, and the environment (customers, suppliers, competition, governments, the economy) surrounds everything. In the traditional view the information system is external to the process and only monitors or controls it. In the contemporary view it is part of the process itself: it provides input, aids the transformation or produces output."
     ]
    ],
    "quiz": [
@@ -3448,7 +3513,7 @@ COURSES.is = {
       ],
       [
        "Human resource management",
-       "Correct. Hiring and training staff supports all the primary activities; it is not one of the five ‡."
+       "Correct. Hiring and training staff supports all the primary activities; it is not one of the five."
       ]
      ],
      "a": 3
@@ -3488,7 +3553,7 @@ COURSES.is = {
       ],
       [
        "continuous improvement",
-       "Correct. Constant, small, gradual improvements that come from the workers are continuous improvement ‡."
+       "Correct. Constant, small, gradual improvements that come from the workers are continuous improvement."
       ],
       [
        "outsourcing",
@@ -3658,6 +3723,50 @@ COURSES.is = {
      "a": 0
     },
     {
+     "q": "Which list gives the four support activities of the value chain in the class lecture notes book?",
+     "o": [
+      [
+       "Inbound logistics, operations, outbound logistics, service",
+       "These are four of the five primary activities; only marketing and sales is missing."
+      ],
+      [
+       "Technology infrastructure, human resource management, accounting and finance, procurement",
+       "Correct. These four support the primary activities but do not make or deliver the product themselves."
+      ],
+      [
+       "Operations, development, support, management",
+       "Operations, development and support are the three functions of the IS department, not of the value chain."
+      ],
+      [
+       "Cost, quality, speed, service",
+       "These are the four targets of reengineering in the exam sentence, not activities."
+      ]
+     ],
+     "a": 1
+    },
+    {
+     "q": "Five people in five cities write one report together, using video meetings and shared online files. They are a:",
+     "o": [
+      [
+       "shadow IT department",
+       "Shadow IT means systems built by departments other than the IS department; it is not a kind of team."
+      ],
+      [
+       "value chain",
+       "A value chain is a series of activities that increases the value of an input, not a group of people."
+      ],
+      [
+       "downsized organization",
+       "Downsizing reduces the number of employees; nobody is dismissed here."
+      ],
+      [
+       "virtual team",
+       "Correct. The members are distributed geographically and complete the work through information systems."
+      ]
+     ],
+     "a": 3
+    },
+    {
      "q": "What is the relationship between Information Systems and organizations?",
      "o": [
       [
@@ -3735,7 +3844,7 @@ COURSES.is = {
       ],
       [
        "Reengineering",
-       "Correct. Reengineering (business process redesign) is the fundamental rethinking and radical redesign of business processes to achieve improvements in cost, quality, speed and service (L3; Chapter 2 of the textbook ‡). The key words are 'radical redesign'."
+       "Correct. Reengineering (business process redesign) is the fundamental rethinking and radical redesign of business processes to achieve improvements in cost, quality, speed and service (L3). The lecture notes book of 2023/24 says it as the radical redesign of business processes, organizational structures, information systems and values to achieve a breakthrough in business results. The key words are 'radical redesign'."
       ],
       [
        "supply chain",
@@ -3799,7 +3908,7 @@ COURSES.is = {
      "o": [
       [
        "True",
-       "Correct. This is the textbook definition of the value chain (Chapter 2, L3 ‡): each activity adds value to the input until it becomes the output."
+       "Correct. This is, word for word, the definition of the value chain in the lecture notes book of 2023/24 (Chapter 2, L3): each activity adds value to the input until it becomes the output."
       ],
       [
        "False",
@@ -3814,11 +3923,11 @@ COURSES.is = {
      "o": [
       [
        "True",
-       "Correct. These are the five primary activities (Chapter 2, L3 ‡). The textbook treats the supply chain as a key value chain with these primary activities, and the software lecture's supply chain figure shows the same steps. Some books attach the list to the value chain, but the statement is still true."
+       "Correct. These are the five primary activities (Chapter 2, L3). The lecture notes book of 2023/24 says that in a manufacturing organization the supply chain is a key value chain with exactly these primary activities, and the software lecture's supply chain figure shows the same steps. Some books attach the list to the value chain, but the statement is still true."
       ],
       [
        "False",
-       "All five names are correct; support activities, such as procurement and human resource management ‡, are not in the list."
+       "All five names are correct; support activities, such as procurement and human resource management, are not in the list."
       ]
      ],
      "a": 0,
@@ -3845,7 +3954,7 @@ COURSES.is = {
       ],
       [
        "Reengineering",
-       "Correct. Reengineering (business process redesign) is the fundamental rethinking and radical redesign of business processes to achieve improvements in cost, quality, speed and service (L3; Chapter 2 of the textbook ‡). The key words are 'radical redesign'."
+       "Correct. Reengineering (business process redesign) is the fundamental rethinking and radical redesign of business processes to achieve improvements in cost, quality, speed and service (L3). The lecture notes book of 2023/24 says it as the radical redesign of business processes, organizational structures, information systems and values to achieve a breakthrough in business results. The key words are 'radical redesign'."
       ],
       [
        "outsourcing",
@@ -3990,7 +4099,7 @@ COURSES.is = {
      "h": "Main memory, bits and bytes, storage units (Table 3.1)",
      "pts": [
       "<b>Main memory</b>: located physically close to the CPU, <b>but not on the CPU chip itself</b>. It rapidly provides data and instructions to the CPU.",
-      "A <b>bit</b> is a <b>binary digit</b> (Exam 2025/26), 0 or 1 ‡. <b>Eight bits together form a byte (B).</b> Each unit in the table is <b>1,024 times</b> the one before it, because 2<sup>10</sup> = 1,024.",
+      "A <b>bit</b> is a <b>binary digit</b> (Exam 2025/26), 0 or 1. <b>Eight bits together form a byte (B).</b> Each unit in the table is <b>1,024 times</b> the one before it, because 2<sup>10</sup> = 1,024.",
       "Order from small to large: byte, KB, MB, GB, TB, PB, EB. So a <b>petabyte</b> is larger than a terabyte, which is larger than a gigabyte (Sheet 2, B6).",
       "Exam form: \"a unit equal to 1024 MB\" is <b>1 GB</b>; \"a unit equal to 1024 GB\" is <b>1 TB</b>.",
       "<b>Converting</b>: going to a smaller unit, multiply by 1,024 for each step; going to a larger unit, divide. 4 GB = 4 × 1,024 = 4,096 MB. 6,144 MB = 6,144 / 1,024 = 6 GB. 3 KB = 3 × 1,024 = 3,072 bytes = 3,072 × 8 = 24,576 bits.",
@@ -4054,7 +4163,7 @@ COURSES.is = {
       "<b>Random access memory (RAM)</b>: <b>temporary and volatile</b>. Volatile means the contents are lost when the power goes off. It holds the programs and data being used now.",
       "<b>Two versions of the slides exist.</b> The lecture file lists <b>EDO, DRAM, SDRAM</b>. The newer class slides list <b>SRAM, DRAM, DDR SDRAM</b>, with definitions, and the exams quote these. In a written answer give the newer three with their definitions, then add SDRAM and EDO.",
       "<b>SRAM</b> and <b>DRAM</b> have almost the same sentence. Only the use differs: SRAM for <b>registers and caches</b>, DRAM for the <b>main memory</b>.",
-      "The newer slide expands DDR SDRAM as \"double rate synchronous DRAM\"; the full name is <b>double data rate</b> synchronous DRAM ‡."
+      "The newer slide expands DDR SDRAM as \"double rate synchronous DRAM\"; the full name is <b>double data rate</b> synchronous DRAM."
      ],
      "table": [
       [
@@ -4099,7 +4208,7 @@ COURSES.is = {
      "h": "ROM and its types; RAM versus ROM (Figure 3.4)",
      "pts": [
       "<b>Read-only memory (ROM)</b>: <b>permanent and nonvolatile</b>. The contents stay when the power goes off.",
-      "<b>Types of nonvolatile memory</b>: (1) <b>ROM</b> (read-only memory), (2) <b>PROM</b> (programmable read-only memory), (3) <b>EPROM</b> (erasable programmable read-only memory).",
+      "<b>Types of nonvolatile memory</b>: (1) <b>ROM</b> (read-only memory), (2) <b>PROM</b> (programmable read-only memory), (3) <b>EPROM</b> (erasable programmable read-only memory). The lecture notes book (2023/24) adds <b>EEPROM</b> (electrically erasable): the user can change it, one byte at a time.",
       "What the names mean ‡: ROM is written when it is made; PROM can be programmed once by the user; EPROM can be erased (with ultraviolet light) and programmed again.",
       "<b>Figure 3.4, basic types of memory chips</b>: memory types split into volatile (RAM) and nonvolatile (ROM). In the newer version of the figure SRAM takes the place of EDO.<pre>           Memory types\n        ┌───────┴────────┐\n     Volatile       Nonvolatile\n        │                │\n       RAM              ROM\n   ┌────┼────┐       ┌───┴───┐\n SDRAM DRAM EDO     PROM   EPROM\n         (newer: SRAM)</pre>",
       "<b>Fundamental difference</b> (Sheet 2, B7): RAM is volatile and stores data <b>temporarily</b>; ROM is nonvolatile and stores data <b>permanently</b>.",
@@ -4134,7 +4243,7 @@ COURSES.is = {
       [
        "Use",
        "Programs and data in use now",
-       "Fixed instructions, such as the start-up instructions ‡"
+       "Fixed instructions, such as the start-up instructions"
       ],
       [
        "Types",
@@ -5446,7 +5555,7 @@ COURSES.is = {
       "<b>Hard disk drive (HDD)</b>: a <b>direct access</b> storage device used to store and retrieve data from <b>rapidly rotating disks coated with magnetic material</b>.",
       "<b>RAID</b> = Redundant Array of Independent (or Inexpensive) Disks. The two versions of the slides describe it in two ways:<br>• a way of storing the <b>same data in different places</b> on multiple hard disks or solid-state drives (SSDs) to <b>protect data in the case of a drive failure</b><br>• a method of storing data that generates <b>extra bits</b> of data from existing data, allowing the system to create a <b>\"reconstruction map\"</b> so that if a hard drive fails, the system can <b>rebuild lost data</b>.",
       "<b>Simple picture of the reconstruction map</b> ‡: disk A holds 7, disk B holds 5, and the extra disk holds their sum 12. Disk B fails. The system computes 12 - 7 = 5, so B is rebuilt. (Real RAID uses bits, not decimal sums.)",
-      "<b>Virtual tape</b>: named on the slide without a definition. It is a storage method for data needed less often: the data appears to be stored on tape cartridges, although some of it is really on faster hard disks ‡."
+      "<b>Virtual tape</b>: named on the slide without a definition. The lecture notes book (2023/24) defines it: a storage technology for <b>less frequently needed data</b>, in which the data <b>appears</b> to be stored entirely on tape cartridges, although some parts might actually be on faster hard disks."
      ],
      "fig": [
       "is-raid"
@@ -5623,10 +5732,10 @@ COURSES.is = {
      "h": "Output devices and special-purpose devices",
      "pts": [
       "<b>The slide's list of output devices</b>:<br>(1) display monitors<br>(2) plasma displays<br>(3) liquid crystal displays (LCDs)<br>(4) organic light-emitting diodes (OLEDs)<br>(5) printers and plotters<br>(6) digital audio player.",
-      "The slide gives only names. In one line each ‡:<br>• <b>Plasma</b>: tiny cells of gas light up to make the picture.<br>• <b>LCD</b>: liquid crystals control the light of a lamp behind the screen.<br>• <b>OLED</b>: each point gives its own light, so no lamp is needed and the screen is thinner.<br>• <b>Plotter</b>: draws large designs such as maps and building plans.<br>• <b>Digital audio player</b>: stores and plays music files.",
+      "The slide gives only names. In one line each, from the lecture notes book (2023/24):<br>• <b>Plasma</b>: tiny cells of gas light up to make the picture.<br>• <b>LCD</b>: liquid crystals control the light of a lamp behind the screen.<br>• <b>OLED</b>: each point gives its own light, so no lamp is needed and the screen is thinner.<br>• <b>Plotter</b>: draws large designs such as maps and building plans.<br>• <b>Digital audio player</b>: stores and plays music files.",
       "The newer class slide adds a picture \"Common Output Devices of Computer\": monitor, printer, speakers, headphones, projector, touchscreen, plotter, GPS.",
       "<b>Trap</b>: a touch screen is in <b>both</b> lists. It takes your touch (input) and shows the picture (output). A <b>printer</b> is output only, and it was the answer to \"input devices include all of the following except\" (Final 2025/2026).",
-      "<b>Special-purpose input and output devices</b>:<br>(1) <b>Multiple function printers</b>: one machine that prints, copies, scans and faxes ‡.<br>(2) <b>E-books</b>: the <b>digital media equivalent of a conventional printed book</b>.<br>(3) <b>Computer-based navigation systems</b>, such as GPS in a car ‡.<br>(4) <b>Eyebud screens</b>: <b>portable media devices that display video in front of one eye</b>.",
+      "<b>Special-purpose input and output devices</b>:<br>(1) <b>Multiple function printers</b>: one machine that prints, copies, scans and faxes.<br>(2) <b>E-books</b>: the <b>digital media equivalent of a conventional printed book</b>.<br>(3) <b>Computer-based navigation systems</b>, such as GPS in a car.<br>(4) <b>Eyebud screens</b>: <b>portable media devices that display video in front of one eye</b>.",
       "The slide prints \"E-books - Computer-based navigation systems\" on one line. They are two different things: the definition under that line (\"digital media equivalent of a conventional printed book\") belongs to <b>e-books</b> ‡."
      ]
     },
@@ -5634,10 +5743,11 @@ COURSES.is = {
      "h": "Computer system types",
      "pts": [
       "By purpose:<br>• <b>Special-purpose computers</b>: used for <b>limited applications</b> by <b>military and scientific research groups</b>, e.g. NASA.<br>• <b>General-purpose computers</b>: used for a <b>wide variety of applications</b>.",
-      "<b>The types in the slides, in order</b>: handheld computers, portable computers, thin client, desktop computers, workstations, servers, mainframe computers, supercomputers. The slides show names and pictures only, so the descriptions in the table are marked ‡ except the thin client (Sheet 2).",
-      "<b>Thin client</b> (Sheet 2, question 8): a <b>low-cost, centrally managed computer with no internal or external attached drives</b> for data storage. It depends on a server for programs and storage ‡.",
+      "<b>The types in the slides, in order</b>: handheld computers, portable computers, thin client, desktop computers, workstations, servers, mainframe computers, supercomputers. The slides show names and pictures only; the descriptions in the table are from the class lecture notes book (2023/24) and Sheet 2.",
+      "<b>Thin client</b> (Sheet 2, question 8): a <b>low-cost, centrally managed computer with no internal or external attached drives</b> for data storage. It depends on a server for programs and storage.",
       "<b>Smartphones</b> are the primary device type used by people around the world to communicate, go online, and access and share information (Sheet 1, group C, question 3; Midterm 2022/2023). They are handheld computers.",
-      "The first five types normally serve <b>one user</b> at a time. Servers, mainframes and supercomputers serve <b>many users</b> or very big jobs ‡."
+      "The first five types normally serve <b>one user</b> at a time. Servers, mainframes and supercomputers serve <b>many users</b> or very big jobs.",
+      "<b>Scalability of servers</b> (lecture notes book 2023/24): the ability to increase the processing capability so that the system handles more users, data or transactions. <b>Scaling up</b> adds more powerful processors; <b>scaling out</b> adds many processors."
      ],
      "table": [
       [
@@ -5647,42 +5757,42 @@ COURSES.is = {
       ],
       [
        "Handheld",
-       "Fits in the hand; small and easy to carry ‡",
+       "Fits in the hand; small and easy to carry",
        "Smartphones and tablets"
       ],
       [
        "Portable",
-       "Small enough to carry, such as a laptop ‡",
+       "Small enough to carry easily, such as a laptop",
        "A thin laptop"
       ],
       [
        "Thin client",
-       "Low-cost, centrally managed, no attached drives (Sheet 2)",
+       "Low-cost, centrally managed, no attached drives; gets data and software from the network. Example: Chromebook",
        "No separate picture"
       ],
       [
        "Desktop",
-       "Stays on a desk; for general work at home or in the office ‡",
+       "Single-user, versatile; enough power for most business tasks",
        "Monitor, case, keyboard, mouse"
       ],
       [
        "Workstation",
-       "More powerful than a desktop; for engineering and design work ‡",
+       "More powerful than a PC; for engineering, computer-aided design and video editing",
        "A user in front of several large screens"
       ],
       [
        "Server",
-       "Serves many users on a network with a task such as web pages or files ‡",
+       "Used by many users to do a specific task, such as running network or Internet applications",
        "A tower case with a screen"
       ],
       [
        "Mainframe",
-       "Large, powerful computer shared by hundreds of users at the same time ‡",
+       "Large, powerful computer shared by dozens or hundreds of concurrent users over a network",
        "Large black cabinets (IBM System z10)"
       ],
       [
        "Supercomputer",
-       "The most powerful type, with the fastest processing; for huge scientific calculations ‡",
+       "The most powerful, with the fastest processing; speed is measured in FLOPS. For weather forecasting and simulations",
        "A hall full of cabinets"
       ]
      ],
@@ -5832,7 +5942,7 @@ COURSES.is = {
     ],
     [
      "What are special-purpose input and output devices? List them with a short explanation.",
-     "They are devices made for a particular need.\n1. Multiple function printers: one machine that prints, copies, scans and faxes ‡.\n2. E-books: the digital media equivalent of a conventional printed book.\n3. Computer-based navigation systems, such as GPS in a car ‡.\n4. Eyebud screens: portable media devices that display video in front of one eye."
+     "They are devices made for a particular need.\n1. Multiple function printers: one machine that prints, copies, scans and faxes.\n2. E-books: the digital media equivalent of a conventional printed book.\n3. Computer-based navigation systems, such as GPS in a car.\n4. Eyebud screens: portable media devices that display video in front of one eye."
     ],
     [
      "Differentiate between special-purpose and general-purpose computers, then list the computer system types.",
@@ -6081,7 +6191,7 @@ COURSES.is = {
      "o": [
       [
        "workstation",
-       "A workstation is a powerful computer for one technical user, such as an engineer ‡."
+       "A workstation is a powerful computer for one technical user, such as an engineer."
       ],
       [
        "ATM device",
@@ -6229,11 +6339,11 @@ COURSES.is = {
      "o": [
       [
        "Personal computers",
-       "A desktop personal computer stays in one place, so it is no longer the main way to communicate and go online ‡."
+       "A desktop personal computer stays in one place, so it is no longer the main way to communicate and go online."
       ],
       [
        "Laptops",
-       "A laptop is a portable computer, used mostly for work and study; far fewer people have one with them all day ‡."
+       "A laptop is a portable computer, used mostly for work and study; far fewer people have one with them all day."
       ],
       [
        "Smartphones",
@@ -6241,7 +6351,7 @@ COURSES.is = {
       ],
       [
        "Tablets",
-       "A tablet is a handheld computer too, but many fewer people use one than a smartphone ‡."
+       "A tablet is a handheld computer too, but many fewer people use one than a smartphone."
       ]
      ],
      "a": 2,
@@ -6256,7 +6366,7 @@ COURSES.is = {
       ],
       [
        "OCR",
-       "OCR (optical character recognition) reads printed characters with light, so it needs to see the text ‡."
+       "OCR (optical character recognition) reads printed characters with light, so it needs to see the text."
       ],
       [
        "RFID",
@@ -6619,7 +6729,7 @@ COURSES.is = {
       "<b>User interface:</b> allows individuals to <b>access and command</b> the computer system.",
       "<b>a. Command-based user interface:</b> uses <b>text commands</b>; you give text commands to the computer to perform basic activities. Example: the Command Prompt window, MS-DOS.",
       "<b>b. Graphical user interface (GUI):</b> uses <b>icons and menus</b> displayed on screen to send commands to the computer system. Example: a Windows folder window.",
-      "Sheet 3 asks for <b>five</b> user interfaces but the slides teach only these two. Three more to complete the answer: <b>speech (voice) interface</b>, you speak commands ‡; <b>touch interface</b>, you touch the screen ‡; <b>sight interface</b>, a camera follows where your eyes look ‡."
+      "Sheet 3 asks for <b>five</b> user interfaces but the slides teach only these two. The lecture notes book (2023/24) completes the answer: <b>speech recognition interface</b>, you speak commands; <b>touch (natural or multitouch) interface</b>, you touch the screen; <b>sight interface</b>, the computer acts depending on where a person is looking on the screen."
      ],
      "fig": [
       "is-two-faces"
@@ -6635,10 +6745,10 @@ COURSES.is = {
      "h": "Memory management and virtual memory",
      "pts": [
       "<b>Memory management:</b> control how memory is accessed and <b>maximize available memory and storage</b>.",
-      "<b>Virtual memory:</b> swapping parts of programs and data between memory and magnetic disks (these are the words of Exam 2024/25; the term is not in the slides we have ‡).",
-      "<b>How it works:</b> the OS uses part of the disk as if it were extra RAM. Parts that are needed now stay in RAM; parts that are not needed now wait on the disk; when one of them is needed it is swapped in ‡.",
+      "<b>Virtual memory:</b> swapping parts of programs and data between memory and magnetic disks (these are the words of Exam 2024/25). The newer class slide: it <b>allocates space on the hard disk to supplement the functional memory capacity of RAM</b>, and it works by swapping programs or parts of programs between memory and one or more disk devices, a concept called <b>paging</b>.",
+      "<b>How it works:</b> the OS uses part of the disk as if it were extra RAM. Parts that are needed now stay in RAM; parts that are not needed now wait on the disk; when one of them is needed it is swapped in.",
       "<b>Example:</b> RAM is 4 GB and the open programs need 6 GB. At least 2 GB of their parts must wait on the disk, and the programs still run ‡.",
-      "<b>Advantage and price:</b> you can run more or larger programs than RAM alone allows, but the disk is much slower than RAM, so too much swapping makes the computer slow ‡."
+      "<b>Advantage:</b> you can run more or larger programs than RAM alone allows; it reduces the idle time of the CPU and increases the number of jobs that can run. <b>Price:</b> the disk is much slower than RAM, so too much swapping makes the computer slow ‡."
      ],
      "fig": [
       "is-virtual-memory"
@@ -6683,7 +6793,7 @@ COURSES.is = {
       "<b>Time-sharing (multi-user):</b> more than one <b>person</b> using a computer system at the same time.",
       "<b>Multiprocessing:</b> supports running a program on <b>more than one CPU</b> (newer class slide). Chapter 3 defines it as the simultaneous execution of <b>two or more instructions</b> at the same time (Lecture 4). Both wordings are correct.",
       "<b>Scalability:</b> the ability to handle an <b>increasing number of concurrent users smoothly</b>. It is an ability of the system, not one more way of running tasks.",
-      "Sheet 3 asks for <b>five</b> approaches: multiuser (time-sharing), multiprocessing, multitasking, plus two that are not in the slides: <b>multithreading</b>, different threads (parts) of one program run concurrently ‡, and <b>real time</b>, the system responds to input instantly ‡.",
+      "Sheet 3 asks for <b>five</b> approaches: multiuser (time-sharing), multiprocessing, multitasking, plus two that only the lecture notes book (2023/24) explains: <b>multithreading</b>, different threads of a <b>single program</b> run concurrently, and <b>real time</b>, the system <b>responds to input instantly</b> (jet engines, air bags, antilock brakes). A thread is a set of instructions that is independent of other threads.",
       "<b>Tell them apart by one word:</b> programs = multitasking; persons = time-sharing; CPUs = multiprocessing; growing number of users = scalability."
      ],
      "fig": [
@@ -6723,10 +6833,10 @@ COURSES.is = {
       "<b>Workgroup operating systems</b> (slide list): Windows Server, UNIX, NetWare, Red Hat Linux, Mac OS X Server.",
       "<b>Enterprise operating systems</b> (slide list): <b>z/OS</b>, IBM's first 64-bit enterprise OS; <b>MPE/iX</b>; <b>HP-UX</b>, a robust UNIX-based OS from Hewlett-Packard; <b>Linux</b>.",
       "Table 4.2 also puts z/OS and HP-UX under workgroup. They are never personal operating systems.",
-      "<b>Virtual server</b> (Sheet 3, question 6; not in the slides ‡): a server that <b>simulates a computer's hardware architecture in software</b>, so that a single server can run operating systems and software designed for other architectures, or run several operating systems simultaneously on one system.",
+      "<b>Virtual server</b> (Sheet 3, question 6; not in the slides): a server that <b>simulates a computer's hardware architecture in software</b>, so that a single server can run operating systems and software designed for other architectures, or run several operating systems simultaneously on one system.",
       "For <b>small computers, embedded computers and special-purpose devices</b> the lecture lists three operating systems: <b>Palm OS, Windows Embedded, Windows Mobile</b>. The slide shows a handheld (pocket) computer.",
-      "<b>Embedded system</b> (asked in Sheet 3, not defined in the slides): a computer system, hardware and software, placed <b>inside another device to control it</b> ‡.",
-      "Examples: a digital watch, a digital camera, a calculator, a washing machine, the engine controller of a car ‡."
+      "<b>Embedded system</b> (asked in Sheet 3): a computer system, including some sort of processor, that is <b>implanted in and dedicated to the control of another device</b> (lecture notes book 2023/24).",
+      "Examples: a digital watch, a digital camera, a calculator, a washing machine, the engine controller of a car."
      ],
      "table": [
       [
@@ -6875,7 +6985,7 @@ COURSES.is = {
     ],
     [
      "Virtual memory",
-     "Swapping parts of programs and data between memory and magnetic disks, so the computer can work as if it had more memory than its RAM ‡."
+     "Swapping parts of programs and data between memory and magnetic disks, so the computer can work as if it had more memory than its RAM."
     ],
     [
      "API",
@@ -6941,17 +7051,17 @@ COURSES.is = {
     ],
     [
      "Identify and briefly discuss five types of operating system user interfaces.",
-     "A user interface allows individuals to access and command the computer system.\n1. Command-based: the user types text commands to perform basic activities (MS-DOS, Command Prompt).\n2. Graphical user interface (GUI): the user sends commands with icons and menus displayed on screen (Windows).\nThe slides teach only these two. To complete five:\n3. Speech (voice) interface: the user speaks the commands ‡.\n4. Touch interface: the user touches the screen ‡.\n5. Sight interface: a camera follows where the user is looking on the screen ‡.",
+     "A user interface allows individuals to access and command the computer system.\n1. Command-based: the user types text commands to perform basic activities (MS-DOS, Command Prompt).\n2. Graphical user interface (GUI): the user sends commands with icons and menus displayed on screen (Windows).\nThe slides teach only these two. To complete five:\n3. Speech (voice) interface: the user speaks the commands.\n4. Touch interface: the user touches the screen.\n5. Sight interface: a camera follows where the user is looking on the screen.",
      "Sheet 3"
     ],
     [
      "Identify and briefly describe the five basic approaches to task management employed in operating systems.",
-     "These approaches increase the amount of processing that can be accomplished in a given amount of time.\n1. Multiuser (time-sharing): more than one person using a computer system at the same time.\n2. Multiprocessing: supports running a program on more than one CPU.\n3. Multitasking: more than one program running at the same time.\n4. Multithreading: different threads of a single program run concurrently ‡.\n5. Real time: the system responds to input instantly ‡.\nThe first three are in the class slides; the last two are not.",
+     "These approaches increase the amount of processing that can be accomplished in a given amount of time.\n1. Multiuser (time-sharing): more than one person using a computer system at the same time.\n2. Multiprocessing: supports running a program on more than one CPU.\n3. Multitasking: more than one program running at the same time.\n4. Multithreading: different threads of a single program run concurrently.\n5. Real time: the system responds to input instantly.\nThe first three are in the class slides; all five are in the lecture notes book (2023/24).",
      "Sheet 3"
     ],
     [
      "What is an embedded system? Give three examples of such a system.",
-     "An embedded system is a computer system, hardware and software, placed inside another device to control it ‡.\nThree examples: a digital watch, a digital camera, a washing machine ‡.\nOperating systems that the lecture lists for small, embedded and special-purpose devices: Palm OS, Windows Embedded, Windows Mobile.",
+     "An embedded system is a computer system, including some sort of processor, that is implanted in and dedicated to the control of another device.\nThree examples: a digital watch, a digital camera, a washing machine.\nOperating systems that the lecture lists for small, embedded and special-purpose devices: Palm OS, Windows Embedded, Windows Mobile.",
      "Sheet 3"
     ],
     [
@@ -6965,7 +7075,7 @@ COURSES.is = {
     ],
     [
      "What is virtual memory? Why does the operating system use it, and what is its disadvantage?",
-     "Virtual memory is swapping parts of programs and data between memory and magnetic disks ‡. It belongs to the OS activity \"manage system memory\".\nWhy: the computer works as if it had more memory than its RAM, so more or larger programs can run ‡. Example: with 4 GB of RAM and programs that need 6 GB, at least 2 GB waits on the disk ‡.\nDisadvantage: a disk is much slower than RAM, so too much swapping slows the computer ‡."
+     "Virtual memory allocates space on the hard disk to supplement the memory capacity of RAM: it swaps programs or parts of programs between memory and disk, which is called paging. It belongs to the OS activity \"manage system memory\".\nWhy: the computer works as if it had more memory than its RAM, so more or larger programs can run and the CPU is idle less. Example: with 4 GB of RAM and programs that need 6 GB, at least 2 GB waits on the disk.\nDisadvantage: a disk is much slower than RAM, so too much swapping slows the computer ‡."
     ]
    ],
    "quiz": [
@@ -6997,11 +7107,11 @@ COURSES.is = {
      "o": [
       [
        "A Web",
-       "A Web server sends Web pages to browsers ‡; it does not imitate the hardware of another computer."
+       "A Web server sends Web pages to browsers; it does not imitate the hardware of another computer."
       ],
       [
        "A virtual",
-       "Correct. A virtual server is hardware imitated by software, so one machine can run several operating systems ‡."
+       "Correct. A virtual server is hardware imitated by software, so one machine can run several operating systems."
       ],
       [
        "A time-sharing",
@@ -7170,7 +7280,7 @@ COURSES.is = {
       ],
       [
        "virtual memory",
-       "Virtual memory swaps parts of programs and data between memory and disk ‡; it does not count users."
+       "Virtual memory swaps parts of programs and data between memory and disk; it does not count users."
       ],
       [
        "time-sharing",
@@ -7290,11 +7400,11 @@ COURSES.is = {
      "o": [
       [
        "True",
-       "Adding chips increases the real (physical) RAM; virtual memory adds no chips and uses the disk ‡."
+       "Adding chips increases the real (physical) RAM; virtual memory adds no chips and uses the disk."
       ],
       [
        "False",
-       "Correct. It is swapping parts of programs and data between memory and magnetic disks ‡."
+       "Correct. It is swapping parts of programs and data between memory and magnetic disks."
       ]
      ],
      "a": 1
@@ -7327,7 +7437,7 @@ COURSES.is = {
      "o": [
       [
        "integrated development environment",
-       "An IDE is a program in which programmers write and test code ‡; a finished application does not ask it for services."
+       "An IDE is a program in which programmers write and test code; a finished application does not ask it for services."
       ],
       [
        "application program interface",
@@ -7339,7 +7449,7 @@ COURSES.is = {
       ],
       [
        "software development kit",
-       "An SDK is a set of tools used to build software ‡; the running application talks to the OS through something else."
+       "An SDK is a set of tools used to build software; the running application talks to the OS through something else."
       ]
      ],
      "a": 1,
@@ -7467,7 +7577,7 @@ COURSES.is = {
       ],
       [
        "Virtual memory",
-       "Correct. Virtual memory swaps parts of programs and data between memory and magnetic disks, so the computer can work as if it had more memory. The term is not in the available slides ‡; it belongs to the OS memory management activity (L6)."
+       "Correct. Virtual memory swaps parts of programs and data between memory and magnetic disks, so the computer can work as if it had more memory. The newer Chapter 4 slides explain it: it allocates space on the hard disk to supplement the RAM, and the swapping is called paging (L6, memory management)."
       ],
       [
        "Middleware",
@@ -7960,12 +8070,13 @@ COURSES.is = {
     {
      "h": "Software as a service (SaaS) and cloud computing (Sheet 3)",
      "pts": [
-      "These two are asked in <b>Sheet 3</b> but have <b>no slide in Chapter 4</b>. The answers here come from the sheet itself, the cloud slide of Chapter 3, and facts marked ‡.",
-      "<b>Software as a service (SaaS)</b>: a service that allows organizations to <b>subscribe to Web-delivered application software</b>. In most cases the company pays a <b>monthly service charge or a per-use fee</b>, instead of buying and installing the software ‡.",
+      "These two are asked in <b>Sheet 3</b> but have <b>no slide in Chapter 4</b>. The answers here come from the sheet, the cloud slide of Chapter 3, and the class lecture notes book (2023/24), which explains both.",
+      "<b>Software as a service (SaaS)</b>: a service that allows organizations to <b>subscribe to Web-delivered application software</b>. In most cases the company pays a <b>monthly service charge or a per-use fee</b>, instead of buying and installing the software.",
       "<b>Cloud computing (Sheet 3 wording)</b>: refers to the use of computing resources, <b>including software and data storage, on the Internet, rather than on local computers</b>. Example: Google Drive.",
-      "<b>Pros</b>: easy collaboration by sharing documents on the Internet; files and programs are reachable from any connected device ‡; less software and hardware to buy, install, and maintain ‡.",
-      "<b>Cons</b>: information can be compromised by unauthorized employees or hackers; it needs a working Internet connection ‡; you depend on the provider for service and control of your data ‡.",
-      "<b>SaaS and cloud together</b>: SaaS is one way to use the cloud: what you rent over the Internet is a complete application ‡."
+      "<b>Pros:</b> easy <b>collaboration</b> by sharing documents on the Internet; <b>cost savings</b>, because the provider pays the high initial cost of hardware and applications and you pay a small monthly or per-use fee; easy to <b>scale up or down</b> with the demand; files and programs are reachable from any connected device.",
+      "<b>Cons (risks):</b> sensitive information could be compromised by <b>unauthorized access</b> by employees or hackers; the provider might not keep its computers <b>up and running</b>, or a disaster could stop its data center; it can be hard to <b>integrate</b> SaaS with the existing software; it needs an Internet connection ‡.",
+      "<b>SaaS and cloud together</b>: SaaS is one way to use the cloud: what you rent over the Internet is a complete application.",
+      "<b>Other cloud names</b> (lecture notes book 2023/24): <b>PaaS</b> (platform as a service), <b>IaaS</b> (infrastructure as a service), <b>HaaS</b> (hardware as a service)."
      ]
     },
     {
@@ -8294,7 +8405,7 @@ COURSES.is = {
     ],
     [
      "Software as a service (SaaS)",
-     "A service that allows organizations to subscribe to Web-delivered application software, usually for a monthly service charge or a per-use fee. ‡"
+     "A service that allows organizations to subscribe to Web-delivered application software, usually for a monthly service charge or a per-use fee."
     ]
    ],
    "qa": [
@@ -8305,12 +8416,12 @@ COURSES.is = {
     ],
     [
      "What is software as a service (SaaS)?",
-     "SaaS is a service that allows organizations to subscribe to Web-delivered application software. In most cases, the company pays a monthly service charge or a per-use fee instead of buying and installing the software. ‡",
+     "SaaS is a service that allows organizations to subscribe to Web-delivered application software. In most cases, the company pays a monthly service charge or a per-use fee instead of buying and installing the software.",
      "Sheet 3"
     ],
     [
      "What is cloud computing? What are some pros and cons of cloud computing?",
-     "Cloud computing refers to the use of computing resources, including software and data storage, on the Internet, rather than on local computers. Pros: it is easy to collaborate with others by sharing documents on the Internet; files can be reached from any connected device ‡; there is less hardware and software to buy and maintain ‡. Cons: information can be compromised by unauthorized employees or hackers; it needs an Internet connection ‡; the user depends on the provider ‡.",
+     "Cloud computing refers to the use of computing resources, including software and data storage, on the Internet, rather than on local computers. Pros: it is easy to collaborate with others by sharing documents on the Internet; it saves cost, because the provider pays the high initial cost and the user pays a small monthly or per-use fee; the service is easy to scale up or down. Cons: sensitive information could be compromised by unauthorized employees or hackers; the provider may have downtime or a disaster; it can be difficult to integrate with existing software.",
      "Sheet 3"
     ],
     [
@@ -8741,7 +8852,7 @@ COURSES.is = {
       ],
       [
        "Device driver",
-       "A device driver lets the operating system control a piece of hardware, so it belongs to system software ‡."
+       "A device driver lets the operating system control a piece of hardware, so it belongs to system software."
       ],
       [
        "Microsoft Excel",
@@ -8802,7 +8913,7 @@ COURSES.is = {
       ],
       [
        "software development kit",
-       "A software development kit (SDK) is a set of tools that programmers use to write software ‡; it is not what the question describes."
+       "A software development kit (SDK) is a set of tools that programmers use to write software; it is not what the question describes."
       ],
       [
        "Proprietary",
@@ -9032,6 +9143,7 @@ COURSES.is = {
      "h": "Building a database: four questions, data center, two designs",
      "pts": [
       "When building a database, an organization must consider <b>four characteristics</b>:<br><b>Content:</b> What data should be collected and at what cost?<br><b>Access:</b> What data should be provided to which users and when?<br><b>Logical structure:</b> How should data be arranged so that it makes sense to a given user?<br><b>Physical organization:</b> Where should data be physically located?",
+      "<b>Six questions, not four:</b> the lecture notes book (2023/24) adds two characteristics to consider when building a database: <b>archiving</b> (how long must the data be stored?) and <b>security</b> (how can the data be protected?). The slide of this term has the four above, so write the four first.",
       "<b>Data center:</b> a <b>climate-controlled</b> building or set of buildings that house <b>database servers</b> and the systems that deliver <b>mission-critical</b> information and services.",
       "<b>Traditional data centers</b> consist of warehouses filled with row upon row of <b>server racks</b> and powerful <b>cooling systems</b>.",
       "Building a database requires <b>two types of designs</b>. <b>Logical design:</b> an abstract model of how data should be structured and arranged to meet an organization’s information needs.",
@@ -9046,7 +9158,7 @@ COURSES.is = {
       "<b>Enterprise data modeling:</b> starts by investigating the general data and information needs of the organization at the <b>strategic level</b>. The <b>enterprise data model</b> provides an organizational level roadmap for building databases and information systems by creating a single definition and format for data (Sheet 4).",
       "<b>Entity-relationship (ER) diagrams:</b> data models that use basic graphical symbols to show the organization of and relationships between data.",
       "<b>Purpose:</b> development of ER diagrams helps ensure that the logical structure of application programs is <b>consistent with the data relationships</b> in the database.",
-      "<b>How to read Figure 5.7</b> (a customer order database): boxes are entities, the word on the line is the relationship, and the <b>three-branched end (crow’s foot ‡) means “many”</b>. An end with no branches means “one” ‡.",
+      "<b>How to read Figure 5.7</b> (a customer order database): boxes are entities, the word on the line is the relationship, and the <b>three-branched end (crow’s foot) means “many”</b>. An end with no branches means “one”.",
       "<b>Figure 5.9, the simplified version for our three tables:</b> Manager <b>supervises</b> Department, and Department <b>performs</b> Project. The branches are at Department and at Project, so one department can perform many projects."
      ],
      "table": [
@@ -9243,7 +9355,7 @@ COURSES.is = {
      "h": "Data cleanup and data anomalies (Tables 5.3, 5.4, 5.5)",
      "pts": [
       "<b>Data cleanup:</b> the process of looking for and fixing inconsistencies to ensure that data is <b>accurate and complete</b>.",
-      "Sheet 4 words it as “detecting and then correcting or deleting incomplete, incorrect, inaccurate, or irrelevant records that reside in a database”. The same process is also called <b>data cleansing</b>, data cleaning or data scrubbing ‡.",
+      "Sheet 4 words it as “detecting and then correcting or deleting incomplete, incorrect, inaccurate, or irrelevant records that reside in a database”. The same process is also called <b>data cleansing</b>, data cleaning or data scrubbing.",
       "<b>Data anomalies</b> often result in incorrect information, causing database users to be <b>misinformed about actual conditions</b>. They <b>must be corrected</b>. Bottom line: <b>bad data causes problems!</b>",
       "<b>Worked example, Table 5.3 (Fitness Center Dues):</b> the table of this section keeps everything in one place. Thomas, S. appears twice with <b>two different phone numbers</b>. Which is right? Are they one member or two? The table cannot tell us: that is an anomaly.",
       "<b>The fix, step 1, Table 5.4 (Fitness Center Members):</b> give every member a unique <b>Member No.</b> and store the personal data once, with the one phone number that was kept (468-5238 for Thomas):<pre>Member  Name       Phone     Gender\nSN123   Brown, A.  468-3342  Female\nSN656   Thomas, S. 468-5238  Male</pre>",
@@ -9385,7 +9497,7 @@ COURSES.is = {
       "<b>Figure 5.15, logical and physical access paths:</b><pre>Data on storage device\n      ↕  physical access path (PAP)\n     DBMS\n      ↕  logical access path (LAP)\nManagement inquiries\nOther software\nApplication programs</pre>",
       "<b>Logical access path (LAP):</b> between the DBMS and whoever asks (management inquiries, other software, application programs). <b>Physical access path (PAP):</b> between the DBMS and the data on the storage device.",
       "<b>Concurrency control:</b> a method of dealing with a situation in which <b>two or more users or applications need to access the same record at the same time</b>.",
-      "<b>Why it is important ‡:</b> without it updates can be lost. Example: the stock is 10. Clerk A and clerk B both read 10. A sells 3 and writes 7; B sells 4 and writes 6. The record says 6, but the true stock is 10 - 3 - 4 = 3. With concurrency control, for example locking the record until A finishes, B reads 7 and writes 3.",
+      "<b>Why it is important:</b> without it updates can be lost. Example: the stock is 10. Clerk A and clerk B both read 10. A sells 3 and writes 7; B sells 4 and writes 6. The record says 6, but the true stock is 10 - 3 - 4 = 3. With concurrency control, for example locking the record until A finishes, B reads 7 and writes 3.",
       "<b>Data manipulation language (DML):</b> commands that <b>manipulate the data</b> in a database.",
       "<b>Structured query language (SQL):</b> adopted by the <b>American National Standards Institute (ANSI)</b> as the <b>standard query language for relational databases</b>.",
       "<b>DDL versus DML:</b> DDL <b>describes</b> the data and relationships (the schema). DML <b>works on</b> the data that is already there.",
@@ -9526,7 +9638,7 @@ COURSES.is = {
     ],
     [
      "What is concurrency control? Why is it important?",
-     "Concurrency control is a method of dealing with a situation in which two or more users or applications need to access the same record at the same time.\nImportance ‡: without it, one update can overwrite another and the data becomes incorrect. Example: the stock is 10; two clerks both read 10; one sells 3 and writes 7, the other sells 4 and writes 6. The record says 6, but the correct value is 3.",
+     "Concurrency control is a method of dealing with a situation in which two or more users or applications need to access the same record at the same time.\nImportance: without it, one update can overwrite another and the data becomes incorrect. Example: the stock is 10; two clerks both read 10; one sells 3 and writes 7, the other sells 4 and writes 6. The record says 6, but the correct value is 3.",
      "Sheet 4, review question 8"
     ],
     [
@@ -10065,7 +10177,7 @@ COURSES.is = {
       "<b>The DBA works with users</b> to decide the content of the database.",
       "<b>The DBA works with programmers</b> as they build applications, to ensure that their programs comply with database management system standards and conventions.",
       "<b>The data administrator</b> is responsible for defining and implementing consistent principles for a variety of data issues.",
-      "Easy way to separate them: the DBA is close to the database itself, its users and its programs. The data administrator sets the general rules for data, for example that \"customer\" means the same thing in every department ‡."
+      "Easy way to separate them: the DBA is close to the database itself, its users and its programs. The data administrator sets the general rules for data, for example that \"customer\" means the same thing in every department."
      ],
      "table": [
       [
@@ -10087,7 +10199,7 @@ COURSES.is = {
      "pts": [
       "<b>Popular DBMSs for end users</b>: Microsoft's <b>Access</b>, and <b>FileMaker Pro</b> (a different company's product ‡). The slide marks them in red as <b>small scale</b>.",
       "<b>Database as a Service (DaaS)</b>, in the lecture's words:<br>(1) an emerging database system<br>(2) database administration is provided by the service provider<br>(3) the database is stored on a service provider's servers and accessed by the client over a network.",
-      "Sheet 4 says the same and adds that the network is <b>the Internet</b>. \"Emerging\" was true when the book was written; today DaaS is very common ‡. Example: Amazon RDS (from the students' solution file) ‡.",
+      "Sheet 4 says the same and adds that the network is <b>the Internet</b>. \"Emerging\" was true when the book was written; today DaaS is very common ‡. Example: Amazon RDS (lecture notes book 2023/24).",
       "<b>Advantages</b> ‡ (Sheet 4 asks for them, but no slide lists them):<br>• no need to buy, install and maintain your own servers and DBMS<br>• lower hardware, software and staff cost<br>• the provider does the administration, updates and backups<br>• storage can grow or shrink with need<br>• users can reach it from any place that has a connection.",
       "<b>Disadvantages</b> ‡:<br>• your data sits on another company's servers, so security and privacy depend on that company<br>• less control over the database<br>• no connection means no access, and a slow connection means slow work<br>• you depend on the provider (its price, its failures), and moving to another one is hard."
      ],
@@ -10180,10 +10292,11 @@ COURSES.is = {
      "pts": [
       "<b>Data warehouse</b>: a database that holds <b>business information from many sources in the enterprise</b>.",
       "The chapter summary adds the purpose: data warehouses are relational database management systems <b>specifically designed to support management decision making</b>.",
-      "<b>Data mart</b>: a <b>subset of a data warehouse</b>. Example: only the sales part, for the sales department ‡.",
+      "<b>Data mart</b>: a <b>subset of a data warehouse</b>. Example: only the sales part, for the sales department.",
       "<b>Figure 5.22, Elements of a Data Warehouse</b>. On the left are the three kinds of <b>sources</b>: relational databases, flat files, and spreadsheets. A big arrow takes their data to the steps below.",
       "The steps: (1) <b>data extraction process</b>: take the data out of the sources. (2) <b>Data cleanup process</b>: correct or delete bad data (see Lecture 8). (3) Store it in the <b>data warehouse</b>. (4) <b>Query and analysis tools</b> work on it. (5) <b>End-user access</b>: the user sees the result on a computer.",
-      "Notice the order: <b>cleanup comes before storing</b> in the warehouse, and the user reaches the warehouse through the query and analysis tools."
+      "Notice the order: <b>cleanup comes before storing</b> in the warehouse, and the user reaches the warehouse through the query and analysis tools.",
+      "<b>How data enters the warehouse, ETL</b> (lecture notes book 2023/24): <b>extract</b> the raw data from many sources, <b>transform</b> it into a format that supports the analysis, <b>load</b> it into the data warehouse.<br><b>Data lake</b> (enterprise data hub): takes a \"<b>store everything</b>\" approach to big data and saves all the data in its <b>raw and unaltered form</b>."
      ],
      "formula": [
       "Relational databases",
@@ -10438,7 +10551,7 @@ COURSES.is = {
       "<b>Visual databases</b>: can be stored in some object-relational databases or special-purpose database systems.",
       "<b>Virtual database systems</b>: allow different databases to <b>work together as a unified database system</b>.",
       "<b>Spatial data technology</b>: using a database to store and access data <b>according to the locations it describes</b>.",
-      "<b>Related data topics</b>: the slide gives only three links, NoSQL, Big Data and Hadoop. In one line each ‡:<br>• <b>NoSQL</b>: databases that store data in forms other than relational tables<br>• <b>Big data</b>: data sets too large and complex for traditional data-processing tools<br>• <b>Hadoop</b>: open-source software that stores and processes big data on many computers working together.",
+      "<b>Related data topics:</b> the slide gives only three links, NoSQL, Big Data and Hadoop. The lecture notes book (2023/24) explains them:<br>• <b>NoSQL database</b>: stores and retrieves data modelled by means <b>other than two-dimensional tables</b>; four types: key-value, document, graph, column<br>• <b>Big data</b>: data so enormous and complex that traditional tools cannot deal with it<br>• <b>Hadoop</b>: open-source framework that stores and processes extremely large data sets on many servers; its two parts are <b>MapReduce</b> (processing) and <b>HDFS</b> (file storage).<br>• <b>In-memory database</b>: keeps the entire database in RAM, for speed.",
       "<b>Chapter summary, ideas from Lecture 8</b>:<br>• <b>Data</b>: one of the most valuable resources that a firm possesses<br>• <b>Entity</b>: generalized class of objects for which data is collected, stored, and maintained<br>• <b>Traditional file-oriented applications</b>: often characterized by program-data dependence<br>• <b>Relational model</b>: places data in two-dimensional tables.",
       "<b>DBMS</b>: a group of programs used as an interface between a database and its users and other application programs. Its <b>four basic functions</b>: providing user views, creating and modifying the database, storing and retrieving data, manipulating data and generating reports.",
       "<b>Chapter summary, ideas from this lecture</b>: data warehouses support management decision making; data mining is the automated discovery of patterns and relationships in a data warehouse; business intelligence is the process of getting enough of the right information in a timely manner and usable form."
@@ -11488,6 +11601,30 @@ COURSES.is = {
       "<b>Public network services</b> (Figure 6.25): provide users with the <b>latest information required to remain competitive</b>. Example: Yahoo lets registered users obtain up-to-the-minute stock quotes.",
       "<b>Lecture summary</b>: communications pass information from a sender to one or more receivers; the media are twisted-pair, coaxial, and fiber-optic cable; modems convert digital to analog for transmission, then back to digital; Ethernet is the most widely installed LAN technology."
      ]
+    },
+    {
+     "h": "Sheet 5, part 1: network software, Bluetooth, satellites, SDN",
+     "pts": [
+      "<b>Sheet 5 is the sheet of this chapter</b>: 19 review questions and 12 choices. Some of them ask about Internet topics that <b>no slide of the course explains</b>, so those answers carry the mark ‡. Questions 1 to 4 are answered in the sections above: network, topology, client/server, channel bandwidth.",
+      "<b>Network operating system (NOS)</b> (sheet, choice 5): systems software that <b>controls the computer systems and devices on a network and allows them to communicate with one another</b>. For the network it does what an operating system does for one computer ‡. <b>Network-management software</b> is different: with it a manager watches the network from one place ‡.",
+      "<b>Bluetooth</b>: a <b>short-range wireless</b> technology that connects devices close to each other, as in a PAN ‡. Example: wireless headphones with a phone, or a keyboard with a laptop ‡.",
+      "<b>Satellite or terrestrial microwave?</b> A microwave link needs a <b>line of sight</b>, with a station about every 30 miles. A satellite is about 22,000 miles above the earth, so it covers a very wide area in one step, over seas, mountains and remote places where no towers can be built ‡.",
+      "<b>Software-defined networking (SDN)</b> ‡: the network is <b>controlled from one central program</b> (a controller), instead of setting every device by hand. Advantages: new services are added faster, traffic is directed automatically, and fewer people and special devices are needed, so the cost falls."
+     ]
+    },
+    {
+     "h": "Sheet 5, part 2: the Internet, the Web and the cloud",
+     "pts": [
+      "<b>Internet backbone</b> ‡: the Internet's high-speed, long-distance communications links, most of them fiber-optic cables, run by large telecommunications companies.",
+      "<b>Internet Protocol (IP)</b> (sheet, choice 6): the Internet transmits data in <b>packets</b> from one computer to another using this set of communications conventions. <b>IP address</b> (choice 7): every computer on the Internet has an assigned address for easy identification. Example ‡: 192.0.2.10.",
+      "<b>Uniform Resource Locator (URL)</b> (choice 8): a <b>Web address that specifies the exact location of a Web page</b>, using letters and words that map to an IP address and the location on the host.",
+      "<b>HTML, CSS, XML</b> (choice 9): a Web site can use <b>CSS</b> (cascading style sheets) to define the <b>design and layout</b> of its pages, <b>XML</b> (extensible markup language) to define the <b>content</b>, and <b>HTML</b> to <b>join the content with the design</b>.",
+      "<b>Web services</b> ‡: standards and tools that let programs on different Web sites <b>communicate and exchange data</b> without a person in the middle. Example: a travel site asks the airlines' systems for their prices. <b>Enterprise 2.0</b> ‡: using social tools such as blogs, wikis and social networks <b>inside a company</b>, so that employees share knowledge and work together.",
+      "<b>Internet censorship</b> ‡: the control or suppression of what people can publish or read on the Internet. It is a major issue in countries such as China, North Korea and Iran.",
+      "<b>IoT</b> (questions 17, choices 11 and 12): physical things with sensors, processors, software and connectivity that exchange data (Lecture 1). Two problems in the sheet: sensor data can <b>lack time stamps</b> or have <b>missing data</b>, and <b>security</b> must be built in <b>from the start</b>.",
+      "<b>Three approaches to deploying cloud computing</b>: (1) <b>public</b>: a provider owns and manages the resources, and tenants share them via the Internet (lecture notes book 2023/24); (2) <b>private</b> ‡: the cloud serves one organization only; (3) <b>hybrid</b> ‡: public and private together.",
+      "<b>Autonomic computing</b> ‡: the ability of systems to <b>manage themselves</b> and adapt to changes: they configure, protect, repair and tune themselves. It helps the cloud, because a cloud has too many machines to manage by hand."
+     ]
     }
    ],
    "cards": [
@@ -11578,6 +11715,22 @@ COURSES.is = {
     [
      "Two approaches to EDI",
      "(a) Direct link between vendor and customer. (b) Link through a third-party clearinghouse that provides data conversion and other services."
+    ],
+    [
+     "CSS, XML, HTML on a Web site",
+     "CSS defines the design and layout, XML defines the content, HTML joins the content with the design."
+    ],
+    [
+     "URL and IP address",
+     "URL: a Web address in letters and words that gives the exact location of a Web page. IP address: the assigned address of a computer on the Internet."
+    ],
+    [
+     "Network operating system (NOS)",
+     "Systems software that controls the computer systems and devices on a network and allows them to communicate with one another."
+    ],
+    [
+     "Three approaches to deploying cloud computing",
+     "Public, private, hybrid."
     ]
    ],
    "qa": [
@@ -11616,6 +11769,86 @@ COURSES.is = {
     [
      "List the telecommunications applications in the lecture and explain the two approaches to EDI.",
      "Applications: voice mail, electronic software distribution (ESD), telecommuting, videoconferencing, electronic data interchange (EDI).\nEDI approaches: (a) the connection is made directly between vendor and customer; (b) the link is provided by a third-party clearinghouse, which provides data conversion and other services for the participants."
+    ],
+    [
+     "Define the term \"computer network.\"",
+     "A computer network consists of the communications media, devices, and software connecting two or more computer systems or devices. It is used to communicate and to share hardware, software and data.",
+     "Sheet 5"
+    ],
+    [
+     "Identify the names of the three primary frequency ranges used for wireless communications.",
+     "Microwave, radio, and infrared.",
+     "Sheet 5"
+    ],
+    [
+     "What is Bluetooth wireless communication? Give an example of the use of this technology.",
+     "Bluetooth is a short-range wireless technology that connects devices close to each other, as in a personal area network (PAN) ‡. Example: wireless headphones connected to a phone, or a keyboard connected to a laptop.",
+     "Sheet 5"
+    ],
+    [
+     "What advantage does a communications satellite have over a terrestrial microwave system?",
+     "A terrestrial microwave system needs a line of sight between stations, with a relay station about every 30 miles. A satellite is a relay station about 22,000 miles above the earth, so one satellite covers a very wide area and reaches seas, mountains and remote places where towers cannot be built ‡.",
+     "Sheet 5"
+    ],
+    [
+     "What role does a network operating system play?",
+     "A network operating system (NOS) is systems software that controls the computer systems and devices on a network and allows them to communicate with one another. It does for the network what an operating system does for one computer ‡.",
+     "Sheet 5"
+    ],
+    [
+     "What is software-defined networking (SDN), and what advantages does it offer?",
+     "SDN is an approach in which the network is controlled from a central program (a controller) instead of setting every device by hand ‡. Advantages ‡: (1) new services and changes are made faster; (2) traffic is directed automatically; (3) lower cost, because less manual work and fewer special devices are needed.",
+     "Sheet 5"
+    ],
+    [
+     "What is Internet censorship? Identify some countries in which this is a major issue.",
+     "Internet censorship is the control or suppression of the publishing or accessing of information on the Internet ‡. Countries in which it is a major issue include China, North Korea and Iran ‡.",
+     "Sheet 5"
+    ],
+    [
+     "What comprises the Internet backbone?",
+     "The Internet backbone is made of the high-speed, long-distance communications links of the Internet, most of them fiber-optic cables, run by large telecommunications companies ‡.",
+     "Sheet 5"
+    ],
+    [
+     "What is an IP address? What is a Uniform Resource Locator, and how is it used?",
+     "An IP address is the address assigned to every computer on the Internet for easy identification, for example 192.0.2.10. A Uniform Resource Locator (URL) is a Web address that specifies the exact location of a Web page, using letters and words that map to an IP address and the location on the host. The user types it in the browser or clicks a link that contains it.",
+     "Sheet 5"
+    ],
+    [
+     "What is XML, and how is it used?",
+     "XML (extensible markup language) is a markup language used to define the content of a Web page, that is, what the data means. Tags such as price or author can be created by the developer ‡. It is also used to exchange data between programs ‡.",
+     "Sheet 5"
+    ],
+    [
+     "What are CSS, and how are they used?",
+     "CSS (cascading style sheets) define the design and layout of Web pages: fonts, colors, spacing. One style file can be used by many pages, so changing it changes the look of the whole site ‡.",
+     "Sheet 5"
+    ],
+    [
+     "What are Web services? Give an example of a Web service.",
+     "Web services are standards and tools that let programs on different Web sites communicate and exchange data without a person in the middle ‡. Example ‡: a travel site that gets the prices from the systems of the airlines, or a shop site that uses a map service.",
+     "Sheet 5"
+    ],
+    [
+     "What is Enterprise 2.0 and how is it used?",
+     "Enterprise 2.0 is the use of Web 2.0 technologies and social media, such as blogs, wikis and social networks, inside an organization ‡. It is used to improve communication and collaboration between employees, customers and partners, and to share knowledge ‡.",
+     "Sheet 5"
+    ],
+    [
+     "What is the Internet of Things (IoT), and how is it used?",
+     "The IoT is a network of physical objects or things embedded with sensors, processors, software, and network connectivity, so that they can exchange data with the manufacturer, device operators, and other connected devices. Uses: machines that report a fault before they stop, homes with connected lights and thermostats, farms with soil sensors ‡.",
+     "Sheet 5"
+    ],
+    [
+     "What is cloud computing? Identify three approaches to deploying cloud computing.",
+     "Cloud computing is the use of computing resources, including software and data storage, on the Internet rather than on local computers. Three approaches: (1) public cloud: a service provider owns and manages the resources, and many organizations (tenants) share them via the Internet; (2) private cloud: the cloud serves one organization only ‡; (3) hybrid cloud: a combination of public and private ‡.",
+     "Sheet 5"
+    ],
+    [
+     "What is autonomic computing, and how does it benefit cloud computing?",
+     "Autonomic computing is the ability of IT systems to manage themselves and adapt to changes in the environment: they configure, protect, repair and tune themselves ‡. A cloud has a huge number of machines and changing demand, so self-management keeps it running with fewer people and fewer errors ‡.",
+     "Sheet 5"
     ]
    ],
    "quiz": [
@@ -11956,6 +12189,258 @@ COURSES.is = {
      "a": 3
     },
     {
+     "q": "Communications media can be divided into two broad categories.",
+     "o": [
+      [
+       "infrared and microwave",
+       "Infrared and microwave are both frequency ranges of wireless communication, so guided media are missing."
+      ],
+      [
+       "fiber optic and cable",
+       "Fiber optic and cable are both guided media, so the wireless category is missing."
+      ],
+      [
+       "packet switching and circuit switching",
+       "These are ways of moving data through a network, not kinds of media ‡."
+      ],
+      [
+       "guided and wireless",
+       "Correct. Guided signals travel along a solid medium; wireless signals are broadcast over airwaves."
+      ]
+     ],
+     "a": 3,
+     "src": "Exam 2023/24 · Sheet 5"
+    },
+    {
+     "q": "____ refers to the rate at which data can be exchanged and is measured in bits per second.",
+     "o": [
+      [
+       "Communications frequency",
+       "Frequency is measured in hertz: the number of cycles of a signal in a second, not the bits exchanged."
+      ],
+      [
+       "Channel bandwidth",
+       "Correct. This is the definition of channel bandwidth, usually measured in bits per second (bps)."
+      ],
+      [
+       "Communications wavelength",
+       "Wavelength is a distance, the length of one cycle of the signal, so its unit is not bps ‡."
+      ],
+      [
+       "Broadband",
+       "Broadband is a type of access with a very high data rate; it is not the name of the rate itself."
+      ]
+     ],
+     "a": 1,
+     "src": "Sheet 5"
+    },
+    {
+     "q": "____ indicates how the communications links and hardware devices of the network are arranged.",
+     "o": [
+      [
+       "Communications protocol",
+       "A protocol is the set of rules that the sender and the receiver follow, not the arrangement of links."
+      ],
+      [
+       "Transmission media",
+       "Media are the materials that carry the signal, such as cables or airwaves, not the shape of the network."
+      ],
+      [
+       "Network topology",
+       "Correct. Topology is the shape of a network, including the arrangement of the links and hardware devices."
+      ],
+      [
+       "None of the above",
+       "One of the choices is right: arrangement of links and devices is the definition of topology."
+      ]
+     ],
+     "a": 2,
+     "src": "Sheet 5"
+    },
+    {
+     "q": "True or false: Twisted-pair wire, cable, coaxial cable, and fiber optic cable are all examples of guided communications media.",
+     "o": [
+      [
+       "True",
+       "Correct. In all of them the signal travels along a solid medium, which is the meaning of guided."
+      ],
+      [
+       "False",
+       "None of the examples is wireless; microwave, radio and infrared would make the sentence false."
+      ]
+     ],
+     "a": 0,
+     "src": "Sheet 5"
+    },
+    {
+     "q": "Systems software that controls the computer systems and devices on a network and allows them to communicate with one another is called:",
+     "o": [
+      [
+       "network operating system",
+       "Correct. The key words are \"controls the devices on a network\" and \"allows them to communicate\"."
+      ],
+      [
+       "mobile device management software",
+       "This software manages and secures the phones and tablets of the employees of a company, not the whole network ‡."
+      ],
+      [
+       "network-management software",
+       "It lets a manager monitor the network and find its problems; it is not the software that runs the devices ‡."
+      ],
+      [
+       "software-defined networking",
+       "SDN is an approach to controlling a network from a central program; it is not the systems software itself ‡."
+      ]
+     ],
+     "a": 0,
+     "src": "Sheet 5"
+    },
+    {
+     "q": "The Internet transmits data in packets from one computer to another using a set of communications conventions called the:",
+     "o": [
+      [
+       "Uniform Resource Locator",
+       "A URL is the address of a Web page; it says where the page is, not how data is transmitted."
+      ],
+      [
+       "Extensible Markup Language",
+       "XML defines the content of a page; it is a language for data, not a set of transmission rules."
+      ],
+      [
+       "Internet Protocol (IP)",
+       "Correct. A protocol is a set of conventions, and IP is the one that moves packets on the Internet."
+      ],
+      [
+       "network operating system",
+       "A NOS is software that controls the devices on a network, not a set of communications conventions."
+      ]
+     ],
+     "a": 2,
+     "src": "Sheet 5"
+    },
+    {
+     "q": "True or false: Every computer on the Internet has an assigned IP address for easy identification.",
+     "o": [
+      [
+       "True",
+       "Correct. The IP address identifies the computer, so packets can reach the right destination."
+      ],
+      [
+       "False",
+       "Without an address the packets could not be delivered to the computer, so each one has an address."
+      ]
+     ],
+     "a": 0,
+     "src": "Sheet 5"
+    },
+    {
+     "q": "A ____ is a Web address that specifies the exact location of a Web page using letters and words that map to an IP address and the location on the host.",
+     "o": [
+      [
+       "Universal Resource Locator",
+       "Only the first word is wrong: the U in URL stands for Uniform, not Universal."
+      ],
+      [
+       "Uniform Reference Locator",
+       "Only the middle word is wrong: the R in URL stands for Resource, not Reference."
+      ],
+      [
+       "Universal Web address",
+       "This is not a standard term; the definition in the sentence belongs to the URL."
+      ],
+      [
+       "Uniform Resource Locator",
+       "Correct. URL = Uniform Resource Locator, the exact address of a page on the Web."
+      ]
+     ],
+     "a": 3,
+     "src": "Sheet 5"
+    },
+    {
+     "q": "True or false: Many Web sites use CSS to define the design and layout of Web pages, and XML to define the content, and HTML to join the content with the design.",
+     "o": [
+      [
+       "True",
+       "Correct. CSS is for the look, XML is for the content, and HTML joins the two in the page."
+      ],
+      [
+       "False",
+       "The three roles in the sentence are in their right places; swapping CSS and XML would make it false."
+      ]
+     ],
+     "a": 0,
+     "src": "Sheet 5"
+    },
+    {
+     "q": "A(n) ____ is an internal corporate network built using Internet and World Wide Web standards and products.",
+     "o": [
+      [
+       "extranet",
+       "An extranet also uses Web technologies, but it opens some resources to selected outsiders."
+      ],
+      [
+       "intranet",
+       "Correct. \"Internal\" is the key word: the intranet is for the people inside the organization."
+      ],
+      [
+       "Internet",
+       "The Internet is the public network of the whole world, not one internal corporate network."
+      ],
+      [
+       "metropolitan area network",
+       "A MAN is defined by its distance, a campus or city, not by the use of Web standards."
+      ]
+     ],
+     "a": 1,
+     "src": "Sheet 5"
+    },
+    {
+     "q": "There can be many issues with simply receiving and recognizing usable sensor data, resulting in sensor data lacking time stamps indicating when the reading occurred or in ____ data.",
+     "o": [
+      [
+       "encrypted",
+       "Encryption protects the data on purpose; it is not a fault in receiving the readings."
+      ],
+      [
+       "redundant",
+       "Redundant data means repeated data; the sentence speaks about readings that are not received."
+      ],
+      [
+       "alphanumeric",
+       "Alphanumeric is a normal type of data, made of numbers and letters, not a problem."
+      ],
+      [
+       "missing",
+       "Correct. When a reading is not received or not recognized, there is a gap: the data is missing."
+      ]
+     ],
+     "a": 3,
+     "src": "Sheet 5"
+    },
+    {
+     "q": "One of the first things developers of IoT applications should focus on is building in ____ from the start.",
+     "o": [
+      [
+       "redundancy and backup",
+       "Copies of the data are useful, but the sheet stresses protection, since every connected thing can be attacked ‡."
+      ],
+      [
+       "cost controls",
+       "Cost is watched in every project; it is not what has to be built into the devices first ‡."
+      ],
+      [
+       "security",
+       "Correct. Each connected device is a possible way in for an attacker, so protection cannot be added last ‡."
+      ],
+      [
+       "disaster recovery",
+       "Recovery comes after something goes wrong; protection has to be designed in before that ‡."
+      ]
+     ],
+     "a": 2,
+     "src": "Sheet 5"
+    },
+    {
      "q": "Which topology connects all devices to a central device, commonly a switch?",
      "o": [
       [
@@ -12000,29 +12485,6 @@ COURSES.is = {
      ],
      "a": 1,
      "src": "Exam 2025/26"
-    },
-    {
-     "q": "Communications media can be divided into two broad categories.",
-     "o": [
-      [
-       "infrared and microwave",
-       "Infrared and microwave are both frequency ranges used in wireless communication, so guided media are missing."
-      ],
-      [
-       "fiber optic and cable",
-       "Fiber optic and cable (twisted-pair, coaxial) are both guided media, so wireless is missing."
-      ],
-      [
-       "packet switching and circuit switching",
-       "Packet and circuit switching are methods of moving data through a network, not kinds of media ‡."
-      ],
-      [
-       "guided and wireless",
-       "Correct. Transmission media are divided into guided (wired), where the signal travels along a solid medium, and wireless, where it is broadcast over airwaves (L10, Communications Media)."
-      ]
-     ],
-     "a": 3,
-     "src": "Exam 2023/24"
     }
    ]
   },
@@ -14240,7 +14702,7 @@ COURSES.is = {
        "why": "RFID stands for Radio Frequency Identification: a tag on the object sends its identifier by radio to a reader, with no contact and no line of sight (L5, Input Devices).",
        "ow": [
         "GPS uses satellite signals to find a location; it does not identify a tagged object ‡.",
-        "OCR (optical character recognition) reads printed characters with light, so it needs to see the text ‡.",
+        "OCR (optical character recognition) reads printed characters with light, so it needs to see the text.",
         null,
         "MICR reads characters printed in magnetic ink, such as the numbers at the bottom of a bank check."
        ]
@@ -14276,7 +14738,7 @@ COURSES.is = {
        "why": "Microsoft Excel is a spreadsheet program, one of the personal application software examples (L7, Table 4.8): it helps the user to do a task.",
        "ow": [
         "Linux is an operating system, so it is system software.",
-        "A device driver lets the operating system control a piece of hardware, so it belongs to system software ‡.",
+        "A device driver lets the operating system control a piece of hardware, so it belongs to system software.",
         null,
         "BIOS is the built-in start-up program kept in ROM that prepares the hardware, so it is system-level software ‡."
        ]
@@ -14868,8 +15330,8 @@ COURSES.is = {
        "a": 3,
        "why": "The application program interface (API) allows applications to make use of the operating system (L6, Hardware independence, Figure 4.6).",
        "ow": [
-        "An integrated development environment (IDE) is a program for writing, testing and debugging code ‡; a finished application does not request OS services through it.",
-        "A software development kit (SDK) is a set of tools that programmers use to write software ‡; it is not what the question describes.",
+        "An integrated development environment (IDE) is a program for writing, testing and debugging code; a finished application does not request OS services through it.",
+        "A software development kit (SDK) is a set of tools that programmers use to write software; it is not what the question describes.",
         "A utility program helps to perform maintenance or correct problems with a computer system, such as virus detection or file compression.",
         null
        ]
@@ -14884,7 +15346,7 @@ COURSES.is = {
         "Multitasking"
        ],
        "a": 1,
-       "why": "Reengineering (business process redesign) is the fundamental rethinking and radical redesign of business processes to achieve improvements in cost, quality, speed and service (L3; Chapter 2 of the textbook ‡). The key words are 'radical redesign'.",
+       "why": "Reengineering (business process redesign) is the fundamental rethinking and radical redesign of business processes to achieve improvements in cost, quality, speed and service (L3). The lecture notes book of 2023/24 says it as the radical redesign of business processes, organizational structures, information systems and values to achieve a breakthrough in business results. The key words are 'radical redesign'.",
        "ow": [
         "Outsourcing delegates functions to other companies with the expertise, so the company focuses on what it does best.",
         null,
@@ -15034,7 +15496,7 @@ COURSES.is = {
        "type": "tf",
        "q": "Value chain is a series of activities that an organization performs to transform inputs into outputs in such a way that the value of the input is increased.",
        "a": 0,
-       "why": "This is the textbook definition of the value chain (Chapter 2, L3 ‡): each activity adds value to the input until it becomes the output.",
+       "why": "This is, word for word, the definition of the value chain in the lecture notes book of 2023/24 (Chapter 2, L3): each activity adds value to the input until it becomes the output.",
        "ow": [
         null,
         "Nothing in the sentence was changed from the definition: a series of activities, inputs to outputs, and value increased."
@@ -15044,10 +15506,10 @@ COURSES.is = {
        "type": "tf",
        "q": "Primary activities of supply chain management include inbound logistics, operations, outbound logistics, marketing and sales, and service.",
        "a": 0,
-       "why": "These are the five primary activities (Chapter 2, L3 ‡). The textbook treats the supply chain as a key value chain with these primary activities, and the software lecture's supply chain figure shows the same steps. Some books attach the list to the value chain, but the statement is still true.",
+       "why": "These are the five primary activities (Chapter 2, L3). The lecture notes book of 2023/24 says that in a manufacturing organization the supply chain is a key value chain with exactly these primary activities, and the software lecture's supply chain figure shows the same steps. Some books attach the list to the value chain, but the statement is still true.",
        "ow": [
         null,
-        "All five names are correct; support activities, such as procurement and human resource management ‡, are not in the list."
+        "All five names are correct; support activities, such as procurement and human resource management, are not in the list."
        ]
       }
      ]
@@ -15057,7 +15519,7 @@ COURSES.is = {
   {
    "title": "Final Exam 2024/2025",
    "meta": "1st term · 2 hours · 60 marks · CS104 · Dr. Mohamed Awad, Dr. Mona Samir",
-   "note": "Typed from two clear photos of the printed, stamped paper. No official key: all answers are ours, from the lectures. The table of Question 4 is shown as one question per row with the whole word list as choices; each word is used once. Chapter 2 terms (value chain, supply chain, reengineering) and virtual memory are not in the lecture files we have, so those answers carry the mark ‡.",
+   "note": "Typed from two clear photos of the printed, stamped paper. No official key: all answers are ours, from the lectures. The table of Question 4 is shown as one question per row with the whole word list as choices; each word is used once. Chapter 2 terms (value chain, supply chain, reengineering) have no slides this term; the answers were checked against the class's lecture notes book of 2023/24, and virtual memory against the newer Chapter 4 slides.",
    "sections": [
     {
      "title": "Question 1",
@@ -15076,7 +15538,7 @@ COURSES.is = {
       {
        "type": "written",
        "q": "<b>c.</b> What are activities encompassed by supply chain management? <i>(5 marks)</i>",
-       "ans": "<b>Supply chain management (SCM)</b> covers all the activities required to get the right product to the right customer, in the right quantity, at the right time and at the right cost, from acquiring raw materials to customer delivery ‡.<br><br><b>Its activities, in order</b> (the software lecture, L7, figure Use of Integrated Supply Chain Management Software):<br>1. Raw materials.<br>2. <b>Inbound logistics:</b> receiving the materials.<br>3. Warehouse and storage.<br>4. <b>Production (operations):</b> turning the materials into products.<br>5. Finished product storage.<br>6. <b>Outbound logistics:</b> delivering the products.<br>7. <b>Marketing and sales.</b><br>8. <b>Customer service.</b><br><br><b>In short, the five primary activities:</b> inbound logistics, operations, outbound logistics, marketing and sales, and service (the final exam of 2025/2026 states this list). The textbook adds <b>support activities</b>: firm infrastructure (general management, accounting, finance), human resource management, technology development, and procurement ‡."
+       "ans": "<b>Supply chain management (SCM)</b> encompasses all the activities required to get the right product into the right consumer's hands, in the right quantity, at the right time and at the right cost, from the identification of suppliers and the acquisition of raw materials through manufacture and customer delivery (lecture notes book 2023/24, Chapter 2).<br><br><b>Its activities, in order</b> (the software lecture, L7, figure Use of Integrated Supply Chain Management Software):<br>1. Raw materials.<br>2. <b>Inbound logistics:</b> receiving the materials.<br>3. Warehouse and storage.<br>4. <b>Production (operations):</b> turning the materials into products.<br>5. Finished product storage.<br>6. <b>Outbound logistics:</b> delivering the products.<br>7. <b>Marketing and sales.</b><br>8. <b>Customer service.</b><br><br><b>In short, the five primary activities:</b> inbound logistics, operations, outbound logistics, marketing and sales, and service (the final exam of 2025/2026 states this list). The book adds four <b>support activities</b>: technology infrastructure (including research and development), human resource management, accounting and finance, and procurement."
       }
      ]
     },
@@ -15227,7 +15689,7 @@ COURSES.is = {
         "E-commerce"
        ],
        "a": 6,
-       "why": "Virtual memory swaps parts of programs and data between memory and magnetic disks, so the computer can work as if it had more memory. The term is not in the available slides ‡; it belongs to the OS memory management activity (L6).",
+       "why": "Virtual memory swaps parts of programs and data between memory and magnetic disks, so the computer can work as if it had more memory. The newer Chapter 4 slides explain it: it allocates space on the hard disk to supplement the RAM, and the swapping is called paging (L6, memory management).",
        "ow": [
         "Multitasking means more than one program running at the same time on a computer.",
         "Parallel computing is the simultaneous execution of the same task on multiple processors to obtain results faster; the wording in the question is different.",
@@ -15287,7 +15749,7 @@ COURSES.is = {
         "E-commerce"
        ],
        "a": 4,
-       "why": "Reengineering (business process redesign) is the fundamental rethinking and radical redesign of business processes to achieve improvements in cost, quality, speed and service (L3; Chapter 2 of the textbook ‡). The key words are 'radical redesign'.",
+       "why": "Reengineering (business process redesign) is the fundamental rethinking and radical redesign of business processes to achieve improvements in cost, quality, speed and service (L3). The lecture notes book of 2023/24 says it as the radical redesign of business processes, organizational structures, information systems and values to achieve a breakthrough in business results. The key words are 'radical redesign'.",
        "ow": [
         "Multitasking means more than one program running at the same time on a computer.",
         "Parallel computing is the simultaneous execution of the same task on multiple processors to obtain results faster; the wording in the question is different.",
@@ -15491,7 +15953,7 @@ COURSES.is = {
        "type": "tf",
        "q": "Value chain is a series of activities that an organization performs to transform inputs into outputs in such a way that the value of the input is increased.",
        "a": 0,
-       "why": "This is the textbook definition of the value chain (Chapter 2, L3 ‡): each activity adds value to the input until it becomes the output.",
+       "why": "This is, word for word, the definition of the value chain in the lecture notes book of 2023/24 (Chapter 2, L3): each activity adds value to the input until it becomes the output.",
        "ow": [
         null,
         "Nothing in the sentence was changed from the definition: a series of activities, inputs to outputs, and value increased."
@@ -15564,7 +16026,7 @@ COURSES.is = {
       {
        "type": "written",
        "q": "<b>a.</b> How would you distinguish between the two types of memory ROM and RAM. State the types of each of them. <i>(4 marks)</i>",
-       "ans": "<b>RAM (random access memory):</b> <b>temporary and volatile</b>: its contents are lost when the power goes off. It holds the programs and data in use, and can be read from and written to.<br><b>Types of RAM:</b><br>• SRAM (static RAM): used for high-speed registers and caches.<br>• DRAM (dynamic RAM): used for the main memory in a computer.<br>• SDRAM (synchronous DRAM), and its improved form DDR SDRAM, which doubles the rate at which data moves in and out of main memory.<br>• EDO (Extended Data Out).<br><br><b>ROM (read-only memory):</b> <b>permanent and nonvolatile</b>: its contents stay when the power goes off. It is used mainly for reading fixed instructions, such as the start-up (boot) instructions.<br><b>Types of ROM:</b><br>• ROM (read-only memory).<br>• PROM (programmable read-only memory).<br>• EPROM (erasable programmable read-only memory).<br><br><b>Main differences:</b><br>• Power loss: RAM loses its data, ROM keeps it.<br>• Operation: RAM read and write; ROM read only in normal use.<br>• Use: RAM for the current work; ROM for fixed start-up instructions ‡.<br>• Speed and size: RAM is faster and usually larger ‡.<br>(L4, Types of Memory)"
+       "ans": "<b>RAM (random access memory):</b> <b>temporary and volatile</b>: its contents are lost when the power goes off. It holds the programs and data in use, and can be read from and written to.<br><b>Types of RAM:</b><br>• SRAM (static RAM): used for high-speed registers and caches.<br>• DRAM (dynamic RAM): used for the main memory in a computer.<br>• SDRAM (synchronous DRAM), and its improved form DDR SDRAM, which doubles the rate at which data moves in and out of main memory.<br>• EDO (Extended Data Out).<br><br><b>ROM (read-only memory):</b> <b>permanent and nonvolatile</b>: its contents stay when the power goes off. It is used mainly for reading fixed instructions, such as the start-up (boot) instructions.<br><b>Types of ROM:</b><br>• ROM (read-only memory).<br>• PROM (programmable read-only memory).<br>• EPROM (erasable programmable read-only memory).<br><br><b>Main differences:</b><br>• Power loss: RAM loses its data, ROM keeps it.<br>• Operation: RAM read and write; ROM read only in normal use.<br>• Use: RAM for the current work; ROM for fixed start-up instructions.<br>• Speed and size: RAM is faster and usually larger ‡.<br>(L4, Types of Memory)"
       },
       {
        "type": "written",
@@ -15751,10 +16213,10 @@ COURSES.is = {
        "a": 1,
        "why": "The application program interface (API) allows applications to make use of the operating system (L6, Hardware independence, Figure 4.6).",
        "ow": [
-        "An integrated development environment (IDE) is a program for writing, testing and debugging code ‡; a finished application does not request OS services through it.",
+        "An integrated development environment (IDE) is a program for writing, testing and debugging code; a finished application does not request OS services through it.",
         null,
         "A utility program helps to perform maintenance or correct problems with a computer system, such as virus detection or file compression.",
-        "A software development kit (SDK) is a set of tools that programmers use to write software ‡; it is not what the question describes."
+        "A software development kit (SDK) is a set of tools that programmers use to write software; it is not what the question describes."
        ]
       },
       {
@@ -15788,7 +16250,7 @@ COURSES.is = {
        "why": "Proprietary software is one-of-a-kind software designed for a specific application and owned by the company, organization, or person that uses it (L7, Overview of Application Software).",
        "ow": [
         "A utility program helps to perform maintenance or correct problems with a computer system, such as virus detection or file compression.",
-        "A software development kit (SDK) is a set of tools that programmers use to write software ‡; it is not what the question describes.",
+        "A software development kit (SDK) is a set of tools that programmers use to write software; it is not what the question describes.",
         null,
         "Cloud is where the software runs (on servers over the Internet), not a kind of ownership by one company for its own use."
        ]
@@ -15893,9 +16355,9 @@ COURSES.is = {
         "projection"
        ],
        "a": 1,
-       "why": "Linking. The lecture says that linking works on two or more tables that share at least one common data attribute (L8, Manipulating data), and this sentence is the textbook's own definition of linking ‡. Joining is close, but the lecture defines it only as combining two or more tables, without the common attribute, so choose linking.",
+       "why": "Linking. The lecture says that linking works on two or more tables that share at least one common data attribute (L8, Manipulating data), and this sentence is the definition of linking in the lecture notes book of 2023/24. Joining is close, but the lecture defines it only as combining two or more tables, without the common attribute, so choose linking.",
        "ow": [
-        "Joining only 'combines two or more tables' in the lecture; the wording 'through common data attributes ... with only the unique data attributes' is the textbook definition of linking.",
+        "Joining only 'combines two or more tables' in the lecture; the wording 'through common data attributes ... with only the unique data attributes' is the definition of linking in the lecture notes book.",
         null,
         "Selecting eliminates rows according to certain criteria in a table; it does not combine tables.",
         "Projecting eliminates columns in a table; it does not combine tables."
@@ -16125,10 +16587,10 @@ COURSES.is = {
        "a": 1,
        "why": "The application program interface (API) allows applications to make use of the operating system (L6, Hardware independence, Figure 4.6).",
        "ow": [
-        "An integrated development environment (IDE) is a program for writing, testing and debugging code ‡; a finished application does not request OS services through it.",
+        "An integrated development environment (IDE) is a program for writing, testing and debugging code; a finished application does not request OS services through it.",
         null,
         "A utility program helps to perform maintenance or correct problems with a computer system, such as virus detection or file compression.",
-        "A software development kit (SDK) is a set of tools that programmers use to write software ‡; it is not what the question describes."
+        "A software development kit (SDK) is a set of tools that programmers use to write software; it is not what the question describes."
        ]
       },
       {
@@ -16162,7 +16624,7 @@ COURSES.is = {
        "why": "Proprietary software is one-of-a-kind software designed for a specific application and owned by the company, organization, or person that uses it (L7, Overview of Application Software).",
        "ow": [
         "A utility program helps to perform maintenance or correct problems with a computer system, such as virus detection or file compression.",
-        "A software development kit (SDK) is a set of tools that programmers use to write software ‡; it is not what the question describes.",
+        "A software development kit (SDK) is a set of tools that programmers use to write software; it is not what the question describes.",
         null,
         "Cloud is where the software runs (on servers over the Internet), not a kind of ownership by one company for its own use."
        ]
@@ -16267,10 +16729,10 @@ COURSES.is = {
         "projection"
        ],
        "a": 0,
-       "why": "Linking. The lecture says that linking works on two or more tables that share at least one common data attribute (L8, Manipulating data), and this sentence is the textbook's own definition of linking ‡. Joining is close, but the lecture defines it only as combining two or more tables, without the common attribute, so choose linking.",
+       "why": "Linking. The lecture says that linking works on two or more tables that share at least one common data attribute (L8, Manipulating data), and this sentence is the definition of linking in the lecture notes book of 2023/24. Joining is close, but the lecture defines it only as combining two or more tables, without the common attribute, so choose linking.",
        "ow": [
         null,
-        "Joining only 'combines two or more tables' in the lecture; the wording 'through common data attributes ... with only the unique data attributes' is the textbook definition of linking.",
+        "Joining only 'combines two or more tables' in the lecture; the wording 'through common data attributes ... with only the unique data attributes' is the definition of linking in the lecture notes book.",
         "Selecting eliminates rows according to certain criteria in a table; it does not combine tables.",
         "Projecting eliminates columns in a table; it does not combine tables."
        ]
@@ -16297,7 +16759,7 @@ COURSES.is = {
       {
        "type": "written",
        "q": "<b>b.</b> Compare between ROM and RAM memory types, use and characteristics of each one. <i>(5 marks)</i>",
-       "ans": "<b>RAM (random access memory):</b> <b>temporary and volatile</b>: its contents are lost when the power goes off. It holds the programs and data in use, and can be read from and written to.<br><b>Types of RAM:</b><br>• SRAM (static RAM): used for high-speed registers and caches.<br>• DRAM (dynamic RAM): used for the main memory in a computer.<br>• SDRAM (synchronous DRAM), and its improved form DDR SDRAM, which doubles the rate at which data moves in and out of main memory.<br>• EDO (Extended Data Out).<br><br><b>ROM (read-only memory):</b> <b>permanent and nonvolatile</b>: its contents stay when the power goes off. It is used mainly for reading fixed instructions, such as the start-up (boot) instructions.<br><b>Types of ROM:</b><br>• ROM (read-only memory).<br>• PROM (programmable read-only memory).<br>• EPROM (erasable programmable read-only memory).<br><br><b>Main differences:</b><br>• Power loss: RAM loses its data, ROM keeps it.<br>• Operation: RAM read and write; ROM read only in normal use.<br>• Use: RAM for the current work; ROM for fixed start-up instructions ‡.<br>• Speed and size: RAM is faster and usually larger ‡.<br>(L4, Types of Memory)",
+       "ans": "<b>RAM (random access memory):</b> <b>temporary and volatile</b>: its contents are lost when the power goes off. It holds the programs and data in use, and can be read from and written to.<br><b>Types of RAM:</b><br>• SRAM (static RAM): used for high-speed registers and caches.<br>• DRAM (dynamic RAM): used for the main memory in a computer.<br>• SDRAM (synchronous DRAM), and its improved form DDR SDRAM, which doubles the rate at which data moves in and out of main memory.<br>• EDO (Extended Data Out).<br><br><b>ROM (read-only memory):</b> <b>permanent and nonvolatile</b>: its contents stay when the power goes off. It is used mainly for reading fixed instructions, such as the start-up (boot) instructions.<br><b>Types of ROM:</b><br>• ROM (read-only memory).<br>• PROM (programmable read-only memory).<br>• EPROM (erasable programmable read-only memory).<br><br><b>Main differences:</b><br>• Power loss: RAM loses its data, ROM keeps it.<br>• Operation: RAM read and write; ROM read only in normal use.<br>• Use: RAM for the current work; ROM for fixed start-up instructions.<br>• Speed and size: RAM is faster and usually larger ‡.<br>(L4, Types of Memory)",
        "key": "The file's answer agrees (volatile / nonvolatile, SRAM and DRAM, ROM and PROM); it leaves out SDRAM and EPROM."
       }
      ]
@@ -17152,7 +17614,7 @@ COURSES.is = {
       {
        "type": "written",
        "q": "<b>b)</b> Compare between ROM and RAM and state the types of each one. <i>(5 marks)</i>",
-       "ans": "<b>RAM (random access memory):</b> <b>temporary and volatile</b>: its contents are lost when the power goes off. It holds the programs and data in use, and can be read from and written to.<br><b>Types of RAM:</b><br>• SRAM (static RAM): used for high-speed registers and caches.<br>• DRAM (dynamic RAM): used for the main memory in a computer.<br>• SDRAM (synchronous DRAM), and its improved form DDR SDRAM, which doubles the rate at which data moves in and out of main memory.<br>• EDO (Extended Data Out).<br><br><b>ROM (read-only memory):</b> <b>permanent and nonvolatile</b>: its contents stay when the power goes off. It is used mainly for reading fixed instructions, such as the start-up (boot) instructions.<br><b>Types of ROM:</b><br>• ROM (read-only memory).<br>• PROM (programmable read-only memory).<br>• EPROM (erasable programmable read-only memory).<br><br><b>Main differences:</b><br>• Power loss: RAM loses its data, ROM keeps it.<br>• Operation: RAM read and write; ROM read only in normal use.<br>• Use: RAM for the current work; ROM for fixed start-up instructions ‡.<br>• Speed and size: RAM is faster and usually larger ‡.<br>(L4, Types of Memory)",
+       "ans": "<b>RAM (random access memory):</b> <b>temporary and volatile</b>: its contents are lost when the power goes off. It holds the programs and data in use, and can be read from and written to.<br><b>Types of RAM:</b><br>• SRAM (static RAM): used for high-speed registers and caches.<br>• DRAM (dynamic RAM): used for the main memory in a computer.<br>• SDRAM (synchronous DRAM), and its improved form DDR SDRAM, which doubles the rate at which data moves in and out of main memory.<br>• EDO (Extended Data Out).<br><br><b>ROM (read-only memory):</b> <b>permanent and nonvolatile</b>: its contents stay when the power goes off. It is used mainly for reading fixed instructions, such as the start-up (boot) instructions.<br><b>Types of ROM:</b><br>• ROM (read-only memory).<br>• PROM (programmable read-only memory).<br>• EPROM (erasable programmable read-only memory).<br><br><b>Main differences:</b><br>• Power loss: RAM loses its data, ROM keeps it.<br>• Operation: RAM read and write; ROM read only in normal use.<br>• Use: RAM for the current work; ROM for fixed start-up instructions.<br>• Speed and size: RAM is faster and usually larger ‡.<br>(L4, Types of Memory)",
        "key": "Model answer: RAM is temporary and volatile (SRAM, DRAM, DDR SDRAM); ROM is persistent and nonvolatile (ROM, PROM, EPROM)."
       }
      ]
@@ -17499,7 +17961,7 @@ COURSES.is = {
       {
        "type": "written",
        "q": "<b>c)</b> Compare between ROM and RAM. <i>(5 marks)</i>",
-       "ans": "<b>RAM (random access memory):</b> <b>temporary and volatile</b>: its contents are lost when the power goes off. It holds the programs and data in use, and can be read from and written to.<br><b>Types of RAM:</b><br>• SRAM (static RAM): used for high-speed registers and caches.<br>• DRAM (dynamic RAM): used for the main memory in a computer.<br>• SDRAM (synchronous DRAM), and its improved form DDR SDRAM, which doubles the rate at which data moves in and out of main memory.<br>• EDO (Extended Data Out).<br><br><b>ROM (read-only memory):</b> <b>permanent and nonvolatile</b>: its contents stay when the power goes off. It is used mainly for reading fixed instructions, such as the start-up (boot) instructions.<br><b>Types of ROM:</b><br>• ROM (read-only memory).<br>• PROM (programmable read-only memory).<br>• EPROM (erasable programmable read-only memory).<br><br><b>Main differences:</b><br>• Power loss: RAM loses its data, ROM keeps it.<br>• Operation: RAM read and write; ROM read only in normal use.<br>• Use: RAM for the current work; ROM for fixed start-up instructions ‡.<br>• Speed and size: RAM is faster and usually larger ‡.<br>(L4, Types of Memory)",
+       "ans": "<b>RAM (random access memory):</b> <b>temporary and volatile</b>: its contents are lost when the power goes off. It holds the programs and data in use, and can be read from and written to.<br><b>Types of RAM:</b><br>• SRAM (static RAM): used for high-speed registers and caches.<br>• DRAM (dynamic RAM): used for the main memory in a computer.<br>• SDRAM (synchronous DRAM), and its improved form DDR SDRAM, which doubles the rate at which data moves in and out of main memory.<br>• EDO (Extended Data Out).<br><br><b>ROM (read-only memory):</b> <b>permanent and nonvolatile</b>: its contents stay when the power goes off. It is used mainly for reading fixed instructions, such as the start-up (boot) instructions.<br><b>Types of ROM:</b><br>• ROM (read-only memory).<br>• PROM (programmable read-only memory).<br>• EPROM (erasable programmable read-only memory).<br><br><b>Main differences:</b><br>• Power loss: RAM loses its data, ROM keeps it.<br>• Operation: RAM read and write; ROM read only in normal use.<br>• Use: RAM for the current work; ROM for fixed start-up instructions.<br>• Speed and size: RAM is faster and usually larger ‡.<br>(L4, Types of Memory)",
        "key": "Model answer: RAM is temporary and volatile (EDO, DRAM, SDRAM); ROM is persistent and nonvolatile (ROM, PROM, EPROM). The 2023/2024 key lists the RAM types as SRAM, DRAM, DDR SDRAM."
       }
      ]

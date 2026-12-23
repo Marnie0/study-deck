@@ -515,7 +515,7 @@ EXTRA.cp = {
    "o": [
     [
      "Ali Hassan",
-     "That needs getline(cin, name); which reads the full line including spaces ‡."
+     "That needs getline(cin, name); which reads the full line including spaces."
     ],
     [
      "name",

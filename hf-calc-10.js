@@ -103,7 +103,7 @@
         page(html`
           <${H2}>${t('Three marks, three derivatives', 'الشرط بتعدّ المشتقات')}</${H2}>
           <${TB} cols="auto 1fr" rows=${[[tex`y'`, tex`\frac{dy}{dx}`], [tex`y''`, tex`\frac{d^2y}{dx^2}`], [tex`y'''`, tex`\frac{d^3y}{dx^3}`], [tex`x`, t('the <b>independent</b> variable', 'المتغير <b>المستقل</b> (independent)')], [tex`y`, t('the <b>dependent</b> variable: the function we look for', 'المتغير <b>التابع</b> (dependent): الدالة اللي بندوّر عليها')]]} />
-          <${Box} kind="relax">${S('The file of this lecture is in the Calculus folder, but it is titled "Math 2". <b>No Calculus paper we have asked it</b>. It came in the Mathematics II final 2022/2023, and no sheet covers it. All the doctors\' examples here are the lecture\'s own.', 'ملف المحاضرة دي في فولدر الـ Calculus، بس مكتوب عليه "Math 2". <b>ولا امتحان Calculus من اللي عندنا سأل فيها</b>. جت في فاينال Mathematics II سنة <bdi dir="ltr">2022/2023</bdi>، ومفيش شيت عليها. فأمثلة الدكاترة هنا كلها من المحاضرة نفسها.')}</${Box}>`),
+          <${Box} kind="relax">${S('An old copy of this file is titled "Math 2"; the copy in the class Drive now (Lec 8) says only "Math". <b>No Calculus paper we have asked it</b>. It came in the Mathematics II final 2022/2023, and no sheet covers it. All the doctors\' examples here are the lecture\'s own.', 'فيه نسخة قديمة من الملف مكتوب عليها "Math 2"، والنسخة اللي على درايف الدفعة دلوقتي (Lec 8) مكتوب عليها "Math" بس. <b>ولا امتحان Calculus من اللي عندنا سأل فيها</b>. جت في فاينال Mathematics II سنة <bdi dir="ltr">2022/2023</bdi>، ومفيش شيت عليها. فأمثلة الدكاترة هنا كلها من المحاضرة نفسها.')}</${Box}>`),
 
         page(html`
           <${H1}>${t('What does "solve" mean?', 'يعني إيه "نحل"؟')}</${H1}>

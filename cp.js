@@ -197,7 +197,7 @@ COURSES.cp = {
      "h": "Flowchart: definition and symbols",
      "pts": [
       "A <b>flowchart</b> is a <b>graphical representation of an algorithm</b> with the help of different symbols, shapes and arrows. Programmers often use it as a <b>program-planning tool</b> to solve a problem. Its symbols are connected among them to indicate the flow of information and processing.",
-      "An <b>algorithm</b> is the ordered list of steps that solves the problem ‡.",
+      "An <b>algorithm</b> is a sequence of <b>unambiguous instructions</b> for solving a problem, that is, for obtaining a required output for any legitimate input in a <b>finite amount of time</b> (the course's lecture notes book).",
       "Learn the six symbols of the table by shape. Memory hook: <b>oval</b> opens and closes, <b>parallelogram</b> talks to the user, <b>rectangle</b> calculates, <b>diamond</b> asks.",
       "The lab chart shows the same six (named Direction of Flow, Start/Stop, Generic input/output, Process, Decision, Connector) and <b>two more</b>: <b>Document</b> (a rectangle with a wavy bottom edge) and <b>Permanent Database or file</b> (a box with curved sides).",
       "How we write shapes in the text charts below: <code>( )</code> oval, <code>/ /</code> parallelogram, <code>[ ]</code> rectangle, <code>&lt; &gt;</code> diamond. In the exam draw the real shapes.",
@@ -530,6 +530,80 @@ COURSES.cp = {
      "figH": {
       "cp-height": "Tall or Short: follow the pseudocode line by line"
      }
+    },
+    {
+     "h": "From the lecture notes book: two more symbols, PERFORM, and why high-level",
+     "pts": [
+      "The course also has a printed <b>lecture notes book</b> (2023/2024). Most of it repeats the slides. This part and the next one hold what it adds to this lecture. None of the papers we have asks for it directly, but its exercises look like the midterm's Question 1.",
+      "The book lists <b>seven</b> flowchart symbols. Five are the slides' own shapes; the <b>two new</b> ones are the off-page connector and the predefined process (table). It does not count the arrow as a symbol.",
+      "General rule: a flowchart has a <b>single entry</b> and a <b>single exit</b> point. Program logic has three patterns: <b>sequence, decision and repetition</b>.",
+      "If the arrows would cross, use <b>connectors in numbered pairs</b>: the logic flows into a small circle marked 3 and continues from the other circle marked 3.",
+      "<b>Careful with the words:</b> the book calls the loop that tests <b>first</b> \"do while\" and the loop that tests <b>after</b> the body \"do until\" (performed at least once). In <b>C++</b>, <code>do…while</code> tests at the <b>end</b>. In the exam follow the C++ meaning from Lecture 5.",
+      "More pseudocode words: <code>READ data FROM source</code> and <code>WRITE data TO destination</code>. A block of steps that repeats gets one name and is called with <b>PERFORM</b>:<pre>IF hours_worked &gt; 40 THEN\n  PERFORM overtime_pay\nELSE\n  PERFORM regular_pay\nENDIF</pre>You may pass it parameters: <code>PERFORM randomizer USING RANGE 0, 100</code>. This is the idea of functions (Lecture 8).",
+      "The purpose of pseudocode: a <b>bridge</b> between the logic of the design and the real program. It is the text form of a flowchart.",
+      "Assembly has two problems: even a simple goal needs <b>a great many instructions</b>, and the instructions <b>differ from one processor to another</b>. High-level languages solve both: the compiler writes the machine instructions, and the language is <b>independent of the hardware</b>."
+     ],
+     "table": [
+      [
+       "New symbol",
+       "Shape",
+       "Purpose"
+      ],
+      [
+       "Off-page connector",
+       "A small box with a pointed bottom",
+       "The logic continues on a <b>different page</b> (the circle continues on the same page)"
+      ],
+      [
+       "Predefined process",
+       "A rectangle with a double line on each side",
+       "A predefined process or subroutine, such as a function"
+      ]
+     ]
+    },
+    {
+     "h": "Worked problems from the lecture notes book: sorting, maximum and minimum",
+     "pts": [
+      "<b>Swap two values:</b> you need a third box, <code>temp</code>. Without it the first value is lost.<pre>temp = a\na = b\nb = temp</pre>",
+      "<b>Example 1: sort three numbers in ascending order.</b> Copy them to a, b, c, then compare neighbours: a with b, b with c, then a with b <b>again</b>.<pre>READ x, y, z\na = x\nb = y\nc = z\nIF a &gt; b THEN\n  swap a and b\nENDIF\nIF b &gt; c THEN\n  swap b and c\nENDIF\nIF a &gt; b THEN\n  swap a and b\nENDIF\nDISPLAY a, b, c</pre>",
+      "<b>Trace</b> with 9, 4, 7 is in the table. After the second IF the <b>largest</b> is in c. The third IF is needed when the smallest came last: 9, 7, 4 becomes 7, 9, 4, then 7, 4, 9, then 4, 7, 9.",
+      "In the flowchart each IF is a <b>diamond</b>: True goes to a rectangle with the three swap lines and comes back to the main line, False goes straight down. The book's drawing repeats the first swap (A and B) in all three boxes and displays only A and B; the pseudocode above is the correct version ‡.",
+      "<b>Example 3: sort four numbers</b> A, B, C, D. Five comparisons in this order, each followed by a swap if true:<pre>IF A &gt; B THEN swap A, B\nIF C &gt; D THEN swap C, D\nIF A &gt; C THEN swap A, C\nIF B &gt; D THEN swap B, D\nIF B &gt; C THEN swap B, C\nDISPLAY A, B, C, D</pre>After the first four, A is the smallest and D is the largest; the last one orders the middle pair. With 8, 3, 6, 1: 3 8 6 1, then 3 8 1 6, then 1 8 3 6, then 1 6 3 8, then <b>1 3 6 8</b>.",
+      "<b>Examples 4 and 5: maximum (A) and minimum (B) of X, Y, Z</b> with nested IF:<pre>READ X, Y, Z\nIF X &gt; Y THEN\n  IF Y &gt; Z THEN\n    A = X : B = Z\n  ELSE\n    IF X &gt; Z THEN\n      A = X : B = Y\n    ELSE\n      A = Z : B = Y\n    ENDIF\n  ENDIF\nELSE\n  IF X &gt; Z THEN\n    A = Y : B = Z\n  ELSE\n    IF Y &gt; Z THEN\n      A = Y : B = X\n    ELSE\n      A = Z : B = X\n    ENDIF\n  ENDIF\nENDIF\nDISPLAY A, B</pre>",
+      "<b>Trace</b> with 5, 2, 9: 5 &gt; 2 true; 2 &gt; 9 false; 5 &gt; 9 false, so A = 9 and B = 2. We tried all the orders, equal numbers included, for the three algorithms and every result was right."
+     ],
+     "table": [
+      [
+       "Step",
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "Start: 9, 4, 7",
+       "9",
+       "4",
+       "7"
+      ],
+      [
+       "a &gt; b? 9 &gt; 4 true, swap",
+       "4",
+       "9",
+       "7"
+      ],
+      [
+       "b &gt; c? 9 &gt; 7 true, swap",
+       "4",
+       "7",
+       "9"
+      ],
+      [
+       "a &gt; b? 4 &gt; 7 false",
+       "4",
+       "7",
+       "9"
+      ]
+     ]
     }
    ],
    "cards": [
@@ -620,6 +694,14 @@ COURSES.cp = {
     [
      "WHILE, REPEAT-UNTIL and FOR in pseudocode",
      "WHILE ... ENDWHILE: test at the top, continues while the condition is true. REPEAT ... UNTIL: test at the bottom, stops when the condition is true. FOR ... ENDFOR: a counting loop, a specific number of times."
+    ],
+    [
+     "Algorithm (lecture notes book)",
+     "A sequence of unambiguous instructions for solving a problem: it obtains a required output for any legitimate input in a finite amount of time."
+    ],
+    [
+     "Predefined process and off-page connector",
+     "Predefined process: a rectangle with double side lines, for a ready process or subroutine. Off-page connector: a small box with a pointed bottom, the logic continues on a different page."
     ]
    ],
    "qa": [
@@ -666,6 +748,31 @@ COURSES.cp = {
     [
      "Compare WHILE, REPEAT-UNTIL and FOR in pseudocode.",
      "WHILE ... ENDWHILE: the test is at the top; the loop continues as long as the condition is true; the body may run zero times. REPEAT ... UNTIL: the test is at the bottom; the body runs at least once; the loop stops when the condition becomes true ‡. FOR ... ENDFOR: iterates a specific number of times and is often called a counting loop. Example for printing 1 to 3: WHILE n <= 3, or REPEAT ... UNTIL n > 3, or FOR n = 1 TO 3."
+    ],
+    [
+     "Explain two benefits of higher-level programming languages over assembler code.",
+     "1. Fewer instructions: one high-level statement does the work of many assembly instructions, because the compiler writes the machine instructions for us.\n2. Independence of the hardware: the same program can be compiled for different processors, while assembly must be rewritten for each processor.\nThey are also closer to human language, so they are easier to read and correct.",
+     "Lecture notes book, Chapter 1 exercise 1"
+    ],
+    [
+     "Draw a flowchart and write pseudocode that finds the sum of a finite arithmetic series for a given number. Example: reads 5, output is 15 (5+4+3+2+1).",
+     "Pseudocode:\nSET sum = 0\nREAD n\nWHILE n > 0\n  sum = sum + n\n  n = n - 1\nENDWHILE\nPRINT sum\nFlowchart: oval Start; rectangle sum = 0; parallelogram Read n; diamond n > 0; Yes goes to the rectangle sum = sum + n, n = n - 1 and back to the diamond; No goes to the parallelogram Print sum, then oval End.\nTrace for 5: 5, 9, 12, 14, 15.",
+     "Lecture notes book, Chapter 1 exercise 4a"
+    ],
+    [
+     "Using S = 7z^4 + z^2 - 1, write an algorithm that reads the value of z and finds S.",
+     "Pseudocode:\nREAD z\nS = 7*z*z*z*z + z*z - 1\nPRINT S\nFlowchart: Start (oval), Read z (parallelogram), S = 7*z*z*z*z + z*z - 1 (rectangle), Print S (parallelogram), End (oval). It is a pure sequence, with no diamond.\nExample: z = 2 gives 7*16 + 4 - 1 = 115.",
+     "Lecture notes book, Chapter 1 exercise 4b"
+    ],
+    [
+     "Write pseudocode that performs n multiplications of a given number. Example: number = 2, n = 5, output 32 (2 x 2 x 2 x 2 x 2).",
+     "READ number, n\nSET result = 1\nFOR i = 1 TO n\n  result = result * number\nENDFOR\nPRINT result\nThe result must start from 1, not 0: anything multiplied by 0 stays 0. Trace: 2, 4, 8, 16, 32.",
+     "Lecture notes book, Chapter 1 exercise 4c"
+    ],
+    [
+     "Find the biggest and the smallest value from a series of numbers, for example 2, 70, 14, 15, -1, 70.",
+     "READ count\nREAD x\nbig = x\nsmall = x\nFOR i = 2 TO count\n  READ x\n  IF x > big THEN big = x ENDIF\n  IF x < small THEN small = x ENDIF\nENDFOR\nPRINT small, big\nFor the example: smallest = -1, biggest = 70. Start big and small from the first number, not from 0: a series of only negative numbers would give a wrong biggest value.",
+     "Lecture notes book, Chapter 1 exercise 4d"
     ]
    ],
    "quiz": [
@@ -1040,6 +1147,50 @@ COURSES.cp = {
       ]
      ],
      "a": 3
+    },
+    {
+     "q": "In the lecture notes book, which flowchart symbol is a rectangle with a <b>double line on each side</b>?",
+     "o": [
+      [
+       "Off-page connector",
+       "That is a small box with a pointed bottom. It says the logic continues on a different page."
+      ],
+      [
+       "Process",
+       "A process is a plain rectangle, with single lines, for calculations and data changes."
+      ],
+      [
+       "Terminator",
+       "The terminator is the oval that marks the beginning and the end of the flowchart."
+      ],
+      [
+       "Predefined process",
+       "Correct. It stands for a process that is already defined, such as a subroutine or a function."
+      ]
+     ],
+     "a": 3
+    },
+    {
+     "q": "The algorithm that sorts three numbers does three checks: a &gt; b, then b &gt; c, then a &gt; b, with a swap when true. With a = 6, b = 5, c = 2, what is the order after the <b>second</b> check?",
+     "o": [
+      [
+       "5, 2, 6",
+       "Correct. The first check gives 5, 6, 2; the second swaps 6 and 2 and gives 5, 2, 6. The third check will finish the job."
+      ],
+      [
+       "2, 5, 6",
+       "This is the final result, after the third check has swapped 5 and 2."
+      ],
+      [
+       "5, 6, 2",
+       "This is the order after the first check only: b &gt; c has not been tested yet."
+      ],
+      [
+       "6, 2, 5",
+       "This swaps b and c without doing the first check, a &gt; b, before it."
+      ]
+     ],
+     "a": 0
     },
     {
      "q": "Logic errors are easier to find than syntax errors.",
@@ -1461,7 +1612,7 @@ COURSES.cp = {
       "<b><code>cout &lt;&lt;</code></b> prints output; <b><code>cin &gt;&gt;</code></b> takes input. The arrows show the direction the data moves. <code>cin &lt;&lt; x;</code> and <code>cout &gt;&gt; x;</code> are errors.",
       "<b>Text in double quotes is printed as it is; a name without quotes prints its value.</b> With x = 25, <code>cout &lt;&lt; \"x = \" &lt;&lt; x;</code> prints <code>x = 25</code>.",
       "<code>cin &gt;&gt; a &gt;&gt; b;</code> fills the variables <b>in the order written</b>. A new <code>cout</code> does not start a new line: use <code>\"\\n\"</code> or <code>endl</code> (Lab 1: \"endl or \\n starts a new line\").",
-      "<b>getline</b> ‡ (not in the slides, asked in the final 2025/26): <code>cin &gt;&gt; name;</code> stops at the first space, while <code>getline(cin, name);</code> reads a <b>full line including spaces</b>.<pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\nstring name;\ngetline(cin, name);\ncout &lt;&lt; name;\nreturn 0;\n}</pre>Typing Ali Hassan prints Ali Hassan; with cin &gt;&gt; name it prints only Ali."
+      "<b>getline</b> (not in the slides; the lecture notes book uses it: \"reads a line from a stream\"; asked in the final 2025/26): <code>cin &gt;&gt; name;</code> stops at the first space, while <code>getline(cin, name);</code> reads a <b>full line including spaces</b>.<pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\nstring name;\ngetline(cin, name);\ncout &lt;&lt; name;\nreturn 0;\n}</pre>Typing Ali Hassan prints Ali Hassan; with cin &gt;&gt; name it prints only Ali."
      ],
      "fig": [
       "cp-streams"
@@ -1591,6 +1742,66 @@ COURSES.cp = {
      "figH": {
       "cp-fivebugs": "Tap the five errors"
      }
+    },
+    {
+     "h": "From Lab 3 and the lecture notes book: integer sizes, ASCII bits, and how a program is built",
+     "pts": [
+      "Lab 3 opens with a table of <b>data types, sizes and ranges</b>. It adds <code>short</code> and <code>long int</code> to the slides' types, and the lecture notes book adds the <code>unsigned</code> ones (table).",
+      "A <b>signed</b> type uses the most significant (leftmost) bit for the sign. An <b>unsigned</b> type has no sign bit, so it starts from 0 and reaches twice as far.",
+      "<b>How a char is stored:</b> one char takes <b>1 byte = 8 bits</b>, and what is stored is its <b>ASCII code</b>. The bit values from left to right are 128, 64, 32, 16, 8, 4, 2, 1.",
+      "<b>'A'</b> is ASCII 65 = 64 + 1, stored as <code>01000001</code>. The lab leaves <b>'a'</b> as a question: 97 = 64 + 32 + 1, stored as <code>01100001</code>.",
+      "A <code>float</code> keeps 1 bit for the sign, 8 bits for the exponent and 23 bits for the fraction part, which is why it has only about 7 correct digits.",
+      "<b>From source code to a running program</b> (lecture notes book): (1) <b>Edit</b>: write the program in a text file. (2) <b>Compile</b>: the compiler translates it into machine language called <b>object code</b> and reports the syntax errors. (3) <b>Link</b>: the <b>linker</b> joins the object code with the ready library routines and creates the <b>executable</b>. (4) <b>Execute</b>: the program is loaded from the disk to memory and the CPU runs it one instruction at a time. Correcting logical errors is called <b>debugging</b>.",
+      "Lines that begin with <code>#</code> are instructions to the compiler's <b>preprocessor</b>: <code>#include</code> puts the contents of the named file in that place.",
+      "Blank lines, spaces and tabs are <b>ignored</b> by the compiler, except inside a string between quotation marks. They only make the program easier to read."
+     ],
+     "table": [
+      [
+       "Type",
+       "Size",
+       "Range"
+      ],
+      [
+       "<code>char</code>",
+       "1 byte",
+       "-128 to 127"
+      ],
+      [
+       "<code>short</code>",
+       "2 bytes",
+       "-32768 to 32767"
+      ],
+      [
+       "<code>unsigned short</code>",
+       "2 bytes",
+       "0 to 65535"
+      ],
+      [
+       "<code>int</code>",
+       "4 bytes",
+       "-2147483648 to 2147483647"
+      ],
+      [
+       "<code>unsigned</code>",
+       "4 bytes",
+       "0 to 4294967295"
+      ],
+      [
+       "<code>long int</code> (lab), <code>long long</code> (book)",
+       "8 bytes. In Visual Studio only <code>long long</code> is 8, <code>long</code> is 4 ‡",
+       "-9223372036854775808 to 9223372036854775807"
+      ],
+      [
+       "<code>float</code>",
+       "4 bytes",
+       "about ±3.4 × 10<sup>38</sup>, 7 digits"
+      ],
+      [
+       "<code>double</code>",
+       "8 bytes",
+       "about ±1.7 × 10<sup>308</sup>, 15 digits"
+      ]
+     ]
     }
    ],
    "cards": [
@@ -1681,6 +1892,14 @@ COURSES.cp = {
     [
      "Input stream and output stream",
      "Input: bytes flow from the device (keyboard) to the main memory. Output: bytes flow from main memory to the device (display screen)."
+    ],
+    [
+     "What does the linker do?",
+     "It joins the object code made by the compiler with the ready library routines (such as input / output) and creates the executable file."
+    ],
+    [
+     "How is 'A' stored in memory?",
+     "As its ASCII code 65 in one byte: 01000001. The letter 'a' is 97: 01100001."
     ]
    ],
    "qa": [
@@ -2075,6 +2294,50 @@ COURSES.cp = {
      "a": 2
     },
     {
+     "q": "Which tool joins the object code with the standard library routines and creates the executable file?",
+     "o": [
+      [
+       "The preprocessor",
+       "It works before the compiler and carries out the lines that begin with #, such as #include."
+      ],
+      [
+       "The linker",
+       "Correct. The compiler makes the object code; the linker adds the library routines and makes the executable."
+      ],
+      [
+       "The compiler",
+       "It translates the C++ program into object code, which is not yet a complete executable."
+      ],
+      [
+       "The text editor",
+       "It is used only to write and correct the source program in the first phase."
+      ]
+     ],
+     "a": 1
+    },
+    {
+     "q": "The character 'C' has the ASCII code 67. How is it stored in one byte?",
+     "o": [
+      [
+       "<code>01100011</code>",
+       "This is 64 + 32 + 2 + 1 = 99, the code of the small letter c."
+      ],
+      [
+       "<code>01000001</code>",
+       "This is 64 + 1 = 65, the code of the letter A."
+      ],
+      [
+       "<code>01000011</code>",
+       "Correct. 67 = 64 + 2 + 1, so the bits of 64, 2 and 1 are on."
+      ],
+      [
+       "<code>01000101</code>",
+       "This is 64 + 4 + 1 = 69, the code of the letter E."
+      ]
+     ],
+     "a": 2
+    },
+    {
      "q": "What is <code>getline()</code> used for?",
      "o": [
       [
@@ -2083,7 +2346,7 @@ COURSES.cp = {
       ],
       [
        "Read a full line including spaces",
-       "Correct. <code>getline(cin, s);</code> reads everything the user types up to Enter, spaces included, into a string ‡. This function is not in our lecture or lab files; it is general C++ knowledge."
+       "Correct. <code>getline(cin, s);</code> reads everything the user types up to Enter, spaces included, into a string. It is not in the slides; the lecture notes book uses it and says it \"reads a line from a stream\"."
       ],
       [
        "print text",
@@ -2420,11 +2683,11 @@ COURSES.cp = {
      "o": [
       [
        "True",
-       "Correct. The lecture calls the comment a \"Non executable <b>statement</b> in the C++\" (L2, Comment), so by the course wording it is a statement, one that the compiler neglects. In the strict C++ language rules a comment is not a statement at all ‡, so this question is doubtful; the answer here follows the slide."
+       "Correct. The lecture calls a comment a \"Non executable <b>statement</b> in the C++\" (L2, Comment) and the lecture notes book writes \"comment statements\", so our answer is True. <b>But the typed key of this paper says False</b>, which is also the strict C++ rule ‡. If it comes again, ask the doctors which one they mark."
       ],
       [
        "False",
-       "By strict C++ rules one could say false ‡, but the slide that the exam is built on describes a comment as a (non executable) statement."
+       "The typed key chooses this, and in strict C++ a comment is not a statement ‡. The slide and the lecture notes book both use the word statement for it."
       ]
      ],
      "a": 0,
@@ -3197,6 +3460,19 @@ COURSES.cp = {
      "figH": {
       "cp-ternary": "Condition true or false: which result is printed?"
      }
+    },
+    {
+     "h": "From the lecture notes book: mixed types, casting, and &amp;&amp; / || rules",
+     "pts": [
+      "<b>Mixed types:</b> when an int and a float meet in one expression, the int is <b>promoted</b>: a float copy of it is used for the calculation. The int variable itself does not change in memory.",
+      "<b>Casting</b> tells the compiler to convert a value: <code>static_cast&lt;float&gt;(count)</code>. Use it when two ints must give a fraction. The older C form is <code>(float) count</code>.",
+      "Both ideas in one program:<pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n  int i = 13, j = 4;\n  float x = 1.5, wrong, right;\n  x = (x * i) + 23;\n  wrong = i / j;\n  right = static_cast&lt;float&gt;(i) / j;\n  cout &lt;&lt; x &lt;&lt; endl;\n  cout &lt;&lt; wrong &lt;&lt; endl;\n  cout &lt;&lt; right &lt;&lt; endl;\n  return 0;\n}</pre><b>Output:</b> 42.5, then 3, then 3.25. In the first line i becomes 13.0: 1.5 × 13 + 23 = 42.5. The second is an integer division, although the result goes into a float. In the third only i is cast, and j is promoted to 4.0.",
+      "Cast <b>before</b> dividing: <code>static_cast&lt;float&gt;(i / j)</code> is too late, the fraction is already lost and it gives 3 ‡.",
+      "<b>Small traps in the book's table:</b> <code>4+2*3</code> is 10 and <code>(4+2)*3</code> is 18; <code>0.5 (a+b)</code> is <b>illegal</b> because the * is missing; <code>(a+b)/2</code> is the true average only if a and b are <b>float</b>.",
+      "<b>&amp;&amp; and || stop early</b> (computed \"lazily\"): as soon as the result is known, the rest is <b>not evaluated</b>. If the left side of &amp;&amp; is false the answer is false; if the left side of || is true the answer is true.",
+      "This protects a division: in <code>if (n != 0 &amp;&amp; sum / n &gt; 50)</code> the division is never done when n is 0.",
+      "<b>De Morgan's law</b>, to negate a condition: put ! on each part and <b>exchange &amp;&amp; and ||</b>.<pre>!(a &amp;&amp; b)   is   !a || !b\n!(a || b)   is   !a &amp;&amp; !b</pre>Example: a valid mark is <code>m &gt;= 0 &amp;&amp; m &lt;= 100</code>, so a <b>wrong</b> mark is <code>m &lt; 0 || m &gt; 100</code>. This is the validation condition used in the finals' programs."
+     ]
     }
    ],
    "cards": [
@@ -3287,6 +3563,14 @@ COURSES.cp = {
     [
      "Conditional operator",
      "condition ? result1 : result2  Returns result1 if the condition is true, result2 if it is false."
+    ],
+    [
+     "What does static_cast<float>(count) do?",
+     "It converts the value of count to a float for this calculation (casting). With int count = 3 and N = 100, static_cast<float>(count)/N is 0.03, while count/N is 0."
+    ],
+    [
+     "De Morgan's law",
+     "!(a && b) is !a || !b, and !(a || b) is !a && !b: negate each part and exchange && with ||."
     ]
    ],
    "qa": [
@@ -3747,6 +4031,50 @@ COURSES.cp = {
       ]
      ],
      "a": 0
+    },
+    {
+     "q": "What is the output?<pre>int count = 7, n = 2;\nfloat r = count / n;\ncout &lt;&lt; r &lt;&lt; \" \"\n     &lt;&lt; static_cast&lt;float&gt;(count) / n;</pre>",
+     "o": [
+      [
+       "3.5 3.5",
+       "The first division is between two ints, so its fraction is lost before the value goes into r."
+      ],
+      [
+       "3 3.5",
+       "Correct. 7 / 2 is an integer division, 3. With the cast it is 7.0 / 2 = 3.5."
+      ],
+      [
+       "3 3",
+       "The cast makes the first operand 7.0, so the second result keeps its fraction."
+      ],
+      [
+       "3.5 3",
+       "This is the wrong way round: the cast is in the second expression, not in the first."
+      ]
+     ],
+     "a": 1
+    },
+    {
+     "q": "Which condition is the exact opposite of <code>x &gt;= 1 &amp;&amp; x &lt;= 10</code>?",
+     "o": [
+      [
+       "<code>x &lt; 1 &amp;&amp; x &gt; 10</code>",
+       "The parts are negated but && was not exchanged. No number is below 1 and above 10 at once, so it is always false."
+      ],
+      [
+       "<code>x &lt;= 1 || x &gt;= 10</code>",
+       "This also rejects 1 and 10, which the original condition accepts."
+      ],
+      [
+       "<code>x &gt; 1 || x &lt; 10</code>",
+       "The comparisons are not negated correctly; this is true for every number."
+      ],
+      [
+       "<code>x &lt; 1 || x &gt; 10</code>",
+       "Correct. De Morgan: negate each comparison and exchange && with ||."
+      ]
+     ],
+     "a": 3
     },
     {
      "q": "What is the output?<pre>int a = 7, b = 4;\ncout &lt;&lt; (a &lt; b ? a : b);</pre>",
@@ -4566,6 +4894,17 @@ COURSES.cp = {
       "<b>Answer:</b> (1) <code>int mark</code> misses its semicolon. (2) <code>cin &lt;&lt; mark</code> must be <code>cin &gt;&gt; mark</code>. (3) <code>=&gt;</code> must be <code>&gt;=</code>. (4) The if has two statements, so they need braces. (5) <code>Else</code> must be <code>else</code>. Corrected:<pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n  int mark;\n  cout &lt;&lt; \"Enter the mark: \";\n  cin &gt;&gt; mark;\n  if (mark &gt;= 50) {\n    cout &lt;&lt; \"Pass \";\n    cout &lt;&lt; \"well done\";\n  }\n  else\n    cout &lt;&lt; \"Fail\";\n  return 0;\n}</pre>70 prints <code>Pass well done</code>, 40 prints <code>Fail</code>.",
       "<b>About the slides' code:</b> <code>void main()</code> and <code># include &lt;iostream.h&gt;</code> belong to old compilers. In standard C++ write <code>#include &lt;iostream&gt;</code>, <code>using namespace std;</code> and <code>int main()</code>. ‡"
      ]
+    },
+    {
+     "h": "Lab 4 assignment and the lecture notes book exercises",
+     "pts": [
+      "<b>Lab 4 assignment:</b> create the <b>flowchart and pseudocode</b> of three lab programs (T-shirt, product rating, scholarship). The C++ code of each is in \"Lab exercises solved\".",
+      "<b>1. T-shirt, using if.</b><pre>START\nREAD tshirt\nIF tshirt != 10 THEN\n  PRINT \"Okay\", tshirt\nELSE\n  PRINT \"This t shirt is reserved\"\nENDIF\nEND</pre>Flowchart: Start (oval), Read tshirt (parallelogram), <code>tshirt != 10?</code> (diamond), Yes and No each go to a Print (parallelogram), both arrows join, End (oval).",
+      "<b>2. Product rating, using switch.</b><pre>START\nREAD rate\nCASE rate OF\n  1 : PRINT \"Bad\"\n  2 : PRINT \"Good\"\n  3 : PRINT \"Very Good\"\n  4 : PRINT \"Excellent\"\n  OTHERS : PRINT \"wrong number\"\nENDCASE\nEND</pre>Flowchart: a chain of four diamonds, <code>rate = 1?</code> to <code>rate = 4?</code>. Each Yes goes to its own Print, each No goes down to the next diamond, and the last No goes to Print \"wrong number\". All the prints join before End.",
+      "<b>3. Scholarship, using if.</b><pre>START\nREAD age\nIF age &gt;= 18 AND age &lt;= 30 THEN\n  PRINT \"Accepted\"\nELSE\n  PRINT \"Not Accepted\"\nENDIF\nEND</pre>Flowchart: the same shape as number 1, with <code>age &gt;= 18 AND age &lt;= 30?</code> in the diamond.",
+      "<b>Smallest of three numbers</b> (book exercise 3.3). Suppose the first is the smallest, then correct it:<pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n  int a, b, c, small;\n  cout &lt;&lt; \"Enter 3 numbers: \";\n  cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;\n  small = a;\n  if (b &lt; small)\n    small = b;\n  if (c &lt; small)\n    small = c;\n  cout &lt;&lt; \"Smallest = \" &lt;&lt; small &lt;&lt; endl;\n  return 0;\n}</pre><b>Run:</b> 7 2 5 prints <code>Smallest = 2</code>. Two separate ifs, not else if: both numbers must be checked.",
+      "<b>Order of the conditions</b> (book summary): with several if/else if, start from one end of the ranges. If <code>mark &gt;= 50</code> came first, a mark of 90 would also stop there and print pass."
+     ]
     }
    ],
    "cards": [
@@ -4696,6 +5035,11 @@ COURSES.cp = {
     [
      "Write a program that prints the letter grade using a switch, and explain why temp = degree / 10 is used. What is its weak point?",
      "A case label is one constant, not a range. Integer division by 10 turns 80 to 89 into 8, so one case covers the whole range.\n\nint temp = degree / 10;\nswitch (temp) {\n  case 10:\n  case 9: cout << \"A\"; break;\n  case 8: cout << \"B\"; break;\n  case 7: cout << \"C\"; break;\n  case 6: case 5: case 4: case 3:\n  case 2: case 1: case 0: cout << \"Fail\"; break;\n  default: cout << \"Wrong degree\";\n}\n\nWeak point: 101 to 109 also give 10, so they print A, and -9 to -1 give 0, so they print Fail. Check degree >= 0 && degree <= 100 with an if before the switch. ‡"
+    ],
+    [
+     "Design a program starting with the flowchart and ending with C++ code to read the grade of a college student and print \"excellent\" or \"very good\" or \"good\", etc.",
+     "Flowchart: Start; Read mark; diamond mark < 0 or mark > 100? Yes: Print Wrong mark; No: diamond mark >= 85? Yes: Print excellent; No: mark >= 75? Yes: very good; No: mark >= 65? Yes: good; No: mark >= 50? Yes: pass; No: fail. All the prints join, then End.\nC++ code:\n#include <iostream>\nusing namespace std;\nint main() {\n  float mark;\n  cout << \"Enter the mark: \";\n  cin >> mark;\n  if (mark < 0 || mark > 100)\n    cout << \"Wrong mark\";\n  else if (mark >= 85)\n    cout << \"excellent\";\n  else if (mark >= 75)\n    cout << \"very good\";\n  else if (mark >= 65)\n    cout << \"good\";\n  else if (mark >= 50)\n    cout << \"pass\";\n  else\n    cout << \"fail\";\n  return 0;\n}\nThe book does not give the limits; 85, 75, 65 and 50 are our choice, so use the ones in your question.\nTested: 85 excellent, 84 very good, 65 good, 50 pass, 49 fail, 101 Wrong mark.",
+     "Lecture notes book, exercise 3.4"
     ]
    ],
    "quiz": [
@@ -5109,6 +5453,28 @@ COURSES.cp = {
       [
        "To the body of else",
        "There is no else here. A box on the False arrow belongs to the if…else flowchart."
+      ]
+     ],
+     "a": 1
+    },
+    {
+     "q": "What does this code print when a = 4, b = 1, c = 3?<pre>small = a;\nif (b &lt; small)\n  small = b;\nelse if (c &lt; small)\n  small = c;\ncout &lt;&lt; small;</pre>And for which case does the <code>else</code> make it <b>wrong</b>?",
+     "o": [
+      [
+       "It prints 3; it is wrong when a is the smallest",
+       "b is smaller than a, so small becomes 1 and the else part is skipped. When a is smallest nothing changes and the result is right."
+      ],
+      [
+       "It prints 1; it is wrong when c &lt; b &lt; a",
+       "Correct. After small = b the else skips the test of c, so 4, 3, 1 would print 3 instead of 1."
+      ],
+      [
+       "It prints 1; it is never wrong",
+       "It does print 1 here, but try 4, 3, 1: b replaces a, c is never tested, and it prints 3."
+      ],
+      [
+       "It prints 4; it is wrong for every input",
+       "small starts at 4, but 1 &lt; 4 is true, so it changes to 1 before the printing."
       ]
      ],
      "a": 1
@@ -5713,6 +6079,43 @@ COURSES.cp = {
       "<b>Sheet 14</b>: only the header, the validation and the if change: 150 ages, valid from 1 to 80, accepted if <code>age &gt; 12</code> (\"above 12\", so 12 is rejected). <b>Sheet 16</b>: 50 marks from 0 to 100, one sum for all of them, then <code>if (average &gt;= 70)</code> after the loop. Full programs are in the Q&amp;A of this lecture.",
       "<b>These programs need no array</b>, because each value is used once and then forgotten. An array (Lecture 6) is needed only when the values are used again after they are all read."
      ]
+    },
+    {
+     "h": "From the lecture notes book: off-by-one, mean and variance",
+     "pts": [
+      "<b>Off-by-one error</b>: the loop runs one time more or one time less than it should. It compiles, so it is a logic error.",
+      "<b>Real example from an exam key:</b> for the five-errors question of the final 2022/23 first term, a typed solution writes <code>counter = 0</code> with <code>while (counter &lt;= 50)</code>. After 50 numbers the counter is 50 and the condition is still true, so it reads <b>51</b> numbers. Correct: <code>while (counter &lt; 50)</code>.",
+      "Check the ends by hand: <code>i = 0; i &lt; N</code> runs N times, <code>i = 1; i &lt;= N</code> runs N times, <code>i = 0; i &lt;= N</code> runs N + 1 times.",
+      "<b>Mean and variance</b> of up to 10 numbers: a while loop for the validation, then a for loop that keeps two sums.<pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n  int N = 0;\n  float number, sum = 0, sumSq = 0;\n  float mean, variance;\n  while (N &lt; 1 || N &gt; 10) {\n    cout &lt;&lt; \"Number of entries (1-10): \";\n    cin &gt;&gt; N;\n  }\n  for (int i = 1; i &lt;= N; i++) {\n    cin &gt;&gt; number;\n    sum = sum + number;\n    sumSq = sumSq + number * number;\n  }\n  mean = sum / N;\n  variance = sumSq / N - mean * mean;\n  cout &lt;&lt; \"Mean = \" &lt;&lt; mean &lt;&lt; endl;\n  cout &lt;&lt; \"Variance = \" &lt;&lt; variance;\n  return 0;\n}</pre><b>Run:</b> N = 0 is refused, then N = 3 and 2, 4, 6 give Mean = 4 and Variance = 2.66667.",
+      "By hand: mean = 12 / 3 = 4; squares 4 + 16 + 36 = 56; variance = 56 / 3 - 4 × 4 = 18.6667 - 16 = 2.66667."
+     ],
+     "table": [
+      [
+       "Header with N = 5",
+       "Values of i",
+       "Times"
+      ],
+      [
+       "<code>i = 0; i &lt; 5</code>",
+       "0 1 2 3 4",
+       "5"
+      ],
+      [
+       "<code>i = 1; i &lt;= 5</code>",
+       "1 2 3 4 5",
+       "5"
+      ],
+      [
+       "<code>i = 0; i &lt;= 5</code>",
+       "0 1 2 3 4 5",
+       "6: one too many"
+      ],
+      [
+       "<code>i = 1; i &lt; 5</code>",
+       "1 2 3 4",
+       "4: one too few"
+      ]
+     ]
     }
    ],
    "cards": [
@@ -5845,6 +6248,21 @@ COURSES.cp = {
     [
      "Write a program that reads n and prints a number triangle that starts with 1 2 3 … n and loses one number in each row.",
      "The outer loop counts the rows. Row number \"row\" has n + 1 - row numbers, and we print the inner counter.\n\n#include <iostream>\nusing namespace std;\nint main() {\n  int n;\n  cout << \"Enter the number of rows: \";\n  cin >> n;\n  for (int row = 1; row <= n; row++) {\n    for (int num = 1; num <= n + 1 - row; num++)\n      cout << num << \" \";\n    cout << endl;\n  }\n  return 0;\n}\n\nRun with n = 4:\n1 2 3 4\n1 2 3\n1 2\n1"
+    ],
+    [
+     "Differentiate between for loop and do..while loop.",
+     "1. Place of the test: for tests before the body (pre tested); do…while tests after it (post tested).\n2. Least number of runs: for may run 0 times; do…while always runs at least once.\n3. Use: for when the number of repetitions is known; do…while when the body must be executed at least once, like showing a menu or reading a value.\n4. Form: for puts the start, the condition and the step in its header; in do…while the start is written before the loop and the step inside the body, and it ends with a semicolon after while (condition).",
+     "Lecture notes book, exercise 3.1"
+    ],
+    [
+     "Write C++ programs for these book problems: (a) the sum 5+4+3+2+1 for a given number, (b) number multiplied n times, e.g. 2 and 5 give 32.",
+     "(a)\n#include <iostream>\nusing namespace std;\nint main() {\n  int n, sum = 0;\n  cin >> n;\n  for (int i = n; i >= 1; i--)\n    sum = sum + i;\n  cout << sum;\n  return 0;\n}\nInput 5 prints 15.\n(b)\n#include <iostream>\nusing namespace std;\nint main() {\n  int number, n, result = 1;\n  cin >> number >> n;\n  for (int i = 1; i <= n; i++)\n    result = result * number;\n  cout << result;\n  return 0;\n}\nInput 2 5 prints 32. The result starts from 1 because it is a product.",
+     "Lecture notes book, Chapter 1 exercise 4"
+    ],
+    [
+     "Write a C++ program that finds the biggest and the smallest value in a series of numbers, e.g. 2, 70, 14, 15, -1, 70.",
+     "#include <iostream>\nusing namespace std;\nint main() {\n  int count, x, big, small;\n  cout << \"How many numbers? \";\n  cin >> count;\n  cin >> x;\n  big = x;\n  small = x;\n  for (int i = 2; i <= count; i++) {\n    cin >> x;\n    if (x > big)\n      big = x;\n    if (x < small)\n      small = x;\n  }\n  cout << \"Smallest = \" << small << endl;\n  cout << \"Biggest = \" << big << endl;\n  return 0;\n}\nInput 6 then the six numbers prints Smallest = -1 and Biggest = 70. big and small start from the first number, so negative numbers also work.",
+     "Lecture notes book, Chapter 1 exercise 4d"
     ]
    ],
    "quiz": [
@@ -6234,6 +6652,28 @@ COURSES.cp = {
       ]
      ],
      "a": 0
+    },
+    {
+     "q": "How many numbers does this loop read?<pre>int counter = 0;\ndo {\n  cin &gt;&gt; number;\n  counter = counter + 1;\n} while (counter &lt;= 20);</pre>",
+     "o": [
+      [
+       "19",
+       "The loop stops only when counter is 21, so it cannot stop before 20 numbers were read."
+      ],
+      [
+       "20",
+       "This would need counter &lt; 20. With &lt;= the loop still goes on when counter is 20."
+      ],
+      [
+       "22",
+       "After 21 readings counter is 21 and 21 &lt;= 20 is false, so there is no reading number 22."
+      ],
+      [
+       "21",
+       "Correct. When counter is 20 the condition is still true, so one more number is read: an off-by-one error if 20 were wanted."
+      ]
+     ],
+     "a": 3
     },
     {
      "q": "continue terminates the whole program.",
@@ -6995,6 +7435,19 @@ COURSES.cp = {
       "<code>char plant[80] = \"Tree\";</code> is fine: the rest of the elements become 0. <code>char plant[4] = \"Tree\";</code> is a compilation error, because there is no place for \\0 ‡.",
       "For a char array, <code>cout &lt;&lt; plant;</code> prints the <b>text</b>, not the address ‡. This is the exception to the \"array name = address\" rule."
      ]
+    },
+    {
+     "h": "From the lecture notes book: more on arrays",
+     "pts": [
+      "The brackets <code>[ ]</code> have <b>two uses</b>. In a declaration they give the <b>size</b>: <code>int billy[5];</code>. Anywhere else they give the <b>index</b> of one element: <code>billy[2] = 75;</code>. The type is written only in the declaration.",
+      "The size must be a <b>constant value</b>, known before the program runs.",
+      "<b>Starting values:</b> a <b>local</b> array that is not initialized holds undetermined values. A <b>global</b> (or static) array is filled with <b>zeros</b> automatically.",
+      "<code>billy[5]</code> of an array with 5 elements is a sixth element that does not exist. It gives <b>no compilation error</b>, but it can cause errors when the program runs.",
+      "The subscript has the highest precedence, so <code>a[2]++</code> increases the <b>value</b> stored at index 2, and <code>a[1] * a[2]</code> multiplies the two elements.",
+      "<b>An element can be an index too.</b> Trace this program:<pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n  int billy[5] = {16, 2, 77, 40, 1};\n  int a = 1, b;\n  billy[0] = a;\n  billy[a] = 75;\n  b = billy[a + 2];\n  billy[billy[0]] = billy[2] + 5;\n  billy[4]++;\n  cout &lt;&lt; b &lt;&lt; endl;\n  for (int i = 0; i &lt; 5; i++)\n    cout &lt;&lt; billy[i] &lt;&lt; \" \";\n  return 0;\n}</pre><b>Output:</b> 40, then <code>1 82 77 40 2</code>. b = billy[3] = 40. billy[0] is 1, so <code>billy[billy[0]]</code> is billy[1] = 77 + 5 = 82. Last, billy[4]++ makes 1 into 2.",
+      "The book's sum example: 16 + 2 + 77 + 40 + 12071 = <b>12206</b>, with <code>result += billy[n];</code> in a for loop.",
+      "<b>Uses of arrays:</b> mathematical vectors and matrices, tables, strings, and other data structures such as stacks, queues and heaps. <b>Good:</b> fast access when the index is known. <b>Bad:</b> fixed size, slow search and slow deletion."
+     ]
     }
    ],
    "cards": [
@@ -7085,6 +7538,10 @@ COURSES.cp = {
     [
      "What must end a text stored in a char array? ‡",
      "The null character \\0. Double quotes add it automatically, so char w[] = \"Tree\"; has 5 elements ‡."
+    ],
+    [
+     "Global array and local array without initial values",
+     "A global (or static) array is filled with zeros automatically. A local array holds undetermined (garbage) values."
     ]
    ],
    "qa": [
@@ -7134,6 +7591,21 @@ COURSES.cp = {
     [
      "What do a[0], &a[0] and a mean for an int array a, and how do you get the number of its elements?",
      "a[0] is the value stored in the first element. &a[0] is the address of the first element, because & is the address operator. The name a alone is also the address of the first element, so cout << a; prints the same address as cout << &a[0];\nNumber of elements = sizeof(a) / sizeof(a[0]). For int a[10] this is 40 / 4 = 10."
+    ],
+    [
+     "For an array of 10 integers nums = {5,4,2,7,6,8,5,2,8,14}, write code to: square each number, add a random number between zero and 10 to each number, add to each number the number that follows it, and calculate the sum of all the numbers.",
+     "Each task works on the original array:\nint nums[10] = {5,4,2,7,6,8,5,2,8,14};\n1. Square:\nfor (int i = 0; i < 10; i++)\n  nums[i] = nums[i] * nums[i];\nResult: 25 16 4 49 36 64 25 4 64 196\n2. Random number from 0 to 10 (needs <cstdlib>):\nfor (int i = 0; i < 10; i++)\n  nums[i] += rand() % 11;\n3. Add the next number. Stop before the last element, because nothing follows it:\nfor (int i = 0; i < 9; i++)\n  nums[i] += nums[i + 1];\nResult: 9 6 9 13 14 13 7 10 22 14\n4. Sum:\nint sum = 0;\nfor (int i = 0; i < 10; i++)\n  sum += nums[i];\nResult: 61\nThe printed answer uses int[] nums, nums.length and random(10): that is not C++ and does not compile ‡.",
+     "Lecture notes book, exercise 4.1"
+    ],
+    [
+     "Write a program that asks the user to type 10 integers of an array. The program must compute and write the number of integers greater or equal to 10.",
+     "#include <iostream>\nusing namespace std;\nint main() {\n  const int N = 10;\n  int t[N], nb = 0;\n  for (int i = 0; i < N; i++) {\n    cout << \"Type an integer: \";\n    cin >> t[i];\n    if (t[i] >= 10)\n      nb++;\n  }\n  cout << \"Count = \" << nb << endl;\n  return 0;\n}\nRun: 3 10 12 9 40 1 2 10 8 11 prints Count = 5. The book writes nb += (t[i] >= 10); which gives the same result, because true counts as 1 and false as 0.",
+     "Lecture notes book, exercise 4.2"
+    ],
+    [
+     "Write code to find the maximum and minimum elements of the array { 10, 55, 9, 4, 234, 20, 30, 40, 22, 34 }.",
+     "#include <iostream>\nusing namespace std;\nint main() {\n  int a[10] = {10, 55, 9, 4, 234,\n               20, 30, 40, 22, 34};\n  int max = a[0], min = a[0];\n  for (int i = 1; i < 10; i++) {\n    if (a[i] > max)\n      max = a[i];\n    if (a[i] < min)\n      min = a[i];\n  }\n  cout << \"Maximum = \" << max << endl;\n  cout << \"Minimum = \" << min << endl;\n  return 0;\n}\nOutput: Maximum = 234, Minimum = 4. max and min both start from a[0].",
+     "Lecture notes book, exercise 4.3"
     ]
    ],
    "quiz": [
@@ -7553,6 +8025,28 @@ COURSES.cp = {
      "a": 2
     },
     {
+     "q": "<code>int a[4] = {2, 0, 3, 1};</code> What does <code>cout &lt;&lt; a[a[2]];</code> print?",
+     "o": [
+      [
+       "3",
+       "This is a[2] itself, the inner element. Its value must be used as the index of the outer one."
+      ],
+      [
+       "0",
+       "This is a[1], so 3 was not used as the index."
+      ],
+      [
+       "1",
+       "Correct. a[2] is 3, so the expression is a[3], and its value is 1."
+      ],
+      [
+       "A compilation error",
+       "An element of an int array is an int, so it may be used as an index like any other int expression."
+      ]
+     ],
+     "a": 2
+    },
+    {
      "q": "sizeof(arr)/sizeof(arr[0]) gives the number of elements in an array.",
      "o": [
       [
@@ -7775,7 +8269,7 @@ COURSES.cp = {
       ],
       [
        "False",
-       "Correct. The memory depends on the data type and the <b>declared size</b>, not on how many elements were filled. The compiler reserves the whole amount at the declaration, and <code>int c[10]</code> takes 40 bytes = 10 × 4 (L6, Declaring Arrays; sizeof example)."
+       "Correct. The memory depends on the data type and the <b>declared size</b>, not on how many elements were filled. The compiler reserves the whole amount at the declaration, and <code>int c[10]</code> takes 40 bytes = 10 × 4 (L6, Declaring Arrays; sizeof example). A typed key of the 2022/23 first term paper marks the same sentence True; the lecture and sizeof show it is False."
       ]
      ],
      "a": 1,
@@ -8354,7 +8848,7 @@ COURSES.cp = {
       "<b>Run</b> with 1 to 25: <pre>The summation of the array elements is 325</pre>Check: 25 × 26 / 2 = 325.",
       "<code>total</code> must start at <b>0</b>, before the loops. The sum goes in the inner loop. The cout goes after both loops, so the answer is printed once.",
       "<b>Trace</b> for { {4, 7, 1}, {5, 2, 9} }: total = 0, 4, 11, 12, 17, 19, <b>28</b>.",
-      "<b>Same idea, sum of each row ‡</b>: set the sum back to 0 at the start of every row, and print it after the inner loop:<pre>for (int i = 0; i &lt; 2; i++) {\n  int rowSum = 0;\n  for (int j = 0; j &lt; 3; j++)\n    rowSum += a[i][j];\n  cout &lt;&lt; rowSum &lt;&lt; endl;   // 12 then 16\n}</pre>"
+      "<b>Same idea, sum of each row</b> (Lab 7, Example 4 does it for 3 students): set the sum back to 0 at the start of every row, and print it after the inner loop:<pre>for (int i = 0; i &lt; 2; i++) {\n  int rowSum = 0;\n  for (int j = 0; j &lt; 3; j++)\n    rowSum += a[i][j];\n  cout &lt;&lt; rowSum &lt;&lt; endl;   // 12 then 16\n}</pre>"
      ],
      "fig": [
       "cp-2d-sum"
@@ -8465,6 +8959,77 @@ COURSES.cp = {
      "figH": {
       "cp-2d-limits": "Wrong loop limits: watch the loop leave the array"
      }
+    },
+    {
+     "h": "Lab 7, Examples 3 and 4: the maximum, and the sum of each row",
+     "pts": [
+      "<b>Example 3: maximum of a 2 × 3 array.</b> Start <code>max</code> from the first element <code>arr[0][0]</code>, then compare every element.<pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n  int arr[2][3];\n  for (int i = 0; i &lt; 2; i++) {\n    cout &lt;&lt; \"Row \" &lt;&lt; i &lt;&lt; \" Data \\n\";\n    for (int j = 0; j &lt; 3; j++)\n      cin &gt;&gt; arr[i][j];\n  }\n  int max = arr[0][0];\n  for (int i = 0; i &lt; 2; i++)\n    for (int j = 0; j &lt; 3; j++)\n      if (max &lt; arr[i][j])\n        max = arr[i][j];\n  cout &lt;&lt; \"Max number of Array = \"\n       &lt;&lt; max;\n  return 0;\n}</pre><b>Run</b> with 1 2 3 and 10 100 4: <code>Max number of Array = 100</code>.",
+      "For the <b>minimum</b>, change only the comparison: <code>if (min &gt; arr[i][j])</code>.",
+      "<b>Example 4: sum of each row of a 3 × 5 array</b> (3 students, 5 marks each).<pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n  int arr[3][5];\n  int sum = 0;\n  for (int i = 0; i &lt; 3; i++) {\n    cout &lt;&lt; \"Student \" &lt;&lt; i + 1\n         &lt;&lt; \" Data \\n\";\n    for (int j = 0; j &lt; 5; j++)\n      cin &gt;&gt; arr[i][j];\n  }\n  for (int i = 0; i &lt; 3; i++) {\n    for (int j = 0; j &lt; 5; j++)\n      sum += arr[i][j];\n    cout &lt;&lt; \"Marks of Student \"\n         &lt;&lt; i + 1 &lt;&lt; \" = \"\n         &lt;&lt; sum &lt;&lt; endl;\n    sum = 0;\n  }\n  return 0;\n}</pre><b>Run</b> with the lab's marks: 280, 411 and 434 (table).",
+      "<b>The line that matters is <code>sum = 0;</code></b> after each row is printed. Without it the second student would get 280 + 411 = 691.",
+      "The cout is inside the outer loop and after the inner loop, so it runs once for each row. For the sum of each <b>column</b>, make j the outer loop and i the inner one."
+     ],
+     "table": [
+      [
+       "Student",
+       "Marks",
+       "Sum"
+      ],
+      [
+       "1",
+       "100, 30, 50, 90, 10",
+       "280"
+      ],
+      [
+       "2",
+       "71, 95, 80, 65, 100",
+       "411"
+      ],
+      [
+       "3",
+       "73, 84, 83, 94, 100",
+       "434"
+      ]
+     ]
+    },
+    {
+     "h": "From the lecture notes book: a 2D array as one line, struct, union and enum",
+     "pts": [
+      "This part is only in the lecture notes book, not in the slides, and none of our papers asks about it. Know the definitions.",
+      "<b>A 2D array can be written as a 1D array:</b> <code>int jimmy[3][5]</code> holds the same as <code>int jimmy[15]</code>, and element <code>[n][m]</code> is at index <b>n × WIDTH + m</b>. So [1][3] is at 1 × 5 + 3 = 8.",
+      "<code>#define WIDTH 5</code> gives a name to a fixed value (no = and no semicolon). To enlarge the array you change one line only.",
+      "Memory grows quickly with every dimension: <code>char century[100][365][24][60][60];</code> needs 3,153,600,000 bytes, more than 3 gigabytes.",
+      "<b>struct</b>: a group of data elements under one name. The elements (<b>members</b>) can have <b>different types</b>, unlike an array. The struct name becomes a new type, and a member is reached with a <b>dot</b>: <code>object.member</code>.",
+      "<b>Array of structures</b>, passed one by one to a function (shortened from the book):<pre>#include &lt;iostream&gt;\n#include &lt;string&gt;\nusing namespace std;\nstruct movie {\n  string title;\n  int year;\n};\nvoid printmovie(movie m) {\n  cout &lt;&lt; m.title &lt;&lt; \" (\"\n       &lt;&lt; m.year &lt;&lt; \")\" &lt;&lt; endl;\n}\nint main() {\n  movie films[2];\n  films[0].title = \"Alien\";\n  films[0].year = 1979;\n  films[1].title = \"Matrix\";\n  films[1].year = 1999;\n  for (int n = 0; n &lt; 2; n++)\n    printmovie(films[n]);\n  return 0;\n}</pre><b>Output:</b><pre>Alien (1979)\nMatrix (1999)</pre>",
+      "<b>union</b>: written like a struct, but all the members share the <b>same place in memory</b>. Its size is the size of the largest member, and changing one member affects the others, so it keeps only one value at a time.<pre>union mytypes {\n  char c;\n  int i;\n  float f;\n};</pre>",
+      "<b>enum</b>: a new type whose possible values are a list of names. The names are numbered from <b>0</b>, each one more than the one before, unless you give a number:<pre>enum colors {black, blue, green};\n// 0, 1, 2\nenum months {january = 1, february,\n             march};\n// 1, 2, 3</pre>"
+     ],
+     "table": [
+      [
+       "",
+       "struct",
+       "union",
+       "enum"
+      ],
+      [
+       "Holds",
+       "Members of different types",
+       "Members of different types",
+       "One value from a list of names"
+      ],
+      [
+       "Memory",
+       "A place for each member",
+       "One shared place, as big as the largest member",
+       "An integer value"
+      ],
+      [
+       "Example",
+       "<code>apple.price</code>",
+       "<code>u.i</code>",
+       "<code>c = green;</code>"
+      ]
+     ]
     }
    ],
    "cards": [
@@ -8539,6 +9104,18 @@ COURSES.cp = {
     [
      "Diagonal elements",
      "Elements whose row equals their column: if (i == j). With one loop: sum += X[i][i];"
+    ],
+    [
+     "What is a struct?",
+     "A group of data elements under one name. The members can have different types, and each is reached with a dot: apple.price."
+    ],
+    [
+     "What is a union?",
+     "Like a struct, but all the members share the same place in memory. Its size is that of the largest member, and it keeps one value at a time."
+    ],
+    [
+     "What is an enum?",
+     "A type whose values are a list of names. They are numbered 0, 1, 2, ... unless a number is given: {january = 1, february} gives 1, 2."
     ]
    ],
    "qa": [
@@ -8976,6 +9553,50 @@ COURSES.cp = {
      "a": 0
     },
     {
+     "q": "A 2 × 4 array holds {3, 1, 2, 2} and {5, 0, 1, 1}. The program prints the sum after each row but <b>forgets</b> <code>sum = 0;</code>. What does it print?",
+     "o": [
+      [
+       "8 15",
+       "Correct. The first row is 8; without the reset the second row is added to it: 8 + 7 = 15."
+      ],
+      [
+       "8 7",
+       "This is the right program, where the sum returns to 0 before each new row."
+      ],
+      [
+       "15 15",
+       "The cout is after each row, so the first printing happens when only the first row was added."
+      ],
+      [
+       "0 7",
+       "The sum starts at 0 but the four elements of the first row are added before it is printed."
+      ]
+     ],
+     "a": 0
+    },
+    {
+     "q": "What is the difference between a <code>struct</code> and an <code>array</code>?",
+     "o": [
+      [
+       "A struct can hold only numbers",
+       "Members may be of any type, for example a string title and an int year."
+      ],
+      [
+       "A struct is reached by an index from 0",
+       "That is the array. A member of a struct is reached by its name after a dot."
+      ],
+      [
+       "The members of a struct may have different types",
+       "Correct. An array holds elements of one type, while a struct groups data of different types under one name."
+      ],
+      [
+       "All the members of a struct share one place in memory",
+       "That describes a union. In a struct every member has its own place."
+      ]
+     ],
+     "a": 2
+    },
+    {
      "q": "All elements in a 2D array must be of the same data type.",
      "o": [
       [
@@ -9098,12 +9719,12 @@ COURSES.cp = {
       [
        "&lt;cstdlib&gt;",
        "Function prototypes for conversions of numbers to text and text to numbers, memory allocation, random numbers and various other utility functions",
-       "rand ‡"
+       "rand, srand"
       ],
       [
        "&lt;ctime&gt;",
        "Function prototypes and types for manipulating the time and date",
-       "time ‡"
+       "time"
       ]
      ],
      "pts": [
@@ -9404,6 +10025,18 @@ COURSES.cp = {
      "figH": {
       "cp-fn-prime": "The prime check, right and wrong"
      }
+    },
+    {
+     "h": "From the lecture notes book: a full example, random numbers, and useful terms",
+     "pts": [
+      "<b>A function is a black box:</b> you use <code>sqrt</code> without knowing how it works inside. You need only its name, what it takes and what it returns.",
+      "<b>Factorial with a function</b> (shortened). The three parts are marked:<pre>#include &lt;iostream&gt;\nusing namespace std;\nint Factorial(int M);  // prototype\nint main() {\n  int number = 0, result;\n  while (number &lt; 1 || number &gt; 10) {\n    cout &lt;&lt; \"Integer (1-10) = \";\n    cin &gt;&gt; number;\n  }\n  result = Factorial(number); // call\n  cout &lt;&lt; \"Factorial = \" &lt;&lt; result;\n  return 0;\n}\nint Factorial(int M) { // definition\n  int factorial = 1;\n  for (int i = 1; i &lt;= M; i++)\n    factorial = factorial * i;\n  return factorial;\n}</pre><b>Run:</b> 0 is refused and asked again, then 5 prints <code>Factorial = 120</code>.",
+      "What happens at the call: a <b>copy</b> of number goes into M, the memory for M, factorial and i is reserved, the body runs, <code>return</code> sends 120 back into result, then that memory is released.",
+      "An argument can be a constant, an expression or another call: <code>Factorial(4)</code> is 24, and the binomial coefficient is<pre>Factorial(n) /\n  (Factorial(k) * Factorial(n - k))</pre>",
+      "<b>Random numbers:</b> <code>rand()</code> from <code>&lt;cstdlib&gt;</code> gives a random integer from 0 up. First give a <b>seed</b> once with <code>srand(time(0));</code> (<code>time</code> is in <code>&lt;ctime&gt;</code>); each seed gives a different sequence. The book writes <code>random()</code> and <code>srandom()</code>, which exist only on Linux and similar systems, not in Visual Studio ‡.",
+      "<b>A number in a range:</b> <code>rand() % 6</code> is 0 to 5, so <code>1 + rand() % 6</code> is a die from 1 to 6. The book rolls the die N times and prints the fraction of sixes:<pre>#include &lt;iostream&gt;\n#include &lt;cstdlib&gt;\n#include &lt;ctime&gt;\nusing namespace std;\nint RollDie();\nint main() {\n  int N = 1000, six = 0;\n  srand(time(0));\n  for (int i = 0; i &lt; N; i++)\n    if (RollDie() == 6)\n      six++;\n  cout &lt;&lt; static_cast&lt;float&gt;(six) / N;\n  return 0;\n}\nint RollDie() {\n  return 1 + rand() % 6;\n}</pre>The output changes with every run and is near 1/6 = 0.167.",
+      "<b>Terms:</b> a <b>procedure</b> is a function that does actions and returns nothing (<code>void</code>). A <b>predicate function</b> returns a bool. A <b>side effect</b> is anything the function changes outside itself, other than returning a value. <b>Stepwise refinement</b> means dividing a big task into smaller and smaller ones."
+     ]
     }
    ],
    "cards": [
@@ -9494,6 +10127,10 @@ COURSES.cp = {
     [
      "Direct and indirect recursion",
      "Direct: a function calls itself. Indirect: a function calls another function, and that function calls the calling function. ‡"
+    ],
+    [
+     "How do you get a random number from 1 to 6?",
+     "1 + rand() % 6, with <cstdlib>. Call srand(time(0)); once at the start (time needs <ctime>) so that each run gives different numbers."
     ]
    ],
    "qa": [
@@ -9536,6 +10173,11 @@ COURSES.cp = {
     [
      "Find and correct the errors:\n#include <iostream>\nusing namespace std;\nfloat convert(float)\nint main() {\n  cout << convert(100);\n  return 0;\n}\nvoid covert(float Fah) {\n  return (Fah - 32) * (5 / 9);\n}",
      "1. The prototype needs a semicolon: float convert(float);\n2. The definition is named covert; it must be convert, the same as in the prototype and the call.\n3. The return type void must be float, because the function returns a value.\n4. Logic error: 5 / 9 is integer division and equals 0, so the answer is always 0. Write 5.0 / 9.\n\nAfter the corrections the program prints 37.7778."
+    ],
+    [
+     "Write a C++ program (a) to add three float numbers and (b) to find the minimum of three integer numbers, using functions.",
+     "#include <iostream>\nusing namespace std;\nfloat add(float a, float b, float c);\nint minimum(int a, int b, int c);\nint main() {\n  cout << add(1.5, 2.25, 3) << endl;\n  cout << minimum(8, 3, 5) << endl;\n  return 0;\n}\nfloat add(float a, float b, float c) {\n  return a + b + c;\n}\nint minimum(int a, int b, int c) {\n  int small = a;\n  if (b < small)\n    small = b;\n  if (c < small)\n    small = c;\n  return small;\n}\nOutput: 6.75 then 3.",
+     "Lecture notes book, exercises 5.1 and 5.2"
     ]
    ],
    "quiz": [
@@ -9949,6 +10591,28 @@ COURSES.cp = {
       ]
      ],
      "a": 1
+    },
+    {
+     "q": "Which expression gives a random integer from <b>5 to 10</b>, both included?",
+     "o": [
+      [
+       "<code>5 + rand() % 6</code>",
+       "Correct. rand() % 6 gives 0 to 5, and adding 5 gives 5 to 10: six possible values."
+      ],
+      [
+       "<code>5 + rand() % 10</code>",
+       "rand() % 10 gives 0 to 9, so the result goes from 5 to 14."
+      ],
+      [
+       "<code>rand() % 10</code>",
+       "This gives 0 to 9: it starts too low and never reaches 10."
+      ],
+      [
+       "<code>5 + rand() % 5</code>",
+       "rand() % 5 gives 0 to 4, so the result stops at 9 and 10 never comes."
+      ]
+     ],
+     "a": 0
     },
     {
      "q": "Functions cannot call other functions.",
@@ -10643,6 +11307,18 @@ COURSES.cp = {
        "<code>duplicate(x); cout &lt;&lt; x;</code>"
       ]
      ]
+    },
+    {
+     "h": "From the lecture notes book: passing arrays to functions, and swap",
+     "pts": [
+      "The slides stop at single variables. The course's lecture notes book adds arrays as arguments, and the practice exercises 5.4 and 5.5 need them.",
+      "<b>In the function:</b> write the type, a name and <b>empty brackets</b>: <code>int arg[]</code>. Add a second parameter for the length, because the function cannot know it.<br><b>In the call:</b> write the array name <b>without brackets</b>.<pre>#include &lt;iostream&gt;\nusing namespace std;\nvoid printarray(int arg[], int length) {\n  for (int n = 0; n &lt; length; n++)\n    cout &lt;&lt; arg[n] &lt;&lt; \" \";\n  cout &lt;&lt; \"\\n\";\n}\nint main() {\n  int first[] = {5, 10, 15};\n  int second[] = {2, 4, 6, 8, 10};\n  printarray(first, 3);\n  printarray(second, 5);\n  return 0;\n}</pre><b>Output:</b><pre>5 10 15\n2 4 6 8 10</pre>",
+      "<b>What is really passed is the address of the first element</b> (the array name, Lecture 6). C++ does not copy the whole array. So, as with pass by reference, the function <b>can change the original elements</b>, and no &amp; is needed.",
+      "<b>One element</b> such as <code>m[2]</code> is an ordinary value: it is passed <b>by value</b>, so the original is safe. Compare both:<pre>#include &lt;iostream&gt;\nusing namespace std;\nvoid addOne(int a[], int size) {\n  for (int i = 0; i &lt; size; i++)\n    a[i]++;\n}\nvoid change(int x) { x = 100; }\nint main() {\n  int m[3] = {7, 8, 9};\n  addOne(m, 3);\n  change(m[2]);\n  cout &lt;&lt; m[0] &lt;&lt; \" \" &lt;&lt; m[1]\n       &lt;&lt; \" \" &lt;&lt; m[2];\n  return 0;\n}</pre><b>Output:</b> <code>8 9 10</code>. addOne changed the whole array 7 8 9; change(m[2]) changed only a copy.",
+      "<b>2D arrays:</b> only the <b>first</b> brackets may be empty; the other sizes must be written: <code>void f(int a[][4])</code>, <code>void g(int b[][3][4])</code>. The compiler needs them to find the elements.",
+      "<b>Sort two numbers with swap by reference</b> (the book's example):<pre>void swap(float &amp;x, float &amp;y)\n{\n  float temp;\n  temp = x;\n  x = y;\n  y = temp;\n}\n// in main:\nif (a &gt; b)\n  swap(a, b);</pre>With a = 9 and b = 4 the output of a and b is 4 9. Without the &amp; signs nothing would change.",
+      "<b>Which way to choose?</b> By value is the safe default: a function cannot damage the caller's variables, but it can return only one value. Use by reference when the function must change an argument or give back more than one value."
+     ]
     }
    ],
    "cards": [
@@ -10725,6 +11401,14 @@ COURSES.cp = {
     [
      "Header of the function template minimum (Sheet 9)",
      "template <class T>\nT minimum(T a, T b)\nIt returns a if a < b, else b."
+    ],
+    [
+     "How do you pass an array to a function?",
+     "Parameter: type, name and empty brackets, plus the size: void f(int a[], int size). Call: f(m, 3); with the array name only."
+    ],
+    [
+     "Can a function change the elements of an array passed to it?",
+     "Yes. The array name is the address of the first element, so the function works on the original array. One element, like f(a[2]), is passed by value and stays unchanged."
     ]
    ],
    "qa": [
@@ -10761,6 +11445,16 @@ COURSES.cp = {
     [
      "Trace this function and give the output: void mix(int a, int& b) { a = a + b; b = a * 2; } called as mix(x, y) with x = 4 and y = 5, then x and y are printed.",
      "a is a copy of x, so a = 4. b is another name for y, so b = 5.\na = 4 + 5 = 9 (only the copy changes).\nb = 9 * 2 = 18 (this is y itself).\nAfter the call: x = 4 and y = 18, so the output is 4 18."
+    ],
+    [
+     "Write C++ code to read an array of ten names and ages, telling if the person has reached the age of 21. Use functions.",
+     "#include <iostream>\n#include <string>\nusing namespace std;\nconst int SIZE = 10;\nvoid readData(string n[], int a[]) {\n  for (int i = 0; i < SIZE; i++) {\n    cout << \"Name and age: \";\n    cin >> n[i] >> a[i];\n  }\n}\nvoid check(string n[], int a[]) {\n  for (int i = 0; i < SIZE; i++) {\n    cout << n[i];\n    if (a[i] >= 21)\n      cout << \" has reached 21\\n\";\n    else\n      cout << \" has not reached 21\\n\";\n  }\n}\nint main() {\n  string names[SIZE];\n  int ages[SIZE];\n  readData(names, ages);\n  check(names, ages);\n  return 0;\n}\nA person of exactly 21 has reached 21, so the test is >=. The arrays filled in readData are the original ones in main, so check sees the values.",
+     "Lecture notes book, exercise 5.4"
+    ],
+    [
+     "Write a C++ program to read 50 integers, calculate the summation and print it. Use arrays and functions.",
+     "#include <iostream>\nusing namespace std;\nconst int SIZE = 50;\nvoid readAll(int a[], int size) {\n  for (int i = 0; i < size; i++)\n    cin >> a[i];\n}\nint sumAll(int a[], int size) {\n  int sum = 0;\n  for (int i = 0; i < size; i++)\n    sum += a[i];\n  return sum;\n}\nint main() {\n  int nums[SIZE];\n  readAll(nums, SIZE);\n  cout << \"Sum = \" << sumAll(nums, SIZE);\n  return 0;\n}\nWith the numbers 1 to 50 it prints Sum = 1275.",
+     "Lecture notes book, exercise 5.5"
     ]
    ],
    "quiz": [
@@ -11128,6 +11822,50 @@ COURSES.cp = {
       ]
      ],
      "a": 0
+    },
+    {
+     "q": "What is the output?<pre>void f(int a[], int n) {\n  for (int i = 0; i &lt; n; i++)\n    a[i] = a[i] * 2;\n}\nint main() {\n  int m[3] = {1, 2, 3};\n  f(m, 2);\n  cout &lt;&lt; m[0] &lt;&lt; m[1] &lt;&lt; m[2];\n}</pre>",
+     "o": [
+      [
+       "123",
+       "This would be right if the array were copied. The function receives the address and changes the original elements."
+      ],
+      [
+       "246",
+       "The size sent is 2, so the loop stops before m[2], which stays 3."
+      ],
+      [
+       "243",
+       "Correct. The function works on the original array, but only on the first two elements."
+      ],
+      [
+       "A compilation error: &amp; is missing",
+       "No &amp; is needed for an array parameter: its name is already an address."
+      ]
+     ],
+     "a": 2
+    },
+    {
+     "q": "Which header can receive the array <code>int t[3][4]</code>?",
+     "o": [
+      [
+       "<code>void show(int a[][])</code>",
+       "Two empty brackets do not compile: the compiler does not know how long a row is."
+      ],
+      [
+       "<code>void show(int a[3][])</code>",
+       "The empty bracket is in the wrong place. Only the first one may be empty."
+      ],
+      [
+       "<code>void show(int a)</code>",
+       "This takes one int, not an array, so the call show(t) does not compile."
+      ],
+      [
+       "<code>void show(int a[][4])</code>",
+       "Correct. The first size may be left empty, and the row length 4 is given."
+      ]
+     ],
+     "a": 3
     },
     {
      "q": "Function overloading allows multiple functions with same name but different data type or number of parameter.",
@@ -11512,7 +12250,7 @@ COURSES.cp = {
         "Read integer only"
        ],
        "a": 1,
-       "why": "<code>getline(cin, s);</code> reads everything the user types up to Enter, spaces included, into a string ‡. This function is not in our lecture or lab files; it is general C++ knowledge.",
+       "why": "<code>getline(cin, s);</code> reads everything the user types up to Enter, spaces included, into a string. It is not in the slides; the lecture notes book uses it and says it \"reads a line from a stream\".",
        "ow": [
         "Reading one word is what <code>cin &gt;&gt; s</code> does, because it stops at the first space ‡.",
         null,
@@ -12079,7 +12817,7 @@ COURSES.cp = {
        "type": "tf",
        "q": "The amount of memory used by an array depends upon the array's data type and how many elements in the array currently have data stored in them.",
        "a": 1,
-       "why": "The memory depends on the data type and the <b>declared size</b>, not on how many elements were filled. The compiler reserves the whole amount at the declaration, and <code>int c[10]</code> takes 40 bytes = 10 × 4 (L6, Declaring Arrays; sizeof example).",
+       "why": "The memory depends on the data type and the <b>declared size</b>, not on how many elements were filled. The compiler reserves the whole amount at the declaration, and <code>int c[10]</code> takes 40 bytes = 10 × 4 (L6, Declaring Arrays; sizeof example). A typed key of the 2022/23 first term paper marks the same sentence True; the lecture and sizeof show it is False.",
        "ow": [
         "The first half (data type) is right, but the second half is wrong: an array of 10 ints takes 40 bytes even if only 2 elements were given values.",
         null
@@ -12538,7 +13276,7 @@ COURSES.cp = {
        "type": "tf",
        "q": "The amount of memory used by an array depends upon the array's data type and how many elements in the array currently have data stored in them.",
        "a": 1,
-       "why": "The memory depends on the data type and the <b>declared size</b>, not on how many elements were filled. The compiler reserves the whole amount at the declaration, and <code>int c[10]</code> takes 40 bytes = 10 × 4 (L6, Declaring Arrays; sizeof example).",
+       "why": "The memory depends on the data type and the <b>declared size</b>, not on how many elements were filled. The compiler reserves the whole amount at the declaration, and <code>int c[10]</code> takes 40 bytes = 10 × 4 (L6, Declaring Arrays; sizeof example). A typed key of the 2022/23 first term paper marks the same sentence True; the lecture and sizeof show it is False.",
        "ow": [
         "The first half (data type) is right, but the second half is wrong: an array of 10 ints takes 40 bytes even if only 2 elements were given values.",
         null
@@ -12829,7 +13567,7 @@ COURSES.cp = {
   {
    "title": "Final Exam 2022/2023 · First Term",
    "meta": "First term · 2 hours · 60 marks · CS102 · Dr. Mona Lackousha, Prof. Dr. Hesham Mohamed",
-   "note": "Transcribed from a two-page scan. The academic year line is cut off at the top of the photo; the year is taken from the folder it was shared in (2022-2023), and \"Term: First\" is readable. No official key exists. Two notes that a student wrote and scratched out inside the code of Question 3 B were ignored.",
+   "note": "Transcribed from a two-page scan and checked against a typed copy of the same paper with a printed solution. We do not know who typed that solution, so we call it the typed key. It gives the same answer as ours in 18 of the 20 short questions; the two differences (True or False 4 and 6) are explained at the question. Its programs do not all compile, and its corrected code for Question 3 B still has two mistakes, so our programs were compiled and run and the differences are written under each one.",
    "sections": [
     {
      "title": "Question 1 A · True or False",
@@ -12869,11 +13607,12 @@ COURSES.cp = {
        "type": "tf",
        "q": "The amount of memory used by an array depends upon the array's data type and how many elements in the array currently have data stored in them.",
        "a": 1,
-       "why": "The memory depends on the data type and the <b>declared size</b>, not on how many elements were filled. The compiler reserves the whole amount at the declaration, and <code>int c[10]</code> takes 40 bytes = 10 × 4 (L6, Declaring Arrays; sizeof example).",
+       "why": "The memory depends on the data type and the <b>declared size</b>, not on how many elements were filled. The compiler reserves the whole amount at the declaration, and <code>int c[10]</code> takes 40 bytes = 10 × 4 (L6, Declaring Arrays; sizeof example). The typed key of this paper marks it True; the lecture and sizeof show it is False.",
        "ow": [
         "The first half (data type) is right, but the second half is wrong: an array of 10 ints takes 40 bytes even if only 2 elements were given values.",
         null
-       ]
+       ],
+       "key": "Typed key: True. The lecture supports False: the declared size decides."
       },
       {
        "type": "tf",
@@ -12889,11 +13628,12 @@ COURSES.cp = {
        "type": "tf",
        "q": "Comments are statements in C++.",
        "a": 0,
-       "why": "The lecture calls the comment a \"Non executable <b>statement</b> in the C++\" (L2, Comment), so by the course wording it is a statement, one that the compiler neglects. In the strict C++ language rules a comment is not a statement at all ‡, so this question is doubtful; the answer here follows the slide.",
+       "why": "The lecture calls a comment a \"Non executable <b>statement</b> in the C++\" (L2, Comment) and the lecture notes book writes \"comment statements\", so our answer is True. <b>But the typed key of this paper says False</b>, which is also the strict C++ rule ‡. If it comes again, ask the doctors which one they mark.",
        "ow": [
         null,
-        "By strict C++ rules one could say false ‡, but the slide that the exam is built on describes a comment as a (non executable) statement."
-       ]
+        "The typed key chooses this, and in strict C++ a comment is not a statement ‡. The slide and the lecture notes book both use the word statement for it."
+       ],
+       "key": "Typed key: False. The slide wording supports True."
       },
       {
        "type": "tf",
@@ -13130,12 +13870,14 @@ COURSES.cp = {
       {
        "type": "written",
        "q": "A. Write a C++ program that reads some numbers and print out any numbers that are greater than or equal to 100. The number 999 stops the program. (10 marks)",
-       "ans": "We do not know how many numbers will come, so use while with the stop value 999.<pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n  int number;\n  cout &lt;&lt; \"Enter a number (999 to stop): \";\n  cin &gt;&gt; number;\n  while (number != 999) {\n    if (number &gt;= 100)\n      cout &lt;&lt; number &lt;&lt; endl;\n    cout &lt;&lt; \"Enter a number (999 to stop): \";\n    cin &gt;&gt; number;\n  }\n  return 0;\n}</pre><b>Run:</b> 5, 100, 250, 99, 999 prints 100 and 250.<br><b>Important:</b> 999 itself is bigger than 100 but must not be printed; reading before the loop and at its end guarantees that the condition checks it first."
+       "ans": "We do not know how many numbers will come, so use while with the stop value 999.<pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n  int number;\n  cout &lt;&lt; \"Enter a number (999 to stop): \";\n  cin &gt;&gt; number;\n  while (number != 999) {\n    if (number &gt;= 100)\n      cout &lt;&lt; number &lt;&lt; endl;\n    cout &lt;&lt; \"Enter a number (999 to stop): \";\n    cin &gt;&gt; number;\n  }\n  return 0;\n}</pre><b>Run:</b> 5, 100, 250, 99, 999 prints 100 and 250.<br><b>Important:</b> 999 itself is bigger than 100 but must not be printed; reading before the loop and at its end guarantees that the condition checks it first.<br><b>The typed key:</b> the same program; it prints \"the number is:\" before each number.",
+       "key": "Same loop as ours."
       },
       {
        "type": "written",
        "q": "B. Write a program that the user inputs an integer number and passes it to function is Even_odd, which uses the modulus operator (%) to determine whether an integer is even. The function should take an integer argument and print \"Even\" if the integer is even and \"odd\" otherwise. (10 marks)",
-       "ans": "The function only prints, so its return type is <b>void</b>. A number is even when the remainder of dividing by 2 is 0 (L8, odd or even example).<pre>#include &lt;iostream&gt;\nusing namespace std;\n\nvoid Even_odd(int);        // prototype\n\nint main() {\n  int number;\n  cout &lt;&lt; \"Enter an integer number: \";\n  cin &gt;&gt; number;\n  Even_odd(number);        // function call\n  return 0;\n}\n\nvoid Even_odd(int n) {     // definition\n  if (n % 2 == 0)\n    cout &lt;&lt; \"Even\" &lt;&lt; endl;\n  else\n    cout &lt;&lt; \"odd\" &lt;&lt; endl;\n}</pre><b>Run:</b> 4 prints Even, 7 prints odd."
+       "ans": "The function only prints, so its return type is <b>void</b>. A number is even when the remainder of dividing by 2 is 0 (L8, odd or even example).<pre>#include &lt;iostream&gt;\nusing namespace std;\n\nvoid Even_odd(int);        // prototype\n\nint main() {\n  int number;\n  cout &lt;&lt; \"Enter an integer number: \";\n  cin &gt;&gt; number;\n  Even_odd(number);        // function call\n  return 0;\n}\n\nvoid Even_odd(int n) {     // definition\n  if (n % 2 == 0)\n    cout &lt;&lt; \"Even\" &lt;&lt; endl;\n  else\n    cout &lt;&lt; \"odd\" &lt;&lt; endl;\n}</pre><b>Run:</b> 4 prints Even, 7 prints odd.<br><b>The typed key:</b> the same idea, but it writes <code>void main ( )</code> and <code>= =</code> with a space, and neither compiles in g++. Write <code>int main()</code> and <code>==</code>. It also prints \"you number is even\" where the question asks for Even or odd.",
+       "key": "Same idea, with void main and \"= =\"."
       }
      ]
     },
@@ -13146,12 +13888,14 @@ COURSES.cp = {
       {
        "type": "written",
        "q": "A. Write a C++ program that input and store the names of 500 employees in a company. Also, input and store their salaries. The program should display the name(s) of the employee who had the maximum salary. (Minimum salary is 1000 and Maximum salary is 40000) (10 marks)",
-       "ans": "Two parallel arrays of 500. The range 1000 to 40000 is the validation rule for the input. First find the maximum, then print every employee who has it.<pre>#include &lt;iostream&gt;\n#include &lt;string&gt;\nusing namespace std;\n\nint main() {\n  const int SIZE = 500;\n  string names[SIZE];\n  float salary[SIZE];\n  float max;\n\n  for (int i = 0; i &lt; SIZE; i++) {\n    cout &lt;&lt; \"Enter employee name: \";\n    cin &gt;&gt; names[i];\n    cout &lt;&lt; \"Enter salary (1000 to 40000): \";\n    cin &gt;&gt; salary[i];\n    while (salary[i] &lt; 1000 || salary[i] &gt; 40000) {\n      cout &lt;&lt; \"Invalid salary, enter again: \";\n      cin &gt;&gt; salary[i];\n    }\n  }\n  max = salary[0];\n  for (int i = 1; i &lt; SIZE; i++) {\n    if (salary[i] &gt; max)\n      max = salary[i];\n  }\n  cout &lt;&lt; \"Maximum salary is earned by:\" &lt;&lt; endl;\n  for (int i = 0; i &lt; SIZE; i++) {\n    if (salary[i] == max)\n      cout &lt;&lt; names[i] &lt;&lt; endl;\n  }\n  return 0;\n}</pre><b>Where the marks are:</b> two arrays, reading loop, validation with ||, finding the maximum, printing all names that equal it."
+       "ans": "Two parallel arrays of 500. The range 1000 to 40000 is the validation rule for the input. First find the maximum, then print every employee who has it.<pre>#include &lt;iostream&gt;\n#include &lt;string&gt;\nusing namespace std;\n\nint main() {\n  const int SIZE = 500;\n  string names[SIZE];\n  float salary[SIZE];\n  float max;\n\n  for (int i = 0; i &lt; SIZE; i++) {\n    cout &lt;&lt; \"Enter employee name: \";\n    cin &gt;&gt; names[i];\n    cout &lt;&lt; \"Enter salary (1000 to 40000): \";\n    cin &gt;&gt; salary[i];\n    while (salary[i] &lt; 1000 || salary[i] &gt; 40000) {\n      cout &lt;&lt; \"Invalid salary, enter again: \";\n      cin &gt;&gt; salary[i];\n    }\n  }\n  max = salary[0];\n  for (int i = 1; i &lt; SIZE; i++) {\n    if (salary[i] &gt; max)\n      max = salary[i];\n  }\n  cout &lt;&lt; \"Maximum salary is earned by:\" &lt;&lt; endl;\n  for (int i = 0; i &lt; SIZE; i++) {\n    if (salary[i] == max)\n      cout &lt;&lt; names[i] &lt;&lt; endl;\n  }\n  return 0;\n}</pre><b>Where the marks are:</b> two arrays, reading loop, validation with ||, finding the maximum, printing all names that equal it.<br><b>The typed key:</b> no validation of the salary, so the limits 1000 and 40000 are only information there, and max starts from -1, which also works because every salary is larger. As printed it does not compile: i is never declared, and Max and Cout have capital letters.",
+       "key": "Two arrays, max = -1, no validation; does not compile as printed."
       },
       {
        "type": "written",
        "q": "B. This section of program code asks for 50 numbers to be entered. The total and average of the numbers are calculated.<pre>#include &lt;iostream&gt;\nusing namespace std;\nint main ( ) {\n int total =0, counter =50, average, number;\n cout&lt;&lt; \"Enter 50 numbers, one at a time\";\n Do\n {cout&lt;&lt; \" Enter a number\";\n  cin&gt;&gt; number;\n  total + number = total;\n  number = number + 1;}\n  while (counter &gt;50);\naverage = number + counter;\ncout&lt;&lt; \"The average is: \" &lt;&lt; average;\n return 0;}</pre>There are five errors in this code. Locate these errors and suggest code corrections to remove each error. (10 marks; 2 for each)",
-       "ans": "<b>1.</b> <code>counter =50</code> The counter must start from 0. Correct: <code>counter = 0</code>.<br><b>2.</b> <code>total + number = total;</code> The left side of = must be a variable. Correct: <code>total = total + number;</code>.<br><b>3.</b> <code>number = number + 1;</code> It increases the entered number instead of the counter. Correct: <code>counter = counter + 1;</code>.<br><b>4.</b> <code>while (counter &gt;50);</code> The loop must continue while fewer than 50 numbers were read. Correct: <code>while (counter &lt; 50);</code>.<br><b>5.</b> <code>average = number + counter;</code> The average is the total divided by the count. Correct: <code>average = total / counter;</code>.<br><b>Also:</b> <code>Do</code> with a capital D does not compile, because C++ is case sensitive; it must be <code>do</code>. That makes six corrections. It is probably a typing slip of the paper, so write it as an extra line under the five.<br><b>Corrected program:</b><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main ( ) {\n int total = 0, counter = 0, average, number;\n cout&lt;&lt; \"Enter 50 numbers, one at a time\";\n do\n {cout&lt;&lt; \" Enter a number\";\n  cin&gt;&gt; number;\n  total = total + number;\n  counter = counter + 1;}\n while (counter &lt; 50);\naverage = total / counter;\ncout&lt;&lt; \"The average is: \" &lt;&lt; average;\n return 0;}</pre><b>Run</b> with 1 to 50: total = 1275 and it prints 25. The exact average is 25.5; int / int drops the fraction, so declare average as float and write (float) total / counter if you want 25.5 ‡."
+       "ans": "<b>1.</b> <code>counter =50</code> The counter must start from 0. Correct: <code>counter = 0</code>.<br><b>2.</b> <code>total + number = total;</code> The left side of = must be a variable. Correct: <code>total = total + number;</code>.<br><b>3.</b> <code>number = number + 1;</code> It increases the entered number instead of the counter. Correct: <code>counter = counter + 1;</code>.<br><b>4.</b> <code>while (counter &gt;50);</code> The loop must continue while fewer than 50 numbers were read. Correct: <code>while (counter &lt; 50);</code>.<br><b>5.</b> <code>average = number + counter;</code> The average is the total divided by the count. Correct: <code>average = total / counter;</code>.<br><b>Also:</b> <code>Do</code> with a capital D does not compile, because C++ is case sensitive; it must be <code>do</code>. That makes six corrections. It is probably a typing slip of the paper, so write it as an extra line under the five.<br><b>Corrected program:</b><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main ( ) {\n int total = 0, counter = 0, average, number;\n cout&lt;&lt; \"Enter 50 numbers, one at a time\";\n do\n {cout&lt;&lt; \" Enter a number\";\n  cin&gt;&gt; number;\n  total = total + number;\n  counter = counter + 1;}\n while (counter &lt; 50);\naverage = total / counter;\ncout&lt;&lt; \"The average is: \" &lt;&lt; average;\n return 0;}</pre><b>Run</b> with 1 to 50: total = 1275 and it prints 25. The exact average is 25.5; int / int drops the fraction, so declare average as float and write (float) total / counter if you want 25.5 ‡.<br><b>The typed key:</b> the same first three corrections, but its last two are wrong. <code>while (counter &lt;=50)</code> with a counter from 0 reads <b>51</b> numbers, and <code>average = total / number</code> divides by the last number entered, not by the count. Keep <code>counter &lt; 50</code> and <code>total / counter</code>.",
+       "key": "counter = 0; total = total + number; counter = counter + 1; while (counter <= 50) [wrong: 51 numbers]; average = total / number [wrong]."
       }
      ]
     }

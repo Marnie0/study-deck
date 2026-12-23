@@ -635,6 +635,16 @@ COURSES.ics = {
     [
      "List the four phases of the digital revolution and describe each one briefly.",
      "(1) Data Processing: computers were huge, complex, and expensive devices that existed in big corporations and government agencies. (2) Personal Computing: the personal computing model is presented; computers were not connected to networks, so they were essentially self-contained units. (3) Network Computing: computers became networked; multiple computers could be connected and share the Internet connection. (4) Cloud Computing: provides access to information, applications, communication, and storage over the Internet."
+    ],
+    [
+     "What are the primary operations of a computer system?",
+     "1. Input: entering data into the computer.\n2. Processing: performing operations on the data.\n3. Output: presenting the results.\n4. Storage: saving data, programs or output for future use.",
+     "Midterm 2021/22"
+    ],
+    [
+     "What are the types of computer systems according to physical size and processing power?",
+     "1. Supercomputers\n2. Mainframes\n3. Minicomputers (midrange servers)\n4. Microcomputers (personal computers)\n5. Mobile computers\n6. Embedded computers",
+     "Midterm 2021/22"
     ]
    ],
    "quiz": [
@@ -985,6 +995,44 @@ COURSES.ics = {
      "a": 1
     },
     {
+     "q": "One of the most common types of home computers is the midrange server.",
+     "o": [
+      [
+       "True",
+       "Midrange server is another name for the minicomputer, a desk-sized machine of an office environment, not of a home."
+      ],
+      [
+       "False",
+       "Correct. The home computer is the microcomputer (personal computer); a midrange server is a minicomputer, used in medium-sized organizations and departments."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 1 exercises"
+    },
+    {
+     "q": "…………. is the operation in which data is entered into the computer.",
+     "o": [
+      [
+       "Input",
+       "Correct. Input is entering data into the computer, the first of the four primary operations."
+      ],
+      [
+       "Processing",
+       "Processing is performing operations on the data after it has been entered."
+      ],
+      [
+       "Output",
+       "Output is the opposite direction: presenting the results to the user."
+      ],
+      [
+       "Storage",
+       "Storage is saving data, programs or output for future use."
+      ]
+     ],
+     "a": 0,
+     "src": "Book, Ch. 1 exercises"
+    },
+    {
      "q": "Which of the following is a characteristic of a supercomputer?",
      "o": [
       [
@@ -1246,8 +1294,8 @@ COURSES.ics = {
       "Input devices <b>translate</b> data from a form that <b>humans understand</b> to one that the <b>computer can work with</b>. The most common are the <b>keyboard</b> and the <b>mouse</b>.",
       "Note of the slide: the most commonly used keyboard is the <b>QWERTY</b> keyboard, and the standard keyboard generally has <b>104 keys</b>.",
       "The table above groups all the devices named on the slides (the groups are ours). The microphone is <b>input</b>; the speaker and the monitor are <b>output</b>.",
-      "<b>Barcode</b>: UPC (Universal Product Code) is the type of barcode printed on shop products; the barcode reader reads it. ‡",
-      "<b>Software that works with input</b>: <b>speech recognition</b> turns spoken words into commands or text, so you dictate instead of typing. ‡ <b>OCR</b> (optical character recognition) turns a scanned page into text. ‡ <b>Speech synthesis</b> is the opposite direction: the computer speaks, so it is output. ‡"
+      "<b>Barcode</b>: UPC (Universal Product Code) is one of the common types of barcode, with Code 39 and POSTNET (Book, Ch. 4); the barcode reader reads it.",
+      "<b>Software that works with input</b>: <b>speech recognition</b> turns spoken words into commands or text, so you dictate instead of typing. <b>OCR</b> (optical character recognition) turns a scanned page into editable text. <b>Speech synthesis</b> is the opposite direction: the computer speaks, so it is output. ‡"
      ],
      "table": [
       [
@@ -1291,7 +1339,7 @@ COURSES.ics = {
       "<b>Registers</b>: store the <b>data that is to be executed next</b>, a \"<b>very fast storage area</b>\". They are <b>high-speed memory built into the CPU</b>, used by the CPU. A register may hold an <b>instruction</b>, a <b>storage address</b>, or any kind of <b>data</b> (such as a bit sequence or individual characters).",
       "<b>The sources list different parts.</b> Lecture: ALU, CU, registers. Newer LAB 1: ALU, CU, registers, cache memory. Older LAB 1: ALU, CU, interface unit, bus; so the key of Sheet 1 answers \"main units of CPU\" with <b>ALU, CU and interface unit</b>. In an exam write the lecture's three, and add the interface unit and the cache if there is room.",
       "<b>Trap of Sheet 1</b>: \"The processing device that performs <b>calculations and comparisons</b> is the CPU\" is keyed <b>False</b>, because the exact part is the <b>ALU</b>. The ALU is inside the CPU, so the sentence is loose; when the ALU is offered, choose it.",
-      "Other units named in the exams: <b>FPU</b> (floating point unit) calculates numbers with fractions ‡; <b>decode unit</b> translates instructions into a form the ALU and FPU understand ‡; <b>pre-fetch unit</b> orders the next instructions before they are needed ‡."
+      "Other units named in the exams: <b>FPU</b> (floating point unit) works beside the ALU on numbers with fractions ‡; <b>decode unit</b> translates instructions into a form the control unit can understand; <b>prefetch unit</b> gets the next instructions ahead of time. All of them are in the table \"Inside one CPU core\" near the end of this lecture."
      ]
     },
     {
@@ -1363,7 +1411,7 @@ COURSES.ics = {
       "(3) <b>Execute</b>: the instructions are carried out.",
       "(4) <b>Store</b>: the original data or the result from the ALU or FPU execution is stored either in the CPU's <b>registers</b> or in <b>memory</b>, depending on the instruction.",
       "<b>Example</b> ‡: the instruction \"add 5 and 7\". Fetch: the CPU gets the instruction from memory. Decode: the control unit finds out it is an addition. Execute: the ALU calculates 5 + 7 = 12. Store: 12 is put in a register or in memory.",
-      "<b>Pipelining</b>: a new instruction starts its first step before the previous one has finished, so <b>multiple instructions are processed simultaneously</b>, each in a different step. ‡"
+      "<b>Pipelining</b>: a new instruction starts its first step before the previous one has finished, so <b>multiple instructions are processed simultaneously</b>, each in a different step."
      ],
      "formula": [
       "Fetch -> Decode -> Execute -> Store"
@@ -1390,7 +1438,7 @@ COURSES.ics = {
       "It stores data randomly and the processor accesses it randomly. It is called \"<b>random access</b>\" because you can access <b>any memory cell directly</b> if you know the <b>row and column</b> that intersect at that cell.",
       "<b>ROM</b> (Read Only Memory): a <b>permanent</b> form of storage. It stays active whether its power supply is on or off, and ROM devices <b>do not allow the data stored on them to be modified</b>. Sheet 4: ROM is <b>nonvolatile chips located on the motherboard</b> into which data or programs have been permanently stored.",
       "<b>Volatile</b> = the content is lost when the power is removed (RAM; also cache ‡). <b>Non-volatile</b> = the content is retained (ROM, flash memory, hard disk, optical disk).",
-      "<b>SRAM vs DRAM</b> (asked in the final 2024/25, not in the slides): both are volatile RAM. <b>SRAM</b> (static): a bit is kept in a flip-flop, <b>no refresh</b>, faster, more expensive, more space per bit, used for <b>cache</b>. <b>DRAM</b> (dynamic): a bit is a charge in a capacitor, <b>must be refreshed</b>, slower, cheaper, denser, used for <b>main memory</b>. ‡"
+      "<b>SRAM vs DRAM</b> (asked in the final 2024/25, not in the slides or the course book): both are volatile RAM. <b>SRAM</b> (static): a bit is kept in a flip-flop, <b>no refresh</b>, faster, more expensive, more space per bit, used for <b>cache</b>. <b>DRAM</b> (dynamic): a bit is a charge in a capacitor, <b>must be refreshed</b>, slower, cheaper, denser, used for <b>main memory</b>. ‡"
      ],
      "table": [
       [
@@ -1432,10 +1480,10 @@ COURSES.ics = {
       "Figure \"<b>Types of computer memory</b>\": primary memory: RAM, ROM. Secondary memory: punching device, magnetic tape, floppy disk, optical disk, hard drive, flash disk.",
       "<b>Hard disk</b> (disk drive, HDD): stores and provides relatively <b>quick access to large amounts of data</b>. It stores data on an <b>electromagnetically charged surface</b> or set of surfaces (magnetic, no laser).",
       "<b>Optical disc drive</b> (ODD): a disk drive that uses <b>laser light</b> to store data. Three main types of optical media: <b>CD, DVD, Blu-ray disc</b>.",
-      "The DVD number to write is the slide's 8.4 GB; the exact standard value for a two-layer disc is 8.5 GB. ‡",
+      "The DVD number to write is the slide's 8.4 GB; the course book writes 4.7 GB for a single-sided DVD and 8.5 GB for a double-sided one (Ch. 3).",
       "<b>Flash disk</b>: a storage module made of <b>flash memory chips</b>. It has <b>no mechanical platters or access arms</b>, but the term \"disk\" is used because the data are accessed as if they were on a hard drive. The disk storage structure is <b>emulated</b>.",
       "<b>SSD</b> (solid state drive): also stores data electronically on flash chips, with no moving parts. <b>Hybrid hard drive</b>: magnetic hard disks + <b>flash memory</b> (not optical discs). ‡",
-      "<b>Cluster</b>: a disk is divided into sectors, and sectors are grouped into clusters. The <b>smallest space a file can take is one cluster</b>. ‡"
+      "<b>Cluster</b>: a disk is divided into sectors, and sectors are grouped into clusters. The <b>smallest space a file can take is one cluster</b>."
      ],
      "table": [
       [
@@ -1534,7 +1582,7 @@ COURSES.ics = {
       "<b>Examples</b>: monitor, printers (all types), plotters, projector, LCD projection panels, Computer Output Microfilm (COM), speaker(s). The figure shows: CRT monitor, TFT monitor, laser printer, inkjet printer, dot matrix printer, speakers, plotters, multimedia projectors.",
       "<b>1. Monitor</b>: <b>LCD</b> (liquid crystal display) is the most familiar these days; <b>CRT</b> (cathode ray tube) is the other type shown.",
       "<b>2. Printer</b>: transfers data from a computer <b>onto paper</b>. Types: (1) <b>laser</b> printer, (2) <b>ink jet</b> printer, (3) <b>dot matrix</b> printer.",
-      "A laser printer normally gives a <b>better image</b> than an ink-jet printer and prints faster. ‡"
+      "A laser printer normally gives a <b>better image</b> than an ink-jet printer and prints faster."
      ]
     },
     {
@@ -1647,9 +1695,9 @@ COURSES.ics = {
       "Speed units go by <b>1000</b>, storage units go by <b>1024</b>. Example: 2.5 GHz = 2500 MHz = 2,500,000,000 cycles per second.",
       "<b>System clock</b>: a timing mechanism within the computer system that <b>synchronizes the computer's operations</b>.",
       "<b>Word size</b>: the amount of data that a CPU can manipulate <b>at one time</b>; typically <b>32 or 64 bits</b>.",
-      "<b>Factors of the performance of a microprocessor</b> (final 2024/25): (1) clock speed, (2) word size, (3) cache memory, (4) bus speed and width ‡, (5) number of cores ‡, (6) pipelining and parallel processing ‡.",
+      "<b>Factors of the performance of a microprocessor</b> (final 2024/25): the course book lists six (Ch. 2): (1) CPU clock speed, (2) CPU architecture, (3) memory, (4) word size, (5) cache memory, (6) bus width and bus speed. The printed solution of Midterm 2021/22 gives clock, word size, cache and bus.",
       "<b>How to improve performance</b> (Sheet 4): optimize software and algorithms, increase memory and storage. To make computers <b>faster and better</b>: upgrade hardware and implement new technologies such as AI.",
-      "<b>Heat</b>: modern CPUs get very hot, so they need a heat sink with a fan or water cooling. ‡"
+      "<b>Heat</b>: modern CPUs get very hot, so they need a heat sink with a fan or water cooling."
      ],
      "table": [
       [
@@ -1679,7 +1727,7 @@ COURSES.ics = {
      "pts": [
       "Computers represent <b>data and programs using binary code, 0s and 1s</b>, through a variety of binary-based coding schemes. Data can be in the form of <b>text, graphics, audio or video</b>.",
       "<b>Text data</b> can be represented as <b>ASCII</b>, <b>EBCDIC</b> or <b>Unicode</b>.",
-      "<b>ASCII</b>: 7 bits, 2<sup>7</sup> = <b>128</b> characters (6 bits would give only 64). <b>EBCDIC</b>: 8 bits, made for IBM mainframes. <b>Unicode</b>: a universal international standard that covers the characters of all written languages, used by most modern programs. ‡",
+      "<b>ASCII</b>: 7 bits, 2<sup>7</sup> = <b>128</b> characters (6 bits would give only 64). <b>EBCDIC</b>: 8 bits, made for IBM mainframes. <b>Unicode</b>: the newer code, a universal coding standard designed to represent text-based data written in any language (Book, Ch. 2). The numbers of bits of ASCII and EBCDIC are from outside the book ‡.",
       "<b>Graphics data</b> are often stored as a <b>bitmap</b>: a grid of hundreds of thousands of dots, called <b>pixels</b>. (AVI is a video format and MP3 is an audio format ‡.)",
       "<b>Future trends of computers</b> (Sheet 4 Q1): (1) <b>Nanotechnology</b> (\"nanotech\"): the study of manipulating matter on an <b>atomic and molecular scale</b>; it deals with materials, devices or other structures with at least one dimension sized from <b>1 to 100 nanometers</b>.",
       "(2) <b>Optical computer</b>: a computer that uses <b>light</b>, such as laser beams or infrared beams, to perform digital computations. <b>Opto-electronic</b> computers use both optical and electronic components.",
@@ -1694,6 +1742,198 @@ COURSES.ics = {
      "figH": {
       "ic-bitmap": "Draw a bitmap, read its bits"
      }
+    },
+    {
+     "h": "Inside one CPU core, and what the system unit holds (course book)",
+     "pts": [
+      "The course textbook is the lecture notes of Prof. Gadallah. Its Chapter 2 names seven parts inside a CPU core. The exam sentences about the CPU come from this table word for word.",
+      "<b>CPU:</b> circuitry and components packaged together on a chip which is plugged directly into the motherboard. It does the vast majority of processing for a computer. It can have <b>multiple cores</b>: two cores = dual-core, four cores = quad-core.",
+      "<b>System unit:</b> the main case of a computer. It houses the processing hardware, the disk drives, memory, the power supply and cooling fans.",
+      "<b>Circuit board:</b> a thin board containing chips. <b>Motherboard (system board):</b> the main circuit board inside the system unit. <b>Expansion card</b> (also add-in board, interface card, adapter board): a circuit board that goes into an expansion slot to add functionality or attach a peripheral device.",
+      "<b>Buses by name:</b> PCI and PCI Express (very common), AGP, HyperTransport, USB (very common), FireWire/IEEE 1394 (video cameras), CardBus (portable PCs). One USB port can connect many devices through a <b>hub</b>: that is the answer when you have three USB devices and only two ports.",
+      "<b>Ports by name:</b> serial, parallel, network, keyboard, mouse, monitor, modem, phone, SCSI, MIDI, IrDA, game, USB, FireWire.",
+      "<b>Clock ticks (book):</b> many PC system clocks run at 200 MHz and other devices run at a multiple or fraction of it. A 2 GHz CPU \"ticks\" 2000 / 200 = <b>10 times</b> during each system clock tick.",
+      "<b>ROM</b> in the book: <b>non-erasable</b> chips on the motherboard into which data or programs have been permanently stored. <b>Flash memory:</b> nonvolatile memory that can be erased and reprogrammed."
+     ],
+     "table": [
+      [
+       "Part",
+       "What it does (Book, Ch. 2)"
+      ],
+      [
+       "Control unit",
+       "Makes sure everything happens at the right time; instructs the ALU, FPU and registers what to do, based on instructions from the decode unit"
+      ],
+      [
+       "Prefetch unit",
+       "Requests instructions and data from cache or RAM ahead of time, in the proper order, so the other components do not have to wait"
+      ],
+      [
+       "Decode unit",
+       "Takes the instructions from the prefetch unit and translates them into a form that the control unit can understand"
+      ],
+      [
+       "ALU and FPU",
+       "Perform the arithmetic and logical operations, as directed by the control unit"
+      ],
+      [
+       "Registers",
+       "Hold the results of processing"
+      ],
+      [
+       "Internal cache memory",
+       "Stores data and instructions before and during processing"
+      ],
+      [
+       "Bus interface unit",
+       "The place where data and instructions enter or leave the core"
+      ]
+     ]
+    },
+    {
+     "h": "Making a computer faster, and the future (course book)",
+     "pts": [
+      "<b>Improving your system today</b> (5): (1) add more memory; (2) perform system maintenance (uninstall programs properly, delete temporary files, scan for viruses and spyware); (3) buy a larger or second hard drive; (4) upgrade your Internet connection; (5) upgrade your video card.",
+      "<b>Strategies of the makers</b> (4): (1) improved architecture: smaller components, faster bus speeds, multiple CPU cores; (2) improved materials; (3) <b>pipelining</b>: allows multiple instructions to be processed at one time; (4) <b>multiprocessing and parallel processing</b>: use multiple processors to speed up processing.",
+      "<b>Without pipelining</b> an instruction finishes an entire machine cycle before another is started. <b>With pipelining</b> a new instruction is started when the preceding one moves to the next stage.",
+      "<b>Future trends</b> (4 in the book): (1) <b>nanotechnology</b>: the science of creating tiny computers and components, less than 100 nanometers in size.",
+      "(2) <b>Quantum computing:</b> applies the principles of quantum physics and quantum mechanics to computers. Atoms or nuclei work together as quantum bits (<b>qubits</b>), which act as processor and memory together and can represent more than two states. Expected use: encryption and code breaking.",
+      "(3) <b>Optical computer:</b> uses light, from laser or infrared beams. (4) <b>3D chips:</b> layer transistors to cut down on the surface area. Trap of the book: a computer that processes data with <b>light</b> is optical, <b>not quantum</b>.",
+      "<b>Sizes from smallest to largest</b> (book exercise): byte, KB, MB, GB, TB, <b>petabyte, exabyte, zettabyte, yottabyte</b>."
+     ]
+    },
+    {
+     "h": "Storage systems: characteristics and magnetic disks (course book)",
+     "pts": [
+      "Every storage system has two parts. <b>Storage medium:</b> the hardware where data is actually stored (a CD). <b>Storage device:</b> the device into which the medium is inserted (the CD drive).",
+      "<b>Characteristics</b> (5): (1) medium and device, (2) portability, (3) volatility, (4) how data is accessed and represented, (5) type of storage technology. All storage media are <b>nonvolatile</b>.",
+      "<b>Random (direct) access:</b> data can be retrieved from any location, in any order (disks). <b>Sequential access:</b> only in the order in which it is physically stored (tape).",
+      "<b>File:</b> something stored on a storage medium, such as a program, document or image. <b>Folder:</b> a named place on a storage medium into which files can be stored. Logical representation = the user's view; physical = the actual way as the computer sees it.",
+      "<b>Magnetic disk:</b> records data using <b>magnetic spots</b>; read/write heads magnetize particles one way for 0 and the other way for 1. Two types: floppy disk (3½ inches, 1.44 MB, legacy) and hard disk.",
+      "<b>Tracks</b> are circles, <b>sectors</b> are pie-shaped pieces, a <b>cluster</b> is the part of a track that crosses two or more adjacent sectors: the smallest addressable unit. All files take up at least one cluster. <b>Cylinder</b> (hard disk): the tracks in the same location on all the disk surfaces.",
+      "<b>Hard drives:</b> internal or external (USB). The disks are sealed, and the head does not touch the surface; a bump can cause a <b>head crash</b>. <b>Disk access time</b> = seek time + rotational delay + data movement time. <b>Disk cache:</b> a dedicated part of RAM that holds extra data to improve performance.",
+      "<b>SSD</b> uses flash memory instead of magnetic technology. Against the magnetic drive: faster (nine-fold), at least 50% less power, more shock-resistant because nothing moves; but more expensive and with smaller capacities.",
+      "<b>Partitioning:</b> logically divides one physical drive into separate areas (logical drives), for example to install more than one operating system. So drives C and D can be <b>one</b> physical drive. The primary hard drive is usually <b>C</b> ‡.",
+      "<b>Interfaces:</b> SATA, SCSI and SAS, Fibre Channel; also USB or FireWire. <b>Removable magnetic media:</b> Zip disk (100, 250 or 750 MB) and REV disk (35 GB)."
+     ]
+    },
+    {
+     "h": "Optical, flash and other storage systems (course book)",
+     "pts": [
+      "<b>Optical discs</b> store data using <b>laser beams</b>, on a single grooved spiral track. <b>Burning</b> = recording data onto an optical disc. <b>Pits</b> are the spots, <b>lands</b> are the unchanged areas: a transition between a pit and a land is 1, no transition is 0.",
+      "The table gives the three kinds. A CD-R <b>can be written</b> by the user, once; it cannot be erased and reused.",
+      "<b>Flash memory:</b> a chip-based storage medium that represents data using <b>electrons</b>. No moving parts, very small, needs less power. <b>Flash memory cards:</b> CF, SD, SDHC, SDXC, MMC, xD, Memory Stick; read by a card reader. <b>Flash memory drives</b> (USB flash, thumb, jump or key drives) have the medium and the reader in one unit.",
+      "<b>Remote storage</b> is not directly connected to the computer. (a) <b>Network storage:</b> NAS = a storage server connected to a network; SAN = a network of storage devices that serves another network of computers. (b) <b>Online or cloud storage:</b> through the Internet, for backup, transferring and sharing files.",
+      "<b>RAID</b> (redundant arrays of independent disks): several hard drives work together. <b>Striping</b> splits a file among two or more drives; <b>mirroring</b> sends an identical copy to another drive. It increases performance and fault tolerance.",
+      "<b>Smart card:</b> a credit card-sized piece of plastic with a processor, memory and storage (about 256 KB or less). <b>Holographic storage:</b> multiple blue laser beams store data in three dimensions. <b>Magnetic tape:</b> sequential access only, low cost per megabyte, for backup and archiving.",
+      "<b>Choosing storage</b>, five factors: speed, compatibility, storage capacity, convenience, portability."
+     ],
+     "table": [
+      [
+       "Optical disc",
+       "What you can do",
+       "Examples and capacity (Book, Ch. 3)"
+      ],
+      [
+       "Read-only",
+       "Read only, no writing",
+       "CD-ROM about 650 MB; DVD-ROM 4.7 GB single-sided, 8.5 GB double-sided"
+      ],
+      [
+       "Recordable",
+       "Write, but not erase and reuse",
+       "CD-R, DVD-R, DVD+R; DVD+R DL with two layers 8.5 GB"
+      ],
+      [
+       "Rewritable",
+       "Write, erase and overwrite",
+       "CD-RW, DVD-RW, DVD+RW; blue laser discs 23 GB+"
+      ]
+     ]
+    },
+    {
+     "h": "Input devices in the course book",
+     "pts": [
+      "<b>Keyboard</b> parts: alphanumeric keys, numeric keypad, function keys, directional and special keys. <b>Pointing device:</b> moves an onscreen pointer to select objects: mouse, electronic pen (stylus), touch screen, joystick, trackball, pointing stick, touch pad. A keyboard is <b>not</b> a pointing device.",
+      "<b>Source data automation:</b> capturing data directly from a source document, mostly by scanning or reading devices.",
+      "<b>Scanner</b> types: flatbed, sheetfed, handheld, drum, 3D. Quality = optical resolution in dots per inch (<b>dpi</b>). Without OCR the page is one image; with OCR it is editable text.",
+      "The readers have similar names, so learn the table: each one has its own use.",
+      "<b>Digital cameras:</b> still and video; most still cameras store on <b>flash memory</b>; quality is measured in <b>megapixels</b>. PC video camera (webcam): sends video over the Internet.",
+      "<b>Speech recognition</b>, 4 steps: (1) the user speaks into a microphone; (2) an analog-to-digital converter on the sound card turns the words into phonemes and digitizes them; (3) the software determines the words; (4) the words appear in the program."
+     ],
+     "table": [
+      [
+       "Reader",
+       "What it reads and where it is used (Book, Ch. 4)"
+      ],
+      [
+       "Barcode reader",
+       "Bars that represent data: UPC, Code 39, POSTNET"
+      ],
+      [
+       "RFID reader",
+       "Tags with a tiny chip and a radio antenna: tracking inventory, animals, large assets"
+      ],
+      [
+       "OMR (optical mark reader)",
+       "Pencil marks on special forms: exams, questionnaires, ballots"
+      ],
+      [
+       "OCR device",
+       "Optical characters that humans can read too: monthly bills"
+      ],
+      [
+       "MICR reader",
+       "Magnetic ink characters: checks in banks"
+      ],
+      [
+       "Biometric reader",
+       "Fingerprint, hand, face, iris, voice, signature: access control"
+      ]
+     ]
+    },
+    {
+     "h": "Output devices in the course book: displays and printers",
+     "pts": [
+      "<b>Soft copy</b> = output on a display device. <b>Hard copy</b> = output on paper.",
+      "<b>CRT monitor:</b> an electron gun projects a beam on red, green and blue phosphor dots; large, bulky, heavy, high power. <b>Flat-panel:</b> charged chemicals or gases between thin panes of glass; less space and power, sharper images; hard to see from some angles.",
+      "<b>Flat-panel types:</b> LCD (charged liquid crystals), OLED (emissive organic material, brighter and sharper), plasma (layers of gas, large displays).",
+      "<b>Features of a display:</b> size (measured diagonally), screen resolution (higher = more data on the screen), video card, wired or wireless, 2D or 3D. The smallest colorable area of an image is a <b>pixel</b>.",
+      "<b>Printers:</b> impact (dot-matrix, still used for multipart forms) and nonimpact (most). Quality = print resolution in <b>dpi</b>; speed = pages per minute (<b>ppm</b>).",
+      "<b>Special printers:</b> photo, barcode, label, portable, plotters and wide-format; multifunction devices. <b>Voice output systems</b> produce spoken output."
+     ],
+     "table": [
+      [
+       "",
+       "Laser printer",
+       "Ink-jet printer"
+      ],
+      [
+       "How",
+       "Toner powder, technology like a photocopier",
+       "Sprays droplets of ink"
+      ],
+      [
+       "Prints",
+       "One entire page at a time",
+       "One line at a time, fairly slowly"
+      ],
+      [
+       "Color",
+       "Usually black and white; color ones exist",
+       "Typically color"
+      ],
+      [
+       "Used for",
+       "The standard for business documents",
+       "Often the choice for home use"
+      ],
+      [
+       "Quality",
+       "Better; 600 to 2,400 dpi",
+       "Not quite as good as a laser printer"
+      ]
+     ]
     }
    ],
    "cards": [
@@ -1784,6 +2024,30 @@ COURSES.ics = {
     [
      "Motherboard, chip, expansion slot, port",
      "Motherboard: main circuit board inside the system unit. Chip: small piece of semi-conducting material on which integrated circuits are etched. Expansion slot: place on the motherboard for expansion cards. Port: connector on the exterior of the system unit for a device."
+    ],
+    [
+     "Prefetch unit and decode unit",
+     "Prefetch: requests instructions and data from cache or RAM ahead of time. Decode: translates them into a form the control unit can understand."
+    ],
+    [
+     "Six factors of processing speed (course book)",
+     "CPU clock speed, CPU architecture, memory, word size, cache memory, bus width and bus speed."
+    ],
+    [
+     "Storage medium and storage device",
+     "Medium: where data is actually stored (a CD). Device: what the medium is inserted into (a CD drive)."
+    ],
+    [
+     "Random access and sequential access",
+     "Random: from any location, in any order (disks). Sequential: only in the order it is physically stored (tape)."
+    ],
+    [
+     "RAID: striping and mirroring",
+     "Striping: the file is split among two or more drives. Mirroring: an identical copy goes to another drive."
+    ],
+    [
+     "OMR, OCR, MICR",
+     "OMR: pencil marks on forms (exams). OCR: optical characters, scanned text to editable text. MICR: magnetic ink characters on checks."
     ]
    ],
    "qa": [
@@ -1834,6 +2098,20 @@ COURSES.ics = {
     [
      "List the steps carried out by the control unit.",
      "(1) Read the code for the next instruction to be executed. (2) Increment the program counter so it points to the next instruction. (3) Read whatever data the instruction requires from cells in memory. (4) Provide the necessary data to an ALU or register. (5) If the instruction requires an ALU or specialized hardware to complete, instruct the hardware to perform the requested operation."
+    ],
+    [
+     "What are the parts of the CPU?",
+     "1. ALU (arithmetic/logic unit): performs arithmetic and Boolean logical calculations.\n2. CU (control unit): controls processing of instructions and the movement of data within the CPU.\n3. Interface unit: moves instructions and data between the CPU and other hardware components.\n4. Bus: bundle of wires that carry signals and power between different components.\nThese four are the printed solution. The lecture also counts the registers, so add them in one line.",
+     "Midterm 2021/22"
+    ],
+    [
+     "What are the factors that speed up the CPU?",
+     "1. CPU clock: higher clock speed = more instructions processed per second; measured in MHz or GHz.\n2. Word size: the amount of data that a CPU can manipulate at one time; typically 32 or 64 bits.\n3. Cache memory: special group of very fast memory chips located on or close to the CPU.\n4. Bus width, bus speed and bandwidth: the bus is an electronic path over which data can travel.\nThe book adds the CPU architecture and the memory.",
+     "Midterm 2021/22"
+    ],
+    [
+     "Compare laser printers and ink-jet printers.",
+     "Laser: uses toner powder and technology similar to a photocopier; prints one entire page at a time; usually black and white; the standard for business documents; better quality (600 to 2,400 dpi).\nInk-jet: sprays droplets of ink; prints fairly slowly, one line at a time; typically in color; often the choice for home use; quality not quite as good as laser."
     ]
    ],
    "quiz": [
@@ -2431,23 +2709,368 @@ COURSES.ics = {
      "src": "Sheet 4"
     },
     {
+     "q": "A mouse is one common input device.",
+     "o": [
+      [
+       "True",
+       "Correct. The mouse is a common pointing device: it moves a pointer on the screen and its buttons make selections, so it gives data to the computer."
+      ],
+      [
+       "False",
+       "The mouse sends the user's movements and clicks into the computer, so it is an input device and False is wrong."
+      ]
+     ],
+     "a": 0,
+     "src": "Book, Ch. 1 exercises"
+    },
+    {
+     "q": "Software includes all the physical equipment in a computer system.",
+     "o": [
+      [
+       "True",
+       "This is the definition of hardware with the word software put in its place."
+      ],
+      [
+       "False",
+       "Correct. The physical equipment is the hardware, the parts you can touch; software is the instructions executed by the system."
+      ]
+     ],
+     "a": 1,
+     "src": "Exam 2025/26 · Book, Ch. 1 exercises"
+    },
+    {
+     "q": "A storage medium that can hold 256 GB can hold about 256 billion characters.",
+     "o": [
+      [
+       "True",
+       "Correct. 1 GB is about 1 billion bytes, and one byte holds one character in a code such as ASCII, so 256 GB is about 256 billion characters."
+      ],
+      [
+       "False",
+       "A gigabyte counts bytes (about 1 billion), and one character takes about one byte, so the sentence is right."
+      ]
+     ],
+     "a": 0,
+     "src": "Book, Ch. 2 exercises"
+    },
+    {
+     "q": "The amount of data that can be transferred over a bus in a given time period determines the bus’s volatility.",
+     "o": [
+      [
+       "True",
+       "Volatility describes memory that loses its content without power; the amount of data per time is the throughput."
+      ],
+      [
+       "False",
+       "Correct. That amount is the throughput (bandwidth) of the bus, decided by its width and speed. Volatility is about losing content without power."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 2 exercises"
+    },
+    {
+     "q": "Cache memory is typically built into a CPU.",
+     "o": [
+      [
+       "True",
+       "Correct. Cache is a special group of very fast memory chips located on or close to the CPU, and the CPU core has an internal cache memory."
+      ],
+      [
+       "False",
+       "The figure of the CPU core in the book shows the internal cache memory inside the core, so False is wrong."
+      ]
+     ],
+     "a": 0,
+     "src": "Book, Ch. 2 exercises"
+    },
+    {
+     "q": "A bus is a pathway, such as on the motherboard or inside the CPU, along which bits can be transferred.",
+     "o": [
+      [
+       "True",
+       "Correct. The book defines the bus as an electronic path within a computer over which data travels."
+      ],
+      [
+       "False",
+       "The sentence fits both kinds of bus, on the motherboard and inside the CPU, so False is wrong."
+      ]
+     ],
+     "a": 0,
+     "src": "Exam 2021/22 · Book, Ch. 2 exercises"
+    },
+    {
+     "q": "Computers that process data with light are referred to as quantum computers.",
+     "o": [
+      [
+       "True",
+       "A quantum computer applies quantum physics with qubits; light (laser or infrared beams) is the optical computer."
+      ],
+      [
+       "False",
+       "Correct. They are optical computers. Quantum computers use atoms or nuclei working together as qubits."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 2 exercises"
+    },
+    {
+     "q": "Multi-core CPUs allow ………….. , in which the CPU is able to work on multiple jobs at one time.",
+     "o": [
+      [
+       "multiprocessing",
+       "Correct. The book: multiple processors are used, usually to process multiple jobs at one time faster than with a single processor."
+      ],
+      [
+       "parallel processing",
+       "Parallel processing also uses multiple processors, but usually to process a single job faster."
+      ],
+      [
+       "multithreading",
+       "Multithreading runs multiple threads of one program, so it is not about several jobs."
+      ],
+      [
+       "spooling",
+       "Spooling places items in a buffer so that a device such as a printer can take them later."
+      ]
+     ],
+     "a": 0,
+     "src": "Book, Ch. 2 exercises"
+    },
+    {
+     "q": "A computer system with a C drive and a D drive must have two physical hard drives.",
+     "o": [
+      [
+       "True",
+       "\"Must\" is the mistake: one physical drive can be divided into two logical drives by partitioning."
+      ],
+      [
+       "False",
+       "Correct. Partitioning logically divides one physical drive into separate areas, so C and D can be two partitions of the same drive."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 3 exercises"
+    },
+    {
+     "q": "The smallest amount of space a file on a disk can take up is one cluster.",
+     "o": [
+      [
+       "True",
+       "Correct. The cluster is the smallest addressable unit of disk storage, and all files take up at least one cluster of space on the disk."
+      ],
+      [
+       "False",
+       "A file cannot take a part of a cluster, even when it is very small, so False is wrong."
+      ]
+     ],
+     "a": 0,
+     "src": "Exam 2025/26 · Book, Ch. 3 exercises"
+    },
+    {
+     "q": "External hard drives typically connect via a flash memory reader.",
+     "o": [
+      [
+       "True",
+       "A flash memory reader takes cards such as SD; an external hard drive plugs into a USB or FireWire port."
+      ],
+      [
+       "False",
+       "Correct. They connect to an external port, typically USB or FireWire, or by a wireless connection. A flash memory reader reads flash cards."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 3 exercises"
+    },
+    {
+     "q": "A CD-R disc can be written to by the user.",
+     "o": [
+      [
+       "True",
+       "Correct. CD-R is a recordable disc: it can be written to, but it cannot be erased and reused."
+      ],
+      [
+       "False",
+       "The disc that the user cannot write is the CD-ROM; the R of CD-R means recordable."
+      ]
+     ],
+     "a": 0,
+     "src": "Book, Ch. 3 exercises"
+    },
+    {
+     "q": "A hybrid hard drive contains both magnetic hard disks and optical discs.",
+     "o": [
+      [
+       "True",
+       "The magnetic half is right, but the second part is flash memory and not optical discs ‡."
+      ],
+      [
+       "False",
+       "Correct. A hybrid hard drive joins magnetic hard disks with flash memory ‡; it has no optical discs."
+      ]
+     ],
+     "a": 1,
+     "src": "Exam 2025/26 · Book, Ch. 3 exercises"
+    },
+    {
+     "q": "Which storage method uses several hard drives working together, typically to increase performance and/or fault tolerance?",
+     "o": [
+      [
+       "Holographic storage",
+       "Holographic storage uses multiple blue laser beams to store data in three dimensions."
+      ],
+      [
+       "RAID",
+       "Correct. RAID uses striping (the file is split among drives) and mirroring (an identical copy on another drive)."
+      ],
+      [
+       "Partitioning",
+       "Partitioning does the opposite: it divides one physical drive into several logical drives."
+      ],
+      [
+       "Magnetic tape",
+       "Tape is a single medium with sequential access, used for backup and archiving."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 3 exercises"
+    },
+    {
+     "q": "A keyboard is an example of a pointing device.",
+     "o": [
+      [
+       "True",
+       "The keyboard is an input device, but it has no pointer to move, so it is not in the group of the mouse, pen and touch pad."
+      ],
+      [
+       "False",
+       "Correct. A pointing device moves an onscreen pointer, like the mouse; the keyboard inputs letters, numbers and symbols with keys."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 4 exercises"
+    },
+    {
+     "q": "Most digital still cameras store photos on flash memory media.",
+     "o": [
+      [
+       "True",
+       "Correct. The book says that digital still cameras typically use flash memory for storage."
+      ],
+      [
+       "False",
+       "Film belongs to old cameras; digital still cameras keep the photos on flash memory cards, so False is wrong."
+      ]
+     ],
+     "a": 0,
+     "src": "Book, Ch. 4 exercises"
+    },
+    {
+     "q": "UPC is a type of barcode.",
+     "o": [
+      [
+       "True",
+       "Correct. The book lists three common types of barcode: Universal Product Code (UPC), Code 39 and POSTNET code."
+      ],
+      [
+       "False",
+       "UPC is the first of the three barcode types in the book, so False is wrong."
+      ]
+     ],
+     "a": 0,
+     "src": "Exam 2022/23 · Book, Ch. 4 exercises"
+    },
+    {
+     "q": "Consumer kiosks located in retail stores commonly use touch screens for input.",
+     "o": [
+      [
+       "True",
+       "Correct. Touch screen kiosks are found in retail stores, movie theaters, courthouses, fast-food restaurants and airports."
+      ],
+      [
+       "False",
+       "The book gives retail stores as the first place of touch screen kiosks, so False is wrong."
+      ]
+     ],
+     "a": 0,
+     "src": "Book, Ch. 4 exercises"
+    },
+    {
+     "q": "An ink-jet printer normally produces a better image than a laser printer.",
+     "o": [
+      [
+       "True",
+       "Ink-jet printers are often the choice for home use because they print in color, not because their quality is better."
+      ],
+      [
+       "False",
+       "Correct. The quality of an ink-jet printer is not quite as good as a laser printer, which is the standard for business documents."
+      ]
+     ],
+     "a": 1,
+     "src": "Exam 2025/26 · Book, Ch. 4 exercises"
+    },
+    {
+     "q": "Which reader is used primarily for banking, to sort and process checks?",
+     "o": [
+      [
+       "OMR",
+       "An optical mark reader scores forms with pencil marks, such as exams and ballots."
+      ],
+      [
+       "RFID reader",
+       "RFID reads tags by radio, for example to track inventory and animals."
+      ],
+      [
+       "Barcode reader",
+       "A barcode reader reads bars such as the UPC of a product."
+      ],
+      [
+       "MICR reader",
+       "Correct. Magnetic ink character recognition reads the special magnetic characters on checks."
+      ]
+     ],
+     "a": 3
+    },
+    {
+     "q": "A CPU clock runs at 3 GHz and the system clock at 200 MHz. How many times does the CPU clock tick during one system clock tick?",
+     "o": [
+      [
+       "6",
+       "600 MHz / 100 MHz has nothing to do with these numbers; 3 GHz is 3000 MHz, and 3000 / 200 is not 6."
+      ],
+      [
+       "15",
+       "Correct. 3 GHz = 3000 MHz, and 3000 / 200 = 15 ticks."
+      ],
+      [
+       "600",
+       "600 is 3 × 200: here we divide the speeds, we do not multiply them."
+      ],
+      [
+       "1500",
+       "This comes from 3000 / 2: it divides by 2 instead of 200."
+      ]
+     ],
+     "a": 1
+    },
+    {
      "q": "................ Is a storage medium that records data using electronic technology.",
      "o": [
       [
        "Solid State Drive",
-       "True, but not complete: flash memory also stores data electronically, so the choice that has both is better. ‡"
+       "True, but not complete: flash memory also stores data electronically, so the choice that has both is better."
       ],
       [
        "Flash memory",
-       "True, but not complete: a solid state drive is also electronic, with no moving parts, so the choice that has both is better. ‡"
+       "True, but not complete: a solid state drive is also electronic, with no moving parts, so the choice that has both is better."
       ],
       [
        "Both a and b",
-       "Correct. A flash disk is made of memory chips with no platters or access arms (L2, Flash disk). A solid state drive uses the same flash chips ‡, so both are electronic."
+       "Correct. A flash disk is made of memory chips with no platters or access arms (L2, Flash disk). A solid state drive uses the same flash chips, so both are electronic. (Book, Ch. 3)"
       ],
       [
        "Floppy Disk",
-       "A floppy disk is a magnetic medium with a rotating disk, not an electronic one. ‡"
+       "A floppy disk is a magnetic medium with a rotating disk, not an electronic one."
       ]
      ],
      "a": 2,
@@ -2458,7 +3081,7 @@ COURSES.ics = {
      "o": [
       [
        "The Decode Unit",
-       "The decode unit only translates instructions into a form the ALU and FPU understand; it does not direct the other units. ‡"
+       "The decode unit only translates instructions into a form the ALU and FPU understand; it does not direct the other units."
       ],
       [
        "The Control Unit",
@@ -2470,7 +3093,7 @@ COURSES.ics = {
       ],
       [
        "The Pre-Fetch Unit",
-       "The pre-fetch unit only orders the next instructions from cache or RAM before they are needed. ‡"
+       "The pre-fetch unit only orders the next instructions from cache or RAM before they are needed."
       ]
      ],
      "a": 1,
@@ -2481,7 +3104,7 @@ COURSES.ics = {
      "o": [
       [
        "Optical character recognition",
-       "Optical character recognition turns a scanned page into text; it does not listen to the voice. ‡"
+       "Optical character recognition turns a scanned page into text; it does not listen to the voice."
       ],
       [
        "Speech synthesis",
@@ -2493,7 +3116,7 @@ COURSES.ics = {
       ],
       [
        "Speech recognition",
-       "Correct. Speech recognition turns the spoken words that enter through the microphone into commands or text, so you dictate instead of typing. ‡"
+       "Correct. The book: voice input systems (speech recognition systems) \"can be used to dictate text or commands into a PC\" (Book, Ch. 4)."
       ]
      ],
      "a": 3,
@@ -2508,7 +3131,7 @@ COURSES.ics = {
       ],
       [
        "Audio data",
-       "Audio is stored as numbers that describe the sound wave over time, not as pixels. ‡"
+       "Audio is stored as numbers that describe the sound wave over time, not as pixels."
       ],
       [
        "Graphics data",
@@ -2569,66 +3192,6 @@ COURSES.ics = {
      "src": "Exam 2025/26, Exam 2022/23"
     },
     {
-     "q": "Software includes all the physical equipment in a computer system.",
-     "o": [
-      [
-       "True",
-       "True would be right only for hardware, the collection of physical elements (tangible objects) (L2, Hardware)."
-      ],
-      [
-       "False",
-       "Correct. The physical equipment is hardware. Software is computer programs, instructions and data (L2, Hardware and Software)."
-      ]
-     ],
-     "a": 1,
-     "src": "Exam 2025/26"
-    },
-    {
-     "q": "The smallest amount of space a file on a disk can take up is one cluster.",
-     "o": [
-      [
-       "True",
-       "Correct. The disk is divided into sectors, sectors are grouped into clusters, and the system gives a file whole clusters only, so even a tiny file uses one full cluster. ‡"
-      ],
-      [
-       "False",
-       "A file cannot take part of a cluster: the rest of its last cluster stays reserved for it, so False is wrong. ‡"
-      ]
-     ],
-     "a": 0,
-     "src": "Exam 2025/26"
-    },
-    {
-     "q": "A hybrid hard drive contains both magnetic hard disks and optical discs.",
-     "o": [
-      [
-       "True",
-       "The magnetic part is right, but the second part is flash memory and not optical discs, so the sentence is not true. ‡"
-      ],
-      [
-       "False",
-       "Correct. A hybrid hard drive contains magnetic hard disks and flash memory, which acts as a fast store; it has no optical discs. ‡"
-      ]
-     ],
-     "a": 1,
-     "src": "Exam 2025/26"
-    },
-    {
-     "q": "An ink-jet printer normally produces a better image than a laser printer.",
-     "o": [
-      [
-       "True",
-       "Ink-jet printers are popular because they are cheap and print colour, not because their normal output is better than laser. ‡"
-      ],
-      [
-       "False",
-       "Correct. A laser printer normally gives the better quality: sharper print, and also faster printing. The lecture lists both as printer types (L2, Printer types). ‡"
-      ]
-     ],
-     "a": 1,
-     "src": "Exam 2025/26"
-    },
-    {
      "q": "What is the function of RAM?",
      "o": [
       [
@@ -2660,11 +3223,11 @@ COURSES.ics = {
       ],
       [
        "EBCDC",
-       "The paper means EBCDIC (it is misspelled): it is an 8-bit code that was made for IBM mainframe computers, not for most modern programs. ‡"
+       "The paper means EBCDIC (it is misspelled): it is an 8-bit code that was made for IBM mainframe computers, not for most modern programs."
       ],
       [
        "Unicode",
-       "Correct. The sheet names three text codes: ASCII, EBCDIC and Unicode (L2, Sheet 4 Q3). Unicode is the one used by most modern programs, because it covers the characters of all written languages. ‡"
+       "Correct. The book calls Unicode the newer code: a \"universal coding standard designed to represent text-based data written in any language\" (Book, Ch. 2). That is why most modern programs use it."
       ],
       [
        "Binary",
@@ -2683,7 +3246,7 @@ COURSES.ics = {
       ],
       [
        "Floppy disk",
-       "A floppy disk is a magnetic disk, not a memory chip. ‡"
+       "A floppy disk is a magnetic disk, not a memory chip."
       ],
       [
        "USB drive",
@@ -2691,7 +3254,7 @@ COURSES.ics = {
       ],
       [
        "Magnetic tape",
-       "Magnetic tape stores data on a long magnetic strip, not on chips. ‡"
+       "Magnetic tape stores data on a long magnetic strip, not on chips."
       ]
      ],
      "a": 2,
@@ -2717,7 +3280,7 @@ COURSES.ics = {
      "o": [
       [
        "True",
-       "Correct. A modern CPU packs a huge number of transistors in a small chip and gets very hot, so it needs a heat sink with a fan or a water-cooling system. ‡"
+       "Correct. The book calls heat \"a continuing problem for CPU\": virtually all computers use fans and heat sinks, and water cooling systems are also available (Book, Ch. 2)."
       ],
       [
        "False",
@@ -2777,11 +3340,11 @@ COURSES.ics = {
      "o": [
       [
        "True",
-       "Correct. In pipelining a new instruction starts its first step before the previous one has finished, so several instructions are in different steps of the machine cycle at the same time. ‡"
+       "Correct. In pipelining a new instruction starts its first step before the previous one has finished, so several instructions are in different steps of the machine cycle at the same time. (Book, Ch. 2)"
       ],
       [
        "False",
-       "Without pipelining the CPU finishes one instruction before starting the next; pipelining exists exactly to overlap them. ‡"
+       "Without pipelining the CPU finishes one instruction before starting the next; pipelining exists exactly to overlap them."
       ]
      ],
      "a": 0,
@@ -3300,21 +3863,6 @@ COURSES.ics = {
      "src": "Exam 2022/23"
     },
     {
-     "q": "UPC is a type of barcode.",
-     "o": [
-      [
-       "True",
-       "Correct. UPC means Universal Product Code: the barcode printed on the products in shops. ‡ The barcode reader that reads it is an input device (L2, Example of input devices)."
-      ],
-      [
-       "False",
-       "It is the best known product barcode, read by the scanner at the shop counter, so False is wrong. ‡"
-      ]
-     ],
-     "a": 0,
-     "src": "Exam 2022/23"
-    },
-    {
      "q": "ROM (read-only memory) is erasable chips located on the motherboard.",
      "o": [
       [
@@ -3345,21 +3893,6 @@ COURSES.ics = {
      "src": "Exam 2021/22"
     },
     {
-     "q": "A bus is a pathway, such as on the motherboard or inside the CPU, along which bits can be transferred.",
-     "o": [
-      [
-       "True",
-       "Correct. A bus is a bundle of wires that carry signals and power between different components (L2, CPU and Sheet 1 Q3)."
-      ],
-      [
-       "False",
-       "Here \"bus\" means the computer bus, not the bus network topology, and the sentence describes it correctly (L2, Sheet 4 Q3)."
-      ]
-     ],
-     "a": 0,
-     "src": "Exam 2021/22"
-    },
-    {
      "q": "The ASCII code uses 6 bits to code 128 characters.",
      "o": [
       [
@@ -3379,7 +3912,7 @@ COURSES.ics = {
      "o": [
       [
        "True",
-       "Correct. Unicode is described as a universal international coding standard: one code for the text of all languages. ‡ The sheet lists it with ASCII and EBCDIC as a code for text data (L2, Sheet 4 Q3). The word \"stands for\" is loose, because Unicode is a name and not an abbreviation, so this item can be argued; with no official key, True is the safer reading."
+       "Correct. The book calls Unicode a \"universal coding standard\" (Book, Ch. 2), and its exercise calls it \"an international coding system for text-based data using any written language\", so the course reads the name this way. The word \"stands for\" is loose, because Unicode is a name and not an abbreviation ‡."
       ],
       [
        "False",
@@ -4254,6 +4787,29 @@ COURSES.ics = {
      "figH": {
       "ic-nbits": "How many values can n bits hold?"
      }
+    },
+    {
+     "h": "The Lecture 03 deck in its own words: definitions, division method, expansion method",
+     "pts": [
+      "<b>What is a number system?</b> It is a system for representing numeric values or quantities using different symbols (digits).",
+      "<b>Base (radix):</b> the number of digits (symbols) a number system uses is called the base or radix of that number system.",
+      "<b>Decimal</b> has base 10 and uses the digits 0 to 9. <b>Binary</b> has base 2 and uses the digits 0 and 1 only. A binary number is written as (1010)<sub>2</sub> because its base is 2.",
+      "<b>Division method</b> (decimal to binary), 4 steps: (i) divide the number by 2; (ii) put the remainder on the right side; (iii) keep dividing the quotient until the quotient is less than 2; (iv) record the remainders from bottom to top, <b>starting with the last quotient, 1</b>.",
+      "<b>Example of the deck:</b> (21)<sub>10</sub> = (10101)<sub>2</sub><pre>21 / 2 = 10  r 1\n10 / 2 =  5  r 0\n 5 / 2 =  2  r 1\n 2 / 2 =  1  r 0\nlast quotient: 1</pre>The deck stops at quotient 1 and writes it first. The other solutions divide once more, 1 / 2 = 0 remainder 1. <b>Both give the same digits</b>; do not do both, or you get an extra 1.",
+      "<b>Expansion method</b> (binary to decimal): multiply each digit with its place value, then add all the products; the sum is the decimal number.<br><b>Example:</b> (11101)<sub>2</sub> = 1×16 + 1×8 + 1×4 + 0×2 + 1×1 = 16 + 8 + 4 + 0 + 1 = (29)<sub>10</sub>. The last line of that slide prints (11011)<sub>2</sub> = (29)<sub>10</sub>: a misprint, because 11011 is 27.",
+      "<b>Questions of the deck:</b> Which method converts decimal to binary? The <b>division method</b>. Which method converts binary to decimal? The <b>expansion method</b>. What is the place value of 2 in 1259? 2 × 100 = 2 × 10<sup>2</sup> = <b>200</b>.",
+      "<b>Activities and homework, solved:</b> 31 = (11111)<sub>2</sub>; (11011)<sub>2</sub> = 27; 63 = (111111)<sub>2</sub>; (100110)<sub>2</sub> = 32 + 4 + 2 = 38."
+     ]
+    },
+    {
+     "h": "Why binary, and the examples of the course book",
+     "pts": [
+      "<b>Why computers use base 2</b> (Book, Ch. 2): the circuits of a computer handle two states easily, on and off. In 1945 John von Neumann described the use of the binary number system for computers; the Mark I and the ENIAC before that worked in decimal.",
+      "<b>Octal example:</b> (624)<sub>8</sub> = 6×64 + 2×8 + 4×1 = 384 + 16 + 4 = <b>(404)<sub>10</sub></b>.",
+      "<b>Hexadecimal example:</b> (6704)<sub>16</sub> = 6×4096 + 7×256 + 0×16 + 4×1 = 24576 + 1792 + 0 + 4 = <b>(26372)<sub>10</sub></b>.",
+      "<b>Binary examples:</b> (11010110)<sub>2</sub> = 128 + 64 + 16 + 4 + 2 = <b>214</b>; (42)<sub>10</sub> = <b>(101010)<sub>2</sub></b>.",
+      "<b>Long fraction:</b> (0.101011)<sub>2</sub> = 1/2 + 1/8 + 1/32 + 1/64 = 0.5 + 0.125 + 0.03125 + 0.015625 = <b>(0.671875)<sub>10</sub></b>."
+     ]
     }
    ],
    "cards": [
@@ -4336,6 +4892,14 @@ COURSES.ics = {
     [
      "How many values can n bits represent, and what is the largest?",
      "2^n values, from 0 to 2^n - 1. Example: 6 bits give 64 values, largest 63."
+    ],
+    [
+     "Division method and expansion method",
+     "Division method: decimal to binary (divide by 2, read the remainders from bottom to top). Expansion method: binary to decimal (digit × place value, then add)."
+    ],
+    [
+     "What is a number system? What is its base (radix)?",
+     "A system for representing numeric values or quantities using different symbols (digits). The base or radix is the number of digits (symbols) it uses."
     ]
    ],
    "qa": [
@@ -4782,6 +5346,52 @@ COURSES.ics = {
      "a": 1
     },
     {
+     "q": "Which method is used to convert binary to decimal?",
+     "o": [
+      [
+       "Division method",
+       "The division method goes the other way: it divides a decimal number by 2 to get binary digits."
+      ],
+      [
+       "Expansion method",
+       "Correct. Each digit is multiplied by its place value and the products are added."
+      ],
+      [
+       "2's complement method",
+       "The 2's complement is used to subtract binary numbers, not to change the base."
+      ],
+      [
+       "Grouping by 4 bits",
+       "Groups of 4 bits convert binary to hexadecimal, not to decimal."
+      ]
+     ],
+     "a": 1,
+     "src": "Lecture 3"
+    },
+    {
+     "q": "What does radix mean?",
+     "o": [
+      [
+       "The biggest digit in a number system",
+       "The biggest digit is always one less than the radix: in octal it is 7 and the radix is 8."
+      ],
+      [
+       "The place value of the leftmost digit",
+       "A place value is a power of the radix, and it changes from place to place."
+      ],
+      [
+       "The number of digits (symbols) that a number system uses",
+       "Correct. Base and radix are two names for this number: 2 for binary and 10 for decimal."
+      ],
+      [
+       "The remainder of the division by 2",
+       "That remainder is one digit of the binary answer, not the base of the system."
+      ]
+     ],
+     "a": 2,
+     "src": "Lecture 3"
+    },
+    {
      "q": "Machine language instructions use ........... to represent the status of a switch.",
      "o": [
       [
@@ -5221,6 +5831,18 @@ COURSES.ics = {
      "figH": {
       "ic-base-sub": "Octal and hexadecimal subtraction, column by column"
      }
+    },
+    {
+     "h": "Midterm 2021/22 and the course book: more arithmetic, solved",
+     "pts": [
+      "<b>Midterm 2021/22, Form A</b> (5 marks): (1101101)<sub>2</sub> + (0111011)<sub>2</sub> = <b>(10101000)<sub>2</sub></b>.<pre>carry   1111111\n        1101101\n      + 0111011\n       --------\n       10101000</pre>Check in decimal: 109 + 59 = 168.",
+      "<b>Midterm 2021/22, Form B</b> (5 marks): (1101101)<sub>2</sub> − (1001011)<sub>2</sub> = <b>(0100010)<sub>2</sub></b>.<pre>   1101101\n - 1001011\n ---------\n   0100010</pre>Check in decimal: 109 − 75 = 34.",
+      "<b>Book, addition:</b> 10110 + 10111 = <b>101101</b>. Check: 22 + 23 = 45.",
+      "<b>Book, subtraction:</b> 1110101 − 1001010 = <b>101011</b>. Check: 117 − 74 = 43.",
+      "<b>Book, multiplication:</b> 10110 × 1101 = <b>100011110</b>. Check: 22 × 13 = 286.<pre>        10110\n      x  1101\n    ---------\n        10110\n       00000\n      10110\n     10110\n    ---------\n    100011110</pre>",
+      "<b>Book, octal subtraction:</b> (7451)<sub>8</sub> − (5643)<sub>8</sub> = <b>(1606)<sub>8</sub></b>. A borrow in octal brings <b>8</b>. Check: 3881 − 2979 = 902, and (1606)<sub>8</sub> = 512 + 384 + 0 + 6 = 902.",
+      "Binary <b>division</b> is not in the course book either, so the section above stays the standard long division ‡."
+     ]
     }
    ],
    "cards": [
@@ -6717,7 +7339,7 @@ COURSES.ics = {
       "<b>Data communications</b> are the exchange of data between two devices via some form of transmission medium such as a wire cable.",
       "Figure 1.1 shows the <b>five components</b> of a data communication system: (1) <b>message</b>, (2) <b>sender</b>, (3) <b>receiver</b>, (4) <b>medium</b>, (5) <b>protocol</b>.",
       "What each one does ‡: the message is the data to be sent; the sender is the device that sends it; the receiver is the device that gets it; the medium is the physical path between them; the protocol is the set of rules both sides follow. In the figure the same list (Rule 1, Rule 2, ..., Rule n) stands at the sender and at the receiver.",
-      "A telecommunication system needs both <b>hardware</b> (the devices and the medium) and <b>software</b> (the programs that carry out the protocol) ‡. The exam asks it in this form."
+      "A <b>telecommunications system</b> is the combination of <b>hardware and software</b> that transmits information (text, data, graphics, and voice) from one location to another (Book, Ch. 7). The exam asks it in this form."
      ],
      "fig": [
       "ic-five"
@@ -6826,7 +7448,7 @@ COURSES.ics = {
       "Bus, advantage: <b>ease of installation</b>. Disadvantage: <b>a fault or break in the bus cable stops all transmission</b>.",
       "<b>Ring</b>: the stations form a closed loop. In Figure 1.8 each of the six stations is joined to the ring through a <b>repeater</b>.",
       "Ring, advantage: <b>relatively easy to install and reconfigure</b>. Disadvantages: <b>unidirectional traffic</b>, and <b>a break in the ring can disable the entire network</b>.",
-      "In many ring networks a small message called a <b>token</b> goes round the ring, and only the station holding it may send ‡. It moves in <b>one direction</b>, not two.",
+      "In many ring networks a small message called a <b>token</b> goes round the ring, and only the station holding it may send. It moves in <b>one direction</b>, not two.",
       "<b>Hybrid</b>: two or more topologies joined together. Figure 1.9: a <b>star backbone network with a bus network</b>; a line from the hub of the star goes down to a computer on the bus.",
       "Bus against star is a written exam question: compare how the devices are connected, what one break does, the weak point, and the advantage.",
       "Keywords: \"central <b>cable</b>\" is a bus, \"central <b>hub</b> or device\" is a star, \"every other device\" is a mesh, \"closed loop\" is a ring.",
@@ -6965,48 +7587,56 @@ COURSES.ics = {
     {
      "h": "Connecting devices and network architecture (exam extras)",
      "pts": [
-      "The lecture draws a hub, repeater, router, modem and switched WAN but never defines them. The exams ask about them and about the bridge, the gateway and the network card, so learn this table ‡.",
-      "<b>Hub or switch</b> ‡: with 8 computers on a hub, a message from one computer is repeated to the other 7. On a switch it goes only to the computer it is addressed to.",
-      "<b>Bridge or gateway</b> ‡: a bridge joins <b>similar</b> networks (same protocol); a gateway joins <b>dissimilar</b> networks (different protocols).",
-      "Networks are classed by <b>architecture</b> into <b>client-server</b> and <b>peer-to-peer</b> ‡. Client-server: a central computer (the server) gives files and services, and the clients ask for them. Peer-to-peer: all the computers are equal, and each one can share with the others directly.",
-      "Do not mix the four ways of classing ‡: by <b>size</b> (PAN, LAN, MAN, WAN), by <b>topology</b> (mesh, star, bus, ring), by <b>architecture</b> (client-server, peer-to-peer), by <b>medium</b> (wired, wireless)."
+      "The lecture draws a hub, repeater, router, modem and switched WAN but never defines them. <b>The course book does</b> (Ch. 7), and the exams ask about them and about the bridge, the gateway and the network card, so learn this table.",
+      "<b>Hub or switch</b>: with 8 computers on a hub, a message from one computer is repeated to the other 7. On a switch it goes only to the computer it is addressed to.",
+      "<b>Bridge or gateway</b>: a bridge joins <b>similar</b> networks (same protocol); a gateway joins <b>dissimilar</b> networks (different protocols).",
+      "Networks are classed by <b>architecture</b> into <b>client-server</b> and <b>peer-to-peer</b>. Client-server: a central computer (the server) gives files and services, and the clients ask for them. Peer-to-peer: all the computers are equal, and each one can share with the others directly.",
+      "Do not mix the four ways of classing: by <b>size</b> (PAN, LAN, MAN, WAN), by <b>topology</b> (mesh, star, bus, ring), by <b>architecture</b> (client-server, peer-to-peer), by <b>medium</b> (wired, wireless)."
      ],
      "table": [
       [
-       "Device ‡",
-       "Job ‡"
+       "Device",
+       "Job (Book, Ch. 7)"
       ],
       [
-       "Network interface card (NIC)",
-       "The adapter in a computer that connects the computer to a network"
+       "Network adapter / NIC",
+       "Connects a PC to a network; called network interface card (NIC) when it is an expansion card"
       ],
       [
        "Hub",
-       "Center of a star; repeats what it receives to all connected devices"
+       "All data goes to all devices"
       ],
       [
        "Switch",
-       "Sends the data only to the appropriate device"
+       "Data goes to just the appropriate device"
       ],
       [
-       "Repeater",
-       "Regenerates a weak signal and passes it on"
+       "Router",
+       "Connects devices and networks and more efficiently delivers data (it chooses the path ‡)"
+      ],
+      [
+       "Wireless access point",
+       "Connects wireless devices to a wired network"
       ],
       [
        "Bridge",
        "Connects similar networks"
       ],
       [
-       "Router",
-       "Connects different networks (such as a LAN to a WAN) and chooses the path for the data"
+       "Gateway",
+       "Connects dissimilar networks (it converts between their protocols ‡)"
       ],
       [
-       "Gateway",
-       "Connects dissimilar networks and converts between their protocols"
+       "Repeater",
+       "Amplifies signals on a network so they can travel further"
+      ],
+      [
+       "Multiplexer / concentrator",
+       "Combines transmissions from multiple devices and separates them again at the destination"
       ],
       [
        "Modem",
-       "Converts between the digital signals of the computer and the signals of the line"
+       "Connects a computer to the Internet: dial-up, ISDN, DSL, cable, satellite"
       ]
      ],
      "fig": [
@@ -7047,17 +7677,17 @@ COURSES.ics = {
       "<b>Semantics</b>: interprets the meaning of the bits; knows which fields define what action.",
       "<b>Timing</b>: when data should be sent and what (which data is sent at that time), and the speed at which data should be sent or the speed at which it is being received.",
       "Example ‡: a rule says \"the first 8 bits are the sender's address\". Where the address starts and ends is syntax; that these bits mean an address is semantics; that the sender must not send faster than the receiver can read is timing.",
-      "Two timing methods asked in an exam ‡: <b>synchronous</b> transmission sends the data in blocks, timed so the receiver knows when they arrive; <b>asynchronous</b> transmission sends each piece when it is ready, marked with start and stop bits."
+      "Transmission timing (Book, Ch. 7): <b>synchronous</b> = sent at regular, specified intervals; <b>asynchronous</b> = sent when ready (each piece is marked with start and stop bits ‡); <b>isochronous</b> = sent at the same time as other, related, data. Synchronous was asked in Exam 2021/22."
      ]
     },
     {
      "h": "Guided media: the three cables",
      "pts": [
       "<b>Guided media</b> are those that provide a conduit from one device to another. They include <b>twisted-pair cable, coaxial cable, and fiber-optic cable</b>.",
-      "<b>Twisted-pair</b> ‡: pairs of insulated copper wires twisted around each other; the usual cable for telephone service inside homes and for many LANs.",
-      "<b>Coaxial</b> ‡: one copper core inside an insulator and a metal shield; known from cable television.",
-      "<b>Fiber-optic</b> ‡: thin glass or plastic fibers that carry data as <b>light</b>; used for high-speed communications.",
-      "Wired networks use guided media. <b>Wireless</b> networks send radio waves through the air (Wi-Fi, Bluetooth); this is called unguided media ‡. So \"wired networks use radio waves\" is False."
+      "<b>Twisted-pair</b>: pairs of insulated copper wires twisted around each other; the usual cable for telephone service inside homes and for many LANs.",
+      "<b>Coaxial</b>: one copper core inside an insulator and a metal shield; known from cable television.",
+      "<b>Fiber-optic</b>: thin glass or plastic fibers that carry data as <b>light</b>; used for high-speed communications.",
+      "Wired networks use guided media. <b>Wireless</b> networks send radio waves through the air (Wi-Fi, Bluetooth); this is called unguided media. So \"wired networks use radio waves\" is False."
      ]
     },
     {
@@ -7165,6 +7795,95 @@ COURSES.ics = {
      "figH": {
       "ic-url": "Take any URL apart"
      }
+    },
+    {
+     "h": "How data travels: signals, modem, bandwidth and timing (course book)",
+     "pts": [
+      "<b>Analog signal:</b> continuous waves that transmit information by altering the amplitude and frequency of the waves. <b>Digital signal:</b> a discrete pulse, either on or off, that conveys information in a binary form.",
+      "Drawback of analog: the signal <b>attenuates</b> (weakens) over long distances. Amplifiers boost it, but they also distort it and introduce noise.",
+      "<b>Modem</b> = <b>mo</b>dulator + <b>dem</b>odulator: a device which performs modulation (modifies the carrier wave) at one end and demodulation (reproduces the original signal) at the other. <b>Codec</b> (coder-decoder): converts analog signals to digital data, used mainly for voice.",
+      "<b>Why digital?</b> (1) Digital signals are easier to generate; (2) less distortion and interference; (3) easier to detect and correct errors; (4) digital circuits are more reliable, more flexible and cheaper.",
+      "<b>Bandwidth (throughput):</b> the amount of data that can be transmitted over a communications medium at one time. Higher bandwidth delivers data faster.",
+      "<b>Serial transmission:</b> one bit at a time. <b>Parallel transmission:</b> at least one byte at a time.",
+      "<b>Protocol</b> in the book: an agreed-upon standard for transmitting data between two devices. It specifies how devices physically connect, how data is packaged, how receivers acknowledge signals (<b>handshaking</b>) and how errors are handled."
+     ]
+    },
+    {
+     "h": "Uses of networks, and types by architecture and size (course book)",
+     "pts": [
+      "<b>Uses of computer networks</b> (6): share an Internet connection; share software, printers and other resources; facilitate VoIP, e-mail and video conferencing; work collaboratively; exchange files; connect computers and entertainment devices in a home.",
+      "<b>Three ways to identify a network:</b> topology (physical arrangement), architecture (the way they are designed to communicate), size (how large an area the network services).",
+      "<b>Client:</b> a PC or other device that requests and utilizes network resources. <b>Server:</b> a computer dedicated to processing client requests. <b>Peer-to-peer:</b> all computers at the same level.",
+      "The size table has three more names: intranet, extranet and VPN.",
+      "<b>Applications to know by name:</b> GPS (uses satellites and a receiver to find an exact location), telemedicine (medical information and services), telecommuting (work at home), video conferencing, collaborative computing, monitoring systems, satellite radio. A <b>dual-mode</b> phone works with more than one network, such as cellular and Wi-Fi ‡."
+     ],
+     "table": [
+      [
+       "Type",
+       "Definition (Book, Ch. 7)"
+      ],
+      [
+       "LAN",
+       "Covers a relatively small geographical area, such as a home, office building or school"
+      ],
+      [
+       "WAN",
+       "Covers a large geographical area; may consist of two or more LANs"
+      ],
+      [
+       "MAN",
+       "Designed for a metropolitan area, typically a city or county"
+      ],
+      [
+       "PAN",
+       "Connects the personal devices of one individual"
+      ],
+      [
+       "Intranet",
+       "Private network set up by an organization for use by its employees"
+      ],
+      [
+       "Extranet",
+       "Intranet that is at least partially accessible to authorized outsiders"
+      ],
+      [
+       "VPN",
+       "Secure paths over the Internet that give authorized users access to a private network"
+      ]
+     ]
+    },
+    {
+     "h": "Wireless media, protocols and standards (course book)",
+     "pts": [
+      "<b>Wireless media:</b> broadcast radio (short-range such as Bluetooth, medium-range such as Wi-Fi), microwave stations (earth based), communications satellites (in orbit), cellular radio (towers within cells; the call moves from tower to tower).",
+      "<b>Wired media:</b> twisted-pair (telephone and network connections), coaxial (thick center wire; networks, short-run telephone, cable television), fiber-optic (glass or fiber strands through which light passes; high-speed communications).",
+      "<b>Ethernet:</b> a widely used protocol for LANs, with a bus or star topology and twisted-pair or coaxial cables. The original runs at 10 Mbps, newer versions at 100 Mbps and 1 Gbps. It uses the procedure <b>CSMA/CD</b>.",
+      "<b>Token Ring:</b> usually used with a ring topology. The token circulates in <b>one direction</b>; it is either free or carries a message. Each device checks if the message is addressed to it, and can grab a free token to add a message.",
+      "<b>TCP/IP:</b> the protocol used for transferring data over the Internet. It uses <b>packet switching</b>: packets are sent separately and reassembled at the final destination.",
+      "<b>Wi-Fi (802.11):</b> family of wireless standards for wireless LANs. <b>Bluetooth:</b> very short range, within 10 meters, devices connect automatically and form piconets of up to 8. <b>WiMAX (802.16):</b> faster and greater range than Wi-Fi, up to 30 miles. <b>WAP:</b> delivers content such as Web pages to mobile devices."
+     ],
+     "table": [
+      [
+       "Wi-Fi standard",
+       "Speed",
+       "Frequency"
+      ],
+      [
+       "802.11b (original)",
+       "11 Mbps",
+       "2.4 GHz"
+      ],
+      [
+       "802.11a",
+       "about five times faster than b",
+       "5 GHz, not compatible with b"
+      ],
+      [
+       "802.11g",
+       "54 Mbps",
+       "2.4 GHz, compatible with b"
+      ]
+     ]
     }
    ],
    "cards": [
@@ -7225,19 +7944,19 @@ COURSES.ics = {
      "PAN 1 Mbps to 10 Mbps. LAN 100 Mbps to 10 Gbps. MAN 100 Mbps to 1 Gbps. WAN variable, 1 Mbps to 100 Gbps."
     ],
     [
-     "Hub and switch ‡",
+     "Hub and switch",
      "A hub repeats the data to all connected devices. A switch sends the data only to the appropriate device."
     ],
     [
-     "Bridge, gateway, router ‡",
+     "Bridge, gateway, router",
      "Bridge: connects similar networks. Gateway: connects dissimilar networks and converts between protocols. Router: connects different networks and chooses the path."
     ],
     [
-     "NIC ‡",
+     "NIC",
      "Network Interface Card: the adapter that connects a computer to a network."
     ],
     [
-     "Client-server and peer-to-peer ‡",
+     "Client-server and peer-to-peer",
      "Two classes of networks by architecture. Client-server: a central server serves the clients. Peer-to-peer: all computers are equal and share directly."
     ],
     [
@@ -7255,6 +7974,18 @@ COURSES.ics = {
     [
      "URI, URL, URN",
      "URL (Locator): gives the location of a resource. URN (Name): globally unique, persistent, independent of location. URI (Identifier): the collection of URLs and URNs."
+    ],
+    [
+     "Bandwidth (throughput)",
+     "The amount of data that can be transmitted over a communications medium at one time. Higher bandwidth delivers data faster."
+    ],
+    [
+     "Intranet, extranet, VPN",
+     "Intranet: private network for the employees. Extranet: intranet partly open to authorized outsiders. VPN: secure paths over the Internet to a private network."
+    ],
+    [
+     "Ethernet, Token Ring, TCP/IP",
+     "Ethernet: LANs, CSMA/CD. Token Ring: a token circulates in one direction. TCP/IP: the Internet, packet switching."
     ]
    ],
    "qa": [
@@ -7300,6 +8031,10 @@ COURSES.ics = {
     [
      "Name the parts of this URL: http://xxx.myplace.com:8080/shop/list.php?item=5&color=red#top",
      "resource_type (protocol): http\ndomain (host name): xxx.myplace.com\nport: 8080\nfilepathname: /shop/list.php (directory path /shop, resource name list.php)\nquerystring: item=5&color=red (two values sent to the server)\nanchor: top (a specific location inside the document)"
+    ],
+    [
+     "What is a telecommunications system? Why do we prefer digital transmission?",
+     "A telecommunications system is a combination of hardware and software that transmits information (text, data, graphics, and voice) from one location to another.\nWhy digital: digital signals are easier to generate; they suffer less distortion and interference; errors are easier to detect and correct; digital circuits are more reliable, more flexible and cheaper."
     ]
    ],
    "quiz": [
@@ -7632,15 +8367,15 @@ COURSES.ics = {
      "a": 1
     },
     {
-     "q": "In a peer-to-peer network, all the other computers depend on one central server for files and services. ‡",
+     "q": "In a peer-to-peer network, all the other computers depend on one central server for files and services.",
      "o": [
       [
        "True",
-       "That is the client-server architecture, where the clients ask a central server for what they need. ‡"
+       "That is the client-server architecture, where the clients ask a central server for what they need."
       ],
       [
        "False",
-       "Correct. In peer-to-peer all the computers are equal and share directly with each other. ‡"
+       "Correct. In peer-to-peer all the computers are equal and share directly with each other."
       ]
      ],
      "a": 1
@@ -7668,15 +8403,106 @@ COURSES.ics = {
      "a": 0
     },
     {
+     "q": "GPS systems are used only by the government.",
+     "o": [
+      [
+       "True",
+       "The word \"only\" is wrong: hikers, travelers and car drivers use GPS too."
+      ],
+      [
+       "False",
+       "Correct. GPS is used by the military, hikers, travelers and others who need to know their precise location, and it is common in cars."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 7 exercises"
+    },
+    {
+     "q": "With serial transmissions, each bit of data is sent individually.",
+     "o": [
+      [
+       "True",
+       "Correct. Serial means one bit at a time; parallel means at least one byte at a time."
+      ],
+      [
+       "False",
+       "False would describe parallel transmission, where at least one byte is sent at a time."
+      ]
+     ],
+     "a": 0,
+     "src": "Book, Ch. 7 exercises"
+    },
+    {
+     "q": "A router is a type of modem.",
+     "o": [
+      [
+       "True",
+       "They are two different devices, although some boxes contain both."
+      ],
+      [
+       "False",
+       "Correct. A router connects devices and networks and delivers data efficiently; a modem connects a computer to the Internet."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 7 exercises"
+    },
+    {
+     "q": "A(n) …………. is a network that transfers private information securely over the Internet or other public network.",
+     "o": [
+      [
+       "PAN",
+       "A personal area network joins the devices of one person, such as a phone and a portable PC."
+      ],
+      [
+       "Extranet",
+       "An extranet is an intranet partly open to authorized outsiders; the secure paths over the Internet are the VPN."
+      ],
+      [
+       "VPN",
+       "Correct. A virtual private network is a group of secure paths over the Internet to a private network."
+      ],
+      [
+       "MAN",
+       "A metropolitan area network is named by its size (a city), not by security."
+      ]
+     ],
+     "a": 2,
+     "src": "Book, Ch. 7 exercises"
+    },
+    {
+     "q": "A networking protocol that uses packet switching and is the protocol used with the Internet is ………….",
+     "o": [
+      [
+       "TCP/IP",
+       "Correct. Packets are sent separately and reassembled at the final destination."
+      ],
+      [
+       "Ethernet",
+       "Ethernet is a widely used wired LAN standard that uses CSMA/CD."
+      ],
+      [
+       "Bluetooth",
+       "Bluetooth is a standard for very short-range wireless connections, within 10 meters."
+      ],
+      [
+       "Token Ring",
+       "Token Ring is a LAN protocol for ring networks where a token circulates."
+      ]
+     ],
+     "a": 0,
+     "src": "Book, Ch. 7 exercises"
+    },
+    {
      "q": "Telecommunication system consists of:",
      "o": [
       [
        "Hardware",
-       "Hardware alone is not enough: the devices need software and rules (protocols) to communicate. ‡"
+       "Hardware alone is not enough: the devices need software and rules (protocols) to communicate."
       ],
       [
        "Software",
-       "Software alone cannot carry a signal; there must be devices and a medium between them. ‡"
+       "Software alone cannot carry a signal; there must be devices and a medium between them."
       ],
       [
        "Wires",
@@ -7684,7 +8510,7 @@ COURSES.ics = {
       ],
       [
        "Both a) and b)",
-       "Correct. A communication system has a sender, a receiver, a medium and a message, plus the protocol, which is a set of rules (L6, Components of a data communication system). The devices and medium are hardware and the protocol is carried out by software. ‡"
+       "Correct. The book: \"Telecommunications system: combination of hardware and software that transmits information (text, data, graphics, and voice) from one location to another\" (Book, Ch. 7)."
       ]
      ],
      "a": 3,
@@ -7730,7 +8556,7 @@ COURSES.ics = {
       ],
       [
        "Architecture",
-       "Correct. Client-server and peer-to-peer say which role each computer plays in the network (server, client, or equal peers), and this is called the network architecture. ‡"
+       "Correct. Client-server and peer-to-peer say which role each computer plays in the network (server, client, or equal peers), and this is called the network architecture. (Book, Ch. 7)"
       ]
      ],
      "a": 3,
@@ -7741,15 +8567,15 @@ COURSES.ics = {
      "o": [
       [
        "Modem",
-       "A modem converts signals so that a computer can use a line such as the telephone line; it is not the network adapter. ‡"
+       "The book defines the modem as the device that connects a computer to the Internet, not as the network adapter (Book, Ch. 7)."
       ],
       [
        "Switch",
-       "A switch sits in the middle of the network and forwards data between devices that are already attached. ‡"
+       "A switch sits in the middle of the network and forwards data between devices that are already attached."
       ],
       [
        "Network Interface Card",
-       "Correct. The network interface card (NIC) is the adapter inside the computer that connects it to the network; the other three are separate devices. ‡"
+       "Correct. The book: \"Network adapters: used to connect a PC to a network; also called network interface card (NIC) when in the form of an expansion card\" (Book, Ch. 7)."
       ],
       [
        "Router",
@@ -7779,11 +8605,11 @@ COURSES.ics = {
      "o": [
       [
        "True",
-       "Correct. A bridge connects two networks of the same type, that is networks that use the same protocol. The device for different networks is the gateway. ‡"
+       "Correct. A bridge connects two networks of the same type, that is networks that use the same protocol. The device for different networks is the gateway. (Book, Ch. 7)"
       ],
       [
        "False",
-       "Connecting networks that are different (dissimilar) is the job of a gateway, not of a bridge. ‡"
+       "Connecting networks that are different (dissimilar) is the job of a gateway, not of a bridge."
       ]
      ],
      "a": 0,
@@ -7794,11 +8620,11 @@ COURSES.ics = {
      "o": [
       [
        "True",
-       "Similar networks are connected with a bridge, as the sentence before this one in the paper says. ‡"
+       "Similar networks are connected with a bridge, as the sentence before this one in the paper says."
       ],
       [
        "False",
-       "Correct. A gateway connects networks that are different (dissimilar), because it converts between their protocols. ‡"
+       "Correct. A gateway connects networks that are different (dissimilar), because it converts between their protocols. (Book, Ch. 7)"
       ]
      ],
      "a": 1,
@@ -7836,7 +8662,7 @@ COURSES.ics = {
       ],
       [
        "False",
-       "Correct. Wired networks use guided media: twisted-pair, coaxial and fiber-optic cables (L6, Guided media). Radio waves through the air are used by wireless networks. ‡"
+       "Correct. Wired networks use guided media: twisted-pair, coaxial and fiber-optic cables (L6, Guided media). Radio waves through the air are used by wireless networks. (Book, Ch. 7)"
       ]
      ],
      "a": 1,
@@ -7847,11 +8673,11 @@ COURSES.ics = {
      "o": [
       [
        "Hub",
-       "A hub repeats everything it receives to all the connected devices, not just to the right one. ‡"
+       "A hub repeats everything it receives to all the connected devices, not just to the right one."
       ],
       [
        "Switch",
-       "Correct. A switch looks at the destination address and forwards the data only to the port of the appropriate device, while a hub sends it to all of them. ‡"
+       "Correct. The book: \"Hub: all data goes to all devices. Switch: data goes to just appropriate device\" (Book, Ch. 7)."
       ],
       [
        "Router",
@@ -7859,7 +8685,7 @@ COURSES.ics = {
       ],
       [
        "Network Interface Card",
-       "A network interface card connects one computer to the network; it does not choose where the data goes. ‡"
+       "A network interface card connects one computer to the network; it does not choose where the data goes."
       ]
      ],
      "a": 1,
@@ -7904,7 +8730,7 @@ COURSES.ics = {
       ],
       [
        "False",
-       "Correct. The traffic in a ring is unidirectional, so the token goes around in one direction only (L6, Ring topology)."
+       "Correct. The traffic in a ring is unidirectional, so the token goes around in one direction only (L6, Ring topology). (Book, Ch. 7: Token Ring)"
       ]
      ],
      "a": 1,
@@ -7915,7 +8741,7 @@ COURSES.ics = {
      "o": [
       [
        "True",
-       "Correct. This is the definition of synchronous transmission: data goes in timed blocks. ‡ In asynchronous transmission the data is sent when it is ready, with start and stop bits. ‡"
+       "Correct. The book: synchronous transmission is sent \"at regular, specified intervals\", and asynchronous transmission is \"sent when ready\" (Book, Ch. 7). So timed blocks are synchronous."
       ],
       [
        "False",
@@ -7930,11 +8756,11 @@ COURSES.ics = {
      "o": [
       [
        "True",
-       "Correct. Twisted-pair cable is one of the three guided media (L6, Guided media), and it is the traditional telephone wire inside homes. ‡"
+       "Correct. Twisted-pair cable is one of the three guided media (L6, Guided media), and it is the traditional telephone wire inside homes. (Book, Ch. 7)"
       ],
       [
        "False",
-       "Coaxial cable is known for cable television and fiber-optic for high-speed lines, not for the phone wires in the house. ‡"
+       "Coaxial cable is known for cable television and fiber-optic for high-speed lines, not for the phone wires in the house."
       ]
      ],
      "a": 0,
@@ -7945,11 +8771,11 @@ COURSES.ics = {
      "o": [
       [
        "True",
-       "Correct. Fiber-optic cable is one of the guided media (L6, Guided media). It carries data as light at very high speed. ‡"
+       "Correct. Fiber-optic cable is one of the guided media (L6, Guided media). It carries data as light at very high speed. (Book, Ch. 7)"
       ],
       [
        "False",
-       "It is the fastest of the three cables, and the class table gives it for MAN and WAN links (L6, PAN/LAN/MAN/WAN table). ‡"
+       "It is the fastest of the three cables, and the class table gives it for MAN and WAN links (L6, PAN/LAN/MAN/WAN table)."
       ]
      ],
      "a": 0,
@@ -8048,22 +8874,22 @@ COURSES.ics = {
       "<b>The role of the operating system</b> (Figure 4.2): the operating system and other systems software act as an <b>interface or buffer between application software and hardware</b>. The chain in the figure, with arrows both ways, is: users, application software, operating and systems software, hardware.",
       "So an application never reaches the hardware alone. A computer <b>cannot run on application software only</b>, however good it is, and mobile phones and media players need an operating system too (see the consumer appliance systems below).",
       "<b>Removing viruses is not an operating system function</b>: virus detection is a utility program. This is a repeated exam trap.",
-      "<b>Managing files</b> means creating, deleting, copying and moving files and folders, and backing up files on stable storage media. ‡",
-      "<b>Disk management</b> (asked in the exam, not in the slides) has three activities: <b>free space management, storage allocation, disk scheduling</b>. Backing up files is not one of them; it belongs to file management. ‡"
+      "<b>Managing files</b> means creating, deleting, copying and moving files and folders, and backing up files on stable storage media.",
+      "<b>Disk management</b> (asked in the exam, from the course book Ch. 5) has three activities: <b>free space management, storage allocation, disk scheduling</b>. Backing up files is not one of them; it belongs to file management."
      ]
     },
     {
      "h": "User interface, hardware independence, memory, processing tasks and access",
      "pts": [
-      "<b>User interface</b>, two kinds: (1) <b>command-based interfaces</b>, where you type commands; (2) <b>Graphical User Interfaces (GUIs)</b>, where you use windows, icons and a mouse. Most operating systems today use a GUI, not a command line. ‡",
+      "<b>User interface</b>, two kinds: (1) <b>command-based interfaces</b>, where you type commands; (2) <b>Graphical User Interfaces (GUIs)</b>, where you use windows, icons and a mouse. Most operating systems today use a GUI, not a command line.",
       "<b>Hardware independence</b> (Figure 4.3): the <b>Application Program Interface (API)</b> links application software to the operating system. The figure stacks application software on top, then the API links, then the operating system, then the computer system hardware. The programmer writes for the API, not for one particular hardware. ‡",
       "<b>Memory management</b> slide (Figure 4.4, the operating system controlling physical access to data): (1) the user prompts the application software for specific data, \"What is the price of TIBA35?\"; (2) the operating system translates this prompt into instructions for the hardware, \"Fetch TIBA35$ from hard disk, track 1, sector 7\"; (3) the hardware finds the data; (4) the operating system relays the data back to the user via the application software.",
-      "Managing memory means deciding which program and data sit in memory and where. Programs use logical (relative) addresses that the system maps to real ones, so the operating system does not give each program fixed absolute addresses. ‡",
+      "Managing memory means deciding which program and data sit in memory and where. The course book says: \"For program to be executed it must be <b>mapped to absolute addresses</b> and loaded into memory\" (Ch. 5). So the exam sentence \"Operating systems manage memory by assigning absolute addresses to programs\" is <b>True</b> (Exam 2024/25). The program itself is written with logical addresses, and gets the absolute ones when it is loaded or run ‡.",
       "<b>Multitasking</b>: <b>more than one program can run at a time using a single processor</b>.",
       "<b>Time-sharing</b>: <b>multiple users can simultaneously use the resources of a single processor</b>.",
       "<b>Scalability</b>: <b>easy adaptation to more users or tasks</b>.",
-      "<b>Access to system resources</b>: (1) <b>protection against unauthorized access</b>, (2) <b>logins and passwords</b>. A <b>firewall</b> does the same job for the network: it blocks access that is not allowed. ‡",
-      "<b>Words that the exam mixes with multitasking</b> ‡: <b>multithreading</b> runs several threads of one program; <b>multiprocessing</b> uses more than one processor; <b>parallel processing</b> splits one job over several processors; <b>co-processing</b> gives special work to a helper processor. Two finals asked for \"more than one program (task) at one time\" without offering multitasking; the closest offered choice was multiprocessing."
+      "<b>Access to system resources</b>: (1) <b>protection against unauthorized access</b>, (2) <b>logins and passwords</b>. A <b>firewall</b> does the same job for the network: it blocks access that is not allowed.",
+      "<b>Words that the exam mixes with multitasking</b> (definitions of the course book, Ch. 5): <b>multitasking</b> = work with more than one program (task) at one time; <b>multithreading</b> = run multiple threads for a program at one time; <b>multiprocessing</b> = multiple processors in a single computer, usually to process multiple jobs at one time; <b>parallel processing</b> = multiple processors, usually to process a single job faster; <b>co-processing</b> = special processors for specialized chores. Two finals printed the definition of multitasking without offering the word; the closest offered choice was multiprocessing."
      ],
      "fig": [
       "ic-os-request",
@@ -8235,7 +9061,7 @@ COURSES.ics = {
       "<b>Step 4, system configuration</b>: <b>Registry</b>: a <b>database that stores information about peripherals and software</b>. <b>Peripheral</b>: a device connected to a computer. <b>Driver</b>: a <b>utility program that makes peripheral devices function properly</b>. The system is configured from the registry, and drivers are loaded into memory.",
       "<b>Step 5, system utilities load</b> into memory: (1) volume control, (2) antivirus software, (3) PC card unplugging utility.",
       "<b>Step 6, users authentication</b>: authentication or user login occurs (<b>user name and password</b>), then the user interface starts, enabling user interaction with computer programs.",
-      "Sheet 1 has the statement that Load transfers \"from a storage device to <b>hardware</b>\", and its key says True. The lab definition says \"to <b>memory</b>\", so the statement is False by the lab."
+      "Sheet 1 has the statement that Load transfers \"from a storage device to <b>hardware</b>\", and the printed staff key says True. LAB 1 and the course book (Ch. 1) both say \"to <b>memory</b>\", so the statement is False by the definition."
      ],
      "fig": [
       "ic-boot"
@@ -8252,7 +9078,7 @@ COURSES.ics = {
      "pts": [
       "<b>Utility programs</b> are systems software that do support jobs for the computer itself, around the operating system; they are <b>not part of its core</b> (the kernel). ‡ The slide gives the examples in the table by sphere: personal, workgroup, enterprise (Table 4.3).",
       "Remember the three personal ones: <b>compress data</b> so it takes less hard disk space, <b>screen saver</b>, <b>virus detection software</b>.",
-      "Utilities that came only in the exams ‡: an <b>uninstall utility</b> removes a program with all its related files and settings, so no bits or pieces stay behind; a <b>file management</b> program copies, moves and deletes files; a <b>search program</b> finds files; a <b>disk management</b> program looks after the drive; a <b>system restore</b> utility returns to a previous configuration."
+      "More utilities, from the course book (Ch. 5): an <b>uninstall utility</b> removes a program without leaving bits and pieces behind; a <b>file management</b> program creates, copies, moves, renames and deletes files and folders; <b>search tools</b> find files; <b>diagnostic programs</b> evaluate the system and recommend fixes; <b>disk management</b> programs diagnose and repair problems of the hard drive; <b>System Restore</b> returns the PC to a previous configuration."
      ],
      "table": [
       [
@@ -8637,6 +9463,84 @@ COURSES.ics = {
      "figH": {
       "ic-malware": "How does each one travel?"
      }
+    },
+    {
+     "h": "Operating system activities and processing techniques (course book)",
+     "pts": [
+      "<b>Functions of an operating system</b> in the book: interfacing with users (typically via a GUI); booting the computer; configuring devices (device drivers, Plug and Play); managing and monitoring resources and jobs; file management; security (passwords, firewall, security patches).",
+      "The table gives the activities of each kind of management. Exam 2025/26 asked \"all of these are disk management activities <b>except</b>\": the answer came from the file column.",
+      "<b>Virtual memory:</b> memory-management technique that uses hard drive space as additional RAM. <b>Buffer:</b> area in RAM or on the hard drive designated to hold input and output on their way in or out of the system. <b>Spooling:</b> placing items in a buffer so they can be retrieved by the appropriate device (such as a printer) when needed.",
+      "<b>Personal OS:</b> installed on a single PC. <b>Server OS:</b> installed on a network server and controls access to network resources; the client PCs still use a personal OS.",
+      "<b>Names:</b> DOS (PC-DOS, MS-DOS; command line); Windows (Microsoft); Mac OS (Apple, based on UNIX); UNIX (1970s, midrange servers and mainframes, multiuser and multitasking); <b>Linux</b> (version of UNIX, free over the Internet, open source); NetWare (Novell, PC networks); Solaris (Sun).",
+      "<b>Mobile and embedded:</b> Windows Embedded, Windows Mobile, Android (Linux-based), Palm OS, Embedded Linux, Symbian OS. <b>Large computers:</b> z/OS, OS/390 and MVS of IBM; a group of linked Linux PCs = Linux supercluster.",
+      "<b>Backup:</b> a duplicate copy of data for use if the original is destroyed. <b>Compression program:</b> reduces the size of files (zip) to take less space or travel faster; the file must be unzipped. <b>Antivirus, antispyware, firewall</b> are the security programs."
+     ],
+     "table": [
+      [
+       "Memory management",
+       "File management",
+       "Disk management"
+      ],
+      [
+       "Keep track of which parts of memory are used, and by whom",
+       "File creation and deletion",
+       "Free space management"
+      ],
+      [
+       "Decide which processes to load when space becomes available",
+       "Directory creation and deletion",
+       "Storage allocation"
+      ],
+      [
+       "Allocate and deallocate memory space as needed",
+       "Support of primitives for manipulating files and directories",
+       "Disk scheduling"
+      ],
+      [
+       "",
+       "File backup on stable (nonvolatile) storage media",
+       ""
+      ]
+     ]
+    },
+    {
+     "h": "Software ownership and the application programs (course book)",
+     "pts": [
+      "<b>Software license:</b> an agreement that specifies the conditions under which a buyer of the program can use it. The table gives the four kinds of ownership.",
+      "<b>Installed software</b> must be installed on the PC before it can run. <b>Web-based software</b> runs directly from the Internet: free, or fee-based through an application service provider (ASP).",
+      "<b>Office suite:</b> word processing, spreadsheet, database and presentation graphics software sold as one package. Microsoft Office is a software suite.",
+      "<b>Editing</b> = changing the content of the document; <b>formatting</b> = changing its appearance (font size, color, margins). <b>Insertion point:</b> the current location in the document. <b>Word wrap:</b> the program moves to the next line by itself, so you do not press Enter at the end of every line.",
+      "<b>Spreadsheet:</b> values and data in rows and columns. <b>Cell</b> = where a row and a column meet (B4). <b>Worksheet</b> = one spreadsheet; <b>workbook</b> = multiple worksheets in one file. A cell holds a <b>label</b> (text), a <b>constant value</b> (number), a <b>formula</b> or a <b>function</b> (named programmed formula).",
+      "A formula begins with = and uses addresses: =B2+C2, <b>not</b> =600+200. <b>Relative reference</b> (B6) changes when the formula is copied; <b>absolute reference</b> ($B$6) does not. <b>What-if analysis:</b> change some numbers and see the results immediately.",
+      "<b>Presentation graphic:</b> an image designed to visually enhance a presentation. <b>Transitions:</b> special effects used between slides. <b>Painting</b> programs make bit-mapped images; <b>drawing</b> programs create images with mathematical formulas. Database words are in Lecture 5."
+     ],
+     "table": [
+      [
+       "Type",
+       "Copyrighted?",
+       "Rule (Book, Ch. 6)"
+      ],
+      [
+       "Commercial software",
+       "Yes",
+       "Developed for sale to others"
+      ],
+      [
+       "Shareware",
+       "Yes",
+       "Honor system: pay for it or uninstall it after the trial period"
+      ],
+      [
+       "Freeware",
+       "Yes",
+       "May be used free of charge"
+      ],
+      [
+       "Public domain software",
+       "No",
+       "May be used without restriction"
+      ]
+     ]
     }
    ],
    "cards": [
@@ -8727,6 +9631,22 @@ COURSES.ics = {
     [
      "Virus, e-mail virus, Trojan horse, worm",
      "Virus: attaches to real programs. E-mail virus: an attachment that mails itself to the address book. Trojan horse: claims to be one thing but does damage when run. Worm: uses networks and security holes to replicate."
+    ],
+    [
+     "Memory management: three activities",
+     "Keep track of which parts of memory are used and by whom; decide which processes to load; allocate and deallocate memory space as needed."
+    ],
+    [
+     "Virtual memory, buffer, spooling",
+     "Virtual memory: hard drive space used as additional RAM. Buffer: area that holds input and output on their way. Spooling: placing items in a buffer for a device such as a printer."
+    ],
+    [
+     "Shareware, freeware, public domain",
+     "Shareware: copyrighted, pay or uninstall after the trial. Freeware: copyrighted, free of charge. Public domain: not copyrighted, no restriction."
+    ],
+    [
+     "Relative and absolute cell reference",
+     "Relative (B6): adjusted as the formula is copied. Absolute ($B$6): not adjusted."
     ]
    ],
    "qa": [
@@ -8766,6 +9686,15 @@ COURSES.ics = {
     [
      "How do you know that you have a virus, and how do you avoid viruses?",
      "Signs: (1) lack of storage capability, (2) decrease in the speed of executing programs, (3) unexpected error messages, (4) halting the system.\nTips: (1) delete e-mails from unknown or suspicious sources, especially with files attached; (2) never open an attached file unless you know what it is, even if it appears to come from a friend; (3) download only from legitimate and reputable sources; (4) update your antivirus software at least every two weeks; (5) back up your files periodically."
+    ],
+    [
+     "Mention the steps of the booting process of a computer system.",
+     "1. The BIOS (basic input/output system) and setup program.\n2. The power-on-self-test (POST).\n3. The operating system loads.\n4. System configuration.\n5. System utilities load.\n6. Users authenticated.",
+     "Midterm 2021/22"
+    ],
+    [
+     "For which activities is the operating system responsible in memory, file and disk management?",
+     "Memory: keep track of which parts are used and by whom; decide which processes to load; allocate and deallocate space.\nFile: create and delete files and directories; support primitives for manipulating them; back up files on stable storage media.\nDisk: free space management; storage allocation; disk scheduling."
     ]
    ],
    "quiz": [
@@ -9135,6 +10064,142 @@ COURSES.ics = {
      "a": 3
     },
     {
+     "q": "Mobile devices, such as portable digital media players and mobile phones, typically require an operating system.",
+     "o": [
+      [
+       "True",
+       "Correct. There are mobile and embedded operating systems made for them, such as Windows Mobile, Android and Symbian OS."
+      ],
+      [
+       "False",
+       "Every one of these devices runs a mobile or embedded operating system, so False is wrong."
+      ]
+     ],
+     "a": 0,
+     "src": "Exam 2025/26 · Book, Ch. 5 exercises"
+    },
+    {
+     "q": "Windows Explorer is an operating system designed for mobile phones.",
+     "o": [
+      [
+       "True",
+       "The name is a trap: Windows Mobile is the operating system for phones, and Explorer manages files."
+      ],
+      [
+       "False",
+       "Correct. Windows Explorer is a file management program inside Windows; the system for phones is Windows Mobile."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 5 exercises"
+    },
+    {
+     "q": "Windows Mobile is a versatile operating system designed to be used on mainframes, servers, personal computers, and mobile phones.",
+     "o": [
+      [
+       "True",
+       "A system that runs on everything from phones to mainframes would be Linux; Windows Mobile is for mobile devices."
+      ],
+      [
+       "False",
+       "Correct. Windows Mobile is designed for handheld PCs, smart phones and other mobile devices only."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 5 exercises"
+    },
+    {
+     "q": "A memory-management technique that uses hard drive space as additional RAM is ………….",
+     "o": [
+      [
+       "spooling",
+       "Spooling places items in a buffer so that a device such as a printer can retrieve them when needed."
+      ],
+      [
+       "cache memory",
+       "Cache is very fast memory on or near the CPU, not a part of the hard drive."
+      ],
+      [
+       "a backup",
+       "A backup is a duplicate copy of data for use if the original is destroyed."
+      ],
+      [
+       "virtual memory",
+       "Correct. Part of the hard drive is used as if it were more RAM."
+      ]
+     ],
+     "a": 3,
+     "src": "Book, Ch. 5 exercises"
+    },
+    {
+     "q": "Changing the font size in a document is an example of a formatting operation.",
+     "o": [
+      [
+       "True",
+       "Correct. Formatting changes the appearance of the document: font, size, color, spacing, margins."
+      ],
+      [
+       "False",
+       "Changing the content would be editing; font size changes only the appearance."
+      ]
+     ],
+     "a": 0,
+     "src": "Book, Ch. 6 exercises"
+    },
+    {
+     "q": "In a word processing document, the Enter key is always pressed at the end of each screen line to move down to the next line.",
+     "o": [
+      [
+       "True",
+       "The word \"always\" is wrong, because word wrap moves to the next line without Enter."
+      ],
+      [
+       "False",
+       "Correct. Word wrap returns the insertion point to the next line automatically; Enter is for a new paragraph."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 6 exercises"
+    },
+    {
+     "q": "The formula =A2+B2 located in cell C2 would multiply the two cells to the left of cell C2.",
+     "o": [
+      [
+       "True",
+       "The addresses are right (A2 and B2 are to the left of C2), but the sign adds and does not multiply."
+      ],
+      [
+       "False",
+       "Correct. The + sign adds the two cells; a multiplication is written =A2*B2."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 6 exercises"
+    },
+    {
+     "q": "Copyrighted software that is distributed on the honor system, where consumers should either pay for it or uninstall it after the trial period, is ………….",
+     "o": [
+      [
+       "freeware",
+       "Freeware is copyrighted too, but it may be used free of charge with no payment after a trial."
+      ],
+      [
+       "shareware",
+       "Correct. The words \"honor system\" and \"trial period\" are its definition."
+      ],
+      [
+       "public domain software",
+       "Public domain software is not copyrighted at all and may be used without restriction."
+      ],
+      [
+       "commercial software",
+       "Commercial software is developed for sale; you pay before you use it."
+      ]
+     ],
+     "a": 1,
+     "src": "Book, Ch. 6 exercises"
+    },
+    {
      "q": "The programmer needs ................ To translate the programs into machine language.",
      "o": [
       [
@@ -9166,11 +10231,11 @@ COURSES.ics = {
       ],
       [
        "File management",
-       "File management is the job of organising files (create, copy, move, delete); it does not match the description. ‡"
+       "File management is the job of organising files (create, copy, move, delete); it does not match the description."
       ],
       [
        "Search program",
-       "A search program only finds files on the storage devices; it does not run any peripheral. ‡"
+       "A search program only finds files on the storage devices; it does not run any peripheral."
       ],
       [
        "Anti virus",
@@ -9231,19 +10296,19 @@ COURSES.ics = {
      "o": [
       [
        "Multithreading",
-       "Multithreading runs several threads of one program, not several separate programs. ‡"
+       "Multithreading runs several threads of one program, not several separate programs."
       ],
       [
        "Co processing",
-       "Co-processing gives special work to an extra helper processor; it is not about running several programs. ‡"
+       "Co-processing gives special work to an extra helper processor; it is not about running several programs."
       ],
       [
        "Multiprocessing",
-       "Correct. The right name is multitasking: more than one program can run at a time using a single processor (L7, Processing tasks). The paper does not offer it. Multiprocessing is the closest choice, because it is the only one about running several programs or processes at the same time. ‡"
+       "Correct. The sentence is the book's definition of multitasking, word for word (Book, Ch. 5), and the paper does not offer it. Multiprocessing is the closest: \"multiple jobs at one time\", while the others are about one program or one job. No official key exists."
       ],
       [
        "Parallel processing",
-       "Parallel processing splits one job over several processors to finish it faster. ‡"
+       "Parallel processing splits one job over several processors to finish it faster."
       ]
      ],
      "a": 2,
@@ -9277,19 +10342,19 @@ COURSES.ics = {
      "o": [
       [
        "backup files on stable storage media",
-       "Correct. Disk management means free space management, storage allocation and disk scheduling. Backing up files on stable storage media belongs to file management, so it is the exception. ‡"
+       "Correct. Disk management means free space management, storage allocation and disk scheduling. Backing up files on stable storage media belongs to file management, so it is the exception. (Book, Ch. 5)"
       ],
       [
        "Free space management",
-       "Keeping track of the free blocks of the disk is one of the three disk management activities. ‡"
+       "Keeping track of the free blocks of the disk is one of the three disk management activities."
       ],
       [
        "Storage allocation",
-       "Deciding which disk blocks each file gets is one of the three disk management activities. ‡"
+       "Deciding which disk blocks each file gets is one of the three disk management activities."
       ],
       [
        "Disk scheduling",
-       "Ordering the read and write requests to the disk is one of the three disk management activities. ‡"
+       "Ordering the read and write requests to the disk is one of the three disk management activities."
       ]
      ],
      "a": 0,
@@ -9323,19 +10388,19 @@ COURSES.ics = {
      "o": [
       [
        "Uninstall utility",
-       "Correct. An uninstall utility removes the program together with the related files and settings it left on the drive, so nothing stays behind. ‡"
+       "Correct. An uninstall utility removes the program together with the related files and settings it left on the drive, so nothing stays behind. (Book, Ch. 5)"
       ],
       [
        "File management program",
-       "A file management program only copies, moves or deletes files, so parts of the program can stay behind. ‡"
+       "A file management program only copies, moves or deletes files, so parts of the program can stay behind."
       ],
       [
        "Disk management program",
-       "A disk management program looks after the drive, for example checking or optimizing it; it does not remove one program. ‡"
+       "A disk management program looks after the drive, for example checking or optimizing it; it does not remove one program."
       ],
       [
        "Both b) and c)",
-       "Neither the file management nor the disk management program removes all the traces, so both together is wrong. ‡"
+       "Neither the file management nor the disk management program removes all the traces, so both together is wrong."
       ]
      ],
      "a": 0,
@@ -9361,30 +10426,15 @@ COURSES.ics = {
      "o": [
       [
        "True",
-       "A command line interface, where you type commands, was the normal way in old systems such as DOS, not in most systems today. ‡"
+       "A command line interface, where you type commands, was the normal way in old systems such as DOS, not in most systems today."
       ],
       [
        "False",
-       "Correct. The two interface kinds are command-based and graphical (L7, User interface), and most operating systems today, such as Windows, use a graphical user interface (GUI). ‡"
+       "Correct. The two interface kinds are command-based and graphical (L7, User interface), and most operating systems today, such as Windows, use a graphical user interface (GUI). (Book, Ch. 5)"
       ]
      ],
      "a": 1,
      "src": "Exam 2025/26, Exam 2022/23"
-    },
-    {
-     "q": "Mobile devices, such as portable digital media players and mobile phones, typically require an operating system.",
-     "o": [
-      [
-       "True",
-       "Correct. They have their own operating systems: the lecture lists consumer appliance systems such as Windows CE.NET, Pocket PC, Handheld PC and Palm OS (L7, Consumer appliance operating systems)."
-      ],
-      [
-       "False",
-       "Small size does not remove the need for an operating system: something must still manage the hardware and the apps (L7, Operating systems)."
-      ]
-     ],
-     "a": 0,
-     "src": "Exam 2025/26"
     },
     {
      "q": "What is the primary purpose of an operating system?",
@@ -9449,7 +10499,7 @@ COURSES.ics = {
       ],
       [
        "Firewall",
-       "A firewall blocks unauthorized access to the system; it does not create or delete files. ‡"
+       "A firewall blocks unauthorized access to the system; it does not create or delete files."
       ]
      ],
      "a": 1,
@@ -9464,7 +10514,7 @@ COURSES.ics = {
       ],
       [
        "Prevent unauthorized access to the system",
-       "Correct. A firewall checks the traffic between the computer and the network and blocks access that is not allowed. ‡ Protection against unauthorized access is an operating system duty (L7, Access to system resources)."
+       "Correct. The book: \"Firewalls can protect against someone accessing your PC via the Internet\", and many operating systems include one (Book, Ch. 5). Protection against unauthorized access is an operating system duty (L7, Access to system resources)."
       ],
       [
        "Compress files for storage",
@@ -9472,7 +10522,7 @@ COURSES.ics = {
       ],
       [
        "Restore the system to a previous configuration",
-       "Going back to an earlier configuration is the job of a system restore utility. ‡"
+       "Going back to an earlier configuration is the job of a system restore utility."
       ]
      ],
      "a": 1,
@@ -9483,14 +10533,14 @@ COURSES.ics = {
      "o": [
       [
        "True",
-       "A fixed absolute address for each program would stop the system from placing or moving it freely in memory. ‡"
+       "Correct. The course book says it under main-memory management: \"For program to be executed it must be mapped to absolute addresses and loaded into memory\" (Book, Ch. 5), and memory management is a duty of the operating system. The program is written with logical addresses and gets the absolute ones when it is loaded or run ‡. No official key exists."
       ],
       [
        "False",
-       "Correct. Programs are written with logical (relative) addresses, and the system maps them to real memory addresses when the program runs, so a program is not tied to fixed absolute addresses. ‡ The slides only say that the operating system manages system memory (L7, Memory management), so this item can be argued."
+       "False would fit only if the sentence said that the programmer fixes the absolute addresses in advance ‡; the book maps the program to absolute addresses when it is loaded."
       ]
      ],
-     "a": 1,
+     "a": 0,
      "src": "Exam 2024/25"
     },
     {
@@ -9525,7 +10575,7 @@ COURSES.ics = {
       ],
       [
        "Parallel processing",
-       "Parallel processing splits one job over several processors to finish it faster. ‡"
+       "Parallel processing splits one job over several processors to finish it faster."
       ]
      ],
      "a": 0,
@@ -9647,19 +10697,19 @@ COURSES.ics = {
      "o": [
       [
        "Uninstall the utility",
-       "Correct. An uninstall utility removes the program together with the related files and settings it left on the drive, so nothing stays behind. ‡"
+       "Correct. An uninstall utility removes the program together with the related files and settings it left on the drive, so nothing stays behind. (Book, Ch. 5)"
       ],
       [
        "File management program",
-       "A file management program only copies, moves or deletes files, so parts of the program can stay behind. ‡"
+       "A file management program only copies, moves or deletes files, so parts of the program can stay behind."
       ],
       [
        "Disk management program",
-       "A disk management program looks after the drive, for example checking or optimizing it; it does not remove one program. ‡"
+       "A disk management program looks after the drive, for example checking or optimizing it; it does not remove one program."
       ],
       [
        "Both b) and c)",
-       "Neither the file management nor the disk management program removes all the traces, so both together is wrong. ‡"
+       "Neither the file management nor the disk management program removes all the traces, so both together is wrong."
       ]
      ],
      "a": 0,
@@ -9754,7 +10804,7 @@ COURSES.ics = {
       "The slides write storing a value with an arrow: <span class=\"ltr\">GRADE ← (M1+M2+M3+M4)/4</span>. The lab writes = instead. Both mean: calculate the right side, then store it in the variable on the left. We use = here.",
       "The words we need: <b>Input</b> (or Read) gets values from the user, <b>Print</b> (or Output, Display) shows a result, <b>If ... then ... Else ... Endif</b> chooses, <b>While ... do ... End while</b> repeats.",
       "Before writing anything, find the <b>input(s)</b>, the <b>process(es)</b> and the <b>output(s)</b>. Example, area of a rectangle: input = width W and length L; process = A = L * W; output = A. \"Prompt for\" in a question means: print a message that asks the user, then input the value.",
-      "Every algorithm is built from <b>three constructs</b> (table): <b>sequence, selection, repetition</b> ‡. The circulated solution of Sheet 3 marks \"Input, output, process\", but those are the parts of a problem, not the constructs."
+      "Every algorithm is built from <b>three control structures</b> (table): <b>sequence, selection, repetition</b> (Book, Ch. 8). The printed staff solution of Sheet 3 marks \"Input, output, process\" for this question; the book lists those three as the components of the reasoning phase, not as the constructs. The answer stays sequence, selection, repetition."
      ],
      "table": [
       [
@@ -10176,6 +11226,50 @@ COURSES.ics = {
       "ic-mistakes": "Find the 5 mistakes in this drawing",
       "ic-run-exams": "The exam questions, drawn and tested"
      }
+    },
+    {
+     "h": "How to solve a problem: approaches and phases (course book)",
+     "pts": [
+      "<b>Three problem-solving approaches:</b> (1) <b>analytic</b>: used in mathematics and physics (formulas); (2) <b>algorithmic</b>: used by programmers for simple kinds of problems; (3) <b>heuristic</b>: used in the case of complex problems. The algorithmic and heuristic ones are used to develop computer programs.",
+      "All three have the same <b>four steps: problem, reasoning, solution, test</b>. The table shows them.",
+      "<b>Algorithm (book):</b> a sequence of <b>executable instructions</b> with three properties: no ambiguity between the instructions; no ambiguity about which instruction is to be executed next; execution ends after a finite number of steps. An executable instruction is one that can be carried out.",
+      "<b>Variable (identifier):</b> a name chosen by you for a memory location where data is stored. Choose names that say what they mean (mnemonic): basesum, area. Hidden problems in software are called <b>bugs</b>.",
+      "<b>Analytic example:</b> six identical computers cost $14,627.30 with $340.00 shipping and $724.00 tax. Net = 14627.30 − 340.00 − 724.00 = 13563.30, so one computer = 13563.30 / 6 = <b>$2260.55</b>. Test: 6 × 2260.55 + 340 + 724 = 14627.30. (The book prints 14,627.50 in the question but solves with 14,627.30.)"
+     ],
+     "table": [
+      [
+       "Phase",
+       "What you write (Book, Ch. 8)"
+      ],
+      [
+       "Problem",
+       "The situation that requires a solution"
+      ],
+      [
+       "Reasoning",
+       "A formal statement of the problem, then the inputs, the outputs and the processes"
+      ],
+      [
+       "Solution",
+       "The algorithm, as a flowchart or as pseudocode"
+      ],
+      [
+       "Test",
+       "Desk checking: try values by hand and confirm the result"
+      ]
+     ]
+    },
+    {
+     "h": "The four examples of the course book, solved and tested",
+     "pts": [
+      "<b>Area of a trapezoid</b> (sequence). Input: base1, base2, height. Output: area. Process: area = (base1 + base2) × height / 2.<pre>Step 1: INPUT base1, base2, height\nStep 2: basesum = base1 + base2\nStep 3: area = basesum * height / 2\nStep 4: OUTPUT area\nStep 5: STOP</pre><b>Test:</b> 10, 20, 15 gives 30 × 15 / 2 = <b>225</b>.",
+      "<b>Temperature conversion</b> (selection). Input: scale (f or c) and temperature.<pre>Step 1: INPUT scale\nStep 2: INPUT temperature\nStep 3: IF scale = \"f\" THEN\n     newTemp = 5/9 * (temperature - 32)\n   ELSE\n     newTemp = 9/5 * temperature + 32\nStep 4: OUTPUT newTemp\nStep 5: STOP</pre><b>Test:</b> f, 212 gives <b>100</b>; c, 100 gives <b>212</b>.",
+      "<b>Sales commission</b> (multiple selection). $8 per sale below the quota of 15, $12 per sale at the quota, $16 per sale above it.<pre>Step 1: INPUT sales\nStep 2: INPUT quota\nStep 3: IF sales &lt; quota THEN\n          rate = 8\n        ELSE IF sales = quota THEN\n          rate = 12\n        ELSE\n          rate = 16\nStep 4: commission = rate * sales\nStep 5: OUTPUT commission\nStep 6: STOP</pre><b>Test</b> with quota 15: 10 gives <b>80</b>; 15 gives <b>180</b>; 20 gives <b>320</b>. Try a value below, at and above the limit. Only one path is taken in each run (mutual exclusion).",
+      "<b>Commission for the whole staff</b> (repetition). The number of repetitions is known, so the book uses LOOP ... times.<pre>Step 1: INPUT numSalespeople\nStep 2: LOOP numSalespeople times\n   a. INPUT sales\n   b. IF sales &lt; quota THEN rate = 8\n      ELSE IF sales = quota THEN\n        rate = 12\n      ELSE rate = 16\n   c. commission = rate * sales\n   d. OUTPUT commission\nStep 3: STOP</pre>The quota is 15.",
+      "<b>Mistake in the book's flowchart of this example:</b> it starts with Count = 1, adds 1 at the end of each pass and repeats while Count &lt; NumSalesperson. With 3 people it handles only <b>2</b>. Write <b>Count ≤ NumSalesperson</b>, or start with Count = 0.",
+      "<b>Check the input:</b> the book says all input should be tested to be reasonable, for example a negative number of sales must be refused. Exam 2021/22 asked for exactly this (a height of zero or less).",
+      "The exercise list at the end of the chapter (11 problems) is the same as <b>Exercise 3</b>, solved in this lecture. Two of them came in finals: rectangle and circle (Exam 2024/25), factorial (Exam 2022/23). <b>Solve all 11.</b>"
+     ]
     }
    ],
    "cards": [
@@ -10229,7 +11323,7 @@ COURSES.ics = {
     ],
     [
      "Three algorithm constructs",
-     "Sequence, selection (IF), repetition (loop) ‡"
+     "Sequence, selection (IF), repetition (loop)"
     ],
     [
      "IF-THEN-ELSE structure",
@@ -10258,6 +11352,14 @@ COURSES.ics = {
     [
      "Start values: sum, counter, factorial",
      "Sum = 0, Count = 0 (or 1), Fact = 1. A product must never start with 0."
+    ],
+    [
+     "Three problem-solving approaches",
+     "Analytic: mathematics and physics (formulas). Algorithmic: simple kinds of problems, by programmers. Heuristic: complex problems."
+    ],
+    [
+     "Four phases of algorithmic problem solving",
+     "Problem, reasoning (inputs, outputs, processes), solution (flowchart or pseudocode), test (desk checking)."
     ]
    ],
    "qa": [
@@ -10379,7 +11481,7 @@ COURSES.ics = {
      "o": [
       [
        "a way to design a text-based algorithm",
-       "This describes pseudocode, which is text. The circulated solution marks this choice, but the lecture defines a flowchart as a diagram ‡"
+       "This describes pseudocode, which is text. The printed staff solution of Sheet 3 marks this choice, but Lecture 8 defines a flowchart as a diagram, so we keep the diagram."
       ],
       [
        "a diagram that represents a set of instructions",
@@ -10402,11 +11504,11 @@ COURSES.ics = {
      "o": [
       [
        "Sequence, selection, repetition",
-       "Correct. Every algorithm is built from steps in order, choices (IF) and loops ‡"
+       "Correct. The course book (Ch. 8) names the three control structures of an algorithm: sequence, selection and repetition."
       ],
       [
        "Input, output, process",
-       "These are the parts of a problem, not the ways of joining steps. The circulated solution marks this one, against the standard answer ‡"
+       "The book lists these as the components of the reasoning phase. The printed staff solution of Sheet 3 marks this choice, which disagrees with the book."
       ],
       [
        "Input/output, decision, terminator",
@@ -10759,6 +11861,50 @@ COURSES.ics = {
      "a": 3
     },
     {
+     "q": "Which problem-solving approach is used in the case of complex problems?",
+     "o": [
+      [
+       "The analytic approach",
+       "The analytic approach uses formulas, as in mathematics and physics problems."
+      ],
+      [
+       "The heuristic approach",
+       "Correct. The book gives the heuristic approach to complex problems."
+      ],
+      [
+       "The algorithmic approach",
+       "The algorithmic approach is for simple kinds of problems that have a normal solution."
+      ],
+      [
+       "Desk checking",
+       "Desk checking is the test phase, not an approach for solving problems."
+      ]
+     ],
+     "a": 1
+    },
+    {
+     "q": "A flowchart sets Count = 1, processes one person, adds 1 to Count, and repeats while Count &lt; N. For N = 3, how many people are processed?",
+     "o": [
+      [
+       "1",
+       "The loop does repeat once: after the first pass Count is 2, and 2 is less than 3."
+      ],
+      [
+       "3",
+       "Three passes need the condition Count ≤ 3, or a start from Count = 0."
+      ],
+      [
+       "2",
+       "Correct. After pass 1 Count = 2 (repeat), after pass 2 Count = 3 and 3 &lt; 3 is false."
+      ],
+      [
+       "4",
+       "The loop stops too early, not too late: it never reaches a fourth person."
+      ]
+     ],
+     "a": 2
+    },
+    {
      "q": "A sequential solution of any problem",
      "o": [
       [
@@ -10790,7 +11936,7 @@ COURSES.ics = {
     {
      "h": "What Python is, and your first two programs",
      "pts": [
-      "<b>Is this in the exam?</b> No paper we have (five finals and one midterm) asks a Python question. It is <b>lab work</b> (LAB 5, LAB 6, LAB 7) and Python is an objective of this year's course, so it can still enter a new exam or a lab test.",
+      "<b>Is this in the exam?</b> No paper we have (five finals and the midterms) asks a Python question. It is <b>lab work</b> (LAB 4, LAB 5, LAB 6, LAB 7), it is Chapter 9 of the course book and Python is an objective of this year's course, so it can still enter a new exam or a lab test.",
       "<b>What is Python?</b> Three points of the slides: (1) <b>Beginner-friendly</b>: its syntax resembles English, so newcomers grasp it quickly. (2) <b>Versatile</b>: from web development to AI, its applications span numerous fields. (3) <b>Community-driven</b>: a vast supportive community and extensive libraries make complex tasks simpler.",
       "<b>From flowchart to code.</b> The flowchart that prints \"Hello World!\" has three shapes joined by arrows: oval <b>START</b>, parallelogram <b>Print Hello World!</b>, oval <b>STOP</b>. In Python the whole program is one line: <code>print(\"Hello World!\")</code>",
       "<b>Your first Python program</b>, three steps: (1) Open editor. (2) Write code. (3) Run program.<pre>name = input(\"Enter your name: \")\nprint(\"Hello, \" + name + \"!\")</pre>Output:<pre>Enter your name: Mona\nHello, Mona!</pre><code>input()</code> shows a message and waits for the user, <code>=</code> stores what was typed in the variable <code>name</code>, and <code>+</code> joins strings together.",
@@ -11286,6 +12432,114 @@ COURSES.ics = {
       "ic-dict-ops": "One dictionary, eight lines of code",
       "ic-nested-dict": "From sampleDict down to history"
      }
+    },
+    {
+     "h": "LAB 4: Python, variables, types and casting",
+     "pts": [
+      "<b>History:</b> Python was started by <b>Guido van Rossum</b> as a hobby and is now widely spread. It is open source, free and versatile.",
+      "<b>Used for:</b> data science, machine learning, general software development. <b>Packages named in the lab:</b> NumPy, pandas, matplotlib, SciPy, scikit-learn, statsmodels.",
+      "<b>Jupyter notebooks:</b> easy to use, web-based, and combine text and code.",
+      "<b>Variables:</b> names are case sensitive and unique.<pre>firstNum = 4\nsecondNum = 5\nprint(firstNum * secondNum)\nsecondNum = 30\nprint(firstNum * secondNum)</pre>Output:<pre>20\n120</pre>",
+      "You cannot do arithmetic on variables of different types. With <code>x = 10</code> and <code>y = \"20\"</code>, <code>x + y</code> stops with:<pre>TypeError: unsupported operand\ntype(s) for +: 'int' and 'str'</pre>",
+      "<b>Casting</b> = converting a variable to a different type, with int(), float() and str(). <code>type(x)</code> tells the type.<pre>x = 10\ny = \"20\"\nprint(type(y))\nprint(x + int(y))</pre>Output:<pre>&lt;class 'str'&gt;\n30</pre>",
+      "<b>Quick quiz of the lab:</b> both values are text, so + joins them.<pre>x = \"10\"\ny = \"20\"\nprint(x + y)</pre>Output:<pre>1020</pre>"
+     ],
+     "table": [
+      [
+       "Type",
+       "Python name",
+       "Example"
+      ],
+      [
+       "Integer (no decimal point)",
+       "int",
+       "x = 124"
+      ],
+      [
+       "Float (decimal point)",
+       "float",
+       "x = 124.56"
+      ],
+      [
+       "String (text)",
+       "str",
+       "x = \"Hello world\""
+      ],
+      [
+       "Boolean",
+       "bool",
+       "True or False, for conditional statements"
+      ],
+      [
+       "None (an empty variable)",
+       "NoneType",
+       "x = None"
+      ]
+     ]
+    },
+    {
+     "h": "LAB 4: arithmetic, precedence and strings",
+     "pts": [
+      "The table shows the seven arithmetic operators with x = 7 and y = 2 ‡. <code>/</code> always gives a float, <code>//</code> gives the whole part and <code>%</code> gives the remainder.",
+      "<b>Order of operations:</b> parentheses, then exponents, then multiplication and division, then addition and subtraction.<pre>print(4 + 3**2)\nprint((4 + 3)**2)\nprint(16**2 / 4)</pre>Output:<pre>13\n49\n64.0</pre>",
+      "<b>Strings can be added and multiplied.</b><pre>print(\"Python\" + \" \" + \"rocks\")\nx = \"This can be\"\ny = \"repeated \"\nprint(x + \" \" + y*3 + \"!\")</pre>Output:<pre>Python rocks\nThis can be repeated repeated repeated !</pre>",
+      "In a notebook the last value is shown by itself, but in a <b>script</b> you must use <b>print()</b> to see a result.",
+      "<b>Comments</b> begin with #. Python ignores them. Use them to explain the code, or to switch a line off for a while without deleting it."
+     ],
+     "table": [
+      [
+       "Operator",
+       "Meaning",
+       "7 and 2"
+      ],
+      [
+       "+",
+       "Add",
+       "9"
+      ],
+      [
+       "-",
+       "Subtract",
+       "5"
+      ],
+      [
+       "*",
+       "Multiply",
+       "14"
+      ],
+      [
+       "/",
+       "Divide",
+       "3.5"
+      ],
+      [
+       "//",
+       "Whole part of the division",
+       "3"
+      ],
+      [
+       "%",
+       "Remainder",
+       "1"
+      ],
+      [
+       "**",
+       "Power",
+       "49"
+      ]
+     ]
+    },
+    {
+     "h": "Python in the course book: strings and lists",
+     "pts": [
+      "<b>Variable names:</b> letters, numbers and underscores only; may start with a letter or an underscore, <b>not a number</b>; no spaces; no Python keywords; short but descriptive (student_name is better than s_n). message_1 is right, 1_message is wrong.",
+      "<b>title()</b> makes each word begin with a capital letter; joining strings with + is called <b>concatenation</b>.<pre>first = \"ahmed\"\nlast = \"fathy\"\nfull = first + \" \" + last\nprint(\"Hello, \" + full.title() + \"!\")</pre>Output:<pre>Hello, Ahmed Fathy!</pre>",
+      "<b>str()</b> is needed to join a number with text; without it Python stops with a TypeError.<pre>age = 25\nprint(\"Happy \" + str(age) +\n      \"th Birthday!\")</pre>Output:<pre>Happy 25th Birthday!</pre>",
+      "<b>Negative index in a list:</b> -1 is the last item, -2 the one before it.<pre>colors = ['red', 'white', 'green',\n          'blue', 'yellow']\nprint(colors[0], colors[-1])\nprint(colors[-2], colors[-3])</pre>Output:<pre>red yellow\nblue green</pre>",
+      "<b>insert</b> puts an item at an index, <b>del</b> removes by index, <b>remove()</b> removes by value.<pre>cars = ['honda', 'skoda']\ncars.append('fiat')\ncars.insert(0, 'bmw')\nprint(cars)\ndel cars[1]\ncars.remove('fiat')\nprint(cars)</pre>Output:<pre>['bmw', 'honda', 'skoda', 'fiat']\n['bmw', 'skoda']</pre>",
+      "<b>sort()</b> changes the list permanently; <b>sorted()</b> only shows a sorted copy.<pre>cars = ['bmw', 'audi', 'toyota']\nprint(sorted(cars))\nprint(cars)\ncars.sort()\nprint(cars)</pre>Output:<pre>['audi', 'bmw', 'toyota']\n['bmw', 'audi', 'toyota']\n['audi', 'bmw', 'toyota']</pre>",
+      "<b>Copy a list</b> with a full slice [:]. The copy is a separate list.<pre>mine = ['Books', 'Pens']\nfriend = mine[:]\nfriend.append('Ruler')\nprint(mine)\nprint(friend)</pre>Output:<pre>['Books', 'Pens']\n['Books', 'Pens', 'Ruler']</pre>"
+     ]
     }
    ],
    "cards": [
@@ -11376,6 +12630,14 @@ COURSES.ics = {
     [
      "pop(\"k\") and popitem() on a dictionary",
      "pop(\"k\") removes the item with that key name. popitem() removes the last inserted item (a random one before version 3.7)."
+    ],
+    [
+     "Casting",
+     "Converting a variable to a different type with int(), float() or str(). Example: 10 + int(\"20\") gives 30."
+    ],
+    [
+     "sort() and sorted()",
+     "sort() changes the list permanently. sorted() shows a sorted copy and leaves the list as it was."
     ]
    ],
    "qa": [
@@ -11870,6 +13132,51 @@ COURSES.ics = {
      "a": 3
     },
     {
+     "q": "What is the output?<pre>x = \"10\"\ny = \"20\"\nprint(x + y)</pre>",
+     "o": [
+      [
+       "1020",
+       "Correct. Both values are strings, so + joins them one after the other."
+      ],
+      [
+       "30",
+       "30 needs numbers: print(int(x) + int(y)). Here the quotes make both values text."
+      ],
+      [
+       "TypeError",
+       "The error comes when a number and a string are added; here both are strings."
+      ],
+      [
+       "10 20",
+       "A space appears with print(x, y); the + sign adds no space."
+      ]
+     ],
+     "a": 0,
+     "src": "Lab sheet 4"
+    },
+    {
+     "q": "What is the output?<pre>print(7 % 2, 7 // 2, 7 / 2)</pre>",
+     "o": [
+      [
+       "3 1 3.5",
+       "The first two are swapped: % is the remainder and // is the whole part."
+      ],
+      [
+       "1 3 3",
+       "The single / always gives a float in Python 3, so the last value is 3.5."
+      ],
+      [
+       "1 3 3.5",
+       "Correct. The remainder is 1, the whole part is 3, and the real division is 3.5."
+      ],
+      [
+       "3.5 3 1",
+       "These are the right three values in the opposite order."
+      ]
+     ],
+     "a": 2
+    },
+    {
      "q": "Modern#Academy is a valid name for a C++ variable.",
      "o": [
       [
@@ -12313,6 +13620,19 @@ COURSES.ics = {
      "figH": {
       "ic-py-labs": "The lab programs and exam problems, running"
      }
+    },
+    {
+     "h": "The course book examples: in, range lists, prices and functions",
+     "pts": [
+      "<b>in</b> checks whether a value is in a list and gives True or False.<pre>top = ['mushrooms', 'onions']\nprint('mushrooms' in top)\nprint('pepperoni' in top)</pre>Output:<pre>True\nFalse</pre>",
+      "<b>and</b> needs both tests True; <b>or</b> needs at least one.<pre>a = 22\nb = 18\nprint(a &gt;= 21 and b &gt;= 21)\nprint(a &gt;= 21 or b &gt;= 21)</pre>Output:<pre>False\nTrue</pre>",
+      "<b>list(range())</b> makes a list of numbers; the end value is never included.<pre>print(list(range(1, 6)))\nprint(list(range(2, 11, 2)))</pre>Output:<pre>[1, 2, 3, 4, 5]\n[2, 4, 6, 8, 10]</pre>",
+      "<b>List comprehension:</b> a list built in one line. It gives the same final list as a loop with append.<pre>squares = [v**2 for v in range(1, 6)]\nprint(squares)</pre>Output:<pre>[1, 4, 9, 16, 25]</pre>If <code>print</code> stays <b>inside</b> the loop, as in the book's first version, the growing list is printed in every pass: [1], then [1, 4], and so on.",
+      "<b>Admission price</b> (if, elif, else). Only the first true branch runs.<pre>age = 12\nif age &lt; 4:\n    price = 0\nelif age &lt; 18:\n    price = 5\nelif age &lt; 65:\n    price = 10\nelse:\n    price = 5\nprint(\"Cost: $\" + str(price))</pre>Output:<pre>Cost: $5</pre>",
+      "<b>Exercise of the book: what is the output?</b> (the list is shortened here)<pre>available = ['mushrooms', 'olives',\n             'extra cheese']\nwanted = ['mushrooms', 'french fries',\n          'extra cheese']\nfor t in wanted:\n    if t in available:\n        print(\"Adding \" + t + \".\")\n    else:\n        print(\"Sorry, we don't have\",\n              t + \".\")\nprint(\"Finished making your pizza!\")</pre>Output:<pre>Adding mushrooms.\nSorry, we don't have french fries.\nAdding extra cheese.\nFinished making your pizza!</pre>In the book the last print is indented inside else, so there the \"Finished\" line appears only once, straight after the \"Sorry\" line, <b>before</b> \"Adding extra cheese.\"",
+      "<b>Functions of the book:</b> a function is a named block of code designed to do one specific job.<pre>def rectangle_area(length, width):\n    print('rectangle area =',\n          length * width)\n\nrectangle_area(100, 5)\nrectangle_area(30, 10)</pre>Output:<pre>rectangle area = 500\nrectangle area = 300</pre>",
+      "<b>Returning a value:</b> the text in triple quotes is a docstring that describes the function ‡.<pre>def full_name(first, last):\n    \"\"\"Return a full name.\"\"\"\n    name = first + \" \" + last\n    return name.title()\n\nprint(full_name(\"jimi\", \"hendrix\"))</pre>Output:<pre>Jimi Hendrix</pre>"
+     ]
     }
    ],
    "cards": [
@@ -12403,6 +13723,10 @@ COURSES.ics = {
     [
      "return",
      "Lets a function return a value to the caller: return 5 * x. print only shows a value on the screen."
+    ],
+    [
+     "List comprehension",
+     "A list built in one line: [v**2 for v in range(1, 6)] gives [1, 4, 9, 16, 25]."
     ]
    ],
    "qa": [
@@ -12854,6 +14178,28 @@ COURSES.ics = {
       ]
      ],
      "a": 1
+    },
+    {
+     "q": "What is the output?<pre>s = []\nfor v in range(1, 4):\n  s.append(v**2)\n  print(s)</pre>",
+     "o": [
+      [
+       "[1, 4, 9]",
+       "This is only the last line. The print is inside the loop, so it runs in every pass."
+      ],
+      [
+       "[1], [1, 4], [1, 4, 9] on three lines",
+       "Correct. The growing list is printed after each append."
+      ],
+      [
+       "1, 4, 9 on three lines",
+       "The program prints the list s, not the new item alone."
+      ],
+      [
+       "[1, 4, 9, 16] once",
+       "range(1, 4) stops before 4, so 16 is never added."
+      ]
+     ],
+     "a": 1
     }
    ]
   }
@@ -12862,7 +14208,7 @@ COURSES.ics = {
   {
    "title": "Final Exam 2025/2026",
    "meta": "First term 2025/2026 · 2 hours · 60 marks · CS 101 · 5 questions · calculator allowed · Prof. Mahmoud Gadallah, Dr. Mona Laqusha",
-   "note": "Transcribed word for word from two clear photos (pages 1 and 2). No official key exists; every answer was solved from the course material, and facts that are not in the slides end with ‡. Question 1, items 14 and 20, are the same question printed twice in the paper. \"Cash Memory\" is the paper's spelling of cache memory. In item 9 the correct term (multitasking) is not among the choices.",
+   "note": "Transcribed word for word from two clear photos (pages 1 and 2). No official key exists; every answer was solved from the course material, and facts that are in neither the slides nor the course book end with ‡. Question 1, items 14 and 20, are the same question printed twice in the paper. \"Cash Memory\" is the paper's spelling of cache memory. In item 9 the correct term (multitasking) is not among the choices. Eight of the ten True/False sentences of Question 2 are exercises of the course book, word for word (Chapters 1, 3, 4, 5 and 7).",
    "sections": [
     {
      "title": "Question 1 · Choose the correct answer",
@@ -12896,12 +14242,12 @@ COURSES.ics = {
         "Floppy Disk"
        ],
        "a": 2,
-       "why": "A flash disk is made of memory chips with no platters or access arms (L2, Flash disk). A solid state drive uses the same flash chips ‡, so both are electronic.",
+       "why": "A flash disk is made of memory chips with no platters or access arms (L2, Flash disk). A solid state drive uses the same flash chips, so both are electronic. (Book, Ch. 3)",
        "ow": [
-        "True, but not complete: flash memory also stores data electronically, so the choice that has both is better. ‡",
-        "True, but not complete: a solid state drive is also electronic, with no moving parts, so the choice that has both is better. ‡",
+        "True, but not complete: flash memory also stores data electronically, so the choice that has both is better.",
+        "True, but not complete: a solid state drive is also electronic, with no moving parts, so the choice that has both is better.",
         null,
-        "A floppy disk is a magnetic medium with a rotating disk, not an electronic one. ‡"
+        "A floppy disk is a magnetic medium with a rotating disk, not an electronic one."
        ]
       },
       {
@@ -12917,8 +14263,8 @@ COURSES.ics = {
        "why": "Driver: a utility program that makes peripheral devices function properly. This is the exact sentence of the lab (L7, Booting step 4, System configuration).",
        "ow": [
         null,
-        "File management is the job of organising files (create, copy, move, delete); it does not match the description. ‡",
-        "A search program only finds files on the storage devices; it does not run any peripheral. ‡",
+        "File management is the job of organising files (create, copy, move, delete); it does not match the description.",
+        "A search program only finds files on the storage devices; it does not run any peripheral.",
         "Antivirus software detects and removes viruses; it is a utility with a different job (L7, Utility programs)."
        ]
       },
@@ -12952,10 +14298,10 @@ COURSES.ics = {
        "a": 1,
        "why": "The control unit (CU) controls and co-ordinates the computer components: it reads the next instruction, gets the data and tells the ALU or the registers what to do (L2, Control unit).",
        "ow": [
-        "The decode unit only translates instructions into a form the ALU and FPU understand; it does not direct the other units. ‡",
+        "The decode unit only translates instructions into a form the ALU and FPU understand; it does not direct the other units.",
         null,
         "The bus interface unit only moves instructions and data between the CPU and the other hardware (L2, CPU interface unit).",
-        "The pre-fetch unit only orders the next instructions from cache or RAM before they are needed. ‡"
+        "The pre-fetch unit only orders the next instructions from cache or RAM before they are needed."
        ]
       },
       {
@@ -12986,10 +14332,10 @@ COURSES.ics = {
         "Both a) and b)"
        ],
        "a": 3,
-       "why": "A communication system has a sender, a receiver, a medium and a message, plus the protocol, which is a set of rules (L6, Components of a data communication system). The devices and medium are hardware and the protocol is carried out by software. ‡",
+       "why": "The book: \"Telecommunications system: combination of hardware and software that transmits information (text, data, graphics, and voice) from one location to another\" (Book, Ch. 7).",
        "ow": [
-        "Hardware alone is not enough: the devices need software and rules (protocols) to communicate. ‡",
-        "Software alone cannot carry a signal; there must be devices and a medium between them. ‡",
+        "Hardware alone is not enough: the devices need software and rules (protocols) to communicate.",
+        "Software alone cannot carry a signal; there must be devices and a medium between them.",
         "Wires are only one kind of medium, and a link can also be air (L6, Networks), so wires are not the whole system.",
         null
        ]
@@ -13004,9 +14350,9 @@ COURSES.ics = {
         "Speech recognition"
        ],
        "a": 3,
-       "why": "Speech recognition turns the spoken words that enter through the microphone into commands or text, so you dictate instead of typing. ‡",
+       "why": "The book: voice input systems (speech recognition systems) \"can be used to dictate text or commands into a PC\" (Book, Ch. 4).",
        "ow": [
-        "Optical character recognition turns a scanned page into text; it does not listen to the voice. ‡",
+        "Optical character recognition turns a scanned page into text; it does not listen to the voice.",
         "Speech synthesis is the opposite direction: the computer produces a spoken voice as output. ‡",
         "Image processing works on pictures; it does not turn spoken words into commands or text. ‡",
         null
@@ -13022,12 +14368,12 @@ COURSES.ics = {
         "Parallel processing"
        ],
        "a": 2,
-       "why": "The right name is multitasking: more than one program can run at a time using a single processor (L7, Processing tasks). The paper does not offer it. Multiprocessing is the closest choice, because it is the only one about running several programs or processes at the same time. ‡",
+       "why": "The sentence is the book's definition of multitasking, word for word (Book, Ch. 5), and the paper does not offer it. Multiprocessing is the closest: \"multiple jobs at one time\", while the others are about one program or one job. No official key exists.",
        "ow": [
-        "Multithreading runs several threads of one program, not several separate programs. ‡",
-        "Co-processing gives special work to an extra helper processor; it is not about running several programs. ‡",
+        "Multithreading runs several threads of one program, not several separate programs.",
+        "Co-processing gives special work to an extra helper processor; it is not about running several programs.",
         null,
-        "Parallel processing splits one job over several processors to finish it faster. ‡"
+        "Parallel processing splits one job over several processors to finish it faster."
        ]
       },
       {
@@ -13058,12 +14404,12 @@ COURSES.ics = {
         "Disk scheduling"
        ],
        "a": 0,
-       "why": "Disk management means free space management, storage allocation and disk scheduling. Backing up files on stable storage media belongs to file management, so it is the exception. ‡",
+       "why": "Disk management means free space management, storage allocation and disk scheduling. Backing up files on stable storage media belongs to file management, so it is the exception. (Book, Ch. 5)",
        "ow": [
         null,
-        "Keeping track of the free blocks of the disk is one of the three disk management activities. ‡",
-        "Deciding which disk blocks each file gets is one of the three disk management activities. ‡",
-        "Ordering the read and write requests to the disk is one of the three disk management activities. ‡"
+        "Keeping track of the free blocks of the disk is one of the three disk management activities.",
+        "Deciding which disk blocks each file gets is one of the three disk management activities.",
+        "Ordering the read and write requests to the disk is one of the three disk management activities."
        ]
       },
       {
@@ -13094,7 +14440,7 @@ COURSES.ics = {
         "Architecture"
        ],
        "a": 3,
-       "why": "Client-server and peer-to-peer say which role each computer plays in the network (server, client, or equal peers), and this is called the network architecture. ‡",
+       "why": "Client-server and peer-to-peer say which role each computer plays in the network (server, client, or equal peers), and this is called the network architecture. (Book, Ch. 7)",
        "ow": [
         "By size or coverage area networks are PAN, LAN, MAN and WAN, not client-server and peer-to-peer (L6, Categories of networks).",
         "A protocol is the set of rules that govern data communications, not a way of classing these two (L6, Protocols).",
@@ -13112,10 +14458,10 @@ COURSES.ics = {
         "Router"
        ],
        "a": 2,
-       "why": "The network interface card (NIC) is the adapter inside the computer that connects it to the network; the other three are separate devices. ‡",
+       "why": "The book: \"Network adapters: used to connect a PC to a network; also called network interface card (NIC) when in the form of an expansion card\" (Book, Ch. 7).",
        "ow": [
-        "A modem converts signals so that a computer can use a line such as the telephone line; it is not the network adapter. ‡",
-        "A switch sits in the middle of the network and forwards data between devices that are already attached. ‡",
+        "The book defines the modem as the device that connects a computer to the Internet, not as the network adapter (Book, Ch. 7).",
+        "A switch sits in the middle of the network and forwards data between devices that are already attached.",
         null,
         "A router connects different networks together and passes data between them, for example a LAN to a WAN. ‡"
        ]
@@ -13133,7 +14479,7 @@ COURSES.ics = {
        "why": "Graphics data are often stored as a bitmap, a grid of hundreds of thousands of dots, called pixels (L2, Sheet 4 Q3).",
        "ow": [
         "A program is stored as machine language instructions in 0s and 1s, not as a picture grid (L2, Sheet 4 Q1).",
-        "Audio is stored as numbers that describe the sound wave over time, not as pixels. ‡",
+        "Audio is stored as numbers that describe the sound wave over time, not as pixels.",
         null,
         "Text is stored with a coding system: ASCII, EBCDIC or Unicode (L2, Sheet 4 Q3)."
        ]
@@ -13202,12 +14548,12 @@ COURSES.ics = {
         "Both b) and c)"
        ],
        "a": 0,
-       "why": "An uninstall utility removes the program together with the related files and settings it left on the drive, so nothing stays behind. ‡",
+       "why": "An uninstall utility removes the program together with the related files and settings it left on the drive, so nothing stays behind. (Book, Ch. 5)",
        "ow": [
         null,
-        "A file management program only copies, moves or deletes files, so parts of the program can stay behind. ‡",
-        "A disk management program looks after the drive, for example checking or optimizing it; it does not remove one program. ‡",
-        "Neither the file management nor the disk management program removes all the traces, so both together is wrong. ‡"
+        "A file management program only copies, moves or deletes files, so parts of the program can stay behind.",
+        "A disk management program looks after the drive, for example checking or optimizing it; it does not remove one program.",
+        "Neither the file management nor the disk management program removes all the traces, so both together is wrong."
        ]
       },
       {
@@ -13220,10 +14566,10 @@ COURSES.ics = {
         "Router"
        ],
        "a": 2,
-       "why": "The network interface card (NIC) is the adapter inside the computer that connects it to the network; the other three are separate devices. ‡",
+       "why": "The book: \"Network adapters: used to connect a PC to a network; also called network interface card (NIC) when in the form of an expansion card\" (Book, Ch. 7).",
        "ow": [
-        "A modem converts signals so that a computer can use a line such as the telephone line; it is not the network adapter. ‡",
-        "A switch sits in the middle of the network and forwards data between devices that are already attached. ‡",
+        "The book defines the modem as the device that connects a computer to the Internet, not as the network adapter (Book, Ch. 7).",
+        "A switch sits in the middle of the network and forwards data between devices that are already attached.",
         null,
         "A router connects different networks together and passes data between them, for example a LAN to a WAN. ‡"
        ]
@@ -13258,17 +14604,17 @@ COURSES.ics = {
        "type": "tf",
        "q": "The smallest amount of space a file on a disk can take up is one cluster.",
        "a": 0,
-       "why": "The disk is divided into sectors, sectors are grouped into clusters, and the system gives a file whole clusters only, so even a tiny file uses one full cluster. ‡",
+       "why": "The disk is divided into sectors, sectors are grouped into clusters, and the system gives a file whole clusters only, so even a tiny file uses one full cluster. (Book, Ch. 3)",
        "ow": [
         null,
-        "A file cannot take part of a cluster: the rest of its last cluster stays reserved for it, so False is wrong. ‡"
+        "A file cannot take part of a cluster: the rest of its last cluster stays reserved for it, so False is wrong."
        ]
       },
       {
        "type": "tf",
        "q": "A hybrid hard drive contains both magnetic hard disks and optical discs.",
        "a": 1,
-       "why": "A hybrid hard drive contains magnetic hard disks and flash memory, which acts as a fast store; it has no optical discs. ‡",
+       "why": "A hybrid hard drive contains magnetic hard disks and flash memory, which acts as a fast store; it has no optical discs. ‡ The sentence is an exercise of the course book (Ch. 3), which prints no answer.",
        "ow": [
         "The magnetic part is right, but the second part is flash memory and not optical discs, so the sentence is not true. ‡",
         null
@@ -13278,9 +14624,9 @@ COURSES.ics = {
        "type": "tf",
        "q": "An ink-jet printer normally produces a better image than a laser printer.",
        "a": 1,
-       "why": "A laser printer normally gives the better quality: sharper print, and also faster printing. The lecture lists both as printer types (L2, Printer types). ‡",
+       "why": "The book says that the quality of the ink-jet printer is \"not quite as good as a laser printer\" (Book, Ch. 4).",
        "ow": [
-        "Ink-jet printers are popular because they are cheap and print colour, not because their normal output is better than laser. ‡",
+        "Ink-jet printers are popular because they are cheap and print colour, not because their normal output is better than laser.",
         null
        ]
       },
@@ -13288,9 +14634,9 @@ COURSES.ics = {
        "type": "tf",
        "q": "Most operating systems today use a command line interface.",
        "a": 1,
-       "why": "The two interface kinds are command-based and graphical (L7, User interface), and most operating systems today, such as Windows, use a graphical user interface (GUI). ‡",
+       "why": "The two interface kinds are command-based and graphical (L7, User interface), and most operating systems today, such as Windows, use a graphical user interface (GUI). (Book, Ch. 5)",
        "ow": [
-        "A command line interface, where you type commands, was the normal way in old systems such as DOS, not in most systems today. ‡",
+        "A command line interface, where you type commands, was the normal way in old systems such as DOS, not in most systems today.",
         null
        ]
       },
@@ -13318,19 +14664,19 @@ COURSES.ics = {
        "type": "tf",
        "q": "The Bridge is used to connect similar networks.",
        "a": 0,
-       "why": "A bridge connects two networks of the same type, that is networks that use the same protocol. The device for different networks is the gateway. ‡",
+       "why": "A bridge connects two networks of the same type, that is networks that use the same protocol. The device for different networks is the gateway. (Book, Ch. 7)",
        "ow": [
         null,
-        "Connecting networks that are different (dissimilar) is the job of a gateway, not of a bridge. ‡"
+        "Connecting networks that are different (dissimilar) is the job of a gateway, not of a bridge."
        ]
       },
       {
        "type": "tf",
        "q": "Gateway is a device used to connect similar networks.",
        "a": 1,
-       "why": "A gateway connects networks that are different (dissimilar), because it converts between their protocols. ‡",
+       "why": "A gateway connects networks that are different (dissimilar), because it converts between their protocols. (Book, Ch. 7)",
        "ow": [
-        "Similar networks are connected with a bridge, as the sentence before this one in the paper says. ‡",
+        "Similar networks are connected with a bridge, as the sentence before this one in the paper says.",
         null
        ]
       }
@@ -13394,7 +14740,7 @@ COURSES.ics = {
   {
    "title": "Final Exam 2024/2025",
    "meta": "First term 2024/2025 · 2 hours · 60 marks · CS 101 · 4 questions · no aids · Prof. Mahmoud Gadallah, Dr. Mohamed M. Elnabawy",
-   "note": "Transcribed word for word from two clear photos. The sheet carries a \"Model Answer\" stamp, but no answer is marked on it, so there is no official key here; every answer was solved from the course material, and facts that are not in the slides end with ‡. Q2 item 9 is printed \"The ALU The monitor is one of ...\"; the first two words are a printing slip. Q1 item 7 and Q2 item 6 can be argued, see their answers. \"EBCDC\" is the paper's spelling of EBCDIC.",
+   "note": "Transcribed word for word from two clear photos. The sheet carries a \"Model Answer\" stamp, but no answer is marked on it, so there is no official key here; every answer was solved from the course material, and facts that are in neither the slides nor the course book end with ‡. Q2 item 9 is printed \"The ALU The monitor is one of ...\"; the first two words are a printing slip. Q1 item 7 can be argued, and Q2 item 6 follows the sentence of the course book, see their answers. \"EBCDC\" is the paper's spelling of EBCDIC.",
    "sections": [
     {
      "title": "Q1 · Choose the Correct Answers",
@@ -13428,10 +14774,10 @@ COURSES.ics = {
         "Binary"
        ],
        "a": 2,
-       "why": "The sheet names three text codes: ASCII, EBCDIC and Unicode (L2, Sheet 4 Q3). Unicode is the one used by most modern programs, because it covers the characters of all written languages. ‡",
+       "why": "The book calls Unicode the newer code: a \"universal coding standard designed to represent text-based data written in any language\" (Book, Ch. 2). That is why most modern programs use it.",
        "ow": [
         "ASCII is an older code with 7 bits and only 128 characters, too few for the languages of the world. ‡",
-        "The paper means EBCDIC (it is misspelled): it is an 8-bit code that was made for IBM mainframe computers, not for most modern programs. ‡",
+        "The paper means EBCDIC (it is misspelled): it is an 8-bit code that was made for IBM mainframe computers, not for most modern programs.",
         null,
         "Binary is the number system under all the codes; it is not itself a coding system for text (L3, Binary)."
        ]
@@ -13503,9 +14849,9 @@ COURSES.ics = {
        "why": "A flash disk is a storage module made of flash memory chips, with no mechanical platters or access arms (L2, Flash disk). The USB drive is this device.",
        "ow": [
         "An optical disk (CD, DVD, Blu-ray) stores data with laser light (L2, Optical disk).",
-        "A floppy disk is a magnetic disk, not a memory chip. ‡",
+        "A floppy disk is a magnetic disk, not a memory chip.",
         null,
-        "Magnetic tape stores data on a long magnetic strip, not on chips. ‡"
+        "Magnetic tape stores data on a long magnetic strip, not on chips."
        ]
       },
       {
@@ -13541,7 +14887,7 @@ COURSES.ics = {
         "A utility program does a support job such as compressing files or detecting viruses, not this one (L7, Utility programs).",
         null,
         "Antivirus software detects and removes viruses; it is a utility with a different job (L7, Utility programs).",
-        "A firewall blocks unauthorized access to the system; it does not create or delete files. ‡"
+        "A firewall blocks unauthorized access to the system; it does not create or delete files."
        ]
       },
       {
@@ -13554,7 +14900,7 @@ COURSES.ics = {
         "Protocol"
        ],
        "a": 1,
-       "why": "Client-server and peer-to-peer say which role each computer plays in the network (server, client, or equal peers), and this is called the network architecture. ‡",
+       "why": "Client-server and peer-to-peer say which role each computer plays in the network (server, client, or equal peers), and this is called the network architecture. (Book, Ch. 7)",
        "ow": [
         "By size or coverage area networks are PAN, LAN, MAN and WAN, not client-server and peer-to-peer (L6, Categories of networks).",
         null,
@@ -13572,12 +14918,12 @@ COURSES.ics = {
         "Restore the system to a previous configuration"
        ],
        "a": 1,
-       "why": "A firewall checks the traffic between the computer and the network and blocks access that is not allowed. ‡ Protection against unauthorized access is an operating system duty (L7, Access to system resources).",
+       "why": "The book: \"Firewalls can protect against someone accessing your PC via the Internet\", and many operating systems include one (Book, Ch. 5). Protection against unauthorized access is an operating system duty (L7, Access to system resources).",
        "ow": [
         "Storage capacity grows only by adding storage devices or freeing space, not by a security program. ‡",
         null,
         "Compressing data so that it takes less disk space is the job of a utility program (L7, Utility programs).",
-        "Going back to an earlier configuration is the job of a system restore utility. ‡"
+        "Going back to an earlier configuration is the job of a system restore utility."
        ]
       }
      ]
@@ -13600,7 +14946,7 @@ COURSES.ics = {
        "type": "tf",
        "q": "Heat dissipation is a major concern in modern CPUs, often requiring fans or water-cooling systems",
        "a": 0,
-       "why": "A modern CPU packs a huge number of transistors in a small chip and gets very hot, so it needs a heat sink with a fan or a water-cooling system. ‡",
+       "why": "The book calls heat \"a continuing problem for CPU\": virtually all computers use fans and heat sinks, and water cooling systems are also available (Book, Ch. 2).",
        "ow": [
         null,
         "Without cooling the CPU slows down or stops to protect itself, so heat really is a major concern. ‡"
@@ -13639,11 +14985,11 @@ COURSES.ics = {
       {
        "type": "tf",
        "q": "Operating systems manage memory by assigning absolute addresses to programs.",
-       "a": 1,
-       "why": "Programs are written with logical (relative) addresses, and the system maps them to real memory addresses when the program runs, so a program is not tied to fixed absolute addresses. ‡ The slides only say that the operating system manages system memory (L7, Memory management), so this item can be argued.",
+       "a": 0,
+       "why": "The course book says it under main-memory management: \"For program to be executed it must be mapped to absolute addresses and loaded into memory\" (Book, Ch. 5), and memory management is a duty of the operating system. The program is written with logical addresses and gets the absolute ones when it is loaded or run ‡. No official key exists.",
        "ow": [
-        "A fixed absolute address for each program would stop the system from placing or moving it freely in memory. ‡",
-        null
+        null,
+        "False would fit only if the sentence said that the programmer fixes the absolute addresses in advance ‡; the book maps the program to absolute addresses when it is loaded."
        ]
       },
       {
@@ -13660,10 +15006,10 @@ COURSES.ics = {
        "type": "tf",
        "q": "Pipelining allows multiple instructions to be processed simultaneously.",
        "a": 0,
-       "why": "In pipelining a new instruction starts its first step before the previous one has finished, so several instructions are in different steps of the machine cycle at the same time. ‡",
+       "why": "In pipelining a new instruction starts its first step before the previous one has finished, so several instructions are in different steps of the machine cycle at the same time. (Book, Ch. 2)",
        "ow": [
         null,
-        "Without pipelining the CPU finishes one instruction before starting the next; pipelining exists exactly to overlap them. ‡"
+        "Without pipelining the CPU finishes one instruction before starting the next; pipelining exists exactly to overlap them."
        ]
       },
       {
@@ -13680,7 +15026,7 @@ COURSES.ics = {
        "type": "tf",
        "q": "Wired networks typically use radio waves to send data through the air",
        "a": 1,
-       "why": "Wired networks use guided media: twisted-pair, coaxial and fiber-optic cables (L6, Guided media). Radio waves through the air are used by wireless networks. ‡",
+       "why": "Wired networks use guided media: twisted-pair, coaxial and fiber-optic cables (L6, Guided media). Radio waves through the air are used by wireless networks. (Book, Ch. 7)",
        "ow": [
         "Radio waves in the air describe a wireless network such as Wi-Fi, the opposite of a wired one (L6, PAN/LAN/MAN/WAN table).",
         null
@@ -13726,12 +15072,12 @@ COURSES.ics = {
       {
        "type": "written",
        "q": "(A) State the factors that define the performance of a microprocessor, and then explain two of them.",
-       "ans": "<b>Factors</b> (L2, Sheet 4; the items with ‡ are not in the sheet):<br>1. Clock speed (measured in MHz or GHz)<br>2. Word size (32 or 64 bits)<br>3. Cache memory (its size and speed)<br>4. Bus speed and bus width ‡<br>5. Number of cores ‡<br>6. Techniques such as pipelining and parallel processing ‡<br><b>Explanation of two:</b><br><b>Clock speed:</b> the system clock is a timing mechanism that synchronizes the computer's operations. 1 Hz is one cycle per second, and 1 GHz is 1 billion cycles per second. For the same type of CPU, more cycles per second means more work per second.<br><b>Word size:</b> the amount of data that a CPU can manipulate at one time, typically 32 or 64 bits. A 64-bit CPU handles twice the data of a 32-bit CPU in one operation.<br><b>Another one you can explain, cache memory:</b> a special group of very fast memory chips located on or close to the CPU. The more often the needed data is found in it, the less the CPU waits for the slower RAM."
+       "ans": "<b>Factors</b>, as the course book lists them (Book, Ch. 2, Processing speed):<br>1. CPU clock speed (measured in MHz or GHz)<br>2. CPU architecture<br>3. Memory<br>4. Word size (typically 32 or 64 bits)<br>5. Cache memory (level 1 is the fastest, then level 2)<br>6. Bus width and bus speed<br><b>Explanation of two:</b><br><b>CPU clock speed:</b> higher CPU clock speed = more instructions processed per second. It is measured in megahertz (MHz) or gigahertz (GHz); 1 GHz is 1 billion cycles per second.<br><b>Word size:</b> the amount of data that a CPU can manipulate at one time, typically 32 or 64 bits.<br><b>Others you can explain. Cache memory:</b> a special group of very fast memory chips located on or close to the CPU; more cache memory typically = faster processing. <b>Bus width and bus speed:</b> a bus is an electronic path over which data can travel; its width is the number of wires, and width and speed together determine the throughput of the bus.<br>The printed solution of Midterm 2021/22 gives four of them for \"factors that speed up the CPU\": CPU clock, word size, cache memory, and bus width, bus speed and bandwidth."
       },
       {
        "type": "written",
        "q": "(B) Compare between SRAM and DRAM.",
-       "ans": "Both are kinds of RAM: volatile memory that loses its content when the power is off (L2, Primary memory). The details below are not in the available slides. ‡<br><b>1. Full name:</b> SRAM = Static RAM; DRAM = Dynamic RAM. ‡<br><b>2. How a bit is stored:</b> SRAM in a flip-flop circuit (usually 6 transistors); DRAM as a charge in a capacitor with 1 transistor. ‡<br><b>3. Refresh:</b> SRAM needs no refresh; DRAM must be refreshed again and again because the charge leaks. ‡<br><b>4. Speed:</b> SRAM is faster; DRAM is slower. ‡<br><b>5. Cost and size:</b> SRAM is more expensive and takes more space per bit; DRAM is cheaper and denser. ‡<br><b>6. Used for:</b> SRAM in the cache memory; DRAM in the main memory (the RAM modules). ‡"
+       "ans": "Both are kinds of RAM: volatile memory that loses its content when the power is off (L2, Primary memory). The details below are in neither the slides nor the course book. ‡<br><b>1. Full name:</b> SRAM = Static RAM; DRAM = Dynamic RAM. ‡<br><b>2. How a bit is stored:</b> SRAM in a flip-flop circuit (usually 6 transistors); DRAM as a charge in a capacitor with 1 transistor. ‡<br><b>3. Refresh:</b> SRAM needs no refresh; DRAM must be refreshed again and again because the charge leaks. ‡<br><b>4. Speed:</b> SRAM is faster; DRAM is slower. ‡<br><b>5. Cost and size:</b> SRAM is more expensive and takes more space per bit; DRAM is cheaper and denser. ‡<br><b>6. Used for:</b> SRAM in the cache memory; DRAM in the main memory (the RAM modules). ‡"
       },
       {
        "type": "written",
@@ -13905,7 +15251,7 @@ COURSES.ics = {
         null,
         "Time-sharing is about users: multiple users simultaneously use the resources of a single processor (L7, Processing tasks).",
         "Scalability means easy adaptation to more users or tasks (L7, Processing tasks).",
-        "Parallel processing splits one job over several processors to finish it faster. ‡"
+        "Parallel processing splits one job over several processors to finish it faster."
        ]
       },
       {
@@ -14519,7 +15865,7 @@ COURSES.ics = {
   {
    "title": "Final Exam 2022/2023",
    "meta": "First term 2022/2023 · 2 hours · 60 marks · CS 101 · 4 questions · Prof. Mahmoud Gadallah, Assoc. Prof. Hesham Aboelsoud",
-   "note": "Transcribed word for word from a scan of two photos (the page order in the file is reversed). No official key exists. The copy has faint pencil marks and calculations by a student, partly wrong, which were not used. \"Cash Memory\" is the paper's spelling of cache memory, and \"Uninstall the utility\" in item 2 means the uninstall utility. In item 13 the correct term (multitasking) is not among the choices.",
+   "note": "Transcribed word for word from a scan of two photos (the page order in the file is reversed). No official key exists. The copy has faint pencil marks and calculations by a student, partly wrong, which were not used. \"Cash Memory\" is the paper's spelling of cache memory, and \"Uninstall the utility\" in item 2 means the uninstall utility. In item 13 the correct term (multitasking) is not among the choices. Several True/False sentences are exercises of the course book, word for word.",
    "sections": [
     {
      "title": "Question 1 · Choose the correct answer",
@@ -14553,12 +15899,12 @@ COURSES.ics = {
         "Both b) and c)"
        ],
        "a": 0,
-       "why": "An uninstall utility removes the program together with the related files and settings it left on the drive, so nothing stays behind. ‡",
+       "why": "An uninstall utility removes the program together with the related files and settings it left on the drive, so nothing stays behind. (Book, Ch. 5)",
        "ow": [
         null,
-        "A file management program only copies, moves or deletes files, so parts of the program can stay behind. ‡",
-        "A disk management program looks after the drive, for example checking or optimizing it; it does not remove one program. ‡",
-        "Neither the file management nor the disk management program removes all the traces, so both together is wrong. ‡"
+        "A file management program only copies, moves or deletes files, so parts of the program can stay behind.",
+        "A disk management program looks after the drive, for example checking or optimizing it; it does not remove one program.",
+        "Neither the file management nor the disk management program removes all the traces, so both together is wrong."
        ]
       },
       {
@@ -14589,12 +15935,12 @@ COURSES.ics = {
         "Network Interface Card"
        ],
        "a": 1,
-       "why": "A switch looks at the destination address and forwards the data only to the port of the appropriate device, while a hub sends it to all of them. ‡",
+       "why": "The book: \"Hub: all data goes to all devices. Switch: data goes to just appropriate device\" (Book, Ch. 7).",
        "ow": [
-        "A hub repeats everything it receives to all the connected devices, not just to the right one. ‡",
+        "A hub repeats everything it receives to all the connected devices, not just to the right one.",
         null,
         "A router sends data between different networks; choosing the device inside the network is the job of the switch. ‡",
-        "A network interface card connects one computer to the network; it does not choose where the data goes. ‡"
+        "A network interface card connects one computer to the network; it does not choose where the data goes."
        ]
       },
       {
@@ -14628,8 +15974,8 @@ COURSES.ics = {
        "why": "Driver: a utility program that makes peripheral devices function properly. This is the exact sentence of the lab (L7, Booting step 4, System configuration).",
        "ow": [
         null,
-        "File management is the job of organising files (create, copy, move, delete); it does not match the description. ‡",
-        "A search program only finds files on the storage devices; it does not run any peripheral. ‡",
+        "File management is the job of organising files (create, copy, move, delete); it does not match the description.",
+        "A search program only finds files on the storage devices; it does not run any peripheral.",
         "Antivirus software detects and removes viruses; it is a utility with a different job (L7, Utility programs)."
        ]
       },
@@ -14661,7 +16007,7 @@ COURSES.ics = {
         "Protocol"
        ],
        "a": 1,
-       "why": "Client-server and peer-to-peer say which role each computer plays in the network (server, client, or equal peers), and this is called the network architecture. ‡",
+       "why": "Client-server and peer-to-peer say which role each computer plays in the network (server, client, or equal peers), and this is called the network architecture. (Book, Ch. 7)",
        "ow": [
         "By size or coverage area networks are PAN, LAN, MAN and WAN, not client-server and peer-to-peer (L6, Categories of networks).",
         null,
@@ -14699,10 +16045,10 @@ COURSES.ics = {
        "a": 1,
        "why": "The control unit (CU) controls and co-ordinates the computer components: it reads the next instruction, gets the data and tells the ALU or the registers what to do (L2, Control unit).",
        "ow": [
-        "The decode unit only translates instructions into a form the ALU and FPU understand; it does not direct the other units. ‡",
+        "The decode unit only translates instructions into a form the ALU and FPU understand; it does not direct the other units.",
         null,
         "The bus interface unit only moves instructions and data between the CPU and the other hardware (L2, CPU interface unit).",
-        "The pre-fetch unit only orders the next instructions from cache or RAM before they are needed. ‡"
+        "The pre-fetch unit only orders the next instructions from cache or RAM before they are needed."
        ]
       },
       {
@@ -14733,9 +16079,9 @@ COURSES.ics = {
         "Speech recognition"
        ],
        "a": 3,
-       "why": "Speech recognition turns the spoken words that enter through the microphone into commands or text, so you dictate instead of typing. ‡",
+       "why": "The book: voice input systems (speech recognition systems) \"can be used to dictate text or commands into a PC\" (Book, Ch. 4).",
        "ow": [
-        "Optical character recognition turns a scanned page into text; it does not listen to the voice. ‡",
+        "Optical character recognition turns a scanned page into text; it does not listen to the voice.",
         "Speech synthesis is the opposite direction: the computer produces a spoken voice as output. ‡",
         "Image processing works on pictures; it does not turn spoken words into commands or text. ‡",
         null
@@ -14751,12 +16097,12 @@ COURSES.ics = {
         "Parallel processing"
        ],
        "a": 2,
-       "why": "The right name is multitasking: more than one program can run at a time using a single processor (L7, Processing tasks). The paper does not offer it. Multiprocessing is the closest choice, because it is the only one about running several programs or processes at the same time. ‡",
+       "why": "The sentence is the book's definition of multitasking, word for word (Book, Ch. 5), and the paper does not offer it. Multiprocessing is the closest: \"multiple jobs at one time\", while the others are about one program or one job. No official key exists.",
        "ow": [
-        "Multithreading runs several threads of one program, not several separate programs. ‡",
-        "Co-processing gives special work to an extra helper processor; it is not about running several programs. ‡",
+        "Multithreading runs several threads of one program, not several separate programs.",
+        "Co-processing gives special work to an extra helper processor; it is not about running several programs.",
         null,
-        "Parallel processing splits one job over several processors to finish it faster. ‡"
+        "Parallel processing splits one job over several processors to finish it faster."
        ]
       },
       {
@@ -14787,10 +16133,10 @@ COURSES.ics = {
         "Router"
        ],
        "a": 2,
-       "why": "The network interface card (NIC) is the adapter inside the computer that connects it to the network; the other three are separate devices. ‡",
+       "why": "The book: \"Network adapters: used to connect a PC to a network; also called network interface card (NIC) when in the form of an expansion card\" (Book, Ch. 7).",
        "ow": [
-        "A modem converts signals so that a computer can use a line such as the telephone line; it is not the network adapter. ‡",
-        "A switch sits in the middle of the network and forwards data between devices that are already attached. ‡",
+        "The book defines the modem as the device that connects a computer to the Internet, not as the network adapter (Book, Ch. 7).",
+        "A switch sits in the middle of the network and forwards data between devices that are already attached.",
         null,
         "A router connects different networks together and passes data between them, for example a LAN to a WAN. ‡"
        ]
@@ -14805,7 +16151,7 @@ COURSES.ics = {
        "type": "tf",
        "q": "Wired networks typically use radio waves to send data through the air.",
        "a": 1,
-       "why": "Wired networks use guided media: twisted-pair, coaxial and fiber-optic cables (L6, Guided media). Radio waves through the air are used by wireless networks. ‡",
+       "why": "Wired networks use guided media: twisted-pair, coaxial and fiber-optic cables (L6, Guided media). Radio waves through the air are used by wireless networks. (Book, Ch. 7)",
        "ow": [
         "Radio waves in the air describe a wireless network such as Wi-Fi, the opposite of a wired one (L6, PAN/LAN/MAN/WAN table).",
         null
@@ -14885,7 +16231,7 @@ COURSES.ics = {
        "type": "tf",
        "q": "UPC is a type of barcode.",
        "a": 0,
-       "why": "UPC means Universal Product Code: the barcode printed on the products in shops. ‡ The barcode reader that reads it is an input device (L2, Example of input devices).",
+       "why": "The book lists the common types of barcode: Universal Product Code (UPC), Code 39 and POSTNET code (Book, Ch. 4). The barcode reader is an input device (L2, Example of input devices).",
        "ow": [
         null,
         "It is the best known product barcode, read by the scanner at the shop counter, so False is wrong. ‡"
@@ -14895,9 +16241,9 @@ COURSES.ics = {
        "type": "tf",
        "q": "Most operating systems today use a command line interface.",
        "a": 1,
-       "why": "The two interface kinds are command-based and graphical (L7, User interface), and most operating systems today, such as Windows, use a graphical user interface (GUI). ‡",
+       "why": "The two interface kinds are command-based and graphical (L7, User interface), and most operating systems today, such as Windows, use a graphical user interface (GUI). (Book, Ch. 5)",
        "ow": [
-        "A command line interface, where you type commands, was the normal way in old systems such as DOS, not in most systems today. ‡",
+        "A command line interface, where you type commands, was the normal way in old systems such as DOS, not in most systems today.",
         null
        ]
       }
@@ -15015,7 +16361,7 @@ COURSES.ics = {
        "type": "tf",
        "q": "In a ring network topology, token circulates in two directions.",
        "a": 1,
-       "why": "The traffic in a ring is unidirectional, so the token goes around in one direction only (L6, Ring topology).",
+       "why": "The traffic in a ring is unidirectional, so the token goes around in one direction only (L6, Ring topology). (Book, Ch. 7: Token Ring)",
        "ow": [
         "The lecture gives the unidirectional traffic as the disadvantage of the ring, so two directions is wrong (L6, Ring topology).",
         null
@@ -15035,7 +16381,7 @@ COURSES.ics = {
        "type": "tf",
        "q": "In synchronous transmission, data is sent in blocks and the blocks are timed so that the receiving device knows when they will arrive.",
        "a": 0,
-       "why": "This is the definition of synchronous transmission: data goes in timed blocks. ‡ In asynchronous transmission the data is sent when it is ready, with start and stop bits. ‡",
+       "why": "The book: synchronous transmission is sent \"at regular, specified intervals\", and asynchronous transmission is \"sent when ready\" (Book, Ch. 7). So timed blocks are synchronous.",
        "ow": [
         null,
         "Sending each piece whenever it is ready, with start and stop bits, is asynchronous transmission, not this. ‡"
@@ -15045,10 +16391,10 @@ COURSES.ics = {
        "type": "tf",
        "q": "The type of cable used inside most homes for telephone service is Twisted-pair cable.",
        "a": 0,
-       "why": "Twisted-pair cable is one of the three guided media (L6, Guided media), and it is the traditional telephone wire inside homes. ‡",
+       "why": "Twisted-pair cable is one of the three guided media (L6, Guided media), and it is the traditional telephone wire inside homes. (Book, Ch. 7)",
        "ow": [
         null,
-        "Coaxial cable is known for cable television and fiber-optic for high-speed lines, not for the phone wires in the house. ‡"
+        "Coaxial cable is known for cable television and fiber-optic for high-speed lines, not for the phone wires in the house."
        ]
       },
       {
@@ -15085,10 +16431,10 @@ COURSES.ics = {
        "type": "tf",
        "q": "Fiber-optic cable used for high-speed communications.",
        "a": 0,
-       "why": "Fiber-optic cable is one of the guided media (L6, Guided media). It carries data as light at very high speed. ‡",
+       "why": "Fiber-optic cable is one of the guided media (L6, Guided media). It carries data as light at very high speed. (Book, Ch. 7)",
        "ow": [
         null,
-        "It is the fastest of the three cables, and the class table gives it for MAN and WAN links (L6, PAN/LAN/MAN/WAN table). ‡"
+        "It is the fastest of the three cables, and the class table gives it for MAN and WAN links (L6, PAN/LAN/MAN/WAN table)."
        ]
       },
       {
@@ -15105,7 +16451,7 @@ COURSES.ics = {
        "type": "tf",
        "q": "Unicode stands for (universal International coding).",
        "a": 0,
-       "why": "Unicode is described as a universal international coding standard: one code for the text of all languages. ‡ The sheet lists it with ASCII and EBCDIC as a code for text data (L2, Sheet 4 Q3). The word \"stands for\" is loose, because Unicode is a name and not an abbreviation, so this item can be argued; with no official key, True is the safer reading.",
+       "why": "The book calls Unicode a \"universal coding standard\" (Book, Ch. 2), and its exercise calls it \"an international coding system for text-based data using any written language\", so the course reads the name this way. The word \"stands for\" is loose, because Unicode is a name and not an abbreviation ‡.",
        "ow": [
         null,
         "The phrase gives the idea behind the name: universal and international, unlike ASCII, which covers only 128 characters. ‡"
@@ -15333,6 +16679,104 @@ COURSES.ics = {
        "type": "written",
        "q": "Design a program, using flowchart and C++ code, which inputs from the user a student's height in cm. The program should display \"Tall\" if the height is greater than or equal to 175 and display \"Short\" if the height is less than 175. (Display an error message if the height entered is zero or less).",
        "ans": "<b>Flowchart</b> (L8, Nested IF)<br><pre>( Start )\n    |\n/ Print \"Enter height in cm: \" /\n    |\n/ Input height /\n    |\n&lt; height &lt;= 0 ? &gt;\n  Yes: / Print \"Error\" / -&gt; ( End )\n    | No\n&lt; height &gt;= 175 ? &gt;\n  Yes: / Print \"Tall\" /\n  No : / Print \"Short\" /\n    | (both branches join)\n( End )</pre><br>Shapes: ( ) = oval, / / = parallelogram, [ ] = rectangle, &lt; &gt; = diamond.<br><b>C++ code</b> (compiled and tested) ‡<br><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n  float height;\n  cout &lt;&lt; \"Enter height in cm: \";\n  cin &gt;&gt; height;\n  if (height &lt;= 0)\n    cout &lt;&lt; \"Error: invalid height\";\n  else if (height &gt;= 175)\n    cout &lt;&lt; \"Tall\";\n  else\n    cout &lt;&lt; \"Short\";\n  return 0;\n}</pre><br><b>Output of the test runs:</b> 180 gives Tall, 175 gives Tall, 160.5 gives Short, 0 gives Error: invalid height, −5 gives Error: invalid height.<br>The error check must come first; without it a height of 0 or less would print \"Short\". This year the course uses Python; the same logic there is if / elif / else (L10, Conditions)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Midterm Exam 2021/2022 · Form A",
+   "meta": "First term 2021/2022 · 1 hour · 20 marks · CS 101 · 2 questions · model A · Dr. Mona Lackousha",
+   "note": "Transcribed word for word from a printed copy that has the solution typed under each question. The answers here are that printed solution, completed where the question needs a step. Every answer was checked again against the lectures and the course book. Term 1, 1 hour. The header is cut at the left edge of the scan; a few cut letters were completed.",
+   "sections": [
+    {
+     "title": "Question 1",
+     "marks": "10 marks (5 + 5 as printed)",
+     "items": [
+      {
+       "type": "written",
+       "q": "1- What are the parts of CPU?",
+       "ans": "(L2, CPU; Book, Ch. 1)<br>1. <b>ALU</b> (Arithmetic Logic Unit): performs arithmetic and Boolean logical operations.<br>2. <b>CU</b> (Control Unit): controls processing of instructions, controls movement of data within the CPU.<br>3. <b>Interface Unit:</b> moves instructions and data between the CPU and other hardware components.<br>4. <b>Bus:</b> bundle of wires that carry signals and power between different components.<br>Lecture 1 counts the parts as ALU, control unit and registers. If you write the four above, add the registers in one line: very fast memory inside the CPU.",
+       "key": "The printed solution gives these four: ALU, CU, Interface Unit, Bus."
+      },
+      {
+       "type": "written",
+       "q": "2- Mention steps of booting process of Computer System?",
+       "ans": "(L7, Starting the computer; Book, Ch. 1)<br>1. The BIOS (basic input/output system) and setup program.<br>2. The power-on-self-test (POST).<br>3. The operating system loads.<br>4. System configuration.<br>5. System utilities load.<br>6. Users authenticated.",
+       "key": "The printed solution gives these six steps in this order."
+      },
+      {
+       "type": "written",
+       "q": "3- Convert the following number: (736)<sub>10</sub> = ( ____ )<sub>8</sub>",
+       "ans": "Divide by 8 and read the remainders from bottom to top (L3, Decimal to octal).<pre>736 / 8 = 92  r 0\n 92 / 8 = 11  r 4\n 11 / 8 =  1  r 3\n  1 / 8 =  0  r 1</pre><b>= (1340)<sub>8</sub></b><br>Check: 1×512 + 3×64 + 4×8 + 0 = 512 + 192 + 32 = 736.",
+       "key": "(1340) base 8, with the same four steps in a table: step, operation, result, remainder."
+      }
+     ]
+    },
+    {
+     "title": "Question 2",
+     "marks": "10 marks (5 each)",
+     "items": [
+      {
+       "type": "written",
+       "q": "1- What are the factors that speed up the CPU?",
+       "ans": "(L2, CPU speed; Book, Ch. 2)<br>1. <b>CPU clock:</b> higher CPU clock speed = more instructions processed per second. CPU speed is measured in megahertz (MHz) or gigahertz (GHz).<br>2. <b>Word size:</b> the amount of data that a CPU can manipulate at one time; typically 32 or 64 bits.<br>3. <b>Cache memory:</b> special group of very fast memory chips located on or close to the CPU.<br>4. <b>Bus width, bus speed and bandwidth:</b> a bus is an electronic path over which data can travel.<br>The book also counts the CPU architecture and the memory.",
+       "key": "The printed solution gives these four factors, each with one line."
+      },
+      {
+       "type": "written",
+       "q": "2- Solve the following question: (1101101)<sub>2</sub> + (0111011)<sub>2</sub> = ( ____ )<sub>2</sub>",
+       "ans": "Add from the right and carry (L4, Binary addition).<pre>carries 1111111\n         1101101\n       + 0111011\n       ---------\n        10101000</pre><b>= (10101000)<sub>2</sub></b><br>Check in decimal: 109 + 59 = 168, and 128 + 32 + 8 = 168.",
+       "key": "(10101000) base 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Midterm Exam 2021/2022 · Form B",
+   "meta": "First term 2021/2022 · 1 hour · 20 marks · CS 101 · 2 questions · model B · Dr. Mona Lackousha",
+   "note": "The second form of the same midterm, transcribed word for word from a printed copy that has the solution typed under each question. The answers here are that printed solution, completed where the question needs a step. Every answer was checked again against the lectures and the course book. Term 1, 1 hour. The header is cut at the left edge of the scan; a few cut letters were completed.",
+   "sections": [
+    {
+     "title": "Question 1",
+     "marks": "10 marks (5 + 5 as printed)",
+     "items": [
+      {
+       "type": "written",
+       "q": "1- What are the primary operations of computer system?",
+       "ans": "(L1, What is a computer)<br>1. <b>Input:</b> which means entering data into the computer.<br>2. <b>Processing:</b> which means performing operations on the data.<br>3. <b>Output:</b> which means presenting the results.<br>4. <b>Storage:</b> which means saving data, programs or output for future use.",
+       "key": "The printed solution gives these four operations."
+      },
+      {
+       "type": "written",
+       "q": "2- What are types of Computer System according to physical size and processing power?",
+       "ans": "(L1, the six types; Book, Ch. 1)<br>1. Supercomputers<br>2. Mainframes<br>3. Minicomputers<br>4. Microcomputers<br>5. Mobile computers<br>6. Embedded computers",
+       "key": "The printed solution gives these six types in this order."
+      },
+      {
+       "type": "written",
+       "q": "3- Convert the following number: (756)<sub>10</sub> = ( ____ )<sub>8</sub>",
+       "ans": "Divide by 8 and read the remainders from bottom to top (L3, Decimal to octal).<pre>756 / 8 = 94  r 4\n 94 / 8 = 11  r 6\n 11 / 8 =  1  r 3\n  1 / 8 =  0  r 1</pre><b>= (1364)<sub>8</sub></b><br>Check: 1×512 + 3×64 + 6×8 + 4 = 512 + 192 + 48 + 4 = 756.",
+       "key": "(1364) base 8, with the same four steps in a table: step, operation, result, remainder."
+      }
+     ]
+    },
+    {
+     "title": "Question 2",
+     "marks": "10 marks (5 each)",
+     "items": [
+      {
+       "type": "written",
+       "q": "1- What is a machine cycle?",
+       "ans": "The machine cycle is the series of operations involved in the execution of a single machine level instruction (L2, The machine cycle; Book, Ch. 2). Its four steps:<br>1. <b>Fetch:</b> the program instruction is fetched.<br>2. <b>Decode:</b> the instructions are decoded so the control unit, ALU, and FPU can understand them.<br>3. <b>Execute:</b> the instructions are carried out.<br>4. <b>Store:</b> the original data or the result from the ALU or FPU execution is stored either in the CPU's registers or in memory, depending on the instruction.",
+       "key": "The printed solution gives the four steps; the definition line is added from the book."
+      },
+      {
+       "type": "written",
+       "q": "2- Solve the following question: (1101101)<sub>2</sub> − (1001011)<sub>2</sub> = ( ____ )<sub>2</sub>",
+       "ans": "Subtract from the right and borrow where the top digit is smaller (L4, Binary subtraction).<pre>   1101101\n - 1001011\n ---------\n   0100010</pre><b>= (0100010)<sub>2</sub> = (100010)<sub>2</sub></b><br>Check in decimal: 109 − 75 = 34, and 32 + 2 = 34.",
+       "key": "(0100010) base 2."
       }
      ]
     }

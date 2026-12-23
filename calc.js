@@ -8142,11 +8142,12 @@ COURSES.calc = {
     {
      "h": "The table of integration formulas (1 to 22)",
      "pts": [
-      "By reversing any derivative formula we get an integration formula. This table is the base of the whole lecture: memorise it. The last two rows are not numbered in the lecture; they are in Revision 2 and in the section.",
+      "By reversing any derivative formula we get an integration formula. This table is the base of the whole lecture: memorise it. The two rows marked \"Rev 2\" are not numbered in the lecture; they are in Revision 2 and in the section.",
       "<b>Slide error in formula 19.</b> The lecture (and the course book) write \\(+\\frac1a\\coth^{-1}\\frac xa\\). The right result has a <b>minus</b>, because the derivative of \\(\\coth^{-1}x\\) is \\(\\frac{1}{1-x^2}\\), which is \\(\\frac{-1}{x^2-1}\\). ‡",
       "<b>Where the minus signs are.</b> The integrals of \\(\\sin\\), \\(\\csc^2\\), \\(\\csc\\cot\\) and \\(\\operatorname{csch}^2\\) carry a minus. The integral of \\(\\sinh\\) does not: it is \\(+\\cosh x\\).",
       "<b>Where the \\(\\frac1a\\) is.</b> The forms with <b>no root</b> (16, 17, 19, 20) and formula 18 have \\(\\frac1a\\) in front. The other forms with a root (14, 15, 21, 22) have nothing in front.",
-      "<b>Two notes on the letters.</b> The book's own table numbers the formulas differently and writes \\(\\log|x|\\) for \\(\\int\\frac1x\\,dx\\); it means the natural logarithm \\(\\ln|x|\\). ‡ In formula 13 the lecture writes only \\(a>0\\); the book adds \\(a\\ne1\\), because \\(\\ln1=0\\) cannot be in the bottom."
+      "<b>Two notes on the letters.</b> The book's own table numbers the formulas differently and writes \\(\\log|x|\\) for \\(\\int\\frac1x\\,dx\\); it means the natural logarithm \\(\\ln|x|\\). ‡ In formula 13 the lecture writes only \\(a>0\\); the book adds \\(a\\ne1\\), because \\(\\ln1=0\\) cannot be in the bottom.",
+      "<b>The course book's second table</b> (edition 2023/2024, start of \"Techniques of integration\"). It adds \\(\\tan\\), \\(\\cot\\), \\(\\sec\\) and \\(\\csc\\), the rows marked \"Book\" below, and writes the hyperbolic answers with ln:\\[\\int\\frac{dx}{a^2-x^2}=\\frac{1}{2a}\\ln\\left|\\frac{a+x}{a-x}\\right|+c\\]\\[\\int\\frac{dx}{\\sqrt{x^2\\pm a^2}}=\\ln\\left|x+\\sqrt{x^2\\pm a^2}\\right|+c\\]Both forms are right: \\(\\tanh^{-1}\\), \\(\\sinh^{-1}\\) and \\(\\cosh^{-1}\\) of formulas 20 to 22 are logarithms, and the difference is only a constant. If the choices of a question have ln and not \\(\\sinh^{-1}\\), use this form."
      ],
      "table": [
       [
@@ -8273,6 +8274,26 @@ COURSES.calc = {
        "Rev 2",
        "\\(\\int\\csc x\\cot x\\,dx\\)",
        "\\(-\\csc x+c\\)"
+      ],
+      [
+       "Book",
+       "\\(\\int\\tan x\\,dx\\)",
+       "\\(-\\ln|\\cos x|+c\\)"
+      ],
+      [
+       "Book",
+       "\\(\\int\\cot x\\,dx\\)",
+       "\\(\\ln|\\sin x|+c\\)"
+      ],
+      [
+       "Book",
+       "\\(\\int\\sec x\\,dx\\)",
+       "\\(\\ln\\left|\\tan\\left(\\frac x2+\\frac\\pi4\\right)\\right|+c\\)"
+      ],
+      [
+       "Book",
+       "\\(\\int\\csc x\\,dx\\)",
+       "\\(\\ln\\left|\\tan\\frac x2\\right|+c\\)"
       ]
      ],
      "fig": [
@@ -8389,7 +8410,7 @@ COURSES.calc = {
       "<b>\\(f'\\) beside it.</b> In each one the missing number is put inside and divided outside.\\[\\int x\\cos(x^2)\\,dx=\\frac12\\sin(x^2)+c\\]\\[\\int\\frac{\\cos\\sqrt x}{\\sqrt x}\\,dx=2\\sin\\sqrt x+c\\]\\[\\int\\frac{\\csc^2(\\ln x)}{x}\\,dx=-\\cot(\\ln x)+c\\]",
       "<b>Rewrite first with the reciprocals</b> \\(\\sec x=\\frac{1}{\\cos x}\\), \\(\\csc x=\\frac{1}{\\sin x}\\), \\(\\tan x=\\frac{\\sin x}{\\cos x}\\), \\(\\cot x=\\frac{\\cos x}{\\sin x}\\).\\[\\int\\left(\\frac{1}{\\sin^2 2x}+\\frac{1}{\\cos^2 4x}\\right)dx\\]\\[=\\int(\\csc^2 2x+\\sec^2 4x)\\,dx\\]\\[=-\\frac12\\cot2x+\\frac14\\tan4x+c\\]",
       "<b>One integral, two ways.</b> \\(\\int\\frac{\\cos x}{\\sin^2x}\\,dx\\). First way: it is \\(\\int\\csc x\\cot x\\,dx=-\\csc x+c\\). Second way, \\(f'f^n\\) with \\(f=\\sin x\\):\\[\\int\\cos x(\\sin x)^{-2}dx=\\frac{(\\sin x)^{-1}}{-1}+c\\]\\[=-\\frac{1}{\\sin x}+c=-\\csc x+c\\]",
-      "<b>The integral of tan x</b> is not in the table; it is \\(f'/f\\) with \\(f=\\cos x\\) and a minus. In the same way \\(\\int\\cot x\\,dx=\\int\\frac{\\cos x}{\\sin x}\\,dx=\\ln|\\sin x|+c\\).\\[\\int\\tan x\\,dx=-\\int\\frac{-\\sin x}{\\cos x}\\,dx\\]\\[=-\\ln|\\cos x|+c\\]"
+      "<b>The integral of tan x</b> is not in the lecture's numbered table; it is \\(f'/f\\) with \\(f=\\cos x\\) and a minus. In the same way \\(\\int\\cot x\\,dx=\\int\\frac{\\cos x}{\\sin x}\\,dx=\\ln|\\sin x|+c\\).\\[\\int\\tan x\\,dx=-\\int\\frac{-\\sin x}{\\cos x}\\,dx\\]\\[=-\\ln|\\cos x|+c\\]"
      ],
      "formula": [
       "∫ f' sin f dx       = -cos f + c",
@@ -8620,6 +8641,10 @@ COURSES.calc = {
     [
      "Signed area and total area",
      "With \\(A_1\\) above the x-axis and \\(A_2\\) below it: signed area \\(=A_1-A_2\\), total area \\(=A_1+A_2\\)."
+    ],
+    [
+     "\\(\\int\\sec x\\,dx\\) and \\(\\int\\csc x\\,dx\\) (course book)",
+     "\\(\\ln\\left|\\tan\\left(\\frac x2+\\frac\\pi4\\right)\\right|+c\\) and \\(\\ln\\left|\\tan\\frac x2\\right|+c\\)"
     ]
    ],
    "qa": [
@@ -10821,7 +10846,8 @@ COURSES.calc = {
       "<b>A bracket with a big power in the bottom.</b> Move it up as a negative power, then add 1 to the power. For \\(\\int\\frac{x}{(x^2+9)^4}\\,dx\\) let \\(u=x^2+9\\), \\(x\\,dx=\\frac12\\,du\\):\\[\\frac12\\int u^{-4}\\,du=\\frac12\\cdot\\frac{u^{-3}}{-3}+c\\]\\[=-\\frac{1}{6(x^2+9)^3}+c\\]It is <b>not</b> a logarithm: \\(\\ln\\) comes only when the power of the bottom is 1.",
       "<b>An odd power of cos or sin.</b> Keep one factor for du and change the rest with \\(\\sin^2x+\\cos^2x=1\\). With \\(u=\\cos x\\), \\(du=-\\sin x\\,dx\\):\\[\\int\\sin^3x\\,dx=\\int(1-\\cos^2x)\\sin x\\,dx\\]\\[=-\\int(1-u^2)\\,du\\]\\[=-\\cos x+\\frac{\\cos^3x}{3}+c\\]For \\(\\cos^3x\\) do the same with \\(u=\\sin x\\): the result is \\(\\sin x-\\frac{\\sin^3x}{3}+c\\). The lectures do not solve this type, but it came in Exam 2023/24. ‡",
       "<b>When an x stays.</b> Write it with u. In \\(\\int x\\sqrt{x+1}\\,dx\\) let \\(u=x+1\\), so \\(x=u-1\\) and \\(dx=du\\):\\[\\int(u-1)u^{1/2}\\,du=\\int(u^{3/2}-u^{1/2})\\,du\\]\\[=\\frac25(x+1)^{5/2}-\\frac23(x+1)^{3/2}+c\\] ‡",
-      "<b>Common mistakes.</b> (1) Writing \\(du\\) without the number, for example \\(u=x^4+1\\) and \\(du=x^3dx\\). (2) Leaving x and u together in one integral. (3) Forgetting to return to x. (4) Losing the minus when \\(u'\\) is negative, as in \\(8-3x\\) or \\(\\cos x\\)."
+      "<b>Common mistakes.</b> (1) Writing \\(du\\) without the number, for example \\(u=x^4+1\\) and \\(du=x^3dx\\). (2) Leaving x and u together in one integral. (3) Forgetting to return to x. (4) Losing the minus when \\(u'\\) is negative, as in \\(8-3x\\) or \\(\\cos x\\).",
+      "<b>The course book's form of the law</b> (edition 2023/2024). If \\(u=g(x)\\) is differentiable, its range is an interval I, and f is continuous on I, then\\[\\int f(g(x))\\,g'(x)\\,dx=\\int f(u)\\,du\\]It is the chain rule read backwards. <b>Book Example 1:</b> \\(\\int\\sec^2(5x+1)\\cdot5\\,dx\\). Let \\(u=5x+1\\), \\(du=5\\,dx\\), and the 5 is already there:\\[=\\int\\sec^2u\\,du=\\tan u+c\\]\\[=\\tan(5x+1)+c\\]"
      ],
      "fig": [
       "ca-usub"
@@ -10975,7 +11001,7 @@ COURSES.calc = {
       "<b>Ex 3.</b> \\(\\int\\frac{1}{x^2+4x+5}\\,dx\\). Here \\(w=1\\), so nothing stands in front.\\[\\int\\frac{1}{(x+2)^2+5-4}\\,dx=\\int\\frac{1}{(x+2)^2+1}\\,dx\\]\\[=\\tan^{-1}(x+2)+c\\]",
       "<b>Section a.</b> \\(x^2+6x+25=(x+3)^2-9+25=(x+3)^2+16\\), so \\(w=4\\):\\[\\int\\frac{4\\,dx}{x^2+6x+25}=4\\cdot\\frac14\\tan^{-1}\\left(\\frac{x+3}{4}\\right)+c\\]\\[=\\tan^{-1}\\left(\\frac{x+3}{4}\\right)+c\\]",
       "<b>Section b.</b> A minus stays in the bracket: \\(x^2-4x+29=(x-2)^2-4+29=(x-2)^2+25\\), so \\(w=5\\):\\[\\int\\frac{dx}{x^2-4x+29}=\\frac15\\tan^{-1}\\left(\\frac{x-2}{5}\\right)+c\\]",
-      "<b>Under a root with \\(-x^2\\).</b> Take the minus out first, then the form is \\(\\sin^{-1}\\) (formula 14):\\[5+4x-x^2=9-(x-2)^2\\]\\[\\int\\frac{dx}{\\sqrt{5+4x-x^2}}=\\sin^{-1}\\left(\\frac{x-2}{3}\\right)+c\\] ‡",
+      "<b>Under a root with \\(-x^2\\).</b> Take the minus out first, then the form is \\(\\sin^{-1}\\) (formula 14). <b>Book Example 3</b> (substitution): \\(\\int\\frac{1}{\\sqrt{8x-x^2}}\\,dx\\).\\[8x-x^2=-(x^2-8x)\\]\\[=-\\left((x-4)^2-4^2\\right)=4^2-(x-4)^2\\]With \\(u=x-4\\), \\(du=dx\\):\\[\\int\\frac{du}{\\sqrt{4^2-u^2}}=\\sin^{-1}\\left(\\frac{x-4}{4}\\right)+c\\]The same way, \\(5+4x-x^2=9-(x-2)^2\\), so \\(\\int\\frac{dx}{\\sqrt{5+4x-x^2}}=\\sin^{-1}\\left(\\frac{x-2}{3}\\right)+c\\).",
       "<b>An x on the top.</b> First make the derivative of the bottom, then complete the square for the number that is left. The derivative of \\(x^2+4x+5\\) is \\(2x+4\\), and \\(2x+3=(2x+4)-1\\):\\[\\int\\frac{2x+3}{x^2+4x+5}\\,dx\\]\\[=\\ln(x^2+4x+5)-\\tan^{-1}(x+2)+c\\] ‡"
      ],
      "fig": [
@@ -10993,7 +11019,7 @@ COURSES.calc = {
      "pts": [
       "<b>When.</b> The integrand is a <b>product</b> \\(f(x)\\cdot h(x)\\) of two different kinds of function, and substitution does not work. The sheet calls it the \"Per Partes\" formula.",
       "<b>The formula.</b> Call one part u and the rest \\(dv\\). Differentiate u, integrate \\(dv\\), then:\\[\\int u\\,dv=uv-\\int v\\,du\\]",
-      "<b>Where it comes from.</b> It is the product rule read backwards: \\((uv)'=u\\,v'+v\\,u'\\). Integrate both sides and move one integral to the other side. ‡",
+      "<b>Where it comes from (course book).</b> It is the product rule read backwards:\\[\\frac{d}{dx}(uv)=u\\frac{dv}{dx}+v\\frac{du}{dx}\\]Integrate both sides with respect to x. On the left you get back \\(uv\\):\\[uv=\\int u\\frac{dv}{dx}\\,dx+\\int v\\frac{du}{dx}\\,dx\\]Rearrange the terms, and this is the formula. The new integral should be <b>easier</b> than the original one.",
       "<b>The section's drawing.</b> Write u and dv on one line, du and v under them. The slanted arrow from u to v is the first term \\(uv\\). The arrow back from v to du carries \\(-\\int\\): it is the term \\(-\\int v\\,du\\), which you still have to solve.",
       "<b>How to choose u: ILATE.</b> The kind that comes <b>first</b> in this list is u; the other part, with dx, is dv. (1) <b>I</b>nverse functions. (2) <b>L</b>ogarithm, \\(\\ln\\). (3) <b>A</b>lgebraic: 1 or \\(x^n\\). (4) <b>T</b>rigonometric: sin or cos. (5) <b>E</b>xponential, \\(e^x\\).",
       "<b>Section example a:</b> \\(\\int x\\ln x\\,dx\\). L comes before A, so \\(u=\\ln x\\) and \\(dv=x\\,dx\\). Then \\(du=\\frac1x\\,dx\\) and \\(v=\\frac{x^2}{2}\\).\\[=\\frac{x^2}{2}\\ln x-\\int\\frac{x^2}{2}\\cdot\\frac1x\\,dx\\]\\[=\\frac{x^2}{2}\\ln x-\\frac12\\int x\\,dx\\]\\[=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}+c\\]",
@@ -11058,7 +11084,10 @@ COURSES.calc = {
       "<b>The steps.</b> (1) Left column: differentiate u again and again until 0. (2) Right column: integrate dv the same number of times. (3) Multiply along the slanted arrows: each line of the left column with the <b>next</b> line of the right column. (4) The signs go \\(+,-,+,-,\\dots\\) and start with \\(+\\). (5) Add, and write \\(+c\\).",
       "<b>Section example:</b> \\(\\int x^2e^{2x}\\,dx\\). The table below shows the two columns. Multiply along the arrows:\\[=x^2\\cdot\\frac12e^{2x}-2x\\cdot\\frac14e^{2x}\\]\\[\\quad+2\\cdot\\frac18e^{2x}+c\\]\\[=\\frac12x^2e^{2x}-\\frac12xe^{2x}+\\frac14e^{2x}+c\\]",
       "<b>Section assignment 3:</b> \\(\\int x^3\\cos2x\\,dx\\). Left: \\(x^3,\\ 3x^2,\\ 6x,\\ 6,\\ 0\\). Right, after \\(\\cos2x\\): \\(\\frac12\\sin2x,\\ -\\frac14\\cos2x,\\ -\\frac18\\sin2x,\\ \\frac{1}{16}\\cos2x\\).\\[=\\frac12x^3\\sin2x+\\frac34x^2\\cos2x\\]\\[\\quad-\\frac34x\\sin2x-\\frac38\\cos2x+c\\]Watch the signs: \\(-3x^2\\cdot\\left(-\\frac14\\cos2x\\right)\\) is plus.",
-      "<b>When it does not work.</b> \\(x^2\\ln x\\) cannot use this table: \\(\\ln x\\) is u, and its derivatives never reach 0. Use the ordinary formula there."
+      "<b>When it does not work.</b> \\(x^2\\ln x\\) cannot use this table: \\(\\ln x\\) is u, and its derivatives never reach 0. Use the ordinary formula there.",
+      "<b>Book Example 3:</b> \\(\\int x^3e^x\\,dx\\). The book does by parts again and again: \\(u=x^3\\), then \\(u=x^2\\), then \\(u=x\\).\\[=x^3e^x-3\\int x^2e^x\\,dx\\]\\[=x^3e^x-3x^2e^x+6\\int xe^x\\,dx\\]\\[=x^3e^x-3x^2e^x+6(xe^x-e^x)+c\\]\\[=(x^3-3x^2+6x-6)e^x+c\\]The table gives the same: \\(x^3,\\ 3x^2,\\ 6x,\\ 6,\\ 0\\) with signs \\(+,-,+,-\\). (The book's last line prints \\(6[x^2e^x-e^x]\\); it must be \\(6[xe^x-e^x]\\). ‡)",
+      "<b>Book exercise (printed without a solution):</b> \\(\\int x^2e^{3x}\\,dx\\). Left: \\(x^2,\\ 2x,\\ 2,\\ 0\\). Right after \\(e^{3x}\\): \\(\\frac13e^{3x},\\ \\frac19e^{3x},\\ \\frac{1}{27}e^{3x}\\).\\[=\\frac13x^2e^{3x}-\\frac29xe^{3x}+\\frac{2}{27}e^{3x}+c\\]",
+      "<b>Book Example 5:</b> \\(\\int x^2\\sin x\\,dx\\). First \\(u=x^2\\), \\(v=-\\cos x\\); then \\(u=x\\), \\(v=\\sin x\\).\\[=-x^2\\cos x+2\\int x\\cos x\\,dx\\]\\[\\int x\\cos x\\,dx=x\\sin x+\\cos x\\]\\[=-x^2\\cos x+2x\\sin x+2\\cos x+c\\]"
      ],
      "table": [
       [
@@ -11242,7 +11271,8 @@ COURSES.calc = {
       "<b>u)</b> \\(\\int2x\\arctan x\\,dx\\). \\(u=\\arctan x\\), \\(v=x^2\\). In the new integral add and subtract 1 on the top: \\(\\frac{x^2}{1+x^2}=1-\\frac{1}{1+x^2}\\).\\[=x^2\\arctan x-\\int\\frac{x^2}{1+x^2}\\,dx\\]\\[=x^2\\arctan x-x+\\arctan x+c\\]",
       "<b>n)</b> \\(\\int x\\operatorname{arccot}x\\,dx\\). The derivative of arccot has a <b>minus</b>: \\(du=-\\frac{1}{1+x^2}\\,dx\\), and \\(v=\\frac{x^2}{2}\\).\\[=\\frac{x^2}{2}\\operatorname{arccot}x+\\frac12\\int\\frac{x^2}{1+x^2}\\,dx\\]\\[=\\frac{x^2}{2}\\operatorname{arccot}x+\\frac x2-\\frac12\\arctan x+c\\]",
       "<b>s)</b> \\(\\int12x^3\\arctan x\\,dx\\). \\(u=\\arctan x\\), \\(v=3x^4\\). Divide: \\(\\frac{x^4}{1+x^2}=x^2-1+\\frac{1}{1+x^2}\\).\\[=3x^4\\arctan x-3\\int\\frac{x^4}{1+x^2}\\,dx\\]\\[=3x^4\\arctan x-x^3+3x-3\\arctan x+c\\]",
-      "<b>The pattern in n, s, u.</b> An inverse function is always u. After the formula you get a fraction whose top is not smaller in degree than its bottom: divide first, then integrate."
+      "<b>The pattern in n, s, u.</b> An inverse function is always u. After the formula you get a fraction whose top is not smaller in degree than its bottom: divide first, then integrate.",
+      "<b>Book Example 6:</b> \\(\\int x\\tan^{-1}x\\,dx\\), the same idea as u). \\(u=\\tan^{-1}x\\), \\(v=\\frac{x^2}{2}\\).\\[=\\frac{x^2}{2}\\tan^{-1}x-\\frac12\\int\\frac{x^2}{1+x^2}\\,dx\\]\\[=\\frac{x^2}{2}\\tan^{-1}x-\\frac12\\int\\frac{1+x^2-1}{1+x^2}\\,dx\\]\\[=\\frac12\\left[x^2\\tan^{-1}x-x+\\tan^{-1}x\\right]+c\\]"
      ]
     },
     {
@@ -11254,8 +11284,8 @@ COURSES.calc = {
       "<b>Way 2, put a value of x (the section).</b> Choose the x that makes one bracket zero. In \\(5x-3=A(x-3)+B(x+1)\\): at \\(x=3\\), \\(12=4B\\), so \\(B=3\\); at \\(x=-1\\), \\(-8=-4A\\), so \\(A=2\\).",
       "<b>Two conditions before you start</b> (general description of the method). (1) The degree of the top f(x) must be <b>less than</b> the degree of the bottom g(x): the fraction must be <b>proper</b>. If it is not, divide f(x) by g(x) and work with the remainder term. (2) We must know the <b>factors</b> of g(x). In theory every polynomial with real coefficients is a product of real linear and real quadratic factors; in practice they may be hard to find.",
       "<b>The four steps in the lecture's box.</b> (1) For each linear factor \\((x-r)^m\\) assign m fractions with numbers on the top. (2) For each <b>irreducible</b> quadratic factor \\((x^2+px+q)^n\\) (it has no real roots) assign n fractions with \\(Bx+C\\) on the top. (3) Set the original fraction equal to the sum of all these, clear the fractions, and arrange the terms in decreasing powers of x. (4) Equate the coefficients of corresponding powers of x and solve the equations.",
-      "<b>Section example 1.</b> \\(\\int\\frac{x+1}{x^2-3x+2}\\,dx\\), bottom \\((x-1)(x-2)\\).\\[x+1=A(x-2)+B(x-1)\\]At \\(x=1\\): \\(2=-A\\), so \\(A=-2\\). At \\(x=2\\): \\(3=B\\).\\[=-2\\ln|x-1|+3\\ln|x-2|+c\\]",
-      "<b>Section example 2.</b> \\(\\int\\frac{x+1}{x^3+x^2-6x}\\,dx\\). Take x out first: \\(x(x^2+x-6)=x(x-2)(x+3)\\).\\[x+1=A(x-2)(x+3)\\]\\[\\quad+Bx(x+3)+Cx(x-2)\\]At \\(x=0\\): \\(1=-6A\\), \\(A=-\\frac16\\). At \\(x=2\\): \\(3=10B\\), \\(B=\\frac{3}{10}\\). At \\(x=-3\\): \\(-2=15C\\), \\(C=-\\frac{2}{15}\\).\\[-\\frac16\\ln|x|+\\frac{3}{10}\\ln|x-2|\\]\\[\\quad-\\frac{2}{15}\\ln|x+3|+c\\]",
+      "<b>Section example 1 (also book Example 2).</b> \\(\\int\\frac{x+1}{x^2-3x+2}\\,dx\\), bottom \\((x-1)(x-2)\\).\\[x+1=A(x-2)+B(x-1)\\]At \\(x=1\\): \\(2=-A\\), so \\(A=-2\\). At \\(x=2\\): \\(3=B\\).\\[=-2\\ln|x-1|+3\\ln|x-2|+c\\]",
+      "<b>Section example 2 (also book Example 1, solved there by both ways).</b> \\(\\int\\frac{x+1}{x^3+x^2-6x}\\,dx\\). Take x out first: \\(x(x^2+x-6)=x(x-2)(x+3)\\).\\[x+1=A(x-2)(x+3)\\]\\[\\quad+Bx(x+3)+Cx(x-2)\\]At \\(x=0\\): \\(1=-6A\\), \\(A=-\\frac16\\). At \\(x=2\\): \\(3=10B\\), \\(B=\\frac{3}{10}\\). At \\(x=-3\\): \\(-2=15C\\), \\(C=-\\frac{2}{15}\\).\\[-\\frac16\\ln|x|+\\frac{3}{10}\\ln|x-2|\\]\\[\\quad-\\frac{2}{15}\\ln|x+3|+c\\]",
       "<b>Lecture Example 1.</b> \\(\\int\\frac{x^2+4x+1}{(x-1)(x+1)(x+3)}\\,dx\\) with A over \\(x-1\\), B over \\(x+1\\), C over \\(x+3\\). Clearing gives:\\[(A+B+C)x^2+(4A+2B)x\\]\\[\\quad+(3A-3B-C)\\]Equate with \\(x^2+4x+1\\):\\[A+B+C=1\\]\\[4A+2B=4\\]\\[3A-3B-C=1\\]The solution is \\(A=\\frac34\\), \\(B=\\frac12\\), \\(C=-\\frac14\\).\\[\\frac34\\ln|x-1|+\\frac12\\ln|x+1|\\]\\[\\quad-\\frac14\\ln|x+3|+K\\]The lecture writes K for the constant of integration, to avoid confusion with the coefficient C."
      ]
     },
@@ -11270,7 +11300,10 @@ COURSES.calc = {
       "<b>The Heaviside \"cover-up\" method for linear factors.</b> A quick way, only when the fraction is proper and the bottom is a product of n <b>distinct</b> linear factors, each to the <b>first power</b>. To find the number over \\(x-r\\): cover \\(x-r\\) in the original fraction and evaluate the rest at \\(x=r\\).",
       "<b>Lecture Example 6.</b> \\(\\frac{x^2+1}{(x-1)(x-2)(x-3)}=\\frac{A}{x-1}+\\frac{B}{x-2}+\\frac{C}{x-3}\\).\\[A=\\frac{1^2+1}{(1-2)(1-3)}=\\frac{2}{(-1)(-2)}=1\\]\\[B=\\frac{2^2+1}{(2-1)(2-3)}=\\frac{5}{(1)(-1)}=-5\\]\\[C=\\frac{3^2+1}{(3-1)(3-2)}=\\frac{10}{(2)(1)}=5\\]So the integral is \\(\\ln|x-1|-5\\ln|x-2|+5\\ln|x-3|+c\\).",
       "<b>Why cover-up works.</b> Multiply both sides by \\(x-1\\): the left loses that factor, and the right is \\(A+\\frac{B(x-1)}{x-2}+\\frac{C(x-1)}{x-3}\\). At \\(x=1\\) the last two terms are 0, so only A stays.",
-      "<b>An improper fraction: divide first</b> (the slides mention this case but do not show its example, so this one is added ‡). In \\(\\frac{2x^3-4x^2-x-3}{x^2-2x-3}\\) the top has the bigger degree. Long division gives \\(2x\\) with remainder \\(5x-3\\):\\[\\int\\left(2x+\\frac{5x-3}{x^2-2x-3}\\right)dx\\]\\[=x^2+2\\ln|x+1|+3\\ln|x-3|+c\\]"
+      "<b>An improper fraction: divide first</b> (the slides mention this case but do not show its example, so this one is added ‡). In \\(\\frac{2x^3-4x^2-x-3}{x^2-2x-3}\\) the top has the bigger degree. Long division gives \\(2x\\) with remainder \\(5x-3\\):\\[\\int\\left(2x+\\frac{5x-3}{x^2-2x-3}\\right)dx\\]\\[=x^2+2\\ln|x+1|+3\\ln|x-3|+c\\]",
+      "<b>Book Example 3, factor by grouping first.</b> \\(\\int\\frac{3x+5}{x^3-x^2-x+1}\\,dx\\).\\[x^3-x^2-x+1=x^2(x-1)-(x-1)\\]\\[=(x-1)(x^2-1)=(x-1)^2(x+1)\\]\\[\\frac{A}{x+1}+\\frac{B}{x-1}+\\frac{C}{(x-1)^2}\\]Clear the fractions and compare:\\[A+B=0,\\ -2A+C=3,\\ A-B+C=5\\]\\[A=\\frac12,\\ B=-\\frac12,\\ C=4\\]\\[=\\frac12\\ln|x+1|-\\frac12\\ln|x-1|-\\frac{4}{x-1}+c\\]",
+      "<b>Book Example 4, the same factor three times.</b> \\(\\int\\frac{x^2+1}{(x+2)^3}\\,dx\\). (In some lines the book prints \\((x+1)^3\\); the question and the working are with \\((x+2)^3\\). ‡)\\[x^2+1=A(x+2)^2+B(x+2)+C\\]At \\(x=-2\\): \\(C=5\\). No other zero is left, so compare: \\(x^2\\) gives \\(A=1\\), and x gives \\(0=4A+B\\), so \\(B=-4\\).\\[\\int\\left(\\frac{1}{x+2}-\\frac{4}{(x+2)^2}+\\frac{5}{(x+2)^3}\\right)dx\\]\\[=\\ln|x+2|+\\frac{4}{x+2}-\\frac{5}{2(x+2)^2}+c\\]",
+      "<b>Book Example 5, one simple factor and one repeated.</b> \\(\\int\\frac{x}{(x-1)(x+1)^2}\\,dx\\).\\[\\frac{A}{x-1}+\\frac{B_1}{x+1}+\\frac{B_2}{(x+1)^2}\\]\\[x=A(x+1)^2+B_1(x-1)(x+1)+B_2(x-1)\\]\\[A+B_1=0,\\ 2A+B_2=1,\\ A-B_1-B_2=0\\]\\[A=\\frac14,\\ B_1=-\\frac14,\\ B_2=\\frac12\\]\\[=\\frac14\\ln|x-1|-\\frac14\\ln|x+1|-\\frac{1}{2(x+1)}+c\\]"
      ],
      "table": [
       [
@@ -11322,7 +11355,8 @@ COURSES.calc = {
       "<b>o)</b> \\(\\int_0^1\\frac{2\\sqrt x}{1+x}\\,dx\\). \\(u=\\sqrt x\\), so \\(x=u^2\\) and \\(dx=2u\\,du\\). Limits stay 0 and 1.\\[\\int_0^1\\frac{4u^2}{1+u^2}\\,du=4\\int_0^1\\left(1-\\frac{1}{1+u^2}\\right)du\\]\\[=4\\Big[u-\\tan^{-1}u\\Big]_0^1=4-\\pi\\approx0.858\\]",
       "<b>p)</b> \\(\\int_1^2\\frac{1}{x\\sqrt{1-\\ln^2x}}\\,dx\\). \\(u=\\ln x\\), \\(du=\\frac1x\\,dx\\). Limits: \\(\\ln1=0\\) and \\(\\ln2\\).\\[\\int_0^{\\ln2}\\frac{du}{\\sqrt{1-u^2}}=\\sin^{-1}(\\ln2)\\approx0.766\\]",
       "<b>q)</b> \\(\\int_{\\pi/4}^{\\pi/3}\\frac{1}{\\cos^2x}\\,dx\\) is in the table: \\(\\frac{1}{\\cos^2x}=\\sec^2x\\).\\[\\Big[\\tan x\\Big]_{\\pi/4}^{\\pi/3}=\\sqrt3-1\\approx0.732\\]",
-      "<b>Calculator reminder.</b> Angles in calculus are in <b>radians</b>. \\(\\sin^{-1}(\\ln2)=0.766\\) in radian mode; in degree mode you would get 43.9, which is wrong here."
+      "<b>Calculator reminder.</b> Angles in calculus are in <b>radians</b>. \\(\\sin^{-1}(\\ln2)=0.766\\) in radian mode; in degree mode you would get 43.9, which is wrong here.",
+      "<b>Book Example 2 (substitution with limits).</b> \\(\\int_3^5\\frac{2x-3}{\\sqrt{x^2-3x+1}}\\,dx\\). \\(u=x^2-3x+1\\), and \\(du=(2x-3)\\,dx\\) is exactly the top. Limits: \\(x=3\\) gives 1, \\(x=5\\) gives 11.\\[\\int_1^{11}u^{-1/2}\\,du=\\Big[2u^{1/2}\\Big]_1^{11}\\]\\[=2\\left(\\sqrt{11}-1\\right)\\approx4.633\\]The book adds: returning to x and using the old limits gives the same answer."
      ],
      "fig": [
       "ca-newlimits"
@@ -11344,7 +11378,7 @@ COURSES.calc = {
       "<b>z)</b> \\(I=\\int_0^{\\pi/2}e^{2x}\\cos x\\,dx\\). The integral comes back. Keep trig as u: \\(v=\\frac12e^{2x}\\). Work without limits first.\\[I=\\frac12e^{2x}\\cos x+\\frac12\\int e^{2x}\\sin x\\,dx\\]\\[I=\\frac12e^{2x}\\cos x+\\frac14e^{2x}\\sin x-\\frac14I\\]\\[\\frac54I=\\frac14e^{2x}(2\\cos x+\\sin x)\\]Now the limits:\\[\\Big[\\frac15e^{2x}(2\\cos x+\\sin x)\\Big]_0^{\\pi/2}\\]\\[=\\frac{e^\\pi-2}{5}\\approx4.228\\]",
       "<b>w) step 1.</b> \\(\\int_0^12\\sqrt{2x+x^2}\\,dx\\) is the hardest one. Complete the square: \\(2x+x^2=(x+1)^2-1\\). Put \\(u=x+1\\); the limits become 1 and 2.\\[2\\int_1^2\\sqrt{u^2-1}\\,du\\]",
       "<b>w) step 2.</b> Call \\(J=\\int\\sqrt{u^2-1}\\,du\\). By parts with the root as the first part and \\(du\\) as the second, then write \\(u^2=(u^2-1)+1\\) on the top, so J comes back:\\[J=u\\sqrt{u^2-1}-\\int\\frac{u^2}{\\sqrt{u^2-1}}\\,du\\]\\[J=u\\sqrt{u^2-1}-J-\\int\\frac{du}{\\sqrt{u^2-1}}\\]By formula 22 of Lecture 7:\\[2J=u\\sqrt{u^2-1}-\\cosh^{-1}u\\]",
-      "<b>w) step 3.</b> The answer is \\(2J\\) from 1 to 2. At \\(u=1\\) both terms are 0, and \\(\\cosh^{-1}2=\\ln(2+\\sqrt3)\\) ‡.\\[=2\\sqrt3-\\cosh^{-1}2\\]\\[=2\\sqrt3-\\ln(2+\\sqrt3)\\approx2.147\\]"
+      "<b>w) step 3.</b> The answer is \\(2J\\) from 1 to 2. At \\(u=1\\) both terms are 0, and \\(\\cosh^{-1}2=\\ln(2+\\sqrt3)\\) (the course book writes this integral as \\(\\ln|x+\\sqrt{x^2-a^2}|\\)).\\[=2\\sqrt3-\\cosh^{-1}2\\]\\[=2\\sqrt3-\\ln(2+\\sqrt3)\\approx2.147\\]"
      ],
      "table": [
       [
@@ -11503,6 +11537,10 @@ COURSES.calc = {
     [
      "Substitution in a definite integral: what about the limits?",
      "Put the old limits in \\(u(x)\\) and do not return to x. Or return to x and use the old limits. Never mix the two."
+    ],
+    [
+     "\\(\\int\\frac{1}{\\sqrt{8x-x^2}}\\,dx\\): what is the first step?",
+     "Take the minus out and complete the square: \\(8x-x^2=4^2-(x-4)^2\\). Then it is \\(\\sin^{-1}\\left(\\frac{x-4}{4}\\right)+c\\)."
     ]
    ],
    "qa": [
@@ -11549,6 +11587,11 @@ COURSES.calc = {
     [
      "For each integral say which method you use and why: (1) \\(\\int xe^{3x}\\,dx\\) (2) \\(\\int xe^{3x^2}\\,dx\\) (3) \\(\\int\\frac{1}{x^2+6x+10}\\,dx\\) (4) \\(\\int\\frac{1}{x^2+6x+8}\\,dx\\).",
      "(1) By parts: algebraic times exponential, and the derivative of \\(3x\\) is only a number. \\(\\frac13xe^{3x}-\\frac19e^{3x}+c\\). (2) Substitution: the derivative of \\(3x^2\\) is \\(6x\\), and x is there. \\(\\frac16e^{3x^2}+c\\). (3) Complete the square: no real roots, \\((x+3)^2+1\\). \\(\\tan^{-1}(x+3)+c\\). (4) Partial fractions: the bottom is \\((x+2)(x+4)\\). \\(\\frac12\\ln|x+2|-\\frac12\\ln|x+4|+c\\)."
+    ],
+    [
+     "Evaluate the integral \\(\\int\\frac{3x+5}{x^3-x^2-x+1}\\,dx\\).",
+     "Factor by grouping:\\[x^2(x-1)-(x-1)=(x-1)^2(x+1)\\]The factor \\(x-1\\) is repeated, so it takes two fractions:\\[\\frac{A}{x+1}+\\frac{B}{x-1}+\\frac{C}{(x-1)^2}\\]\\[3x+5=A(x-1)^2\\]\\[\\quad+B(x+1)(x-1)+C(x+1)\\]At \\(x=1\\): \\(8=2C\\), so \\(C=4\\). At \\(x=-1\\): \\(2=4A\\), so \\(A=\\frac12\\). The coefficient of \\(x^2\\): \\(A+B=0\\), so \\(B=-\\frac12\\).\\[=\\frac12\\ln|x+1|-\\frac12\\ln|x-1|\\]\\[\\quad-\\frac{4}{x-1}+c\\]",
+     "Book example"
     ]
    ],
    "quiz": [
@@ -11875,6 +11918,144 @@ COURSES.calc = {
      "src": "Sheet 3"
     },
     {
+     "q": "Evaluate the integral \\(\\int_3^5\\frac{2x-3}{\\sqrt{x^2-3x+1}}\\,dx\\).",
+     "o": [
+      [
+       "\\(\\sqrt{11}-1\\)",
+       "The antiderivative of \\(u^{-1/2}\\) is \\(2u^{1/2}\\). Here the 2 was lost."
+      ],
+      [
+       "\\(2(\\sqrt5-\\sqrt3)\\)",
+       "These are the old limits 3 and 5 put in \\(2\\sqrt u\\). After the change to u the limits are 1 and 11."
+      ],
+      [
+       "\\(2(\\sqrt{11}-1)\\)",
+       "Correct. \\(u=x^2-3x+1\\), \\(du=(2x-3)\\,dx\\), and the limits become 1 and 11: \\(\\Big[2\\sqrt u\\Big]_1^{11}\\)."
+      ],
+      [
+       "\\(\\ln11\\)",
+       "A logarithm comes only from \\(\\int\\frac{du}{u}\\). Here there is a root in the bottom, so it is \\(\\int u^{-1/2}du\\), the power rule."
+      ]
+     ],
+     "a": 2,
+     "src": "Book example 2, substitution"
+    },
+    {
+     "q": "Find \\(\\int\\frac{1}{\\sqrt{8x-x^2}}\\,dx\\).",
+     "o": [
+      [
+       "\\(\\sin^{-1}\\left(\\frac{x-4}{4}\\right)+c\\)",
+       "Correct. \\(8x-x^2=4^2-(x-4)^2\\), then formula 14 with \\(u=x-4\\) and \\(a=4\\)."
+      ],
+      [
+       "\\(\\frac14\\sin^{-1}\\left(\\frac{x-4}{4}\\right)+c\\)",
+       "The \\(\\frac1a\\) belongs to the \\(\\tan^{-1}\\) form without a root. The \\(\\sin^{-1}\\) form has nothing in front."
+      ],
+      [
+       "\\(\\sin^{-1}\\left(\\frac{x+4}{4}\\right)+c\\)",
+       "The sign in the bracket is wrong: \\(x^2-8x\\) gives \\((x-4)^2\\), because half of −8 is −4."
+      ],
+      [
+       "\\(2\\sqrt{8x-x^2}+c\\)",
+       "This would need the derivative \\(8-2x\\) on the top. The top is only 1, so the power rule does not work."
+      ]
+     ],
+     "a": 0,
+     "src": "Book example 3, substitution"
+    },
+    {
+     "q": "Calculate the integral \\(\\int x^3e^x\\,dx\\).",
+     "o": [
+      [
+       "\\(\\frac{x^4}{4}e^x+c\\)",
+       "The two factors were integrated separately. The integral of a product is not the product of the integrals."
+      ],
+      [
+       "\\((x^3-3x^2)e^x+c\\)",
+       "By parts was stopped too early: \\(6\\int xe^x\\,dx\\) is still left to solve."
+      ],
+      [
+       "\\((x^3+3x^2+6x+6)e^x+c\\)",
+       "All the signs are plus here. They must go \\(+,-,+,-\\), because of the minus in \\(uv-\\int v\\,du\\)."
+      ],
+      [
+       "\\((x^3-3x^2+6x-6)e^x+c\\)",
+       "Correct. By parts three times: derivatives \\(x^3,\\ 3x^2,\\ 6x,\\ 6\\) with signs \\(+,-,+,-\\), and \\(e^x\\) never changes."
+      ]
+     ],
+     "a": 3,
+     "src": "Book example 3, by parts"
+    },
+    {
+     "q": "Calculate the integral \\(\\int x\\tan^{-1}x\\,dx\\).",
+     "o": [
+      [
+       "\\(\\frac{x^2}{2}\\tan^{-1}x+c\\)",
+       "This is only \\(uv\\). The second part \\(-\\int v\\,du=-\\frac12\\int\\frac{x^2}{1+x^2}\\,dx\\) is missing."
+      ],
+      [
+       "\\(\\frac12\\left(x^2\\tan^{-1}x-x+\\tan^{-1}x\\right)+c\\)",
+       "Correct. The inverse function is u: \\(u=\\tan^{-1}x\\), \\(v=\\frac{x^2}{2}\\). Then divide: \\(\\frac{x^2}{1+x^2}=1-\\frac{1}{1+x^2}\\)."
+      ],
+      [
+       "\\(\\frac12\\left(x^2\\tan^{-1}x-x-\\tan^{-1}x\\right)+c\\)",
+       "The sign of the last term is wrong. The minus goes over the whole bracket: \\(-\\left(x-\\tan^{-1}x\\right)\\) opens to \\(-x+\\tan^{-1}x\\)."
+      ],
+      [
+       "\\(x\\tan^{-1}x-\\frac12\\ln(1+x^2)+c\\)",
+       "This is the integral of \\(\\tan^{-1}x\\) alone, without the x that multiplies it in the question."
+      ]
+     ],
+     "a": 1,
+     "src": "Book example 6, by parts"
+    },
+    {
+     "q": "Evaluate the integral \\(\\int\\frac{x^2+1}{(x+2)^3}\\,dx\\).",
+     "o": [
+      [
+       "\\(\\ln|x+2|-\\frac{4}{x+2}+\\frac{5}{(x+2)^2}+c\\)",
+       "The fractions 1, −4, 5 are right, but they were not integrated: \\(\\int-4(x+2)^{-2}dx=+\\frac{4}{x+2}\\)."
+      ],
+      [
+       "\\(\\frac{\\frac{x^3}{3}+x}{\\frac{(x+2)^4}{4}}+c\\)",
+       "The top and the bottom were integrated separately. There is no such rule for a quotient."
+      ],
+      [
+       "\\(\\ln|x+2|+\\frac{4}{x+2}-\\frac{5}{2(x+2)^2}+c\\)",
+       "Correct. \\(x^2+1=(x+2)^2-4(x+2)+5\\), so the fractions have 1, −4 and 5 on the top; then ln for the first and the power rule for the others."
+      ],
+      [
+       "\\(\\ln|x+2|-4\\ln(x+2)^2+5\\ln|x+2|^3+c\\)",
+       "Only the first power in the bottom gives ln. Powers 2 and 3 are integrated by the power rule."
+      ]
+     ],
+     "a": 2,
+     "src": "Book example 4, partial fractions"
+    },
+    {
+     "q": "In \\(\\frac{x}{(x-1)(x+1)^2}=\\frac{A}{x-1}+\\frac{B_1}{x+1}+\\frac{B_2}{(x+1)^2}\\), the constants \\(A,\\ B_1,\\ B_2\\) are",
+     "o": [
+      [
+       "\\(\\frac14,\\ \\frac14,\\ \\frac12\\)",
+       "The coefficient of \\(x^2\\) must be 0, so \\(A+B_1=0\\) and \\(B_1\\) has the opposite sign of A."
+      ],
+      [
+       "\\(\\frac14,\\ -\\frac14,\\ \\frac12\\)",
+       "Correct. Clear the fractions and put values: at \\(x=1\\), \\(1=4A\\); at \\(x=-1\\), \\(-1=-2B_2\\). The coefficient of \\(x^2\\) gives \\(A+B_1=0\\)."
+      ],
+      [
+       "\\(\\frac14,\\ -\\frac14,\\ -\\frac12\\)",
+       "At \\(x=-1\\) the equation is \\(-1=B_2(-2)\\). Minus over minus gives \\(+\\frac12\\)."
+      ],
+      [
+       "\\(\\frac12,\\ -\\frac12,\\ \\frac12\\)",
+       "The square was forgotten: at \\(x=1\\) the bracket is \\((1+1)^2=4\\), not 2, so \\(A=\\frac14\\)."
+      ]
+     ],
+     "a": 1,
+     "src": "Book example 5, partial fractions"
+    },
+    {
      "q": "Which integral needs integration by parts, and cannot be done by a simple substitution?",
      "o": [
       [
@@ -12072,7 +12253,7 @@ COURSES.calc = {
      "o": [
       [
        "\\(\\frac12\\)",
-       "Correct. <b>No choice is correct.</b> With \\(u=e^x\\) the integral is \\(\\int_1^e\\frac{du}{\\sqrt{u^2+1}}=\\left[\\sinh^{-1}u\\right]_1^e=\\sinh^{-1}e-\\sinh^{-1}1\\approx 0.844\\). Choice a is marked only because \\(\\frac12\\) is the nearest number in the list; it is not the value. In an exam, write the working and \\(\\approx 0.844\\). (L9, substitution; L7, integration formula 21)"
+       "Correct. <b>No choice is correct.</b> With \\(u=e^x\\) the integral is \\(\\int_1^e\\frac{du}{\\sqrt{u^2+1}}=\\left[\\sinh^{-1}u\\right]_1^e=\\sinh^{-1}e-\\sinh^{-1}1\\approx 0.844\\). With the course book's formula \\(\\ln|u+\\sqrt{u^2+1}|\\) it is the same number: \\(\\ln\\frac{e+\\sqrt{e^2+1}}{1+\\sqrt2}\\approx 0.844\\). Choice a is marked only because \\(\\frac12\\) is the nearest number in the list; it is not the value. In an exam, write the working and \\(\\approx 0.844\\). (L9, substitution; L7, integration formula 21)"
       ],
       [
        "\\(\\frac14\\)",
@@ -12148,7 +12329,7 @@ COURSES.calc = {
       "<b>Ordinary differential equation (ODE):</b> the DE involves ordinary derivatives. The lecture's examples:\\[x\\frac{dy}{dx}+2y\\sin x=y\\cos x\\]\\[7\\frac{d^3y}{dx^3}+2y\\frac{dy}{dx}=4y\\ln x\\]",
       "<b>Partial differential equation (PDE):</b> the DE involves partial derivatives. The lecture's example:\\[\\frac{\\partial u}{\\partial x}+\\frac{\\partial u}{\\partial y}=x^2+y^2\\]",
       "<b>Notation:</b> \\(y'\\) means \\(\\frac{dy}{dx}\\), \\(y''\\) means \\(\\frac{d^2y}{dx^2}\\), \\(y'''\\) means \\(\\frac{d^3y}{dx^3}\\). Here \\(x\\) is the <b>independent</b> variable and \\(y\\) is the <b>dependent</b> one (the function we look for).",
-      "<b>Where this lecture stands:</b> it is in the Calculus lecture folder, but its file is titled \"Math 2\". No Calculus paper we have asked it. It came in the <b>Mathematics II final 2022/2023</b>. No sheet covers it, so all the doctors' examples here are the lecture's own."
+      "<b>Where this lecture stands:</b> it is in the Calculus lecture folder. An old copy of the file is titled \"Math 2\"; the copy now in the class Drive (Lec 8) is titled only \"Math\", so study it like the other lectures. No Calculus paper we have asked it. It came in the <b>Mathematics II final 2022/2023</b>. No sheet covers it, so all the doctors' examples here are the lecture's own."
      ]
     },
     {
@@ -15322,7 +15503,7 @@ COURSES.calc = {
         "4"
        ],
        "a": 0,
-       "why": "<b>No choice is correct.</b> With \\(u=e^x\\) the integral is \\(\\int_1^e\\frac{du}{\\sqrt{u^2+1}}=\\left[\\sinh^{-1}u\\right]_1^e=\\sinh^{-1}e-\\sinh^{-1}1\\approx 0.844\\). Choice a is marked only because \\(\\frac12\\) is the nearest number in the list; it is not the value. In an exam, write the working and \\(\\approx 0.844\\). (L9, substitution; L7, integration formula 21)",
+       "why": "<b>No choice is correct.</b> With \\(u=e^x\\) the integral is \\(\\int_1^e\\frac{du}{\\sqrt{u^2+1}}=\\left[\\sinh^{-1}u\\right]_1^e=\\sinh^{-1}e-\\sinh^{-1}1\\approx 0.844\\). With the course book's formula \\(\\ln|u+\\sqrt{u^2+1}|\\) it is the same number: \\(\\ln\\frac{e+\\sqrt{e^2+1}}{1+\\sqrt2}\\approx 0.844\\). Choice a is marked only because \\(\\frac12\\) is the nearest number in the list; it is not the value. In an exam, write the working and \\(\\approx 0.844\\). (L9, substitution; L7, integration formula 21)",
        "ow": [
         null,
         "Too small: on [0,1] the function is never below \\(\\frac{1}{\\sqrt2}\\approx 0.71\\), so the integral is above 0.7.",

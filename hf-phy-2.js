@@ -275,7 +275,7 @@
             ['Size of the first:', 'مقدار الأول:', tex`E_1=\dfrac{8.99\times10^9\times7\times10^{-6}}{(0.4)^2}`, tex`E_1=3.9\times10^5\ \mathrm{N/C}`],
             ['Size of the second, <b>5 without the minus</b>:', 'مقدار التاني، <b>5 من غير السالب</b>:', tex`E_2=\dfrac{8.99\times10^9\times5\times10^{-6}}{(0.5)^2}`, tex`E_2=1.8\times10^5\ \mathrm{N/C}`])}
           <${Grow} />
-          <${Box} kind="watch">${S('The book\'s question prints q₂ = 5 µC, but its figure and solution use <b>−5 µC</b> ‡.', 'الكتاب كاتب في السؤال 5 موجبة، بس الرسمة والحل مستخدمين <b>سالب 5</b> ‡.')}</${Box}>`),
+          <${Box} kind="watch">${S('The 2022-23 book prints q₂ = 5 µC in the question. The slides and the 2023-24 book print <b>−5 µC</b>: use that.', 'كتاب <bdi dir="ltr">2022-23</bdi> كاتب في السؤال 5 موجبة. السلايد وكتاب <bdi dir="ltr">2023-24</bdi> كاتبين <b>سالب 5</b>، امشي عليها.')}</${Box}>`),
 
         page(html`
           <${H2}>${t('Example 2.2 on paper (2)', 'مثال 2.2 على الورق (2)')}</${H2}>
@@ -350,7 +350,7 @@
         page(html`
           <${H2}>${t('Three more things to know', 'تلات حاجات كمان')}</${H2}>
           ${S('<b>Figure 2.3.</b> (a) Positive point charge: lines directed <b>radially outward</b>. (b) Negative: <b>radially inward</b>. The figure shows only the lines that lie in the plane of the page.', 'شكل 2.3: الشحنة الموجبة خطوطها <b>لبره</b> في كل الاتجاهات، والسالبة <b>لجوه</b>. والرسمة فيها الخطوط اللي في مستوى الصفحة بس.<span class="ltr">"radially outward / radially inward"</span>')}
-          <${UL} items=${A ? ['الخطوط <b>بتبدأ من الموجب وتنتهي عند السالب</b>، أو تروح لما لا نهاية لو فيه شحنة زيادة ‡.', '<b>عدد</b> الخطوط اللي طالعة من الموجب أو داخلة على السالب <b>بيتناسب مع مقدار الشحنة</b> ‡.', 'مستحيل خطين <b>يتقاطعوا</b> ‡.'] : ['Lines <b>begin on positive charges and end on negative charges</b>, or go to infinity when there is extra charge ‡.', 'The <b>number of lines</b> leaving a + or entering a − charge is <b>proportional to the size of the charge</b> ‡.', 'Two field lines <b>never cross</b> ‡.']} />
+          <${UL} items=${A ? ['الخطوط <b>بتبدأ من الموجب وتنتهي عند السالب</b>، أو تروح لما لا نهاية لو فيه شحنة زيادة.', '<b>عدد</b> الخطوط اللي طالعة من الموجب أو داخلة على السالب <b>بيتناسب مع مقدار الشحنة</b>.', 'مستحيل خطين <b>يتقاطعوا</b>.', 'كل ما نبعد عن الشحنة <b>كثافة الخطوط بتقل</b>.'] : ['Lines <b>begin on positive charges and end on negative charges</b>, or go to infinity when there is extra charge.', 'The <b>number of lines</b> leaving a + or entering a − charge is <b>proportional to the size of the charge</b>.', 'Two field lines <b>never cross</b>.', 'Farther from the charge, the <b>density of lines decreases</b>.']} />
           <${Box} kind="brain">${S('Why can they never cross?', 'ليه مستحيل يتقاطعوا؟')}
             <${Reveal} id="cross"><${Hand}>${t('At the crossing E would have two directions. Impossible.', 'عند التقاطع المجال هيبقى له اتجاهين، وده مستحيل.')}</${Hand}></${Reveal}></${Box}>`),
 

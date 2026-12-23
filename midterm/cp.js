@@ -226,8 +226,8 @@ MIDTERM.cp = {
      "الفخ المشهور: <code>\"one\\two\"</code> بيطبع one وبعدها tab وبعدها wo، لأن حرف t دخل في الـ escape."
     ],
     [
-     "<code>getline(cin, s);</code> reads a full line including spaces; <code>cin &gt;&gt; s;</code> reads one word ‡.",
-     "سطر كامل بالمسافات بـ <code>getline(cin, s);</code>، وكلمة واحدة بـ <code>cin &gt;&gt; s;</code> ‡."
+     "<code>getline(cin, s);</code> reads a full line including spaces; <code>cin &gt;&gt; s;</code> reads one word.",
+     "سطر كامل بالمسافات بـ <code>getline(cin, s);</code>، وكلمة واحدة بـ <code>cin &gt;&gt; s;</code>."
     ]
    ]
   },
@@ -264,8 +264,8 @@ MIDTERM.cp = {
      "الـ comments بتيجي كتير: مكانها وعددها (2024/25)، وهل // لكذا سطر؟ لأ (2023/24)، وشكلها (2021/22 و2022/23)، وسطر cout عليه comment بيطبع nothing (الميدتيرمات)."
     ],
     [
-     "\"Comments are statements in C++\" (Exam 2022/23 first term): the slide says \"non executable statement\", so answer True.",
-     "جملة «الـ comments تعتبر statements» (فاينال 2022/23 الترم الأول): السلايد مسميها non executable statement، فالإجابة True."
+     "\"Comments are statements in C++\" (Exam 2022/23 first term): the slide says \"non executable statement\" and the lecture notes book writes \"comment statements\", so our answer is <b>True</b>. A typed answer key of that paper prints <b>False</b>. If the sentence comes again, ask the doctors which one they mark.",
+     "جملة «الـ comments تعتبر statements» (فاينال 2022/23 الترم الأول): السلايد مسميها non executable statement والمذكرة كاتبة comment statements، فإجابتنا <b>True</b>. بس فيه إجابة نموذجية مكتوبة للورقة دي بتقول <b>False</b>، فاسأل الدكاترة بيعتمدوا أنهي واحدة."
     ],
     [
      "Names: a correct variable name, first character, spaces and special characters, case sensitive (Exam 2024/25, 2023/24, 2022/23 both terms, 2021/22).",

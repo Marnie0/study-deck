@@ -418,6 +418,22 @@
           <${Hand}>${t('four of them stop the compiler, one does not', 'أربعة بيوقفوا الـ compiler وواحد لأ')}</${Hand}>`, 10),
 
         page(html`
+          <${H2}>${t('Save the fraction: casting', 'الحق الكسر: الـ casting')}</${H2}>
+          <${P} small=${true}>${X('int / int drops the fraction, even if the result goes into a float. A <b>cast</b> turns one value into a float first:', 'قسمة int على int بترمي الكسر، حتى لو هتخزن في float. الـ <b>cast</b> بيحول قيمة منهم لـ float الأول:')}</${P}>
+          <${Code} lines=${['int i = 13, j = 4;', 'float wrong, right;', 'wrong = i / j;', 'right = static_cast<float>(i)', '        / j;', 'cout << wrong << endl;', 'cout << right << endl;']} />
+          <${Out} lines=${['3', '3.25']} />
+          <${P} small=${true}>${X('When an int meets a float, the int is <b>promoted</b> to float for the calculation only.', 'لما int يقابل float، الـ int <b>بيتحول</b> لـ float وقت الحساب بس.')}</${P}>
+          <${Hand}>${t('cast before the division, not after', 'حوّل قبل القسمة مش بعدها')}</${Hand}>`, t('From the lecture notes book', 'من مذكرة المادة')),
+
+        page(html`
+          <${H2}>${t('Turn a condition around', 'اقلب الشرط')}</${H2}>
+          <${P} small=${true}>${X("<b>De Morgan's law:</b> negate each part, and exchange AND with OR.", 'قانون <b>De Morgan</b>: اعكس كل جزء، وبدّل الـ AND بـ OR.')}</${P}>
+          <${TB} mono=${true} cols="1fr 1fr" rows=${[['right mark', 'wrong mark'], ['m &gt;= 0 &amp;&amp; m &lt;= 100', 'm &lt; 0 || m &gt; 100']]} />
+          <${P} small=${true}>${X('The right side is the <b>validation</b> condition of the final programs.', 'اللي على اليمين هو شرط الـ <b>validation</b> في برامج الفاينال.')}</${P}>
+          <${Box} kind="brain">${S('Two rules at once: the computer stops as soon as it knows the answer. With n = 0, is the division done?', 'قاعدة تانية: الكمبيوتر بيقف أول ما يعرف الإجابة. لو n بصفر، القسمة هتحصل؟')}<${Code} lines=${['if (n != 0 && sum / n > 50)']} /></${Box}>
+          <${Reveal} id="lazy">${S('No. The left side of &amp;&amp; is false, so the answer is already false and the right side is skipped.', 'لأ. شمال الـ AND غلط، فالإجابة بقت غلط خلاص واليمين مش بيتحسب.')}</${Reveal}>`, t('From the lecture notes book', 'من مذكرة المادة')),
+
+        page(html`
           <${Bullets} items=${A ? ['علامة <code>=</code> بتخزّن، والشمال لازم variable. بتنسخ مرة واحدة ومش بتربط.', 'القسمة بين integers بتشيل الكسر، وعلامة <code>%</code> بتجيب الباقي وللـ integers بس.', 'الأقواس، وبعدها <bdi dir="ltr">* / %</bdi>، وبعدها <bdi dir="ltr">+ -</bdi>. نفس المستوى من الشمال لليمين، والتخزين آخر حاجة.', 'المتوسط محتاج قوسين حوالين الجمع.', 'التعبير <code>x += 10</code> معناه <code>x = x + 10</code>.', 'الـ prefix غيّر الأول، والـ postfix استخدم الأول. والاتنين بواحد بس.', 'السطر <code>cout &lt;&lt; x++ &lt;&lt; --x;</code> بيطبع نفس الرقم مرتين لازقين.', 'العلامة الواحدة بتخزّن، والعلامتين بيسألوا.', 'الـ AND محتاجة الاتنين، والـ OR يكفيها واحد، والـ NOT بتعكس.', 'الـ conditional operator: قبل النقطتين لو true، وبعدهم لو false.'] : ['= stores; the left side must be a variable. It copies once, it does not link.', 'int / int cuts the fraction. % is the remainder, integers only.', '( ), then * / %, then + -. Same level: left to right. The assignment is last.', 'An average needs parentheses around the sum.', '<code>x += 10</code> means <code>x = x + 10</code>.', 'Prefix: change first. Postfix: use first. Both by one only.', '<code>cout &lt;&lt; x++ &lt;&lt; --x;</code> prints the same number twice, no space.', '= assigns, == compares. <code>if (payCode = 4)</code> is always true.', '&amp;&amp; needs both, || needs one, ! reverses.', 'condition ? result1 : result2. True takes the first, false the second.']} />`, 0),
 
         page(html`

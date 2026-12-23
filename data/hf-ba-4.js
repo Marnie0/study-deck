@@ -147,7 +147,7 @@
           <${Def}>${X('It <b>minimizes duplication of efforts, cost overruns, and idle organizational resources</b>.', 'التنظيم <b>بيقلل</b> تكرار المجهود، وزيادة التكاليف عن المتوقع، والموارد العاطلة.<span class="ltr">"minimizes duplication of efforts, cost overruns, and idle organizational resources"</span>')}</${Def}>
           <${TB} cols="1fr 1.35fr" rows=${A ? [['تكرار المجهود', 'اتنين بيعملوا نفس الشغلانة'], ['زيادة التكاليف', 'صرفنا أكتر من المخطط'], ['موارد عاطلة', 'فلوس أو مكن أو ناس مش مستغلين']] : [['duplication of efforts', 'two people do the same job'], ['cost overruns', 'spending more than planned'], ['idle resources', 'money, machines or people that are not being used']]} />
           <${Grow} />
-          <${Box} kind="exam" title=${PT}>${pq('p-dup', /usually aims at increasing/)}</${Box}>`, t('Purposes', 'الأغراض')),
+          <${Box} kind="exam">${mq('p-dup', /usually aims at increasing/)}</${Box}>`, t('Purposes', 'الأغراض')),
 
         page(html`
           <${H1}>${t('Purpose 2: it points at resources', 'الغرض التاني: الموارد')}</${H1}>
@@ -213,7 +213,7 @@
         page(html`<${Fig} name="ba-formal" head=${t('Switch the two structures on and off', 'شغّل كل نوع وشوف الفرق')} />`),
 
         page(html`
-          <${Box} kind="exam" title=${PT}>${pq('p-form', /"Formal Structure" refers to the informal/)}</${Box}>
+          <${Box} kind="exam">${mq('p-form', /"Formal Structure" refers to the informal/)}</${Box}>
           <${Grow} />
           <${H2}>${t('Four forces shape it (book)', 'أربع قوى بتشكّله (من الكتاب)')}</${H2}>
           <${TB} cols="auto 1fr" rows=${A ? [['المدير', 'خلفيته، ومعرفته، وخبرته، وقيمه'], ['المهمة', 'درجة التكنولوجيا والتعقيد'], ['البيئة', 'العملاء، والموردين، والظروف السياسية والاجتماعية'], ['المرؤوسين', 'احتياجاتهم ومهاراتهم']] : [['The manager', 'background, knowledge, experience, values'], ['The task', 'degree of technology and complexity'], ['The environment', 'customers, suppliers, political and social conditions'], ['The subordinates', 'needs and skills']]} />
@@ -246,7 +246,7 @@
           <${ElementGame} />`),
 
         page(html`
-          <${Box} kind="exam" title=${PT}>${pq('p-cd', /major issues involved in establishing reporting/)}</${Box}>
+          <${Box} kind="exam">${mq('p-cd', /major issues involved in establishing reporting/)}</${Box}>
           <${Grow} />
           <${Box} kind="watch">${S('<b>c</b> = chain of commands + span of management. <b>d</b> = delegation + decentralization. Both D words go with <b>D</b>istributing.', 'العنصر <b>c</b> فيه chain of commands و span of management. والعنصر <b>d</b> فيه delegation و decentralization. يعني الـ D مع الـ D.')}</${Box}>`),
 

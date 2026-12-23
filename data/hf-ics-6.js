@@ -334,8 +334,8 @@
         page(html`
           <${H2}>${t('Who is in charge?', 'مين الكبير هنا؟')}</${H2}>
           ${S('Networks are classed by <b>architecture</b> into two kinds ‡:', 'حسب الـ <b>architecture</b> الشبكات نوعين ‡:')}
-          <${Two} a=${['Client-server ‡', t('A central computer (the <b>server</b>) gives files and services. The <b>clients</b> ask for them.', 'كمبيوتر مركزي (الـ <b>server</b>) بيقدّم الملفات والخدمات، والـ <b>clients</b> بتطلب منه.')]} b=${['Peer-to-peer ‡', t('All the computers are <b>equal</b>. Each one can share with the others directly.', 'كل الأجهزة <b>متساوية</b>، وكل واحد يقدر يشارك التانيين مباشرة.')]} />
-          ${S('<b>Four ways to class a network</b> ‡. Do not mix them:', '<b>أربع طرق تقسيم</b> ‡. متخلطش بينهم:')}
+          <${Two} a=${['Client-server', t('A central computer (the <b>server</b>) gives files and services. The <b>clients</b> ask for them.', 'كمبيوتر مركزي (الـ <b>server</b>) بيقدّم الملفات والخدمات، والـ <b>clients</b> بتطلب منه.')]} b=${['Peer-to-peer', t('All the computers are <b>equal</b>. Each one can share with the others directly.', 'كل الأجهزة <b>متساوية</b>، وكل واحد يقدر يشارك التانيين مباشرة.')]} />
+          ${S('<b>Four ways to class a network</b>. Do not mix them:', '<b>أربع طرق تقسيم</b>. متخلطش بينهم:')}
           <${TB} cols="auto 1fr" rows=${A ? [['بالمساحة', '<bdi dir="ltr">PAN, LAN, MAN, WAN</bdi>'], ['بالـ topology', '<bdi dir="ltr">mesh, star, bus, ring</bdi>'], ['بالـ architecture', '<bdi dir="ltr">client-server, peer-to-peer</bdi>'], ['بالوسط', '<bdi dir="ltr">wired, wireless</bdi>']] : [['by size', 'PAN, LAN, MAN, WAN'], ['by topology', 'mesh, star, bus, ring'], ['by architecture', 'client-server, peer-to-peer'], ['by medium', 'wired, wireless']]} />
           <${Grow} />
           <${Hand}>${t('Our picture: a restaurant kitchen, or friends sharing sandwiches.', 'تشبيه من عندنا: مطبخ مطعم، ولا أصحاب بيتقاسموا السندوتشات.')}</${Hand}>`, t('Architecture ‡', 'الـ architecture ‡')),
@@ -383,7 +383,7 @@
 
         page(html`
           <${H2}>${t('Two ways to time it ‡', 'طريقتين للتوقيت ‡')}</${H2}>
-          <${Two} a=${['Synchronous ‡', t('Data in <b>blocks</b>, <b>timed</b> so the receiver knows when they arrive.', 'الـ data في <b>blocks</b> <b>بتوقيت معروف</b>، فالمستقبل عارف هتوصل إمتى.')]} b=${['Asynchronous ‡', t('Each piece <b>when it is ready</b>, marked with <b>start and stop bits</b>.', 'كل حتة <b>لما تجهز</b>، ومعاها <b>start bit و stop bit</b>.')]} />
+          <${Two} a=${['Synchronous', t('Sent <b>at regular, specified intervals</b>.', 'بيتبعت <b>في مواعيد منتظمة ومحددة</b>.')]} b=${['Asynchronous', t('Each piece <b>when it is ready</b>, marked with <b>start and stop bits</b> ‡.', 'كل حتة <b>لما تجهز</b>، ومعاها <b>start bit و stop bit</b> ‡.')]} />
           <${Box} kind="exam">${mq('e-syn', /synchronous transmission/)}</${Box}>
           <${Grow} />
           <${Hand}>${t('Our picture: a bus with a timetable, or a taxi.', 'تشبيه من عندنا: قطر بمواعيد، ولا تاكسي.')}</${Hand}>`),
@@ -391,10 +391,10 @@
         page(html`
           <${H2}>${t('Three cables', 'تلات كابلات')}</${H2}>
           <${Def}>${X('<b>Guided media</b> are those that provide a <b>conduit</b> from one device to another. They include <b>twisted-pair, coaxial, and fiber-optic</b> cable.', 'الـ <b>guided media</b> هي اللي بتوفّر <b>مسار مادي</b> (conduit) من جهاز لجهاز. وهي تلاتة: <b>twisted-pair و coaxial و fiber-optic</b>.')}</${Def}>
-          <svg className="hf-ics6-svg hf-in" viewBox="0 0 330 156" role="img" aria-label="Twisted-pair: two copper wires around each other. Coaxial: a core, an insulator and a metal shield. Fiber-optic: a thin glass fiber with light in it"><path className="l" d="M10 24C24 6 38 6 52 24S80 42 94 24S122 6 136 24" /><path className="lk" d="M10 24C24 42 38 42 52 24S80 6 94 24S122 42 136 24" /><text x="150" y="29">Twisted-pair ‡</text>
-            <circle className="b" cx="73" cy="78" r="26" strokeDasharray="3 2" /><circle className="b" cx="73" cy="78" r="18" /><circle cx="73" cy="78" r="6" fill="var(--hf-k)" /><text x="150" y="74">Coaxial ‡</text><text className="g" x="150" y="92">core, insulator, shield</text>
-            <path className="l" d="M10 122H136M10 142H136" /><path d="M12 138L34 126L56 138L78 126L100 138L122 126" fill="none" stroke="var(--hf-red)" strokeWidth="2" /><text x="150" y="129">Fiber-optic ‡</text><text className="g" x="150" y="147">data as light</text></svg>
-          <${UL} items=${A ? ['الـ <b>twisted-pair</b> ‡: أسلاك نحاس معزولة ملفوفة. تليفون البيت و LANs.', 'الـ <b>coaxial</b> ‡: قلب نحاس واحد. مشهور في cable TV.', 'الـ <b>fiber-optic</b> ‡: زجاج أو بلاستيك بينقل <b>ضوء</b>. للسرعات العالية.'] : ['<b>Twisted-pair</b> ‡: insulated copper wires. Home telephones and many LANs.', '<b>Coaxial</b> ‡: one copper core. Known from cable television.', '<b>Fiber-optic</b> ‡: thin glass or plastic fibers. High-speed communications.']} />`, t('Guided media', 'الـ guided media')),
+          <svg className="hf-ics6-svg hf-in" viewBox="0 0 330 156" role="img" aria-label="Twisted-pair: two copper wires around each other. Coaxial: a core, an insulator and a metal shield. Fiber-optic: a thin glass fiber with light in it"><path className="l" d="M10 24C24 6 38 6 52 24S80 42 94 24S122 6 136 24" /><path className="lk" d="M10 24C24 42 38 42 52 24S80 6 94 24S122 42 136 24" /><text x="150" y="29">Twisted-pair</text>
+            <circle className="b" cx="73" cy="78" r="26" strokeDasharray="3 2" /><circle className="b" cx="73" cy="78" r="18" /><circle cx="73" cy="78" r="6" fill="var(--hf-k)" /><text x="150" y="74">Coaxial</text><text className="g" x="150" y="92">core, insulator, shield</text>
+            <path className="l" d="M10 122H136M10 142H136" /><path d="M12 138L34 126L56 138L78 126L100 138L122 126" fill="none" stroke="var(--hf-red)" strokeWidth="2" /><text x="150" y="129">Fiber-optic</text><text className="g" x="150" y="147">data as light</text></svg>
+          <${UL} items=${A ? ['الـ <b>twisted-pair</b>: أسلاك نحاس معزولة ملفوفة. تليفون البيت و LANs.', 'الـ <b>coaxial</b>: قلب نحاس واحد. مشهور في cable TV.', 'الـ <b>fiber-optic</b>: زجاج أو بلاستيك بينقل <b>ضوء</b>. للسرعات العالية.'] : ['<b>Twisted-pair</b>: insulated copper wires. Home telephones and many LANs.', '<b>Coaxial</b>: one copper core. Known from cable television.', '<b>Fiber-optic</b>: thin glass or plastic fibers. High-speed communications.']} />`, t('Guided media', 'الـ guided media')),
 
         page(html`
           <${Box} kind="exam">${mq('e-tp', /telephone service/)}</${Box}>
@@ -484,7 +484,7 @@
           <${Bullets} items=${A ? [
             'المكونات خمسة: message و sender و receiver و medium و protocol.', 'الـ simplex اتجاه واحد، والـ half بالدور، والـ full مع بعض.', 'الـ mesh قوية وكابلاتها كتير. الـ star كله على الـ hub. الـ bus كابل واحد. الـ ring دايرة في اتجاه واحد.', 'بالمساحة من الأصغر: PAN وبعدها LAN وبعدها MAN وبعدها WAN. والـ Internet من نوع WAN.', 'الـ hub للكل، والـ switch للمقصود. الـ bridge للمتشابه، والـ gateway للمختلف ‡.', 'الـ client-server والـ peer-to-peer تقسيم بالـ architecture ‡.', 'الـ syntax شكل، والـ semantics معنى، والـ timing وقت وسرعة.', 'الـ URL مكان، والـ URN اسم، والـ URI بيجمعهم.'
           ] : [
-            'Five components: message, sender, receiver, medium, protocol.', 'Simplex: one way. Half-duplex: in turns. Full-duplex: at the same time.', 'Mesh: robust, much cabling. Star: depends on the hub. Bus: one cable. Ring: a loop, one direction.', 'By size: PAN, LAN, MAN, WAN. The Internet is a WAN.', 'Hub to all, switch to one. Bridge: similar, gateway: dissimilar ‡.', 'Client-server and peer-to-peer: classes by architecture ‡.', 'Syntax = format, semantics = meaning, timing = when and how fast.', 'URL = location, URN = name, URI = both together.'
+            'Five components: message, sender, receiver, medium, protocol.', 'Simplex: one way. Half-duplex: in turns. Full-duplex: at the same time.', 'Mesh: robust, much cabling. Star: depends on the hub. Bus: one cable. Ring: a loop, one direction.', 'By size: PAN, LAN, MAN, WAN. The Internet is a WAN.', 'Hub to all, switch to one. Bridge: similar, gateway: dissimilar.', 'Client-server and peer-to-peer: classes by architecture.', 'Syntax = format, semantics = meaning, timing = when and how fast.', 'URL = location, URN = name, URI = both together.'
           ]} />`, t('Bullet points', 'الخلاصة')),
 
         page(html`

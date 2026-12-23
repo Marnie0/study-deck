@@ -105,7 +105,7 @@
             <div className="row"><span style=${{ color: 'var(--hf-red)' }}>${K.ICON.watch}</span><span>${X('<b>Watch it!</b> boxes are the classic traps.', '<b>خلّي بالك!</b> دي الفخاخ المشهورة.')}</span></div>
             <div className="row"><span className="mk">‡</span><span>${X('marks what the slides and labs do not say, or a lab line we corrected.', 'معناها حاجة مش مكتوبة في الـ slides ولا المعامل، أو سطر في المعمل صلّحناه.')}</span></div>
           </div>
-          <${Box} kind="relax">${S('No paper we have (five finals and one midterm) asks a Python question. But Python is an objective of this year\'s course, so it can still enter a new exam or a lab test.', 'مفيش ولا امتحان معانا (خمس finals و midterm واحد) سأل في Python. بس هي من أهداف المادة السنة دي، فممكن تيجي في امتحان جديد أو معمل.')}</${Box}>
+          <${Box} kind="relax">${S('No paper we have (five finals and the midterms) asks a Python question. But Python is an objective of this year\'s course, so it can still enter a new exam or a lab test.', 'مفيش ولا امتحان معانا (خمس finals والـ midterms) سأل في Python. بس هي من أهداف المادة السنة دي، فممكن تيجي في امتحان جديد أو معمل.')}</${Box}>
           <${Grow} />
           <${Hand}>${t('Every program here was really run.', 'كل برنامج هنا اتشغّل بجد.')}</${Hand}>`, t('Before we start', 'قبل ما نبدأ')),
 

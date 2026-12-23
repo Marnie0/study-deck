@@ -126,7 +126,7 @@
           <div className="hf-howto hf-in">
             <div className="row"><span>${K.ICON.pencil}</span><span>${X('<b>Do the exercises</b> on the page. Your answers are saved.', '<b>حل التمارين</b> على الصفحة. إجاباتك بتتحفظ.')}</span></div>
             <div className="row"><span style=${{ color: 'var(--hf-red)' }}>${K.ICON.watch}</span><span>${X('<b>Watch it!</b> boxes are exam traps.', '<b>خلّي بالك!</b> دي فخاخ الامتحان.')}</span></div>
-            <div className="row"><span className="hf-hand">‡</span><span>${t('means: not written in the slides, but true and useful.', 'العلامة دي معناها إن المعلومة مش مكتوبة في السلايدز، بس صح ومفيدة.')}</span></div>
+            <div className="row"><span className="hf-hand">‡</span><span>${t('means: not written in the class files, but true and useful.', 'العلامة دي معناها إن المعلومة مش مكتوبة في ملفات المادة، بس صح ومفيدة.')}</span></div>
           </div>
           <${Grow} />
           <${Hand}>${t('Tap the page edges, swipe, or use the arrow keys.', 'اضغط على طرف الصفحة، أو اسحب، أو استخدم الأسهم.')}</${Hand}>`, t('Before we start', 'قبل ما نبدأ')),
@@ -559,6 +559,60 @@
           <${Hand}>${t('True story: many organizations now insist that their suppliers operate using EDI systems.', 'ده بيحصل فعلًا: شركات كتير بتشترط على الموردين يشتغلوا بالـ EDI.')}</${Hand}>`),
 
         page(html`
+          <${H1}>${t('Sheet 5 knocks on the door', 'خبطة على الباب: Sheet 5')}</${H1}>
+          ${S('Sheet 5 is the sheet of this chapter: 19 review questions and 12 choices. Some of them have <b>no slide</b>, so their answers carry ‡.', 'ده شيت الشابتر: 19 سؤال مراجعة و 12 اختياري. وجزء منهم <b>مالوش سلايد</b>، فإجابته عليها ‡.')}
+          <${Def}>${X('<b>Network operating system (NOS):</b> systems software that <b>controls the computer systems and devices on a network and allows them to communicate</b> with one another.', 'الـ <b>network operating system</b>: هو software <b>بيتحكم في الأجهزة اللي على الشبكة وبيخليها تتواصل</b> مع بعضها.')}</${Def}>
+          <${Def}>${X('<b>Network-management software:</b> a manager watches the network from one place ‡.', 'الـ <b>network-management software</b>: المدير بيراقب بيه الشبكة من مكان واحد ‡.')}</${Def}>
+          <${Grow} />
+          <${Talk} who="os">${X('I run one computer. My big brother runs the whole network.', 'أنا بشغّل جهاز واحد. وأخويا الكبير بيشغّل الشبكة كلها.')}</${Talk}>`, t('Sheet 5', 'أسئلة Sheet 5')),
+
+        page(html`<${Box} kind="exam">${mq('s5-nos', /Systems software that controls the computer systems/)}</${Box}>`),
+
+        page(html`
+          <${H2}>${t('Three review questions', 'تلات أسئلة مراجعة')}</${H2}>
+          <${TB} cols="auto 1fr" rows=${[['Bluetooth ‡', t('<b>short-range wireless</b> between devices close to each other. Example: headphones and a phone', 'توصيل <b>لاسلكي لمسافة قصيرة</b>. مثال: سماعة مع موبايل')], ['Satellite', t('covers a <b>very wide area</b>. Terrestrial microwave needs a <b>line of sight</b> and a station about every 30 miles', 'بيغطي <b>مساحة ضخمة</b>. لكن الـ microwave الأرضي محتاج <b>line of sight</b> ومحطة كل 30 ميل تقريبًا')], ['SDN ‡', t('<b>software-defined networking</b>: the network is controlled from <b>one central program</b>. Faster changes, lower cost', 'الشبكة بتتدار من <b>برنامج مركزي واحد</b>. تغيير أسرع وتكلفة أقل')]]} />
+          <${Grow} />
+          <${Box} kind="pencil">${S('Your phone, your watch and your headphones talk to each other without cables. Which type of network is that?', 'موبايلك وساعتك وسماعتك بيكلموا بعض من غير سلك. دي أنهي نوع شبكة؟')}<${Reveal} id="s5-pan"><${Hand}>${t('a PAN: close to one person', 'دي PAN: حوالين شخص واحد')}</${Hand}></${Reveal}></${Box}>`),
+
+        page(html`<${Box} kind="exam">${mq('s5-bw', /refers to the rate at which data can be exchanged/)}</${Box}>
+          <${Grow} /><${Hand}>${t('bits per second: that is the clue', 'المفتاح هو bits per second')}</${Hand}>`),
+
+        page(html`<${Box} kind="exam">${mq('s5-top', /indicates how the communications links/)}</${Box}>`),
+
+        page(html`<${Box} kind="exam">${mq('s5-gui', /Twisted-pair wire, cable, coaxial/)}<${Gap} h=${10} />${mq('s5-ipa', /has an assigned IP address/)}</${Box}>`),
+
+        page(html`
+          <${H2}>${t('How a Web page finds you', 'صفحة الويب بتوصلك إزاي؟')}</${H2}>
+          <${OL} items=${A ? ['الـ <b>IP</b>: القواعد اللي الإنترنت بينقل بيها الـ <b>packets</b>.', 'الـ <b>IP address</b>: عنوان <b>كل كمبيوتر</b> على الإنترنت.', 'الـ <b>URL</b>: عنوان <b>الصفحة</b> بالظبط، بحروف وكلمات.', 'الـ <b>backbone</b> ‡: خطوط الإنترنت السريعة طويلة المدى.'] : ['<b>Internet Protocol (IP):</b> the conventions that move <b>packets</b> on the Internet.', '<b>IP address:</b> identifies <b>every computer</b> on the Internet.', '<b>Uniform Resource Locator (URL):</b> the exact location of a <b>Web page</b>, in letters and words.', '<b>Internet backbone</b> ‡: the high-speed, long-distance links of the Internet.']} />
+          <${Grow} />
+          <${Box} kind="watch">${S('U = <b>Uniform</b>, R = <b>Resource</b>. The sheet changes one word in each wrong choice.', 'حرف U يعني <b>Uniform</b>، وحرف R يعني <b>Resource</b>. الشيت بيغيّر كلمة واحدة في كل اختيار غلط.')}</${Box}>
+          <${Hand}>${t('ours: the IP address is the building number, the URL is the flat', 'من عندنا: الـ IP address رقم العمارة، والـ URL رقم الشقة')}</${Hand}>`),
+
+        page(html`<${Box} kind="exam">${mq('s5-ip', /The Internet transmits data in packets/)}</${Box}>`),
+
+        page(html`<${Box} kind="exam">${mq('s5-url', /is a Web address that specifies/)}</${Box}>`),
+
+        page(html`
+          <${H2}>${t('Who builds the page?', 'مين بيبني الصفحة؟')}</${H2}>
+          <${TB} cols="auto 1fr" rows=${[['CSS', t('<b>design and layout</b> of the page', '<b>الشكل والتصميم</b>: ألوان وخطوط وأماكن')], ['XML', t('the <b>content</b>', '<b>المحتوى</b>')], ['HTML', t('<b>joins</b> the content with the design', '<b>بيجمع</b> المحتوى مع التصميم')], ['Web services ‡', t('programs on different sites exchange data', 'برامج على مواقع مختلفة بتتبادل داتا')], ['Enterprise 2.0 ‡', t('blogs, wikis and social tools <b>inside a company</b>', 'مدونات و wikis وأدوات تواصل <b>جوه الشركة</b>')]]} />
+          <${Box} kind="exam">${mq('s5-css', /Many Web sites use CSS/)}</${Box}>`),
+
+        page(html`<${Box} kind="exam">${mq('s5-int', /is an internal corporate network/)}</${Box}>
+          <${Grow} /><${Hand}>${t('internal = intranet. selected outsiders = extranet.', 'كلمة internal يعني intranet. وناس مختارة من بره يعني extranet.')}</${Hand}>`),
+
+        page(html`
+          <${H2}>${t('Things and clouds', 'الأشياء والـ cloud')}</${H2}>
+          <${Def}>${X('<b>Three approaches to deploying cloud computing:</b> <b>public</b> (a provider owns it, many tenants share it), <b>private</b> (one organization only ‡), <b>hybrid</b> (both together ‡).', 'طرق الـ <b>cloud</b> تلاتة: <b>public</b> شركة بتملكه وعملاء كتير بيشاركوا فيه، و <b>private</b> لمؤسسة واحدة ‡، و <b>hybrid</b> خليط ‡.')}</${Def}>
+          <${Def}>${X('<b>Autonomic computing</b> ‡: systems that <b>manage themselves</b>. It helps a cloud, which has too many machines to manage by hand.', 'الـ <b>autonomic computing</b> ‡: أنظمة <b>بتدير نفسها بنفسها</b>. مفيدة للـ cloud لأن أجهزته كتير جدًا.')}</${Def}>
+          <${Def}>${X('<b>IoT</b> warnings: sensor data can arrive with <b>no time stamps</b> or with <b>missing data</b>, and <b>security</b> is built in <b>from the start</b>.', 'تحذيرات الـ <b>IoT</b>: داتا الـ sensors ممكن تيجي <b>من غير وقت</b> أو <b>ناقصة</b>، والـ <b>security</b> بتتبني <b>من الأول</b>.')}</${Def}>
+          <${Grow} />
+          <${Hand}>${t('Internet censorship ‡: controlling what people publish or read online', 'الـ Internet censorship ‡: التحكم في اللي بيتنشر أو بيتقري')}</${Hand}>`),
+
+        page(html`<${Box} kind="exam">${mq('s5-mis', /usable sensor data/)}</${Box}>`),
+
+        page(html`<${Box} kind="exam">${mq('s5-sec', /developers of IoT applications/)}</${Box}>`),
+
+        page(html`
           <${H2}>${t('Written questions they asked', 'أسئلة مقالي جت قبل كده')}</${H2}>
           <${P} small=${true}>${X('<b>2022/23 (4 marks):</b> Define the term "network topology," and identify three common network topologies in use today.', 'فاينل <bdi dir="ltr">2022/23</bdi> (4 درجات):<span class="ltr">"Define the term network topology, and identify three common network topologies in use today."</span>')}</${P}>
           <${Reveal} id="w1"><${Hand}>${t('shape or structure + links and devices; star, bus, mesh, with a drawing each', 'شكل أو هيكل + links وأجهزة. وبعدها star و bus و mesh، ورسمة لكل واحد')}</${Hand}></${Reveal}>
@@ -569,12 +623,11 @@
           <${Grow} />
           <${Hand} arrow="down" after=${true}>${t('and channel bandwidth: 2022/23 and 2023/24, page 13', 'وسؤال الـ channel bandwidth في صفحة 13')}</${Hand}>`, t('Exam corner', 'ركن الامتحان')),
 
-        page(html`
-          <${Bullets} items=${A ? [
-            'الـ telecommunications: نقل إشارات إلكترونيًا.', 'القنوات: simplex اتجاه واحد، و half-duplex اتجاهين بالدور، و full-duplex اتجاهين مع بعض.', 'قانون Shannon: السعة بتتناسب <b>طرديًا</b> مع الـ bandwidth، وبيتقاس بـ bps.', 'الـ media نوعين: guided (twisted-pair و coaxial و fiber-optic) و wireless (microwave و radio و infrared).', 'الـ modem من digital لـ analog والعكس. والـ multiplexer مصادر كتير على channel واحدة. والـ FEP بيشيل الحمل من على الـ host.', 'الـ star لو الـ hub وقع كله يقف، والـ bus backbone مشترك، والـ mesh بتنط وقوية.', 'المسافة: PAN ثم LAN ثم MAN ثم WAN. والـ architecture نوعين: client/server و P2P.', 'الـ OSI سبع طبقات. والـ bridge عند 2، والـ router عند 3، والـ gateway عند 4.', 'الـ Ethernet أكتر LAN متركبة.'
+        ...(B => [page(html`<${Bullets} items=${B.slice(0, 5)} />`, t('Bullet points', 'الخلاصة')), page(html`<${Bullets} items=${B.slice(5)} />`)])(A ? [
+            'الـ telecommunications: نقل إشارات إلكترونيًا.', 'القنوات: simplex اتجاه واحد، و half-duplex اتجاهين بالدور، و full-duplex اتجاهين مع بعض.', 'قانون Shannon: السعة بتتناسب <b>طرديًا</b> مع الـ bandwidth، وبيتقاس بـ bps.', 'الـ media نوعين: guided (twisted-pair و coaxial و fiber-optic) و wireless (microwave و radio و infrared).', 'الـ modem من digital لـ analog والعكس. والـ multiplexer مصادر كتير على channel واحدة. والـ FEP بيشيل الحمل من على الـ host.', 'الـ star لو الـ hub وقع كله يقف، والـ bus backbone مشترك، والـ mesh بتنط وقوية.', 'المسافة: PAN ثم LAN ثم MAN ثم WAN. والـ architecture نوعين: client/server و P2P.', 'الـ OSI سبع طبقات. والـ bridge عند 2، والـ router عند 3، والـ gateway عند 4.', 'الـ Ethernet أكتر LAN متركبة.', 'شيت 5: الـ CSS للشكل، والـ XML للمحتوى، والـ HTML بيجمعهم. والـ URL عنوان الصفحة.'
           ] : [
-            'Telecommunications: the electronic transmission of signals for communications.', 'Channels: simplex one way, half-duplex both ways in turns, full-duplex both at the same time.', "Shannon: capacity is <b>directly</b> proportional to bandwidth, measured in bps.", 'Media: guided (twisted-pair, coaxial, fiber-optic) and wireless (microwave, radio, infrared).', 'Modem: digital to analog and back. Multiplexer: many sources, one channel. FEP: takes the burden from the host.', 'Star: hub fails, all stop. Bus: common backbone. Mesh: hops, very robust.', 'By distance: PAN, LAN, MAN, WAN. Architecture: client/server and peer-to-peer.', 'OSI: seven layers. Bridge at 2, router at 3, gateway at 4.', 'Ethernet: the most widely installed LAN technology.'
-          ]} />`, t('Bullet points', 'الخلاصة')),
+            'Telecommunications: the electronic transmission of signals for communications.', 'Channels: simplex one way, half-duplex both ways in turns, full-duplex both at the same time.', "Shannon: capacity is <b>directly</b> proportional to bandwidth, measured in bps.", 'Media: guided (twisted-pair, coaxial, fiber-optic) and wireless (microwave, radio, infrared).', 'Modem: digital to analog and back. Multiplexer: many sources, one channel. FEP: takes the burden from the host.', 'Star: hub fails, all stop. Bus: common backbone. Mesh: hops, very robust.', 'By distance: PAN, LAN, MAN, WAN. Architecture: client/server and peer-to-peer.', 'OSI: seven layers. Bridge at 2, router at 3, gateway at 4.', 'Ethernet: the most widely installed LAN technology.', 'Sheet 5: CSS design, XML content, HTML joins them. URL: the exact address of a page.'
+          ]),
 
         page(html`
           <div className="hf-end">

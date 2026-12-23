@@ -424,6 +424,13 @@
           ${Sol(['From 2 µC, up and right:', 'من الـ <bdi dir="ltr">2 µC</bdi>، لفوق ويمين:', tex`F_1 = \dfrac{8.99\times10^9(7\times10^{-6})(2\times10^{-6})}{(0.5)^2}`, tex`F_1 = 0.503\ \mathrm{N}`], ['From −4 µC, twice as strong, down and right:', 'من الـ <bdi dir="ltr">−4 µC</bdi>، الضعف، لتحت ويمين:', tex`F_2 = 1.01\ \mathrm{N}`], ['Components:', 'المركبات:', tex`F_x = 0.503\cos60^\circ + 1.01\cos60^\circ`, tex`F_x = 0.755\ \mathrm{N}`, tex`F_y = 0.503\sin60^\circ - 1.01\sin60^\circ`, tex`F_y = -0.436\ \mathrm{N}`], ['Size, at 330° (30° below +x):', 'المقدار، بزاوية 330 (30 تحت محور x):', tex`F = \sqrt{0.755^2+0.436^2} = 0.872\ \mathrm{N}`])}`),
 
         page(html`
+          <${H2}>${t('Q4 again: the 2023-24 book asks for −4 µC', html`س4 تاني: كتاب <bdi dir="ltr">2023-24</bdi> عايز <bdi dir="ltr">−4 µC</bdi>`)}</${H2}>
+          ${S('The same triangle, but now the force on the <b>−4 µC</b> charge. The other two are positive: both <b>attract</b> it.', 'نفس المثلث، بس المطلوب القوة على <bdi dir="ltr">−4 µC</bdi>. التانيين موجبين: الاتنين <b>بيشدوها</b>.')}
+          ${Sol(['From 2 µC, to the left:', 'من الـ <bdi dir="ltr">2 µC</bdi>، شمال:', tex`F_1 = \dfrac{8.99\times10^9(4\times10^{-6})(2\times10^{-6})}{(0.5)^2}`, tex`F_1 = 0.288\ \mathrm{N}`], ['From 7 µC, up and left:', 'من الـ <bdi dir="ltr">7 µC</bdi>، لفوق وشمال:', tex`F_2 = 1.01\ \mathrm{N}`], ['Components:', 'المركبات:', tex`F_x = -0.288 - 1.01\cos60^\circ = -0.791\ \mathrm{N}`, tex`F_y = 1.01\sin60^\circ = 0.872\ \mathrm{N}`], ['Size, at 132° from +x:', 'المقدار، بزاوية 132 من محور x الموجب:', tex`F = 1.18\ \mathrm{N}`])}
+          <${Grow} />
+          <${Hand}>${t('The book prints no solution. This one is ours.', 'الكتاب مش حاطط حل. ده حلنا.')}</${Hand}>`),
+
+        page(html`
           <${H2}>${t('Q6 on paper: the force on 2 µC', html`س6 على الورق: القوة على <bdi dir="ltr">2 µC</bdi>`)}</${H2}>
           ${S('The same triangle. It came in the exam of August 2022/23.', 'نفس المثلث. وجت في امتحان أغسطس 2022/23.')}
           ${Sol(['From 7 µC, down and left:', 'من الـ <bdi dir="ltr">7 µC</bdi>، لتحت وشمال:', tex`F_{21} = 0.503\ \mathrm{N}`], ['From −4 µC, to the right:', 'من الـ <bdi dir="ltr">−4 µC</bdi>، يمين:', tex`F_{31} = \dfrac{8.99\times10^9(2\times10^{-6})(4\times10^{-6})}{(0.5)^2}`, tex`F_{31} = 0.288\ \mathrm{N}`], ['Components:', 'المركبات:', tex`F_x = 0.288 - 0.503\cos60^\circ = 0.036\ \mathrm{N}`, tex`F_y = -0.503\sin60^\circ = -0.436\ \mathrm{N}`], ['Size, 85° below +x:', 'المقدار، بزاوية 85 تحت محور x:', tex`F = 0.437\ \mathrm{N}`])}

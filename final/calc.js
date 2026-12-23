@@ -1108,6 +1108,10 @@ FINAL.calc = {
     [
      "Complete the square: half the x-number in the bracket, subtract its square.\\[x^2+4x+5=(x+2)^2+1\\]\\[\\int\\frac{r\\,dx}{(x\\pm a)^2+w^2}=\\frac rw\\tan^{-1}\\frac{x\\pm a}{w}+c\\]",
      "إكمال المربع: نص معامل x في القوس واطرح مربعه.\\[x^2+4x+5=(x+2)^2+1\\]\\[\\int\\frac{r\\,dx}{(x\\pm a)^2+w^2}=\\frac rw\\tan^{-1}\\frac{x\\pm a}{w}+c\\]"
+    ],
+    [
+     "Under a root with \\(-x^2\\) it becomes \\(\\sin^{-1}\\):\\[8x-x^2=4^2-(x-4)^2\\]\\[\\int\\frac{dx}{\\sqrt{8x-x^2}}=\\sin^{-1}\\frac{x-4}{4}+c\\]",
+     "تحت جذر ومعاه \\(-x^2\\) بيطلع \\(\\sin^{-1}\\):\\[8x-x^2=4^2-(x-4)^2\\]\\[\\int\\frac{dx}{\\sqrt{8x-x^2}}=\\sin^{-1}\\frac{x-4}{4}+c\\]"
     ]
    ]
   },
@@ -1158,6 +1162,10 @@ FINAL.calc = {
     [
      "With limits: change the limits to u, or go back to x and keep the old ones.\\[\\int_0^2xe^{1-x^2}dx=\\frac12(e-e^{-3})\\]",
      "مع حدود: حول الحدود لـ u، أو ارجع لـ x وسيب الحدود القديمة.\\[\\int_0^2xe^{1-x^2}dx=\\frac12(e-e^{-3})\\]"
+    ],
+    [
+     "Repeated factor (book): \\(\\frac{x}{(x-1)(x+1)^2}\\) has \\(A=\\frac14,\\ B_1=-\\frac14,\\ B_2=\\frac12\\).\\[\\frac14\\ln|x-1|-\\frac14\\ln|x+1|\\]\\[\\quad-\\frac{1}{2(x+1)}+c\\]",
+     "عامل مكرر (الكتاب): \\(\\frac{x}{(x-1)(x+1)^2}\\) فيها \\(A=\\frac14,\\ B_1=-\\frac14,\\ B_2=\\frac12\\).\\[\\frac14\\ln|x-1|-\\frac14\\ln|x+1|\\]\\[\\quad-\\frac{1}{2(x+1)}+c\\]"
     ]
    ]
   },

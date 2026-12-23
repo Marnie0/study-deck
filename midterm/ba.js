@@ -141,6 +141,10 @@ MIDTERM.ba = {
     [
      "The revision sheet adds: old versus new manager, definitions with the wrong function name, functions of the organization, and centralization versus decentralization. The book-only parts were never asked in the papers we have.",
      "شيت المراجعة زوّد: المدير القديم والحديث، وتعريفات عليها اسم وظيفة غلط، ووظايف المنظمة، واللا مركزية. والأجزاء اللي من الكتاب بس مجتش في أي امتحان عندنا."
+    ],
+    [
+     "<b>Final revision sheet</b> (course coordinator, with answers): \"only at the top level\", \"natural sciences\", \"both managers hide information\", and \"low standards\" are all False; 11 of its 20 scientific terms are from this lecture.",
+     "شيت مراجعة الفاينل بإجاباته: \"المستوى الأعلى بس\" و\"علوم طبيعية\" و\"الاتنين بيخبوا المعلومات\" و\"معايير قليلة\" كلهم غلط. و11 مصطلح من الـ 20 بتوعه من المحاضرة دي."
     ]
    ]
   },
@@ -249,6 +253,10 @@ MIDTERM.ba = {
     [
      "Fayol, Weber, and McGregor are in the book only and were not asked in the papers we have. Study them after the comparison table.",
      "العلماء Fayol وكمان Weber وكمان McGregor في الكتاب بس، ومجوش في الامتحانات اللي عندنا. ذاكرهم بعد جدول المقارنة."
+    ],
+    [
+     "<b>Final revision sheet</b>: compare the three schools, and the contributions of Taylor and Mayo. If both \"contingency theory\" and \"situational approach\" are choices, take \"both\".",
+     "شيت مراجعة الفاينل: قارن بين التلات مدارس، وإسهامات Taylor و Mayo. ولو لقيت contingency theory و situational approach مع بعض اختار الاتنين."
     ]
    ]
   },
@@ -388,6 +396,10 @@ MIDTERM.ba = {
     [
      "<b>Revision sheet:</b> the same ideas with swapped names: strategic / operational, protective / affirmative, primacy / contribution, SWOT internal only.",
      "ورقة المراجعة فيها نفس الأفكار بتبديل الأسماء، فاحفظ كل اسم مع معناه."
+    ],
+    [
+     "<b>Final revision sheet</b>: the steps of the planning process and the hierarchy of plans as essays; in True/False, \"effectiveness of planning\" with the meaning of primacy is False.",
+     "شيت مراجعة الفاينل: خطوات التخطيط وهرم الخطط مقالي. وفي الصح والغلط، الـ effectiveness بمعنى الـ primacy إجابتها غلط."
     ]
    ]
   }

@@ -378,6 +378,20 @@
           <${P} small=${true}>${X('x becomes 10, so 10*10; then 3.14*2*2; then 3*2.', 'المتغير x بقى 10، فالحسابات بالترتيب:<span class="ltr">10*10, 3.14*2*2, 3*2</span>')}</${P}>`, 12),
 
         page(html`
+          <${H2}>${t('Send a whole array', 'ابعت array كاملة')}</${H2}>
+          <${P} small=${true}>${X('In the function: <b>empty brackets</b> and the size. In the call: the <b>name only</b>.', 'في الـ function: <b>أقواس فاضية</b> ومعاها العدد. وفي النداء: <b>الاسم بس</b>.')}</${P}>
+          <${Code} lines=${['void addOne(int a[], int size)', '{', '  for (int i = 0; i < size; i++)', '    a[i]++;', '}', 'int main() {', '  int m[3] = {7, 8, 9};', '  addOne(m, 3);', '  cout << m[0] << " " << m[1]', '       << " " << m[2];', '}']} />
+          <${Out} lines=${['8 9 10']} />
+          <${P} small=${true}>${X('The <b>original</b> changed, without any &amp;. The array name is the address of its first element, so no copy is made.', 'الـ array <b>الأصلية</b> اتغيرت من غير علامة الـ reference، لأن اسمها هو عنوان أول عنصر، فمفيش نسخة.')}</${P}>`, t('From the lecture notes book', 'من مذكرة المادة')),
+
+        page(html`
+          <${H2}>${t('One element is only a value', 'عنصر واحد يبقى قيمة عادية')}</${H2}>
+          <${Code} lines=${['void change(int x) { x = 100; }', '// in main:', 'change(m[2]);']} />
+          <${Reveal} id="oneel" label=${t('Does m[2] become 100?', 'العنصر هيبقى 100؟')}>${S('No. One element is passed <b>by value</b>: x is a copy, and m[2] stays as it was.', 'لأ. العنصر الواحد بيتبعت <b>by value</b>: الـ x نسخة، والأصل زي ما هو.')}</${Reveal}>
+          <${TB} cols="1fr 1fr" rows=${[[t('You send', 'بتبعت'), t('The original', 'الأصل')], ['<code>f(m, 3)</code>', t('can change', 'ممكن يتغير')], ['<code>f(m[2])</code>', t('is safe', 'في أمان')]]} />
+          <${Box} kind="watch">${S('For a 2D array only the <b>first</b> brackets may be empty: <code>int a[][4]</code>. The compiler must know how long a row is.', 'في الـ <bdi dir="ltr">2D</bdi> <b>أول قوس بس</b> ينفع يبقى فاضي: <code>int a[][4]</code>، عشان الـ compiler يعرف طول الصف.')}</${Box}>`, t('From the lecture notes book', 'من مذكرة المادة')),
+
+        page(html`
           <${Bullets} items=${A ? ['الـ <b>value</b> نسخة والأصل في أمان. الـ <b>reference</b> المتغير نفسه.', 'علامة الـ &amp; بعد الـ type في الـ header، مش في النداء.', 'لو نسيت الـ &amp; القيم مش بتتغير، ومن غير أي error.', 'أكتر من نتيجة؟ reference parameters، زي prevnext.', 'الـ defaults على <b>آخر</b> parameters، ولو بعتّ قيمة الـ default بيتلغي.', 'الـ overloading: نفس الاسم وعدد أو أنواع parameters مختلفة.', 'الـ compiler بيختار من <b>عدد وأنواع وترتيب</b> الـ arguments.', 'نوع الـ return لوحده مش كفاية: compilation error.', 'الـ template كود واحد لنوع عام T ‡.'] : ['<b>By value</b>: a copy, the original is safe. <b>By reference</b>: the variable itself.', '&amp; goes after the type in the header, not in the call.', 'duplicate with &amp; gives 2, 6, 14; without it 1, 3, 7 and no error message.', 'More than one result? Reference parameters, as in prevnext.', 'Defaults belong to the <b>last</b> parameters; a passed value wins.', 'Overloading: same name, different number or types of parameters.', 'The compiler looks at the <b>number, types and order</b> of the arguments.', 'A different return type alone is a compilation error.', 'A template is one body for a general type T ‡.']} />`, 0),
 
         page(html`

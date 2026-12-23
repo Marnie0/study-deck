@@ -486,12 +486,12 @@
   /* ── section 1: an organization is a system, and where the IS stands ── */
   function OrgSystem({ ar }) {
     const steps = [
-      { en: '<b>Inputs</b> enter the organization: people, money, materials, data, equipment ‡.', ar: 'الـ <b>inputs</b> بتدخل المؤسسة: ناس وفلوس وخامات وداتا ومعدات ‡.' },
-      { en: 'The <b>processes</b> of the organization work on them ‡.', ar: 'جوه المؤسسة الـ <b>processes</b> بتشتغل عليها ‡.' },
-      { en: 'They become <b>outputs</b>: goods and services ‡.', ar: 'بعدها بتبقى <b>outputs</b>: سلع وخدمات ‡.' },
-      { en: '<b>Feedback</b> goes back to correct the work ‡. So an organization is itself a system.', ar: 'الـ <b>feedback</b> بيرجع عشان يصلّح الشغل ‡. يعني المؤسسة نفسها system.' },
-      { en: '<b>Traditional view ‡:</b> the IS stays <b>outside</b> the process and monitors or controls it.', ar: 'النظرة <b>القديمة</b> ‡: الـ IS واقف <b>بره</b> العملية، بيراقبها أو بيتحكم فيها.' },
-      { en: '<b>Contemporary view ‡:</b> the IS is <b>part of the process itself</b>.', ar: 'النظرة <b>الحديثة</b> ‡: الـ IS <b>جزء من العملية نفسها</b>.' }
+      { en: '<b>Inputs</b> enter the organization: people, money, materials, data, equipment.', ar: 'الـ <b>inputs</b> بتدخل المؤسسة: ناس وفلوس وخامات وداتا ومعدات.' },
+      { en: 'The <b>processes</b> of the organization work on them.', ar: 'جوه المؤسسة الـ <b>processes</b> بتشتغل عليها.' },
+      { en: 'They become <b>outputs</b>: goods and services.', ar: 'بعدها بتبقى <b>outputs</b>: سلع وخدمات.' },
+      { en: '<b>Feedback</b> goes back to correct the work. So an organization is itself a system.', ar: 'الـ <b>feedback</b> بيرجع عشان يصلّح الشغل. يعني المؤسسة نفسها system.' },
+      { en: '<b>Traditional view:</b> the IS stays <b>outside</b> the process and monitors or controls it.', ar: 'النظرة <b>القديمة</b>: الـ IS واقف <b>بره</b> العملية، بيراقبها أو بيتحكم فيها.' },
+      { en: '<b>Contemporary view:</b> the IS is <b>part of the process itself</b>.', ar: 'النظرة <b>الحديثة</b>: الـ IS <b>جزء من العملية نفسها</b>.' }
     ];
     const [i, ctl] = useSteps(steps.length, 3200);
     return html`<${Fig} steps=${steps} i=${i} ctl=${ctl} ar=${ar}><svg className="isv3-svg" viewBox="0 0 330 226" role="img" aria-label="Inputs, processes, outputs and feedback of an organization, with the information system outside or inside the process">
@@ -508,12 +508,12 @@
   /* ── section 2: the value chain, on the bakery of the notes ── */
   const VC = [['Inbound logistics', 'the flour is received and stored', 'استلام الدقيق وتخزينه'], ['Operations', 'the flour is baked into bread', 'الدقيق بيتخبز ويبقى عيش'], ['Outbound logistics', 'the bread is stored and delivered', 'العيش بيتخزن ويتوصّل'], ['Marketing and sales', 'customers want it and buy it', 'العميل يبقى عايزه ويشتريه'], ['Service', 'the customer is helped after the sale', 'مساعدة العميل بعد البيع']];
   function ValueChain({ ar }) {
-    const steps = VC.map((v, k) => ({ en: `<b>${k + 1}. ${v[0]}:</b> ${v[1]} ‡. The green bar is the value.`, ar: `النشاط رقم ${k + 1} هو الـ <b>${v[0]}</b>: ${v[2]} ‡. الشريط الأخضر هو القيمة.` })).concat([
+    const steps = VC.map((v, k) => ({ en: `<b>${k + 1}. ${v[0]}:</b> ${v[1]}. The green bar is the value.`, ar: `النشاط رقم ${k + 1} هو الـ <b>${v[0]}</b>: ${v[2]}. الشريط الأخضر هو القيمة.` })).concat([
       { en: 'Inputs became outputs <b>in such a way that the value of the input is increased</b>. These are the five primary activities.', ar: 'الـ inputs بقت outputs <b>والقيمة زادت</b>. ودول الخمس أنشطة الأساسية (primary).' },
-      { en: '<b>Support activities ‡</b> help the five primary ones. They are not in the list of five.', ar: 'الأنشطة <b>المساعدة (support)</b> ‡ بتخدم الخمسة الأساسية، ومش محسوبة منهم.' }]);
+      { en: '<b>Support activities</b> help the five primary ones. They are not in the list of five.', ar: 'الأنشطة <b>المساعدة (support)</b> بتخدم الخمسة الأساسية، ومش محسوبة منهم.' }]);
     const [i, ctl] = useSteps(steps.length, 2800);
     return html`<${Fig} steps=${steps} i=${i} ctl=${ctl} ar=${ar}><div className="isv3-w" dir="ltr">
-      <div className=${'isv3-sup ' + pop(i >= 6)}><b>Support activities ‡</b>firm infrastructure, human resource management, technology development, procurement</div>
+      <div className=${'isv3-sup ' + pop(i >= 6)}><b>Support activities</b>technology infrastructure, human resource management, accounting and finance, procurement</div>
       <div className="isv3-vc">${VC.map((v, k) => html`<div key=${k} className=${i === k || i === 5 ? 'isv3-on' : ''}><b>${k + 1}. ${v[0]}</b><i><u style=${{ width: (i >= k ? 20 + k * 20 : 0) + '%' }}></u></i></div>`)}</div></div></${Fig}>`;
   }
 
@@ -589,7 +589,7 @@
   function Reengineer({ ar }) {
     const steps = [
       { en: 'One process, for example registration at a university. How do we make it better? (Our own sketch, no real numbers.)', ar: 'عملية واحدة، زي التسجيل في الكلية. نحسّنها إزاي؟ (رسمة من عندنا، مفيهاش أرقام حقيقية.)' },
-      { en: '<b>Continuous improvement ‡:</b> small steps that never stop. One form is shortened every term.', ar: 'الـ <b>continuous improvement</b> ‡: خطوات صغيرة مش بتقف. كل ترم بنختصر استمارة.' },
+      { en: '<b>Continuous improvement:</b> small steps that never stop. One form is shortened every term.', ar: 'الـ <b>continuous improvement</b>: خطوات صغيرة مش بتقف. كل ترم بنختصر استمارة.' },
       { en: '<b>Reengineering:</b> fundamental rethinking and <b>radical redesign</b>. The paper queue is cancelled and replaced by online registration with new steps ‡.', ar: 'الـ <b>reengineering</b>: إعادة تفكير من الأساس وتصميم <b>جذري</b>. طابور الورق اتلغى، ومكانه تسجيل أونلاين بخطوات جديدة ‡.' },
       { en: 'Both improve the process. The exam word tells you which: <b>radical</b> is reengineering, <b>gradual</b> is continuous improvement ‡.', ar: 'الاتنين بيحسّنوا. وكلمة الامتحان بتقولك مين فيهم: <b>radical</b> يعني reengineering، و <b>gradual</b> يعني continuous improvement ‡.' }
     ];

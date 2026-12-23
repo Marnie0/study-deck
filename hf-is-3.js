@@ -1,7 +1,7 @@
 // Head First chapter for Introduction to Information Systems Lecture 3 (built on hf.js), English + Egyptian Arabic, same pages in both.
 // Information Systems in Organizations (Chapter 2 of the textbook): organizations and IS, the value chain, supply chain management, culture, structure and change, reengineering and
 // continuous improvement, outsourcing / on-demand / downsizing, competitive advantage and the five forces, productivity / ROI / TCO, careers.
-// This lecture has no class slides: every fact comes from the lecture's notes, and the mark ‡ of the notes (not in the course files) is kept. Analogies marked "ours" are ours.
+// This term has no slides for this chapter: the facts come from the lecture's notes, checked against the class's lecture notes book of 2023/24 (Chapter 2); the mark ‡ = not in the course files. Analogies marked "ours" are ours.
 (function () {
   const H = window.HF; H.chapters.is = H.chapters.is || {};
   const { html } = H.K; const { useState } = React;
@@ -64,7 +64,7 @@
     { a: 1, en: 'An online shop rents more computing power for the sales week, and gives it back after it.', ar: 'محل أونلاين بيأجر قدرة كمبيوتر زيادة في أسبوع التخفيضات، ويرجّعها بعده.', w: 'computer resources follow the need, and you pay for what you use ‡.', wa: 'موارد الكمبيوتر بتمشي مع الاحتياج، وبتدفع على قد استخدامك ‡.' },
     { a: 3, en: 'A clinic cancels its paper booking steps and designs new online steps from the beginning.', ar: 'عيادة لغت خطوات الحجز الورق، وصممت خطوات أونلاين جديدة من الأول.', w: 'the process itself was radically redesigned.', wa: 'طريقة الشغل نفسها اتصممت من جديد بشكل جذري.' },
     { a: 0, en: 'A bakery lets an expert company run its web site, so the bakers can focus on bread.', ar: 'فرن سايب موقعه لشركة خبيرة تديره، عشان يركز هو في العيش.', w: 'the work went to a company with the expertise.', wa: 'الشغل راح لشركة عندها الخبرة.' },
-    { a: 2, en: 'A company cuts 50 jobs to reduce its costs. The steps of the work stay the same.', ar: 'شركة قللت 50 وظيفة عشان التكلفة تقل. وخطوات الشغل زي ما هي.', w: 'fewer employees, to cut costs ‡.', wa: 'موظفين أقل عشان التكلفة تقل ‡.' }
+    { a: 2, en: 'A company cuts 50 jobs to reduce its costs. The steps of the work stay the same.', ar: 'شركة قللت 50 وظيفة عشان التكلفة تقل. وخطوات الشغل زي ما هي.', w: 'fewer employees, to cut costs.', wa: 'موظفين أقل عشان التكلفة تقل.' }
   ];
   const FORCES = ['Competitive rivalry', 'Threat of new entrants', 'Bargaining power of customers', 'Threat of substitutes ‡', 'Bargaining power of suppliers ‡'];
   const FSCN = [
@@ -122,16 +122,16 @@
           <${Talk} who="mgr">${X('I bought the best system in the country. Why is nothing better?', 'أنا اشتريت أحسن نظام في البلد. ليه مفيش حاجة اتحسنت؟')}</${Talk}>
           <${Talk} who="os" flip=${true}>${X('Did you look at your <b>process</b>? Your <b>people</b>? Your <b>competitors</b>?', 'طب بصيت على <b>طريقة الشغل</b>؟ وعلى <b>الناس</b>؟ وعلى <b>المنافسين</b>؟')}</${Talk}>
           <${P}>${X('In this chapter: the <b>value chain</b>, the <b>supply chain</b>, <b>culture</b> and change, <b>reengineering</b>, <b>outsourcing</b>, <b>competitive advantage</b>, and how to measure what a system is worth.', 'في الفصل ده: الـ <b>value chain</b>، والـ <b>supply chain</b>، و <b>الثقافة</b> والتغيير، والـ <b>reengineering</b>، والـ <b>outsourcing</b>، و <b>الميزة التنافسية</b>، وإزاي نقيس قيمة النظام.')}</${P}>
-          <${Hand}>${t('no slides for this one: the next page says why, and what ‡ means', 'المرة دي من غير سلايدز: الصفحة الجاية بتقول ليه، ويعني إيه ‡')}</${Hand}>`),
+          <${Hand}>${t('no slides this term: the next page says where it comes from, and what ‡ means', 'الترم ده من غير سلايدز: الصفحة الجاية بتقول جاي منين، ويعني إيه ‡')}</${Hand}>`),
 
         page(html`
-          <${H2}>${t('A chapter with no slides', 'فصل من غير سلايدز')}</${H2}>
-          <${Box} kind="watch" title=${t('Read this once', 'اقرا دي مرة واحدة')}>${S('The course folder has <b>no slides and no sheet</b> for this chapter (Chapter 2 of the textbook). But every final since 2024/25 asked about it.', 'المادة <b>مفيهاش سلايدز ولا شيت</b> للفصل ده (وهو Chapter 2 في الكتاب). بس كل فاينال من <bdi dir="ltr">2024/25</bdi> سأل فيه.')}</${Box}>
+          <${H2}>${t('No slides, but there is a book', 'مفيش سلايدز، بس فيه كتاب')}</${H2}>
+          <${Box} kind="watch" title=${t('Read this once', 'اقرا دي مرة واحدة')}>${S('This term has <b>no slides and no sheet</b> for this chapter (Chapter 2 of the textbook). But every final since 2024/25 asked about it.', 'الترم ده <b>مفيش سلايدز ولا شيت</b> للفصل ده (وهو Chapter 2 في الكتاب). بس كل فاينال من <bdi dir="ltr">2024/25</bdi> سأل فيه.')}</${Box}>
           ${p('So the lecture is built from four things:', 'عشان كده المحاضرة معمولة من أربع حاجات:')}
-          <${OL} items=${A ? ['جمل الامتحانات وإجاباتها.', 'لستة الطلبة بالنقط المهمة قبل امتحان <bdi dir="ltr">2026/27</bdi>.', 'رسمة الـ supply chain في محاضرة الـ software (المحاضرة 7).', 'المحتوى المعروف للـ chapter ده في الكتاب.'] : ['the exam sentences and their answers', "the students' list of points stressed before the 2026/27 exam", 'the supply chain figure in the software lecture (Lecture 7)', 'the standard content of this textbook chapter']} />
-          <${Def}>${X('The mark <b>‡</b> means: this fact is <b>not in the files of the course</b>. It comes from the textbook chapter, or it is general knowledge of the subject.', 'علامة <b>‡</b> معناها إن المعلومة <b>مش موجودة في ملفات المادة</b>. جاية من الـ chapter في الكتاب، أو معروفة في المجال.')}</${Def}>
+          <${OL} items=${A ? ['جمل الامتحانات وإجاباتها.', 'لستة الطلبة بالنقط المهمة قبل امتحان <bdi dir="ltr">2026/27</bdi>.', 'رسمة الـ supply chain في محاضرة الـ software (المحاضرة 7).', 'كتاب المحاضرات بتاع المادة لسنة <bdi dir="ltr">2023/24</bdi>، وفيه الـ chapter كامل.'] : ['the exam sentences and their answers', "the students' list of points stressed before the 2026/27 exam", 'the supply chain figure in the software lecture (Lecture 7)', 'the class\'s lecture notes book of 2023/24, which has the whole chapter']} />
+          <${Def}>${X('The mark <b>‡</b> means: this fact is <b>not in the files of the course</b>, not even in that book. It is general knowledge of the subject.', 'علامة <b>‡</b> معناها إن المعلومة <b>مش موجودة في ملفات المادة</b>. ولا حتى في الكتاب ده. معروفة في المجال بس.')}</${Def}>
           <${Grow} />
-          <${Hand} red=${true}>${t('Learn the points without ‡ first: the papers asked them.', 'ابدأ بالنقط اللي من غير ‡ لأنها اللي جت في الامتحانات.')}</${Hand}>`, t('No slides: the mark ‡', 'من غير سلايدز: علامة ‡')),
+          <${Hand} red=${true}>${t('Learn the points without ‡ first: they are the course.', 'ابدأ بالنقط اللي من غير ‡ لأنها هي المادة.')}</${Hand}>`, t('Sources and the mark ‡', 'المصادر وعلامة ‡')),
 
         page(html`
           <${H2}>${t('What did the papers ask?', 'الامتحانات سألت في إيه؟')}</${H2}>
@@ -143,17 +143,32 @@
 
         page(html`
           <${H1}>${t('What is an organization?', 'يعني إيه مؤسسة؟')}</${H1}>
-          <${Def}>${X('<b>Organization:</b> a formal collection of <b>people and other resources</b> established to accomplish a <b>set of goals</b> ‡.', 'المؤسسة (organization): مجموعة رسمية من <b>الناس وموارد تانية</b> معمولة عشان تحقق <b>أهداف معينة</b> ‡.')}</${Def}>
+          <${Def}>${X('<b>Organization:</b> a <b>group of people</b> that is <b>structured and managed</b> to meet its <b>mission or set of group goals</b>.', 'المؤسسة (organization): <b>مجموعة ناس متنظمة وليها إدارة</b> عشان تحقق <b>رسالتها أو أهدافها</b>.')}</${Def}>
           ${p('And how do information systems fit in? This is the sentence the Summer 2026/27 paper wanted:', 'طب ونظم المعلومات مكانها فين؟ دي الجملة اللي امتحان Summer <bdi dir="ltr">2026/27</bdi> كان عايزها:')}
           <${Def}>${X('Organizations <b>use information systems to improve business operations</b>.', 'المؤسسات <b>بتستخدم نظم المعلومات عشان تحسّن شغلها</b>.<span class="ltr">"organizations use information systems to improve business operations"</span>')}</${Def}>
           ${p('Lecture 1 says it as: businesses can use information systems to <b>increase revenues</b> and <b>reduce costs</b>.', 'والمحاضرة الأولى قالتها كده: الشركات بتستخدم نظم المعلومات عشان <b>تزوّد الإيرادات</b> و <b>تقلل التكلفة</b>.')}
           <${Grow} />
           <${Box} kind="brain">${S('An organization takes things in, works on them, and gives things out. Which word from Lecture 1 is that?', 'المؤسسة بتاخد حاجات، وتشتغل عليها، وتطلّع حاجات. دي أنهي كلمة من المحاضرة الأولى؟')}</${Box}>`, t('Organizations and IS', 'المؤسسات ونظم المعلومات')),
 
+        page(html`
+          <${H2}>${t('The model of an organization', 'موديل المؤسسة')}</${H2}>
+          ${p('Figure 2.1 of the class book. An organization is an <b>open system</b>: it affects its environment, and its environment affects it.', 'دي Figure 2.1 في كتاب المادة. المؤسسة <b>open system</b>: بتأثر في اللي حواليها وبتتأثر بيه.')}
+          <${TB} cols="auto 1fr" rows=${[['Inputs', t('capital, equipment, facilities, materials, supplies, labor, knowledge', 'رأس مال، ومعدات، ومباني، وخامات، وعمالة، ومعرفة')], ['Transformation', t('alteration, manufacture, transportation, storage', 'تعديل، وتصنيع، ونقل، وتخزين')], ['Outputs', t('goods and services', 'سلع وخدمات')], ['Monitoring and control', t('takes <b>feedback</b>, sends <b>corrective actions</b>', 'بياخد <b>feedback</b> وبيرجّع <b>تصحيح</b>')], ['Environment', t('customers, suppliers, competition, governments, the economy', 'عملاء، وموردين، ومنافسين، وحكومات، والاقتصاد')]]} />
+          <${Grow} />
+          <${Hand}>${t('main goal: provide value to a stakeholder (customer, supplier, partner, shareholder, employee)', 'الهدف: قيمة للـ stakeholder، زي العميل والمورد والمساهم والموظف')}</${Hand}>`),
+
         page(html`<${Fig} name="is-org-system" head=${t('It is a system! And the IS?', 'دي system! طب والـ IS؟')} />`),
 
         page(html`<${Box} kind="exam">${mq('e-rel', /relationship between Information Systems/)}</${Box}>
           <${Grow} /><${Hand}>${t('too strong = suspicious: "no effect", "only", "cannot"', 'الكلمة المبالغ فيها مشكوك فيها، زي only و cannot')}</${Hand}>`),
+
+        page(html`
+          <${H2}>${t('Outside, or part of the work?', 'بره الشغل ولا جزء منه؟')}</${H2}>
+          <${Two} a=${[t('Traditional view', 'النظرة القديمة'), t('The IS is <b>external</b> to the process. It only monitors or controls it.', 'الـ IS <b>بره العملية</b>. بيراقبها ويتحكم فيها بس.')]} b=${[t('Contemporary view', 'النظرة الحديثة'), t('The IS is <b>part of the process</b>: it gives input, helps the transformation, or produces output.', 'الـ IS <b>جزء من العملية</b>: بيدخّل، أو بيساعد في التحويل، أو بيطلّع الناتج.')]} />
+          ${p('Some teams live completely inside the system:', 'وفيه فرق عايشة جوه النظام خالص:')}
+          <${Def}>${X('<b>Virtual team:</b> people who are <b>distributed geographically</b>, but <b>collaborate and complete work through information systems</b>. They can be from one organization or several.', 'الـ <b>virtual team</b>: ناس <b>في أماكن مختلفة</b> بس <b>بيتعاونوا ويخلصوا الشغل بنظم المعلومات</b>. من مؤسسة واحدة أو من كذا مؤسسة.')}</${Def}>
+          <${Grow} />
+          <${Box} kind="brain">${S('Your project group writes one report from five homes. What stops working if the Internet stops?', 'مجموعة المشروع بتكتب تقرير واحد من خمس بيوت. إيه اللي هيقف لو النت وقف؟')}</${Box}>`),
 
         page(html`
           <${H2}>${t('Who uses them? Everybody.', 'مين بيستخدمها؟ الكل.')}</${H2}>
@@ -177,10 +192,10 @@
 
         page(html`
           <${H2}>${t('Five that do, four that help', 'خمسة بيعملوا وأربعة بيساعدوا')}</${H2}>
-          ${p('<b>Primary activities</b> are directly concerned with creating and delivering the product ‡. In order:', 'الأنشطة <b>الأساسية (primary)</b> هي اللي بتعمل المنتج وتوصّله بشكل مباشر ‡. بالترتيب:')}
+          ${p('<b>Primary activities</b> are directly concerned with creating and delivering the product. In order:', 'الأنشطة <b>الأساسية (primary)</b> هي اللي بتعمل المنتج وتوصّله بشكل مباشر. بالترتيب:')}
           <${OL} items=${A ? ['استلام المواد وتخزينها: <b>inbound logistics</b>', 'تحويلها لمنتجات: <b>operations</b>', 'تخزين المنتج وتوصيله: <b>outbound logistics</b>', 'التسويق والبيع: <b>marketing and sales</b>', 'مساعدة العميل بعد البيع: <b>service</b>'] : ['<b>Inbound logistics:</b> receiving and storing the materials', '<b>Operations:</b> turning the materials into products', '<b>Outbound logistics:</b> storing finished products and delivering them', '<b>Marketing and sales:</b> making customers want the product and selling it', '<b>Service:</b> helping the customer after the sale']} />
-          ${p('<b>Support activities</b> help the primary ones ‡:', 'الأنشطة <b>المساعدة (support)</b> بتخدم الأساسية ‡:')}
-          <${UL} items=${A ? ['الإدارة العامة والحسابات والتمويل: <b>firm infrastructure</b>', 'الموارد البشرية: <b>human resource management</b>', 'تطوير التكنولوجيا: <b>technology development</b>', 'المشتريات: <b>procurement</b>'] : ['<b>firm infrastructure:</b> general management, accounting, finance', '<b>human resource management</b>', '<b>technology development</b>', '<b>procurement</b>']} />`),
+          ${p('<b>Support activities</b> help the primary ones (names from the class book):', 'الأنشطة <b>المساعدة (support)</b> بتخدم الأساسية (بأسامي كتاب المادة):')}
+          <${UL} items=${A ? ['بنية التكنولوجيا والبحث والتطوير: <b>technology infrastructure</b>', 'الموارد البشرية: <b>human resource management</b>', 'الحسابات والتمويل: <b>accounting and finance</b>', 'المشتريات: <b>procurement</b>'] : ['<b>technology infrastructure:</b> also research and development', '<b>human resource management</b>', '<b>accounting and finance</b>', '<b>procurement</b>']} />`),
 
         page(html`<${Fig} name="is-value-chain" head=${t('A bakery: flour in, bread out ‡', 'فرن عيش: دقيق داخل وعيش خارج ‡')} />`),
 
@@ -196,17 +211,17 @@
           <${Box} kind="exam" title=${t('Practice question', 'سؤال تدريب')}>${pq('p-inb', /Receiving raw materials from suppliers/)}</${Box}>`),
 
         page(html`
-          <${Box} kind="pencil" title=${t('Primary or support?', 'أساسي ولا مساعد؟')}>${S('P = primary, S = support ‡.', 'الحروف: P يعني primary، و S يعني support ‡.')}</${Box}>
+          <${Box} kind="pencil" title=${t('Primary or support?', 'أساسي ولا مساعد؟')}>${S('P = primary, S = support.', 'الحروف: P يعني primary، و S يعني support.')}</${Box}>
           <${Sort} id="ps" bins=${[['P', 'Primary'], ['S', 'Support']]} items=${A ? [
-            ['تعيين الموظفين وتدريبهم', 1], ['توصيل المنتج للعميل', 0], ['الحسابات والتمويل', 1], ['استلام المواد وتخزينها', 0], ['المشتريات (procurement)', 1], ['مساعدة العميل بعد البيع', 0], ['تطوير التكنولوجيا', 1], ['تحويل المواد لمنتجات', 0]
+            ['تعيين الموظفين وتدريبهم', 1], ['توصيل المنتج للعميل', 0], ['الحسابات والتمويل', 1], ['استلام المواد وتخزينها', 0], ['المشتريات (procurement)', 1], ['مساعدة العميل بعد البيع', 0], ['البحث والتطوير', 1], ['تحويل المواد لمنتجات', 0]
           ] : [
-            ['Hiring and training the staff', 1], ['Delivering the product to customers', 0], ['Accounting and finance', 1], ['Receiving and storing the materials', 0], ['Procurement', 1], ['Helping the customer after the sale', 0], ['Technology development', 1], ['Turning the materials into products', 0]
+            ['Hiring and training the staff', 1], ['Delivering the product to customers', 0], ['Accounting and finance', 1], ['Receiving and storing the materials', 0], ['Procurement', 1], ['Helping the customer after the sale', 0], ['Research and development', 1], ['Turning the materials into products', 0]
           ]} />`),
 
         page(html`
           <${H1}>${t('Supply chain management', 'الـ supply chain management')}</${H1}>
           <${Hand} red=${true}>${t('the 5-mark written question of 2024/25', 'سؤال المقالي بـ 5 درجات في 2024/25')}</${Hand}>
-          <${Def}>${X('<b>SCM</b> covers <b>all the activities</b> required to get the <b>right product</b> to the <b>right customer</b>, in the <b>right quantity</b>, at the <b>right time</b> and at the <b>right cost</b>, from acquiring raw materials to customer delivery ‡.', 'الـ <b>SCM</b> هي <b>كل الأنشطة</b> اللي بتوصّل <b>المنتج الصح للعميل الصح بالكمية الصح في الوقت الصح وبالتكلفة الصح</b>، من أول شراء الخامات لحد التسليم ‡.')}</${Def}>
+          <${Def}>${X('<b>SCM</b> covers <b>all the activities</b> required to get the <b>right product</b> into the <b>right consumer\'s hands</b>, in the <b>right quantity</b>, at the <b>right time</b> and at the <b>right cost</b>, from finding suppliers and raw materials to customer delivery.', 'الـ <b>SCM</b> هي <b>كل الأنشطة</b> اللي بتوصّل <b>المنتج الصح للعميل الصح بالكمية الصح في الوقت الصح وبالتكلفة الصح</b>، من تحديد الموردين وشراء الخامات لحد التسليم.')}</${Def}>
           <div className="hf-is3-five hf-in">${[['product'], ['customer'], ['quantity'], ['time'], ['cost']].map((x, i) => html`<span key=${i} style=${{ fontSize: '13px' }}><small>right</small>${x[0]}</span>`)}</div>
           <${Grow} />
           <${Talk} who="mgr">${X('The bread arrived! Two days late, at the wrong shop.', 'العيش وصل! بس بعد يومين، وفي محل غلط.')}</${Talk}>
@@ -239,7 +254,7 @@
         page(html`
           <${H2}>${t('Two chains, two questions', 'سلسلتين وسؤالين')}</${H2}>
           <${Two} a=${['Value chain', t('Looks at how each activity <b>adds value</b> inside an organization.', 'بتبص على <b>القيمة</b> اللي كل نشاط بيضيفها جوه المؤسسة.')]} b=${['Supply chain ‡', t('Looks at the <b>flow of the goods</b>. It usually crosses several companies: suppliers, manufacturer, distributors.', 'بتبص على <b>حركة البضاعة</b>. وبتعدي غالبًا على كذا شركة: موردين ومصنع وموزعين.')]} />
-          <${Box} kind="watch">${S('This textbook treats the supply chain as a <b>key value chain</b>. So "primary activities of <b>supply chain management</b> include inbound logistics, ..." is <b>True</b>. Do not mark it false because of the name.', 'الكتاب ده بيعتبر الـ supply chain <b>نوع مهم من الـ value chain</b>. عشان كده جملة الخمس أنشطة بتاعة الـ <b>SCM</b> إجابتها <b>True</b>. متقولش غلط بسبب الاسم.')}</${Box}>
+          <${Box} kind="watch">${S('The class book says it: in a manufacturing organization, the supply chain is a <b>key value chain</b>. So "primary activities of <b>supply chain management</b> include inbound logistics, ..." is <b>True</b>. Do not mark it false because of the name.', 'كتاب المادة كاتبها: الـ supply chain في المصانع هي <b>value chain أساسية</b>. عشان كده جملة الخمس أنشطة بتاعة الـ <b>SCM</b> إجابتها <b>True</b>. متقولش غلط بسبب الاسم.')}</${Box}>
           <${Grow} />
           <${Talk} who="dev" think=${true}>${X('Value: <b>how much is it worth now?</b> Supply: <b>where is it now?</b>', 'الـ value بتسأل: <b>بقى يساوي كام؟</b> والـ supply بتسأل: <b>وصل فين؟</b>')}</${Talk}>`),
 
@@ -248,7 +263,7 @@
           <${Def}>${T(A ? '<span class="ltr">"What are activities encompassed by supply chain management?"</span>السؤال ده جه في امتحان <bdi dir="ltr">2024/25</bdi>.' : '"What are activities encompassed by supply chain management?"')}</${Def}>
           ${p('Write your answer on paper first. Then compare.', 'اكتب إجابتك على ورقة الأول، وبعدها قارن.')}
           <${Reveal} id="w5" label=${t('Show a full answer', 'ورّيني إجابة كاملة')}>
-            <${OL} items=${A ? ['<b>التعريف:</b> كل الأنشطة اللي بتوصّل المنتج الصح للعميل الصح بالكمية والوقت والتكلفة الصح ‡.', '<b>الخطوات بالترتيب:</b><span class="ltr">raw materials, inbound logistics, warehouse and storage, production, finished product storage, outbound logistics, marketing and sales, customer service</span>', '<b>باختصار الخمسة:</b><span class="ltr">inbound logistics, operations, outbound logistics, marketing and sales, service</span>', '<b>الرسمة:</b> التمن مربعات وبينهم أسهم.'] : ['<b>Definition:</b> all the activities required to get the right product to the right customer, in the right quantity, at the right time and at the right cost ‡.', '<b>The steps in order:</b> raw materials, inbound logistics, warehouse and storage, production, finished product storage, outbound logistics, marketing and sales, customer service.', '<b>In short, the five:</b> inbound logistics, operations, outbound logistics, marketing and sales, service.', '<b>The drawing:</b> the eight boxes with arrows between them.']} />
+            <${OL} items=${A ? ['<b>التعريف:</b> كل الأنشطة اللي بتوصّل المنتج الصح للعميل الصح بالكمية والوقت والتكلفة الصح.', '<b>الخطوات بالترتيب:</b><span class="ltr">raw materials, inbound logistics, warehouse and storage, production, finished product storage, outbound logistics, marketing and sales, customer service</span>', '<b>باختصار الخمسة:</b><span class="ltr">inbound logistics, operations, outbound logistics, marketing and sales, service</span>', '<b>الرسمة:</b> التمن مربعات وبينهم أسهم.'] : ['<b>Definition:</b> all the activities required to get the right product to the right customer, in the right quantity, at the right time and at the right cost.', '<b>The steps in order:</b> raw materials, inbound logistics, warehouse and storage, production, finished product storage, outbound logistics, marketing and sales, customer service.', '<b>In short, the five:</b> inbound logistics, operations, outbound logistics, marketing and sales, service.', '<b>The drawing:</b> the eight boxes with arrows between them.']} />
           </${Reveal}>
           <${Grow} />
           <${Hand}>${t('definition + ordered steps + drawing', 'تعريف + خطوات بالترتيب + رسمة')}</${Hand}>`, t('The 5-mark question', 'سؤال الـ 5 درجات')),
@@ -267,6 +282,15 @@
           <${Grow} /><${Talk} who="os">${X('Same me, two companies. One <b>trusts paper</b>, so I may fail. One <b>uses data every day</b>, so I succeed ‡.', 'أنا نفس النظام في شركتين. واحدة <b>واثقة في الورق</b>، فممكن أفشل. وواحدة <b>متعودة على الداتا</b>، فبنجح ‡.')}</${Talk}>`),
 
         page(html`
+          <${H2}>${t('What the class book adds', 'كتاب المادة بيزوّد إيه؟')}</${H2}>
+          <${UL} items=${A ? ['الـ <b>culture</b>: مفاهيم وافتراضات أساسية <b>مشتركة بين مجموعة</b>.', 'بيدخل فيها المعتقدات والقيم و <b>طريقة أخذ القرار</b>.', 'غالبًا <b>مش مكتوبة</b> في أي حتة.'] : ['<b>Culture:</b> major understandings and assumptions <b>shared by a group</b>.', 'It can include beliefs, values and <b>approaches to decision making</b>.', 'It is often <b>not stated or documented</b>.']} />
+          ${p('That is why a change can fail. It works only when people <b>accept the need for it</b>. If not, they resist the new system.', 'عشان كده التغيير ممكن يفشل. بينجح لما الناس <b>تقتنع إنه لازم</b>. وإلا هيقاوموا النظام الجديد.')}
+          <${Two} a=${[t('Internal causes', 'أسباب من جوه'), t('the employees themselves', 'الموظفين نفسهم')]} b=${[t('External causes', 'أسباب من بره'), t('competitors, laws, natural disasters, the economy', 'منافسين، وقوانين، وكوارث، والاقتصاد')]} />
+          <${Grow} />
+          <${Talk} who="mgr">${X('Nobody told me that the rule is "never answer email after four".', 'محدش قالّي إن القاعدة هنا إن مفيش رد على الإيميل بعد أربعة.')}</${Talk}>
+          <${Talk} who="os" flip=${true}>${X('Nobody wrote it either. That is <b>culture</b>.', 'ومحدش كتبها كمان. هي دي الـ <b>culture</b>.')}</${Talk}>`),
+
+        page(html`
           <${H2}>${t('Organizational structure ‡', 'شكل المؤسسة ‡')}</${H2}>
           <${Def}>${X('The organizational <b>subunits</b> and the way they <b>relate to the overall organization</b> ‡.', 'الـ <b>organizational structure</b> هو <b>الأقسام</b> وعلاقتها <b>بالمؤسسة كلها</b> ‡.')}</${Def}>
           <${TB} cols="auto 1fr" rows=${[['Traditional', t('hierarchical, by function', 'هرمي حسب الوظايف')], ['Project', t('around products or services', 'حوالين المنتجات أو الخدمات')], ['Team', t('work groups', 'مجموعات عمل')], ['Virtual', t('people or units in different places, linked by technology', 'ناس أو وحدات في أماكن مختلفة مربوطين بالتكنولوجيا')]]} />
@@ -277,10 +301,10 @@
         page(html`<${Fig} name="is-structures" head=${t('See the four', 'شوف الأربعة')} />`),
 
         page(html`
-          <${H2}>${t('Changing an organization ‡', 'تغيير المؤسسة ‡')}</${H2}>
-          <${Def}>${X('<b>Organizational change:</b> how organizations <b>plan for, implement and handle</b> change ‡.', 'الـ <b>organizational change</b> هو إزاي المؤسسة <b>تخطط للتغيير وتنفذه وتتعامل معاه</b> ‡.')}</${Def}>
-          <${TB} cols="auto 1fr" rows=${[['1. Unfreezing', t('leaving old habits', 'نسيب العادات القديمة')], ['2. Moving', t('learning new methods', 'نتعلم الطرق الجديدة')], ['3. Refreezing', t('making the new way normal', 'الجديد يبقى هو العادي')]]} />
-          ${p('<b>Innovation ‡:</b> applying new ideas to the products, processes and activities of a firm so that <b>value increases</b>.', 'الابتكار <b>(innovation)</b> ‡: نطبّق أفكار جديدة على منتجات الشركة وشغلها عشان <b>القيمة تزيد</b>.')}
+          <${H2}>${t('Changing an organization', 'تغيير المؤسسة')}</${H2}>
+          <${Def}>${X('<b>Organizational change:</b> how organizations <b>plan for, implement and handle</b> change.', 'الـ <b>organizational change</b> هو إزاي المؤسسة <b>تخطط للتغيير وتنفذه وتتعامل معاه</b>.')}</${Def}>
+          <${TB} cols="auto 1fr" rows=${[['1. Unfreezing ‡', t('leaving old habits', 'نسيب العادات القديمة')], ['2. Moving ‡', t('learning new methods', 'نتعلم الطرق الجديدة')], ['3. Refreezing ‡', t('making the new way normal', 'الجديد يبقى هو العادي')]]} />
+          ${p('<b>Innovation:</b> applying new ideas to the products, processes and activities of a firm so that <b>value increases</b>.', 'الابتكار <b>(innovation)</b>: نطبّق أفكار جديدة على منتجات الشركة وشغلها عشان <b>القيمة تزيد</b>.')}
           <${Two} a=${['Sustaining ‡', t('<b>Improves an existing product</b>.', '<b>بيحسّن منتج موجود</b>.')]} b=${['Disruptive ‡', t('Starts <b>simpler or weaker</b>, improves, and can <b>replace</b> the old product.', 'بيبدأ <b>أبسط أو أضعف</b>، ويتحسن، وممكن <b>ياخد مكان</b> القديم.')]} />
           <${Grow} />
           <${Hand}>${t('digital cameras replaced film: disruptive ‡', 'الكاميرا الديجيتال خدت مكان الفيلم: disruptive ‡')}</${Hand}>`),
@@ -310,12 +334,12 @@
           <${H2}>${t('Side by side ‡', 'الاتنين جنب بعض ‡')}</${H2}>
           <${TB} cols="auto 1fr 1fr" head=${true} rows=${A ? [['', 'Reengineering', 'Continuous improvement'], ['الحجم', 'جذري، غالبًا من الأول', 'خطوات صغيرة على الموجود'], ['مين بيقوده', 'من فوق لتحت، محتاج كبار المديرين', 'ممكن يبدأ من تحت، من العمال'], ['النطاق', 'واسع، على كذا قسم', 'أضيق، عملية أو مكان واحد'], ['الهدف', 'نقلة كبيرة', 'مكسب تدريجي مستمر']]
             : [['', 'Reengineering', 'Continuous improvement'], ['Size', 'Radical: often designed again from the beginning', 'Small steps that improve the existing process'], ['Driven by', 'Top-down: needs the senior managers', 'Can start bottom-up, from the workers'], ['Scope', 'Broad, across departments', 'Narrower, one process or area'], ['Goal', 'A major breakthrough', 'Continuous, gradual gains']]} />
-          <${Def}>${X('<b>Continuous improvement:</b> <b>constantly</b> seeking ways to improve business processes and add value to products and services ‡.', 'الـ <b>continuous improvement</b>: ندوّر <b>طول الوقت</b> على طرق تحسّن الشغل وتضيف قيمة للمنتجات والخدمات ‡.')}</${Def}>
+          <${Def}>${X('<b>Continuous improvement:</b> <b>constantly</b> seeking ways to improve business processes and add value to products and services. Its Japanese name is <b>Kaizen</b>.', 'الـ <b>continuous improvement</b>: ندوّر <b>طول الوقت</b> على طرق تحسّن الشغل وتضيف قيمة للمنتجات والخدمات. واسمه بالياباني <b>Kaizen</b>.')}</${Def}>
           <${Grow} />
-          <${Hand} red=${true}>${t('radical, rethinking = reengineering. constantly, gradual = the other ‡', 'كلمة radical يعني reengineering، وكلمة gradual يعني التاني ‡')}</${Hand}>`),
+          <${Hand} red=${true}>${t('radical, rethinking = reengineering. constantly, gradual = the other', 'كلمة radical يعني reengineering، وكلمة gradual يعني التاني')}</${Hand}>`),
 
         page(html`
-          <${Box} kind="pencil" title=${t('Which one is it?', 'أنهي واحد فيهم؟')}>${S('R = reengineering, C = continuous improvement ‡.', 'الحروف: R يعني reengineering، و C يعني continuous improvement ‡.')}</${Box}>
+          <${Box} kind="pencil" title=${t('Which one is it?', 'أنهي واحد فيهم؟')}>${S('R = reengineering, C = continuous improvement.', 'الحروف: R يعني reengineering، و C يعني continuous improvement.')}</${Box}>
           <${Sort} id="rc" bins=${[['R', 'Reengineering'], ['C', 'Continuous improvement']]} items=${A ? [
             ['بنختصر استمارة كل ترم', 1], ['لغينا طابور الورق وعملنا تسجيل أونلاين بخطوات جديدة', 0], ['تفكير من الأساس', 0], ['العمال بيقترحوا تحسين صغير كل أسبوع', 1], ['نقلة كبيرة على كذا قسم', 0], ['خطوات تدريجية مش بتقف', 1]
           ] : [
@@ -324,6 +348,14 @@
 
         page(html`<${Box} kind="exam">${mq('e-re25', /speed and service is called/)}</${Box}>
           <${Grow} /><${Hand}>${t('radical redesign: that is the key', 'المفتاح هو radical redesign')}</${Hand}>`),
+
+        page(html`
+          <${H2}>${t('Four things change together', 'أربع حاجات بتتغير سوا')}</${H2}>
+          ${p('The exam sentence is the one to learn. The class book says it wider: reengineering (BPR, process redesign) is the <b>radical redesign</b> of:', 'جملة الامتحان هي اللي تتحفظ. وكتاب المادة بيوسّعها: الـ reengineering واسمه كمان BPR هو <b>إعادة تصميم جذرية</b> لـ:')}
+          <${OL} items=${A ? ['عمليات الشغل: <b>business processes</b>', 'شكل المؤسسة: <b>organizational structures</b>', 'النظم: <b>information systems</b>', 'قيم المؤسسة: <b>values of the organization</b>'] : ['<b>business processes</b>', '<b>organizational structures</b>', '<b>information systems</b>', '<b>values</b> of the organization']} />
+          ${p('The aim: a <b>breakthrough in business results</b>. Figure 2.5 joins the four with two-way arrows: change one, and the others must move.', 'والهدف <b>نقلة كبيرة في النتايج</b>. وفي Figure 2.5 الأربعة مربوطين بأسهم رايحة جاية: لو واحد اتغير، الباقي لازم يتحرك.')}
+          <${Grow} />
+          <${Hand}>${t('faster delivery, better quality, happier customers, more revenue', 'تسليم أسرع، وجودة أعلى، وعملاء مبسوطين، وإيراد أكتر')}</${Hand}>`),
 
         page(html`${mq('e-re24', /^Fill the table with the correct term/)}`),
 
@@ -338,8 +370,8 @@
         page(html`
           <${H1}>${t('Outsourcing', 'الـ outsourcing')}</${H1}>
           <${Def}>${X('It allows a company to <b>focus on what it does best</b> and delegate other functions to <b>companies with the expertise</b>.', 'بيخلي الشركة <b>تركز في اللي بتعمله أحسن</b>، وتدي الباقي <b>لشركات عندها الخبرة</b>.')}</${Def}>
-          ${p('Lecture 2 says this for systems development. In general: contracting with outside professional services to meet specific business needs ‡.', 'المحاضرة 2 قالته عن الـ systems development. وبشكل عام: تعاقد مع خدمات متخصصة من بره لاحتياج معين ‡.')}
-          <${Two} a=${[t('Benefits ‡', 'مميزات ‡'), t('lower cost<br>skills the company lacks<br>focus on the core business', 'تكلفة أقل<br>خبرات مش عندك<br>تركيز على الشغل الأساسي')]} b=${[t('Risks ‡', 'عيوب ‡'), t('less control<br>less flexibility<br>loss of in-house knowledge', 'تحكم أقل<br>مرونة أقل<br>الخبرة بتضيع من جوه')]} />
+          ${p('Lecture 2 says this for systems development. The class book: a <b>long-term arrangement</b> to contract for services with an outside organization that has the expertise. <b>Offshore</b> outsourcing: that organization is in another country.', 'المحاضرة 2 قالته عن الـ systems development. وكتاب المادة: <b>اتفاق طويل المدى</b> مع جهة بره عندها الخبرة. ولو الجهة دي في بلد تانية اسمه <b>offshore</b>.')}
+          <${Two} a=${[t('Benefits', 'مميزات'), t('focus on the core business<br>experts do it better, faster, cheaper', 'تركيز على الشغل الأساسي<br>الخبراء أحسن وأسرع وأرخص')]} b=${[t('Risks ‡', 'عيوب ‡'), t('less control<br>less flexibility<br>loss of in-house knowledge', 'تحكم أقل<br>مرونة أقل<br>الخبرة بتضيع من جوه')]} />
           <${Grow} />
           <${Box} kind="watch">${S('It is an <b>option</b>, not a rule. "System development projects should <b>always</b> be outsourced" is <b>False</b> (Exam 2024/25; you will find it with the questions of Lecture 2).', 'ده <b>اختيار</b> مش قاعدة. جملة إن المشاريع لازم <b>دايمًا</b> (always) تتعمل outsourcing إجابتها <b>False</b> في امتحان <bdi dir="ltr">2024/25</bdi>، وهتلاقيها مع أسئلة المحاضرة 2.')}</${Box}>`, t('Outsourcing and friends', 'الـ outsourcing وإخواته')),
 
@@ -347,8 +379,8 @@
           <${H2}>${t('Two more words', 'كلمتين كمان')}</${H2}>
           <${Def}>${X('<b>On-demand computing</b> (on-demand business, <b>utility computing</b>): contracting for computer resources so that the company can <b>respond quickly as its need for them varies</b> ‡.', 'الـ <b>on-demand computing</b> واسمه كمان <b>utility computing</b>: نتعاقد على موارد كمبيوتر <b>تزيد وتقل بسرعة حسب الاحتياج</b> ‡.')}</${Def}>
           <${Hand}>${t('you pay for what you use, as with electricity ‡', 'بتدفع على قد استخدامك زي الكهربا ‡')}</${Hand}>
-          <${Def}>${X('<b>Downsizing</b> (<b>rightsizing</b>): <b>reducing the number of employees</b> to cut costs ‡.', 'الـ <b>downsizing</b> واسمه كمان <b>rightsizing</b>: <b>تقليل عدد الموظفين</b> عشان التكلفة تقل ‡.')}</${Def}>
-          <${Hand}>${t('side effects can be: weak communication, low morale ‡', 'ممكن يسبب ضعف تواصل وإحباط ‡')}</${Hand}>
+          <${Def}>${X('<b>Downsizing</b> (<b>rightsizing</b>): <b>reducing the number of employees</b> to cut costs.', 'الـ <b>downsizing</b> واسمه كمان <b>rightsizing</b>: <b>تقليل عدد الموظفين</b> عشان التكلفة تقل.')}</${Def}>
+          <${Hand}>${t('side effects can be: lower quality, low morale', 'ممكن الجودة تقل والناس تحبط')}</${Hand}>
           <${Grow} />
           <${Talk} who="mgr">${X('So "utility" is the electricity one, and "rightsizing" is the sad one?', 'يعني utility دي بتاعة الكهربا، و rightsizing دي الزعلانة؟')}</${Talk}>
           <${Talk} who="dev" flip=${true}>${X('That is one way to remember it!', 'طريقة حلوة تفتكرهم بيها!')}</${Talk}>`),
@@ -427,22 +459,22 @@
         page(html`<${Box} kind="exam" title=${t('Practice question', 'سؤال تدريب')}>${pq('p-roi', /cost 80,000/)}<${Gap} h=${8} />${pq('p-bak', /small bakery uses/)}</${Box}>`),
 
         page(html`
-          <${H2}>${t('Who works in the IS department? ‡', 'مين شغال في قسم الـ IS؟ ‡')}</${H2}>
-          ${p('Three main functions ‡:', 'تلات وظايف أساسية للقسم ‡:')}
+          <${H2}>${t('Who works in the IS department?', 'مين شغال في قسم الـ IS؟')}</${H2}>
+          ${p('Three main functions (Figure 2.14):', 'تلات وظايف أساسية للقسم (Figure 2.14):')}
           <${OL} items=${A ? ['تشغيل الأجهزة: <b>operations</b>', 'بناء النظم وصيانتها: <b>systems development</b>', 'مساعدة المستخدمين وتدريبهم والاهتمام بالداتا: <b>support</b>'] : ['<b>Operations:</b> running the equipment', '<b>Systems development:</b> building and maintaining systems', '<b>Support:</b> helping and training users, looking after the data']} />
           <${Match} id="jobs" left=${['CIO', 'Systems analyst', 'Programmer', 'DBA', 'LAN administrator']} right=${A ? ['بيكتب البرامج', 'مسؤول عن الشبكة المحلية', 'بيستخدم ناس وأجهزة القسم عشان المؤسسة توصل لأهدافها', 'مسؤول عن الـ databases', 'بيدرس الاحتياجات ويصمم النظم'] : ['writes the programs', 'sets up and manages the local network', "uses the department's equipment and personnel to help the organization attain its goals", 'looks after the databases', 'studies the needs and designs systems']} answer=${[2, 4, 0, 3, 1]} />`, t('Careers', 'الوظايف')),
 
         page(html`<${Dumb} qa=${A ? [
-            ['لو الـ supply chain جت مكان الـ value chain في سؤال الخمس أنشطة، أختار إيه؟', 'اختار <b>True</b>. الكتاب بيعتبرها نوع مهم من الـ value chain.'], ['الـ procurement من الخمسة؟', 'لأ. دي نشاط <b>مساعد</b> ‡.'], ['خصم أسبوع زوّد المبيعات، دي ميزة تنافسية؟', 'لأ. التعريف بيقول <b>طويلة المدى</b>.'], ['هو الـ reengineering معناه نمشّي موظفين؟', 'لأ. ده <b>downsizing</b> ‡. الـ reengineering بيغيّر طريقة الشغل.'], ['سعر الشراء مش كفاية؟', 'لأ. الـ <b>TCO</b> فيه الدعم والتدريب كمان ‡.'], ['يعني إيه CIO و DBA؟', 'اختصار <bdi dir="ltr">chief information officer</bdi> و <bdi dir="ltr">database administrator</bdi> ‡.']
+            ['لو الـ supply chain جت مكان الـ value chain في سؤال الخمس أنشطة، أختار إيه؟', 'اختار <b>True</b>. كتاب المادة بيعتبرها value chain أساسية.'], ['الـ procurement من الخمسة؟', 'لأ. دي نشاط <b>مساعد</b>.'], ['خصم أسبوع زوّد المبيعات، دي ميزة تنافسية؟', 'لأ. التعريف بيقول <b>طويلة المدى</b>.'], ['هو الـ reengineering معناه نمشّي موظفين؟', 'لأ. ده <b>downsizing</b>. الـ reengineering بيغيّر طريقة الشغل.'], ['سعر الشراء مش كفاية؟', 'لأ. الـ <b>TCO</b> فيه الدعم والتدريب كمان ‡.'], ['يعني إيه CIO و DBA؟', 'اختصار <bdi dir="ltr">chief information officer</bdi> و <bdi dir="ltr">database administrator</bdi>.']
           ] : [
-            ['If the five activities say "supply chain" and not "value chain", what do I answer?', '<b>True.</b> The textbook treats the supply chain as a key value chain.'], ['Is procurement one of the five?', 'No. It is a <b>support</b> activity ‡.'], ['A one-week discount raised our sales. A competitive advantage?', 'No. The definition says <b>long-term</b>.'], ['Does reengineering mean cutting jobs?', 'No, that is <b>downsizing</b> ‡. Reengineering changes the process.'], ['Is the purchase price not enough?', 'No. The <b>TCO</b> adds support and training too ‡.'], ['What do CIO and DBA stand for?', '<b>Chief information officer</b> and <b>database administrator</b> ‡.']
+            ['If the five activities say "supply chain" and not "value chain", what do I answer?', '<b>True.</b> The class book calls the supply chain a key value chain.'], ['Is procurement one of the five?', 'No. It is a <b>support</b> activity.'], ['A one-week discount raised our sales. A competitive advantage?', 'No. The definition says <b>long-term</b>.'], ['Does reengineering mean cutting jobs?', 'No, that is <b>downsizing</b>. Reengineering changes the process.'], ['Is the purchase price not enough?', 'No. The <b>TCO</b> adds support and training too ‡.'], ['What do CIO and DBA stand for?', '<b>Chief information officer</b> and <b>database administrator</b>.']
           ]} />`),
 
         page(html`
           <${Bullets} items=${A ? [
-            'المؤسسات <b>بكل الأحجام</b> بتستخدم الـ IS عشان تحسّن شغلها.', 'الـ value chain: أنشطة بتحوّل inputs لـ outputs والقيمة <b>بتزيد</b>.', 'الخمسة: استلام، وتصنيع، وتوصيل، وبيع، وخدمة.', 'الـ SCM: <b>تمن مربعات</b> بأسهم من الخامات لخدمة العميل.', 'الـ culture: قيم ومعتقدات وسلوكيات <b>مشتركة</b> بتأثر على الـ IS.', 'الـ reengineering: تصميم <b>جذري</b> عشان التكلفة والجودة والسرعة والخدمة.', 'الـ outsourcing للشغل، والـ on-demand للقدرة ‡، والـ downsizing للوظايف ‡.', 'الميزة التنافسية: كبيرة و <b>طويلة المدى</b> على المنافسين.', 'القوى: منافسة، وداخلين جداد، وعملاء، وبدايل ‡، وموردين ‡.', 'المقاييس ‡: الـ productivity والـ ROI والـ TCO.'
+            'المؤسسات <b>بكل الأحجام</b> بتستخدم الـ IS عشان تحسّن شغلها.', 'الـ value chain: أنشطة بتحوّل inputs لـ outputs والقيمة <b>بتزيد</b>.', 'الخمسة: استلام، وتصنيع، وتوصيل، وبيع، وخدمة.', 'الـ SCM: <b>تمن مربعات</b> بأسهم من الخامات لخدمة العميل.', 'الـ culture: قيم ومعتقدات وسلوكيات <b>مشتركة</b> بتأثر على الـ IS.', 'الـ reengineering: تصميم <b>جذري</b> عشان التكلفة والجودة والسرعة والخدمة.', 'الـ outsourcing للشغل، والـ on-demand للقدرة ‡، والـ downsizing للوظايف.', 'الميزة التنافسية: كبيرة و <b>طويلة المدى</b> على المنافسين.', 'القوى: منافسة، وداخلين جداد، وعملاء، وبدايل ‡، وموردين ‡.', 'المقاييس ‡: الـ productivity والـ ROI والـ TCO.'
           ] : [
-            'Organizations of <b>every size</b> use IS to improve business operations.', 'Value chain: activities transform inputs into outputs and the value is <b>increased</b>.', 'The five: inbound logistics, operations, outbound logistics, marketing and sales, service.', 'SCM: <b>eight boxes</b> with arrows, from raw materials to customer service.', 'Culture: <b>shared</b> values, beliefs and behaviors that influence the IS.', 'Reengineering: <b>radical redesign</b> for cost, quality, speed and service.', 'Outsourcing moves work, on-demand rents computer power ‡, downsizing cuts jobs ‡.', 'Competitive advantage: <b>long-term</b>, significant, over competitors.', 'Forces: rivalry, new entrants, customers, substitutes ‡, suppliers ‡.', 'Measures ‡: productivity, ROI, TCO.'
+            'Organizations of <b>every size</b> use IS to improve business operations.', 'Value chain: activities transform inputs into outputs and the value is <b>increased</b>.', 'The five: inbound logistics, operations, outbound logistics, marketing and sales, service.', 'SCM: <b>eight boxes</b> with arrows, from raw materials to customer service.', 'Culture: <b>shared</b> values, beliefs and behaviors that influence the IS.', 'Reengineering: <b>radical redesign</b> for cost, quality, speed and service.', 'Outsourcing moves work, on-demand rents computer power ‡, downsizing cuts jobs.', 'Competitive advantage: <b>long-term</b>, significant, over competitors.', 'Forces: rivalry, new entrants, customers, substitutes ‡, suppliers ‡.', 'Measures ‡: productivity, ROI, TCO.'
           ]} />`, t('Bullet points', 'الخلاصة')),
 
         page(html`

@@ -153,7 +153,12 @@
           <${PickGame} id="comm" items=${COMM} ask=${t('Read the code, then choose what appears on the screen.', 'اقرا الكود واختار اللي هيظهر على الشاشة.')} />`, 2),
 
         page(two(mq('x-any', /^Comments can be written anywhere/), mq('x-multi', /^The characters \/\/ are added/)), 2),
-        page(two(mq('x-stmt', /^Comments are statements/), mq('x-carry', /^The computer will carry out/)), 2),
+        page(html`<${Box} kind="exam">${mq('x-stmt', /^Comments are statements/)}</${Box}>`, 2),
+
+        page(html`
+          <${H2}>${t('From your text to a running program', 'من الكود لبرنامج شغال')}</${H2}>
+          <${OL} items=${A ? ['الـ <b>edit</b>: بتكتب الكود.', 'الـ <b>compile</b>: بيحوله لـ object code ويطلع أخطاء الـ syntax.', 'الـ <b>link</b>: الـ linker بيربطه بالمكتبات ويطلع الـ executable.', 'الـ <b>execute</b>: الـ CPU بينفذه أمر أمر.'] : ['<b>Edit:</b> you write the code.', '<b>Compile:</b> it becomes object code, and the syntax errors appear.', '<b>Link:</b> the linker joins it with the library routines and makes the executable.', '<b>Execute:</b> the CPU runs it one instruction at a time.']} />
+          <${Box} kind="exam">${mq('x-carry', /^The computer will carry out/)}</${Box}>`, 2),
 
         page(html`
           <${Box} kind="exam">${mq('x-form', /^Which of the following is used for comments/)}</${Box}>
@@ -382,6 +387,14 @@
           <${Code} lines=${['const float PI;', 'float radius, area', 'cin << radius;', 'area = PI * radius;', "cout << 'Area = ' << area;"]} />
           <${Reveal} id="circ"><${OL} items=${A ? ['غلطة syntax: <code>const float PI = 3.14;</code>', 'غلطة syntax، ناقص semicolon: <code>float radius, area;</code>', 'غلطة syntax: <code>cin &gt;&gt; radius;</code>', '<b>غلطة logic</b>: <code>PI * radius * radius</code>', 'غلطة syntax، عايزة double quotes: <code>"Area = "</code>'] : ['Syntax: <code>const float PI = 3.14;</code>', 'Syntax, missing semicolon: <code>float radius, area;</code>', 'Syntax: <code>cin &gt;&gt; radius;</code>', '<b>Logic</b>: <code>PI * radius * radius</code>', 'Syntax, text takes double quotes: <code>"Area = "</code>']} /><${Gap} h=${8} />
             ${S('Corrected, radius 2 prints <b>Area = 12.56</b>.', 'بعد التصليح، لو نصف القطر 2 هيطبع <bdi dir="ltr"><b>Area = 12.56</b></bdi>.')}</${Reveal}>`, 14),
+
+        page(html`
+          <${H2}>${t('How is A stored?', 'حرف A بيتخزن إزاي؟')}</${H2}>
+          <${P} small=${true}>${X('A char takes <b>1 byte = 8 bits</b>. What is stored is its <b>ASCII code</b>. For A it is 65 = 64 + 1 (Lab 3):', 'الـ char بياخد <b>byte واحد يعني 8 bits</b>، واللي بيتخزن هو رقمه في الـ <b>ASCII</b>. حرف A رقمه 65، يعني 64 و 1 (من Lab 3):')}</${P}>
+          <${Code} lines=${['128 64 32 16  8  4  2  1', '  0  1  0  0  0  0  0  1']} />
+          <${Box} kind="brain">${S("The lab leaves this one to you: the letter <b>a</b> is 97. Which bits are on?", 'الـ Lab سايبلك ده: حرف <b>a</b> الصغير رقمه 97. أنهي bits هتبقى بواحد؟')}</${Box}>
+          <${Reveal} id="ascii"><${Code} lines=${['128 64 32 16  8  4  2  1', '  0  1  1  0  0  0  0  1']} />${S('97 = 64 + 32 + 1.', 'لأن 97 هي 64 و 32 و 1.')}</${Reveal}>
+          <${TB} cols="1fr 1fr" rows=${[[t('More integer types', 'أنواع أرقام زيادة'), t('Size', 'الحجم')], ['short', '2 bytes'], ['long int', '8 bytes (Lab 3)']]} />`, t('Lab 3', 'من Lab 3')),
 
         page(html`
           <${Bullets} items=${A ? ['الهيكل: include ثم namespace ثم main ثم <code>return 0;</code>. وكل statement بـ semicolon.', 'الـ comment الـ compiler بيتجاهله. سطر واحد <code>//</code> وكذا سطر <code>/* */</code>.', 'اسم المتغير بيبدأ بحرف أو underscore، من غير مسافات ولا رموز ولا كلمات محجوزة.', 'متغير من غير قيمة = garbage.', 'الأنواع: int و char و bool و float و double و string.', 'الـ global بره الـ functions، والـ local جوه function أو block.', 'الـ const بياخد قيمته في الإعلان.', 'سطر جديد <code>\\n</code>، و tab <code>\\t</code>، و backslash <code>\\\\</code>.', 'الطباعة <code>cout &lt;&lt;</code>، والقراية <code>cin &gt;&gt;</code>.', 'قسمة int على int بترمي الكسر.'] : ['Skeleton: include, namespace, main, <code>return 0;</code>. Every statement ends with a semicolon.', 'Comments are neglected by the compiler: <code>//</code> one line, <code>/* */</code> many.', 'Names begin with a letter or underscore: no spaces, symbols or reserved words. Case sensitive.', 'No first value = garbage.', 'Types: int, char, bool, float, double, string.', 'Global: outside all functions. Local: inside a function or block.', 'const takes its value in the declaration.', '<code>\\n</code> new line, <code>\\t</code> tab, <code>\\\\</code> backslash.', '<code>cout &lt;&lt;</code> prints, <code>cin &gt;&gt;</code> reads.', 'int / int drops the fraction.']} />`, 14),

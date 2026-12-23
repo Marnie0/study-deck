@@ -146,6 +146,12 @@
           ${ex(t('‡ Slide error in formula 19', '‡ غلطة في قانون 19'), [t('The lecture and the book write a plus. The right result has a <b>minus</b>:', 'المحاضرة والكتاب كاتبينه بالموجب، والصح <b>بالسالب</b>:'), texd`\frac{d}{dx}\coth^{-1}x=\frac{1}{1-x^2}=\frac{-1}{x^2-1}`], true)}
           <${P} small=${true}>${X('The book numbers its table differently and writes ' + tex`\log|x|` + ' for ' + tex`\int\frac1x\,dx` + '. It means ' + tex`\ln|x|` + ' ‡.', 'الكتاب ترقيم جدوله مختلف، وكاتب ' + tex`\log|x|` + ' مكان ' + tex`\ln|x|` + ' وهو يقصد اللوغاريتم الطبيعي ‡.')}</${P}>`),
 
+        page(html`
+          <${H2}>${t('The course book’s second table', 'جدول الكتاب التاني')}</${H2}>
+          <${P} small=${true}>${X('The 2023/2024 book adds four trig integrals, and writes the hyperbolic answers with <b>ln</b>. Add + c.', 'كتاب <bdi dir="ltr">2023/2024</bdi> زوّد أربع تكاملات مثلثية، وكتب نواتج الـ hyperbolic بـ <b>ln</b>. وزوّد c على كل ناتج.')}</${P}>
+          <${TB} cols="1fr 1.5fr" rows=${[[tex`\int\tan x\,dx`, tex`-\ln|\cos x|`], [tex`\int\cot x\,dx`, tex`\ln|\sin x|`], [tex`\int\sec x\,dx`, tex`\ln\left|\tan\left(\frac x2+\frac\pi4\right)\right|`], [tex`\int\csc x\,dx`, tex`\ln\left|\tan\frac x2\right|`], [tex`\int\frac{dx}{a^2-x^2}`, tex`\frac{1}{2a}\ln\left|\frac{a+x}{a-x}\right|`], [tex`\int\frac{dx}{\sqrt{x^2\pm a^2}}`, tex`\ln\left|x+\sqrt{x^2\pm a^2}\right|`]]} />
+          <${Hand}>${t('Same answers as 20 to 22, in another form.', 'نفس نواتج 20 لـ 22 بس بشكل تاني.')}</${Hand}>`),
+
         page(html`<${Fig} name="ca-formcards" head=${t('Cover the answer, say it, look', 'قولها الأول وبعدين بص')} />`),
 
         page(html`${exam(rq('r-t1', [4, 4, 2, 4], /Thevalueof∫1xdxis/, /∫dxis/, /∫exdxis/, /∫e2xdx/))}`),
@@ -294,7 +300,7 @@
         page(html`
           <${H2}>${t('One integral, two ways', 'تكامل واحد وطريقتين')}</${H2}>
           ${ex(tex`\int\frac{\cos x}{\sin^2x}\,dx`, [t('First: it is ' + tex`\csc x\cot x` + ' from the table.', 'الأولى: هي ' + tex`\csc x\cot x` + ' من الجدول.'), texd`=-\csc x+c`, t('Second: ' + tex`f'f^n` + ' with ' + tex`f=\sin x` + '.', 'التانية: ' + tex`f'f^n` + ' والـ f هي ' + tex`\sin x` + '.'), texd`\int\cos x(\sin x)^{-2}dx=\frac{(\sin x)^{-1}}{-1}+c`, texd`=-\frac{1}{\sin x}+c=-\csc x+c`], true)}
-          ${ex(t('tan and cot are not in the table', 'الـ tan والـ cot مش في الجدول'), [texd`\int\tan x\,dx=-\int\frac{-\sin x}{\cos x}\,dx`, texd`=-\ln|\cos x|+c`, texd`\int\cot x\,dx=\int\frac{\cos x}{\sin x}\,dx=\ln|\sin x|+c`], true)}`),
+          ${ex(t('tan and cot: where they come from', 'الـ tan والـ cot جايين منين؟'), [texd`\int\tan x\,dx=-\int\frac{-\sin x}{\cos x}\,dx`, texd`=-\ln|\cos x|+c`, texd`\int\cot x\,dx=\int\frac{\cos x}{\sin x}\,dx=\ln|\sin x|+c`], true)}`),
 
         page(html`
           <${H1}>${t('Remove the square first', 'شيل التربيع الأول')}</${H1}>

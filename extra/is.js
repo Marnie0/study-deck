@@ -201,11 +201,11 @@ EXTRA.is = {
    "a": 3
   },
   {
-   "q": "What does the Internet of Everything (IoE) add to the Internet of Things (IoT)? ‡",
+   "q": "What does the Internet of Everything (IoE) add to the Internet of Things (IoT)?",
    "o": [
     [
-     "People, processes and data, besides the things",
-     "Correct. The IoE connects people, processes, data and things, so the IoT is only one part of it."
+     "People-to-people and people-to-machine connections",
+     "Correct. The IoT connects machine to machine; the IoE covers the people as well, so the IoT is only one part of it."
     ],
     [
      "Sensors on physical objects, which the IoT does not have",
@@ -565,7 +565,7 @@ EXTRA.is = {
     ],
     [
      "downsizing",
-     "Correct. Reducing the number of employees to cut costs is downsizing ‡."
+     "Correct. Reducing the number of employees to cut costs is downsizing."
     ],
     [
      "outsourcing",
@@ -697,7 +697,7 @@ EXTRA.is = {
     ],
     [
      "False",
-     "Correct. Procurement is a support activity ‡; the five primary ones do not include it."
+     "Correct. Procurement is a support activity; the five primary ones do not include it."
     ]
    ],
    "a": 1
@@ -755,7 +755,7 @@ EXTRA.is = {
     ],
     [
      "It is an integral part of the process itself",
-     "Correct. In the contemporary view the IS works inside the process, not only beside it ‡."
+     "Correct. In the contemporary view the IS works inside the process, not only beside it."
     ],
     [
      "It is needed only when a process fails",
@@ -1227,7 +1227,7 @@ EXTRA.is = {
     ],
     [
      "Mainframe computer",
-     "Correct. A mainframe is a large, powerful computer shared by many users at once ‡."
+     "Correct. A mainframe is a large, powerful computer shared by many users at once."
     ],
     [
      "Thin client",
@@ -1235,7 +1235,7 @@ EXTRA.is = {
     ],
     [
      "Workstation",
-     "A workstation is powerful, but it serves one technical user, for example in engineering design ‡."
+     "A workstation is powerful, but it serves one technical user, for example in engineering design."
     ]
    ],
    "a": 1
