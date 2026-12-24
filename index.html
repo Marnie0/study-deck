@@ -13,7 +13,7 @@
    lecture stops; quizzes and card review open full screen, one thing at a time (focus mode). One family (Outfit),
    soft grey desk, white tiles, one saturated colour per course. */
 /* Level 1 courses take the Level 3 colours (dark mode follows on its own) */
-:root{ --k-ics:var(--k-compiler); --s-ics:var(--s-compiler); --k-cp:var(--k-os); --s-cp:var(--s-os); --k-calc:var(--k-mm); --s-calc:var(--s-mm); --k-phy:var(--k-qa); --s-phy:var(--s-qa); --k-is:var(--k-hci); --s-is:var(--s-hci); --k-ba:var(--k-fp); --s-ba:var(--s-fp); --k-hr:var(--k-ms); --s-hr:var(--s-ms); --k-db:var(--k-compiler); --s-db:var(--s-compiler); --k-oop:var(--k-os); --s-oop:var(--s-os); --k-la:var(--k-mm); --s-la:var(--s-mm); --k-logic:var(--k-qa); --s-logic:var(--s-qa); --k-stat:var(--k-hci); --s-stat:var(--s-hci); --k-eng:var(--k-fp); --s-eng:var(--s-fp); }
+:root{ --k-ics:var(--k-compiler); --s-ics:var(--s-compiler); --k-cp:var(--k-os); --s-cp:var(--s-os); --k-calc:var(--k-mm); --s-calc:var(--s-mm); --k-phy:var(--k-qa); --s-phy:var(--s-qa); --k-is:var(--k-hci); --s-is:var(--s-hci); --k-ba:var(--k-fp); --s-ba:var(--s-fp); --k-hr:var(--k-ms); --s-hr:var(--s-ms); --k-db:var(--k-compiler); --s-db:var(--s-compiler); --k-oop:var(--k-os); --s-oop:var(--s-os); --k-la:var(--k-mm); --s-la:var(--s-mm); --k-logic:var(--k-qa); --s-logic:var(--s-qa); --k-stat:var(--k-hci); --s-stat:var(--s-hci); --k-eng:var(--k-fp); --s-eng:var(--s-fp); --k-algo:var(--k-compiler); --s-algo:var(--s-compiler); --k-arch:var(--k-os); --s-arch:var(--s-os); --k-cg:var(--k-mm); --s-cg:var(--s-mm); --k-mob:var(--k-qa); --s-mob:var(--s-qa); --k-num:var(--k-hci); --s-num:var(--s-hci); --k-se:var(--k-fp); --s-se:var(--s-fp); }
 :root{
   --desk:#EEF0F4; --desk-2:#E6E9EF; --paper:#FFFFFF; --paper-2:#F5F6F9;
   --ink:#111827; --graphite:#4B5563; --faint:#7C8493; --line:#E2E5EB; --rule:#EDEFF3;
@@ -71,14 +71,14 @@
   --tile-bg:#232937; --tile-ink:#EEF1F6; --bk-bg:#09090B; --bk-edge:#2E3236;
   --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 32px -14px rgba(0,0,0,.7);
 }
-body[data-course="compiler"], body[data-course="dm"], body[data-course="ics"], body[data-course="db"]{ --c:var(--k-compiler); --s:var(--s-compiler); --on-s:#FFFFFF; }
-body[data-course="os"], body[data-course="or"], body[data-course="cp"], body[data-course="oop"]{ --c:var(--k-os); --s:var(--s-os); --on-s:#FFFFFF; }
-body[data-course="mm"], body[data-course="ds"], body[data-course="calc"], body[data-course="la"]{ --c:var(--k-mm); --s:var(--s-mm); --on-s:#FFFFFF; }
-body[data-course="qa"], body[data-course="web"], body[data-course="phy"], body[data-course="logic"]{ --c:var(--k-qa); --s:var(--s-qa); --on-s:#FFFFFF; }
-body[data-course="hci"], body[data-course="micro"], body[data-course="is"], body[data-course="stat"]{ --c:var(--k-hci); --s:var(--s-hci); --on-s:#FFFFFF; }
-body[data-course="fp"], body[data-course="sa"], body[data-course="ba"], body[data-course="eng"]{ --c:var(--k-fp); --s:var(--s-fp); --on-s:#FFFFFF; }
+body[data-course="compiler"], body[data-course="dm"], body[data-course="ics"], body[data-course="db"], body[data-course="algo"]{ --c:var(--k-compiler); --s:var(--s-compiler); --on-s:#FFFFFF; }
+body[data-course="os"], body[data-course="or"], body[data-course="cp"], body[data-course="oop"], body[data-course="arch"]{ --c:var(--k-os); --s:var(--s-os); --on-s:#FFFFFF; }
+body[data-course="mm"], body[data-course="ds"], body[data-course="calc"], body[data-course="la"], body[data-course="cg"]{ --c:var(--k-mm); --s:var(--s-mm); --on-s:#FFFFFF; }
+body[data-course="qa"], body[data-course="web"], body[data-course="phy"], body[data-course="logic"], body[data-course="mob"]{ --c:var(--k-qa); --s:var(--s-qa); --on-s:#FFFFFF; }
+body[data-course="hci"], body[data-course="micro"], body[data-course="is"], body[data-course="stat"], body[data-course="num"]{ --c:var(--k-hci); --s:var(--s-hci); --on-s:#FFFFFF; }
+body[data-course="fp"], body[data-course="sa"], body[data-course="ba"], body[data-course="eng"], body[data-course="se"]{ --c:var(--k-fp); --s:var(--s-fp); --on-s:#FFFFFF; }
 body[data-course="ms"], body[data-course="hr"]{ --c:var(--k-ms); --s:var(--s-ms); --on-s:#FFFFFF; }
-.sp-compiler, .sp-dm, .sp-ics, .sp-db{ --sp:var(--k-compiler); --spd:var(--s-compiler); } .sp-os, .sp-or, .sp-cp, .sp-oop{ --sp:var(--k-os); --spd:var(--s-os); } .sp-mm, .sp-ds, .sp-calc, .sp-la{ --sp:var(--k-mm); --spd:var(--s-mm); } .sp-qa, .sp-web, .sp-phy, .sp-logic{ --sp:var(--k-qa); --spd:var(--s-qa); } .sp-hci, .sp-micro, .sp-is, .sp-stat{ --sp:var(--k-hci); --spd:var(--s-hci); } .sp-fp, .sp-sa, .sp-ba, .sp-eng{ --sp:var(--k-fp); --spd:var(--s-fp); } .sp-ms, .sp-hr{ --sp:var(--k-ms); --spd:var(--s-ms); }
+.sp-compiler, .sp-dm, .sp-ics, .sp-db, .sp-algo{ --sp:var(--k-compiler); --spd:var(--s-compiler); } .sp-os, .sp-or, .sp-cp, .sp-oop, .sp-arch{ --sp:var(--k-os); --spd:var(--s-os); } .sp-mm, .sp-ds, .sp-calc, .sp-la, .sp-cg{ --sp:var(--k-mm); --spd:var(--s-mm); } .sp-qa, .sp-web, .sp-phy, .sp-logic, .sp-mob{ --sp:var(--k-qa); --spd:var(--s-qa); } .sp-hci, .sp-micro, .sp-is, .sp-stat, .sp-num{ --sp:var(--k-hci); --spd:var(--s-hci); } .sp-fp, .sp-sa, .sp-ba, .sp-eng, .sp-se{ --sp:var(--k-fp); --spd:var(--s-fp); } .sp-ms, .sp-hr{ --sp:var(--k-ms); --spd:var(--s-ms); }
 
 /* ───── base ───── */
 *{ box-sizing:border-box; }

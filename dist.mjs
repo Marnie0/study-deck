@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 
 const SITE = 'https://study-deck-five.vercel.app';
 const TITLE = 'Study Deck · Level 1, 2 & 3 CS';
-const DESC = '3 years of Computer Science in one place: 26 courses with video lessons in Egyptian Arabic, notes, flashcards, 9,800+ quiz questions with every choice explained, and 194 solved past papers.';
+const DESC = '3 years of Computer Science in one place: 32 courses with video lessons in Egyptian Arabic, notes, flashcards, 11,800+ quiz questions with every choice explained, and 229 solved past papers.';
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');
@@ -64,7 +64,7 @@ const share = `<meta name="description" content="${DESC}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Study Deck: 3 years of CS, one website. Video lessons, notes, 9,800+ quiz questions and 194 solved past papers">
+<meta property="og:image:alt" content="Study Deck: 3 years of CS, one website. Video lessons, notes, 11,800+ quiz questions and 229 solved past papers">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${TITLE}">
 <meta name="twitter:description" content="${DESC}">

@@ -30,6 +30,7 @@ function start() {
     { id: 'l1', name: 'Level 1', sem: 'Semester 1', order: [['ics', 0], ['cp', 0], ['calc', 0], ['phy', 0], ['is', 0], ['ba', 0], ['hr', 0]] },
     { id: 'l1s2', name: 'Level 1', sem: 'Semester 2', order: [['oop', 0], ['db', 0], ['logic', 0], ['stat', 0], ['la', 0], ['eng', 0]] },
     { id: 'l2', name: 'Level 2', sem: 'Semester 1', order: [['dm', 0], ['or', 0], ['ds', 0], ['web', 0], ['micro', 0], ['sa', 0]] },
+    { id: 'l2s2', name: 'Level 2', sem: 'Semester 2', order: [['algo', 0], ['arch', 0], ['cg', 0], ['mob', 0], ['num', 0], ['se', 0]] },
     { id: 'l3', name: 'Level 3', sem: 'Semester 1', order: [['compiler', 0], ['os', 0], ['mm', 0], ['qa', 0], ['hci', 1], ['fp', 1], ['ms', 1]] }
   ].map(v => Object.assign(v, { order: v.order.filter(([k]) => M[k]) })).filter(v => v.order.length);
   // the picker: each level once, with both of its semesters; a semester without courses yet shows as "Soon"
@@ -1170,7 +1171,7 @@ function start() {
     const [ready, setReady] = useState(() => !!window.FIGS);
     const [failed, setFailed] = useState(false);
     // names like 'qa-…' live in figs-qa.js, which builds on figs.js
-    const extra = /^([a-z]+)-/.exec(name), file = extra && extra[1] !== 'hci' && ['qa', 'mm', 'os', 'cc', 'fp', 'hc', 'ms', 'dm', 'or', 'ds', 'wb', 'mp', 'sa', 'ic', 'cp', 'ca', 'ph', 'is', 'ba', 'hr', 'db', 'en', 'la', 'lo', 'oo', 'st'].includes(extra[1]) ? 'figs-' + extra[1] : null;
+    const extra = /^([a-z]+)-/.exec(name), file = extra && extra[1] !== 'hci' && ['qa', 'mm', 'os', 'cc', 'fp', 'hc', 'ms', 'dm', 'or', 'ds', 'wb', 'mp', 'sa', 'ic', 'cp', 'ca', 'ph', 'is', 'ba', 'hr', 'db', 'en', 'la', 'lo', 'oo', 'st', 'al', 'ac', 'cg', 'mo', 'nu', 'se'].includes(extra[1]) ? 'figs-' + extra[1] : null;
     const [ready2, setReady2] = useState(() => !file || !!(window.FIGS && window.FIGS[name]));
     const [near, setNear] = useState(!figIO);
     const host = useRef(null);
@@ -2250,7 +2251,7 @@ function start() {
                   ${it.ans && html`<${H} as="div" className="ansbox" h=${it.ans} />`}
                   <${Ar} t=${arEx(si, ii).ans} cls="arblock" />
                   ${opts && html`<p style=${{ margin: '0 0 6px' }}><b>${it.type === 'mcq' ? LET[it.a].toLowerCase() + ') ' : ''}<${H} h=${opts[it.a]} /></b></p>`}
-                  <p className="expl" style=${{ margin: 0 }}><b>Why: </b><${H} h=${it.why} /><${Ar} t=${arEx(si, ii).why} /></p>
+                  ${(it.why || arEx(si, ii).why) && html`<p className="expl" style=${{ margin: 0 }}><b>Why: </b><${H} h=${it.why} /><${Ar} t=${arEx(si, ii).why} /></p>`}
                   ${opts && it.ow && html`<div className="owhy"><div className="lab">Why the other choices are wrong</div>
                     <ul>${opts.map((o, oi) => oi !== it.a && it.ow[oi] && html`<li key=${oi} className=${my.pick === oi ? 'mine' : ''}>
                       <b>${it.type === 'mcq' ? LET[oi].toLowerCase() + ') ' : ''}<${H} h=${o} />${my.pick === oi ? html` <em>your choice</em>` : null}</b>
@@ -2819,7 +2820,7 @@ function start() {
           ${failed && html`<p className="small" style=${{ padding: '8px 18px', color: 'var(--pen)' }}>Some courses didn't load, so their results are missing. Check your connection and reopen search.</p>`}
           ${!ready && !failed && html`<p className="muted small" style=${{ padding: '8px 18px' }}>${loaded ? 'Searching ' + loaded + ' of ' + ORDER.length + ' courses, the rest are still loading…' : 'Loading the courses for search…'}</p>`}
           ${!loaded ? null
-            : q.trim().length < 2 ? html`<p className="muted small" style=${{ padding: '8px 18px' }}>Try ${LEVEL.id === 'l1s2' ? '"primary key", "constructor", "flip-flop", "Bayes" or "Laplace"' : LEVEL.id === 'l1' ? '"two’s complement", "for loop", "chain rule", "Coulomb" or "planning"' : LEVEL.id === 'l2' ? '"simplex", "linked list", "DFD", "MOV" or "flexbox"' : '"Belady", "FIRST set", "wireframe", "Nyquist" or "cyclomatic"'}.</p>`
+            : q.trim().length < 2 ? html`<p className="muted small" style=${{ padding: '8px 18px' }}>Try ${LEVEL.id === 'l1s2' ? '"primary key", "constructor", "flip-flop", "Bayes" or "Laplace"' : LEVEL.id === 'l1' ? '"two’s complement", "for loop", "chain rule", "Coulomb" or "planning"' : LEVEL.id === 'l2s2' ? '"Dijkstra", "cache memory", "Bresenham", "intent" or "bisection"' : LEVEL.id === 'l2' ? '"simplex", "linked list", "DFD", "MOV" or "flexbox"' : '"Belady", "FIRST set", "wireframe", "Nyquist" or "cyclomatic"'}.</p>`
             : !results.length ? html`<p className="muted small" style=${{ padding: '8px 18px' }}>${ready ? 'Nothing matches "' + q + '". Try a shorter word.' : 'Nothing yet for "' + q + '".'}</p>`
             : results.map((r, i) => html`<button key=${i} className=${'res sp-' + r.k + (i === sel ? ' on' : '')} onMouseEnter=${() => setSel(i)} onClick=${() => choose(r)}>
                 <span className="chipdot"></span>

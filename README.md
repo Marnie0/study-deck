@@ -4,7 +4,7 @@
 
 <h1>Study Deck</h1>
 
-<p><b>One place to study every Level 1, Level 2 and Level 3, Semester 1 Computer Science course.</b><br>
+<p><b>One place to study Computer Science at Levels 1 and 2 (both semesters) and Level 3 (Semester 1).</b><br>
 Notes, flashcards, Q&amp;A, quizzes with an explanation for every choice, and solved past papers, with Egyptian Arabic explanations when you need them.</p>
 
 <p>
@@ -23,12 +23,12 @@ Notes, flashcards, Q&amp;A, quizzes with an explanation for every choice, and so
 <!-- stats:start -->
 <table>
 <tr>
-<td align="center"><h2>26</h2>courses</td>
-<td align="center"><h2>239</h2>lectures</td>
-<td align="center"><h2>4,573</h2>flashcards</td>
-<td align="center"><h2>9,862</h2>quiz questions</td>
-<td align="center"><h2>1,921</h2>Q&amp;A pairs</td>
-<td align="center"><h2>194</h2>solved past papers</td>
+<td align="center"><h2>32</h2>courses</td>
+<td align="center"><h2>299</h2>lectures</td>
+<td align="center"><h2>5,762</h2>flashcards</td>
+<td align="center"><h2>11,885</h2>quiz questions</td>
+<td align="center"><h2>2,425</h2>Q&amp;A pairs</td>
+<td align="center"><h2>229</h2>solved past papers</td>
 </tr>
 </table>
 <!-- stats:end -->
@@ -204,6 +204,17 @@ Pick your level on the home page, then the semester; a first visit asks for both
 | 🟩 Microprocessors & Assembly Language | CS203 | 9 | 150 | 280 | 7 | ✓ |
 | 🟠 Systems Analysis and Design | CS 210 | 6 | 120 | 157 | 4 | ✓ |
 
+### Level 2 · Semester 2
+
+| Course | Code | Lectures | Cards | Questions | Past papers | Arabic |
+|---|---|:-:|:-:|:-:|:-:|:-:|
+| 🔵 Analysis of Algorithms | CS212 | 9 | 172 | 299 | 4 | ✓ |
+| 🟣 Computer Architecture | CS220 (older: IT310) | 10 | 193 | 291 | 6 | ✓ |
+| 🔴 Computer Graphics | CS340 | 9 | 183 | 298 | 8 | ✓ |
+| 🟢 Mobile Application Development | CS207 | 10 | 208 | 384 | 5 | ✓ |
+| 🟠 Numerical Analysis | BS206 (BS213 up to 2022/2023) | 9 | 155 | 313 | 6 | ✓ |
+| 🟩 Software Engineering | CS315 | 13 | 278 | 438 | 6 | ✓ |
+
 ### Level 3 · Semester 1
 
 | Course | Code | Lectures | Cards | Questions | Past papers | Arabic |
@@ -301,7 +312,7 @@ Every option carries its own explanation, and `src` marks where the question cam
 
 ## 🙏 Acknowledgements
 
-Course content is summarised from the lectures, revision sheets and past papers of the Level 1, Level 2 and Level 3, Semester 1 Computer Science courses at Modern Academy, shared on the MA Platform. Thanks to the course lecturers: Dr. Lamiaa Hassaan, Dr. Ahmed Ibrahim, Prof. Shereen Magdy, Prof. Marwa, Prof. Shreef, Dr. Abbass Rostomme, Prof. Dr. Mahmoud Gadalla, Prof. Dr. Arabi Keshk, Dr. Mona Samir Lackousha, Dr. M. AbdelFattah, Dr. Mohamed Elnabawy, Dr. Hatem Keshk, Prof. Dr. Sherif Mohram, Dr. Marwa Yahya, Dr. Doaa Mohammed Ibrahiem, Dr. Tamer Rizk, Dr. Mohamed Awad, Dr. Marwa Fahim, أ.د/ هدى نايل and د/ ناجي الشاذلي.
+Course content is summarised from the lectures, revision sheets and past papers of the Level 1, Level 2 and Level 3 (Semester 1) Computer Science courses at Modern Academy, shared on the MA Platform. Thanks to the course lecturers: Dr. Lamiaa Hassaan, Dr. Ahmed Ibrahim, Prof. Shereen Magdy, Prof. Marwa, Prof. Shreef, Dr. Abbass Rostomme, Prof. Dr. Mahmoud Gadalla, Prof. Dr. Arabi Keshk, Dr. Mona Samir Lackousha, Dr. M. AbdelFattah, Dr. Mohamed Elnabawy, Dr. Hatem Keshk, Prof. Dr. Sherif Mohram, Dr. Marwa Yahya, Dr. Doaa Mohammed Ibrahiem, Dr. Tamer Rizk, Dr. Mohamed Awad, Dr. Marwa Fahim, أ.د/ هدى نايل and د/ ناجي الشاذلي.
 
 This is an unofficial study aid made by a student. When in doubt, the lecture slides and your lecturers have the final word.
 

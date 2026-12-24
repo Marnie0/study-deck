@@ -257,7 +257,7 @@
           <${P} small=${true}>${X('Its life X (years) has PDF <b>f(x) = ½e^(−x/2)</b> for x ≥ 0, and 0 otherwise: an <b>exponential distribution with mean 2 years</b>. (In the notes it\'s a laser device that inspects cracks in aircraft wings, Example 3.2.) What\'s P(2 ≤ X ≤ 3)?',
             'عمره X بالسنين، والـ PDF بتاعه (وصفر لو x سالبة):<span class="ltr"><b>f(x) = ½e^(−x/2)</b>,  x ≥ 0</span>يعني <b>exponential distribution والـ mean بتاعه سنتين</b>. (في النوتس ده جهاز ليزر بيكشف الشروخ في أجنحة الطيارات، مثال 3.2.) طب احتمال إنه يعيش بين 2 و3 سنين كام؟')}</${P}>
           <${Code} lines=${['P(2 ≤ X ≤ 3) = ½∫₂³ e^(−x/2) dx', '  = ½[−2e^(−x/2)] from 2 to 3', '  = −e^(−3/2) + e^(−1)', ['  = −0.223 + 0.368 = 0.145', '✓']]} />
-          <${Talk} who="dev">${t("So f(0) = 0.5 is the chance it dies at time 0?", 'يعني <bdi dir="ltr">f(0) = 0.5</bdi> ده احتمال إنه يموت عند صفر؟')}</${Talk}>
+          <${Talk} who="dev">${X("So f(0) = 0.5 is the chance it dies at time 0?", 'يعني <bdi dir="ltr">f(0) = 0.5</bdi> ده احتمال إنه يموت عند صفر؟')}</${Talk}>
           <${Talk} who="lens" flip=${true}>${X("No: that's a <b>height</b>. Probability is the <b>area</b> between a and b, and one point has area 0.", 'لأ: ده <b>ارتفاع</b>. الاحتمال هو <b>المساحة</b> بين a و b، والنقطة الواحدة مساحتها صفر.')}</${Talk}>
         `),
 
@@ -677,7 +677,7 @@
 
         // 52 · be the mapper
         page(html`
-          <${Box} kind="pencil" title=${t('Be the random-number mapper', 'خليك إنت اللي بيحوّل الـ random numbers')}><p className="hf-p small">${t('Which X does each R give? Watch the edges: each range includes its top end, so R = 0.20 is still x = 2.', 'كل R بتدّي أنهي X؟ خلّي بالك من الأطراف: كل range بياخد الطرف اللي فوق، يعني <bdi dir="ltr">R = 0.20</bdi> لسه x = 2.')}</p></${Box}>
+          <${Box} kind="pencil" title=${t('Be the random-number mapper', 'خليك إنت اللي بيحوّل الـ random numbers')}><p className="hf-p small">${X('Which X does each R give? Watch the edges: each range includes its top end, so R = 0.20 is still x = 2.', 'كل R بتدّي أنهي X؟ خلّي بالك من الأطراف: كل range بياخد الطرف اللي فوق، يعني <bdi dir="ltr">R = 0.20</bdi> لسه x = 2.')}</p></${Box}>
           <${Sort} id="map" bins=${[['2', 'x = 2'], ['5', 'x = 5'], ['7', 'x = 7'], ['9', 'x = 9'], ['10', 'x = 10']]} items=${[
             ['<bdi dir="ltr">R = 0.78</bdi>', 3],
             ['<bdi dir="ltr">R = 0.20</bdi>', 0],
@@ -716,12 +716,12 @@
         page(html`
           ${mq('e5', /Y = \(X − 1\)\/2/)}
           <${Grow} />
-          <${Hand} red=${true}>${t('(X − μ)/σ is the Z transformation: σ = √4 = 2', 'الـ <bdi dir="ltr">(X − μ)/σ</bdi> هو تحويل الـ Z، و<bdi dir="ltr">σ = √4 = 2</bdi>')}</${Hand}>
+          <${Hand} red=${true}>${X('(X − μ)/σ is the Z transformation: σ = √4 = 2', 'الـ <bdi dir="ltr">(X − μ)/σ</bdi> هو تحويل الـ Z، و<bdi dir="ltr">σ = √4 = 2</bdi>')}</${Hand}>
         `),
         page(html`
           ${mq('e6', /Y = \(X \+ 1\)\/2/)}
           <${Grow} />
-          <${Hand}>${t('V(aX) = a²V(X): dividing by 2 divides the variance by 4', 'الـ <bdi dir="ltr">V(aX) = a²V(X)</bdi>: القسمة على 2 بتقسم الـ variance على 4')}</${Hand}>
+          <${Hand}>${X('V(aX) = a²V(X): dividing by 2 divides the variance by 4', 'الـ <bdi dir="ltr">V(aX) = a²V(X)</bdi>: القسمة على 2 بتقسم الـ variance على 4')}</${Hand}>
         `),
 
         // 58 · bullet points

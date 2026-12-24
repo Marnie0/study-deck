@@ -289,7 +289,7 @@ page(html`
           ${ol([['<b>Exchange</b> the two elements of the main diagonal.', '<b>بدّل</b> عنصرين القطر الرئيسي.'], ['<b>Change the signs</b> of the other two.', '<b>غيّر إشارة</b> الاتنين التانيين.'], ['<b>Divide</b> by the determinant. It must not be 0.', '<b>اقسم</b> على المحدد، ولازم مايبقاش صفر.']])}
           ${ex(['Slide example', 'مثال السلايد'], [texd`A=\begin{bmatrix}2&1\\6&4\end{bmatrix},\quad |A|=8-6=2`, texd`A^{-1}=\frac12\begin{bmatrix}4&-1\\-6&2\end{bmatrix}=\begin{bmatrix}2&-0.5\\-3&1\end{bmatrix}`, ['Check:', 'اتأكد:'], texd`\begin{bmatrix}2&1\\6&4\end{bmatrix}\begin{bmatrix}2&-0.5\\-3&1\end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix}`], true)}`, t('Inverse 2×2', 'معكوس 2×2')),
 
-        page(fig('la-inv2', 'The 2×2 inverse in four steps', 'معكوس ' + b('2×2') + ' في أربع خطوات')),
+        page(fig('la-inv2', 'The 2×2 inverse in four steps', 'معكوس 2×2 في أربع خطوات')),
 
         page(html`
           ${ex(['Section', 'السكشن'], [texd`B=\begin{bmatrix}7&2\\-3&1\end{bmatrix},\quad|B|=7-(-6)=13`, texd`B^{-1}=\frac1{13}\begin{bmatrix}1&-2\\3&7\end{bmatrix}`, ['You may leave ' + tex`\frac1{13}\,` + ' outside.', 'عادي تسيب ' + tex`\frac1{13}\,` + ' بره.']], true)}

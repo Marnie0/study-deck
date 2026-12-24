@@ -448,7 +448,7 @@
               : ['10–25 ms, random modulation', '> 50 ms, no modulation', '0–20 ms, no modulation', '25–50 ms, a quick repetition, no modulation', '0–15 ms, sinusoidal at about 1 Hz']}
             answer=${[2, 4, 0, 3, 1]} />
           <${Grow} />
-          <${Hand} red=${true}>${t('Trap: 10–25 ms with RANDOM modulation is chorus, not flanger (flanger is sinusoidal).', 'فخ: الـ ' + B('10–25 ms') + ' مع modulation random ده chorus، مش flanger (الـ flanger بـ sine).')}</${Hand}>
+          <${Hand} red=${true}>${X('Trap: 10–25 ms with RANDOM modulation is chorus, not flanger (flanger is sinusoidal).', 'فخ: الـ ' + B('10–25 ms') + ' مع modulation random ده chorus، مش flanger (الـ flanger بـ sine).')}</${Hand}>
         `, { sec: t('Exercises', 'التمارين') }),
 
         // 23 · modulation: RM and AM

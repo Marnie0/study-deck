@@ -315,7 +315,7 @@
           ${ex(t('Write it with y/x: divide by the highest power of x', 'اكتبها بـ y/x: اقسم على أكبر أس لـ x'), [texd`\frac{\sqrt{5x^2+y^2}}x=\sqrt{5+\left(\frac yx\right)^2}\ (x>0)`, texd`\frac{y^3+x^2y}{x^2y+x^3}=\frac{(y/x)^3+(y/x)}{(y/x)+1}`], true)}`),
 
         page(html`
-          <${H2}>${t('Five steps with y = ux', 'خمس خطوات مع ' + b('y = ux'))}</${H2}>
+          <${H2}>${X('Five steps with y = ux', 'خمس خطوات مع ' + b('y = ux'))}</${H2}>
           <${OL} items=${A ? ['اكتب ' + tex`\frac{dy}{dx}=f\left(\frac yx\right)` + '.', 'خد ' + tex`y=ux` + '. بقاعدة الضرب: ' + tex`\frac{dy}{dx}=u+x\frac{du}{dx}` + '.', 'اطرح u: ' + tex`x\frac{du}{dx}=f(u)-u` + '.', 'كامل: ' + tex`\int\frac{du}{f(u)-u}=\int\frac{dx}x+c` + '.', 'رجّع ' + tex`u=\frac yx` + '.'] : ['Write ' + tex`\frac{dy}{dx}=f\left(\frac yx\right)` + '.', 'Let ' + tex`y=ux` + '. By the product rule ' + tex`\frac{dy}{dx}=u+x\frac{du}{dx}` + '.', 'Subtract u: ' + tex`x\frac{du}{dx}=f(u)-u` + '.', 'Integrate: ' + tex`\int\frac{du}{f(u)-u}=\int\frac{dx}x+c` + '.', 'Put ' + tex`u=\frac yx` + ' back.']} />
           <${Box} kind="pencil" title=${ours}>${own('r-ux', 4, /^Ify=ux,whereuisafunctionofx/)}</${Box}>`),
 

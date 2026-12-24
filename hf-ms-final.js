@@ -1116,7 +1116,7 @@
           <${H2}>${t('Be the warehouse: the paper\'s 10 weeks', 'اشتغل إنت المخزن: العشر أسابيع بتوع الورقة')}</${H2}>
           <${InvStep} id="invP" d=${INV_A} />
           <${Grow} />
-          <${Hand}>${t('Paper\'s answer: 445 + 400 + 20 = $865. The orders come in weeks 4 (L = 2) and 8 (L = 1).', 'الإجابة: ' + B('445 + 400 + 20 = $865') + '، وطلبيتين في أسبوع 4 و8.')}</${Hand}>
+          <${Hand}>${X('Paper\'s answer: 445 + 400 + 20 = $865. The orders come in weeks 4 (L = 2) and 8 (L = 1).', 'الإجابة: ' + B('445 + 400 + 20 = $865') + '، وطلبيتين في أسبوع 4 و8.')}</${Hand}>
         `),
 
         // 54 · inventory: ours
@@ -1185,7 +1185,7 @@
           <${Fill} id="var2" rows=${[
             [t('Discrete uniform 1..8, R = 0.42', 'الـ discrete uniform من 1 لـ 8 و' + B('R = 0.42')), 4, '⌈0.42 × 8⌉ = ⌈3.36⌉ = 4', 0],
             [t('Geometric on {1, 2, …}, p = 0.5, R = 0.8', 'الـ geometric من 1 و' + B('p = 0.5, R = 0.8')), 3, '1 + ⌈ln 0.2/ln 0.5 − 1⌉ = 1 + ⌈1.32⌉ = 3', 0]]} />
-          <${Hand}>${t('Poisson by products (Example 5.7, α = 0.2): stop when P &lt; e^(−0.2) = 0.8187. ‡ 0.8353 × 0.9952 = 0.8313; the notes print 0.8312 (same result).', 'الـ Poisson بالضرب (مثال 5.7): وقّف لما ' + B('P < e^(−0.2) = 0.8187') + '. ‡ الـ ' + B('0.8353 × 0.9952 = 0.8313') + '، والـ notes كاتبة 0.8312 (نفس النتيجة).')}</${Hand}>
+          <${Hand}>${X('Poisson by products (Example 5.7, α = 0.2): stop when P &lt; e^(−0.2) = 0.8187. ‡ 0.8353 × 0.9952 = 0.8313; the notes print 0.8312 (same result).', 'الـ Poisson بالضرب (مثال 5.7): وقّف لما ' + B('P < e^(−0.2) = 0.8187') + '. ‡ الـ ' + B('0.8353 × 0.9952 = 0.8313') + '، والـ notes كاتبة 0.8312 (نفس النتيجة).')}</${Hand}>
         `),
         // 59 · fireside: the two chi-squares
         page(html`
