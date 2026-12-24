@@ -706,7 +706,7 @@
 
         // 31 · Exercise 1: statement coverage of eval()
         page(html`
-          <${H2}>${t('Exercise 1: cover eval()', 'الـ Exercise 1: غطّي \u2066eval()\u2069')}</${H2}>
+          <${H2}>${t('Exercise 1: cover eval()', 'الـ Exercise 1: غطّي \u2066eval()‎\u2069')}</${H2}>
           <${P} small=${true}>${X('Write the <b>statement coverage</b> test cases for this program:', 'اكتب الـ <b>statement coverage</b> test cases للبرنامج ده:')}</${P}>
           <${Code} lines=${['void eval(int X, int Y, int A) {', '  if (X>1) and (Y=0) then A = A/X;', '  if (X=2) or (A>1) then A = A+1;', '}']} />
           <${P} small=${true}>${X('Work <b>backwards</b> from the two assignments:', 'امشي <b>بالعكس</b> من السطرين اللي بيغيّروا الـ A:')}</${P}>

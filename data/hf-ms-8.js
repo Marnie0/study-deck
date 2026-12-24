@@ -356,7 +356,7 @@
           <${Code} lines=${[['p = A / (h (c − b))', t('chance to land in A', 'احتمال الوقوع في A')], ['A = K h (c − b) / N', t('K of N points accepted', 'K نقطة من N اتقبلت')]]} />
         `, { sec: t('Case 3 · Area (Monte Carlo)', 'الـ case 3 · المساحة') }),
         page(html`
-          <${Fig} name="ms-area-flow" head=${t('Figure 8-2 with the book\'s f(x) = √(1 − x²)', 'الشكل 8-2 بالدالة بتاعة الكتاب')} />
+          <${Fig} name="ms-area-flow" head=${t('Figure 8-2 with the book\'s f(x) = √(1 − x²)', 'الشكل ⁦8-2⁩ بالدالة بتاعة الكتاب')} />
           <${Hand}>${t('this is the acceptance-rejection case study (Case study 5, Activity 10)', 'دي الـ case study بتاعة الـ acceptance-rejection (الـ case 5، Activity 10)')}</${Hand}>
         `),
         page(html`
@@ -394,7 +394,7 @@
             'لو الـ bomber طاير في خط مستقيم، المشكلة تتحل analytically. ليه المسار المنحني بيخلّينا نلجأ للـ simulation؟')}</p></${Box}>
         `, { sec: t('Case 4 · Pursuit', 'الـ case 4 · الـ Pursuit') }),
         page(html`
-          <${Fig} name="ms-pursuit-pos" head=${t('Figure 8-3: positions at time zero', 'الشكل 8-3: الأماكن عند الصفر')} />
+          <${Fig} name="ms-pursuit-pos" head=${t('Figure 8-3: positions at time zero', 'الشكل ⁦8-3⁩: الأماكن عند الصفر')} />
           <${P} small=${true}>${X('Origin due south of the fighter and due west of the bomber; km and minutes. Fighter at <b>(0, 50)</b>, bomber at <b>(80, 0)</b>.',
             'نقطة الأصل جنوب الـ fighter وغرب الـ bomber، والمسافات بالـ km والوقت بالدقايق. الـ fighter عند <b>' + B('(0, 50)') + '</b> والـ bomber عند <b>' + B('(80, 0)') + '</b>.')}</${P}>
           ${tb(['t', '0', '1', '2', '3', '4', '5', '6'], [['XB', 80, 90, 99, 108, 116, 125, 133], ['YB', 0, -2, -5, -9, -15, -18, -23]])}
@@ -410,7 +410,7 @@
           <${Hand} red=${true}>${t('such knowledge is essential for all simulation experiments', 'المعرفة دي أساسية في كل تجارب الـ simulation')}</${Hand}>
         `),
         page(html`
-          <${Fig} name="ms-pursuit-flow" head=${t('Figure 8-4: the distance test every minute', 'الشكل 8-4: اختبار المسافة كل دقيقة')} />
+          <${Fig} name="ms-pursuit-flow" head=${t('Figure 8-4: the distance test every minute', 'الشكل ⁦8-4⁩: اختبار المسافة كل دقيقة')} />
         `),
         page(html`
           <${Box} kind="pencil" title=${t('Be the fighter', 'خليك إنت الـ fighter')}><p className="hf-p small">${t('The lab\'s hand steps, sin and cos rounded to 2 decimals.', 'خطوات الـ lab بالإيد، والـ sin والـ cos متقرّبين لرقمين عشريين.')}</p></${Box}>
@@ -466,7 +466,7 @@
           <${Hand} red=${true}>${t('‡ the text calls them "Figure (4-3)" and "Table (4-1)": they are Figure 8-5 and Table 8-1', '‡ الكتاب سماهم "Figure (4-3)" و"Table (4-1)"، والصح Figure 8-5 وTable 8-1')}</${Hand}>
         `),
         page(html`
-          <${Fig} name="ms-drunk-flow" head=${t('Figure 8-5 with trial 1\'s random numbers', 'الشكل 8-5 بالـ random numbers بتاعة المحاولة 1')} />
+          <${Fig} name="ms-drunk-flow" head=${t('Figure 8-5 with trial 1\'s random numbers', 'الشكل ⁦8-5⁩ بالـ random numbers بتاعة المحاولة 1')} />
         `),
         page(html`
           <${Box} kind="pencil" title=${t('Be the drunk: trial 2', 'خليك إنت السكران: المحاولة 2')}></${Box}>
@@ -567,7 +567,7 @@
             '‡ الكتاب كاتب عنوان الحالة 1 إن الإنتاج <i>أكبر</i> من الطلب، بس الشرط ' + B('x ≤ d') + '. والحالة 2 هي ' + B('3d − 0.5x') + ' <b>مش</b> ' + B('2.5d − 0.5x') + ': الـ d اللي اتباعوا بيكسبوا 2.50 والزيادة بتخسر 0.50.')}</p></${Box}>
         `),
         page(html`
-          <${Fig} name="ms-cake-model" head=${t('Figure 8-6: set x and d', 'الشكل 8-6: غيّر الـ x والـ d')} />
+          <${Fig} name="ms-cake-model" head=${t('Figure 8-6: set x and d', 'الشكل ⁦8-6⁩: غيّر الـ x والـ d')} />
           <${Hand} red=${true}>${t('x is controllable, d is not: so this is a stochastic model', 'الـ x في إيدنا والـ d لأ، فده stochastic model')}</${Hand}>
         `),
         page(html`
@@ -582,7 +582,7 @@
             'بالـ intervals دي الـ ' + B('R = 0.15') + ' بتدّي <b>2</b> والـ ' + B('R = 0.75') + ' بتدّي <b>6</b>. أما Lecture 2 وقاعدة Lecture 5 بيدّوا القيمة الأقل (1 و5). قول إنت ماشي بأنهي طريقة.')}</p></${Box}>
         `),
         page(html`
-          <${Fig} name="ms-cake-flow" head=${t('Figure 8-7 with x = 3', 'الشكل 8-7 بـ 3 تورتات')} />
+          <${Fig} name="ms-cake-flow" head=${t('Figure 8-7 with x = 3', 'الشكل ⁦8-7⁩ بـ 3 تورتات')} />
         `),
         page(html`
           <${Fig} name="ms-cake-slips" head=${t('Draw slips, or generate random numbers', 'اسحب ورق، أو طلّع random numbers')} />
@@ -598,7 +598,7 @@
           <${Fig} name="ms-cake-sim" head=${t('Ten days for any x (and the goodwill cost)', '10 أيام لأي x (ومعاها الـ goodwill)')} />
         `),
         page(html`
-          <${Fig} name="ms-cake-compare" head=${t('Tables 8-4 and 8-5', 'الـ Tables 8-4 و8-5')} />
+          <${Fig} name="ms-cake-compare" head=${t('Tables 8-4 and 8-5', 'الـ Tables 8-4 و⁦8-5⁩')} />
           <${P} small=${true}>${X('Same ten demands for every x: 22, 41, 60, 76, 86, <b>90</b>, 88, 86 → <b>x = 6</b>. Ten days is too short: demands 2 and 7 never appeared (‡ the book says "10% of the time"; that is the two together, 5% each). <b>500 days</b> also picks x = 6 ($4467): bake <b>6 cakes a day</b>.',
             'نفس الطلبات لكل x، والأحسن <b>' + B('x = 6') + '</b> بـ $90. بس 10 أيام قليلة: الطلب 2 و7 مظهروش خالص (‡ الكتاب قال 10%، ودي للاتنين مع بعض، كل واحد 5%). و<b>500 يوم</b> برضه اختار 6 ($4467): اخبز <b>6 تورتات في اليوم</b>.')}</${P}>
         `),
@@ -635,7 +635,7 @@
           <${Hand} red=${true}>${t('‡ Table 8-8 prints "0.90 to 0.49999" (it is 0.94999); Table 8-7 prints 1.10 for a 5-day lead time (it is 0.10 = 3/30)', '‡ الـ Table 8-8 كاتب "0.90 to 0.49999" والصح 0.94999، والـ Table 8-7 كاتب 1.10 للـ lead time بتاع 5 أيام والصح 0.10')}</${Hand}>
         `, { sec: t('Case 9 · Inventory', 'الـ case 9 · الـ Inventory') }),
         page(html`
-          <${Fig} name="ms-inv-day" head=${t('Figure 8-8: one simulated day', 'الشكل 8-8: يوم واحد في الـ simulation')} />
+          <${Fig} name="ms-inv-day" head=${t('Figure 8-8: one simulated day', 'الشكل ⁦8-8⁩: يوم واحد في الـ simulation')} />
         `),
         page(html`
           <${H2}>${t('What the inventory runs found', 'الـ inventory طلع بإيه')}</${H2}>

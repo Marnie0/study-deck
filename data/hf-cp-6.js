@@ -339,7 +339,7 @@
           <${Prog} n="par" sm=${true} />
           <${ScrOf} n="par" />
           <${P} small=${true}>${X('Two loops: first <b>find</b> the highest, then print <b>every</b> name that has it. Omar and Ziad both have 46.', 'فيه loops اتنين: الأولى <b>تلاقي</b> أعلى درجة، والتانية تطبع <b>كل</b> اسم جابها. هنا اتنين جابوا 46.')}</${P}>
-          <${Hand}>${t('"name(s)" in the question = second loop', 'لو السؤال قال name(s) يبقى لازم loop تانية')}</${Hand}>`, 10),
+          <${Hand}>${t('"name(s)" in the question = second loop', 'لو السؤال قال name(s)‎ يبقى لازم loop تانية')}</${Hand}>`, 10),
         page(html`
           <${H2}>${t('Only the middle line changes', 'سطر واحد بس اللي بيتغيّر')}</${H2}>
           <${P} small=${true}>${X('<b>Store in one loop, then use the stored values in another.</b> Set up before the loop, print after it.', '<b>خزّن في loop، واستخدم القيم في loop تانية.</b> جهّز قبل الـ loop واطبع بعدها.')}</${P}>

@@ -60,3 +60,35 @@ export const texSource = src => src.replace(/\btex(d?)`([^`]*)`/g, (_, d, x) => 
   return JSON.stringify(tex(x, !!d));
 });
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) writeFileSync(process.argv[3], texSource(readFileSync(process.argv[2], 'utf8')));
+
+// In a right-to-left line the brackets of a method name jump to the wrong side ("()next"). An invisible left-to-right mark
+// after the closing bracket keeps them in place. Only where the nearest letters around the name are Arabic.
+const CALL = /([A-Za-z_]\w*\([^()\u0600-\u06ff<>{}$'"`;=]{0,30}\))(?!\u200e)/g, AR = /[\u0600-\u06ff]/, NEAR = /[A-Za-z\u0600-\u06ff]/;
+const bare = s => s.replace(/<[^>]*>?/g, ' ');
+// The same for bare arithmetic after an Arabic word: "2×1" would read "1×2" and "3-6" would read "6-3". It gets an invisible isolated box.
+const NUM = '\\(?[-−]?\\d[\\d.,]*%?\\)?', SUM = new RegExp('(?<![\\w.\u2066-])' + NUM + '(?:\\s?[-−+×÷*=<>≤≥]\\s?' + NUM + ')+(?![\\w])', 'g');
+const LTR = /<span\b[^>]*ltr|<(?:bdi|code|pre|math)\b|\\u2066|\u2066/g, END = /<\/(?:bdi|span|code|pre|math)>|\\u2069|\u2069/g;
+const lastAt = (re, s) => { let i = -1, m; re.lastIndex = 0; while ((m = re.exec(s))) i = m.index; return i; };
+const boxSums = s => /\$/.test(s) ? s : s.replace(SUM, (m, at) => { const pre = s.slice(0, at);
+  if (pre.lastIndexOf('<') > pre.lastIndexOf('>')) return m; // inside a tag
+  if (lastAt(LTR, pre) > lastAt(END, pre)) return m;
+  let body = m, head = '', tail = ''; const count = c => body.split(c).length - 1;
+  if (/[.,]$/.test(body)) { tail = body.slice(-1); body = body.slice(0, -1); }
+  if (count(')') > count('(') && body.endsWith(')')) { tail = ')' + tail; body = body.slice(0, -1); }
+  if (count('(') > count(')') && body.startsWith('(')) { head = '('; body = body.slice(1); }
+  if (count('(') !== count(')') || body.indexOf(')') < body.indexOf('(')) return m;
+  const b = NEAR.exec([...bare(pre)].reverse().join('')); if (b && !AR.test(b[0])) return m;
+  return head + '\u2066' + body + '\u2069' + tail; });
+const markText = s => AR.test(s) ? boxSums(s).replace(CALL, (m, c, at) => {
+  const next = s.slice(at + c.length); if (/^\s*(=>|\.[A-Za-z]|[{});])/.test(next)) return m;
+  if (/^\s*[-+*\/=]|^\\?['"`]?\s*\+/.test(next)) return m; // an expression, or JavaScript
+  const pre = s.slice(0, at), open = Math.max(...['<code', '<pre', '<bdi', '<span', '\\u2066', '\u2066', '<math'].map(x => pre.lastIndexOf(x))), shut = Math.max(...['</code', '</pre', '</bdi', '</span', '\\u2069', '\u2069', '</math'].map(x => pre.lastIndexOf(x)));
+  if (open > shut) return m; // already in its own left-to-right box
+  const a = NEAR.exec(bare(next)), b = NEAR.exec([...bare(s.slice(0, at))].reverse().join(''));
+  return (a && AR.test(a[0])) || (b && AR.test(b[0])) ? c + '\u200e' : m; }) : s;
+// JavaScript source: only inside quoted strings of one line that hold Arabic
+export const callSource = src => src.replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, markText);
+export function callAll(v) { // data: every Arabic string, in place
+  if (Array.isArray(v)) v.forEach((x, i) => { if (typeof x === 'string') v[i] = markText(x); else if (x) callAll(x); });
+  else if (v && typeof v === 'object') for (const k of Object.keys(v)) { if (typeof v[k] === 'string') v[k] = markText(v[k]); else callAll(v[k]); }
+}

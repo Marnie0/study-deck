@@ -186,7 +186,7 @@
     const keys = ['E', 'N', 'D', 'R', 'V'];
     const right = keys.filter(x => num(a[x]) === S[x]).length;
     const set = (x, v) => { setA(Object.assign({}, a, { [x]: v })); if (c) setC(false); };
-    const lab = { E: ar ? 'الـ edges' : 'Edges E', N: ar ? 'الـ nodes' : 'Nodes N', D: ar ? 'الـ decisions' : 'Decisions', R: ar ? 'الـ regions' : 'Regions', V: ar ? 'الـ V(G)' : 'V(G)' };
+    const lab = { E: ar ? 'الـ edges' : 'Edges E', N: ar ? 'الـ nodes' : 'Nodes N', D: ar ? 'الـ decisions' : 'Decisions', R: ar ? 'الـ regions' : 'Regions', V: ar ? 'الـ V(G)‎' : 'V(G)' };
     const inp = x => html`<label key=${x}><span>${lab[x]}</span><input className=${'hf-qa4-in' + (c ? (num(a[x]) === S[x] ? ' ok' : ' no') : '')} type="text" inputMode="numeric" autoComplete="off" spellCheck="false" maxLength="2" aria-label=${lab[x]} value=${a[x] == null ? '' : a[x]} onChange=${e => set(x, e.target.value)} /></label>`;
     return html`<div className="hf-qa4-box hf-in">
       <div className="hf-qa4-tabs w" role="group" aria-label="Graph">${[['foo', ar ? html`الـ <bdi dir="ltr">foo()</bdi>` : 'foo()'], ['tri', ar ? 'المثلث' : 'Triangle']].map(([x, l]) => html`<button key=${x} aria-pressed=${String(w === x)} onClick=${() => setW(x)}>${l}</button>`)}</div>
@@ -286,7 +286,7 @@
           <${Talk} who="bug">${X('I live on <b>one path</b> of your program. Test the others all day and you will never meet me.', 'أنا ساكن في <b>path واحد</b> من البرنامج بتاعك. اختبر الباقيين طول اليوم ومش هتقابلني.')}</${Talk}>
           <${Talk} who="lens" flip=${true}>${X('Then I will count the paths first. <b>Cyclomatic complexity</b> tells me how many independent ones there are.', 'يبقى هعدّ الـ paths الأول. الـ <b>cyclomatic complexity</b> بتقولي فيه كام واحد independent.')}</${Talk}>
           <${P} small=${true}>${X('In this chapter: the <b>V-model</b> one more time, a function called <b>foo()</b> and its <b>control flow graph</b>, the number <b>V(G)</b>, the <b>triangle problem</b> tested black-box and white-box, and how testing changes for <b>object-oriented</b> code.',
-            'في الفصل ده: الـ <b>V-model</b> مرة كمان، وfunction اسمها <b>foo()</b> والـ <b>control flow graph</b> بتاعها، والرقم <b>V(G)</b>، والـ <b>triangle problem</b> بالـ black-box والـ white-box، وإزاي الـ testing بيتغيّر مع الكود الـ <b>object-oriented</b>.')}</${P}>
+            'في الفصل ده: الـ <b>V-model</b> مرة كمان، وfunction اسمها <b>foo()‎</b> والـ <b>control flow graph</b> بتاعها، والرقم <b>V(G)‎</b>، والـ <b>triangle problem</b> بالـ black-box والـ white-box، وإزاي الـ testing بيتغيّر مع الكود الـ <b>object-oriented</b>.')}</${P}>
         `),
 
         // 2 · V-model
@@ -329,14 +329,14 @@
 
         // 5 · meet foo
         page(html`
-          <${H1}>${t('Meet foo()', 'اتعرّف على foo()')}</${H1}>
+          <${H1}>${t('Meet foo()', 'اتعرّف على foo()‎')}</${H1}>
           <${P} small=${true}>${X('The lecture\'s worked example. The numbers on the left are the <b>nodes</b> of its flow graph: each numbered statement becomes one node.',
             'ده المثال المحلول بتاع المحاضرة. الأرقام اللي على الشمال هي الـ <b>nodes</b> بتاعة الـ flow graph: كل statement عليه رقم بيبقى node.')}</${P}>
           <${Code} lines=${['public float foo(int a, int b,', '                 float x) {', ['1.  if (a>1 && b==0) {', t('decision', 'decision')], '2.     x = x/a;', '    }', ['3.  if (a==2 || x>1) {', t('decision', 'decision')], '4.     x = x+1;', '    }', '    else', '5.     x = x*a;', '6.  return (a+x);', '}']} />
           <${Grow} />
           <${Box} kind="brain"><p className="hf-p small">${X('Two IFs, so two <b>decisions</b>. Before you turn the page, guess: how many arrows will the graph have?',
             'فيه اتنين IF، يعني اتنين <b>decisions</b>. قبل ما تقلّب الصفحة خمّن: الـ graph هيبقى فيه كام سهم؟')}</p></${Box}>
-        `, { sec: t('foo() and its graph', 'الـ foo() والـ graph بتاعها') }),
+        `, { sec: t('foo() and its graph', 'الـ foo()‎ والـ graph بتاعها') }),
 
         // 6 · edges table
         page(html`
@@ -364,7 +364,7 @@
         page(html`
           <${H1}>${t('One number, three ways to get it', 'رقم واحد، وتلات طرق توصله')}</${H1}>
           <${Def}>${X('<b>Cyclomatic complexity V(G)</b> is the <b>number of independent (basis) paths</b> through the flow graph G.',
-            'الـ <b>Cyclomatic complexity V(G)</b> هي <b>عدد الـ independent (basis) paths</b> في الـ flow graph اللي اسمه G.')}</${Def}>
+            'الـ <b>Cyclomatic complexity V(G)‎</b> هي <b>عدد الـ independent (basis) paths</b> في الـ flow graph اللي اسمه G.')}</${Def}>
           <${Code} lines=${[['V(G) = E − N + 2P', t('edges, nodes, components', 'الـ edges والـ nodes والـ components')], ['     = 7 − 6 + 2(1) = 3', ''], ['V(G) = predicates + 1', t('decision nodes', 'الـ decision nodes')], ['     = 2 + 1 = 3', t('nodes 1 and 3', 'الـ nodes 1 و3')], ['V(G) = regions', t('of the planar graph', 'بتاعة الـ planar graph')], ['     = 2 inner + 1 outer = 3', '']]} />
           <${P} small=${true}>${X('<b>P</b> = number of <b>connected components</b>, usually 1, so it is just <b>E − N + 2</b>.',
             'الـ <b>P</b> هي عدد الـ <b>connected components</b>، وعادةً 1، فالـ formula بتبقى <bdi dir="ltr"><b>E − N + 2</b></bdi>.')}</${P}>
@@ -396,13 +396,13 @@
         page(html`
           <${Interview} title=${t('Cyclomatic Complexity, exposed', 'الـ Cyclomatic Complexity على المكشوف')} sub=${t("This week's interview: the number that counts your paths.", 'حوار الأسبوع: الرقم اللي بيعدّ الـ paths بتاعتك.')} lines=${A ? [
             ['المذيع', 'إنت بتعدّ إيه بالظبط؟'],
-            ['الـ V(G)', 'بعدّ الـ <b>independent (basis) paths</b> في الـ control flow graph. مش السطور، ولا الـ states، ولا الـ statements.'],
+            ['الـ V(G)‎', 'بعدّ الـ <b>independent (basis) paths</b> في الـ control flow graph. مش السطور، ولا الـ states، ولا الـ statements.'],
             ['المذيع', 'وأحسبك إزاي؟'],
-            ['الـ V(G)', 'بتلات طرق، وكلهم لازم يطلّعوا نفس الرقم: <bdi dir="ltr">E − N + 2P</bdi>، أو الـ predicate nodes زائد 1، أو عدد الـ regions.'],
+            ['الـ V(G)‎', 'بتلات طرق، وكلهم لازم يطلّعوا نفس الرقم: <bdi dir="ltr">E − N + 2P</bdi>، أو الـ predicate nodes زائد 1، أو عدد الـ regions.'],
             ['المذيع', 'يعني لو إنت 3، أكتب 3 tests؟'],
-            ['الـ V(G)', 'أيوه، 3 test cases عشان تنفّذ كل basis path، واحدة لكل path، زي الـ slide.'],
+            ['الـ V(G)‎', 'أيوه، 3 test cases عشان تنفّذ كل basis path، واحدة لكل path، زي الـ slide.'],
             ['المذيع', 'وده أقل عدد للـ branch coverage كمان؟'],
-            ['الـ V(G)', 'لأ! ‡ الـ <code>foo()</code> بتوصل للـ branch coverage بـ 2 بس: واحد يخلّي الـ IFs الاتنين true، وواحد يخلّيهم false.']
+            ['الـ V(G)‎', 'لأ! ‡ الـ <code>foo()</code> بتوصل للـ branch coverage بـ 2 بس: واحد يخلّي الـ IFs الاتنين true، وواحد يخلّيهم false.']
           ] : [
             ['Head First', 'What exactly do you count?'],
             ['V(G)', 'The <b>independent (basis) paths</b> of a control flow graph. Not lines, not states, not statements.'],
@@ -418,7 +418,7 @@
         // 11 · basis paths and test cases
         page(html`
           <${H1}>${t('Three paths, three test cases', 'تلات paths، وتلات test cases')}</${H1}>
-          <${P} small=${true}>${X('V(G) = 3, so the slide lists <b>3 basis paths</b> and a test case for each:', 'الـ V(G) بتساوي 3، فالـ slide بتطلّع <b>3 basis paths</b> وtest case لكل واحد:')}</${P}>
+          <${P} small=${true}>${X('V(G) = 3, so the slide lists <b>3 basis paths</b> and a test case for each:', 'الـ V(G)‎ بتساوي 3، فالـ slide بتطلّع <b>3 basis paths</b> وtest case لكل واحد:')}</${P}>
           <table className="hf-qa4-tbl hf-in" dir="ltr"><thead><tr><th>#</th><th>Basis path</th><th>Test case</th></tr></thead>
             <tbody>${[['1', '1, 2, 3, 4, 6', 'a=2, b=0, x=0 (any x)'], ['2', '1, 3, 4, 6', 'a=2, b=1, x=0 (any x)'], ['3', '1, 3, 5, 6', 'a=0, b=0, x=0']].map(r => html`<tr key=${r[0]}><td className="k c">${r[0]}</td><td className="m">${r[1]}</td><td className="m">${r[2]}</td></tr>`)}</tbody></table>
           <${UL} items=${A ? [
@@ -443,8 +443,8 @@
         // 13 · dumb questions
         page(html`
           <${Dumb} qa=${A ? [
-            ['الـ input <bdi dir="ltr">(3,0,2)</bdi> مشي في <bdi dir="ltr">1, 2, 3, 5, 6</bdi>. ده path رابع! يبقى الـ V(G) غلط؟', 'لأ. الـ V(G) بتعدّ الـ paths الـ <b>independent</b>، مش كل الـ paths. الـ <code>foo()</code> فيها 4 طرق مختلفة من الأول للآخر، بس 3 بس منهم independent (ملحوظة من عندنا: الطريق الرابع مابيستخدمش أي سهم جديد مش موجود في التلاتة).'],
-            ['يعني الـ V(G) هي أقل عدد tests للـ branch coverage؟', '‡ لأ. الـ <code>foo()</code> بتوصل للـ branch coverage بـ 2: الـ <bdi dir="ltr">a=2, b=0</bdi> بتخلّي الـ IFs الاتنين true، والـ <bdi dir="ltr">a=0, b=0, x=0</bdi> بتخلّيهم الاتنين false.']
+            ['الـ input <bdi dir="ltr">(3,0,2)</bdi> مشي في <bdi dir="ltr">1, 2, 3, 5, 6</bdi>. ده path رابع! يبقى الـ V(G)‎ غلط؟', 'لأ. الـ V(G)‎ بتعدّ الـ paths الـ <b>independent</b>، مش كل الـ paths. الـ <code>foo()</code> فيها 4 طرق مختلفة من الأول للآخر، بس 3 بس منهم independent (ملحوظة من عندنا: الطريق الرابع مابيستخدمش أي سهم جديد مش موجود في التلاتة).'],
+            ['يعني الـ V(G)‎ هي أقل عدد tests للـ branch coverage؟', '‡ لأ. الـ <code>foo()</code> بتوصل للـ branch coverage بـ 2: الـ <bdi dir="ltr">a=2, b=0</bdi> بتخلّي الـ IFs الاتنين true، والـ <bdi dir="ltr">a=0, b=0, x=0</bdi> بتخلّيهم الاتنين false.']
           ] : [
             ['Input (3,0,2) ran 1, 2, 3, 5, 6. That\'s a fourth path! Is V(G) wrong?', 'No. V(G) counts <b>independent</b> paths, not all paths. foo() has 4 different start-to-end routes but only 3 independent ones (our note: the fourth uses no arrow that the other three don\'t already use).'],
             ['So V(G) is the minimum number of tests for branch coverage?', '‡ No. foo() gets branch coverage with 2: a=2, b=0 makes both IFs true; a=0, b=0, x=0 makes both false.']
@@ -623,7 +623,7 @@
         // 28 · counter
         page(html`
           <${Box} kind="pencil" title=${t('Be the complexity counter', 'خليك إنت عدّاد الـ complexity')}><p className="hf-p small">${X('Count, then V(G). ‡ The slides don\'t count the triangle graph; we did.',
-            'عدّ وبعدين احسب الـ V(G). ‡ السلايدز مابتعدّش graph المثلث؛ إحنا عدّيناه.')}</p></${Box}>
+            'عدّ وبعدين احسب الـ V(G)‎. ‡ السلايدز مابتعدّش graph المثلث؛ إحنا عدّيناه.')}</p></${Box}>
           <${Counter} />
         `),
 
@@ -866,7 +866,7 @@
         page(html`
           <${H2}>${t('Who does what?', 'مين بيعمل إيه؟')}</${H2}>
           <${P} small=${true}>${t('Tap an idea, then what it means.', 'دوس على الفكرة، وبعدين على معناها.')}</${P}>
-          <${Match} id="who" left=${A ? ['الـ MM testing', 'الـ FP testing', 'الـ V(G)', 'الـ Functional OO testing', 'الـ Verification', 'الـ Basis path'] : ['MM testing', 'FP testing', 'V(G)', 'Functional OO testing', 'Verification', 'Basis path']}
+          <${Match} id="who" left=${A ? ['الـ MM testing', 'الـ FP testing', 'الـ V(G)‎', 'الـ Functional OO testing', 'الـ Verification', 'الـ Basis path'] : ['MM testing', 'FP testing', 'V(G)', 'Functional OO testing', 'Verification', 'Basis path']}
             right=${A ? ['زي الـ conventional: من الـ requirements document', 'كل method call مرة على الأقل', 'جنب الـ V الشمال، وهو نازل', 'كل sequence من اتنين method executions', 'path واحد من الـ independent paths، ولكل واحد test case', 'عدد الـ independent paths']
               : ['Same as conventional: from the requirements document', 'Every method call tested at least once', 'The left side of the V, going down', 'Every sequence of two method executions', 'One of the independent paths, each with a test case', 'The number of independent paths']}
             answer=${[1, 3, 5, 0, 2, 4]} />
@@ -912,7 +912,7 @@
         page(html`
           <${Bullets} items=${A ? [
             'في الـ V-model: الشمال النازل <b>verification</b>، واليمين الطالع <b>validation</b>.',
-            'الـ <b>V(G)</b> هي عدد الـ independent (basis) paths:<span class="ltr">V(G) = E − N + 2P = predicates + 1 = regions</span>',
+            'الـ <b>V(G)‎</b> هي عدد الـ independent (basis) paths:<span class="ltr">V(G) = E − N + 2P = predicates + 1 = regions</span>',
             'الـ <code>foo()</code> فيها <bdi dir="ltr">7 − 6 + 2 = 3</bdi>، والـ paths هما <bdi dir="ltr">1,2,3,4,6</bdi> و <bdi dir="ltr">1,3,4,6</bdi> و <bdi dir="ltr">1,3,5,6</bdi>.',
             'الـ triangle فيه 3 subdomains (scalene وisosceles وequilateral) و2 error (bad inputs وnot a triangle). ‡ الـ (1,2,4) والـ (3,2,5) بيطبعوا not a triangle.',
             'من جدول الـ slide: الـ statement محتاجة 2 والـ branch 3. ‡ ومع أي input: 1 و2. والـ <b>path 8</b>.',

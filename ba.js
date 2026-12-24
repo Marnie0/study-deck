@@ -1275,7 +1275,7 @@ COURSES.ba = {
      "pts": [
       "The formal study of management began as a part or reflection of the <b>\"Industrial Revolution\"</b> (the book adds: from 100 to 120 years only). (Exam trap: not the communication, knowledge or Russian revolution.)",
       "Management thought is grouped into <b>three schools</b>: the <b>Classical School</b>, the <b>Behavioral School</b>, and the <b>Contemporary Developments School</b> (modern management thought).",
-      "The slide diagram is a tree: \"Management Schools\" at the top, the three schools under it, and the theories of each school under the school. The table below is that diagram.",
+      "The slide diagram is a tree: \"Management Schools\" at the top, the three schools under it, and the theories of each school under the school. The table above is that diagram.",
       "<b>Slide and book differ on one box.</b> The slide draws \"Decision Making Theory\" with the Behavioral theories. The book puts the decision making approach of Herbert Simon and Chester Barnard under the Contemporary Developments School (book pp. 117-118). If a question follows the slide diagram, put it under Behavioral.",
       "The chapter has four objectives: (1) distinguish the main differences between the three schools, (2) identify the contributions of major scholars in the Classical School, (3) determine the contributions of famous scholars in the Behavioral School, (4) explain some of the broad theories of the Contemporary Developments School."
      ],

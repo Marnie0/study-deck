@@ -464,7 +464,7 @@
           <${Box} kind="watch"><p className="hf-p small">${X('Divide <b>idle time by the run time</b> (418, when the last service ends), not by the customers. Divide interarrival time by <b>99 = arrivals − 1</b>: customer 1 arrives at 0. And t̄ = w̄ + s̄ = 1.74 + 3.17 = 4.91.',
             'اقسم الـ <b>idle time على الـ run time</b> (418، لما آخر خدمة تخلص)، مش على عدد الزباين. واقسم الـ interarrival على <b>99 يعني arrivals − 1</b>، لأن الزبون 1 بيوصل عند 0. و<bdi dir="ltr">t̄ = w̄ + s̄ = 1.74 + 3.17 = 4.91</bdi>.')}</p></${Box}>
           <${P} small=${true}>${X('‡ The slide divides by <b>54</b> waiters here but uses <b>46</b> in P(wait); with 46 it is 174 / 46 = <b>3.78</b>. If asked about the slide, the doctors\' figure is 3.22; the method: total wait ÷ number who actually waited.',
-            '‡ السلايد بتقسم هنا على <b>54</b> بس في الـ P(wait) بتستخدم <b>46</b>؛ ولو 46 تبقى <bdi dir="ltr">174 / 46 = 3.78</bdi>. لو اتسألت على السلايد، رقم الدكاترة 3.22؛ والطريقة: إجمالي الانتظار ÷ عدد اللي استنوا فعلًا.')}</${P}>
+            '‡ السلايد بتقسم هنا على <b>54</b> بس في الـ P(wait)‎ بتستخدم <b>46</b>؛ ولو 46 تبقى <bdi dir="ltr">174 / 46 = 3.78</bdi>. لو اتسألت على السلايد، رقم الدكاترة 3.22؛ والطريقة: إجمالي الانتظار ÷ عدد اللي استنوا فعلًا.')}</${P}>
         `),
         figPage('ms-grocery-stats', 'The statistics, one by one', 'الإحصائيات واحدة واحدة'),
 
@@ -540,7 +540,7 @@
             'sys avg = 124/20 = 6.2 = 2.8 + 3.4'
           ].map((l, i) => html`<div key=${i}>${l}</div>`)}</div></div>
           <${P} small=${true}>${X('The <b>longer the simulation</b>, the closer the average service time gets to E(S). Customer 2 arrives at 8 to a server idle for 4 minutes; customer 4 arrives at 15 and waits 3 (customer 3 ends at 18).',
-            'كل ما <b>الـ simulation تطوّل</b>، متوسط الـ service time بيقرّب من الـ E(S). الزبون 2 بيوصل عند 8 والـ server قاعد idle بقاله 4 دقايق؛ والزبون 4 بيوصل عند 15 ويستنى 3 (الزبون 3 بيخلص عند 18).')}</${P}>
+            'كل ما <b>الـ simulation تطوّل</b>، متوسط الـ service time بيقرّب من الـ E(S)‎. الزبون 2 بيوصل عند 8 والـ server قاعد idle بقاله 4 دقايق؛ والزبون 4 بيوصل عند 15 ويستنى 3 (الزبون 3 بيخلص عند 18).')}</${P}>
           <${Box} kind="watch" title=${t('‡ Customer 15', '‡ الزبون 15')}><p className="hf-p small">${X('The notes give service digits <b>79 → 5</b> min, but 79 is in 61–85, which is <b>4</b> (customer 13 has 79 → 4). The notes\' table and totals use 5. By our recount with 4, the total wait would be 51, not 56. In the exam, follow the notes\' table.',
             'الـ notes بتدي الـ service digits <b>79 → 5</b> دقايق، بس الـ 79 في <bdi dir="ltr">61–85</bdi> يعني <b>4</b> (الزبون 13 عنده 79 وخد 4). والـ table والـ totals بتوع الـ notes ماشيين بـ 5. ولو حسبناها بـ 4 (من عندنا)، إجمالي الانتظار يبقى 51 مش 56. في الامتحان امشي على table الـ notes.')}</p></${Box}>
         `),

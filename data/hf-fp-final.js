@@ -1202,7 +1202,7 @@
         page(html`
           ${mq('e4', /insert process of the sorted file/)}
           <${Grow} />
-          <${Hand} red=${true}>${t('same cost as the sorted delete: search + B(D + RC)', 'نفس تكلفة الـ sorted delete: الـ search وفوقه B(D + RC)')}</${Hand}>
+          <${Hand} red=${true}>${t('same cost as the sorted delete: search + B(D + RC)', 'نفس تكلفة الـ sorted delete: الـ search وفوقه B(D + RC)‎')}</${Hand}>
         `),
         page(html`
           ${mq('e5', /4 sectors per cluster, 64 sectors per track/)}

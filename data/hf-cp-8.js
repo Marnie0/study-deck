@@ -225,7 +225,7 @@
         page(html`
           <${H2}>${t('The three places must agree', 'التلات أماكن لازم يتفقوا')}</${H2}>
           <${Def}>${X('<b>Compilation errors</b> occur if the prototype, header and calls do not all agree in the <b>number, type and order</b> of arguments and parameters, and in the <b>return type</b>.', 'بيطلع <b>compilation error</b> لو الـ prototype والـ header والـ call مش متفقين في <b>عدد ونوع وترتيب</b> الـ parameters، وفي <b>نوع الـ return</b>.')}</${Def}>
-          <${Talk} who="dev">${t('But sqrt(4) works, and 4 is an int!', 'بس sqrt(4) شغالة، والـ 4 نوعها int!')}</${Talk}>
+          <${Talk} who="dev">${t('But sqrt(4) works, and 4 is an int!', 'بس sqrt(4)‎ شغالة، والـ 4 نوعها int!')}</${Talk}>
           <${Talk} who="compiler" flip=${true}>${t('Allowed: I convert an int to a double for you ‡.', 'مسموح: أنا بحوّل الـ int لـ double لوحدي ‡.')}</${Talk}>
           <${Talk} who="dev">${t('And if I swap two ints in the call?', 'طب لو بدّلت مكان اتنين int في الاستدعاء؟')}</${Talk}>
           <${Talk} who="compiler" flip=${true}>${t('Same types, so no error from me. You just get a wrong result ‡.', 'نفس النوع، فمش هقولك حاجة. بس الناتج هيطلع غلط ‡.')}</${Talk}>`, 3),

@@ -545,7 +545,7 @@
     RUN.diag = D;
     const a = [0, 2, 4, 6, 7, 5, 3]; let res = 0; const R = [{ on: 2, v: { n: '?', result: 0 }, r: -1, cap: ['Seven elements: the indexes are 0 to 6.', 'سبع عناصر، يعني الـ index من 0 لـ 6.'] }];
     a.forEach((x, k) => { res += x; R.push({ on: 4, v: { n: k, result: res }, r: k, cap: ['Add array[' + k + '] = ' + x + '.', 'نجمع العنصر رقم ' + k + ' وقيمته ' + x + '.'] }); });
-    R.push({ on: 3, v: { n: 7, result: res + ' + ?' }, r: 7, cap: ['`7 < 8` is true, so it also reads array[7]: outside the array, an unknown value.', 'الشرط `7 < 8` صح، فبيقرا كمان خانة بره الـ array، وقيمتها مش معروفة.'] }); RUN.garb = R;
+    R.push({ on: 3, v: { n: 7, result: res + ' + ?' }, r: 7, cap: ['`7 < 8` is true, so it also reads array[7]: outside the array, an unknown value.', 'الشرط `⁦7 < 8⁩` صح، فبيقرا كمان خانة بره الـ array، وقيمتها مش معروفة.'] }); RUN.garb = R;
   })();
   const TL = {
     digits: ['int number = 125, sum = 0;', 'while (number > 0) {', '  sum = sum + number % 10;', '  number = number / 10; }', '', 'cout << "The sum =" << sum;'],
@@ -858,7 +858,7 @@
           ['<b>Read</b> both in one loop. Refuse a mark outside 0 to 50 with a while.', '<b>اقرا</b> الاتنين في loop واحدة. وارفض أي درجة بره 0 لـ 50 بـ while.'],
           ['<b>Average</b>: add inside the loop, divide after it.', '<b>المتوسط</b>: اجمع جوه الـ loop واقسم بعدها.'],
           ['<b>Highest</b>: start from `marks[0]`, loop from 1.', '<b>الأكبر</b>: ابدأ من `marks[0]`، والـ loop من 1.'],
-          ['<b>"Name(s)"</b>: a second loop prints everyone who has the highest.', '<b>كلمة "Name(s)"</b>: يعني loop تانية تطبع كل اللي جابوا الأعلى.']]} />`),
+          ['<b>"Name(s)"</b>: a second loop prints everyone who has the highest.', '<b>كلمة "Name(s)‎"</b>: يعني loop تانية تطبع كل اللي جابوا الأعلى.']]} />`),
         page(html`<${Tag}>${t('The same question, in code', 'نفس السؤال بالكود')}</${Tag}>${gap('names', t('our run: ten students, two of them with 48', 'التشغيل بتاعنا: عشر طلبة، اتنين منهم 48'))}`),
         page(html`<${H2}>${t('One program, five finals', 'برنامج واحد في خمس فاينلات')}</${H2}>
           <${Cmp} id="fam" cols="74px 1fr 1fr" heads=${['Final', t('Store', 'خزّن'), t('Then', 'وبعدين')]} rows=${[
@@ -884,7 +884,7 @@
         page(html`<${Ask} src="Final 2025/2026 · 10 marks" q="Check if a value is prime using a function that returns 1 or 0." />${gap('prime')}`),
         page(html`<${Ask} src="Finals 2022/2023, first term (10) and 2021/2022 (5)" q='Pass an integer to function Even_odd, which prints "Even" or "odd".' />${gap('evodd')}`),
         page(html`<${Ask} src="Final 2020/2021 · 5 marks" q="Ask for the radius of a circle, then call function circleArea to calculate its area." />${gap('circ')}
-          ${p('No `r^2` in C++: write `r * r`, or `pow(r, 2)`.', 'مفيش `r^2` في اللغة: اكتب `r * r` أو `pow(r, 2)`.')}`),
+          ${p('No `r^2` in C++: write `r * r`, or `pow(r, 2)`.', 'مفيش `r^2` في اللغة: اكتب `r * r` أو `pow(r, 2)‎`.')}`),
         page(html`<${Ask} src="Final 2025/2026 · 10 marks" q="Savings balance: B = ib × (1 + p/100.0)<sup>n</sup>" />${gap('bal', t('by hand: 1000 × 1.05 × 1.05', 'بالإيد: <bdi dir="ltr">1000 × 1.05 × 1.05</bdi>'))}`),
         page(html`<${Ask} src="Final 2024/2025 · 10 marks" q="Area of triangle and circle using function overloading." />${gap('area', t('two other finals: circle and rectangle, `length*width`', 'فاينلين تانيين: دايرة ومستطيل، `length*width`'))}`),
         page(html`<${Tag}>${OURS}</${Tag}>${p('Read 6 numbers and store them. Print the smallest and its place in the list, counting from 1.', 'اقرا 6 أرقام وخزّنهم. اطبع أصغر رقم وترتيبه في القايمة، والعد من 1.')}${gap('low')}

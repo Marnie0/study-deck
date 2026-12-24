@@ -689,7 +689,7 @@
         page(html`
           ${mq('m-ll1', /LL\(1\) can be applied/)}
           <${Grow} />
-          <${Talk} who="compiler" flip=${true}>${t('Left recursion first has to go. Then LL(1): next chapter.', 'الأول نشيل الـ left recursion، وبعدين الـ LL(1) في الفصل الجاي.')}</${Talk}>
+          <${Talk} who="compiler" flip=${true}>${t('Left recursion first has to go. Then LL(1): next chapter.', 'الأول نشيل الـ left recursion، وبعدين الـ LL(1)‎ في الفصل الجاي.')}</${Talk}>
         `),
         page(html`
           ${mq('m-false', /Which of the following statement is false/i)}

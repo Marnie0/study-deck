@@ -136,7 +136,7 @@
           <${P} small=${true}>${X('The slide has three steps: <b>Get input, Calculate, Display</b>.', 'الـ slide فيها تلات خطوات: <b>خد المدخل، احسب، اعرض</b>.')}</${P}>
           <${PY} c=${['side_length = float(', '    input("Enter side length: "))', 'area = side_length * side_length', 'print("Area:", area)']} o=${['Enter side length: 4', 'Area: 16.0']} />
           <${Talk} who="dev" think=${true}>${X('I typed 4. Why 16.0 and not 16?', 'أنا كتبت 4. ليه طلع 16.0 مش 16؟')}</${Talk}>
-          <${Talk} who="interp" flip=${true}>${X('What comes from input() is always <b>text</b> ‡ You asked <b>float()</b> to make it a number, and a float has a decimal part.', 'اللي بييجي من input دايمًا <b>نص</b> ‡ وإنت طلبت من <b>float()</b> تحوّله لرقم، والـ float فيه كسر عشري.')}</${Talk}>
+          <${Talk} who="interp" flip=${true}>${X('What comes from input() is always <b>text</b> ‡ You asked <b>float()</b> to make it a number, and a float has a decimal part.', 'اللي بييجي من input دايمًا <b>نص</b> ‡ وإنت طلبت من <b>float()‎</b> تحوّله لرقم، والـ float فيه كسر عشري.')}</${Talk}>
           <${Grow} />`),
 
         page(html`
@@ -349,7 +349,7 @@
           <${H1}>${t('Ready-made math', 'رياضة جاهزة')}</${H1}>
           <${Two} a=${[t('Built in', 'جاهزة على طول'), t('min, max, round, abs, pow. They work <b>directly</b>.', 'الـ min و max و round و abs و pow. بتشتغل <b>من غير import</b>.')]} b=${[t('math module', 'الـ math module'), t('sqrt, log, floor, ceil, exp, and pi. <b>Import first</b>.', 'الـ sqrt و log و floor و ceil و exp، ومعاهم pi. لازم <b>import الأول</b>.')]} />
           <${PY} c=${['print(min(5, 10, 25))', 'print(max(5, 10, 25))', 'print(abs(-7.25))', 'print(pow(4, 3))']} o=${['5', '25', '7.25', '64']} />
-          <${P} small=${true}>${X('min and max also accept a list. And pow(4, 3) is ' + "<math><msup><mn>4</mn><mn>3</mn></msup></math>" + '.', 'الـ min والـ max بيقبلوا list كمان. والـ pow(4, 3) هي ' + "<math><msup><mn>4</mn><mn>3</mn></msup></math>" + '.')}</${P}>`, t('Math functions', 'دوال الـ math')),
+          <${P} small=${true}>${X('min and max also accept a list. And pow(4, 3) is ' + "<math><msup><mn>4</mn><mn>3</mn></msup></math>" + '.', 'الـ min والـ max بيقبلوا list كمان. والـ pow(4, 3)‎ هي ' + "<math><msup><mn>4</mn><mn>3</mn></msup></math>" + '.')}</${P}>`, t('Math functions', 'دوال الـ math')),
 
         page(html`
           <${H2}>${t('round(): the nearest', 'الـ round: الأقرب')}</${H2}>
@@ -363,14 +363,14 @@
           <${H2}>${t('Two ways to import', 'طريقتين للـ import')}</${H2}>
           <${TB} cols="1.35fr 1fr" head=${true} rows=${[[t('You write', 'لو كتبت'), t('Then you call', 'تنادي كده')], ['<code>import math</code>', '<code>math.sqrt(64)</code>'], ['<code>from math import*</code>', '<code>sqrt(64)</code>'], [t('nothing', 'مكتبتش حاجة'), '<b>NameError</b>']]} />
           <${PY} c=${['from math import*', 'print(sqrt(64))', 'print(floor(2.7))', 'print(ceil(2.3))', 'print(exp(220))']} o=${['8.0', '2', '3', '3.505790975238748e+95']} />
-          <${P} small=${true}>${X('<b>sqrt always gives a float</b> (8.0). exp(220) is ' + "<math><msup><mi>e</mi><mn class=\"tml-sml-pad\">220</mn></msup></math>" + ', written in scientific form.', 'الـ <b>sqrt دايمًا بترجّع float</b> (8.0). والـ exp(220) هي ' + "<math><msup><mi>e</mi><mn class=\"tml-sml-pad\">220</mn></msup></math>" + ' مكتوبة بالصيغة العلمية.')}</${P}>`),
+          <${P} small=${true}>${X('<b>sqrt always gives a float</b> (8.0). exp(220) is ' + "<math><msup><mi>e</mi><mn class=\"tml-sml-pad\">220</mn></msup></math>" + ', written in scientific form.', 'الـ <b>sqrt دايمًا بترجّع float</b> (8.0). والـ exp(220)‎ هي ' + "<math><msup><mi>e</mi><mn class=\"tml-sml-pad\">220</mn></msup></math>" + ' مكتوبة بالصيغة العلمية.')}</${P}>`),
 
         page(html`
           <${H2}>${t('log: which base?', 'الـ log: لأنهي أساس؟')}</${H2}>
           <${UL} items=${A ? ['قيمة <b>واحدة</b>: اللوغاريتم <b>الطبيعي</b> (الأساس e).', '<b>قيمتين</b>: اللوغاريتم للأساس اللي كاتبه. ' + "<math><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></mrow></math>" + '، فالناتج 3.0.'] : ['<b>One</b> value: the <b>natural logarithm</b> (base e).', '<b>Two</b> values: the logarithm to the base you give. ' + "<math><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></mrow></math>" + ', so log(8,2) = 3.0.']} />
           <${PY} c=${['from math import*', 'print(log(2.7183))', 'print(log(2), log(1))', 'print(log(8,2))', 'print(log(8))']} o=${['1.0000066849139877', '0.6931471805599453 0.0', '3.0', '2.0794415416798357']} />
           <${Grow} />
-          <${Box} kind="watch">${S('The lab\'s comment says "log 8 to base 10". Wrong: 2.079 is the <b>natural</b> log. Base 10 is log10(8) = 0.903 ‡', 'المعمل كاتب إن log(8) للأساس 10. ده غلط: الـ 2.079 هو <b>الطبيعي</b>. وللأساس 10 نكتب <code>log10(8)</code> وتطلع 0.903 ‡')}</${Box}>`),
+          <${Box} kind="watch">${S('The lab\'s comment says "log 8 to base 10". Wrong: 2.079 is the <b>natural</b> log. Base 10 is log10(8) = 0.903 ‡', 'المعمل كاتب إن log(8)‎ للأساس 10. ده غلط: الـ 2.079 هو <b>الطبيعي</b>. وللأساس 10 نكتب <code>log10(8)</code> وتطلع 0.903 ‡')}</${Box}>`),
 
         page(html`
           <${H2}>${t('LAB 6 question: ceil() or round()?', 'سؤال LAB 6: الفرق بين ceil و round')}</${H2}>
@@ -434,7 +434,7 @@
           <${OL} items=${A ? ['<b>Ordered</b>: العناصر ليها ترتيب محدد ومش بيتغيّر (إلا لو إنت غيّرته، زي sort ‡).', '<b>Changeable</b>: تقدر تغيّر وتزوّد وتشيل عناصر بعد ما تعمل الـ list.', '<b>Allow duplicates</b>: ممكن عناصر ليها نفس القيمة.'].map(s => 'صفة الـ ' + s) : ['<b>Ordered:</b> the items have a defined order, and that order will not change (unless you change it yourself, for example with sort() ‡).', '<b>Changeable:</b> we can change, add, and remove items in a list after it has been created.', '<b>Allow duplicates:</b> lists can have items with the same value.']} />
           <${P} small=${true}>${X('Items can be of <b>any data type</b>, and one list can mix <b>different types</b>:', 'العناصر ممكن تبقى من <b>أي نوع</b>، والـ list الواحدة ممكن تخلط <b>أنواع مختلفة</b>:')}</${P}>
           <${PY} c=${['list4 = ["abc", 34, True, 40]']} />
-          <${P} small=${true}>${X('The <b>list() constructor</b> also makes a list. Notice the <b>double round brackets</b>: list() takes one thing, here a tuple.', 'الـ <b>list() constructor</b> كمان بيعمل list. خد بالك من <b>القوسين جوه بعض</b>: list() بتاخد حاجة واحدة، وهي هنا tuple.')}</${P}>
+          <${P} small=${true}>${X('The <b>list() constructor</b> also makes a list. Notice the <b>double round brackets</b>: list() takes one thing, here a tuple.', 'الـ <b>list()‎ constructor</b> كمان بيعمل list. خد بالك من <b>القوسين جوه بعض</b>: list()‎ بتاخد حاجة واحدة، وهي هنا tuple.')}</${P}>
           <${PY} c=${['x = list(("apple", "banana"))', 'print(x)']} o=${["['apple', 'banana']"]} />`),
 
         page(html`
@@ -465,11 +465,11 @@
           <${UL} items=${A ? ['الـ <b>append</b>: عنصر في <b>الآخر</b>.', 'الـ <b>insert</b>: عنصر <b>في مكان محدد</b>.', 'الـ <b>extend</b>: <b>عناصر</b> list تانية.'] : ['<b>append()</b>: an item at the <b>end</b>.', '<b>insert()</b>: an item <b>at a specified index</b>; the rest move one place.', '<b>extend()</b>: <b>the elements</b> of another list.']} />`),
 
         page(html`
-          <${Box} kind="watch">${S('append(y) puts the whole list y in as <b>one</b> item. extend(y) adds its elements ‡', 'الـ append(y) بتدخّل الـ list كلها كعنصر <b>واحد</b>. أما extend(y) فبتزوّد عناصرها ‡')}</${Box}>
+          <${Box} kind="watch">${S('append(y) puts the whole list y in as <b>one</b> item. extend(y) adds its elements ‡', 'الـ append(y)‎ بتدخّل الـ list كلها كعنصر <b>واحد</b>. أما extend(y)‎ فبتزوّد عناصرها ‡')}</${Box}>
           <${PY} c=${['x = [1, 2]', 'x.append([3, 4])', 'print(x)']} o=${['[1, 2, [3, 4]]']} />
           <${PY} c=${['x = [1, 2]', 'x.extend([3, 4])', 'print(x)']} o=${['[1, 2, 3, 4]']} />
           <${Grow} />
-          <${Talk} who="lens">${X('So what is len(x) in each one?', 'طب len(x) بكام في كل واحدة؟')}</${Talk}>
+          <${Talk} who="lens">${X('So what is len(x) in each one?', 'طب len(x)‎ بكام في كل واحدة؟')}</${Talk}>
           <${Reveal} id="len34"><${Hand}>${t('append: 3. extend: 4.', 'مع append تبقى 3، ومع extend تبقى 4.')}</${Hand}></${Reveal}>`),
 
         page(html`
@@ -537,7 +537,7 @@
           <${P} small=${true}>${X('The lab\'s second solution: <code>x[0]*x[0]</code> and so on. Many items? Use a loop (next lecture).', 'الحل التاني في المعمل: <code>x[0]*x[0]</code> وهكذا. ولو العناصر كتير استخدم loop (المحاضرة الجاية).')}</${P}>
           <${H2}>${t('Three questions to a list', 'تلات أسئلة لأي list')}</${H2}>
           <${PY} c=${['x = [5, 8, 5, 2]', 'print(x.count(5),x.index(5),len(x))']} o=${['2 0 4']} />
-          <${P} small=${true}>${X('<b>count(5)</b>: how many 5s. <b>index(5)</b>: the position of the <b>first</b> 5. <b>len(x)</b>: the number of items.', 'الـ <b>count(5)</b>: كام 5 موجودة. والـ <b>index(5)</b>: مكان <b>أول</b> 5. والـ <b>len(x)</b>: عدد العناصر.')}</${P}>`),
+          <${P} small=${true}>${X('<b>count(5)</b>: how many 5s. <b>index(5)</b>: the position of the <b>first</b> 5. <b>len(x)</b>: the number of items.', 'الـ <b>count(5)‎</b>: كام 5 موجودة. والـ <b>index(5)‎</b>: مكان <b>أول</b> 5. والـ <b>len(x)‎</b>: عدد العناصر.')}</${P}>`),
         page(html`
           <${H1}>${t('Ask by name, not by number', 'اطلب بالاسم مش بالرقم')}</${H1}>
           <${Def}>${X('<b>Dictionaries are used to store data values in key:value pairs</b>, written in curly brackets.', 'الـ <b>dictionaries بتخزن البيانات على شكل أزواج key و value</b>، وبتتكتب بين أقواس معقوفة.')}</${Def}>
@@ -553,10 +553,10 @@
 
         page(html`
           <${H2}>${t('Get a value', 'هات قيمة')}</${H2}>
-          <${P} small=${true}>${X('The key name in square brackets, or <b>get()</b>. Same result.', 'قوسين مربعين أو <b>get()</b>: نفس النتيجة.')}</${P}>
+          <${P} small=${true}>${X('The key name in square brackets, or <b>get()</b>. Same result.', 'قوسين مربعين أو <b>get()‎</b>: نفس النتيجة.')}</${P}>
           <${PY} c=${['print(x["model"])', 'print(x.get("model"))']} o=${['Mustang', 'Mustang']} />
           <${Two} a=${['<code>x["color"]</code>', t('Key missing? It stops with a <b>KeyError</b> ‡', 'الـ key مش موجود؟ بيقف بـ <b>KeyError</b> ‡')]} b=${['<code>x.get("color")</code>', t('Key missing? It gives <b>None</b> ‡', 'الـ key مش موجود؟ بترجّع <b>None</b> ‡')]} />
-          <${P} small=${true}>${X('The <b>dict() constructor</b>: write =, and the keys have no quotes.', 'الـ <b>dict() constructor</b>: علامة يساوي، والـ keys من غير تنصيص.')}</${P}>
+          <${P} small=${true}>${X('The <b>dict() constructor</b>: write =, and the keys have no quotes.', 'الـ <b>dict()‎ constructor</b>: علامة يساوي، والـ keys من غير تنصيص.')}</${P}>
           <${PY} c=${['x = dict(name = "John", age = 36,', '         country = "Norway")', 'print(x)']} o=${["{'name': 'John', 'age': 36,", " 'country': 'Norway'}"]} />`),
 
         page(html`

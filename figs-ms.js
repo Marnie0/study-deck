@@ -4891,7 +4891,7 @@
     return html`<figure className="fig mf8"><div className="fig-stage">
       <div className="mf8-row">${[100, 1000, 10000].map(n => html`<button key=${n} className=${'fig-btn' + (N === n ? ' mf8-sel' : '')} onClick=${() => toss(n)}>Toss ${n}</button>`)}</div>
       ${N === 100 ? html`<div style=${{ display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: '3px', maxWidth: '260px', margin: '0 auto 10px' }} role="img" aria-label=${`${H} heads and ${T} tails`}>${seq.map((h, k) => html`<i key=${k} style=${{ display: 'block', aspectRatio: '1', borderRadius: '50%', background: k < shown ? (h ? 'var(--fig-k)' : 'var(--graphite)') : 'var(--line)', opacity: k < shown ? 1 : .4, transition: 'background .2s' }}></i>`)}</div>
-        <p className="mf8-note" style=${{ margin: '0 0 10px' }}><span style=${{ color: 'var(--fig-k)' }}>●</span> Head (R &lt; 0.5) · <span>●</span> Tail</p>` : null}
+        <p className="mf8-note" style=${{ margin: '0 0 10px' }}><span style=${{ color: 'var(--fig-k)' }}>●</span> Head (R ${'<'} 0.5) · <span>●</span> Tail</p>` : null}
       <div className="mf8-bars">${bar('Heads', H, pH, 'color-mix(in srgb, var(--fig-k) 55%, var(--paper))')}${bar('Tails', T, pT, 'color-mix(in srgb, var(--graphite) 45%, var(--paper))')}</div>
       <div className="mf8-card"><div>P(H) = ${H} / ${shown || N} = <span className="mf8-big">${fx(pH, N >= 1000 ? 4 : 2)}</span></div><div>P(T) = ${T} / ${shown || N} = <span className="mf8-big">${fx(pT, N >= 1000 ? 4 : 2)}</span></div></div>
       <p className="mf8-note">The lab’s Excel run of 100 tosses: H = 48 (48.00%), T = 52 (52.00%).</p>
@@ -5403,7 +5403,7 @@
         <div className="mf8-arw">↓</div>
         <div className="mf8-nd" style=${{ borderWidth: '2px' }}><b>Model</b>
           <div style=${{ padding: '2px 4px', borderRadius: '4px', background: c1 ? 'color-mix(in srgb, var(--fig-k) 26%, var(--paper))' : 'transparent', fontWeight: c1 ? 700 : 400 }}>If x ≤ d, z = 2.50 x</div>
-          <div style=${{ padding: '2px 4px', borderRadius: '4px', background: !c1 ? 'color-mix(in srgb, var(--fig-k) 26%, var(--paper))' : 'transparent', fontWeight: !c1 ? 700 : 400 }}>If x &gt; d, z = 3.00 d − 0.50 x</div></div>
+          <div style=${{ padding: '2px 4px', borderRadius: '4px', background: !c1 ? 'color-mix(in srgb, var(--fig-k) 26%, var(--paper))' : 'transparent', fontWeight: !c1 ? 700 : 400 }}>If x > d, z = 3.00 d − 0.50 x</div></div>
         <div className="mf8-arw">↓</div>
         ${io('Daily profit z', 'output', 'z = $' + m2(z))}
       </div>

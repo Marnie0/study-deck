@@ -516,7 +516,7 @@
               : ['Minimum voices in a GM device', 'Instruments in the GM patch map', 'First data byte of Bx that makes a mode message', 'Channels a GM device must support', 'Default channel for key-based percussion', 'Sounds in the percussion key map']}
             answer=${[3, 1, 5, 0, 4, 2]} />
           <${Grow} />
-          <${Hand} red=${true}>${t('Patch map 1–128 (16 × 8). Drum keys 35–81 (47 of them).', 'الـ patch map من 1 لـ 128 (16 × 8). والـ drum keys من 35 لـ 81 (47 key).')}</${Hand}>
+          <${Hand} red=${true}>${t('Patch map 1–128 (16 × 8). Drum keys 35–81 (47 of them).', 'الـ patch map من 1 لـ 128 ⁦(16 × 8)⁩. والـ drum keys من 35 لـ 81 (47 key).')}</${Hand}>
         `),
 
         // 32 · limitations

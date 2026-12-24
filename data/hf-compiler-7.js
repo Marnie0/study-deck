@@ -314,14 +314,14 @@
 
         // 15 · 2 + 3 * 4: predict
         page(html`
-          <${H1}>${t('Let\'s do the math: 2 + 3 * 4', 'يلا نحسب: 2 + 3 * 4')}</${H1}>
+          <${H1}>${t('Let\'s do the math: 2 + 3 * 4', 'يلا نحسب: ⁦2 + 3 * 4⁩')}</${H1}>
           <${P} small=${true}>${t('The lecture\'s own example: a grammar for + and *, each production with its rule.', 'مثال المحاضرة نفسها: grammar للجمع والضرب، وكل production معاها قاعدتها.')}</${P}>
           <${Rules} />
           <${Box} kind="brain"><p className="hf-p">${X('Before you turn the page: what will the root\'s <code>E.val</code> be, <b>20</b> or <b>14</b>? Look at <b>where</b> <code>*</code> sits in the grammar compared with <code>+</code>.',
             'قبل ما تقلب الصفحة: الـ <code>E.val</code> اللي عند الـ root هتطلع كام، <b>20</b> ولا <b>14</b>؟ بص الـ <code>*</code> قاعدة <b>فين</b> في الـ grammar مقارنة بالـ <code>+</code>.')}</p></${Box}>
           <${Grow} />
           <${Hand}>${X('2, 3 and 4 at the leaves are the <b>lexical values</b>', 'الـ 2 و3 و4 اللي في الأوراق اسمهم <b>lexical values</b>')}</${Hand}>
-        `, { sec: t('Example: 2 + 3 * 4', 'المثال: 2 + 3 * 4') }),
+        `, { sec: t('Example: 2 + 3 * 4', 'المثال: ⁦2 + 3 * 4⁩') }),
 
         // 16 · the evaluation figure
         page(html`

@@ -20,7 +20,7 @@ COURSES.cp = {
       "Of the slide's three examples, the keyboard and the speakers are external and the hard disk is internal ‡.",
       "Devices pictured on the slide: hard drive, monitor, keyboard, processor chip, mouse, CPU (the picture shows the whole case), speakers, CD-ROM drive, scanner, printer, DVD drive, floppy disk drive, zip drive, microphone, PC camera.",
       "<b>Software</b> is programs that control the computer system. It is a sequence of instructions, written to perform a specified task with a computer, written by various programming languages.",
-      "There are <b>two types of software</b>: <b>System</b> and <b>Application</b> (table below). A common trap: the <b>compiler</b> is <b>system</b> software in this lecture."
+      "There are <b>two types of software</b>: <b>System</b> and <b>Application</b> (table above). A common trap: the <b>compiler</b> is <b>system</b> software in this lecture."
      ],
      "table": [
       [
@@ -407,7 +407,7 @@ COURSES.cp = {
       "<b>Step 3. If there is a counter or a sum</b>, set it to 0 in a rectangle before the loop.",
       "<b>Step 4. Draw top to bottom</b>: oval Start; parallelogram for each message and input; rectangle for each calculation; diamond for each question, with Yes and No written on its two exits; parallelogram for the result; oval End.",
       "<b>Step 5. Test it with a trace table</b>: one normal value, one on the boundary (175, 50, 0) and one invalid. Every path must reach End, and every loop must change something so it can stop.",
-      "<b>Step 6. Copy it to code</b>, one shape at a time, with the table below. The C++ words are explained in Lectures 2, 4 and 5.",
+      "<b>Step 6. Copy it to code</b>, one shape at a time, with the table above. The C++ words are explained in Lectures 2, 4 and 5.",
       "<b>Practice (ours):</b> read marks until -1 is entered and print how many are 50 or more. In: mark. Out: count. Words \"until\" and \"50 or more\": repetition with a selection inside.<pre>(1) ( Start )\n(2) [ count = 0 ]\n(3) / Input mark /\n(4) &lt; mark = -1 ? &gt;\n     Yes: go to (7)\n     No:  down to (5)\n(5) &lt; mark &gt;= 50 ? &gt;\n     Yes: [ count = count + 1 ]\n          then to (6)\n     No:  straight to (6)\n(6) go back to (3)\n(7) / Print count /\n(8) ( End )</pre>",
       "The same plan as <b>pseudocode</b>:<pre>Step 1: Begin\nStep 2: SET count = 0\nStep 3: READ mark\nStep 4: WHILE mark is not -1 DO\n          IF mark &gt;= 50 THEN\n            INCREMENT count\n          ENDIF\n          READ mark\n        ENDWHILE\nStep 5: PRINT count\nStep 6: Stop</pre>Trace 70, 50, 20, -1: count goes 1, 2, 2, then the loop stops and prints <b>2</b>. The boundary value 50 is counted because the test is &gt;=."
      ],
@@ -5657,7 +5657,7 @@ COURSES.cp = {
       "<b>Output for x = 5</b> starts with 1*1=1, 1*2=2, 1*3=3, 1*4=4, 1*5=5, then the line of = signs, then 2*1=2, 2*2=4 … and ends with 5*5=25 and the last line.",
       "<b>How many times?</b> With x = 5 the inner cout runs 5 × 5 = <b>25</b> times and the separator line is printed <b>5</b> times, because it belongs to the outer loop.",
       "<b>Braces matter:</b> the inner for has no braces, so its body is only the <b>first statement</b> after it. The separator line is outside the inner loop even though it is written under it.",
-      "<b>Trace</b> of the nested loops for x = 2 is in the table below."
+      "<b>Trace</b> of the nested loops for x = 2 is in the table above."
      ],
      "table": [
       [

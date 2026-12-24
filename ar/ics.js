@@ -3233,7 +3233,7 @@ AR.ics = {
       "الـ <b>Systems software</b>: بينسّق الشغل بين الـ <b>hardware</b> والـ <b>programs</b>. يعني بيخدم الجهاز نفسه.",
       "الـ <b>Applications software</b>: بيساعد <b>المستخدم يحل مشكلة معينة</b>، زي كتابة ملف أو حساب مرتبات.",
       "أهمية الـ software في البيزنس (Figure 4.1): الرسمة ميزان، كفة فيها hardware وكفة فيها software، وكفة الـ software هي الأتقل. من الـ <b>‎1950s</b> والشركات بتزود صرفها على الـ <b>software</b> مقارنة بالـ hardware.",
-      "الجدول تحت (Table 4.1) بيقسم النوعين حسب مين بيستفيد: <b>personal</b> يعني فرد واحد، و<b>workgroup</b> يعني مجموعة شغل، و<b>enterprise</b> يعني الشركة كلها.",
+      "الجدول اللي فوق (Table 4.1) بيقسم النوعين حسب مين بيستفيد: <b>personal</b> يعني فرد واحد، و<b>workgroup</b> يعني مجموعة شغل، و<b>enterprise</b> يعني الشركة كلها.",
       "تعريفات سلايد الـ Summary: (1) الـ <b>Software</b> برامج بتتحكم في شغل الـ hardware. (2) الـ <b>Operating system</b> مجموعة برامج بتتحكم في الـ hardware. (3) الـ <b>Application</b> برنامج بيستخدم قوة الكمبيوتر عشان يحل مشاكل ويعمل مهام محددة. (4) الـ <b>Programming languages</b> بتدي الكمبيوتر تعليمات عشان يعمل processing معين."
      ]
     },

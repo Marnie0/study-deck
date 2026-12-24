@@ -604,7 +604,7 @@
             'نظرية <b>Nyquist</b> بتقول إن <bdi dir="ltr">fs ≥ 2·fmax</bdi>. الـ rate هو <bdi dir="ltr">2·fmax</bdi>، والـ frequency هي <bdi dir="ltr">fs/2</bdi>.',
             'الـ <b>Undersampling</b> بيعمل <b>aliasing</b>. والـ oversampling والـ low-pass filter قبل الـ A/D بيمنعوه.',
             'الـ <b>CD</b> بـ <bdi dir="ltr">44.1 kHz</bdi>، والـ <b>speech</b> بـ <bdi dir="ltr">8 kHz</bdi>.',
-            'الحجم بالـ bits هو <bdi dir="ltr"><b>t × fs × bits × channels</b></bdi>، وبعدين ÷ 8 ÷ 1024.',
+            'الحجم بالـ bits هو <bdi dir="ltr"><b>t × fs × bits × channels</b></bdi>، وبعدين ÷ ⁦8 ÷ 1024⁩.',
             'الـ <b>ADPCM</b> بيخزّن الفرق عن التوقع. والـ synthetic sound بيبعت parameters بس.'
           ] : [
             '<b>Sampling</b>: measure the signal every <b>T</b>; fs = 1/T, in <b>Hz</b>.',

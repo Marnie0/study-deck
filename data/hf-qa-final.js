@@ -220,7 +220,7 @@
 
   /* ── page 0: how ready am I? one row per lecture ── */
   const LECS = [[1, 'Intro to testing', 'مقدمة الـ testing'], [2, 'Black box testing', 'الـ Black box testing'], [3, 'White box testing', 'الـ White box testing'],
-    [4, 'V(G) and OOP', 'الـ V(G) والـ OOP'], [5, 'Web site testing', 'الـ Web site testing'], [6, 'SQA and metrics', 'الـ SQA والـ metrics'],
+    [4, 'V(G) and OOP', 'الـ V(G)‎ والـ OOP'], [5, 'Web site testing', 'الـ Web site testing'], [6, 'SQA and metrics', 'الـ SQA والـ metrics'],
     [7, 'CMM and ISO', 'الـ CMM والـ ISO'], [8, 'Six Sigma', 'الـ Six Sigma'],
     [9, 'Maintenance', 'الـ Maintenance'], [10, 'Lean Six Sigma', 'الـ Lean Six Sigma']];
   function Ready() {
@@ -244,7 +244,7 @@
     [1, 'Introduction to testing', 'مقدمة الـ testing', 'Name the eras, bug types, reasons and models', 'تسمّي العصور وأنواع الـ bugs وأسبابها والـ models', 1],
     [2, 'Black box testing', 'الـ Black box testing', 'Pick boundary values; verify or validate?', 'تختار الـ boundary values، و verify ولا validate', 1],
     [3, 'White box testing', 'الـ White box testing', 'Write statement, branch and condition test cases', 'تكتب test cases للـ statement والـ branch والـ condition', 1],
-    [4, 'V(G), triangle, OOP', 'الـ V(G) والمثلث والـ OOP', 'Compute V(G), trace the triangle, list MM and FP', 'تحسب الـ V(G) وتتتبع المثلث وتطلّع الـ MM والـ FP', 1],
+    [4, 'V(G), triangle, OOP', 'الـ V(G)‎ والمثلث والـ OOP', 'Compute V(G), trace the triangle, list MM and FP', 'تحسب الـ V(G)‎ وتتتبع المثلث وتطلّع الـ MM والـ FP', 1],
     [5, 'Web site testing', 'الـ Web site testing', 'Sort web elements into black, white and gray box', 'تقسّم عناصر الـ web على الـ black والـ white والـ gray box', 1],
     [6, 'Software quality assurance', 'الـ Software quality assurance', 'Tell SQA from SQC; list the 9 metrics', 'تفرّق الـ SQA عن الـ SQC وتعدّ الـ 9 metrics', 2],
     [7, 'CMM, ISO 9000, SPICE', 'الـ CMM والـ ISO 9000 والـ SPICE', 'Climb the 5 CMM levels; list ISO\'s 20 elements', 'الـ 5 levels بتوع الـ CMM والـ 20 element', 2],
@@ -754,7 +754,7 @@
           ${[
             [['1', '4'], 'The <b>V-model</b>: test plans in L1; L4 adds <b>verification</b> on the left side, <b>validation</b> on the right.', 'الـ <b>V-model</b>: الـ test plans في م1، وم4 بتزوّد إن الشمال <b>verification</b> واليمين <b>validation</b>.'],
             [['2', '3', '5'], '<b>Black box</b> (L2) plus <b>white box</b> (L3) gives <b>gray box</b>, the web site\'s mix (L5).', 'الـ <b>black box</b> (م2) مع الـ <b>white box</b> (م3) بيدّونا الـ <b>gray box</b>، وده خليط الـ web site (م5).'],
-            [['3', '4'], '<b>Code coverage</b> (L3) meets <b>basis paths</b> (L4): branch can need fewer tests than V(G).', 'الـ <b>code coverage</b> (م3) بيقابل الـ <b>basis paths</b> (م4): الـ branch ممكن يحتاج tests أقل من الـ V(G).'],
+            [['3', '4'], '<b>Code coverage</b> (L3) meets <b>basis paths</b> (L4): branch can need fewer tests than V(G).', 'الـ <b>code coverage</b> (م3) بيقابل الـ <b>basis paths</b> (م4): الـ branch ممكن يحتاج tests أقل من الـ V(G)‎.'],
             [['4', '6'], '<b>Cyclomatic complexity</b> (L4) is one of the <b>9 common metrics</b> (L6).', 'الـ <b>cyclomatic complexity</b> (م4) واحدة من الـ <b>9 common metrics</b> (م6).'],
             [['2', '6'], '<b>QA vs QC</b> (L2) grows into <b>SQA vs SQC</b> (L6): process and prevention, product and detection.', 'الـ <b>QA والـ QC</b> (م2) بيكبروا ويبقوا <b>SQA و SQC</b> (م6): process و prevention، و product و detection.'],
             [['6', '7', '8'], 'QA uses <b>ISO and CMM</b> (L6); the final mixes them with <b>SPICE</b> (L7) and <b>6 Sigma</b> (L8).', 'الـ QA بيستخدم <b>الـ ISO والـ CMM</b> (م6)، والفاينل بيخلطهم مع <b>الـ SPICE</b> (م7) و<b>الـ 6 Sigma</b> (م8).'],
@@ -957,7 +957,7 @@
 
         page(html`
           <${Tag} lec=${true}>${t('Sheet · Exercise 1', 'الشيت · Exercise 1')}</${Tag}>
-          <${H2}>${t('Statement coverage of eval()', 'الـ statement coverage لـ eval()')}</${H2}>
+          <${H2}>${t('Statement coverage of eval()', 'الـ statement coverage لـ eval()‎')}</${H2}>
           <${Code} lines=${['void eval(int X, int Y, int A) {', ' if (X>1) and (Y=0) then <b>A=A/X</b>;', ' if (X=2) or (A>1)  then <b>A=A+1</b>;', '}']} />
           <${P} small=${true}>${X('How few tests run every statement? The sheet\'s code came back in the final 2025/26 and in the midterm 2026/27.', 'أقل عدد tests يشغّل كل statement كام؟ كود الشيت ده رجع في فاينل 2025/26 وفي ميدترم 2026/27.')}</${P}>
           <${Reveal} id="ev1" label=${t('Show the answer', 'اعرض الحل')}>
@@ -974,11 +974,11 @@
           <${Tag} lec=${true}>${Know(4)}</${Tag}>
           <${H2}>${t('Cyclomatic complexity', 'الـ Cyclomatic complexity')}</${H2}>
           <${Kn} rows=${A ? [
-            ['الـ V(G)', 'هو عدد الـ independent (basis) paths، يعني عدد الـ tests للـ basis-path testing.'],
+            ['الـ V(G)‎', 'هو عدد الـ independent (basis) paths، يعني عدد الـ tests للـ basis-path testing.'],
             ['تلات طرق', 'أول طريقة<span class="ltr">V(G) = E − N + 2P</span>والـ P عدد الـ connected parts وغالبًا 1. أو الـ predicate nodes زائد 1، أو عدد الـ regions (جوه وبرة).'],
-            ['الـ foo()', 'فيها 6 nodes و 7 edges:<span class="ltr">7 − 6 + 2 = 3</span>والـ predicates هما 1 و 3 فبيبقى 3، واتنين regions جوه وواحد برة يبقى 3.'],
+            ['الـ foo()‎', 'فيها 6 nodes و 7 edges:<span class="ltr">7 − 6 + 2 = 3</span>والـ predicates هما 1 و 3 فبيبقى 3، واتنين regions جوه وواحد برة يبقى 3.'],
             ['الـ Basis paths', 'هما التلاتة دول:<span class="ltr">1-2-3-4-6 (2,0,0) · 1-3-4-6 (2,1,0) · 1-3-5-6 (0,0,0)</span>'],
-            ['الفخ', 'الـ V(G) بيدي 3 tests للـ basis paths، بس الـ branch coverage لـ foo() محتاج 2 بس.'],
+            ['الفخ', 'الـ V(G)‎ بيدي 3 tests للـ basis paths، بس الـ branch coverage لـ foo()‎ محتاج 2 بس.'],
             ['الـ V-model', 'الشمال النازل هو الـ verification، واليمين الطالع هو الـ validation.']
           ] : [
             ['V(G)', 'The number of independent (basis) paths = the tests for basis-path testing.'],
@@ -988,7 +988,7 @@
             ['Trap', 'V(G) = 3 basis-path tests, but branch coverage of foo() needs only 2.'],
             ['V-model', 'Left side down = verification; right side up = validation.']
           ]} />
-        `, { sec: t('Lecture 4: V(G), triangle, OOP', 'محاضرة 4: الـ V(G) والمثلث والـ OOP') }),
+        `, { sec: t('Lecture 4: V(G), triangle, OOP', 'محاضرة 4: الـ V(G)‎ والمثلث والـ OOP') }),
         page(html`
           <${H2}>${t('The triangle and OOP testing', 'المثلث والـ OOP testing')}</${H2}>
           <${Kn} rows=${A ? [
@@ -1010,7 +1010,7 @@
           ]} />
         `),
         page(html`
-          <${H2}>${t('foo() and its flow graph', 'الـ foo() والـ flow graph بتاعها')}</${H2}>
+          <${H2}>${t('foo() and its flow graph', 'الـ foo()‎ والـ flow graph بتاعها')}</${H2}>
           <${Fig} name="qa-foo-cfg" />
         `),
         page(html`
@@ -1387,7 +1387,7 @@
           ].map(x => ['<b>' + x[0] + '</b>', '<bdi dir="ltr">' + x[1] + '</bdi>', '<bdi dir="ltr">' + x[2] + '</bdi>'])} />
         `),
         page(html`
-          <${Box} kind="exam" title=${t('Essay answer', 'إجابة مقالية')}><p className="hf-p small">${X('Written Q2(b) of the final 2025/26: "Briefly discuss 6 sigma methodology."', 'سؤال Q2(b) في فاينل 2025/26:<span class="ltr">"Briefly discuss 6 sigma methodology."</span>')}</p></${Box}>
+          <${Box} kind="exam" title=${t('Essay answer', 'إجابة مقالية')}><p className="hf-p small">${X('Written Q2(b) of the final 2025/26: "Briefly discuss 6 sigma methodology."', 'سؤال Q2(b)‎ في فاينل 2025/26:<span class="ltr">"Briefly discuss 6 sigma methodology."</span>')}</p></${Box}>
           <${Reveal} id="les1" label=${t('Show a full answer', 'اعرض إجابة كاملة')}><${UL} items=${A ? [
             '<b>التعريف</b>: methodology بتعتمد على الـ data والـ statistics عشان <b>تقلل الـ variation</b>.', '<b>الهدف</b>: 3.4 defects في المليون opportunity، والـ aim هو zero defects.',
             'الـ <b>Define</b>: المشكلة والعميل والـ team (VOC).', 'الـ <b>Measure</b>: data عن الوضع الحالي (flowcharts).', 'الـ <b>Analyze</b>: الـ root cause (fishbone و 5 Whys).', 'الـ <b>Improve</b>: ننفذ حلول (brainstorming و 5S).', 'الـ <b>Control</b>: نراقب ونحافظ (SPC charts).',
@@ -1429,7 +1429,7 @@
 
         // ═════ Q5(a)
         page(html`
-          <${Tag}>${t('Final 2025/26 · Q5(a) · Q5 = 10 marks', 'فاينل 2025/26 · Q5(a) · السؤال بـ 10 درجات')}</${Tag}>
+          <${Tag}>${t('Final 2025/26 · Q5(a) · Q5 = 10 marks', 'فاينل 2025/26 · Q5(a)‎ · السؤال بـ 10 درجات')}</${Tag}>
           <${H2}>${t('Branch and condition coverage', 'الـ Branch والـ condition coverage')}</${H2}>
           <${P} small=${true}>${X('"Write all test cases to achieve Branch and Condition coverage of the next code."', 'المطلوب:<span class="ltr">"Write all test cases to achieve Branch and Condition coverage of the next code."</span>')}</${P}>
           <${Code} lines=${['<b>1</b>: PRINT "Hello World"', '<b>2</b>: IF Date$ = "01-01-2026" AND', '       Time$ = "00:00:00" THEN', '<b>3</b>: PRINT "Happy New Year"', '<b>4</b>: END IF', '<b>5</b>: PRINT "The date is: "; Date$', '<b>6</b>: PRINT "The time is: "; Time$', '<b>7</b>: END']} />
@@ -1444,7 +1444,7 @@
             '<b>Condition</b> (the lecture\'s way): every combination of the parts, 2 × 2 → <b>4</b>.',
             'For each test write the lines it runs: only true/true runs 3 and 4.'
           ]} />
-        `, { sec: t('Q5(a) branch and condition', 'سؤال Q5(a) الـ branch والـ condition') }),
+        `, { sec: t('Q5(a) branch and condition', 'سؤال Q5(a)‎ الـ branch والـ condition') }),
         page(html`
           <${H2}>${t('Your turn: the New Year table', 'دورك: جدول رأس السنة')}</${H2}>
           <${Suite} id="ny" rows=${NY} heads=${['Date$', 'Time$']} cond='Date$ = "01-01-2026" AND Time$ = "00:00:00"' />
@@ -1486,7 +1486,7 @@
 
         // ═════ Q5(c) triangle
         page(html`
-          <${Tag}>${t('Final 2025/26 · Q5(c)', 'فاينل 2025/26 · Q5(c)')}</${Tag}>
+          <${Tag}>${t('Final 2025/26 · Q5(c)', 'فاينل 2025/26 · Q5(c)‎')}</${Tag}>
           <${H2}>${t('The triangle: function tests and statement coverage', 'المثلث: الـ function tests والـ statement coverage')}</${H2}>
           <${Code} lines=${['<b>A</b> read a,b,c;', '<b>B</b> type = "scalene";', '<b>C</b> if (a==b or a==c or b==c)', '<b>D</b>    type = "isosceles";', '<b>E</b> if (a==b and a==c)', '<b>F</b>    type = "equilateral";', '<b>G</b> if (a>=b+c or b>=a+c or c>=a+b)', '<b>H</b>    type = "not a triangle";', '<b>I</b> if (a<=0 or b<=0 or c<=0)', '<b>J</b>    type = "bad inputs";', '<b>K</b> print type;']} />
           <${Meth} items=${A ? [
@@ -1498,7 +1498,7 @@
             '<b>Statement coverage</b> (white box): every line A–K runs. Only D, F, H and J can be skipped.',
             'The last true IF decides the output.'
           ]} />
-        `, { sec: t('Q5(c) the triangle', 'سؤال Q5(c) المثلث') }),
+        `, { sec: t('Q5(c) the triangle', 'سؤال Q5(c)‎ المثلث') }),
         page(html`
           <${Box} kind="pencil" title=${t('Be the tester: which subdomain?', 'إنت الـ tester: أنهي subdomain؟')}><p className="hf-p small">${X('Run the pseudocode in your head. <b>S</b> scalene, <b>I</b> isosceles, <b>E</b> equilateral, <b>N</b> not a triangle, <b>B</b> bad inputs.', 'شغّل الـ pseudocode في دماغك. الـ <b>S</b> يعني scalene، والـ <b>I</b> isosceles، والـ <b>E</b> equilateral، والـ <b>N</b> not a triangle، والـ <b>B</b> bad inputs.')}</p></${Box}>
           <${Sort} id="tri" bins=${[['S', 'scalene'], ['I', 'isosceles'], ['E', 'equilateral'], ['N', 'not a triangle'], ['B', 'bad inputs']]} items=${[
@@ -1521,11 +1521,11 @@
 
         // ═════ Q4(a) the queue
         page(html`
-          <${Tag}>${t('Final 2025/26 · Q4(a) · Q4 = 10 marks', 'فاينل 2025/26 · Q4(a) · السؤال بـ 10 درجات')}</${Tag}>
+          <${Tag}>${t('Final 2025/26 · Q4(a) · Q4 = 10 marks', 'فاينل 2025/26 · Q4(a)‎ · السؤال بـ 10 درجات')}</${Tag}>
           <${H2}>${t('Method message and function pairs of the Queue', 'الـ Method message والـ function pairs للـ Queue')}</${H2}>
           <div className="hf-in" dir="ltr"><${QueueSvg} /></div>
           <${MMPick} id="mm" opts=${['push', 'create', 'delete', 'pop', 'insert']} ans=${['create', 'insert', 'delete']} />
-        `, { sec: t('Q4(a) the queue', 'سؤال Q4(a) الـ queue') }),
+        `, { sec: t('Q4(a) the queue', 'سؤال Q4(a)‎ الـ queue') }),
         page(html`
           <${P} small=${true}>${X('E empty · N normal · F full. Second call OK?', 'الـ E يعني empty والـ N normal والـ F full.')}</${P}>
           <${Pairs} id="qp" rows=${QPAIRS} />
@@ -1543,14 +1543,14 @@
 
         // ═════ Q4(b) the web
         page(html`
-          <${Tag}>${t('Final 2025/26 · Q4(b)', 'فاينل 2025/26 · Q4(b)')}</${Tag}>
+          <${Tag}>${t('Final 2025/26 · Q4(b)', 'فاينل 2025/26 · Q4(b)‎')}</${Tag}>
           <${P} small=${true}>${t('Which box tests each element most easily?', 'أنهي box بيختبر كل element بسهولة؟')}</${P}>
           <${Sort} id="bw" bins=${[['BB', 'black box'], ['WB', 'white box']]} items=${A ? [
             ['الـ Text', 0], ['الـ Dynamic content', 1], ['الـ Hyperlinks', 0], ['الـ Database-driven pages', 1], ['الـ Graphics', 0], ['الـ Programmatically created pages', 1], ['الـ Forms', 0], ['الـ Server performance and loading', 1], ['الـ Security', 1]
           ] : [
             ['Text', 0], ['Dynamic content', 1], ['Hyperlinks', 0], ['Database-driven pages', 1], ['Graphics', 0], ['Programmatically created pages', 1], ['Forms', 0], ['Server performance and loading', 1], ['Security', 1]
           ]} />
-        `, { sec: t('Q4(b) web boxes', 'سؤال Q4(b) الـ web') }),
+        `, { sec: t('Q4(b) web boxes', 'سؤال Q4(b)‎ الـ web') }),
         page(html`
           <${Reveal} id="gray" label=${t('Show the answer to part 2 (why gray box?)', 'اعرض إجابة الجزء 2 (ليه gray box؟)')}>
             <div className="hf-def">${X('Web pages are built from <b>HTML and scripts</b> the tester can see while still testing from the user\'s side, so black box and white box mix. The purpose: to <b>isolate defects related to bad design or bad implementation</b> of the web.',
@@ -1568,13 +1568,13 @@
 
         // ═════ Q2(a) CMM
         page(html`
-          <${Tag}>${t('Final 2025/26 · Q2(a) · Q2 = 10 marks', 'فاينل 2025/26 · Q2(a) · السؤال بـ 10 درجات')}</${Tag}>
+          <${Tag}>${t('Final 2025/26 · Q2(a) · Q2 = 10 marks', 'فاينل 2025/26 · Q2(a)‎ · السؤال بـ 10 درجات')}</${Tag}>
           <${H2}>${t('Briefly discuss the levels of CMM', 'اشرح باختصار الـ levels بتوع الـ CMM')}</${H2}>
           <${P} small=${true}>${X('Step one: the names in order, from Level 1 up.', 'أول خطوة: الأسامي بالترتيب، من Level 1 لفوق.')}</${P}>
           <${Order} id="cmm" items=${['Initial', 'Repeatable', 'Defined', 'Quantitatively Managed', 'Optimizing']} shuf=${[3, 0, 4, 2, 1]} numbered=${true} />
           <${Grow} />
           <${Hand} red=${true}>${t('One line per level; no level can be skipped. Level 4 is Quantitatively Managed (the figure says just "Managed").', 'سطر لكل level، ومفيش level بيتنط. والـ Level 4 اسمه Quantitatively Managed (الشكل بيقول Managed بس).')}</${Hand}>
-        `, { sec: t('Q2(a) CMM levels', 'سؤال Q2(a) الـ CMM') }),
+        `, { sec: t('Q2(a) CMM levels', 'سؤال Q2(a)‎ الـ CMM') }),
         page(html`
           <${H3}>${t('Step two: which level is this?', 'تاني خطوة: ده أنهي level؟')}</${H3}>
           <${Sort} id="lvl" bins=${[['1', 'Initial'], ['2', 'Repeatable'], ['3', 'Defined'], ['4', 'Quantitatively Managed'], ['5', 'Optimizing']]} items=${A ? [
@@ -1588,14 +1588,14 @@
 
         // ═════ Q2(b) Six Sigma
         page(html`
-          <${Tag}>${t('Final 2025/26 · Q2(b)', 'فاينل 2025/26 · Q2(b)')}</${Tag}>
+          <${Tag}>${t('Final 2025/26 · Q2(b)', 'فاينل 2025/26 · Q2(b)‎')}</${Tag}>
           <${H2}>${t('Discuss 6 sigma methodology', 'اشرح الـ 6 sigma methodology')}</${H2}>
           <${Def}>${X('Open with: cuts variation to <b>3.4 per million</b> using <b>DMAIC</b>.', 'ابدأ بإنها بتقلل الـ variation لـ <b>3.4 في المليون</b> بالـ <b>DMAIC</b>.')}</${Def}>
           <${Match} id="dmaic" left=${['Define', 'Measure', 'Analyze', 'Improve', 'Control']}
             right=${A ? ['نلاقي الـ root causes ونرتبها بالتأثير', 'نراقب ومنبطلش، ونصحح الانحراف في وقته', 'نحدد المشكلة (الـ level والمكان والفلوس) ونعمل team', 'نغيّر الـ process ونجرب الحل على sample', 'نقيس الأداء مقارنة باحتياج العميل']
               : ['Find the root causes, rank them by impact', 'Monitor, never stop; correct deviations on time', 'State the problem (level, location, money); form a team', 'Change the process; test the solution on a sample', 'Measure performance against customer requirements']}
             answer=${[2, 4, 0, 3, 1]} />
-        `, { sec: t('Q2(b) Six Sigma', 'سؤال Q2(b) الـ Six Sigma') }),
+        `, { sec: t('Q2(b) Six Sigma', 'سؤال Q2(b)‎ الـ Six Sigma') }),
         page(html`
           <${H2}>${t('The Six Sigma numbers', 'أرقام الـ Six Sigma')}</${H2}>
           <${Calc} id="sig" probs=${[
@@ -1612,10 +1612,10 @@
 
         // ═════ Q3(a) ISO 9000
         page(html`
-          <${Tag}>${t('Final 2025/26 · Q3(a) · Q3 = 10 marks', 'فاينل 2025/26 · Q3(a) · السؤال بـ 10 درجات')}</${Tag}>
+          <${Tag}>${t('Final 2025/26 · Q3(a) · Q3 = 10 marks', 'فاينل 2025/26 · Q3(a)‎ · السؤال بـ 10 درجات')}</${Tag}>
           <${H2}>${t('List the 20 elements of ISO 9000', 'اكتب الـ 20 element بتوع الـ ISO 9000')}</${H2}>
           <${IsoGrid} />
-        `, { sec: t('Q3(a) ISO 9000', 'سؤال Q3(a) الـ ISO 9000') }),
+        `, { sec: t('Q3(a) ISO 9000', 'سؤال Q3(a)‎ الـ ISO 9000') }),
         page(html`
           <${H3}>${t('The elements the summary stresses', 'الـ elements اللي الملخص بيركز عليها')}</${H3}>
           <${Match} id="isom" left=${['Management responsibility', 'Contract review', 'Inspection/measuring equipment', 'Corrective &amp; preventive action', 'Statistical techniques']}
@@ -1625,15 +1625,15 @@
 
         // ═════ Q3(b) metrics
         page(html`
-          <${Tag}>${t('Final 2025/26 · Q3(b)', 'فاينل 2025/26 · Q3(b)')}</${Tag}>
+          <${Tag}>${t('Final 2025/26 · Q3(b)', 'فاينل 2025/26 · Q3(b)‎')}</${Tag}>
           <${H2}>${t('Metric or indicator?', 'دي metric ولا indicator؟')}</${H2}>
-          <${P} small=${true}>${X('Q3(b) wants the <b>9 metrics</b>, not the indicators. Cyclomatic complexity is a metric.', 'سؤال Q3(b) عايز الـ <b>9 metrics</b> مش الـ indicators، والـ cyclomatic complexity دي metric.')}</${P}>
+          <${P} small=${true}>${X('Q3(b) wants the <b>9 metrics</b>, not the indicators. Cyclomatic complexity is a metric.', 'سؤال Q3(b)‎ عايز الـ <b>9 metrics</b> مش الـ indicators، والـ cyclomatic complexity دي metric.')}</${P}>
           <${Sort} id="met" bins=${[['M', 'metric'], ['I', 'indicator']]} items=${A ? [
             ['الـ Code coverage', 0], ['الـ Defect density', 1], ['الـ Cohesion', 0], ['الـ Defect removal rate', 1], ['الـ Cyclomatic complexity', 0], ['الـ Stability', 1], ['الـ Order of growth', 0], ['الـ Defect age profile', 1]
           ] : [
             ['Code coverage', 0], ['Defect density', 1], ['Cohesion', 0], ['Defect removal rate', 1], ['Cyclomatic complexity', 0], ['Stability', 1], ['Order of growth', 0], ['Defect age profile', 1]
           ]} />
-        `, { sec: t('Q3(b) metrics', 'سؤال Q3(b) الـ metrics') }),
+        `, { sec: t('Q3(b) metrics', 'سؤال Q3(b)‎ الـ metrics') }),
         page(html`
           <${Def}>${X('<b>The 9 metrics</b>: code coverage, bugs per line of code, cyclomatic complexity, function point analysis, number of classes and interfaces, cohesion, coupling, order of growth, source lines of code.',
             '<b>الـ 9 metrics</b> هما:<span class="ltr">code coverage, bugs per line of code, cyclomatic complexity, function point analysis, number of classes and interfaces, cohesion, coupling, order of growth, source lines of code</span>')}</${Def}>
@@ -1662,13 +1662,13 @@
         // ═════ cyclomatic complexity
         page(html`
           <${Tag}>${t('Midterm 2026/27 · Lecture 4', 'ميدترم 2026/27 · محاضرة 4')}</${Tag}>
-          <${H2}>${t('V(G) three ways', 'الـ V(G) بتلات طرق')}</${H2}>
+          <${H2}>${t('V(G) three ways', 'الـ V(G)‎ بتلات طرق')}</${H2}>
           <${VG} />
         `, { sec: t('Cyclomatic complexity', 'الـ Cyclomatic complexity') }),
         page(html`
           <${Tag} ours=${true}>${t('Variant · ours: three IFs in a row', 'نسخة تانية · من عندنا: تلات IFs ورا بعض')}</${Tag}>
           <${Calc} id="paths" probs=${[
-            { tab: 'basis', en: 'How many <b>basis-path</b> tests does V(G) ask for?', ar: 'الـ V(G) بتطلب كام test للـ <b>basis paths</b>؟', ans: 4, tol: 0, sol: 'V(G) = 4: 1-3-5-7 (0,0,0) · 1-2-3-5-7 (1,0,0) · 1-3-4-5-7 (0,1,0) · 1-3-5-6-7 (0,0,1)' },
+            { tab: 'basis', en: 'How many <b>basis-path</b> tests does V(G) ask for?', ar: 'الـ V(G)‎ بتطلب كام test للـ <b>basis paths</b>؟', ans: 4, tol: 0, sol: 'V(G) = 4: 1-3-5-7 (0,0,0) · 1-2-3-5-7 (1,0,0) · 1-3-4-5-7 (0,1,0) · 1-3-5-6-7 (0,0,1)' },
             { tab: 'branch', en: 'How many tests give <b>branch</b> coverage?', ar: 'كام test بيعملوا <b>branch</b> coverage؟', ans: 2, tol: 0, sol: '(1,1,1) makes every IF true, (0,0,0) every IF false: <b>2</b>' },
             { tab: t('all paths', 'كل الـ paths'), en: 'How many <b>complete paths</b> from 1 to 7?', ar: 'فيه كام <b>path كامل</b> من 1 لـ 7؟', ans: 8, tol: 0, sol: 'each IF doubles the routes: 2 × 2 × 2 = <b>8</b>, more than V(G)' }
           ]} />
@@ -1728,7 +1728,7 @@
             ['الـ CC', 'بتلات طرق لازم يطلعوا نفس الرقم: الـ <bdi dir="ltr">E − N + 2P</bdi>، أو الـ predicate nodes زائد 1، أو الـ regions مع اللي برة.'],
             ['هيد فيرست', 'والـ P دي إيه؟'],
             ['الـ CC', 'عدد الـ connected components. برنامج واحد يعني graph واحد، فالـ P بواحد، والميدترم كتبني edges ناقص nodes زائد 2.'],
-            ['هيد فيرست', 'يعني لو الـ V(G) بتلاتة، يبقى 3 tests لأي coverage؟'],
+            ['هيد فيرست', 'يعني لو الـ V(G)‎ بتلاتة، يبقى 3 tests لأي coverage؟'],
             ['الـ CC', 'يعني 3 tests للـ basis paths. الـ branch coverage لـ <code>foo()</code> محتاجة 2 بس. ماتخلطش بيننا.']
           ] : [
             ['Head First', 'You appear in Lecture 4 and again in Lecture 6. Which is the real you?'],
@@ -1887,7 +1887,7 @@
             'الـ EP test من كل class، والـ boundaries كل حافة واللي بعدها. وفي <bdi dir="ltr">&gt; 9000</bdi> الـ 9000 invalid.',
             'الـ <b>Static white box</b>: الـ formal review والـ standards (mandatory) والـ checklist.',
             'الـ coverage: الـ statement ثم الـ branch ثم الـ condition (كل التوافيق).',
-            'الـ <b>V(G)</b>:<span class="ltr">E − N + 2P = decisions + 1 = regions</span>',
+            'الـ <b>V(G)‎</b>:<span class="ltr">E − N + 2P = decisions + 1 = regions</span>',
             'المثلث: آخر IF بيكسب، والـ statement هي <bdi dir="ltr">(4,4,4) + (0,1,0)</bdi>.',
             'الـ <b>MM</b> مش بيـ subsume الـ statement، والـ <b>FP</b> فيه 14 pair منهم 3 errors.'
           ] : [

@@ -221,7 +221,7 @@
           <${P} small=${true}>${X('Equation (5.1) is called a <b>random variate generator</b> for the exponential, written X = F⁻¹(R).', 'المعادلة (5.1) اسمها <b>random variate generator</b> للـ exponential، وبتتكتب <bdi dir="ltr">X = F⁻¹(R)</bdi>.')}</${P}>
           <${UL} items=${A ? ['<b>الخطوة 4</b>: ولّد <bdi dir="ltr">R1, R2, R3, …</bdi> واحسب:' + L('Xi = F⁻¹(Ri) = −(1/λ) ln(1 − Ri)')] : ['<b>Step 4</b>: generate R1, R2, R3, … and compute Xi = F⁻¹(Ri) = −(1/λ) ln(1 − Ri).']} />
           <${Grow} />
-          <${Hand} red=${true}>${t('the minus sign is not decoration: ln(1 − R) < 0, so −(1/λ) ln(1 − R) ≥ 0', 'علامة السالب مش زينة: ln(1 − R) سالب، فالـ X بتطلع موجبة')}</${Hand}>
+          <${Hand} red=${true}>${t('the minus sign is not decoration: ln(1 − R) < 0, so −(1/λ) ln(1 − R) ≥ 0', 'علامة السالب مش زينة: ln(1 − R)‎ سالب، فالـ X بتطلع موجبة')}</${Hand}>
         `),
 
         // 6 · figure
@@ -267,7 +267,7 @@
           <${P} small=${true}>${X('Figure 5.1: a triangle rising from (0, 0) to a peak of height 1 at x = 1 and back to 0 at x = 2: <b>endpoints (0, 2), mode at 1</b>.', 'الشكل 5.1: مثلث طالع من <bdi dir="ltr">(0, 0)</bdi> لقمة ارتفاعها 1 عند <bdi dir="ltr">x = 1</bdi> ونازل لـ 0 عند <bdi dir="ltr">x = 2</bdi>: يعني <b>الأطراف <bdi dir="ltr">(0, 2)</bdi> والـ mode عند 1</b>.')}</${P}>
           <${Talk} who="dev">${X('A cdf made of two pieces? Then R has to pick a piece first.', 'الـ cdf طالع حتتين؟ يبقى الـ R لازم تختار الحتة الأول.')}</${Talk}>
           <${Grow} />
-          <${Hand} red=${true}>${t('area under the triangle: ½ × 2 × 1 = 1, as a pdf must be (ours)', 'مساحة المثلث ½ × 2 × 1 = 1، زي أي pdf (من عندنا)')}</${Hand}>
+          <${Hand} red=${true}>${t('area under the triangle: ½ × 2 × 1 = 1, as a pdf must be (ours)', 'مساحة المثلث ½ × ⁦2 × 1 = 1⁩، زي أي pdf (من عندنا)')}</${Hand}>
         `, { sec: t('Triangular', 'الـ Triangular') }),
         page(html`
           <${H2}>${t('Figure 5.1: the triangular density', 'الشكل 5.1: كثافة الـ triangular')}</${H2}>
@@ -372,7 +372,7 @@
           <${Tb} head=${['i', 'Ri', 'ln(1−Ri)/ln 0.5', 'Xi = 1 + ⌈… − 1⌉']} rows=${[['1', '0.932', '3.878', '4'], ['2', '0.105', '0.160 ‡', '1'], ['3', '0.687', '1.676', '2']]} hi=${3} />
           <${P} small=${true}>${X('‡ The notes print 0.166 for R2; the exact value is ln 0.895/ln 0.5 = 0.160. X2 = 1 either way: 1 + ⌈−0.840⌉ = 1 + 0 = 1.', '‡ النوتس كاتبة 0.166 للـ R2، والقيمة بالظبط 0.160. والـ X2 بتطلع 1 في الحالتين:' + L('1 + ⌈−0.840⌉ = 1 + 0 = 1'))}</${P}>
           <${Grow} />
-          <${Hand} red=${true}>${t('ln(1 − R), not ln R: ln 0.105 would give 4, not 1', 'ln(1 − R) مش ln R: لو استخدمت ln 0.105 هتطلع 4 مش 1')}</${Hand}>
+          <${Hand} red=${true}>${t('ln(1 − R), not ln R: ln 0.105 would give 4, not 1', 'ln(1 − R)‎ مش ln R: لو استخدمت ln 0.105 هتطلع 4 مش 1')}</${Hand}>
         `),
         page(html`
           <${H2}>${t('Example 5.6, step by step', 'مثال 5.6 خطوة بخطوة')}</${H2}>
@@ -551,7 +551,7 @@
           <${Bullets} items=${A ? [
             'كل الطرق بتفترض إن الـ uniform random numbers على <bdi dir="ltr">(0, 1)</bdi> جاهزة.',
             'الـ <b>inverse transform</b>: هات الـ cdf، ساويه بالـ R، حل لـ X. والـ <bdi dir="ltr">F⁻¹</bdi> مش <bdi dir="ltr">1/f</bdi>.',
-            'الـ exponential:' + L('X = −(1/λ) ln(1 − R)   أو   −(1/λ) ln R'),
+            'الـ exponential:' + L('X = −(1/λ) ln(1 − R)‎   أو   −(1/λ) ln R'),
             'الـ uniform:' + L('X = a + (b − a)R'),
             'الـ triangular:' + L('√(2R) if R ≤ 1/2;   2 − √(2(1 − R)) if R > 1/2'),
             'في الـ discrete لو <bdi dir="ltr">r(i−1) < R ≤ ri</bdi> يبقى <bdi dir="ltr">X = xi</bdi>، وفي الـ discrete uniform بنقرّب <bdi dir="ltr">Rk</bdi> لفوق.',

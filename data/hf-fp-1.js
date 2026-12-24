@@ -761,7 +761,7 @@
             ['<code>readASCII()</code>', 'reads ascii.txt: <code>fgets</code> for the header, then <code>fscanf</code> until it returns <code>EOF</code>']
           ], ['33%', '67%'])}
           <${P} small=${true}>${X('‡ The slides name readS() and readASCII() <code>read()</code>. <b>Activity (1) / Quiz (1)</b>: redo slides 38–53 in C++.',
-            '‡ في السلايدز الـ readS() والـ readASCII() الاتنين اسمهم <code>read()</code>. والـ <b>Activity (1)</b> أو الـ <b>Quiz (1)</b>: أعد كتابة كل أمثلة C من slide 38 لـ 53 كبرامج <bdi dir="ltr">C++‎</bdi>.')}</${P}>
+            '‡ في السلايدز الـ readS()‎ والـ readASCII()‎ الاتنين اسمهم <code>read()</code>. والـ <b>Activity (1)</b> أو الـ <b>Quiz (1)</b>: أعد كتابة كل أمثلة C من slide 38 لـ 53 كبرامج <bdi dir="ltr">C++‎</bdi>.')}</${P}>
         `, { sec: t('Full methods', 'الـ Full methods') }),
 
         // 40 · ascii figure

@@ -217,7 +217,7 @@
             <div><span>${X('B-tree', 'الـ B-tree')}</span><b>O(log<sub>k</sub> N)</b></div>
             <div className="hf-fp5-best"><span>${X('Hashing', 'الـ Hashing')}</span><b>O(1)</b></div>
           </div>
-          <${Hand} arrow="up" red=${true}>${t("O(1): the time doesn't grow with N. One computation, straight to the address.", 'الـ O(1) معناها إن الوقت مبيزيدش مع N: حسبة واحدة وتروح للـ address على طول.')}</${Hand}>
+          <${Hand} arrow="up" red=${true}>${t("O(1): the time doesn't grow with N. One computation, straight to the address.", 'الـ O(1)‎ معناها إن الوقت مبيزيدش مع N: حسبة واحدة وتروح للـ address على طول.')}</${Hand}>
           <${Grow} />
           <${Box} kind="brain"><p className="hf-p small">${X('A file grows from a thousand keys to a million. Which of the three searches barely notices?',
             'الـ file كبر من ألف key لمليون. أنهي search من التلاتة مش هيحس بالفرق تقريبًا؟')}</p></${Box}>

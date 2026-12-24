@@ -2192,7 +2192,7 @@ window.ICFLOW = window.ICFLOW || (function () {
     const [m, setM] = useState(0), [x, setX] = useState(5), [y, setY] = useState(3), F = ['', 'int', 'float'][m];
     const v = n => m === 0 ? '"' + n + '"' : m === 1 ? '' + n : n + '.0', T = ['str (text)', 'int', 'float'][m], out = m === 0 ? '' + x + y : m === 1 ? '' + (x + y) : (x + y) + '.0';
     const ln = (a, s) => html`${a} = ${F && html`<i>${F}(</i>`}input("${s}: ")${F && html`<i>)</i>`}${'\n'}`;
-    const E = ['<b>input() gives text</b>, so + joins the two texts.', '<b>int()</b> changes each text to a whole number, so + adds.', '<b>float()</b> changes each text to a decimal number. This is what the labs write.'], A = ['اللي بييجي من <b>input نص</b>، فعلامة + بتلزق النصين جنب بعض.', 'هنا <b>int()</b> حوّلت كل نص لرقم صحيح، فعلامة + جمعت.', 'هنا <b>float()</b> حوّلت كل نص لرقم عشري. وده اللي المعمل بيكتبه.'];
+    const E = ['<b>input() gives text</b>, so + joins the two texts.', '<b>int()</b> changes each text to a whole number, so + adds.', '<b>float()</b> changes each text to a decimal number. This is what the labs write.'], A = ['اللي بييجي من <b>input نص</b>، فعلامة + بتلزق النصين جنب بعض.', 'هنا <b>int()‎</b> حوّلت كل نص لرقم صحيح، فعلامة + جمعت.', 'هنا <b>float()‎</b> حوّلت كل نص لرقم عشري. وده اللي المعمل بيكتبه.'];
     return html`<figure className="fig"><div className="fig-stage"><div className="icv9-w" dir="ltr">
       <pre className="icv9-code">${ln('x', 'First')}${ln('y', 'Second')}print(x + y)</pre>
       <div className="icv9-bt">${['input()', 'int(input())', 'float(input())'].map((b, j) => html`<button key=${j} aria-pressed=${String(j === m)} onClick=${() => setM(j)}>${b}</button>`)}</div>

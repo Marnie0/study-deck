@@ -985,7 +985,7 @@
       : L0[0] === 't' ? { en: '(t) traverse: displays from the top down to index 0.', ar: 'الـ (t) بيعمل traverse، يعني بيعرض من الـ top نازل لحد index 0.' }
       : { en: '(e) exit: the program ends.', ar: 'الـ (e) بيعمل exit والبرنامج بيخلص.' };
     return html`<figure className="fig dsv2"><div className="fig-stage">
-      <div className="dsv2-modes" role="group"><span className="dsv2-lbl">cin &gt;&gt; size;</span>${[2, 3, 4, 5].map(k => html`<button key=${k} className="fig-btn" aria-pressed=${String(size === k)} onClick=${() => reset(k)}>${k}</button>`)}</div>
+      <div className="dsv2-modes" role="group"><span className="dsv2-lbl">cin >> size;</span>${[2, 3, 4, 5].map(k => html`<button key=${k} className="fig-btn" aria-pressed=${String(size === k)} onClick=${() => reset(k)}>${k}</button>`)}</div>
       <div className="dsv2-row"><${VStack} key=${size} title=${'new int[' + size + ']'} vals=${fill(st.a, size)} top=${top} cls=${cls} /></div>
       <div className="dsv2-row dsv2-mid"><input className="dsv2-in" style=${{ width: '64px' }} inputMode="numeric" value=${v} onChange=${e => setV(e.target.value)} aria-label="Value to push" disabled=${st.done} />
         <button className="fig-btn solid" onClick=${() => act('i')} disabled=${st.done}>(i) push</button>

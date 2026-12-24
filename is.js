@@ -7724,7 +7724,7 @@ COURSES.is = {
       "<b>Primary function</b>: to <b>apply the power of the computer</b> to give <b>individuals, workgroups, and the entire enterprise</b> the ability to <b>solve problems and perform specific tasks</b>.",
       "<b>How it works with the rest</b>: application programs interact with <b>systems software</b>; systems software then directs computer <b>hardware</b> to perform the necessary tasks. The application never drives the hardware by itself.",
       "<b>In the summary slide</b>: application software helps users solve particular problems, while systems software coordinates the activities of hardware and programs.",
-      "Application software can be classified in <b>two ways</b>: (1) by <b>who it is made for and who owns it</b>: proprietary or off-the-shelf (Figure 4.13); (2) by <b>sphere of influence</b>: personal, workgroup, enterprise (the application row of Table 4.1, below)."
+      "Application software can be classified in <b>two ways</b>: (1) by <b>who it is made for and who owns it</b>: proprietary or off-the-shelf (Figure 4.13); (2) by <b>sphere of influence</b>: personal, workgroup, enterprise (the application row of Table 4.1, above)."
      ],
      "table": [
       [
@@ -13553,7 +13553,7 @@ COURSES.is = {
       "<b>Database</b>: describes a collection of data organized in a manner that allows <b>access, retrieval, and use</b> of that data.",
       "<b>Database Management System (DBMS)</b>: software that allows you to use a computer to: (1) <b>create</b> a database; (2) <b>add, change, and delete</b> data in the database; (3) <b>ask and answer questions</b> concerning the data in the database; (4) <b>create forms and reports</b> using the data in the database.",
       "<b>Microsoft Access</b> is a Database Management Program. It uses a <b>rows and columns</b> format and lets us manage our information in <b>one database file</b>. It is a powerful program to create and manage our database, with many built-in features to help construct and view the information.",
-      "Inside Access there are <b>four major objects</b>: Tables, Queries, Forms and Reports (table below)."
+      "Inside Access there are <b>four major objects</b>: Tables, Queries, Forms and Reports (table above)."
      ],
      "table": [
       [
@@ -13816,7 +13816,7 @@ COURSES.is = {
     {
      "h": "The Online Sales System ERD, and turning an ERD into tables",
      "pts": [
-      "Labs 7 and 8 show a second style of ERD, <b>tables with PK and FK</b>. <b>PK</b> = primary key, <b>FK</b> = foreign key (a column that holds the primary key of another table). The table below lists the four boxes.",
+      "Labs 7 and 8 show a second style of ERD, <b>tables with PK and FK</b>. <b>PK</b> = primary key, <b>FK</b> = foreign key (a column that holds the primary key of another table). The table above lists the four boxes.",
       "Reading the line ends ‡: a <b>crow's foot</b> (three toes) means many, a <b>bar</b> means one, a <b>circle</b> means zero is allowed.",
       "<b>Customer to Order</b>: one customer has zero or many orders; an order has exactly one customer. <b>Store to Order</b>: the same, one store, zero or many orders. <b>Order to Product</b>: an order has one or many products; a product row belongs to zero or one order.",
       "Two slips on that slide: the box title is written \"Cutomer\" (Customer), and because Product holds a single OrderID, the same product row can never be in two orders. The Lab 8 query uses the opposite, more natural design: Orders holds ProductId, so one product can be in many orders ‡.",

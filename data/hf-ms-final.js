@@ -654,7 +654,7 @@
           <${H2}>${t('Lecture 2 · the queue table', 'المحاضرة 2 · جدول الـ queue')}</${H2}>
           <${Def}>${X('A queueing system is described by its <b>calling population</b>, <b>arrival rate</b>, <b>service mechanism</b>, <b>system capacity</b> and <b>queueing discipline</b>. Notation A/B/c/N/K (M exponential, D constant, Eₖ Erlang, GI general).', 'الـ queueing system بيتوصف بالـ <b>calling population</b> والـ <b>arrival rate</b> والـ <b>service mechanism</b> والـ <b>system capacity</b> والـ <b>queueing discipline</b>. والرموز ' + B('A/B/c/N/K') + ' (الـ M exponential والـ D constant).')}</${Def}>
           <${Code} lines=${[['arr(i) = arr(i−1) + IA(i)', t('first at 0', 'الأول عند 0')], ['begin = max(arr, prev end)'], ['end   = begin + service'], ['wait  = begin − arr'], ['in system = end − arr'], ['idle  = arr − prev end', t('if > 0', 'لو موجب')]]} />
-          ${kv(A ? [['الـ w̄', 'مجموع الانتظار ÷ N'], ['الـ p(wait)', 'عدد اللي استنوا ÷ N'], ['الـ p(idle)', 'وقت الـ idle ÷ وقت الـ run'], ['الـ IA̅', 'مجموع الـ IA ÷ <bdi dir="ltr">(N − 1)</bdi>'], ['الـ t̄', 'الوقت في الـ system ÷ N، ويساوي <bdi dir="ltr">w̄ + s̄</bdi>']]
+          ${kv(A ? [['الـ w̄', 'مجموع الانتظار ÷ N'], ['الـ p(wait)‎', 'عدد اللي استنوا ÷ N'], ['الـ p(idle)‎', 'وقت الـ idle ÷ وقت الـ run'], ['الـ IA̅', 'مجموع الـ IA ÷ <bdi dir="ltr">(N − 1)</bdi>'], ['الـ t̄', 'الوقت في الـ system ÷ N، ويساوي <bdi dir="ltr">w̄ + s̄</bdi>']]
             : [['w̄', 'Σ wait / N'], ['p(wait)', 'number who waited / N'], ['p(idle)', 'idle time / run time'], ['IA̅', 'Σ IA / (N − 1)'], ['t̄', 'Σ time in system / N = w̄ + s̄']])}
         `, { sec: lecSec(2, 'Queues and inventory', 'الـ queues والـ inventory') }),
 
@@ -688,8 +688,8 @@
           <${P} small=${true}>${X('The grocery (slides 15–16): 100 customers, Σ IA 415, Σ service 317, Σ wait 174, Σ in system 491, idle 101, the run ends at 418, 46 waited.', 'البقالة (سلايد 15 و16): 100 زبون، ومجموع الـ IA بـ 415، والخدمة 317، والانتظار 174، والوقت في الـ system بـ 491، والـ idle بـ 101، والـ run بيخلص عند 418، و46 استنوا.')}</${P}>
           <${Pick} id="l2g" rows=${[
             { q: t('w̄, the average wait?', 'الـ w̄ (متوسط الانتظار) كام؟'), o: ['1.74', '3.78', '4.91'], a: 0, w: t('174/100. 3.78 is the wait of those who waited (174/46).', 'هو 174 على 100. والـ 3.78 دي انتظار اللي استنوا بس (174 على 46).') },
-            { q: t('p(idle)?', 'الـ p(idle) كام؟'), o: ['0.24', '0.76', '1.01'], a: 0, w: t('101/418, idle over run time. 0.76 is the busy share.', 'هو 101 على 418. والـ 0.76 دي نسبة الشغل.') },
-            { q: t('Average time between arrivals?', 'متوسط الوقت بين الوصول؟'), o: ['4.19', '4.15', '4.5'], a: 0, w: t('415/99: divide by N − 1. 4.5 is E(τ), the expected value.', 'هو 415 على 99. والـ 4.5 دي القيمة المتوقعة E(τ).') },
+            { q: t('p(idle)?', 'الـ p(idle)‎ كام؟'), o: ['0.24', '0.76', '1.01'], a: 0, w: t('101/418, idle over run time. 0.76 is the busy share.', 'هو 101 على 418. والـ 0.76 دي نسبة الشغل.') },
+            { q: t('Average time between arrivals?', 'متوسط الوقت بين الوصول؟'), o: ['4.19', '4.15', '4.5'], a: 0, w: t('415/99: divide by N − 1. 4.5 is E(τ), the expected value.', 'هو 415 على 99. والـ 4.5 دي القيمة المتوقعة E(τ)‎.') },
             { q: t('t̄, the average time in the system?', 'الـ t̄ (الوقت في الـ system) كام؟'), o: ['4.91', '1.74', '3.17'], a: 0, w: t('491/100 = w̄ + s̄ = 1.74 + 3.17.', 'هو 491 على 100، ويساوي ' + B('1.74 + 3.17') + '.') }]} />
         `),
         // 15 · L3 must-know (1): random variables
@@ -835,7 +835,7 @@
             ['الـ χ² fit', B('Eᵢ = n·pᵢ ≥ 5') + ' (ادمج الصغيرة)، و' + B('df = k − s − 1') + '، ونرفض لو ' + B('χ₀² > χ²α,df')],
             ['الـ K-S fit', B('D = max|F(x) − Sɴ(x)|') + '، للعينات الصغيرة ومن غير parameters متقدّرة، وفوق 35 بيبقى ' + B('1.36/√N')],
             ['الأخطاء', 'الـ Type I (α) إنك ترفض H₀ صح، والـ Type II (β) إنك تسيب H₀ غلط'],
-            ['الاعتماد', B('ρ = cov/(σ₁σ₂)') + ' بين −1 و 1، والـ AR(1) والـ EAR(1) فيهم ' + B('ρₕ = φʰ')]]
+            ['الاعتماد', B('ρ = cov/(σ₁σ₂)') + ' بين −1 و 1، والـ AR(1)‎ والـ EAR(1)‎ فيهم ' + B('ρₕ = φʰ')]]
             : [['Raw data', 'X̄ = ΣXᵢ/n, S² = (ΣXᵢ² − nX̄²)/(n − 1)'], ['Grouped', 'X̄ = Σfⱼxⱼ/n, S² = (Σfⱼxⱼ² − nX̄²)/(n − 1)'],
             ['Estimators', 'Poisson α̂ = X̄; exponential λ̂ = 1/X̄; normal μ̂ = X̄, σ̂² = S²; lognormal: the same after taking ln'],
             ['χ² fit', 'Eᵢ = n·pᵢ ≥ 5 (merge small cells); df = k − s − 1; reject if χ₀² &gt; χ²α,df'],
@@ -916,7 +916,7 @@
 
         // 34 · L8 figure
         page(html`
-          <${Fig} name="ms-cake-model" head=${t('Figure 8-6: set x and d', 'الشكل 8-6: غيّر الـ x والـ d')} />
+          <${Fig} name="ms-cake-model" head=${t('Figure 8-6: set x and d', 'الشكل ⁦8-6⁩: غيّر الـ x والـ d')} />
         `),
 
         // 35 · L8 trap and quick check
@@ -1054,7 +1054,7 @@
 
         // 47 · lognormal: the paper
         page(html`
-          <${H2}>${t('Problem 5 · lognormal estimate (Final 2024/25 Q3-a(ii))', 'المسألة 5 · تقدير الـ lognormal (سؤال 3-a(ii) في 2024/25)')}</${H2}>
+          <${H2}>${t('Problem 5 · lognormal estimate (Final 2024/25 Q3-a(ii))', 'المسألة 5 · تقدير الـ lognormal (سؤال 3-a(ii)‎ في 2024/25)')}</${H2}>
           <${P} small=${true}>${X('Take ln of each return, <b>rounded to 1 decimal</b> like the notes; then μ̂ = the mean of the logs and σ̂² = their S².', 'خد الـ ln لكل return و<b>قرّبه لرقم عشري واحد</b> زي الـ notes، وبعدين الـ μ̂ هو متوسط الـ logs والـ σ̂² هو الـ S² بتاعهم.')}</${P}>
           <${Grid} id="logP" sets=${[{ tab: 'p', head: ['X', 'ln X', '(ln X)²', 'X', 'ln X', '(ln X)²'],
             rows: [[18.8, 2.9, 37.4, 3.6], [27.9, 3.3, 5.0, 1.6], [21.0, 3.0, 22.9, 3.1], [6.1, 1.8, 1.0, 0.0], [3.1, 1.1, 8.3, 2.1]].map(([x1, l1, x2, l2]) => [x1.toFixed(1), { a: l1, tol: 0.051, s: l1.toFixed(1) }, { a: +(l1 * l1).toFixed(2), tol: 0.06 }, x2.toFixed(1), { a: l2, tol: 0.051, s: l2.toFixed(1) }, { a: +(l2 * l2).toFixed(2), tol: 0.06 }]),

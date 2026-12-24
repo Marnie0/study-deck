@@ -2542,7 +2542,7 @@
         ${N(K, k => (2 * k + 1) * 200 <= 4000 && html`<path key=${k} d=${`M${S.X((2 * k + 1) * 200)} ${S.Y(0)} V${S.Y(1 / (2 * k + 1))}`} stroke="var(--k-mm)" strokeWidth="3.5" />`)}</svg>
       <${Sl} label="sines" min="1" max="10" v=${K} set=${setOv} /></div>
       <${Cap} en=${'Any digital signal can be decomposed into sine waves of different amplitude, frequency and phase that add back to the original. A 200 Hz square(ish) wave is made of sinusoids at 200, 600, 1000 Hz … (odd multiples): this is also how additive synthesis works. ' + (ov == null ? steps[i].en : `Now ${K} sine${K > 1 ? 's' : ''}.`)}
-        ar=${'أي digital signal ممكن نفككها لـ sine waves بـ amplitudes و frequencies و phases مختلفة، ولما نجمعهم ترجع الأصلية. الـ square(ish) wave اللي بـ <bdi dir="ltr">200 Hz</bdi> متكونة من sinusoids عند<span class="ltr">200, 600, 1000 Hz … (odd multiples)</span>وده برضه اللي بيعمله الـ additive synthesis. ' + (ov == null ? steps[i].ar : `دلوقتي فيه ${K} sines.`)} showAr=${ar} />
+        ar=${'أي digital signal ممكن نفككها لـ sine waves بـ amplitudes و frequencies و phases مختلفة، ولما نجمعهم ترجع الأصلية. الـ square(ish)‎ wave اللي بـ <bdi dir="ltr">200 Hz</bdi> متكونة من sinusoids عند<span class="ltr">200, 600, 1000 Hz … (odd multiples)</span>وده برضه اللي بيعمله الـ additive synthesis. ' + (ov == null ? steps[i].ar : `دلوقتي فيه ${K} sines.`)} showAr=${ar} />
       <${Bar} steps=${steps} i=${ov == null ? i : steps.length - 1} ctl=${wrap} /></figure>`;
   }
 

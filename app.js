@@ -2,19 +2,21 @@
 // try a mirror before starting, and show a clear message if nothing works.
 (function () {
   const MIRRORS = {
+    // the exact published files: the browser refuses a copy whose content differs from its hash
     React: ['https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js', 'https://unpkg.com/react@18.3.1/umd/react.production.min.js'],
     ReactDOM: ['https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js', 'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js'],
     htm: ['https://unpkg.com/htm@3.1.1/dist/htm.umd.js', 'https://cdnjs.cloudflare.com/ajax/libs/htm/3.1.1/htm.umd.js']
   };
+  const SRI = window.SRI || {};
   const fail = () => { document.getElementById('root').innerHTML = '<p class="boot">The page couldn’t load its code. Check your internet connection, then refresh.</p>'; };
-  const loadOne = (urls, i, done) => {
-    if (i >= urls.length) return fail();
-    const s = document.createElement('script'); s.src = urls[i];
-    s.onload = done; s.onerror = () => { s.remove(); loadOne(urls, i + 1, done); };
+  const loadOne = (g, i, done) => {
+    const urls = MIRRORS[g]; if (i >= urls.length) return fail();
+    const s = document.createElement('script'); s.src = urls[i]; if (SRI[g]) { s.crossOrigin = 'anonymous'; s.integrity = SRI[g]; }
+    s.onload = done; s.onerror = () => { s.remove(); loadOne(g, i + 1, done); };
     document.head.appendChild(s);
   };
   const missing = ['React', 'ReactDOM', 'htm'].filter(g => !window[g]);
-  const next = () => { const g = missing.shift(); if (!g) return start(); loadOne(MIRRORS[g], 0, () => window[g] ? next() : fail()); };
+  const next = () => { const g = missing.shift(); if (!g) return start(); loadOne(g, 0, () => window[g] ? next() : fail()); };
   next();
 })();
 
@@ -22,13 +24,18 @@ function start() {
   const { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback } = React;
   const html = htm.bind(React.createElement);
   const C = window.COURSES = window.COURSES || {};   // filled course by course as data/<id>.js files load
-  const M = window.MANIFEST || {};                   // names and counts only, loaded up front
+  const M = Object.assign(Object.create(null), window.MANIFEST);   // names and counts only, loaded up front; no inherited names, so a link like #constructor is not taken for a course
   // each level lists its courses as [id, elective]; ORDER is the level on screen, set by App on every render
   const LEVELS = [
     { id: 'l1', name: 'Level 1', sem: 'Semester 1', order: [['ics', 0], ['cp', 0], ['calc', 0], ['phy', 0], ['is', 0], ['ba', 0], ['hr', 0]] },
+    { id: 'l1s2', name: 'Level 1', sem: 'Semester 2', order: [['oop', 0], ['db', 0], ['logic', 0], ['stat', 0], ['la', 0], ['eng', 0]] },
     { id: 'l2', name: 'Level 2', sem: 'Semester 1', order: [['dm', 0], ['or', 0], ['ds', 0], ['web', 0], ['micro', 0], ['sa', 0]] },
     { id: 'l3', name: 'Level 3', sem: 'Semester 1', order: [['compiler', 0], ['os', 0], ['mm', 0], ['qa', 0], ['hci', 1], ['fp', 1], ['ms', 1]] }
   ].map(v => Object.assign(v, { order: v.order.filter(([k]) => M[k]) })).filter(v => v.order.length);
+  // the picker: each level once, with both of its semesters; a semester without courses yet shows as "Soon"
+  const YEARS = [...new Set(LEVELS.map(v => v.name))].map(name => ({ name, sems: ['Semester 1', 'Semester 2'].map(sem => ({ sem, v: LEVELS.find(x => x.name === name && x.sem === sem) || null })) }));
+  // a level opens on the semester last used in it
+  const semOf = y => { const has = y.sems.filter(x => x.v), id = store.get('semof', {})[y.name]; return (has.find(x => x.v.id === id) || has[0]).v.id; };
   const levelOf = k => LEVELS.find(v => v.order.some(o => o[0] === k));
   let LEVEL = LEVELS.find(v => v.id === 'l3') || LEVELS[0];
   let ORDER = LEVEL ? LEVEL.order : [];
@@ -138,8 +145,10 @@ function start() {
   const quizById = k => memo['m' + k] || (memo['m' + k] = new Map(quizOf(k).map(q => [q.id, q])));
   const lecTitle = (k, n) => (M[k].lectures.find(l => l.n === n) || {}).title || '';
   // cards and Q&A are plain text, except the ones with maths (the build turns TeX into MathML)
-  const hasMath = s => typeof s === 'string' && s.includes('<math');
-  const Tx = ({ t, max }) => hasMath(t) ? html`<${H} h=${t} />` : max && t.length > max ? t.slice(0, max - 2) + '…' : t;
+  // cards and Q&A are plain text or HTML: HTML has a closed formatting tag, a <br> or an entity. "cout<<b;" and "<attribute list>" stay text
+  const HTMLISH = /<math[ >]|<\/(?:b|i|u|em|strong|code|pre|sub|sup|span|bdi|ul|ol|table)>|<br\s*\/?>|&(?:lt|gt|amp|nbsp|#\d+);/;
+  const isHtml = s => typeof s === 'string' && HTMLISH.test(s);
+  const Tx = ({ t, max }) => isHtml(t) ? html`<${H} h=${t} />` : max && t.length > max ? t.slice(0, max - 2) + '…' : t;
   // a course taught in Arabic (Human Rights, rtl in its data) has Arabic main text: those pieces run right to left on their own
   const isRtl = k => !!(M[k] && M[k].rtl);
   const dirOf = s => /^(<[^>]*>|[^A-Za-z\u0600-\u06FF])*[\u0600-\u06FF]/.test(s) ? 'rtl' : undefined;
@@ -303,6 +312,9 @@ function start() {
   /* ── course data loads on demand ── */
   // the hosted build lists a content hash per data file, so a file's URL changes only when its content does and browsers can cache it for good
   const dataUrl = name => 'data/' + name + '.js' + (window.DATA_V && window.DATA_V[name] ? '?v=' + window.DATA_V[name] : '');
+  // files that will be needed one after the other start downloading together; loadScript then finds them ready
+  const preloaded = new Set();
+  const preload = names => names.forEach(n => { const u = dataUrl(n); if (preloaded.has(u) || scriptOnce[u]) return; preloaded.add(u); const l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = u; document.head.appendChild(l); });
   const pending = {};
   function loadCourse(k) {
     if (C[k]) return Promise.resolve();
@@ -387,7 +399,7 @@ function start() {
   /* ════════════ APP ════════════ */
   function App() {
     const [nav, setNav] = useState(() => {
-      const hash = decodeURIComponent(location.hash.slice(1));
+      let hash = ''; try { hash = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a broken link (#%) opens the home page */ }
       if (M[hash]) return { view: 'course', course: hash, mode: 'path' };
       const saved = store.get('nav2', null);
       if (saved && (saved.view === 'shelf' || (saved.view === 'midterm' && MIDS.length) || (saved.view === 'final' && FINS.length) || saved.view === 'videos' || (saved.view === 'course' && M[saved.course]))) return saved;
@@ -398,10 +410,14 @@ function start() {
     const [lang, setLang] = usePersist('lang', 'en');
     LANG = lang;
     const [levelId, setLevel] = usePersist('level', 'l3');
+    // a first visit asks for the level; someone who already picked one or opened a course is not asked
+    const [asking, setAsking] = useState(() => LEVELS.length > 1 && store.get('level', null) == null && store.get('last', null) == null);
     // an open course shows its own level; otherwise the one picked on the home page
     LEVEL = (nav.view === 'course' && levelOf(nav.course)) || (nav.view === 'midterm' && MIDS.length && revLevel(MIDS, levelId)) || (nav.view === 'final' && FINS.length && revLevel(FINS, levelId)) || LEVELS.find(v => v.id === levelId) || LEVELS[LEVELS.length - 1];
     ORDER = LEVEL.order;
     useEffect(() => { if (LEVEL.id !== levelId) setLevel(LEVEL.id); }, [LEVEL.id]);
+    useEffect(() => { if (!asking) store.set('semof', Object.assign({}, store.get('semof', {}), { [LEVEL.name]: LEVEL.id })); }, [LEVEL.id, asking]);
+    useEffect(() => { if (asking && nav.view === 'course') setAsking(false); }, [asking, nav.view]);
     useEffect(() => { releaseExcept(new Set(LEVEL.order.map(o => o[0]).concat(nav.course ? [nav.course] : []))); }, [LEVEL.id]);
     const [, setArTick] = useState(0);
     useEffect(() => {
@@ -450,7 +466,15 @@ function start() {
 
     const openSearch = () => setSearching(true);
     const inCourse = nav.view === 'course' && M[nav.course];
-    const bar = { go, openSearch, theme, lang, setLang, setLevel };
+    // a course belongs to one semester, so switching inside it goes home; a revision or videos page stays if the new semester has one
+    const pickLevel = id => {
+      const v = LEVELS.find(x => x.id === id), has = f => v.order.some(o => f(M[o[0]]));
+      const stay = nav.view === 'midterm' ? has(m => m.mid) : nav.view === 'final' ? has(m => m.fin) : nav.view === 'videos' ? has(m => (m.videos || []).length) : false;
+      store.set('level', id); setLevel(id); setAsking(false);
+      if (nav.view !== 'shelf' && !stay) setNav(n => Object.assign({}, n, { view: 'shelf' }));
+      if (nav.view !== 'shelf') window.scrollTo(0, 0);
+    };
+    const bar = { go, openSearch, theme, lang, setLang, pickLevel };
 
     return html`
       <div className="app" key="app">
@@ -459,6 +483,7 @@ function start() {
           : nav.view === 'midterm' && MIDS.length ? html`<${RevPage} key="mid" bar=${bar} kd=${KD.mid} />`
           : nav.view === 'final' && FINS.length ? html`<${RevPage} key="fin" bar=${bar} kd=${KD.fin} />`
           : nav.view === 'videos' && levelVideos().length ? html`<${VideosPage} key="videos" bar=${bar} />`
+          : asking ? html`<${Welcome} key="welcome" bar=${bar} />`
           : html`<${Home} bar=${bar} />`}
       </div>
       ${searching && html`<${Search} key="search" close=${() => setSearching(false)} go=${p => { setSearching(false); navigate(p); }} />`}
@@ -467,12 +492,60 @@ function start() {
 
   /* ════════════ TOP BAR ════════════ */
   const lastLec = k => { const n = store.get('lastlec:' + k, null); return M[k].lectures.some(l => l.n === n) ? n : undefined; };
-  function Topbar({ bar, cur, children }) {
+  const count = v => v.order.length + ' course' + (v.order.length === 1 ? '' : 's');
+  /* the level on screen, on every page: opens a small menu with every level and semester */
+  function LevelMenu({ pickLevel }) {
+    const [open, setOpen] = useState(false), box = useRef(null), btn = useRef(null);
+    useEffect(() => {
+      if (!open) return;
+      const out = e => { if (!box.current.contains(e.target)) setOpen(false); };
+      const esc = e => { if (e.key === 'Escape') { setOpen(false); btn.current.focus(); } };
+      document.addEventListener('pointerdown', out); document.addEventListener('focusin', out); document.addEventListener('keydown', esc);
+      return () => { document.removeEventListener('pointerdown', out); document.removeEventListener('focusin', out); document.removeEventListener('keydown', esc); };
+    }, [open]);
+    return html`<div className="lvm" ref=${box}>
+      <button ref=${btn} className="lvm-b" aria-expanded=${String(open)} aria-label=${'Change level or semester, now ' + LEVEL.name + ', ' + LEVEL.sem} onClick=${() => setOpen(o => !o)}>${LEVEL.name} · ${LEVEL.sem.replace('Semester', 'Sem')}<i aria-hidden="true">▾</i></button>
+      ${open && html`<div className="lvm-pop">${YEARS.map(y => html`<div key=${y.name} role="group" aria-label=${y.name}><b>${y.name}</b>${y.sems.map(({ sem, v }) => html`<button key=${sem} disabled=${!v} aria-pressed=${String(v === LEVEL)} onClick=${() => { setOpen(false); if (v !== LEVEL) pickLevel(v.id); }}>${sem}<small>${v ? count(v) : 'Soon'}</small></button>`)}</div>`)}</div>`}
+    </div>`;
+  }
+  /* home: the level first, then its semester */
+  function LevelPick({ pickLevel }) {
+    const y = YEARS.find(x => x.name === LEVEL.name);
+    return html`<div className="lvls">
+      <div className="lv-y" role="group" aria-label="Level">${YEARS.map(x => html`<button key=${x.name} aria-pressed=${String(x === y)} onClick=${() => { if (x !== y) pickLevel(semOf(x)); }}>${x.name}</button>`)}</div>
+      <div className="lv-s" role="group" aria-label=${'Semester of ' + y.name}>${y.sems.map(({ sem, v }) => html`<button key=${sem} disabled=${!v} aria-pressed=${String(v === LEVEL)} onClick=${() => { if (v !== LEVEL) pickLevel(v.id); }}><b>${sem}</b><span>${v ? count(v) : 'Soon'}</span></button>`)}</div>
+    </div>`;
+  }
+  /* the first visit: which level, then which semester (asked only when the level has two ready) */
+  function Welcome({ bar }) {
+    const [y, setY] = useState(null), head = useRef(null);
+    useEffect(() => { if (y && head.current) head.current.focus(); }, [y]);
+    const names = v => v.order.map(o => M[o[0]].short).join(', ');
+    return html`<div className="page home-page">
+      <${Topbar} bar=${bar} cur=${null} plain=${true} />
+      <main className="content home wel">
+        <p className="hello-k">${y ? y.name : 'Welcome to Study Deck'}</p>
+        <h1 ref=${head} tabIndex="-1">${y ? 'Which semester?' : 'Which level are you in?'}</h1>
+        <p className="wel-p">${y ? 'You can switch any time from the top of the page.' : 'You will see only its courses. You can change it any time.'}</p>
+        <div className="wel-g" key=${y ? y.name : 'levels'}>${y
+          ? y.sems.filter(x => x.v).map(({ sem, v }) => html`<button key=${sem} onClick=${() => bar.pickLevel(v.id)}><b>${sem}</b><span>${count(v)}</span><small>${names(v)}</small></button>`)
+          : YEARS.map(x => { const has = x.sems.filter(s => s.v); return html`<button key=${x.name} onClick=${() => has.length > 1 ? setY(x) : bar.pickLevel(has[0].v.id)}><b>${x.name}</b><span>${has.length > 1 ? has.length + ' semesters' : has[0].sem} · ${has.reduce((a, s) => a + s.v.order.length, 0)} courses</span><small>${has.map(s => names(s.v)).join(', ')}</small></button>`; })}</div>
+        ${y && html`<button className="linkbtn" onClick=${() => setY(null)}>← Another level</button>`}
+      </main></div>`;
+  }
+  function Topbar({ bar, cur, children, plain }) {
+    // where the courses do not all fit, the row starts at the open one
+    const pills = useRef(null);
+    useEffect(() => {
+      const show = () => { const n = pills.current, a = n && n.querySelector('[aria-current="true"]'); if (a) n.scrollLeft += a.getBoundingClientRect().left - n.getBoundingClientRect().left - (n.clientWidth - a.offsetWidth) / 2; };
+      show(); if (document.fonts && document.fonts.status === 'loading') document.fonts.ready.then(show);   // the names get wider once their font arrives
+    }, [cur]);
     const { go, openSearch, theme, lang, setLang } = bar;
     const open = k => k === cur ? go({ mode: 'path' }) : go({ view: 'course', course: k, mode: 'path', lec: lastLec(k), anchor: null, quizPreset: null, cardFocus: null, cardLec: null });
     return html`<header className="topbar">
       <button className="brand" onClick=${() => go({ view: 'shelf' })} aria-label="Study Deck home"><span className="logo" aria-hidden="true">S</span><b>Study Deck</b></button>
-      <nav className="cpills" aria-label="Courses">${ORDER.map(([k]) => html`<button key=${k} className=${'cpill sp-' + k} aria-current=${String(k === cur)} onMouseEnter=${() => prefetch(k)} onPointerDown=${() => prefetch(k)} onClick=${() => open(k)}><i aria-hidden="true"></i>${M[k].short}</button>`)}</nav>
+      ${!plain && LEVELS.length > 1 && html`<${LevelMenu} pickLevel=${bar.pickLevel} />`}
+      <nav className="cpills" ref=${pills} aria-label="Courses">${(plain ? [] : ORDER).map(([k]) => html`<button key=${k} className=${'cpill sp-' + k} aria-current=${String(k === cur)} onMouseEnter=${() => prefetch(k)} onPointerDown=${() => prefetch(k)} onClick=${() => open(k)}><i aria-hidden="true"></i>${M[k].short}</button>`)}</nav>
       <div className="tb-tools">
         <button className="tb-search" onClick=${openSearch} aria-label="Search">${Icon.search}<span>Search</span><kbd>/</kbd></button>
         <${LangButton} lang=${lang} setLang=${setLang} k=${cur} />
@@ -573,7 +646,7 @@ function start() {
   }
   const lecOfId = id => { const m = /^x?(\d+)-/.exec(id); return m ? +m[1] : null; };
   function Home({ bar }) {
-    const { go, openSearch, lang, setLang, setLevel } = bar;
+    const { go, openSearch, lang, setLang } = bar;
     // the tiles read saved progress directly, so redraw when it changes (including from another tab)
     const [, setTick] = useState(0);
     useEffect(() => { const f = () => setTick(t => t + 1); window.addEventListener('sd-store', f); return () => window.removeEventListener('sd-store', f); }, []);
@@ -647,8 +720,7 @@ function start() {
             <p>${ORDER.length} courses · ${sum.lec} lectures · ${papers} solved past papers</p>
           </div>
           <div className="hello-r">
-            ${LEVELS.length > 1 && html`<div className="lvls" role="group" aria-label="Level and semester">${LEVELS.map(v => html`<button key=${v.id} aria-pressed=${String(v.id === LEVEL.id)} onClick=${() => setLevel(v.id)}>
-              <b>${v.name}</b><span>${v.sem} · ${v.order.length} courses</span></button>`)}</div>`}
+            ${LEVELS.length > 1 && html`<${LevelPick} pickLevel=${bar.pickLevel} />`}
             <button className="hsearch" onClick=${openSearch}>${Icon.search}<span>Search notes and papers…</span><kbd>/</kbd></button>
           </div>
         </div>
@@ -1098,11 +1170,11 @@ function start() {
     const [ready, setReady] = useState(() => !!window.FIGS);
     const [failed, setFailed] = useState(false);
     // names like 'qa-…' live in figs-qa.js, which builds on figs.js
-    const extra = /^([a-z]+)-/.exec(name), file = extra && extra[1] !== 'hci' && ['qa', 'mm', 'os', 'cc', 'fp', 'hc', 'ms', 'dm', 'or', 'ds', 'wb', 'mp', 'sa', 'ic', 'cp', 'ca', 'ph', 'is', 'ba', 'hr'].includes(extra[1]) ? 'figs-' + extra[1] : null;
+    const extra = /^([a-z]+)-/.exec(name), file = extra && extra[1] !== 'hci' && ['qa', 'mm', 'os', 'cc', 'fp', 'hc', 'ms', 'dm', 'or', 'ds', 'wb', 'mp', 'sa', 'ic', 'cp', 'ca', 'ph', 'is', 'ba', 'hr', 'db', 'en', 'la', 'lo', 'oo', 'st'].includes(extra[1]) ? 'figs-' + extra[1] : null;
     const [ready2, setReady2] = useState(() => !file || !!(window.FIGS && window.FIGS[name]));
     const [near, setNear] = useState(!figIO);
     const host = useRef(null);
-    useEffect(() => { if (!ready) loadScript(dataUrl('figs')).then(() => setReady(true), () => setFailed(true)); }, []);
+    useEffect(() => { if (!ready) { if (file) preload([file]); loadScript(dataUrl('figs')).then(() => setReady(true), () => setFailed(true)); } }, []);
     useEffect(() => { if (ready && !ready2) loadScript(dataUrl(file)).then(() => setReady2(true), () => setFailed(true)); }, [ready]);
     useEffect(() => {
       const el = host.current; if (!el || !figIO) return;
@@ -1317,7 +1389,7 @@ function start() {
             <h3><span className="sec">§${i + 1}</span><${H} h=${s.h} />${s.ly && html` <span className="srcbadge summary" title="This part is from last year's slides and is not in this term's slides">Last year's slides</span>`}</h3>
             ${hotAt(k, lec.n, i).length > 0 && html`<p className="hotrow">${hotAt(k, lec.n, i).map((t, j) => html`<span key=${j} className="hotbadge" title="The doctor called this important in the lecture (as a classmate noted it)">★ Doctor said important: ${strip(t.t)}</span>`)}</p>`}
             <${Ar} t=${an && an.h} cls="arh" />
-            ${s.formula && html`<div className="formula">${s.formula.join('\n')}</div>`}
+            ${s.formula && html`<div className="formula"><${Tx} t=${s.formula.join('\n')} /></div>`}
             ${s.table && html`<div className="tbl"><table>
               <thead><tr>${s.table[0].map((x, j) => html`<th key=${j} dangerouslySetInnerHTML=${{ __html: x }}></th>`)}</tr></thead>
               <tbody>${s.table.slice(1).map((r, ri) => html`<tr key=${ri}>${r.map((x, j) => html`<td key=${j} dangerouslySetInnerHTML=${{ __html: x }}></td>`)}</tr>`)}</tbody>
@@ -1340,33 +1412,59 @@ function start() {
       prev: idx > 0 ? () => go({ lec: c.lectures[idx - 1].n }) : null, prevId: idx > 0 ? 'L' + c.lectures[idx - 1].n : null
     }), [k, lec.n, book]);
     const closeBook = sec => {
-      setBook(false);
+      setBook(false); if (layAll.current) layAll.current();
       requestAnimationFrame(() => { const el = document.getElementById('sec-' + lec.n + '-' + sec); if (el) el.scrollIntoView({ block: 'start' }); });
     };
 
+    // A long lecture opens (and switches language) at once: the sections on screen are laid out first, the ones below follow one per
+    // frame while the browser is idle, so nothing freezes and a moment later every height is exact. Coming back to a saved place or
+    // jumping to a section needs the real heights right away, so then nothing waits.
+    const layAll = useRef(null), onScreen = useRef(0), opened = useRef({});
+    onScreen.current = active;
+    useLayoutEffect(() => {
+      const fresh = opened.current.n !== lec.n; if (fresh) opened.current = { n: lec.n, t: Date.now(), back: !!anchor || store.get(posKey, 0) > 400 };
+      if (!pageRef.current || (opened.current.back && Date.now() - opened.current.t < 3000)) return;
+      const wait = [...pageRef.current.querySelectorAll('section.note')].slice((fresh ? 0 : onScreen.current) + 2);
+      if (wait.length < 3) return;
+      wait.forEach(x => { x.style.contentVisibility = 'auto'; x.style.containIntrinsicSize = 'auto 640px'; });
+      const lay = x => { x.style.contentVisibility = ''; x.style.containIntrinsicSize = ''; };
+      const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
+      let live = true;
+      const step = () => { if (!live) return; const x = wait.shift(); if (!x) { layAll.current = null; return; } lay(x); requestAnimationFrame(() => idle(step)); };
+      requestAnimationFrame(() => idle(step));
+      const all = layAll.current = () => { live = false; wait.splice(0).forEach(lay); layAll.current = null; };
+      window.addEventListener('beforeprint', all);
+      return () => { window.removeEventListener('beforeprint', all); all(); };
+    }, [lec.n, arL]);
+
     // progress bar + remembering where you stopped: one passive listener, painted with transform, no re-render while scrolling
     useEffect(() => {
-      let frame = 0, lastSave = 0;
+      let frame = 0, timer = 0;
+      // the place is measured and saved once the scrolling stops, and when you leave
+      const save = () => {
+        clearTimeout(timer); timer = 0;
+        const el = pageRef.current; if (!el || !armed.current) return;
+        const r = el.getBoundingClientRect(); if (!r.height) return;
+        store.set(posKey, Math.max(0, Math.round(-r.top))); store.set('posf:' + k + ':' + lec.n, Math.min(1, Math.max(0, (innerHeight - r.top) / Math.max(1, r.height))));
+        // also as "section i, so many pixels into it", which stays right when visuals above it change height
+        let at = null;
+        el.querySelectorAll('section.note, .fig-host').forEach(x => { const top = x.getBoundingClientRect().top; if (top <= 0) at = [x.id || x.dataset.fig, Math.round(-top)]; });
+        store.set('posa:' + k + ':' + lec.n, at);
+      };
+      const leave = () => { if (timer) save(); };
       const paint = () => {
         frame = 0;
         const el = pageRef.current, bar = barRef && barRef.current;
         if (!el) return;
         const r = el.getBoundingClientRect();
         if (bar) bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / Math.max(1, r.height))).toFixed(4) + ')';
-        const now = Date.now();
-        if (armed.current && now - lastSave > 700) {
-          lastSave = now; store.set(posKey, Math.max(0, Math.round(-r.top))); store.set('posf:' + k + ':' + lec.n, Math.min(1, Math.max(0, (innerHeight - r.top) / Math.max(1, r.height))));
-          // also as "section i, so many pixels into it", which stays right when visuals above it change height
-          let at = null;
-          el.querySelectorAll('section.note, .fig-host').forEach(x => { const top = x.getBoundingClientRect().top; if (top <= 0) at = [x.id || x.dataset.fig, Math.round(-top)]; });
-          store.set('posa:' + k + ':' + lec.n, at);
-        }
       };
-      const onScroll = () => { if (!frame) frame = requestAnimationFrame(paint); };
+      const onScroll = () => { if (!frame) frame = requestAnimationFrame(paint); if (armed.current) { clearTimeout(timer); timer = setTimeout(save, 250); } };
       paint();
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
-      return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
+      window.addEventListener('pagehide', leave);
+      return () => { clearTimeout(timer); window.removeEventListener('pagehide', leave); cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
     }, [lec.n]);
 
     // reopen a lecture where you stopped (unless you arrived from search at a specific section)
@@ -1418,7 +1516,17 @@ function start() {
     const jump = i => {
       const at = Math.max(0, Math.min(lec.notes.length - 1, i));
       const el = document.getElementById('sec-' + lec.n + '-' + at);
-      if (el) { setActive(at); el.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); }
+      if (layAll.current) layAll.current();
+      if (!el) return;
+      setActive(at); if (holdRef.current) holdRef.current();
+      // visuals on the way load while the page glides past them and push the section away: once it arrives, hold it in place for a moment
+      const EV = ['wheel', 'touchstart', 'pointerdown', 'keydown'], top = () => el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+      let t = 0; const off = () => { clearTimeout(t); window.removeEventListener('scrollend', hold); EV.forEach(e => window.removeEventListener(e, off, true)); };
+      const hold = () => { off(); holdRef.current = holdScroll(top, 1500); };
+      holdRef.current = off;
+      setTimeout(() => { if (holdRef.current === off) EV.forEach(e => window.addEventListener(e, off, { capture: true, passive: true })); });   // not the key or tap that asked for the jump
+      window.addEventListener('scrollend', hold); t = setTimeout(hold, 'onscrollend' in window ? 2500 : 900);
+      el.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
     };
     const openLec = n => { go({ lec: n }); window.scrollTo(0, 0); };
     const sizeAt = READ_SIZES.findIndex(x => x[0] === prefs.size);
@@ -2168,7 +2276,7 @@ function start() {
       ${lec.notes.map((s, i) => {
         // like a typeset book, a heading never sits alone at the foot of a page: it travels with its first block
         const blocks = [];
-        if (s.formula) blocks.push(html`<div className="formula">${s.formula.join('\n')}</div>`);
+        if (s.formula) blocks.push(html`<div className="formula"><${Tx} t=${s.formula.join('\n')} /></div>`);
         if (s.table) blocks.push(html`<table><thead><tr>${s.table[0].map((x, j) => html`<th key=${j} dangerouslySetInnerHTML=${{ __html: x }}></th>`)}</tr></thead>
           <tbody>${s.table.slice(1).map((r, ri) => html`<tr key=${ri}>${r.map((x, j) => html`<td key=${j} dangerouslySetInnerHTML=${{ __html: x }}></td>`)}</tr>`)}</tbody></table>`);
         if (s.code) blocks.push(html`<pre data-hl="" dangerouslySetInnerHTML=${{ __html: codeHtml(s.code) }}></pre>`);
@@ -2195,7 +2303,7 @@ function start() {
         return html`<section key=${l.n} className="bsec" data-i=${i}>
           <div className="bkeep"><p className="bsn">Lecture ${l.n}</p><h2>${cleanTitle(l.title)}</h2></div>
           <dl className="bterms">${l.cards.map((x, j) => html`<div key=${j}><dt><${Tx} t=${x[0]} /></dt><dd><${Tx} t=${x[1]} /></dd></div>`)}</dl>
-          ${formulas.length > 0 && html`<div className="formula">${formulas.join('\n')}</div>`}
+          ${formulas.length > 0 && html`<div className="formula"><${Tx} t=${formulas.join('\n')} /></div>`}
           ${exam.length > 0 && html`<p className="bk-small">From past papers</p><ul>${exam.map((q, j) => html`<li key=${j}><${H} h=${q.q} /> <b>→ <${H} h=${q.o[q.a][0]} /></b></li>`)}</ul>`}
         </section>`; })}
       <p className="bend">End of the revision sheet</p>
@@ -2203,7 +2311,11 @@ function start() {
   }
 
   /* ════════════ HEAD FIRST: a lecture retold the Head First way, as a book (hf.js + hf-<course>.js, loaded when opened) ════════════ */
-  const loadHF = (k, n) => loadScript(dataUrl('figs')).then(() => loadScript(dataUrl('hf'))).then(() => loadScript(dataUrl(M[k].hfx && M[k].hfx.includes(n) ? 'hf-' + k + '-' + n : 'hf-' + k)));
+  const loadHF = (k, n) => {
+    const ch = M[k].hfx && M[k].hfx.includes(n) ? 'hf-' + k + '-' + n : 'hf-' + k;
+    preload(['figs', 'hf', ch].filter(f => f !== 'figs' || !window.FIGS).filter(f => f !== 'hf' || !window.HF));
+    return loadScript(dataUrl('figs')).then(() => loadScript(dataUrl('hf'))).then(() => loadScript(dataUrl(ch)));
+  };
   // the language a Head First chapter opens in (English or Egyptian Arabic), chosen on the Head First tab or inside the book
   function HeadFirstHost({ k, n, go }) {
     const [picked, setLang] = usePersist('hflang', 'en');
@@ -2589,7 +2701,7 @@ function start() {
           ${data.map(({ l, formulas, exam }) => html`<section key=${l.n} className="rev-lec" id=${'rev-' + l.n}>
             <h3><span className="sec">L${l.n}</span>${l.title}</h3>
             <dl className="terms">${l.cards.map((x, i) => { const id = 'c' + l.n + '-' + i; return html`<div key=${i} className="term"><dt><${Tx} t=${x[0]} /></dt><dd ...${coverProps(id)}><${Tx} t=${x[1]} /><${Ar} t=${arCard(k, l.n + '-' + i)} /></dd></div>`; })}</dl>
-            ${formulas.length > 0 && html`<div className="formula">${formulas.join('\n')}</div>`}
+            ${formulas.length > 0 && html`<div className="formula"><${Tx} t=${formulas.join('\n')} /></div>`}
             ${exam.length > 0 && html`<div className="rev-exam"><p className="flabel">From past papers</p><ul>
               ${exam.map(q => html`<li key=${q.id}><${H} h=${q.q} /> <span className="arrow">→</span> <b ...${coverProps('q' + q.id)}><${H} h=${q.o[q.a][0]} /></b></li>`)}
             </ul></div>`}
@@ -2656,9 +2768,9 @@ function start() {
   }
   const esc = s => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   function highlight(s, terms) {
-    let h = esc(s);
-    terms.forEach(t => { if (t.length < 2) return; const re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'); h = h.replace(re, '<mark>$1</mark>'); });
-    return h;
+    // one pass over the plain text: a word like "mark" or "amp" must not match inside the tags and entities added here
+    const ts = terms.filter(t => t.length > 1).sort((a, b) => b.length - a.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return ts.length ? s.split(new RegExp('(' + ts.join('|') + ')', 'ig')).map((x, i) => i % 2 ? '<mark>' + esc(x) + '</mark>' : esc(x)).join('') : esc(s);
   }
   function snippet(text, terms) {
     const low = text.toLowerCase();
@@ -2707,7 +2819,7 @@ function start() {
           ${failed && html`<p className="small" style=${{ padding: '8px 18px', color: 'var(--pen)' }}>Some courses didn't load, so their results are missing. Check your connection and reopen search.</p>`}
           ${!ready && !failed && html`<p className="muted small" style=${{ padding: '8px 18px' }}>${loaded ? 'Searching ' + loaded + ' of ' + ORDER.length + ' courses, the rest are still loading…' : 'Loading the courses for search…'}</p>`}
           ${!loaded ? null
-            : q.trim().length < 2 ? html`<p className="muted small" style=${{ padding: '8px 18px' }}>Try ${LEVEL.id === 'l1' ? '"two’s complement", "for loop", "chain rule", "Coulomb" or "planning"' : LEVEL.id === 'l2' ? '"simplex", "linked list", "DFD", "MOV" or "flexbox"' : '"Belady", "FIRST set", "wireframe", "Nyquist" or "cyclomatic"'}.</p>`
+            : q.trim().length < 2 ? html`<p className="muted small" style=${{ padding: '8px 18px' }}>Try ${LEVEL.id === 'l1s2' ? '"primary key", "constructor", "flip-flop", "Bayes" or "Laplace"' : LEVEL.id === 'l1' ? '"two’s complement", "for loop", "chain rule", "Coulomb" or "planning"' : LEVEL.id === 'l2' ? '"simplex", "linked list", "DFD", "MOV" or "flexbox"' : '"Belady", "FIRST set", "wireframe", "Nyquist" or "cyclomatic"'}.</p>`
             : !results.length ? html`<p className="muted small" style=${{ padding: '8px 18px' }}>${ready ? 'Nothing matches "' + q + '". Try a shorter word.' : 'Nothing yet for "' + q + '".'}</p>`
             : results.map((r, i) => html`<button key=${i} className=${'res sp-' + r.k + (i === sel ? ' on' : '')} onMouseEnter=${() => setSel(i)} onClick=${() => choose(r)}>
                 <span className="chipdot"></span>

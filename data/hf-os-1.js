@@ -565,7 +565,7 @@
             'الـ <b>DMA</b> بيستخدم مع <b>الأجهزة السريعة</b> اللي بتنقل بسرعة قريبة من سرعة الـ memory. الـ device controller بينقل <b>blocks</b> من الـ buffer <b>للـ main memory على طول من غير تدخل الـ CPU</b>. و<b>interrupt واحد بس لكل block</b> بدل واحد لكل byte.')}</${Def}>
           <${Grow} />
           <${Box} kind="brain"><p className="hf-p small">${X('Our numbers, not the slides\': a device sends one <b>4 KB</b> block. How many interrupts without DMA (one per byte)? How many with DMA?', 'أرقام من عندنا: جهاز بيبعت block واحد حجمه <b>4 KB</b>. كام interrupt من غير DMA (واحد لكل byte)؟ وكام مع الـ DMA؟')}</p></${Box}>
-          <${K.Reveal} id="dma-ans"><p className="hf-hand">${t('4 KB = 4 × 1,024 = 4,096 bytes → 4,096 interrupts without DMA, just 1 with it.', 'الـ 4 KB يعني 4 × 1,024 = 4,096 byte، يعني 4,096 interrupt من غير DMA، وواحد بس معاه.')}</p></${K.Reveal}>
+          <${K.Reveal} id="dma-ans"><p className="hf-hand">${t('4 KB = 4 × 1,024 = 4,096 bytes → 4,096 interrupts without DMA, just 1 with it.', 'الـ 4 KB يعني ⁦4 × 1,024 = 4,096⁩ byte، يعني 4,096 interrupt من غير DMA، وواحد بس معاه.')}</p></${K.Reveal}>
         `, { sec: t('DMA', 'الـ DMA') }),
 
         // 31 · DMA structure figure

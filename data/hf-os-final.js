@@ -1280,7 +1280,7 @@
             ['الـ Polling', 'الـ host بيقرا الـ busy bit لحد ما يبقى 0، وده busy-wait: كويس للجهاز السريع، وخسارة للبطيء.'],
             ['الـ Interrupts', 'الـ CPU بيبص على الـ Interrupt Request Line <b>بعد كل instruction</b>، ويحفظ الحالة وينط للـ handler.'],
             ['الـ Registers', 'الـ data-in والـ data-out والـ status والـ control؛ وبيتوصلوا بـ I/O instructions أو memory-mapped I/O.'],
-            ['الـ Devices', 'الـ block (disk) فيها read وwrite وseek؛ والـ character (keyboard) فيها get() وput().'],
+            ['الـ Devices', 'الـ block (disk) فيها read وwrite وseek؛ والـ character (keyboard) فيها get()‎ وput()‎.'],
             ['الـ DMA', 'الـ OS بيكتب command block (source وdestination وmode وcount)، والـ controller بياخد الـ bus (cycle stealing).'],
             ['مميزاته', 'الـ CPU فاضي لشغل تاني، وinterrupt واحد لكل block، وسرعة قريبة من الـ memory، وinterrupts وcontext switches أقل.'],
             ['تكلفة الـ interrupt', 'حفظ حالة الـ process في الـ PCB، وتشغيل الـ ISR، ورجوع الحالة، ونسخ الداتا.']
@@ -1343,7 +1343,7 @@
             'الـ <b>SRTF</b>: قرر من الأول عند <b>كل arrival</b>، وقارن الـ burst بتاع اللي وصلت بالوقت <b>الفاضل</b> للي شغالة. والـ <b>RR</b>: لو process وصلت بالظبط لما الـ quantum خلص، الكتاب ده (وإجابات الموقع) بيحط اللي وصلت <b>الأول</b>. والـ <b>Priority</b>: أصغر رقم هو الأعلى. ولو لسه محدش وصل؟ الـ CPU يقعد idle.')}</p></${Box}>
         `, { sec: t('The problems that always come up', 'المسائل اللي بتيجي كل سنة') }),
         page(html`
-          ${stmt(t('Final 2024/25 · Q2-1 (12 marks)', 'فاينال 2024/25 · س2-1 (12 درجة)'), html`
+          ${stmt(t('Final 2024/25 · Q2-1 (12 marks)', 'فاينال 2024/25 · س⁦2-1⁩ (12 درجة)'), html`
             <p>${X('Draw four Gantt charts: <b>preemptive SJF</b> (SRTF), non-preemptive <b>FCFS</b>, a <b>priority</b>, and <b>RR (q = 4)</b>. Find each waiting time and the average.', 'ارسم أربع Gantt charts: الـ <b>preemptive SJF</b> (يعني SRTF)، والـ <b>FCFS</b> الـ non-preemptive، والـ <b>priority</b>، والـ <b>RR</b> بـ <bdi dir="ltr">q = 4</bdi>. وهات الـ waiting time لكل واحدة والمتوسط.')}</p>
             <${PT} head=${['P', 'Arrival', 'Burst', 'Priority']} rows=${Q24.map(p => [p[0], p[1], p[2], p[3]])} />`)}
           <${Box} kind="watch"><p className="hf-p small">${X('The paper says "the processes are assumed preemptive" and then lists non-preemptive FCFS, priority and RR. Solve priority non-preemptively; here the preemptive version gives the <b>same chart</b>, because P1 (priority 1, the highest) arrives first.', 'الامتحان بيقول إن الـ processes "preemptive" وبعدين بيكتب FCFS وpriority وRR وهما non-preemptive. حل الـ priority على إنه non-preemptive؛ وهنا الـ preemptive بيدّي <b>نفس الـ chart</b>، عشان الـ P1 (priority 1، الأعلى) هي اللي وصلت الأول.')}</p></${Box}>
@@ -1352,7 +1352,7 @@
             <p className="hf-hand" style=${{ textAlign: 'center' }}>${t('SRTF is the minimum, as preemptive SJF always is', 'الـ SRTF هو الأقل، زي ما الـ preemptive SJF دايمًا')}</p></${Reveal}>
         `),
         page(html`
-          <${H2}>${t('Work it: Final 2024/25 · Q2-1', 'حلها: فاينال 2024/25 · س2-1')}</${H2}>
+          <${H2}>${t('Work it: Final 2024/25 · Q2-1', 'حلها: فاينال 2024/25 · س⁦2-1⁩')}</${H2}>
           <${Bench} id="b24" procs=${Q24} arr=${true} pri=${true} algos=${[['SRTF'], ['FCFS'], ['PRIO'], ['RR', 4]]} />
         `),
         page(html`
@@ -1434,7 +1434,7 @@
         `),
         page(html`
           ${stmt(t('Finals 2025/26 Q2-a · 2023/24 Q1-b (the slide numbers)', 'فاينال 2025/26 س2-أ و2023/24 س1-ب (أرقام السلايدز)'), html`
-            <p>${X('Same task. Final 2021/22 Q2-2 is the same with <b>150</b> and <b>250</b> instead of 100 and 200.', 'نفس المطلوب. وفاينال 2021/22 س2-2 هو هو بس بـ <b>150</b> و<b>250</b> بدل 100 و200.')}</p>`)}
+            <p>${X('Same task. Final 2021/22 Q2-2 is the same with <b>150</b> and <b>250</b> instead of 100 and 200.', 'نفس المطلوب. وفاينال 2021/22 س⁦2-2⁩ هو هو بس بـ <b>150</b> و<b>250</b> بدل 100 و200.')}</p>`)}
           <${FitPlay} id="fsl" parts=${FSL[0]} procs=${FSL[1]} />
           <${Grow} />
           <${Reveal} id="f21" label=${t('Show what changes in 2021/22', 'اعرض إيه اللي بيتغير في 2021/22')}><p className="hf-hand">${t('first-fit: 112 now fits the 150 (38 left), the first partition. best-fit: 212 → 250 (38 left). Worst-fit is unchanged. 426 still waits in first and worst', 'الـ first-fit: الـ 112 تروح الـ 150 ويفضل 38. والـ best-fit: الـ 212 تروح الـ 250 ويفضل 38. والـ worst زي ما هو، والـ 426 لسه بتستنى')}</p></${Reveal}>
@@ -1472,7 +1472,7 @@
           <${Replacer} id="r26" refs=${R26} nf=${3} />
         `),
         page(html`
-          ${stmt(t('Final 2024/25 · Q2-2 (12 marks) · 4 frames', 'فاينال 2024/25 · س2-2 (12 درجة) · 4 frames'), html`<p className="ltr" style=${{ fontFamily: 'var(--mono)', fontWeight: 700 }}>${R24.join(', ')}</p>`)}
+          ${stmt(t('Final 2024/25 · Q2-2 (12 marks) · 4 frames', 'فاينال 2024/25 · س⁦2-2⁩ (12 درجة) · 4 frames'), html`<p className="ltr" style=${{ fontFamily: 'var(--mono)', fontWeight: 700 }}>${R24.join(', ')}</p>`)}
           <${Replacer} id="r24" refs=${R24} nf=${4} per=${11} />
         `),
         page(html`
@@ -1518,7 +1518,7 @@
           <${Box} kind="watch"><p className="hf-p small">${X('<b>Available (0,0,0) is not unsafe</b> by itself: a process with Need 0 finishes first and releases. And at the end, Work must equal the <b>totals</b>: a free check on your arithmetic.', 'الـ Available لما يبقى <bdi dir="ltr">(0,0,0)</bdi> <b>مش معناه unsafe</b>: اللي الـ Need بتاعها 0 بتخلص الأول. وفي الآخر الـ Work لازم يساوي <b>الإجمالي</b>.')}</p></${Box}>
         `, { sec: t("The banker's algorithm", 'الـ Banker\'s algorithm') }),
         page(html`
-          ${stmt(t('Finals 2024/25 Q2-3 = 2021/22 Q2-4', 'فاينال 2024/25 س2-3 = 2021/22 س2-4'), html`
+          ${stmt(t('Finals 2024/25 Q2-3 = 2021/22 Q2-4', 'فاينال 2024/25 س⁦2-3 = 2021⁩/22 س⁦2-4⁩'), html`
             <p>${X('Totals A = 3, B = 14, C = 12, D = 12; Available (1, 5, 2, 0). <b>What is the content of Need? Is the system safe?</b> (2022/23 Q1-d asked the same with only A, B, C.)', 'الإجمالي <bdi dir="ltr">A = 3, B = 14, C = 12, D = 12</bdi> والـ Available هو <bdi dir="ltr">(1, 5, 2, 0)</bdi>. <b>إيه محتوى الـ Need؟ والسيستم safe؟</b> (وفاينال 2022/23 س1-د سأل نفس السؤال بـ A وB وC بس.)')}</p>`)}
           <${NeedFill} id="n24" alloc=${BK24.alloc} max=${BK24.max} />
           <${Grow} />

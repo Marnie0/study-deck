@@ -81,7 +81,7 @@
       ['Bit-map (B/W)', '1', '37.5 KB'], ['Grey-scale', '8', '307.2 KB'], ['8-bit colour (LUT)', '8', '307.2 KB'],
       ['24-bit colour', '24', '921.6 KB'], ['32-bit (RGB + alpha)', '32', '1,228,800 B']
     ];
-    return html`<table className="hf-mm8-tab hf-in"><thead><tr><th>${ar ? 'نوع الصورة' : 'Image type'}</th><th>${ar ? 'عدد الـ bits' : 'Bits / pixel'}</th><th>${ar ? 'حجم 640×480' : '640 × 480 size'}</th></tr></thead>
+    return html`<table className="hf-mm8-tab hf-in"><thead><tr><th>${ar ? 'نوع الصورة' : 'Image type'}</th><th>${ar ? 'عدد الـ bits' : 'Bits / pixel'}</th><th>${ar ? 'حجم ⁦640×480⁩' : '640 × 480 size'}</th></tr></thead>
       <tbody>${rows.map((r, i) => html`<tr key=${i}><td><bdi>${r[0]}</bdi></td><td className="n">${r[1]}</td><td className="n hi">${r[2]}</td></tr>`)}</tbody></table>`;
   }
 
@@ -518,7 +518,7 @@
 
         // 26 · be the printer
         page(html`
-          <${Box} kind="pencil" title=${t('Be the printer', 'خليك إنت الـ printer')}><p className="hf-p small">${t('Pick a pixel and type its four CMYK values (0 to 1). Two of the pixels are from the course summary\'s 2×2 image.', 'اختار pixel واكتب قيم الـ CMYK الأربعة بتاعته (من 0 لـ 1). اتنين من الـ pixels دول من الصورة الـ 2×2 اللي في ملخص الكورس.')}</p></${Box}>
+          <${Box} kind="pencil" title=${t('Be the printer', 'خليك إنت الـ printer')}><p className="hf-p small">${t('Pick a pixel and type its four CMYK values (0 to 1). Two of the pixels are from the course summary\'s 2×2 image.', 'اختار pixel واكتب قيم الـ CMYK الأربعة بتاعته (من 0 لـ 1). اتنين من الـ pixels دول من الصورة الـ ⁦2×2⁩ اللي في ملخص الكورس.')}</p></${Box}>
           <${Printer} id="cmyk" />
           <${Grow} />
           <${Hand}>${t('after subtracting K, the smallest of C, M, Y is always 0', 'بعد ما تطرح الـ K، أصغر واحد في الـ C والـ M والـ Y بيبقى 0 دايمًا')}</${Hand}>
@@ -548,7 +548,7 @@
 
         // 28 · the worked 2×2 example (course summary)
         page(html`
-          <${H2}>${t('A 2×2 image, start to finish', 'صورة 2×2 من الأول للآخر')}</${H2}>
+          <${H2}>${t('A 2×2 image, start to finish', 'صورة ⁦2×2⁩ من الأول للآخر')}</${H2}>
           <${Hand} red=${true}>${t('from the course summary, not on the CM3106 slides', 'من ملخص الكورس، مش في سلايدات CM3106')}</${Hand}>
           <${Code} lines=${['R = [110 60; 20 70]', 'G = [110 210; 120 220]', 'B = [255 130; 90 140]']} />
           <table className="hf-mm8-tab hf-in" dir="ltr"><thead><tr><th>pixel</th><th>C</th><th>M</th><th>Y</th><th>K</th></tr></thead><tbody>

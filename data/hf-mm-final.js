@@ -212,7 +212,7 @@
   ];
   const LINKS = {
     1: [[3, 'the media types and their sizes come back in detail', 'أنواع الـ media وأحجامها بترجع بالتفصيل'], [6, '"compression via synthesis: MIDI" is a whole lecture', 'الـ compression via synthesis بقى محاضرة كاملة'], [8, 'lossy vs lossless returns as CR, MSE and MAE', 'الـ lossy والـ lossless بيرجعوا في الـ CR والـ MSE والـ MAE']],
-    2: [[4, 'f = coefficient of t ÷ 2π is how you read x(t)', 'إزاي تقرا الـ frequency من x(t)'], [5, 'Fourier theory is the basis of additive synthesis', 'الـ Fourier هو أساس الـ additive synthesis'], [7, 'FIR and IIR come back as comb filters', 'الـ FIR والـ IIR بيرجعوا comb filters']],
+    2: [[4, 'f = coefficient of t ÷ 2π is how you read x(t)', 'إزاي تقرا الـ frequency من x(t)‎'], [5, 'Fourier theory is the basis of additive synthesis', 'الـ Fourier هو أساس الـ additive synthesis'], [7, 'FIR and IIR come back as comb filters', 'الـ FIR والـ IIR بيرجعوا comb filters']],
     3: [[4, 'the ADC is where sampling and quantisation happen', 'الـ ADC هو اللي فيه الـ sampling والـ quantisation'], [8, 'frame = W × H × bits is every video problem', 'حجم الـ frame هو أساس كل مسائل الـ video']],
     4: [[3, 'the audio stream of every video problem', 'الـ audio stream في كل مسألة video'], [8, 'aliasing also hits images and video (wagon wheel)', 'الـ aliasing بيضرب الصور والـ video كمان']],
     5: [[6, 'MIDI drives the synthesiser; MPEG-4 SAOL describes it', 'الـ MIDI بيشغّل الـ synth، والـ SAOL بيوصفه'], [7, 'FM sidebands vs ring modulation sum and difference', 'الـ FM sidebands ضد الـ ring modulation']],
@@ -506,7 +506,7 @@
         { l: ['CR = compressed / original × 100 (with Q = 16)?', 'الـ CR لو Q = 16؟'], c: 'CR = ?', o: ['≈ 0.000261 %', '≈ 382,930 %', '≈ 0.0261 %'], a: 0, w: ['total = 9,621,504,000,000 + 952,560,000·Q bits', 'Q = 16: 25,165,824 / 9,636,744,960,000 × 100 ≈ 0.000261 %'],
           h: [null, ['That is original ÷ compressed (the textbook 382,930 : 1). The course writes compressed ÷ original × 100.', 'ده الأصل ÷ المضغوط (شكل الكتاب ' + b('382,930 : 1') + '). الكورس بيكتب المضغوط ÷ الأصل × 100.'], ['Redo the × 100: 25,165,824 / 9,636,744,960,000 = 0.00000261.', 'راجع الـ × 100: الناتج قبلها ' + b('0.00000261') + '.']] }
       ], done: ['<b>Total = 9,621,504,000,000 + 952,560,000·Q bits; CR = 25,165,824 / total × 100</b> (≈ 0.000261 % if you state Q = 16).', 'الإجابة: الحجم ' + b('9,621,504,000,000 + 952,560,000·Q bits') + '، والـ CR هو ' + b('25,165,824 / total × 100') + ' (يعني ' + b('≈ 0.000261 %') + ' لو قلت إن ' + b('Q = 16') + ').'] },
-    { tab: ['F 23/24', 'نهائي 23/24'], tag: ['Final 2023/24 · Q2 · 2 × 15 marks', 'نهائي 2023/24 · س2 · 2 × 15 درجة'],
+    { tab: ['F 23/24', 'نهائي 23/24'], tag: ['Final 2023/24 · Q2 · 2 × 15 marks', 'نهائي 2023/24 · س2 · ⁦2 × 15⁩ درجة'],
       en: '<b>10 hours</b> of video, <b>1600 × 800 colour</b> frames (fps not given). Total size when the audio is (a) <b>mono speech</b>, (b) <b>stereo music</b>?',
       ar: 'فيديو <b>10 ساعات</b> بـ frames ملونة ' + b('1600 × 800') + ' (الـ fps مش مكتوب). هات الحجم الكلي لو الـ audio كان <b>mono speech</b>، ولو كان <b>stereo music</b>.',
       steps: [
@@ -600,11 +600,11 @@
 
   // P7 · MSE / MAE
   const P_ERR = [
-    { tab: ['F 20/21', 'نهائي 20/21'], tag: ['Final 2020/21 · Q4 a · lossy, 4 × 4', 'نهائي 2020/21 · س4 أ · lossy و 4 × 4'],
+    { tab: ['F 20/21', 'نهائي 20/21'], tag: ['Final 2020/21 · Q4 a · lossy, 4 × 4', 'نهائي 2020/21 · س4 أ · lossy و ⁦4 × 4⁩'],
       I: [[10, 50, 90, 130], [20, 60, 100, 140], [30, 70, 110, 150], [40, 80, 120, 160]], R: [[170, 210, 250, 40], [180, 220, 10, 50], [190, 230, 20, 60], [200, 240, 30, 70]] },
-    { tab: ['F 21/22', 'نهائي 21/22'], tag: ['Final 2021/22 T1 · Q4 a · lossy, 4 × 4', 'نهائي 2021/22 ت1 · س4 أ · lossy و 4 × 4'],
+    { tab: ['F 21/22', 'نهائي 21/22'], tag: ['Final 2021/22 T1 · Q4 a · lossy, 4 × 4', 'نهائي 2021/22 ت1 · س4 أ · lossy و ⁦4 × 4⁩'],
       I: [[255, 78, 87, 77], [255, 15, 54, 77], [25, 255, 47, 87], [60, 90, 57, 58]], R: [[15, 78, 87, 77], [255, 15, 54, 255], [25, 10, 255, 53], [100, 48, 255, 58]] },
-    { tab: ['Ours', 'من عندنا'], ours: true, mae: true, tag: ['Our variant · MSE and MAE, 3 × 3', 'مسألة من عندنا · MSE و MAE و 3 × 3'],
+    { tab: ['Ours', 'من عندنا'], ours: true, mae: true, tag: ['Our variant · MSE and MAE, 3 × 3', 'مسألة من عندنا · MSE و MAE و ⁦3 × 3⁩'],
       I: [[12, 40, 7], [100, 55, 0], [30, 30, 90]], R: [[10, 44, 7], [97, 55, 5], [30, 36, 90]] }
   ];
 
@@ -665,7 +665,7 @@
     ['"Why is the CD rate 44.1 kHz?"', 'ليه الـ CD بـ <bdi dir="ltr">44.1 kHz</bdi>؟', 'L4', 3, 0],
     ['"Why CMYK for printing?"', 'ليه الطباعة بالـ CMYK؟', 'L8', 3, 0],
     ['dB, phase, FIR / IIR, SNR', 'الـ dB والـ phase والـ FIR والـ IIR', 'L2', 3, 1],
-    ['Limiting interval from x(t)', 'الـ interval الحدّي من x(t)', 'L4', 2, 1]
+    ['Limiting interval from x(t)', 'الـ interval الحدّي من x(t)‎', 'L4', 2, 1]
   ];
   function Bars() {
     const ar = useAr();
@@ -784,9 +784,9 @@
               ['23/24', '', '75', 'تلات أسئلة "ليه"، وحجم video، والـ CMYK وحجمها'],
               ['22/23', 'ت2', '50', 'الـ intervals وحجم video والـ CR، والـ YUV، والـ MSE'],
               ['22/23', 'صيفي', '50', 'الخصائص والتحديات، وملف speech، والـ MAE والـ MSE'],
-              ['21/22', 'ت2', '50', 'الـ x(t) وحجم ملف، والـ YIQ والـ CMYK، والـ MSE، و"ليه"'],
+              ['21/22', 'ت2', '50', 'الـ x(t)‎ وحجم ملف، والـ YIQ والـ CMYK، والـ MSE، و"ليه"'],
               ['21/22', 'ت1', '50', 'الـ MCQ والصح والغلط، والـ entropy ‡، والـ MSE، والـ RLE ‡'],
-              ['20/21', '', '75', 'الـ MCQ والصح والغلط، والـ x(t) والـ CMYK، والـ PSNR ‡، والـ MSE']
+              ['20/21', '', '75', 'الـ MCQ والصح والغلط، والـ x(t)‎ والـ CMYK، والـ PSNR ‡، والـ MSE']
             ] : [
               ['25/26', '', '60', 'MCQ + T/F on sampling, CMYK 16, CR + lossless 24', 1],
               ['24/25', '', '50', 'why 44.1 + why CMYK, CMYK 20, CR + lossless 20'],
@@ -953,7 +953,7 @@
         page(html`
           <${H2}>${t('The two formulas worth the most marks', 'المعادلتين اللي شايلين أكتر درجات')}</${H2}>
           <${Meth} h=${['1 · Nyquist', '1 · الـ Nyquist']} rows=${[['f', 'fs ≥ 2·fmax  →  T = 1/fs'], ['f', 'cos(2πf·t): f = (coefficient of t) / 2π'],
-            ['s', 'From x(t): divide each coefficient of πt by 2, take the <b>highest</b>, double it, invert it. Amplitudes never matter (if non-zero).', 'من الـ x(t): اقسم كل معامل πt على 2، وخُد <b>الأعلى</b>، واضربه في 2، واقلبه. والـ amplitudes ملهاش دعوة (طالما مش صفر).']]} />
+            ['s', 'From x(t): divide each coefficient of πt by 2, take the <b>highest</b>, double it, invert it. Amplitudes never matter (if non-zero).', 'من الـ x(t)‎: اقسم كل معامل πt على 2، وخُد <b>الأعلى</b>، واضربه في 2، واقلبه. والـ amplitudes ملهاش دعوة (طالما مش صفر).']]} />
           <${Meth} h=${['2 · Audio file size', '2 · حجم ملف الصوت']} rows=${[['f', 'Size (bits) = t × fs × bits × channels'], ['f', '÷ 8 → bytes · ÷ 1024 → KB · ÷ 1024 → MB'],
             ['s', 'Time in <b>seconds</b>; mono 1, stereo 2; interval given → fs = 1/T; nothing given → speech 8 kHz, music 44.1 kHz.', 'الوقت <b>بالثواني</b>، والـ mono بـ 1 والـ stereo بـ 2. لو الـ interval مكتوب يبقى ' + b('fs = 1/T') + '، ولو مفيش حاجة: الـ speech ' + b('8 kHz') + ' والـ music ' + b('44.1 kHz') + '.']]} />
           <${Talk} who="mic">${t('Notes\' Ex 2: T = 0.000125 s, 16-bit, stereo, 4.5 min → 8000 × 16 × 270 × 2 = 69,120,000 bits = 8437.5 KB.', 'مثال الـ notes: الـ T = 0.000125 s، و16‑bit، وstereo، و4.5 دقيقة، يبقى 69,120,000 bits يعني 8437.5 KB.')}</${Talk}>
@@ -1095,7 +1095,7 @@
           <${UL} items=${A ? [
             'أحجام صورة ' + b('640 × 480') + ': الـ 1‑bit بـ ' + b('37.5 KB') + '، والـ grey بـ ' + b('307.2 KB') + '، والـ 8‑bit LUT بـ ' + b('307.2 KB') + '، والـ 24‑bit بـ ' + b('921.6 KB') + '، والـ 32‑bit فيه alpha.',
             'الـ <b>LUT</b>: كل pixel بتخزّن index بس، والجدول هو اللي فيه الـ RGB.',
-            'الـ <b>Dithering</b> بـ 4 × 4 بيدّي 17 level: اضرب في ' + b('17/256') + ' ونزّل، وحط نقطة لو أكبر من الخانة (الـ 200 تبقى 13 نقطة).',
+            'الـ <b>Dithering</b> بـ ⁦4 × 4⁩ بيدّي 17 level: اضرب في ' + b('17/256') + ' ونزّل، وحط نقطة لو أكبر من الخانة (الـ 200 تبقى 13 نقطة).',
             'الـ <b>GIF</b> بيستخدم LZW وlossless و256 لون بس (‡ السلايد سمّته Huffman). والـ <b>JPEG</b> lossy للصور الفوتوغرافية، والـ <b>PNG</b> فيه alpha.'
           ] : [
             '640 × 480 sizes: 1-bit 37.5 KB; grey 307.2 KB; 8-bit LUT 307.2 KB; 24-bit 921.6 KB; 32-bit adds alpha (1,228,800 B).',
@@ -1128,7 +1128,7 @@
           <${UL} items=${A ? [
             'الـ <b>Component</b> كل لون signal لوحده (أحسن حاجة)، والـ <b>composite</b> كله في carrier واحد، والـ <b>S‑Video</b> سلكين.',
             'الـ <b>NTSC</b>: 525 سطر، و30 fps (29.97)، والـ YIQ. والـ <b>PAL</b>: 625 سطر، و25 fps، والـ YUV.',
-            'الـ <b>Chroma subsampling</b>: العين حساسة للـ brightness أكتر من اللون. الـ 4:4:4 من غير subsampling، والـ 4:2:2 نص أفقي، والـ 4:1:1 ربع أفقي، والـ 4:2:0 نص في الاتجاهين (متوسط كل 2 × 2). وعدد الـ samples لكل 4 pixels: 12 و8 و6 و6.',
+            'الـ <b>Chroma subsampling</b>: العين حساسة للـ brightness أكتر من اللون. الـ 4:4:4 من غير subsampling، والـ 4:2:2 نص أفقي، والـ 4:1:1 ربع أفقي، والـ 4:2:0 نص في الاتجاهين (متوسط كل ⁦2 × 2⁩). وعدد الـ samples لكل 4 pixels: 12 و8 و6 و6.',
             'الـ <b>Aliasing</b> في الصور: الـ stair‑stepping، والـ zooming، والـ temporal (عجلة العربية بتلف بالعكس)، والـ raster scan، والـ interlacing (بيقسم الـ sampling على 2).'
           ] : [
             '<b>Component</b>: one signal per primary (best). <b>Composite</b>: all in one carrier. <b>S-Video</b>: two lines.',
@@ -1163,7 +1163,7 @@
           ${S('Every written problem type from the 11 papers, in the order we drill them. Each one uses the <b>real paper numbers</b>, then a fresh variant of ours.', 'كل نوع مسألة اتكتب في الـ 11 امتحان، بالترتيب اللي هنتمرّن بيه. كل واحدة بأرقام <b>الامتحان الحقيقي</b>، وبعدها مسألة جديدة من عندنا.')}
           <table className="hf-mmF-tab hf-in"><thead><tr><th style=${{ width: '9%' }}>#</th><th>${t('Problem', 'المسألة')}</th><th style=${{ width: '36%' }}>${t('Asked in', 'اتسألت في')}</th></tr></thead><tbody>
             ${(A ? [
-              ['1', 'الـ interval الحدّي من x(t)', 'نهائي 20/21 و21/22، ميدترم 21/22'],
+              ['1', 'الـ interval الحدّي من x(t)‎', 'نهائي 20/21 و21/22، ميدترم 21/22'],
               ['2', 'حجم ملف الصوت', 'نهائي 22/23 و21/22، والميدترمين'],
               ['3', 'حجم الـ video والـ CR', 'نهائي 23/24 و22/23، ميدترم 1'],
               ['4', 'الـ CR بتاع صورة', 'نهائي 25/26 و24/25'],
@@ -1187,7 +1187,7 @@
 
         // 36 · P1
         page(html`
-          <${H3}>${t('P1 · The limiting interval from x(t)', 'مسألة 1 · الـ interval الحدّي من x(t)')}</${H3}>
+          <${H3}>${t('P1 · The limiting interval from x(t)', 'مسألة 1 · الـ interval الحدّي من x(t)‎')}</${H3}>
           <${Stepper} id="p1" probs=${P_NYQ} />
         `),
 
@@ -1286,7 +1286,7 @@
 
         // 46 · P5 ours + normalised
         page(html`
-          <${PixelGrid} id="p5o" img=${IMG_OURS} rows=${2} cols=${2} ours=${true} tag=${['Our variant · 2 × 2, fresh numbers', 'مسألة من عندنا · 2 × 2 بأرقام جديدة']} />
+          <${PixelGrid} id="p5o" img=${IMG_OURS} rows=${2} cols=${2} ours=${true} tag=${['Our variant · 2 × 2, fresh numbers', 'مسألة من عندنا · ⁦2 × 2⁩ بأرقام جديدة']} />
           <${Box} kind="exam" title=${t('Final 2020/21 Q3b: already normalised', 'نهائي 2020/21 س3ب: القيم من 0 لـ 1 أصلًا')}>
             <${P} small=${true}>${X('RGB = (0.1, 0.5, 0.4) is already 0–1: <b>no ÷255</b>. CMY = (0.9, 0.5, 0.6), K = 0.5 → <b>(0.4, 0, 0.1, 0.5)</b>.',
               'القيم ' + b('(0.1, 0.5, 0.4)') + ' من 0 لـ 1 أصلًا: <b>متقسمش على 255</b>. والنتيجة ' + b('<b>(0.4, 0, 0.1, 0.5)</b>') + '.')}</${P}>
@@ -1338,7 +1338,7 @@
             ${(A ? [['نهائي 21/22 ت2', 'الـ MSE والـ MAE لصورة RGB', 'الـ MSE حوالي 7498.67 والـ MAE حوالي 59.73'], ['نهائي 22/23 صيفي', 'الـ MAE (lossy)', 'الـ MAE بـ 88'], ['نهائي 22/23 صيفي', 'الـ MSE (lossless)', 'صفر'], ['نهائي 22/23 ت2', 'الـ MSE في الـ CMY', 'الـ 6250 (أو 0.0961 من 0 لـ 1)']]
               : [['F 21/22 T2', 'MSE + MAE, RGB', '562,400/75 = 7498.67 · 4480/75 = 59.73'], ['F 22/23 Sum.', 'MAE (lossy)', '6600/75 = 88'], ['F 22/23 Sum.', 'MSE (lossless)', '0'], ['F 22/23 T2', 'MSE in CMY', '6250 (0.0961 on 0–1)']]).map((r, i) => html`<tr key=${i}><td className="n">${r[0]}</td><td>${r[1]}</td><td className="n">${r[2]}</td></tr>`)}
           </tbody></table>
-          <${Talk} who="cam">${t('A 5 × 5 colour image has 75 values, not 25. That 3 is where most students lose the mark.', 'الصورة الملوّنة اللي مقاسها 5 × 5 فيها 75 قيمة مش 25. الـ 3 دي هي اللي بتضيّع الدرجة على أغلب الطلبة.')}</${Talk}>
+          <${Talk} who="cam">${t('A 5 × 5 colour image has 75 values, not 25. That 3 is where most students lose the mark.', 'الصورة الملوّنة اللي مقاسها ⁦5 × 5⁩ فيها 75 قيمة مش 25. الـ 3 دي هي اللي بتضيّع الدرجة على أغلب الطلبة.')}</${Talk}>
           <${Box} kind="relax"><${P} small=${true}>${X('In CMY the differences are the same size as in RGB (C = 255 − R flips the sign only), so the MSE does not change; on the 0–1 scale divide by 255².', 'في الـ CMY الفروق نفس حجمها في الـ RGB (الـ ' + b('C = 255 − R') + ' بيقلب الإشارة بس)، فالـ MSE مبيتغيرش. ولو على مقياس 0 لـ 1 اقسم على ' + b('255²') + '.')}</${P}></${Box}>
         `),
 
@@ -1476,7 +1476,7 @@
         page(html`
           <${H2}>${t('The night-before checklist', 'الـ Checklist بتاعة ليلة الامتحان')}</${H2}>
           <${Tick} id="tick" items=${A ? [
-            'أقدر أطلّع الـ T من أي x(t) في دقيقتين.',
+            'أقدر أطلّع الـ T من أي x(t)‎ في دقيقتين.',
             'حافظ ' + b('t × fs × bits × ch') + '، وعارف الـ speech بـ 8000 والـ music بـ 44,100.',
             'بحوّل KB وMB لـ bits بالـ 1024 والـ × 8.',
             'عملت pixel CMYK كاملة من غير ما أبص في الطريقة.',

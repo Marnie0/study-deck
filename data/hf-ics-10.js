@@ -264,7 +264,7 @@
           <${Hand}>${t('(our example)', '(مثال من عندنا)')}</${Hand}>`),
 
         page(html`
-          <${H2}>${t('range(): repeat n times', 'الـ range(): كرر عدد مرات')}</${H2}>
+          <${H2}>${t('range(): repeat n times', 'الـ range()‎: كرر عدد مرات')}</${H2}>
           <${Def}>${X('To loop <b>a specified number of times</b> we use <code>range()</code>. It returns a sequence of numbers, <b>starting from 0 by default</b>, <b>increments by 1 (by default)</b>, and ends at a specified number.', 'عشان نكرر <b>عدد مرات محدد</b> بنستخدم <code>range()</code>. بترجّع أرقام ورا بعض، <b>بتبدأ من 0</b> لو محددتش بداية، <b>وبتزيد 1</b> لو محددتش الزيادة، وبتقف عند رقم معين.')}</${Def}>
           <${TB} num=${true} head=${true} cols="1.35fr 1.7fr 0.6fr" rows=${[['Call', 'Values', 'Count'], ['<code>range(6)</code>', '0 1 2 3 4 5', '6'], ['<code>range(2, 6)</code>', '2 3 4 5', '4'], ['<code>range(2, 30, 3)</code>', '2 5 8 11 ... 26 29', '10'], ['<code>range(4, 0, -1)</code>', '4 3 2 1', '4'], ['<code>range(4, 0)</code>', 'none (empty) ‡', '0']]} />
           <${Box} kind="watch">${S('<b>range(6) is not the values of 0 to 6, but the values 0 to 5.</b> The end number is never included.', 'الـ <code>range(6)</code> مش من 0 لـ 6، دي <b>من 0 لـ 5</b>. رقم النهاية عمره ما بيدخل.')}</${Box}>`, 'range()'),
@@ -418,7 +418,7 @@
           <${H2}>${t('LAB 9: the calculator (1)', 'المعمل LAB 9: الـ calculator (الجزء الأول)')}</${H2}>
           ${S('Receive two numbers and an operation (+, -, *, /) and show the result <b>using functions</b>. One function per operation, and each <b>returns</b> its result.', 'بناخد رقمين وعملية <bdi dir="ltr">(+, -, *, /)</bdi> ونعرض الناتج <b>باستخدام functions</b>. كل عملية ليها function <b>بترجّع</b> الناتج.')}
           <${Py} src=${'num1 = float(input("Enter first number: "))\nnum2 = float(input("Enter second number: "))\nop = input("Enter operation you want to apply: ")\ndef add(n1, n2):\n    return n1 + n2\ndef sub(n1, n2):\n    return n1 - n2\ndef mul(n1, n2):\n    return n1 * n2\ndef div(n1, n2):\n    return n1 / n2'} />
-          <${Hand}>${t('float() is why 4 is shown as 4.0', 'الـ float() هي سبب إن الـ 4 بتظهر 4.0')}</${Hand}>`),
+          <${Hand}>${t('float() is why 4 is shown as 4.0', 'الـ float()‎ هي سبب إن الـ 4 بتظهر 4.0')}</${Hand}>`),
 
         page(html`
           <${H2}>${t('The calculator (2): choose', 'الـ calculator (الجزء التاني): الاختيار')}</${H2}>

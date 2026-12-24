@@ -141,7 +141,7 @@ AR.cp = {
       "<b>(3) لو فيه عدّاد أو مجموع</b>، صفّره في rectangle قبل ما الـ loop تبدأ.",
       "<b>(4) ارسم من فوق لتحت</b>: الـ oval للبداية، والـ parallelogram لكل رسالة أو إدخال، والـ rectangle لكل حساب، والـ diamond لكل سؤال وعليه Yes و No، وبعدها parallelogram للنتيجة، وآخر حاجة oval للنهاية.",
       "<b>(5) اختبره بـ trace table</b>: قيمة عادية، وقيمة على الحد بالظبط (زي 175 أو 50 أو 0)، وقيمة غلط. كل طريق لازم يوصل للنهاية، وكل loop لازم حاجة فيها تتغيّر عشان تقف.",
-      "<b>(6) حوّله لكود</b> شكل شكل من الجدول اللي تحت: الـ input بـ <code>cin</code>، والـ output بـ <code>cout</code>، والـ diamond بـ <code>if</code>، ولو فيه سهم راجع لفوق يبقى <code>while</code> أو <code>for</code>. كلمات الـ <bdi dir=\"ltr\">C++</bdi> شرحها في المحاضرات 2 و 4 و 5.",
+      "<b>(6) حوّله لكود</b> شكل شكل من الجدول اللي فوق: الـ input بـ <code>cin</code>، والـ output بـ <code>cout</code>، والـ diamond بـ <code>if</code>، ولو فيه سهم راجع لفوق يبقى <code>while</code> أو <code>for</code>. كلمات الـ <bdi dir=\"ltr\">C++</bdi> شرحها في المحاضرات 2 و 4 و 5.",
       "<b>تدريب من عندنا:</b> اقرا درجات لحد ما يدخل <bdi dir=\"ltr\">-1</bdi>، واطبع كام درجة 50 أو أكتر. الداخل: mark. الطالع: count. فيه تكرار وجواه شرط.<pre>(1) ( Start )\n(2) [ count = 0 ]\n(3) / Input mark /\n(4) &lt; mark = -1 ? &gt;\n     Yes: go to (7)\n     No:  down to (5)\n(5) &lt; mark &gt;= 50 ? &gt;\n     Yes: [ count = count + 1 ]\n          then to (6)\n     No:  straight to (6)\n(6) go back to (3)\n(7) / Print count /\n(8) ( End )</pre>",
       "نفس الخطة <b>pseudocode</b>:<pre>Step 1: Begin\nStep 2: SET count = 0\nStep 3: READ mark\nStep 4: WHILE mark is not -1 DO\n          IF mark &gt;= 50 THEN\n            INCREMENT count\n          ENDIF\n          READ mark\n        ENDWHILE\nStep 5: PRINT count\nStep 6: Stop</pre>تتبّع القيم دي:<span class=\"ltr\">70, 50, 20, -1</span>الـ count بيبقى 1 وبعدين 2 ويفضل 2، والـ loop تقف وتطبع <b>2</b>. درجة 50 اتحسبت لأن الشرط فيه علامة يساوي."
      ],
@@ -2059,7 +2059,7 @@ AR.cp = {
       "مع x بـ 5 بيطبع جدول 1 كله وبعده الخط، وبعدين جدول 2 وهكذا، وآخر عملية فيه 5 في 5 بـ 25.",
       "عدد المرات: سطر الضرب بيتنفذ <bdi dir=\"ltr\">5 × 5 = 25</bdi> مرة، والخط الفاصل 5 مرات بس لأنه تبع اللي بره.",
       "الأقواس مهمة: الـ for اللي جوه من غير أقواس، فجسمها <b>أول أمر بس</b>. عشان كده الخط الفاصل مش جزء منها.",
-      "التتبع في الجدول تحت لما x تبقى 2: لاحظ إن j بترجع 1 مع كل i جديدة."
+      "التتبع في الجدول اللي فوق لما x تبقى 2: لاحظ إن j بترجع 1 مع كل i جديدة."
      ],
      "figH": {
       "cp-timetables": "جدول الضرب: اللي جوه بتبدأ من الأول مع كل i"

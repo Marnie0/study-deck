@@ -5,10 +5,12 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
-import { texAll, texSource } from './math.mjs';
+import { texAll, texSource as texOnly, callSource, callAll } from './math.mjs';
+// LENIENT=1 (a build while chapters are still being written): a broken chapter only warns
+const texSource = s => { try { return callSource(texOnly(s)); } catch (e) { if (!process.env.LENIENT) throw e; console.error('DRAFT WITH A TeX ERROR: ' + e.message.slice(0, 160)); return s; } };
 
 // Level 3, Level 2, then Level 1
-const SOURCES = ['compiler', 'os', 'multimedia', 'qa', 'hci', 'fp', 'ms', 'dm', 'or', 'ds', 'web', 'micro', 'sa', 'ics', 'cp', 'calc', 'phy', 'is', 'ba', 'hr'].filter(f => existsSync(`${f}.js`));
+const SOURCES = ['compiler', 'os', 'multimedia', 'qa', 'hci', 'fp', 'ms', 'dm', 'or', 'ds', 'web', 'micro', 'sa', 'ics', 'cp', 'calc', 'phy', 'is', 'ba', 'hr', 'oop', 'db', 'logic', 'stat', 'la', 'eng'].filter(f => existsSync(`${f}.js`));
 const ctx = {};
 ctx.window = ctx; // the sources use window as the global object, like a browser
 vm.createContext(ctx);
@@ -107,7 +109,7 @@ for (const [id, c] of Object.entries(COURSES)) {
   console.log(`data/${id}.js`.padEnd(20), (json.length / 1024).toFixed(0).padStart(5), 'KB');
 }
 // the home page's exam question: up to 16 past-paper questions per course, spread over its lectures, one small file per level
-const L1 = ['ics', 'cp', 'calc', 'phy', 'is', 'ba', 'hr'], L2 = ['dm', 'or', 'ds', 'web', 'micro', 'sa'], ASK = { l1: {}, l2: {}, l3: {} };
+const L1 = ['ics', 'cp', 'calc', 'phy', 'is', 'ba', 'hr'], L2 = ['dm', 'or', 'ds', 'web', 'micro', 'sa'], L1S2 = ['oop', 'db', 'logic', 'stat', 'la', 'eng'], ASK = { l1: {}, l1s2: {}, l2: {}, l3: {} };
 const LEANS = /\b(above|below|following (code|figure|table|program|diagram)|previous question|shown|given (figure|table|diagram))\b/i;
 function askPick(id, ar) {
   const seen = new Set(), all = COURSES[id].lectures.flatMap(l => l.quiz.map((q, i) => ({ id: l.n + '-' + i, n: l.n, q: q.q, o: q.o, a: q.a, src: q.src, ar: ar && ar.lectures[l.n] && ar.lectures[l.n].quiz && ar.lectures[l.n].quiz[i] })))
@@ -128,8 +130,8 @@ for (const id of Object.keys(COURSES)) {
   if (M) actx.window.AR[id].midterm = M.sections.map(s => ({ h: s.ar_h, pts: s.pts.map(p => p[1]) }));
   const F = FINAL[id];
   if (F) actx.window.AR[id].final = F.sections.map(s => ({ h: s.ar_h, pts: s.pts.map(p => p[1]) }));
-  texAll(actx.window.AR[id], 'ar.' + id);
-  ASK[L1.includes(id) ? 'l1' : L2.includes(id) ? 'l2' : 'l3'][id] = askPick(id, actx.window.AR[id]);
+  texAll(actx.window.AR[id], 'ar.' + id); callAll(actx.window.AR[id]);
+  ASK[L1.includes(id) ? 'l1' : L1S2.includes(id) ? 'l1s2' : L2.includes(id) ? 'l2' : 'l3'][id] = askPick(id, actx.window.AR[id]);
   const json = JSON.stringify(actx.window.AR[id]);
   writeFileSync(`data/ar-${id}.js`, `(window.AR=window.AR||{})[${JSON.stringify(id)}]=JSON.parse(${JSON.stringify(json)});\n`);
   manifest[id].ar = true;
@@ -137,7 +139,7 @@ for (const id of Object.keys(COURSES)) {
 }
 for (const [lv, qs] of Object.entries(ASK)) { const json = JSON.stringify(qs); writeFileSync(`data/ask-${lv}.js`, `(window.ASK=window.ASK||{}).${lv}=JSON.parse(${JSON.stringify(json)});\n`); console.log(`data/ask-${lv}.js`.padEnd(20), (json.length / 1024).toFixed(0).padStart(5), 'KB'); }
 // the diagram engine is served from data/ so it gets the same content-hash URL and year-long caching as the course files
-for (const f of ['figs-qa.js', 'figs-mm.js', 'figs-os.js', 'figs-cc.js', 'figs-fp.js', 'figs-hc.js', 'figs-ms.js', 'figs-dm.js', 'figs-or.js', 'figs-ds.js', 'figs-wb.js', 'figs-mp.js', 'figs-sa.js', 'figs-ic.js', 'figs-cp.js', 'figs-ca.js', 'figs-ph.js', 'figs-is.js', 'figs-ba.js', 'figs-hr.js']) if (existsSync(f)) { writeFileSync('data/' + f, texSource(readFileSync(f, 'utf8'))); console.log(('data/' + f).padEnd(20), (readFileSync(f).length / 1024).toFixed(0).padStart(5), 'KB'); }
+for (const f of ['figs-qa.js', 'figs-mm.js', 'figs-os.js', 'figs-cc.js', 'figs-fp.js', 'figs-hc.js', 'figs-ms.js', 'figs-dm.js', 'figs-or.js', 'figs-ds.js', 'figs-wb.js', 'figs-mp.js', 'figs-sa.js', 'figs-ic.js', 'figs-cp.js', 'figs-ca.js', 'figs-ph.js', 'figs-is.js', 'figs-ba.js', 'figs-hr.js', 'figs-db.js', 'figs-en.js', 'figs-la.js', 'figs-lo.js', 'figs-oo.js', 'figs-st.js']) if (existsSync(f)) { writeFileSync('data/' + f, texSource(readFileSync(f, 'utf8'))); console.log(('data/' + f).padEnd(20), (readFileSync(f).length / 1024).toFixed(0).padStart(5), 'KB'); }
 if (existsSync('figs.js')) { writeFileSync('data/figs.js', readFileSync('figs.js')); console.log('data/figs.js'.padEnd(20), (readFileSync('figs.js').length / 1024).toFixed(0).padStart(5), 'KB'); }
 if (existsSync('viz.js')) { writeFileSync('data/viz.js', readFileSync('viz.js')); console.log('data/viz.js'.padEnd(20), (readFileSync('viz.js').length / 1024).toFixed(0).padStart(5), 'KB'); }
 // Head First chapters: hf.js is the book, hf-<course>.js holds a course's chapters; its header comment lists them ("// lectures: [1, 2]")
@@ -178,3 +180,6 @@ if (existsSync('videos.json')) {
 }
 writeFileSync('manifest.js', `window.MANIFEST=${JSON.stringify(manifest)};\n`);
 console.log('manifest.js'.padEnd(20), (JSON.stringify(manifest).length / 1024).toFixed(1).padStart(5), 'KB');
+
+// every generated script must parse, otherwise the page would lose a whole course
+{ const vm = await import('node:vm'); for (const f of readdirSync('data').filter(x => x.endsWith('.js'))) { try { new vm.Script(readFileSync('data/' + f, 'utf8'), { filename: 'data/' + f }); } catch (e) { console.error('DOES NOT PARSE: data/' + f + ' ' + e.message); if (!process.env.LENIENT) process.exitCode = 1; } } }

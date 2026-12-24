@@ -852,7 +852,7 @@
         // 42b · no-data questions
         page(html`
           <${Dumb} qa=${A ? [
-            ['الـ notes كاتبة "25% = 0.24". إيه ده؟', '‡ المقصود احتمال <b>0.24</b> إننا نبيع <b>ما بين 3500 و4500</b>: الـ 25% اللي فوق 3500 ناقص الـ 1% اللي فوق 4500.'],
+            ['الـ notes كاتبة "⁦25% = 0.24⁩". إيه ده؟', '‡ المقصود احتمال <b>0.24</b> إننا نبيع <b>ما بين 3500 و4500</b>: الـ 25% اللي فوق 3500 ناقص الـ 1% اللي فوق 4500.'],
             ['وعنوان الجدول بيقول hours؟', '‡ المفروض <b>units</b>: دي وحدات مبيعات، مش ساعات.'],
             ['أعرف منين إن التخمين ده كويس؟', 'مش هتعرف بالظبط. عشان كده الـ modeler <b>بيشيّك على الـ sensitivity</b> بتاعة النتايج للـ input models اللي اختارها.']
           ] : [
@@ -907,7 +907,7 @@
 
         // 47 · EAR(1)
         page(html`
-          <${H2}>${t('EAR(1): the exponential cousin', 'الـ EAR(1): القريب الـ exponential')}</${H2}>
+          <${H2}>${t('EAR(1): the exponential cousin', 'الـ EAR(1)‎: القريب الـ exponential')}</${H2}>
           <${Code} lines=${[['Xₜ = φXₜ₋₁', t('← with probability φ', 'باحتمال φ')], ['Xₜ = φXₜ₋₁ + εₜ', t('← with probability 1 − φ', 'باحتمال 1 − φ')], 'εₜ ~ exponential(mean 1/λ)', '0 ≤ φ < 1,  ρₕ = φʰ', 'φ̂ = ρ̂ (lag 1),  λ̂ = 1/X̄']} />
           <${UL} items=${A ? ['كل الـ Xₜ بيبقوا <b>exponential</b> والـ mean بتاعهم <bdi dir="ltr">1/λ</bdi>.', 'بيمثّل <b>positive autocorrelation بس</b> (لأن φ مش سالبة).', 'التوليد: X₁ exponential، وبعدين طلّع U من uniform على <bdi dir="ltr">[0, 1]</bdi>: لو <bdi dir="ltr">U ≤ φ</bdi> يبقى <bdi dir="ltr">Xₜ = φXₜ₋₁</bdi>، غير كده زوّد εₜ exponential جديدة.']
             : ['Every Xₜ is <b>exponential</b> with mean 1/λ.', 'Only <b>positive autocorrelation</b> can be represented (φ is never negative).', 'To generate: X₁ exponential; then draw U ~ uniform[0, 1]: if U ≤ φ, Xₜ = φXₜ₋₁; otherwise add a fresh exponential εₜ.']} />
@@ -928,8 +928,8 @@
 
         // 49 · sort AR / EAR / both
         page(html`
-          <${Box} kind="pencil" title=${t('AR(1), EAR(1), or both?', 'الـ AR(1) ولا الـ EAR(1) ولا الاتنين؟')}><p className="hf-p small">${t('Tap the model each property belongs to, then check.', 'دوس على الـ model اللي الخاصية دي بتاعته، وبعدين صحّح.')}</p></${Box}>
-          <${Sort} id="ar" bins=${A ? [['AR', 'الـ AR(1)'], ['EAR', 'الـ EAR(1)'], ['2', 'الاتنين']] : [['AR', 'AR(1)'], ['EAR', 'EAR(1)'], ['Both', 'Both']]} items=${A ? [
+          <${Box} kind="pencil" title=${t('AR(1), EAR(1), or both?', 'الـ AR(1)‎ ولا الـ EAR(1)‎ ولا الاتنين؟')}><p className="hf-p small">${t('Tap the model each property belongs to, then check.', 'دوس على الـ model اللي الخاصية دي بتاعته، وبعدين صحّح.')}</p></${Box}>
+          <${Sort} id="ar" bins=${A ? [['AR', 'الـ AR(1)‎'], ['EAR', 'الـ EAR(1)‎'], ['2', 'الاتنين']] : [['AR', 'AR(1)'], ['EAR', 'EAR(1)'], ['Both', 'Both']]} items=${A ? [
             ['الـ εₜ ماشية normal', 0],
             ['الـ εₜ ماشية exponential', 1],
             ['الـ φ ما بين <bdi dir="ltr">−1</bdi> و1', 0],

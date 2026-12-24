@@ -405,7 +405,7 @@ COURSES.ics = {
      "pts": [
       "<b>Minicomputers (midrange servers):</b> a <b>desk-sized</b> computer, used for doing powerful jobs once only done by mainframes. Operated by personnel <b>specifically trained in an application</b>. It costs <b>less than a mainframe</b> but is powerful enough to do many jobs which only mainframes could do in the past. Accommodated in an <b>office environment</b>. Users: <b>medium-sized organizations or departments of large companies</b>.",
       "<b>Microcomputer (personal computers):</b> a small computer with a central processing unit <b>based on a microprocessor</b>. The <b>least powerful but most widely used</b> type of computer. It can be designed to be used on a desk-top or carried. Operated by <b>anyone requiring modest computing facilities</b>. Cost: cheap. Usually found in a home. Users: depends on the type of task.",
-      "<b>Sheet 1, Question 1</b> asks you to fill the table below. Our cells use the words of LAB 1; the solved sheet writes shorter answers with the same meaning.",
+      "<b>Sheet 1, Question 1</b> asks you to fill the table above. Our cells use the words of LAB 1; the solved sheet writes shorter answers with the same meaning.",
       "<b>Where the solved sheet differs from LAB 1:</b> it writes \"large volumes of data\" as the use of the minicomputer (LAB 1: powerful jobs once only done by mainframes), \"specialists\" as its operators (LAB 1: personnel trained in an application), and for the microcomputer \"depends on the type of task\" as its use and \"ordinary users\" as its users."
      ],
      "table": [
@@ -8841,7 +8841,7 @@ COURSES.ics = {
       "<b>Systems software</b>: <b>coordinates the activities of hardware and programs</b>.",
       "<b>Applications software</b>: <b>helps users solve particular problems</b>.",
       "<b>Importance of software in business</b> (Figure 4.1): the figure is a balance with hardware on one side and software on the other, and the software side is heavier. Since the <b>1950s</b>, businesses have greatly increased their <b>expenditures on software as compared with hardware</b>.",
-      "<b>Supporting individual, group and organizational goals</b> (Table 4.1, below): both kinds of software are classified by their sphere of influence: <b>personal, workgroup, enterprise</b>.",
+      "<b>Supporting individual, group and organizational goals</b> (Table 4.1, above): both kinds of software are classified by their sphere of influence: <b>personal, workgroup, enterprise</b>.",
       "<b>Summary slide definitions</b>: (1) <b>Software</b> consists of programs that control the workings of the computer hardware. (2) <b>Operating system</b>: set of computer programs that controls the computer hardware. (3) <b>Application</b>: software that applies the power of the computer to solve problems and perform specific tasks. (4) <b>Programming languages</b>: provide instructions to a computer to perform some processing activity."
      ],
      "table": [
@@ -13201,7 +13201,7 @@ COURSES.ics = {
      "h": "Conditions: the six comparison operators",
      "pts": [
       "This lecture is LAB 8 (conditions and loops) and LAB 9 (functions). <b>No past paper we have asks Python</b>: it is lab work and an objective of this year's course. The logic is the same as the flowchart and pseudocode questions of Lecture 8, which come in every final.",
-      "Python supports the usual <b>logical conditions</b> from mathematics (table below). A condition is a comparison whose result is <code>True</code> or <code>False</code>.",
+      "Python supports the usual <b>logical conditions</b> from mathematics (table above). A condition is a comparison whose result is <code>True</code> or <code>False</code>.",
       "These conditions can be used in several ways, most commonly in <b>\"if statements\" and loops</b>.",
       "Do not mix <code>=</code> and <code>==</code>: one equals sign <b>stores</b> a value in a variable, two equals signs <b>ask</b> if two values are equal. Writing <code>if a = b:</code> is a syntax error ‡."
      ],

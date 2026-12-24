@@ -157,7 +157,7 @@
     title: 'LL(1) Parsing: FIRST, FOLLOW and Predictive Parsing Tables',
     kicker: 'Chapter 6',
     run: 'LL(1) parsing',
-    ar: { title: 'الـ FIRST والـ FOLLOW وجدول الـ LL(1)', kicker: 'الفصل 6', run: 'الـ LL(1) parsing' },
+    ar: { title: 'الـ FIRST والـ FOLLOW وجدول الـ LL(1)‎', kicker: 'الفصل 6', run: 'الـ LL(1)‎ parsing' },
     pages(K, kit) {
       const { H1, H2, H3, P, UL, Hand, Def, Code, Box, Dumb, Bullets, Talk, Fireside, Chat, Fig, Sort, MCQ, Grow, Gap } = K;
       const A = kit.lang === 'ar';
@@ -187,7 +187,7 @@
         page(html`
           <div className="hf-open hf-in"><div className="hf-chap"><span className="n">6</span><span className="t">${A ? html`الفصل السادس<br/>Compiler Design` : html`Chapter six<br/>Compiler Design`}</span></div>
             <${Gap} h=${8} /><${H1}>${t('One Peek Is Enough', 'بصّة واحدة كفاية')}</${H1}>
-            <p className="hf-hand" style=${{ marginTop: '4px' }}>${t('LL(1) parsing: FIRST, FOLLOW and table M', 'الـ LL(1) parsing والـ FIRST والـ FOLLOW والجدول M')}</p></div>
+            <p className="hf-hand" style=${{ marginTop: '4px' }}>${t('LL(1) parsing: FIRST, FOLLOW and table M', 'الـ LL(1)‎ parsing والـ FIRST والـ FOLLOW والجدول M')}</p></div>
           <${P}>${X('Imagine a parser that <b>never guesses</b>. It looks at <b>one</b> input symbol, checks a table, and knows exactly which production to use. No going back, ever.',
             'تخيّل parser <b>عمره ما بيخمّن</b>. بيبص على input symbol <b>واحد</b>، يبص في جدول، ويعرف بالظبط يستخدم أنهي production. ومفيش رجوع لورا خالص.')}</${P}>
           <${Talk} who="dev">${X('A parser that reads my mind? What does it need?', 'parser بيقرا أفكاري؟ ده محتاج إيه؟')}</${Talk}>
@@ -404,14 +404,14 @@
 
         // 16 · LL(1): the name
         page(html`
-          <${H1}>${t("LL(1): what's in a name?", 'الـ LL(1): الاسم معناه إيه؟')}</${H1}>
+          <${H1}>${t("LL(1): what's in a name?", 'الـ LL(1)‎: الاسم معناه إيه؟')}</${H1}>
           <${Def}>${X('<b>Predictive parsers</b> are recursive-descent parsers that need <b>no backtracking</b>. Grammars for which we can build them are called <b>LL(1)</b>.',
             'الـ <b>predictive parsers</b> هي recursive-descent parsers <b>من غير backtracking</b>. والـ grammars اللي نقدر نبني لها النوع ده اسمها <b><bdi dir="ltr">LL(1)</bdi></b>.')}</${Def}>
           <${Letters} />
           <${Grow} />
           <${Box} kind="watch"><p className="hf-p small">${X('A top-down parser always expands the leftmost non-terminal, so it generates a <b>leftmost derivation</b>. A rightmost derivation in reverse is bottom-up (LR). And the first L is the scan, <b>not</b> left recursion.',
             'الـ top-down parser دايمًا بيفك الـ non-terminal اللي على الشمال، فبيطلّع <b>leftmost derivation</b>. أما الـ rightmost derivation بالعكس فده بتاع الـ bottom-up (LR). وأول L هي الـ scan، <b>مش</b> الـ left recursion.')}</p></${Box}>
-        `, { sec: t('LL(1) grammars', 'الـ LL(1) grammars') }),
+        `, { sec: t('LL(1) grammars', 'الـ LL(1)‎ grammars') }),
 
         // 17 · letters figure
         page(html`
@@ -421,7 +421,7 @@
 
         // 18 · the conditions
         page(html`
-          <${H2}>${t('When is a grammar LL(1)?', 'إمتى الـ grammar يبقى LL(1)؟')}</${H2}>
+          <${H2}>${t('When is a grammar LL(1)?', 'إمتى الـ grammar يبقى LL(1)‎؟')}</${H2}>
           <${P} small=${true}>${X('G is LL(1) <b>if and only if</b>, for every pair of productions <code>A → α | β</code>:', 'الـ G تبقى <bdi dir="ltr">LL(1)</bdi> <b>لو وبس لو</b> لكل زوج productions <code>A → α | β</code>:')}</${P}>
           <${UL} items=${A ? [
             '<b>(1)</b> الـ α والـ β مايطلّعوش الاتنين strings بتبدأ بنفس الـ terminal.',
@@ -603,8 +603,8 @@
         // 38 · bullet points
         page(html`
           <${Bullets} items=${A ? [
-            'الـ <b>FIRST(α)</b>: الـ terminals اللي بتبدأ بيها strings طالعة من α، ومعاها ε لو α ممكن تختفي.',
-            'الـ <b>FOLLOW(A)</b>: الـ terminals اللي بتيجي على يمين A على طول، و$ لو A ممكن تبقى آخر حاجة. <b>عمرها ما فيها ε</b>.',
+            'الـ <b>FIRST(α)‎</b>: الـ terminals اللي بتبدأ بيها strings طالعة من α، ومعاها ε لو α ممكن تختفي.',
+            'الـ <b>FOLLOW(A)‎</b>: الـ terminals اللي بتيجي على يمين A على طول، و$ لو A ممكن تبقى آخر حاجة. <b>عمرها ما فيها ε</b>.',
             'قواعد الـ FOLLOW: $ للـ start، و<bdi dir="ltr">FIRST(β) − ε</bdi> للي قبل β، و<bdi dir="ltr">FOLLOW(A)</bdi> للي في الآخر أو اللي بعده nullable.',
             'الـ <bdi dir="ltr">LL(1)</bdi>: scan من الشمال لليمين، وleftmost derivation، وlookahead واحد. predictive يعني من غير backtracking.',
             'الـ <bdi dir="ltr">LL(1)</bdi> يعني مفيش left recursion ولا ambiguity، ومفيش خانة فيها entry-ين.',

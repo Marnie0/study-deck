@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 
 const SITE = 'https://study-deck-five.vercel.app';
 const TITLE = 'Study Deck · Level 1, 2 & 3 CS';
-const DESC = '3 years of Computer Science in one place: 20 courses with video lessons in Egyptian Arabic, notes, flashcards, 7,500+ quiz questions with every choice explained, and 142 solved past papers.';
+const DESC = '3 years of Computer Science in one place: 26 courses with video lessons in Egyptian Arabic, notes, flashcards, 9,800+ quiz questions with every choice explained, and 194 solved past papers.';
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');
@@ -36,11 +36,16 @@ const fontCss = readFileSync('vendor/fonts/main.css', 'utf8').replaceAll('__BASE
 // the Arabic and Book-view faces load only when needed, so their rules go to app.js as text (window.FONT_CSS), not into the page
 const lazyFont = f => readFileSync('vendor/fonts/' + f, 'utf8').replaceAll('url(', 'url(vendor/fonts/').replace(/\n+/g, '');
 const FONT_CSS = { ar: lazyFont('ar.css'), book: lazyFont('book.css'), hf: lazyFont('hf.css') };
+// the backup copies on the CDNs must be byte for byte the files in vendor/
+const sri = f => 'sha384-' + createHash('sha384').update(readFileSync('vendor/' + f)).digest('base64');
+const SRI = { React: sri('react.production.min.js'), ReactDOM: sri('react-dom.production.min.js'), htm: sri('htm.umd.js') };
+// someone who comes back to a course: its file starts downloading with the page, before React and app.js have run
+const EARLY = `try{var n=JSON.parse(localStorage.getItem('sd:nav2')),k=n&&n.view==='course'&&!location.hash&&n.course;(k?JSON.parse(localStorage.getItem('sd:lang'))==='ar'?[k,'ar-'+k]:[k]:[]).forEach(function(f){if(!Object.prototype.hasOwnProperty.call(DATA_V,f))return;var l=document.createElement('link');l.rel='preload';l.as='script';l.href='data/'+f+'.js?v='+DATA_V[f];document.head.appendChild(l)})}catch(e){}`;
 page = page
   .replace(GOOGLE_FONTS, '')
   .replace('<style>', `<link rel="preload" href="vendor/fonts/outfit-400-latin-v15.woff2" as="font" type="font/woff2" crossorigin>\n<style>\n${fontCss}\n</style>\n<style>`)
   .replace(/<link rel="preconnect" href="https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)" crossorigin>\n/g, '')
-  .replace('<script defer src="manifest.js"></script>', `<script>window.DATA_V=${JSON.stringify(dataV)};window.FONT_CSS=${JSON.stringify(FONT_CSS)}</script>\n<script defer src="${ver('manifest.js')}"></script>`)
+  .replace('<script defer src="manifest.js"></script>', `<script>window.DATA_V=${JSON.stringify(dataV)};window.FONT_CSS=${JSON.stringify(FONT_CSS)};window.SRI=${JSON.stringify(SRI)};${EARLY}</script>\n<script defer src="${ver('manifest.js')}"></script>`)
   .replace('<script defer src="app.js"></script>', `<script defer src="${ver('app.js')}"></script>`);
 // chat apps cache a preview image by its URL, so the file name carries a hash of its content: a new image gets a new URL
 const og = readFileSync('public/og.jpg');
@@ -59,7 +64,7 @@ const share = `<meta name="description" content="${DESC}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Study Deck: 3 years of CS, one website. Video lessons, notes, 7,500+ quiz questions and 142 solved past papers">
+<meta property="og:image:alt" content="Study Deck: 3 years of CS, one website. Video lessons, notes, 9,800+ quiz questions and 194 solved past papers">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${TITLE}">
 <meta name="twitter:description" content="${DESC}">
@@ -72,9 +77,12 @@ const body = page.replace(/(<meta name="viewport"[^>]*>)/, '$1\n' + share + '\n'
 // scripts below (allowed by their exact hash, so an injected script would not run). The parts a <meta> tag can't set
 // (frame-ancestors, the other security headers) are in vercel.json.
 const inline = [...body.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
+// only the exact backup files app.js names, not the whole CDNs (anyone can publish a script there)
+const MIRRORS = [...new Set(readFileSync('app.js', 'utf8').match(/https:\/\/(?:cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com)\/[^'"\s]+\.js/g))];
+if (MIRRORS.length !== 6) throw new Error('app.js mirrors changed; check MIRRORS in dist.mjs');
 const CSP = [
   "default-src 'self'",
-  `script-src 'self' ${inline.join(' ')} https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com`,
+  `script-src 'self' ${inline.join(' ')} ${MIRRORS.join(' ')}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "img-src 'self' data:",
@@ -82,6 +90,8 @@ const CSP = [
   "media-src 'self' https://pub-e41a1a6691854a578e513f23d6f94a4c.r2.dev",
   "connect-src 'self'",
   "object-src 'none'",
+  "frame-src 'none'",
+  "worker-src 'self'",
   "base-uri 'self'",
   "form-action 'none'"
 ].join('; ');

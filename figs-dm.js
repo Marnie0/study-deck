@@ -159,7 +159,7 @@
       <${Modes} list=${[['list', 'Listing (roster)'], ['rule', 'Set-builder']]} mode=${mode} set=${setMode} />
       ${mode === 'list' ? html`<div className="dmv1-big">A = {1, 2, 3, 4, 5}</div>
         <div className="dmv1-row" style=${{ justifyContent: 'center' }}>${LIST.map(v => html`<span key=${v} className=${'dmv1-chip' + (v === t ? ' hit' : '')}>${v}</span>`)}</div>`
-      : html`<div className="dmv1-big">A = {x | x is odd and 0 &lt; x &lt; 100}</div>
+      : html`<div className="dmv1-big">A = {x | x is odd and 0 ${'<'} x ${'<'} 100}</div>
         <div className="dmv1-grid" aria-label="Candidates 1 to 99">${Array.from({ length: 99 }, (_, k) => k + 1).map(v => html`<span key=${v} className=${i >= 1 ? (v % 2 ? 'on' : 'off') : ''} style=${{ transitionDelay: i >= 1 && !calm() ? (v * 9) + 'ms' : '0ms' }}>${v}</span>`)}</div>
         ${i >= 2 && html`<div className="dmv1-big" style=${{ marginTop: '8px' }}>A = {1, 3, 5, …, 99}</div>`}`}
       <div className="dmv1-form"><label>Is x in A? x = <input className="dmv1-in sm" value=${x} onInput=${e => setX(e.target.value)} aria-label="x" spellCheck="false" /></label>

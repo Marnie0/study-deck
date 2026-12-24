@@ -365,7 +365,7 @@
           ]} />
           <${Grow} />
           <${Box} kind="watch"><p className="hf-p small">${X('y(30) of the IIR comb = 0.5³ = <b>0.125</b>; of the FIR comb it is <b>0</b>. Echoes decay, they never add up at one sample.',
-            'الـ y(30) في الـ IIR comb بتساوي ' + B('0.5³ = 0.125') + '، وفي الـ FIR بتساوي <b>صفر</b>. الـ echoes بتقل، عمرها ما بتتجمع على sample واحدة.')}</p></${Box}>
+            'الـ y(30)‎ في الـ IIR comb بتساوي ' + B('0.5³ = 0.125') + '، وفي الـ FIR بتساوي <b>صفر</b>. الـ echoes بتقل، عمرها ما بتتجمع على sample واحدة.')}</p></${Box}>
         `),
 
         // 17 · universal comb

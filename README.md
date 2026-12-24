@@ -23,12 +23,12 @@ Notes, flashcards, Q&amp;A, quizzes with an explanation for every choice, and so
 <!-- stats:start -->
 <table>
 <tr>
-<td align="center"><h2>20</h2>courses</td>
-<td align="center"><h2>179</h2>lectures</td>
-<td align="center"><h2>3,361</h2>flashcards</td>
-<td align="center"><h2>7,516</h2>quiz questions</td>
-<td align="center"><h2>1,391</h2>Q&amp;A pairs</td>
-<td align="center"><h2>142</h2>solved past papers</td>
+<td align="center"><h2>26</h2>courses</td>
+<td align="center"><h2>239</h2>lectures</td>
+<td align="center"><h2>4,573</h2>flashcards</td>
+<td align="center"><h2>9,862</h2>quiz questions</td>
+<td align="center"><h2>1,921</h2>Q&amp;A pairs</td>
+<td align="center"><h2>194</h2>solved past papers</td>
 </tr>
 </table>
 <!-- stats:end -->
@@ -167,7 +167,7 @@ Follows your system theme or your own choice. Every screen is checked at phone, 
 
 ## 📖 Courses
 
-Pick your level on the home page. Course pills, tiles, cards due, weak spots, past papers and search all follow it, and the site remembers your choice.
+Pick your level on the home page, then the semester; a first visit asks for both. The label in the top bar switches them from any page. Course pills, tiles, cards due, weak spots, past papers and search all follow it, and the site remembers your choice.
 
 <!-- courses:start -->
 ### Level 1 · Semester 1
@@ -177,10 +177,21 @@ Pick your level on the home page. Course pills, tiles, cards due, weak spots, pa
 | 🔵 Introduction to Computer Science | CS 101 | 10 | 233 | 471 | 8 | ✓ |
 | 🟣 Computer Programming | CS102 | 9 | 203 | 397 | 12 | ✓ |
 | 🔴 Calculus | BS101 | 10 | 213 | 456 | 12 | ✓ |
-| 🟩 Physics: Electricity and Magnetism | BS121 | 10 | 199 | 425 | 5 | ✓ |
+| 🟩 Physics: Electricity and Magnetism | BS121 | 10 | 199 | 426 | 5 | ✓ |
 | 🟢 Introduction to Information Systems | CS104 | 12 | 269 | 459 | 11 | ✓ |
 | 🟠 Business Administration | H 103 | 8 | 174 | 330 | 3 | ✓ |
 | 🟡 حقوق الإنسان | H106 | 8 | 168 | 314 | 5 | taught in Arabic |
+
+### Level 1 · Semester 2
+
+| Course | Code | Lectures | Cards | Questions | Past papers | Arabic |
+|---|---|:-:|:-:|:-:|:-:|:-:|
+| 🟣 Object Oriented Programming | CS103 | 9 | 178 | 348 | 10 | ✓ |
+| 🔵 Introduction to Database | CS123 | 11 | 229 | 332 | 13 | ✓ |
+| 🟢 Logic Design | CS122 (older papers: CS202) | 9 | 186 | 376 | 10 | ✓ |
+| 🟩 Statistics and Probability | BS110 | 10 | 193 | 487 | 9 | ✓ |
+| 🔴 Linear Algebra | BS102 | 10 | 191 | 353 | 5 | ✓ |
+| 🟠 English Language | H 105 | 11 | 235 | 449 | 5 | ✓ |
 
 ### Level 2 · Semester 1
 
@@ -197,13 +208,13 @@ Pick your level on the home page. Course pills, tiles, cards due, weak spots, pa
 
 | Course | Code | Lectures | Cards | Questions | Past papers | Arabic |
 |---|---|:-:|:-:|:-:|:-:|:-:|
-| 🔵 Compiler Design | CS321 / CS309 | 8 | 112 | 225 | 8 | ✓ |
-| 🟣 Operating Systems | CS332 | 8 | 138 | 174 | 6 | ✓ |
-| 🔴 Multimedia | CS253 | 8 | 118 | 216 | 10 | ✓ |
-| 🟢 Software Quality Assurance | 22H211-CS-EN-T1 | 8 | 116 | 171 | 2 | ✓ |
-| 🟩 Human Computer Interaction *(elective)* | CS314 | 10 | 168 | 332 | 2 | ✓ |
-| 🟠 File Processing *(elective)* | CS308 | 5 | 66 | 100 | 3 | ✓ |
-| 🟡 Modeling & Simulation *(elective)* | 22CS351 | 8 | 199 | 285 | 2 | ✓ |
+| 🔵 Compiler Design | CS321 / CS309 | 8 | 112 | 468 | 10 | ✓ |
+| 🟣 Operating Systems | CS332 | 8 | 149 | 423 | 9 | ✓ |
+| 🔴 Multimedia | CS253 | 8 | 118 | 458 | 11 | ✓ |
+| 🟢 Software Quality Assurance | 22H211-CS-EN-T1 | 10 | 154 | 545 | 3 | ✓ |
+| 🟩 Human Computer Interaction *(elective)* | CS314 | 10 | 186 | 616 | 5 | ✓ |
+| 🟠 File Processing *(elective)* | CS308 | 5 | 66 | 254 | 4 | ✓ |
+| 🟡 Modeling & Simulation *(elective)* | 22CS351 | 8 | 199 | 445 | 2 | ✓ |
 <!-- courses:end -->
 
 Where an official answer key disagrees with the lecture slides, both are shown and the conflict is flagged.

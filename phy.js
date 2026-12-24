@@ -5404,7 +5404,7 @@ COURSES.phy = {
       ]
      ],
      "a": 1,
-     "src": "Exam 2022/23 · Sheet (question bank Q59)"
+     "src": "Sheet (question bank Q59)"
     },
     {
      "q": "Four 20-Ω resistors are connected in series and the combination is connected to a 20-V emf device. The current in any one of the resistors is:",
@@ -6168,6 +6168,29 @@ COURSES.phy = {
       [
        "2400C",
        "This would need a current of \\(2400/3600=0.67\\ \\mathrm{A}\\), more than the 0.5 A given."
+      ]
+     ],
+     "a": 2,
+     "src": "Exam 2022/23"
+    },
+    {
+     "q": "Four 20-Ω resistors are connected in parallel and the combination is connected to a 20-V emf device. The current in the device is:",
+     "o": [
+      [
+       "0.25A",
+       "This is the current for four resistors in series, not in parallel: \\(R_{eq}=80\\,\\Omega\\) and \\(20/80=0.25\\ \\mathrm{A}\\)."
+      ],
+      [
+       "1.0A",
+       "This is the current in each resistor. The device supplies all four of them together."
+      ],
+      [
+       "4.0A",
+       "Correct. \\(R_{eq}=\\frac{20}4=5\\,\\Omega\\), so \\(I=\\frac{20}5=4.0\\ \\mathrm{A}\\): 1 A in each resistor (L5, resistors in parallel; question bank Q58)."
+      ],
+      [
+       "5.0A",
+       "5 is the equivalent resistance in ohms, not the current. Divide the 20 V by it."
       ]
      ],
      "a": 2,
