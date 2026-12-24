@@ -2,7 +2,7 @@
   "base": "https://pub-e41a1a6691854a578e513f23d6f94a4c.r2.dev/",
   "courses": {
     "compiler": [
-      { "file": "Compiler-Revision-Sheet-v.mp4", "added": "2026-12-23", "kind": "review", "quiet": true, "title": "Revision sheet 2026/2027, solved: every answer and the tricky questions explained", "ar": "حل الـ revision sheet: شرح كل إجابة والأسئلة اللي فيها فخ", "lecs": [1, 2, 3, 4, 6, 7, 8, 9], "min": 34,
+      { "file": "Compiler-Revision-Sheet-v.mp4", "added": "2026-12-23", "kind": "review", "ann": {"en": "The whole Compiler revision sheet, solved: 51 MCQ with why each trap is wrong, 15 True/False with the reason, and 17 problems step by step.", "ar": "حل الـ revision sheet بتاع الـ Compiler كله: 51 سؤال اختياري وليه كل فخ غلط، و15 صح وغلط بالسبب، و17 مسألة خطوة بخطوة.", "jump": [[43.6, "MCQ"], [655, "True/False"], [808.1, "17 problems"], [2031.8, "Traps to remember"]]}, "title": "Revision sheet 2026/2027, solved: every answer and the tricky questions explained", "ar": "حل الـ revision sheet: شرح كل إجابة والأسئلة اللي فيها فخ", "lecs": [1, 2, 3, 4, 6, 7, 8, 9], "min": 34,
         "chapters": [
           [0, "The revision sheet: 51 MCQ, 15 True/False and 17 problems", "الـ revision sheet"],
           [43.6, "MCQ · Who does what (Q1, 2, 7, 9, 11, 19, 30)", "اختيار · مين بيعمل إيه", 1],
@@ -700,8 +700,7 @@
       }
     ],
     "qa": [
-      { "file": "QA-Review-final.mp4", "added": "2026-12-20", "kind": "review", "title": "Final review: the topics the doctor called important", "ar": "مراجعة الفاينال: المواضيع اللي الدكتور قال إنها مهمة", "lecs": [6, 7, 8, 9, 10], "min": 17, "ann": {"en": "Explained quickly, each with a memory trick, questions from past exams and likely essay questions.", "ar": "شرح سريع للمواضيع اللي الدكتور قال إنها مهمة، مع الأسئلة اللي جت قبل كده والمقالي المتوقع.", "jump": [[26.9, "CMM and ISO"], [371, "Six Sigma"], [619.9, "SQA"], [808.6, "Maintenance"]]},
-        "chapters": [
+      { "file": "QA-Review-final.mp4", "added": "2026-12-20", "kind": "review", "title": "Final review: the topics the doctor called important", "ar": "مراجعة الفاينال: المواضيع اللي الدكتور قال إنها مهمة", "lecs": [6, 7, 8, 9, 10], "min": 17, "chapters": [
           [0, "The important topics: what this review covers", "مقدمة المراجعة"],
           [26.9, "CMM: what it is", "يعني إيه CMM", 7],
           [56, "The five levels of CMM, with a memory trick", "الـ 5 levels · حيلة الحفظ", 7],
