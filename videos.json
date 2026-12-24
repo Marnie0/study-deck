@@ -2,6 +2,38 @@
   "base": "https://pub-e41a1a6691854a578e513f23d6f94a4c.r2.dev/",
   "courses": {
     "compiler": [
+      { "file": "Compiler-Problem-Ideas-v.mp4", "added": "2026-12-24", "kind": "exam", "title": "Every type of problem, explained: 21 ideas, one solved problem each", "ar": "كل أفكار المسائل: 21 فكرة، ومسألة محلولة على كل واحدة", "lecs": [1, 2, 3, 4, 6, 7, 8, 9], "min": 22,
+        "chapters": [
+          [0, "One solved problem for every idea", "أفكار المسائل"],
+          [23.2, "Problem 1 · Count the tokens", "مسألة 1 · الـ tokens", 1],
+          [51.4, "Problem 2 · Union and concatenation of languages", "مسألة 2 · العمليات على الـ languages", 2],
+          [100.2, "Problem 3 · Regular expression to finite automaton", "مسألة 3 · RE لـ FA", 2],
+          [160, "Problem 4 · Finite automaton to regular expression", "مسألة 4 · FA لـ RE", 2],
+          [214.2, "The method · NFA to DFA", "الطريقة · NFA لـ DFA", 3],
+          [255, "Problem 5 · NFA to DFA", "مسألة 5 · NFA لـ DFA", 3],
+          [321.7, "Problem 6 · NFA with ε to DFA", "مسألة 6 · NFA فيها ε", 3],
+          [400.9, "The method · Derivations and ambiguity", "الطريقة · الـ derivation والـ ambiguity", 4],
+          [431.4, "Problem 7 · Leftmost and rightmost derivations", "مسألة 7 · leftmost و rightmost", 4],
+          [475.1, "Problem 8 · Is id-id+id ambiguous?", "مسألة 8 · id-id+id", 4],
+          [535.3, "Problem 9 · Remove left recursion", "مسألة 9 · left recursion", 4],
+          [580.7, "The method · LL(1)", "الطريقة · LL(1)", 6],
+          [629, "Problem 10 · LL(1): FIRST, FOLLOW, table and parsing", "مسألة 10 · LL(1)", 6],
+          [757.4, "Problem 11 · SDT and the annotated tree", "مسألة 11 · الـ SDT", 7],
+          [812, "Problem 12 · The six semantic errors", "مسألة 12 · الـ semantic errors", 7],
+          [848.5, "Problem 13 · Definite assignment", "مسألة 13 · definite assignment", 7],
+          [872.2, "The method · Static and dynamic binding", "الطريقة · الـ binding", 8],
+          [897.6, "Problem 14 · Static vs dynamic binding, with the symbol table", "مسألة 14 · static و dynamic", 8],
+          [945.7, "Problem 15 · A symbol table for each scope", "مسألة 15 · table لكل scope", 8],
+          [990.7, "The method · Parameter passing", "الطريقة · الـ parameter passing", 9],
+          [1020.3, "Problem 16 · By value, by result and by value-result", "مسألة 16 · value و result و value-result", 9],
+          [1105.7, "Problem 17 · By reference", "مسألة 17 · by reference", 9],
+          [1154.2, "Problem 18 · Optimize the loop", "مسألة 18 · الـ loop", 9],
+          [1199, "Problem 19 · Peephole optimization", "مسألة 19 · الـ peephole", 9],
+          [1229.2, "Problem 20 · Draw the phases of the compiler", "مسألة 20 · رسمة الـ phases", 1],
+          [1275.5, "Problem 21 · Draw the memory layout", "مسألة 21 · الـ memory layout", 9],
+          [1318.2, "Summary", "الخلاصة"]
+        ]
+      },
       { "file": "Compiler-Revision-Sheet-v.mp4", "added": "2026-12-23", "kind": "review", "ann": {"en": "The whole Compiler revision sheet, solved: 51 MCQ with why each trap is wrong, 15 True/False with the reason, and 17 problems step by step.", "ar": "حل الـ revision sheet بتاع الـ Compiler كله: 51 سؤال اختياري وليه كل فخ غلط، و15 صح وغلط بالسبب، و17 مسألة خطوة بخطوة.", "jump": [[43.6, "MCQ"], [655, "True/False"], [808.1, "17 problems"], [2031.8, "Traps to remember"]]}, "title": "Revision sheet 2026/2027, solved: every answer and the tricky questions explained", "ar": "حل الـ revision sheet: شرح كل إجابة والأسئلة اللي فيها فخ", "lecs": [1, 2, 3, 4, 6, 7, 8, 9], "min": 34,
         "chapters": [
           [0, "The revision sheet: 51 MCQ, 15 True/False and 17 problems", "الـ revision sheet"],
