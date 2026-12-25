@@ -586,7 +586,7 @@ function start() {
     const main = mine.filter(x => !ann.some(a => a.file === x.file));   // the announced videos are already above
     const v = main.find(x => !seen(x)) || main[0] || mine[0], fresh = Date.now() - new Date(newest(k)) < 30 * 86400000;
     const more = main.filter(x => x !== v).concat(rest).slice(0, 3);
-    const name = x => x.title.replace(/^Lecture \d+ · /, ''), lec = x => x.kind === 'review' ? 'Final review' : x.kind === 'assign' ? 'Solved assignments' : x.kind ? 'Final exam' : (x.lecs.length > 1 ? 'Lectures ' : 'Lecture ') + x.lecs.join(' & ');
+    const name = x => x.title.replace(/^Lecture \d+ · /, ''), lec = x => x.kind === 'review' ? 'Final review' : x.kind === 'assign' ? 'Solved assignments' : x.kind ? 'Final exam' : (x.lecs.length > 1 ? 'Lectures ' + x.lecs.join(' & ') : (/^Lecture \d+/.exec(x.title) || ['Lecture ' + x.lecs[0]])[0]);
     const play = (x, t) => { wantVid = { file: x.file, t: t || 0 }; openCourse(x.k, { mode: 'videos' }); };
     // a few parts spread over the video, without its opening and summary
     const ch = (v.chapters || []).slice(1, -1), step = Math.max(1, ch.length / 4), parts = ch.length > 4 ? [0, 1, 2, 3].map(i => ch[Math.floor(i * step + step / 2)]) : ch;
@@ -1303,7 +1303,7 @@ function start() {
     // keep the playing part in view inside its own list, without moving the page
     useEffect(() => { const l = list.current, li = l && l.children[act]; if (li) l.scrollTo({ top: li.offsetTop - l.clientHeight / 3, behavior: calm() ? 'auto' : 'smooth' }); }, [act, cur]);
     const leave = to => { if (vref.current) vref.current.pause(); go(Object.assign({ view: 'course', course: k, anchor: null }, to)); if (to.hf == null) window.scrollTo(0, 0); };
-    const name = v => v.title.replace(/^Lecture \d+ · /, ''), lecs = v => (v.lecs.length > 1 ? 'Lectures ' : 'Lecture ') + v.lecs.join(', ');
+    const name = v => v.title.replace(/^Lecture \d+ · /, ''), lecs = v => v.lecs.length > 1 ? 'Lectures ' + v.lecs.join(', ') : (/^Lecture \d+/.exec(v.title) || ['Lecture ' + v.lecs[0]])[0];
     const done = order.filter(seen).length, mins = all.reduce((a, v) => a + v.min, 0);
     const v = cur && order.find(x => x.file === cur), feat = order.find(x => !seen(x)) || order[0];
     const next = v && order[order.indexOf(v) + 1];
