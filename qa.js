@@ -8,28 +8,28 @@ COURSES.qa = {
  "by": "Prof. Dr. Arabi Keshk, Prof. Mahmoud Gadallah",
  "focus": {
   "hot": {
-   "en": "From classmates' notes: topics the doctor called important during the 2026/27 lectures. They all come from <b>Lectures 6 to 10</b>. In the 2025/2026 final, four of the eight written questions were on these topics (marked below); the other four came from <b>Lectures 3, 4 and 5</b>: branch and condition coverage, the triangle test cases, the queue, and web page testing. So start here, but do not skip those. It is a guide, not a promise for the next exam. Tick each one when you can explain it without notes.",
-   "ar": "من ملاحظات زمايل من الدفعة: مواضيع الدكتور قال عليها مهمة في محاضرات <bdi dir=\"ltr\">2026/27</bdi>، وكلها من <b>المحاضرات 6 لـ 10</b>. في فاينال <bdi dir=\"ltr\">2025/2026</bdi>، 4 من الـ 8 أسئلة المقالي كانوا من المواضيع دي (متعلّم عليهم تحت)، والـ 4 التانيين من <b>المحاضرات 3 و4 و5</b>: الـ branch والـ condition coverage، والـ test cases بتاعة المثلث، والـ queue، والـ web page testing. فابدأ من هنا، بس ماتسيبش دول. دي بتوجّهك، مش ضمان للامتحان الجاي. علّم على كل واحد لما تعرف تشرحه من غير ما تبص.",
+   "en": "From classmates' notes: topics the doctor called important during the 2026/27 lectures. They all come from <b>Lectures 6 to 10</b>. In the 2026/2027 final, seven of the eight written questions came from these lectures; the eighth was the function pairs of a stack (<b>Lecture 4</b>). In the 2025/2026 final it was four of eight, and the rest came from <b>Lectures 3, 4 and 5</b>: branch and condition coverage, the triangle test cases, the queue, and web page testing. So start here, but do not skip those. It is a guide, not a promise for the next exam. Tick each one when you can explain it without notes.",
+   "ar": "من ملاحظات زمايل من الدفعة: مواضيع الدكتور قال عليها مهمة في محاضرات <bdi dir=\"ltr\">2026/27</bdi>، وكلها من <b>المحاضرات 6 لـ 10</b>. في فاينال <bdi dir=\"ltr\">2026/2027</bdi>، 7 من الـ 8 أسئلة المقالي جم من المحاضرات دي، والتامن كان الـ function pairs بتاعة stack (<b>المحاضرة 4</b>). وفي فاينال <bdi dir=\"ltr\">2025/2026</bdi> كانوا 4 من 8، والباقي من <b>المحاضرات 3 و4 و5</b>: الـ branch والـ condition coverage، والـ test cases بتاعة المثلث، والـ queue، والـ web page testing. فابدأ من هنا، بس ماتسيبش دول. دي بتوجّهك، مش ضمان للامتحان الجاي. علّم على كل واحد لما تعرف تشرحه من غير ما تبص.",
    "items": [
     {"t": "CMM: what it is and its components", "ar": "الـ CMM: يعني إيه، والـ components بتاعته", "at": [[7, 1], [7, 2]], "vid": ["QA-L7-final.mp4", 47.2], "g": "CMM and ISO 9000", "g_ar": "الـ CMM والـ ISO 9000"},
-    {"t": "The five levels of CMM", "ar": "الـ 5 levels بتوع الـ CMM", "at": [[7, 3]], "vid": ["QA-L7-final.mp4", 125.2], "came": "Final 2025/26 essay"},
+    {"t": "The five levels of CMM", "ar": "الـ 5 levels بتوع الـ CMM", "at": [[7, 3]], "vid": ["QA-L7-final.mp4", 125.2], "came": "Finals 2026/27 and 2025/26"},
     {"t": "ISO 9000 and its 20 elements", "ar": "الـ ISO 9000 والـ 20 elements بتوعه", "at": [[7, 5], [7, 6]], "vid": ["QA-L7-final.mp4", 416], "came": "Final 2025/26 essay"},
-    {"t": "The eight quality management principles", "ar": "الـ 8 quality management principles", "at": [[7, 7]], "vid": ["QA-L7-final.mp4", 590.6]},
+    {"t": "The eight quality management principles", "ar": "الـ 8 quality management principles", "at": [[7, 7]], "vid": ["QA-L7-final.mp4", 590.6], "came": "Final 2026/27 essay"},
     {"t": "Software engineering standards", "ar": "الـ Software engineering standards", "at": [[7, 9]], "vid": ["QA-L7-final.mp4", 629.5]},
     {"t": "Six Sigma: the definitions", "ar": "تعريفات الـ Six Sigma", "at": [[8, 0]], "vid": ["QA-L8-final.mp4", 22.2], "g": "Six Sigma", "g_ar": "الـ Six Sigma"},
-    {"t": "The methodology: DMAIC", "ar": "الـ methodology: الـ DMAIC", "at": [[8, 3], [10, 1]], "vid": ["QA-L8-final.mp4", 180.3], "came": "Final 2025/26 essay"},
+    {"t": "The methodology: DMAIC", "ar": "الـ methodology: الـ DMAIC", "at": [[8, 3], [10, 1]], "vid": ["QA-L8-final.mp4", 180.3], "came": "Finals 2026/27 and 2025/26"},
     {"t": "The principles of Six Sigma", "ar": "الـ principles بتوع الـ Six Sigma", "at": [[8, 5]], "vid": ["QA-L8-final.mp4", 458.7]},
     {"t": "Six Sigma belts", "ar": "الـ Six Sigma belts", "at": [[8, 7], [10, 7]], "vid": ["QA-L8-final.mp4", 505.9]},
     {"t": "Six Sigma tools", "ar": "الـ Six Sigma tools", "at": [[8, 8], [10, 7]], "vid": ["QA-L8-final.mp4", 529.5]},
-    {"t": "Lean and Six Sigma", "ar": "الـ Lean والـ Six Sigma", "at": [[10, 0], [10, 3], [10, 4]], "vid": ["QA-L10-final.mp4", 103.7]},
+    {"t": "Lean and Six Sigma", "ar": "الـ Lean والـ Six Sigma", "at": [[10, 0], [10, 3], [10, 4]], "vid": ["QA-L10-final.mp4", 103.7], "came": "Final 2026/27 essay"},
     {"t": "What quality is", "ar": "يعني إيه quality", "at": [[6, 0]], "vid": ["QA-L6-final.mp4", 23.6], "g": "Software Quality Assurance", "g_ar": "الـ SQA"},
     {"t": "The eight quality factors", "ar": "الـ 8 quality factors", "at": [[6, 1]], "vid": ["QA-L6-final.mp4", 45.8]},
     {"t": "SQA vs SQC", "ar": "الفرق بين الـ SQA والـ SQC", "at": [[6, 2]], "vid": ["QA-L6-final.mp4", 129.4]},
     {"t": "Testing vs QA", "ar": "الفرق بين الـ testing والـ QA", "at": [[6, 3]], "vid": ["QA-L6-final.mp4", 162.7]},
     {"t": "The tasks and role of testing", "ar": "الـ tasks والـ role بتوع الـ testing", "at": [[6, 3]], "vid": ["QA-L6-final.mp4", 162.7]},
-    {"t": "Quality metrics", "ar": "الـ quality metrics", "at": [[6, 6]], "vid": ["QA-L6-final.mp4", 394.3], "came": "Final 2025/26 essay"},
+    {"t": "Quality metrics", "ar": "الـ quality metrics", "at": [[6, 6]], "vid": ["QA-L6-final.mp4", 394.3], "came": "Finals 2026/27 and 2025/26"},
     {"t": "Quality indicators", "ar": "الـ quality indicators", "at": [[6, 7]], "vid": ["QA-L6-final.mp4", 497.5]},
-    {"t": "The four types of maintenance", "ar": "الـ 4 types بتوع الـ maintenance", "at": [[9, 3], [9, 4]], "vid": ["QA-L9-final.mp4", 156.4], "came": "Midterm 2026/27", "g": "Software maintenance", "g_ar": "الـ Software maintenance"},
+    {"t": "The four types of maintenance", "ar": "الـ 4 types بتوع الـ maintenance", "at": [[9, 3], [9, 4]], "vid": ["QA-L9-final.mp4", 156.4], "came": "Final 2026/27 essay, midterm", "g": "Software maintenance", "g_ar": "الـ Software maintenance"},
     {"t": "The maintenance process, with its drawing", "ar": "الـ maintenance process والرسمة بتاعتها", "at": [[9, 8]], "vid": ["QA-L9-final.mp4", 477.1]}
    ]
   }
@@ -5185,7 +5185,7 @@ COURSES.qa = {
      "h": "Distribution of maintenance effort",
      "pts": [
       "<b>Half</b> of the maintenance effort is <b>perfective</b>. Fixing bugs (corrective) is only about a <b>fifth</b>, and preventive is the <b>smallest</b> share.",
-      "<b>Watch the midterm question</b> \"Which stage of SDLC typically consumes the maximum cost and effort?\" with the four types as options: by this slide the answer is <b>perfective (50%)</b>, although the online quiz's key said preventive."
+      "<b>Watch the midterm question</b> \"Which stage of SDLC typically consumes the maximum cost and effort?\" with the four types as options: by this slide the answer is <b>perfective (50%)</b>, although the online quiz's key said preventive. The final 2026/27 printed it with real stages (testing, coding, maintenance, design): the answer there is <b>maintenance</b>."
      ],
      "table": [
       [
@@ -5668,6 +5668,443 @@ COURSES.qa = {
   }
  ],
  "exams": [
+  {
+   "title": "Final Exam 2026/2027",
+   "meta": "First term · 2 hours · 60 marks · 3 questions · Code H211 · Prof. Arabi Keshk, Prof. Mahmoud Gadallah",
+   "note": "Transcribed from a photo of the two printed pages. There is no official key, so the answers come from the lectures. Ten of the 20 MCQs (2 to 5, 7 to 11 and 13) are from the midterm 2026/27, whose answers the doctor confirmed, and number 1 is from the final 2025/26. Three written questions also came back from the final 2025/26: the CMM levels, the quality metrics, and the function pairs (a queue then, a stack here).",
+   "sections": [
+    {
+     "title": "Question 1",
+     "marks": "20 marks",
+     "items": [
+      {
+       "type": "written",
+       "q": "(a) What are the principles of ISO 9001 for Quality Management system?",
+       "ans": "The eight quality management principles:<br>1. <b>Customer focus</b>: understand customer needs and try to exceed them.<br>2. <b>Leadership</b>: leaders create an environment where people are fully involved.<br>3. <b>Involvement of people</b>: employees at all levels contribute to the organization's success.<br>4. <b>Process approach</b>: manage activities as processes to get consistent results.<br>5. <b>System approach to management</b>: manage connected processes as one system.<br>6. <b>Continuous improvement</b>: improving is a permanent objective.<br>7. <b>Factual decision making</b>: base decisions on reliable data and analysis.<br>8. <b>Mutually beneficial supplier relationships</b>: build strong relations that create value for both sides.",
+       "why": "L7, ISO 8 principles. Write the name and one line for each. Do not confuse them with the 20 elements, which the final 2025/26 asked for. ‡ The 2015 edition of ISO 9001 lists seven, because it merges the system approach into the process approach."
+      },
+      {
+       "type": "written",
+       "q": "(b) Describe the levels of Capability Maturity Model (CMM).",
+       "ans": "CMM has five levels. An organization climbs them in order and cannot skip one.<br><b>Level 1, Initial</b>: processes are unstructured, reactive and inconsistent, so project management is unstable.<br><b>Level 2, Repeatable</b>: basic project management (planning, requirement control, product modifications) makes success repeatable.<br><b>Level 3, Defined</b>: standard processes are used across the whole organization, and each project tailors them.<br><b>Level 4, Quantitatively Managed</b>: processes are controlled with statistics, so performance can be predicted.<br><b>Level 5, Optimizing</b>: continuous improvement of the process with quantitative goals, and removing the causes of defects.",
+       "why": "L7, five levels of CMM. It also came in the final 2025/26. One word for each level: chaos, project, process, numbers, improvement."
+      },
+      {
+       "type": "written",
+       "q": "(c) Illustrate the differences between DMAIC and DMADV?",
+       "ans": "<table><tr><th></th><th>DMAIC</th><th>DMADV</th></tr><tr><td>Steps</td><td>Define, Measure, Analyze, <b>Improve, Control</b></td><td>Define, Measure, Analyze, <b>Design, Verify</b></td></tr><tr><td>Used for ‡</td><td>Improving an <b>existing</b> process</td><td>Creating a <b>new</b> process or product</td></tr><tr><td>Analyze ‡</td><td>Finds the root causes of the defects</td><td>Compares the design options</td></tr><tr><td>4th step</td><td>Improve: remove the causes and test the solution on a sample</td><td>Design: build the new process to fit the customer's needs ‡</td></tr><tr><td>5th step</td><td>Control: keep monitoring so the problem does not return</td><td>Verify: check that the design meets the customer's needs ‡</td></tr><tr><td>Example ‡</td><td>Fewer bugs in the current release process</td><td>A new online payment service</td></tr></table><b>In common</b>: both are Six Sigma methods, both start with Define, Measure and Analyze, and both use data to satisfy the customer.",
+       "why": "L8 and L10. The slides explain DMAIC in full but show only the five steps of DMADV, so the rows marked ‡ are standard knowledge added by us. The key line: DMAIC improves what exists, DMADV designs something new."
+      },
+      {
+       "type": "written",
+       "q": "(d) Compare between CMMI and ISO 9001?",
+       "ans": "<table><tr><th></th><th>CMMI</th><th>ISO 9001</th></tr><tr><td>Focus</td><td>Process improvement and organizational maturity</td><td>A quality management system that meets customer and regulatory needs</td></tr><tr><td>Developer</td><td>SEI, Carnegie Mellon University</td><td>International Organization for Standardization</td></tr><tr><td>Structure</td><td>5 maturity levels (Initial to Optimizing)</td><td>Process-based, the PDCA cycle, risk-based thinking</td></tr><tr><td>Detail</td><td>Deep, detailed practices</td><td>Says <b>what</b> to do and leaves <b>how</b> to the firm</td></tr><tr><td>Evaluation</td><td>Appraisal by a Lead Appraiser: a level from <b>1 to 5</b></td><td>Audit by a certification body: <b>pass or fail</b></td></tr><tr><td>Validity</td><td>3 years, then re-appraisal</td><td>3 years, with an audit every year</td></tr><tr><td>Industry</td><td>Software, IT, defense, aerospace</td><td>Any industry</td></tr><tr><td>Cost</td><td>High, and takes longer</td><td>Moderate, and faster</td></tr></table>",
+       "why": "L7, the CMMI vs ISO 9001 table. If time is short, write these four rows: level or pass/fail, detailed or general, software or any industry, re-appraisal or yearly audit."
+      }
+     ]
+    },
+    {
+     "title": "Question 2",
+     "marks": "20 marks",
+     "items": [
+      {
+       "type": "written",
+       "q": "(a) Show the types of waste in Lean model?",
+       "ans": "The eight wastes, <b>TIMWOODS</b>:<br>1. <b>T</b>ransportation: work passes between many people, and each hand-off can lose information.<br>2. <b>I</b>nventory: partly finished features, or code that was never merged or released.<br>3. <b>M</b>otion: switching between tasks, or too many meetings.<br>4. <b>W</b>aiting: for a client's reply, an approval or a slow build.<br>5. <b>O</b>verproduction: features the client did not ask for.<br>6. <b>O</b>ver-processing: code that is too complex, or documents nobody reads.<br>7. <b>D</b>efects: bugs that take time to fix.<br>8. <b>S</b>kills not used: skilled people doing routine work.<br>All of them raise the cost and slow the work without adding value for the customer.",
+       "why": "L10, the eight wastes in software. Write the word TIMWOODS first, then one line for each letter."
+      },
+      {
+       "type": "written",
+       "q": "(b) Write the software quality metrics?",
+       "ans": "1. Code coverage<br>2. Bugs per line of code<br>3. Cyclomatic complexity<br>4. Function point analysis<br>5. Number of classes and interfaces<br>6. Cohesion<br>7. Coupling<br>8. Order of growth<br>9. Source lines of code<br>Metrics are rules for measuring the attributes of software. <b>Product metrics</b> measure the final product (code size). <b>Process metrics</b> measure how it was developed (time taken).",
+       "why": "L6, nine common metrics. The final 2025/26 asked the same question."
+      },
+      {
+       "type": "written",
+       "q": "(c) Define the types of Software maintenance and its objectives?",
+       "ans": "<b>Software maintenance</b> is changing a software product after delivery to correct faults, improve it or adapt it.<table><tr><th>Type</th><th>What it is</th><th>Objective</th><th>Example</th></tr><tr><td><b>Corrective</b></td><td>Correcting a fault in existing code</td><td>Fix defects and errors</td><td>A login failure</td></tr><tr><td><b>Adaptive</b></td><td>Changing the software to follow its environment</td><td>Keep it compatible</td><td>An OS update</td></tr><tr><td><b>Perfective</b></td><td>Adding new or changed user requirements</td><td>Improve features and performance</td><td>Dark mode</td></tr><tr><td><b>Preventive</b></td><td>Dealing with future problems early (re-engineering, documenting)</td><td>Reduce future risks</td><td>A security audit</td></tr></table><b>General objectives</b>: correct errors, enhance the functions, update the software, and adapt it to changes in the environment, so the system continues to satisfy its users.",
+       "why": "L9, the four types and the comparison table. \"Its objectives\" can mean the goal of each type or the aims of maintenance, so write both."
+      },
+      {
+       "type": "written",
+       "q": "(d) Explain the testing methods of OOP software and apply these methods to test the next figure?<svg viewBox=\"0 0 620 250\" role=\"img\" aria-label=\"State machine of a stack: New goes into Empty; push goes from Empty to Normal, from Normal to Normal and from Normal to Full; pop goes from Full to Normal, from Normal to Normal and from Normal to Empty; a pop arrow leaves Empty and a push arrow leaves Full to no state\" style=\"display:block;width:100%;max-width:620px;height:auto;margin:10px 0\"><defs><marker id=\"qa27m\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"24\" cy=\"90\" r=\"7\" fill=\"currentColor\"/><g marker-end=\"url(#qa27m)\"><path d=\"M32 91L98 98\"/><path d=\"M158 84Q220 40 282 84\"/><path d=\"M284 118Q220 160 158 118\"/><path d=\"M340 84Q402 40 464 84\"/><path d=\"M466 118Q402 160 340 118\"/><path d=\"M112 129L76 178\"/><path d=\"M516 126L560 172\"/><path d=\"M294 128C262 206 360 206 328 128\"/></g></g><g font-size=\"15\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\"><text x=\"62\" y=\"82\">New</text><text x=\"220\" y=\"52\">Push</text><text x=\"220\" y=\"158\">Pop</text><text x=\"402\" y=\"52\">Push</text><text x=\"402\" y=\"158\">Pop</text><text x=\"66\" y=\"198\">Pop</text><text x=\"564\" y=\"194\">Push</text><text x=\"311\" y=\"208\">Push, pop</text></g><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" font-size=\"15\" text-anchor=\"middle\"><circle cx=\"132\" cy=\"100\" r=\"34\"/><text fill=\"currentColor\" stroke=\"none\" x=\"132\" y=\"105\">Empty</text><circle cx=\"311\" cy=\"100\" r=\"34\"/><text fill=\"currentColor\" stroke=\"none\" x=\"311\" y=\"105\">Normal</text><circle cx=\"490\" cy=\"100\" r=\"34\"/><text fill=\"currentColor\" stroke=\"none\" x=\"490\" y=\"105\">Full</text></g></svg>",
+       "ans": "OOP software needs tests for the <b>interactions between methods</b>. There are two methods:<br><b>1. Method-message (MM) testing</b>: every method call is tested at least once. It is the most basic criterion and does not subsume statement coverage.<br><b>2. Function pair (FP) testing</b>: every possible sequence of <b>two</b> method calls is tested, using the state machine diagram.<br><br><b>Applied to the figure</b> (a stack with the states Empty, Normal and Full):<br><b>MM</b>: the sequence <b>new (create), push, pop</b> calls every method once.<br><b>FP</b>, 14 pairs:<br>1. new – pop (on empty, error)<br>2. new – push<br>3. push (from empty) – push<br>4. push (from empty) – pop<br>5. push (normal→normal) – push (still normal)<br>6. push (normal→normal) – push (into full)<br>7. push (normal→normal) – pop<br>8. push (normal→full) – push (error)<br>9. push (normal→full) – pop<br>10. pop (normal→normal) – push (still normal)<br>11. pop (normal→normal) – pop (still normal)<br>12. pop (normal→normal) – pop (into empty)<br>13. pop (into empty) – push<br>14. pop (into empty) – pop (error)",
+       "why": "L4, OOP testing and the stack example: this is the lecture's own figure. The final 2025/26 asked for the same 14 pairs on a queue (insert and delete). To find them, take each arrow and write every method that can follow it."
+      }
+     ]
+    },
+    {
+     "title": "Question 3 · Select the correct answer",
+     "marks": "20 marks · 1 each",
+     "items": [
+      {
+       "type": "mcq",
+       "q": "1- ............ is the widely used and preferred software method of evaluation.",
+       "o": [
+        "Lean",
+        "ISO 9000",
+        "6 Sigma",
+        "CMM"
+       ],
+       "a": 3,
+       "why": "The Capability Maturity Model is the standard framework for assessing the maturity of a software process (L7). The final 2025/26 asked the same question.",
+       "ow": [
+        "Lean removes waste from a workflow (L10). It does not evaluate a software process.",
+        "ISO 9000 is a set of 20 documented quality elements for any organization, not the preferred method for evaluating software (L7).",
+        "Six Sigma reduces variation and defects with statistics (L8). It does not rate a software process.",
+        null
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "2- Which type of software maintenance is performed to fix bugs and errors discovered after the product is released?",
+       "o": [
+        "Adaptive",
+        "Preventive",
+        "Perfective",
+        "Corrective"
+       ],
+       "a": 3,
+       "why": "Corrective maintenance takes existing code and corrects a fault (L9). The slide labels it \"Bug Fixing\".",
+       "ow": [
+        "Adaptive follows changes in the environment, such as a new operating system (L9).",
+        "Preventive acts before the problem appears (L9).",
+        "Perfective adds features or improves performance (L9).",
+        null
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "3- Upgrading a software application to make it compatible with a new version of an operating system is an example of:",
+       "o": [
+        "Adaptive Maintenance",
+        "Corrective Maintenance",
+        "Perfective Maintenance",
+        "Preventive Maintenance"
+       ],
+       "a": 0,
+       "why": "The environment changed and the software follows it. OS updates are the slide's own example of adaptive maintenance (L9).",
+       "ow": [
+        null,
+        "Nothing is broken here: corrective fixes a fault (L9).",
+        "The user did not ask for a new feature or more speed, so it is not perfective (L9).",
+        "Preventive works on future problems, not on a new operating system that already arrived (L9)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "4- Perfective maintenance is mainly concerned with:",
+       "o": [
+        "Enhancing system performance, execution speed, or adding new features.",
+        "Porting code to a new computer hardware platform.",
+        "Fixing hidden software crashes.",
+        "Restructuring code to make it easier to read without changing its functionality."
+       ],
+       "a": 0,
+       "why": "Perfective maintenance implements new or changed user requirements and improves the quality of the software (L9): features, speed and efficiency.",
+       "ow": [
+        null,
+        "Porting to new hardware is adaptive: the environment changed (L9).",
+        "Fixing crashes is corrective, or preventive if the fault is still hidden (L9).",
+        "Tempting, because the slide also lists restructuring under perfective. But the main concern is enhancement, which is the first choice."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "5- What is the main focus of Preventive Maintenance?",
+       "o": [
+        "Fixing immediate runtime errors.",
+        "Redesigning the entire user interface.",
+        "Modifying software to detect and correct latent faults before they become actual errors.",
+        "Moving data from legacy databases to cloud storage."
+       ],
+       "a": 2,
+       "why": "Preventive maintenance anticipates future problems and improves maintainability (L9). A latent fault is one that exists but has not caused an error yet.",
+       "ow": [
+        "Errors that already happen are corrective work (L9).",
+        "A new interface is an enhancement, so it is perfective (L9).",
+        null,
+        "Moving to a new platform is adaptive (L9)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "6- Which stage of SDLC typically consumes the maximum cost and effort?",
+       "o": [
+        "Testing",
+        "Coding",
+        "Maintenance",
+        "Design"
+       ],
+       "a": 2,
+       "why": "Maintenance takes 40–70% of the life-cycle cost, and 67% in the slide's pie chart (L9). The midterm printed this question with the four maintenance types as choices. Here the choices are real SDLC stages, so the answer is clear.",
+       "ow": [
+        "Unit testing is 7% and integration 8% in the slide's chart (L9).",
+        "Coding is only 5% (L9).",
+        null,
+        "Design is 6% (L9)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "7- Which of the following is not an advantage of using Lean Six Sigma?",
+       "o": [
+        "Process improvement",
+        "Decrease in customer satisfaction",
+        "Defect reduction",
+        "Product improvement"
+       ],
+       "a": 1,
+       "why": "Customer satisfaction is the goal of both Lean (L10) and Six Sigma (L8), so losing it cannot be an advantage.",
+       "ow": [
+        "Improving the process is the core of DMAIC (L8).",
+        null,
+        "Six Sigma exists to reduce defects (L8).",
+        "Fewer defects and less waste give a better product (L10)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "8- What is the percentage accuracy in the six sigma process?",
+       "o": [
+        "99.8%",
+        "99.99966%",
+        "99.05%",
+        "99.1%"
+       ],
+       "a": 1,
+       "why": "Six Sigma allows 3.4 defects per million (L8). 3.4 ÷ 1,000,000 = 0.00034%, and 100 − 0.00034 = 99.99966%.",
+       "ow": [
+        "99.8% means 2,000 defects per million, far more than 3.4 (L8).",
+        null,
+        "99.05% means 9,500 defects per million (L8).",
+        "99.1% means 9,000 defects per million (L8)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "9- In which among the following is the Lean Six Sigma process not applicable?",
+       "o": [
+        "Healthcare",
+        "Business administration",
+        "Supply Chain",
+        "Selecting the best employee of the year"
+       ],
+       "a": 3,
+       "why": "Lean Six Sigma improves processes that repeat and can be measured (L10). Choosing the employee of the year is a one-off judgement.",
+       "ow": [
+        "Healthcare runs on repeated, measurable processes such as waiting times.",
+        "Administrative work is made of processes that can be made faster and cleaner.",
+        "The slide lists supply chain and logistics among the applications (L10).",
+        null
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "10- Which Phase of DMAIC is the baseline of the problem determined?",
+       "o": [
+        "Define",
+        "Improve",
+        "Analyze",
+        "Measure",
+        "Control"
+       ],
+       "a": 3,
+       "why": "Measure collects data on the current state and calculates the current sigma level (L10). That starting number is the baseline, and later results are compared with it.",
+       "ow": [
+        "Define says what the problem is and forms the team, before any data is collected (L8).",
+        "Improve comes after the baseline and the root causes are known (L8).",
+        "Analyze uses the measured data to find the root causes (L8).",
+        null,
+        "Control compares new results with a baseline that already exists (L8)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "11- Which Phase of DMAIC is the solution monitored for long-term stability?",
+       "o": [
+        "Control",
+        "Measure",
+        "Analyze",
+        "Improve",
+        "Define"
+       ],
+       "a": 0,
+       "why": "Control keeps monitoring the process, measures continuously and corrects deviations on time, so the old problem does not come back (L8, L10).",
+       "ow": [
+        null,
+        "Measure looks at the current state, before there is a solution (L8).",
+        "Analyze searches for the root causes (L8).",
+        "Improve creates and tests the solution. Watching it over time is Control (L8).",
+        "Define is the first step: the problem and the team (L8)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "12- Which of the following is true of Lean Six Sigma projects?",
+       "o": [
+        "They always involve the people who do the work",
+        "They are exclusively focused on cost reduction",
+        "They start with a solution",
+        "They take a year to complete"
+       ],
+       "a": 0,
+       "why": "DMAIC starts by forming a team (L8), and the people who do the work know where the waste and the defects are ‡. The other three choices are wrong by the lecture itself.",
+       "ow": [
+        null,
+        "\"Exclusively\" is the trap. Cost is one gain, but the goals are customer satisfaction, less waste and fewer defects (L10).",
+        "They start with the problem (Define). The solution comes only in Improve (L8).",
+        "No fixed length is given: the time depends on the problem."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "13- Which of the following is true about variation?",
+       "o": [
+        "It is only part of manufacturing processes",
+        "It decreases cycle time",
+        "It increases the likelihood of failing to meet customer requirements",
+        "It is one of the 8 Wastes"
+       ],
+       "a": 2,
+       "why": "The more a process varies, the more results fall outside what the customer accepts. That is why Six Sigma reduces variation (L8).",
+       "ow": [
+        "Every process varies, including services and software.",
+        "Variation makes a process less predictable. It does not make it faster.",
+        null,
+        "The 8 wastes are TIMWOODS, and variation is not one of them (L10)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "14- Which of the 8 Wastes best describes multiple inspections and reviews of the same unit?",
+       "o": [
+        "Defects",
+        "Overproduction",
+        "Extra-Processing",
+        "Inventory"
+       ],
+       "a": 2,
+       "why": "Checking the same unit again and again is more work than the customer needs. The lecture calls this waste over-processing (L10); extra-processing is the same waste.",
+       "ow": [
+        "A defect is a bug in the product. Here the waste is the repeated checking (L10).",
+        "Overproduction is building more than was asked for, such as features nobody requested (L10).",
+        null,
+        "Inventory is work that sits unfinished, such as unmerged code (L10)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "15- ............ maintenance fixes faults found after delivery.",
+       "o": [
+        "Adaptive",
+        "Corrective",
+        "Perfective",
+        "Preventive"
+       ],
+       "a": 1,
+       "why": "Fault or bug means corrective (L9).",
+       "ow": [
+        "Adaptive follows a changing environment (L9).",
+        null,
+        "Perfective adds or improves features (L9).",
+        "Preventive acts before the fault causes a failure (L9)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "16- ............ maintenance keeps software compatible with changes in its operating environment.",
+       "o": [
+        "Corrective",
+        "Adaptive",
+        "Perfective",
+        "Preventive"
+       ],
+       "a": 1,
+       "why": "Compatible and environment are the words for adaptive. Its goal in the lecture's table is \"maintain compatibility\" (L9).",
+       "ow": [
+        "Corrective fixes faults (L9).",
+        null,
+        "Perfective follows the users' wishes, not the environment (L9).",
+        "Preventive reduces future risks (L9)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "17- ............ maintenance improves software to meet new or changed user needs.",
+       "o": [
+        "Corrective",
+        "Adaptive",
+        "Preventive",
+        "Perfective"
+       ],
+       "a": 3,
+       "why": "New or changed user requirements are the definition of perfective maintenance (L9).",
+       "ow": [
+        "Corrective brings the code back to its documented requirements. It adds nothing new (L9).",
+        "Adaptive answers a change in the environment, not in the user's needs (L9).",
+        "Preventive prepares for future problems (L9).",
+        null
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "18- ............ maintenance reduces the risk of future problems.",
+       "o": [
+        "Corrective",
+        "Adaptive",
+        "Perfective",
+        "Preventive"
+       ],
+       "a": 3,
+       "why": "Future means preventive. Its goal in the lecture's table is \"reduce future risks\" (L9).",
+       "ow": [
+        "Corrective works after the issue occurs (L9).",
+        "Adaptive works when the environment changes (L9).",
+        "Perfective improves features and performance (L9).",
+        null
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "19- ............ improves customer value by removing waste.",
+       "o": [
+        "Lean",
+        "Six Sigma",
+        "5S",
+        "Kaizen"
+       ],
+       "a": 0,
+       "why": "Lean maximizes customer value by eliminating waste (L10).",
+       "ow": [
+        null,
+        "Six Sigma works on variation and defects (L10).",
+        "5S is one tool that organizes the workplace. The whole model is Lean.",
+        "Kaizen is one tool: small continuous improvements. The whole model is Lean."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "20- ............ uses data and statistics to reduce process variation and defects.",
+       "o": [
+        "Six Sigma",
+        "Lean",
+        "5S",
+        "Kaizen"
+       ],
+       "a": 0,
+       "why": "Statistics, variation and defects are the words for Six Sigma (L8). In the lecture's table: Lean removes waste, Six Sigma reduces variation (L10).",
+       "ow": [
+        null,
+        "Lean removes waste and speeds up the flow (L10).",
+        "5S organizes the workplace. It does not use statistics.",
+        "Kaizen is about small continuous improvements, not statistics."
+       ]
+      }
+     ]
+    }
+   ]
+  },
   {
    "title": "Final Exam 2025/2026",
    "meta": "First term · 2 hours · 60 marks · 5 questions · Code 22H211-CS-EN-T1 · Prof. Arabi Keshk, Prof. Mahmoud Gadallah",

@@ -379,6 +379,10 @@ FINAL.qa = {
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
     [
+     "Final 2026/27, written Q2(d): explain the OOP testing methods and apply them to the <b>stack</b> figure → <b>MM</b> (new, push, pop) and the <b>14 function pairs</b>. The final 2025/26 asked the same on a queue.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>، المقالي <bdi dir=\"ltr\">Q2(d)</bdi>: اشرح طرق اختبار الـ OOP وطبّقها على رسمة الـ <b>stack</b>. الإجابة الـ <b>MM</b> (new و push و pop) والـ <b>14 function pairs</b>. وفاينل <bdi dir=\"ltr\">2025/26</bdi> طلب نفس الكلام على queue."
+    ],
+    [
      "MM sequence: stack (Final 2025/26) → <b>create, push &amp; pop</b> (not insert); queue (Midterm 2026/27) → <b>create, insert and delete</b> (push and pop are the stack's methods).",
      "سلسلة الـ MM: في الـ stack <bdi dir=\"ltr\">(Final 2025/26)</bdi> الإجابة <b>create و push و pop</b> (مش insert)، وفي الـ queue <bdi dir=\"ltr\">(Midterm 2026/27)</bdi> الإجابة <b>create و insert و delete</b>، لأن الـ push والـ pop دول methods الـ stack."
     ],
@@ -571,6 +575,10 @@ FINAL.qa = {
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
     [
+     "Final 2026/27, written Q2(b): the <b>software quality metrics</b> again, so it came in two finals in a row.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>، المقالي <bdi dir=\"ltr\">Q2(b)</bdi>: الـ <b>software quality metrics</b> تاني، يعني جت في فاينلين ورا بعض."
+    ],
+    [
      "Final 2025/26 and Midterm 2026/27: <i>The activity to ensure that an organization is providing the best product (or services) to the customer</i> → <b>Quality Assurance</b> (not Quality Control, code coverage or data coverage).",
      "في الـ <bdi dir=\"ltr\">Final 2025/26</bdi> والـ <bdi dir=\"ltr\">Midterm 2026/27</bdi>: النشاط اللي بيضمن إن المؤسسة بتقدم أحسن product أو service للـ customer هو الـ <b>Quality Assurance</b>، مش الـ Quality Control ولا الـ code coverage ولا الـ data coverage."
     ],
@@ -651,6 +659,10 @@ FINAL.qa = {
    "h": "What the doctors ask",
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
+    [
+     "Final 2026/27, three written parts: the <b>principles of ISO 9001</b> (the 8 principles, not the 20 elements), the <b>five CMM levels</b> again, and <b>CMMI vs ISO 9001</b>. MCQ: the preferred method of evaluation → <b>CMM</b>, with Lean among the choices this time.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>، 3 أجزاء مقالي: الـ <b>principles بتوع الـ ISO 9001</b> (الـ 8 principles مش الـ 20 elements)، والـ <b>5 levels بتوع الـ CMM</b> تاني، والفرق بين الـ <b>CMMI والـ ISO 9001</b>. واختيار: الـ preferred method of evaluation هي الـ <b>CMM</b>، والمرة دي الـ Lean كان في الاختيارات."
+    ],
     [
      "Final 2025/26, fill the blank with one of the four models (CMM, ISO 9000, 6 Sigma, SPICE): \"……… is the widely used and preferred software method of evaluation\" → <b>CMM</b>; \"There are 20 crucial elements in the ……… standard\" → <b>ISO 9000</b>; \"……… improve processes, reduce errors, and boost customer trust\" → <b>ISO 9000</b> (the site's answer; the wording is ambiguous, there is no official key).",
      "في الـ <bdi dir=\"ltr\">Final 2025/26</bdi>: اختار واحد من الأربعة (الـ CMM، والـ ISO 9000، والـ 6 Sigma، والـ SPICE) يكمّل الجملة. الطريقة الأكثر استخدامًا لتقييم الـ software هي الـ <b>CMM</b>، والـ standard اللي فيه 20 element هو الـ <b>ISO 9000</b>، واللي «بيحسّن الـ processes ويقلل الـ errors ويزوّد ثقة الـ customer» هو الـ <b>ISO 9000</b> (دي إجابة الموقع، والصياغة مش واضحة ومفيش key رسمي)."
@@ -740,6 +752,10 @@ FINAL.qa = {
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
     [
+     "Final 2026/27, written Q1(c): <b>DMAIC vs DMADV</b> (improve an existing process vs design a new one). MCQ: accuracy → <b>99.99966%</b>; baseline → <b>Measure</b>; long-term stability → <b>Control</b>; variation → more failures to meet requirements; data and statistics → <b>Six Sigma</b>.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>، المقالي <bdi dir=\"ltr\">Q1(c)</bdi>: الفرق بين الـ <b>DMAIC والـ DMADV</b> (تحسين process موجودة ولا تصميم واحدة جديدة). واختيار: الـ accuracy هي <bdi dir=\"ltr\"><b>99.99966%</b></bdi>، والـ baseline في الـ <b>Measure</b>، والـ long-term stability في الـ <b>Control</b>، والـ variation بتزوّد احتمال إننا منحققش طلبات العميل، والـ data والـ statistics يبقى <b>Six Sigma</b>."
+    ],
+    [
      "Final 2025/26, fill the blank choosing among CMM, ISO 9000, 6 Sigma, SPICE: \"……… reduce process variation to reach zero default\" → <b>6 Sigma</b>. Link each model to its keyword: 3.4 per million / zero defects / DMAIC → Six Sigma.",
      "في الـ <bdi dir=\"ltr\">Final 2025/26</bdi>: اختار من الـ CMM والـ ISO 9000 والـ 6 Sigma والـ SPICE: اللي بيقلل الـ process variation لحد الـ zero default هو الـ <b>6 Sigma</b>. اربط كل model بالكلمة المميزة بتاعته، فالـ 3.4 per million والـ zero defects والـ DMAIC كلهم بتوع الـ Six Sigma."
     ],
@@ -805,6 +821,10 @@ FINAL.qa = {
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
     [
+     "<b>Final 2026/27 had 9 MCQs and an essay</b> on this lecture. Essay: the <b>four types and their objectives</b>. MCQ: faults after delivery → <b>corrective</b>; operating environment → <b>adaptive</b>; new user needs → <b>perfective</b>; future problems → <b>preventive</b>; the costliest SDLC stage, with testing, coding and design as choices → <b>maintenance</b>.",
+     "في فاينل <bdi dir=\"ltr\"><b>2026/27</b></bdi> جه <b>9 اختياري ومقالي</b> من المحاضرة دي. المقالي: الـ <b>4 types وأهدافهم</b>. والاختياري: الـ faults بعد التسليم <b>corrective</b>، والـ operating environment يبقى <b>adaptive</b>، والـ user needs الجديدة <b>perfective</b>، ومشاكل المستقبل <b>preventive</b>، وأغلى stage في الـ SDLC والاختيارات testing و coding و design هي الـ <b>maintenance</b>."
+    ],
+    [
      "<b>Midterm 2026/27 had 6 questions</b> on this lecture: main focus of preventive, OS upgrade → adaptive, primary purpose of maintenance, the costliest type, perfective's concern, fixing released bugs → corrective.",
      "في <bdi dir=\"ltr\"><b>Midterm 2026/27</b></bdi> جه <b>6 أسئلة</b> من المحاضرة دي: الـ main focus بتاع الـ preventive، والـ OS upgrade يبقى adaptive، والـ primary purpose بتاع الـ maintenance، وأغلى نوع، والـ perfective بيهتم بإيه، وتصليح bugs بعد الـ release يبقى corrective."
     ],
@@ -846,6 +866,10 @@ FINAL.qa = {
    "h": "What the doctors ask",
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
+    [
+     "Final 2026/27, written Q2(a): the <b>eight wastes</b> (TIMWOODS). MCQ: many inspections of the same unit → <b>extra-processing</b>; removes waste → <b>Lean</b>; true of the projects → they <b>involve the people who do the work</b>; the two midterm questions came back.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>، المقالي <bdi dir=\"ltr\">Q2(a)</bdi>: الـ <b>8 wastes</b> (TIMWOODS). واختيار: كذا inspection لنفس الوحدة يبقى <b>extra-processing</b>، واللي بيشيل الـ waste هو الـ <b>Lean</b>، والصح عن الـ projects إنها <b>بتشرك الناس اللي بتعمل الشغل</b>، وسؤالين الميدترم رجعوا تاني."
+    ],
     [
      "<b>Midterm 2026/27</b>: Lean Six Sigma is <b>not applicable</b> to selecting the best employee of the year; <b>not an advantage</b> → a decrease in customer satisfaction; variation is <b>not</b> one of the 8 wastes.",
      "في <bdi dir=\"ltr\"><b>Midterm 2026/27</b></bdi>: الـ Lean Six Sigma <b>مش بيتطبق</b> على اختيار أحسن موظف في السنة؛ و<b>اللي مش ميزة</b> هو إن رضا العميل يقل؛ والـ variation <b>مش</b> واحدة من الـ 8 wastes."

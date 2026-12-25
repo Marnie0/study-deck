@@ -1508,6 +1508,29 @@ PAPERS.qa = {
     ],
     "a": 0,
     "src": "Midterm 2026/27"
+   },
+   {
+    "q": "............ uses data and statistics to reduce process variation and defects.",
+    "o": [
+     [
+      "Six Sigma",
+      "Correct. Statistics, variation and defects are the words for Six Sigma (L8). In the lecture's table: Lean removes waste, Six Sigma reduces variation (L10)."
+     ],
+     [
+      "Lean",
+      "Lean removes waste and speeds up the flow (L10)."
+     ],
+     [
+      "5S",
+      "5S organizes the workplace. It does not use statistics."
+     ],
+     [
+      "Kaizen",
+      "Kaizen is about small continuous improvements, not statistics."
+     ]
+    ],
+    "a": 0,
+    "src": "Exam 2026/27"
    }
   ],
   "9": [
@@ -1648,6 +1671,121 @@ PAPERS.qa = {
     ],
     "a": 0,
     "src": "Midterm 2026/27"
+   },
+   {
+    "q": "Which stage of SDLC typically consumes the maximum cost and effort?",
+    "o": [
+     [
+      "Testing",
+      "Unit testing is 7% and integration 8% in the slide's chart (L9)."
+     ],
+     [
+      "Coding",
+      "Coding is only 5% (L9)."
+     ],
+     [
+      "Maintenance",
+      "Correct. Maintenance takes 40–70% of the life-cycle cost, and 67% in the slide's pie chart (L9). The midterm printed this question with the four maintenance types as choices. Here the choices are real SDLC stages, so the answer is clear."
+     ],
+     [
+      "Design",
+      "Design is 6% (L9)."
+     ]
+    ],
+    "a": 2,
+    "src": "Exam 2026/27"
+   },
+   {
+    "q": "............ maintenance fixes faults found after delivery.",
+    "o": [
+     [
+      "Adaptive",
+      "Adaptive follows a changing environment (L9)."
+     ],
+     [
+      "Corrective",
+      "Correct. Fault or bug means corrective (L9)."
+     ],
+     [
+      "Perfective",
+      "Perfective adds or improves features (L9)."
+     ],
+     [
+      "Preventive",
+      "Preventive acts before the fault causes a failure (L9)."
+     ]
+    ],
+    "a": 1,
+    "src": "Exam 2026/27"
+   },
+   {
+    "q": "............ maintenance keeps software compatible with changes in its operating environment.",
+    "o": [
+     [
+      "Corrective",
+      "Corrective fixes faults (L9)."
+     ],
+     [
+      "Adaptive",
+      "Correct. Compatible and environment are the words for adaptive. Its goal in the lecture's table is \"maintain compatibility\" (L9)."
+     ],
+     [
+      "Perfective",
+      "Perfective follows the users' wishes, not the environment (L9)."
+     ],
+     [
+      "Preventive",
+      "Preventive reduces future risks (L9)."
+     ]
+    ],
+    "a": 1,
+    "src": "Exam 2026/27"
+   },
+   {
+    "q": "............ maintenance improves software to meet new or changed user needs.",
+    "o": [
+     [
+      "Corrective",
+      "Corrective brings the code back to its documented requirements. It adds nothing new (L9)."
+     ],
+     [
+      "Adaptive",
+      "Adaptive answers a change in the environment, not in the user's needs (L9)."
+     ],
+     [
+      "Preventive",
+      "Preventive prepares for future problems (L9)."
+     ],
+     [
+      "Perfective",
+      "Correct. New or changed user requirements are the definition of perfective maintenance (L9)."
+     ]
+    ],
+    "a": 3,
+    "src": "Exam 2026/27"
+   },
+   {
+    "q": "............ maintenance reduces the risk of future problems.",
+    "o": [
+     [
+      "Corrective",
+      "Corrective works after the issue occurs (L9)."
+     ],
+     [
+      "Adaptive",
+      "Adaptive works when the environment changes (L9)."
+     ],
+     [
+      "Perfective",
+      "Perfective improves features and performance (L9)."
+     ],
+     [
+      "Preventive",
+      "Correct. Future means preventive. Its goal in the lecture's table is \"reduce future risks\" (L9)."
+     ]
+    ],
+    "a": 3,
+    "src": "Exam 2026/27"
    }
   ],
   "10": [
@@ -1696,6 +1834,75 @@ PAPERS.qa = {
     ],
     "a": 1,
     "src": "Midterm 2026/27"
+   },
+   {
+    "q": "Which of the following is true of Lean Six Sigma projects?",
+    "o": [
+     [
+      "They always involve the people who do the work",
+      "Correct. DMAIC starts by forming a team (L8), and the people who do the work know where the waste and the defects are ‡. The other three choices are wrong by the lecture itself."
+     ],
+     [
+      "They are exclusively focused on cost reduction",
+      "\"Exclusively\" is the trap. Cost is one gain, but the goals are customer satisfaction, less waste and fewer defects (L10)."
+     ],
+     [
+      "They start with a solution",
+      "They start with the problem (Define). The solution comes only in Improve (L8)."
+     ],
+     [
+      "They take a year to complete",
+      "No fixed length is given: the time depends on the problem."
+     ]
+    ],
+    "a": 0,
+    "src": "Exam 2026/27"
+   },
+   {
+    "q": "Which of the 8 Wastes best describes multiple inspections and reviews of the same unit?",
+    "o": [
+     [
+      "Defects",
+      "A defect is a bug in the product. Here the waste is the repeated checking (L10)."
+     ],
+     [
+      "Overproduction",
+      "Overproduction is building more than was asked for, such as features nobody requested (L10)."
+     ],
+     [
+      "Extra-Processing",
+      "Correct. Checking the same unit again and again is more work than the customer needs. The lecture calls this waste over-processing (L10); extra-processing is the same waste."
+     ],
+     [
+      "Inventory",
+      "Inventory is work that sits unfinished, such as unmerged code (L10)."
+     ]
+    ],
+    "a": 2,
+    "src": "Exam 2026/27"
+   },
+   {
+    "q": "............ improves customer value by removing waste.",
+    "o": [
+     [
+      "Lean",
+      "Correct. Lean maximizes customer value by eliminating waste (L10)."
+     ],
+     [
+      "Six Sigma",
+      "Six Sigma works on variation and defects (L10)."
+     ],
+     [
+      "5S",
+      "5S is one tool that organizes the workplace. The whole model is Lean."
+     ],
+     [
+      "Kaizen",
+      "Kaizen is one tool: small continuous improvements. The whole model is Lean."
+     ]
+    ],
+    "a": 0,
+    "src": "Exam 2026/27"
    }
   ]
  }

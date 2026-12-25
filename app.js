@@ -71,6 +71,7 @@ function start() {
   window.addEventListener('storage', e => { if (e.key == null) cache.clear(); else if (e.key.startsWith('sd:')) cache.delete(e.key.slice(3)); window.dispatchEvent(new Event('sd-store')); });
   // the 2026/27 final was added on top of the OS past papers: keep the paper a returning student had open, once
   if (!store.get('ospapers27', 0)) { const p = store.get('paper:os', 0); if (p > 0) store.set('paper:os', p + 1); store.set('ospapers27', 1); }
+  if (!store.get('qapapers27', 0)) { const p = store.get('paper:qa', 0); if (p > 0) store.set('paper:qa', p + 1); store.set('qapapers27', 1); } // the same for Quality
   // HCI was renumbered (this term's lectures 1–4 came first, last year's 1–9 became 5–13): move saved HCI progress with it, once
   (function moveHciProgress() {
     try {

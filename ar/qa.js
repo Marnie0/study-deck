@@ -4019,7 +4019,7 @@ AR.qa = {
      "h": "توزيع مجهود الـ maintenance",
      "pts": [
       "فيه <b>نص</b> مجهود الـ maintenance رايح للـ <b>perfective</b>. وتصليح الـ bugs (corrective) حوالي <b>الخُمس</b> بس، والـ preventive <b>أصغر</b> نصيب.",
-      "خلّي بالك من <b>سؤال الميدترم</b> <span class=\"ltr\">\"Which stage of SDLC typically consumes the maximum cost and effort?\"</span> واختياراته الأربع أنواع: حسب السلايد دي الإجابة <b>perfective (50%)</b>، مع إن الـ key بتاع الكويز كان preventive."
+      "خلّي بالك من <b>سؤال الميدترم</b> <span class=\"ltr\">\"Which stage of SDLC typically consumes the maximum cost and effort?\"</span> واختياراته الأربع أنواع: حسب السلايد دي الإجابة <b>perfective (50%)</b>، مع إن الـ key بتاع الكويز كان preventive. وفاينل <bdi dir=\"ltr\">2026/27</bdi> كتبه بـ stages حقيقية (testing و coding و maintenance و design)، والإجابة هناك <b>maintenance</b>."
      ]
     },
     {
@@ -4415,6 +4415,236 @@ AR.qa = {
   }
  },
  "exams": [
+  {
+   "sections": [
+    {
+     "items": [
+      {
+       "why": "من L7، الـ ISO 8 principles. اكتب الاسم وسطر لكل واحد. ماتلخبطهمش مع الـ 20 elements اللي جم في فاينل <bdi dir=\"ltr\">2025/26</bdi>. ‡ نسخة 2015 من الـ ISO 9001 فيها سبعة، لأنها دمجت الـ system approach في الـ process approach.",
+       "ans": "الـ 8 quality management principles:<br>1. الـ <b>Customer focus</b>: افهم احتياجات العميل وحاول تعدّيها.<br>2. الـ <b>Leadership</b>: القادة بيعملوا بيئة الناس فيها مشاركة بالكامل.<br>3. الـ <b>Involvement of people</b>: الموظفين في كل المستويات بيساهموا في النجاح.<br>4. الـ <b>Process approach</b>: ندير الأنشطة كـ processes عشان النتايج تبقى ثابتة.<br>5. الـ <b>System approach to management</b>: ندير الـ processes المرتبطة ببعض كـ system واحد.<br>6. الـ <b>Continuous improvement</b>: التحسين هدف دايم.<br>7. الـ <b>Factual decision making</b>: القرارات مبنية على data وتحليل موثوق.<br>8. الـ <b>Mutually beneficial supplier relationships</b>: علاقة قوية مع الموردين بتفيد الطرفين."
+      },
+      {
+       "why": "من L7، الـ five levels. وجه كمان في فاينل <bdi dir=\"ltr\">2025/26</bdi>. كلمة لكل level: فوضى، مشروع، process، أرقام، تحسين.",
+       "ans": "الـ CMM فيه 5 levels، والمؤسسة بتطلعهم بالترتيب ومينفعش تنط واحد.<br>الـ <b>Level 1, Initial</b>: الـ processes مش منظمة وكلها ردود أفعال، فالـ project management مش مستقر.<br>الـ <b>Level 2, Repeatable</b>: فيه project management أساسي (planning و requirement control و product modifications) فالنجاح بيتكرر.<br>الـ <b>Level 3, Defined</b>: فيه processes موحدة على مستوى المؤسسة كلها، وكل مشروع بيظبطها عليه.<br>الـ <b>Level 4, Quantitatively Managed</b>: الـ processes بتتراقب بالإحصا، فنقدر نتوقع الأداء.<br>الـ <b>Level 5, Optimizing</b>: تحسين مستمر للـ process بأهداف بالأرقام، وإزالة أسباب الـ defects."
+      },
+      {
+       "why": "من L8 و L10. السلايدات شارحة الـ DMAIC كله، بس الـ DMADV عارضة خطواته الخمسة بس، فالصفوف اللي عليها ‡ معلومات معروفة ضفناها إحنا. الجملة المهمة: الـ DMAIC بيحسّن الموجود، والـ DMADV بيصمم حاجة جديدة.",
+       "ans": "<table><tr><th></th><th>DMAIC</th><th>DMADV</th></tr><tr><td>الخطوات</td><td><bdi dir=\"ltr\">Define, Measure, Analyze, <b>Improve, Control</b></bdi></td><td><bdi dir=\"ltr\">Define, Measure, Analyze, <b>Design, Verify</b></bdi></td></tr><tr><td>بنستخدمها لـ ‡</td><td>تحسين process <b>موجودة</b></td><td>عمل process أو product <b>جديد</b></td></tr><tr><td>الـ Analyze ‡</td><td>بيلاقي الـ root causes بتاعة الـ defects</td><td>بيقارن بين اختيارات الـ design</td></tr><tr><td>الخطوة الرابعة</td><td>الـ Improve: نشيل الأسباب ونجرّب الحل على sample</td><td>الـ Design: نصمم الـ process الجديدة على احتياجات العميل ‡</td></tr><tr><td>الخطوة الخامسة</td><td>الـ Control: نفضل نراقب عشان المشكلة ماترجعش</td><td>الـ Verify: نتأكد إن الـ design محقق احتياجات العميل ‡</td></tr><tr><td>مثال ‡</td><td>نقلل الـ bugs في الـ release process الحالية</td><td>خدمة دفع online جديدة</td></tr></table><b>المشترك</b>: الاتنين من الـ Six Sigma، والاتنين بيبدأوا بـ Define و Measure و Analyze، والاتنين بيعتمدوا على الـ data عشان يرضوا العميل."
+      },
+      {
+       "why": "من L7، جدول الـ CMMI والـ ISO 9001. لو الوقت ضيق اكتب 4 صفوف: level ولا pass/fail، مفصّل ولا عام، software ولا أي مجال، re-appraisal ولا audit سنوي.",
+       "ans": "<table><tr><th></th><th>CMMI</th><th>ISO 9001</th></tr><tr><td>التركيز</td><td>تحسين الـ process والـ maturity بتاعة المؤسسة</td><td>quality management system يحقق طلبات العميل والقوانين</td></tr><tr><td>مين عمله</td><td>الـ SEI في Carnegie Mellon University</td><td>الـ International Organization for Standardization</td></tr><tr><td>الشكل</td><td>5 maturity levels من Initial لـ Optimizing</td><td>مبني على الـ process والـ PDCA cycle والـ risk-based thinking</td></tr><tr><td>التفاصيل</td><td>practices مفصّلة</td><td>بيقول تعمل <b>إيه</b>، و<b>إزاي</b> دي على الشركة</td></tr><tr><td>التقييم</td><td>الـ Lead Appraiser بيدي level من <b>1 لـ 5</b></td><td>جهة اعتماد بتعمل audit: <b>pass أو fail</b></td></tr><tr><td>المدة</td><td>3 سنين وبعدها re-appraisal</td><td>3 سنين ومعاهم audit كل سنة</td></tr><tr><td>المجال</td><td>software و IT و defense و aerospace</td><td>أي مجال</td></tr><tr><td>التكلفة</td><td>عالية وبتاخد وقت أطول</td><td>متوسطة وأسرع</td></tr></table>"
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "من L10، الـ eight wastes in software. اكتب كلمة TIMWOODS الأول، وبعدها سطر لكل حرف.",
+       "ans": "الـ 8 wastes، وكلمتهم <b>TIMWOODS</b>:<br>1. الـ <b>Transportation</b>: الشغل بيتنقل بين ناس كتير، وكل hand-off ممكن يضيّع معلومة.<br>2. الـ <b>Inventory</b>: يعني features نصها خلصان، أو كود ماتعملوش merge ولا release.<br>3. الـ <b>Motion</b>: التنقل بين كذا task، أو meetings كتير.<br>4. الـ <b>Waiting</b>: مستني رد العميل أو موافقة أو build بطيء.<br>5. الـ <b>Overproduction</b>: يعني features العميل ماطلبهاش.<br>6. الـ <b>Over-processing</b>: كود معقد زيادة، أو documents محدش بيقراها.<br>7. الـ <b>Defects</b>: يعني bugs بتاخد وقت في التصليح.<br>8. الـ <b>Skills</b> اللي مش مستغلة: ناس شاطرة بتعمل شغل روتيني.<br>كلهم بيزوّدوا التكلفة ويبطّأوا الشغل من غير ما يضيفوا value للعميل."
+      },
+      {
+       "why": "من L6، الـ nine common metrics. ونفس السؤال جه في فاينل <bdi dir=\"ltr\">2025/26</bdi>.",
+       "ans": "الـ 9 metrics:<span class=\"ltr\">1. Code coverage</span><span class=\"ltr\">2. Bugs per line of code</span><span class=\"ltr\">3. Cyclomatic complexity</span><span class=\"ltr\">4. Function point analysis</span><span class=\"ltr\">5. Number of classes and interfaces</span><span class=\"ltr\">6. Cohesion</span><span class=\"ltr\">7. Coupling</span><span class=\"ltr\">8. Order of growth</span><span class=\"ltr\">9. Source lines of code</span>الـ metrics هي قواعد بنقيس بيها صفات الـ software. الـ <b>product metrics</b> بتقيس الـ product النهائي (حجم الكود)، والـ <b>process metrics</b> بتقيس طريقة التطوير (الوقت)."
+      },
+      {
+       "why": "من L9، الـ four types وجدول المقارنة. كلمة objectives ممكن تكون هدف كل نوع أو أهداف الـ maintenance كلها، فاكتب الاتنين.",
+       "ans": "الـ <b>software maintenance</b> هي تعديل الـ software بعد التسليم عشان نصلّح faults أو نحسّنه أو نخليه يناسب البيئة.<table><tr><th>النوع</th><th>يعني إيه</th><th>الهدف</th><th>مثال</th></tr><tr><td><b>Corrective</b></td><td>تصليح fault في كود موجود</td><td>نصلّح الـ defects والـ errors</td><td>الـ login مش شغال</td></tr><tr><td><b>Adaptive</b></td><td>تغيير الـ software عشان يمشي مع البيئة</td><td>يفضل compatible</td><td>OS update</td></tr><tr><td><b>Perfective</b></td><td>إضافة requirements جديدة أو متغيرة</td><td>نحسّن الـ features والـ performance</td><td>الـ dark mode</td></tr><tr><td><b>Preventive</b></td><td>نتعامل مع مشاكل المستقبل بدري (re-engineering و documenting)</td><td>نقلل مخاطر المستقبل</td><td>الـ security audit</td></tr></table><b>الأهداف العامة</b>: نصلّح الـ errors، ونحسّن الـ functions، ونعمل update للـ software، ونخليه يناسب تغييرات البيئة، عشان الـ system يفضل مرضي للـ users."
+      },
+      {
+       "why": "من L4، الـ OOP testing ومثال الـ stack: دي رسمة المحاضرة نفسها. فاينل <bdi dir=\"ltr\">2025/26</bdi> طلب نفس الـ 14 pair على queue (insert و delete). وعشان تطلّعهم: امسك كل سهم واكتب كل method ممكن تيجي بعده.",
+       "ans": "الـ OOP محتاج نختبر الـ <b>interactions بين الـ methods</b>. وفيه طريقتين:<br>1. الـ <b>Method-message (MM) testing</b>: كل method call يتجرّب مرة على الأقل. ده أبسط criterion، و does not subsume statement coverage.<br>2. الـ <b>Function pair (FP) testing</b>: نجرّب كل تتابع ممكن من <b>اتنين</b> method calls، من الـ state machine diagram.<br><br><b>التطبيق على الرسمة</b> (stack والـ states بتاعته Empty و Normal و Full):<br>الـ <b>MM</b>: التتابع <bdi dir=\"ltr\"><b>new (create), push, pop</b></bdi> بينادي كل method مرة.<br>الـ <b>FP</b>، 14 pair:<span class=\"ltr\">1. new – pop (on empty, error)</span><span class=\"ltr\">2. new – push</span><span class=\"ltr\">3. push (from empty) – push</span><span class=\"ltr\">4. push (from empty) – pop</span><span class=\"ltr\">5. push (normal→normal) – push (still normal)</span><span class=\"ltr\">6. push (normal→normal) – push (into full)</span><span class=\"ltr\">7. push (normal→normal) – pop</span><span class=\"ltr\">8. push (normal→full) – push (error)</span><span class=\"ltr\">9. push (normal→full) – pop</span><span class=\"ltr\">10. pop (normal→normal) – push (still normal)</span><span class=\"ltr\">11. pop (normal→normal) – pop (still normal)</span><span class=\"ltr\">12. pop (normal→normal) – pop (into empty)</span><span class=\"ltr\">13. pop (into empty) – push</span><span class=\"ltr\">14. pop (into empty) – pop (error)</span>"
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "الـ CMM هو الـ standard framework لتقييم الـ maturity بتاعة الـ software process (L7). ونفس السؤال جه في فاينل <bdi dir=\"ltr\">2025/26</bdi>.",
+       "ow": [
+        "الـ Lean بيشيل الـ waste من الشغل (L10)، مش بيقيّم الـ software process.",
+        "الـ ISO 9000 ده 20 quality element موثقين لأي مؤسسة، مش الطريقة المفضلة لتقييم الـ software (L7).",
+        "الـ Six Sigma بيقلل الـ variation والـ defects بالإحصا (L8)، مش بيدي تقييم للـ software process.",
+        null
+       ]
+      },
+      {
+       "why": "الـ corrective maintenance بتاخد كود موجود وتصلّح فيه fault (L9). والسلايد مسمياها Bug Fixing.",
+       "ow": [
+        "الـ adaptive بتمشي مع تغيير البيئة، زي operating system جديد (L9).",
+        "الـ preventive بتتحرك قبل ما المشكلة تظهر (L9).",
+        "الـ perfective بتضيف features أو بتحسّن الـ performance (L9).",
+        null
+       ]
+      },
+      {
+       "why": "البيئة اتغيرت والـ software بيمشي وراها. والـ OS updates هي مثال السلايد نفسه على الـ adaptive (L9).",
+       "ow": [
+        null,
+        "مفيش حاجة بايظة هنا، والـ corrective بتصلّح fault (L9).",
+        "الـ user ماطلبش feature جديدة ولا سرعة أكتر، فمش perfective (L9).",
+        "الـ preventive بتشتغل على مشاكل المستقبل، مش على operating system جديد نزل فعلًا (L9)."
+       ]
+      },
+      {
+       "why": "الـ perfective بتنفّذ requirements جديدة أو متغيرة من الـ user وبتحسّن جودة الـ software (L9)، يعني features وسرعة وكفاءة.",
+       "ow": [
+        null,
+        "نقل الكود لـ hardware جديد ده adaptive، لأن البيئة هي اللي اتغيرت (L9).",
+        "تصليح الـ crashes ده corrective، أو preventive لو الـ fault لسه مستخبي (L9).",
+        "مغرية، لأن السلايد حاطة الـ restructuring تحت الـ perfective برضه. بس الأساس هو الـ enhancement، وده أول اختيار."
+       ]
+      },
+      {
+       "why": "الـ preventive بتتوقع مشاكل المستقبل وبتحسّن الـ maintainability (L9). والـ latent fault هو عيب موجود بس لسه ماعملش error.",
+       "ow": [
+        "الـ errors اللي بتحصل فعلًا شغل الـ corrective (L9).",
+        "الـ interface الجديدة تعتبر enhancement، يعني perfective (L9).",
+        null,
+        "النقل لـ platform جديدة ده adaptive (L9)."
+       ]
+      },
+      {
+       "why": "الـ maintenance بتاخد <bdi dir=\"ltr\">40–70%</bdi> من تكلفة الـ life cycle، و<bdi dir=\"ltr\">67%</bdi> في رسمة السلايد (L9). الميدترم كان كاتب السؤال ده والاختيارات أنواع الـ maintenance الأربعة. هنا الاختيارات stages فعلًا، فالإجابة واضحة.",
+       "ow": [
+        "الـ unit testing بـ <bdi dir=\"ltr\">7%</bdi> والـ integration بـ <bdi dir=\"ltr\">8%</bdi> في رسمة السلايد (L9).",
+        "الـ coding بـ <bdi dir=\"ltr\">5%</bdi> بس (L9).",
+        null,
+        "الـ design بـ <bdi dir=\"ltr\">6%</bdi> (L9)."
+       ]
+      },
+      {
+       "why": "رضا العميل هو هدف الـ Lean (L10) والـ Six Sigma (L8)، فلو قلّ عمره ما يبقى ميزة.",
+       "ow": [
+        "تحسين الـ process هو قلب الـ DMAIC (L8).",
+        null,
+        "الـ Six Sigma معمول أصلًا عشان يقلل الـ defects (L8).",
+        "لما الـ defects والـ waste يقلّوا، الـ product بيبقى أحسن (L10)."
+       ]
+      },
+      {
+       "why": "الـ Six Sigma بيسمح بـ <bdi dir=\"ltr\">3.4</bdi> defects في المليون (L8):<span class=\"ltr\">3.4 ÷ 1,000,000 = 0.00034%</span><span class=\"ltr\">100 − 0.00034 = 99.99966%</span>",
+       "ow": [
+        "<bdi dir=\"ltr\">99.8%</bdi> معناها <bdi dir=\"ltr\">2,000</bdi> defect في المليون، أكتر بكتير من <bdi dir=\"ltr\">3.4</bdi> (L8).",
+        null,
+        "<bdi dir=\"ltr\">99.05%</bdi> معناها <bdi dir=\"ltr\">9,500</bdi> defect في المليون (L8).",
+        "<bdi dir=\"ltr\">99.1%</bdi> معناها <bdi dir=\"ltr\">9,000</bdi> defect في المليون (L8)."
+       ]
+      },
+      {
+       "why": "الـ Lean Six Sigma بيحسّن processes بتتكرر وتتقاس (L10). واختيار أحسن موظف في السنة حكم بيحصل مرة واحدة.",
+       "ow": [
+        "الـ healthcare فيه processes بتتكرر وتتقاس، زي وقت الانتظار.",
+        "الشغل الإداري كله processes ممكن تبقى أسرع وأنضف.",
+        "السلايد كاتبة الـ supply chain and logistics في الـ applications (L10).",
+        null
+       ]
+      },
+      {
+       "why": "الـ Measure بيجمع data عن الوضع الحالي ويحسب الـ sigma level الحالي (L10). الرقم ده هو الـ baseline اللي بنقارن بيه بعد كده.",
+       "ow": [
+        "الـ Define بيقول المشكلة إيه ويكوّن الـ team، قبل ما نجمع أي data (L8).",
+        "الـ Improve بييجي بعد ما نعرف الـ baseline والأسباب (L8).",
+        "الـ Analyze بيستخدم الـ data اللي اتقاست عشان يلاقي الـ root causes (L8).",
+        null,
+        "الـ Control بيقارن بـ baseline موجود من الأول (L8)."
+       ]
+      },
+      {
+       "why": "الـ Control بيفضل يراقب الـ process ويقيس باستمرار ويصلّح أي deviation في وقته، عشان المشكلة القديمة ماترجعش (L8 و L10).",
+       "ow": [
+        null,
+        "الـ Measure بيبص على الوضع الحالي، قبل ما يبقى فيه حل (L8).",
+        "الـ Analyze بيدوّر على الـ root causes (L8).",
+        "الـ Improve بيعمل الحل ويجرّبه. متابعته مع الوقت هي الـ Control (L8).",
+        "الـ Define أول خطوة: المشكلة والـ team (L8)."
+       ]
+      },
+      {
+       "why": "الـ DMAIC بيبدأ بتكوين team (L8)، والناس اللي بتعمل الشغل هي اللي عارفة الـ waste والـ defects فين ‡. والتلات اختيارات التانية غلط من المحاضرة نفسها.",
+       "ow": [
+        null,
+        "كلمة exclusively هي الفخ. التوفير واحد من المكاسب، بس الهدف رضا العميل و waste أقل و defects أقل (L10).",
+        "بيبدأوا بالمشكلة (Define). والحل بييجي بس في الـ Improve (L8).",
+        "مفيش مدة ثابتة، الوقت على حسب المشكلة."
+       ]
+      },
+      {
+       "why": "كل ما الـ process تتغير أكتر، نتايج أكتر بتطلع بره اللي العميل بيقبله. عشان كده الـ Six Sigma بيقلل الـ variation (L8).",
+       "ow": [
+        "كل process فيها variation، حتى الخدمات والـ software.",
+        "الـ variation بتخلي الـ process أصعب تتوقعها، مش أسرع.",
+        null,
+        "الـ 8 wastes هما TIMWOODS، والـ variation مش منهم (L10)."
+       ]
+      },
+      {
+       "why": "إنك تفحص نفس الوحدة كذا مرة ده شغل أكتر من اللي العميل محتاجه. المحاضرة مسمياه over-processing (L10)، والـ extra-processing هو نفسه.",
+       "ow": [
+        "الـ defect هو bug في الـ product. الـ waste هنا هو تكرار الفحص (L10).",
+        "الـ overproduction إنك تعمل أكتر من المطلوب، زي features محدش طلبها (L10).",
+        null,
+        "الـ inventory شغل واقف ماخلصش، زي كود ماتعملوش merge (L10)."
+       ]
+      },
+      {
+       "why": "كلمة fault أو bug معناها corrective (L9).",
+       "ow": [
+        "الـ adaptive بتمشي مع تغيير البيئة (L9).",
+        null,
+        "الـ perfective بتضيف أو بتحسّن features (L9).",
+        "الـ preventive بتتحرك قبل ما الـ fault يعمل مشكلة (L9)."
+       ]
+      },
+      {
+       "why": "كلمتين compatible و environment معناهم adaptive. وهدفها في جدول المحاضرة هو maintain compatibility (L9).",
+       "ow": [
+        "الـ corrective بتصلّح faults (L9).",
+        null,
+        "الـ perfective بتمشي ورا طلبات الـ users، مش البيئة (L9).",
+        "الـ preventive بتقلل مخاطر المستقبل (L9)."
+       ]
+      },
+      {
+       "why": "الـ user requirements الجديدة أو المتغيرة هي تعريف الـ perfective (L9).",
+       "ow": [
+        "الـ corrective بترجّع الكود للـ requirements المكتوبة، ومش بتضيف جديد (L9).",
+        "الـ adaptive بترد على تغيير في البيئة، مش في احتياجات الـ user (L9).",
+        "الـ preventive بتجهّز لمشاكل المستقبل (L9).",
+        null
+       ]
+      },
+      {
+       "why": "كلمة future معناها preventive. وهدفها في جدول المحاضرة هو reduce future risks (L9).",
+       "ow": [
+        "الـ corrective بتشتغل بعد ما المشكلة تحصل (L9).",
+        "الـ adaptive بتشتغل لما البيئة تتغير (L9).",
+        "الـ perfective بتحسّن الـ features والـ performance (L9).",
+        null
+       ]
+      },
+      {
+       "why": "الـ Lean بيزوّد الـ customer value عن طريق إنه يشيل الـ waste (L10).",
+       "ow": [
+        null,
+        "الـ Six Sigma بيشتغل على الـ variation والـ defects (L10).",
+        "الـ 5S أداة واحدة بتنظّم مكان الشغل. الـ model كله هو الـ Lean.",
+        "الـ Kaizen أداة واحدة: تحسينات صغيرة مستمرة. الـ model كله هو الـ Lean."
+       ]
+      },
+      {
+       "why": "كلمات statistics و variation و defects معناها Six Sigma (L8). وفي جدول المحاضرة: الـ Lean بيشيل الـ waste، والـ Six Sigma بيقلل الـ variation (L10).",
+       "ow": [
+        null,
+        "الـ Lean بيشيل الـ waste ويسرّع الشغل (L10).",
+        "الـ 5S بينظّم مكان الشغل، ومش بيستخدم إحصا.",
+        "الـ Kaizen تحسينات صغيرة مستمرة، مش إحصا."
+       ]
+      }
+     ]
+    }
+   ]
+  },
   {
    "sections": [
     {
@@ -7764,3 +7994,65 @@ AR.qa = {
   }
  ]
 };
+
+// Final 2026/2027: Arabic for its copies in the lecture quizzes, in the same order as papers/qa.js (after the midterm's, before the book's)
+AR.qa.lectures[8].quiz.splice(15, 0, ...[
+ [
+  "صح. كلمات statistics و variation و defects معناها Six Sigma (L8). وفي جدول المحاضرة: الـ Lean بيشيل الـ waste، والـ Six Sigma بيقلل الـ variation (L10).",
+  "الـ Lean بيشيل الـ waste ويسرّع الشغل (L10).",
+  "الـ 5S بينظّم مكان الشغل، ومش بيستخدم إحصا.",
+  "الـ Kaizen تحسينات صغيرة مستمرة، مش إحصا."
+ ]
+]);
+AR.qa.lectures[9].quiz.splice(7, 0, ...[
+ [
+  "الـ unit testing بـ <bdi dir=\"ltr\">7%</bdi> والـ integration بـ <bdi dir=\"ltr\">8%</bdi> في رسمة السلايد (L9).",
+  "الـ coding بـ <bdi dir=\"ltr\">5%</bdi> بس (L9).",
+  "صح. الـ maintenance بتاخد <bdi dir=\"ltr\">40–70%</bdi> من تكلفة الـ life cycle، و<bdi dir=\"ltr\">67%</bdi> في رسمة السلايد (L9). الميدترم كان كاتب السؤال ده والاختيارات أنواع الـ maintenance الأربعة. هنا الاختيارات stages فعلًا، فالإجابة واضحة.",
+  "الـ design بـ <bdi dir=\"ltr\">6%</bdi> (L9)."
+ ],
+ [
+  "الـ adaptive بتمشي مع تغيير البيئة (L9).",
+  "صح. كلمة fault أو bug معناها corrective (L9).",
+  "الـ perfective بتضيف أو بتحسّن features (L9).",
+  "الـ preventive بتتحرك قبل ما الـ fault يعمل مشكلة (L9)."
+ ],
+ [
+  "الـ corrective بتصلّح faults (L9).",
+  "صح. كلمتين compatible و environment معناهم adaptive. وهدفها في جدول المحاضرة هو maintain compatibility (L9).",
+  "الـ perfective بتمشي ورا طلبات الـ users، مش البيئة (L9).",
+  "الـ preventive بتقلل مخاطر المستقبل (L9)."
+ ],
+ [
+  "الـ corrective بترجّع الكود للـ requirements المكتوبة، ومش بتضيف جديد (L9).",
+  "الـ adaptive بترد على تغيير في البيئة، مش في احتياجات الـ user (L9).",
+  "الـ preventive بتجهّز لمشاكل المستقبل (L9).",
+  "صح. الـ user requirements الجديدة أو المتغيرة هي تعريف الـ perfective (L9)."
+ ],
+ [
+  "الـ corrective بتشتغل بعد ما المشكلة تحصل (L9).",
+  "الـ adaptive بتشتغل لما البيئة تتغير (L9).",
+  "الـ perfective بتحسّن الـ features والـ performance (L9).",
+  "صح. كلمة future معناها preventive. وهدفها في جدول المحاضرة هو reduce future risks (L9)."
+ ]
+]);
+AR.qa.lectures[10].quiz.splice(2, 0, ...[
+ [
+  "صح. الـ DMAIC بيبدأ بتكوين team (L8)، والناس اللي بتعمل الشغل هي اللي عارفة الـ waste والـ defects فين ‡. والتلات اختيارات التانية غلط من المحاضرة نفسها.",
+  "كلمة exclusively هي الفخ. التوفير واحد من المكاسب، بس الهدف رضا العميل و waste أقل و defects أقل (L10).",
+  "بيبدأوا بالمشكلة (Define). والحل بييجي بس في الـ Improve (L8).",
+  "مفيش مدة ثابتة، الوقت على حسب المشكلة."
+ ],
+ [
+  "الـ defect هو bug في الـ product. الـ waste هنا هو تكرار الفحص (L10).",
+  "الـ overproduction إنك تعمل أكتر من المطلوب، زي features محدش طلبها (L10).",
+  "صح. إنك تفحص نفس الوحدة كذا مرة ده شغل أكتر من اللي العميل محتاجه. المحاضرة مسمياه over-processing (L10)، والـ extra-processing هو نفسه.",
+  "الـ inventory شغل واقف ماخلصش، زي كود ماتعملوش merge (L10)."
+ ],
+ [
+  "صح. الـ Lean بيزوّد الـ customer value عن طريق إنه يشيل الـ waste (L10).",
+  "الـ Six Sigma بيشتغل على الـ variation والـ defects (L10).",
+  "الـ 5S أداة واحدة بتنظّم مكان الشغل. الـ model كله هو الـ Lean.",
+  "الـ Kaizen أداة واحدة: تحسينات صغيرة مستمرة. الـ model كله هو الـ Lean."
+ ]
+]);

@@ -111,7 +111,7 @@
 .hfb .hf-qaF-cols b{ font:800 13px/1 var(--body); color:var(--ink); margin-bottom:2px; }
 @keyframes hf-qaF-up{ from{ transform:scaleY(0); } }
 .hfb .hf-qaF-colx{ display:grid; grid-template-columns:repeat(10, 1fr); gap:4px; padding:3px 2px 0; text-align:center; font:700 13px/1 var(--body); color:var(--graphite); }
-.hfb .hf-qaF-hot{ display:grid; grid-template-columns:minmax(0, 1fr) 90px 44px; gap:3px 6px; align-items:center; }
+.hfb .hf-qaF-hot{ display:grid; grid-template-columns:minmax(0, 1fr) 80px 54px; gap:3px 6px; align-items:center; }
 .hfb .hf-qaF-hot .nm{ font:600 13px/1.2 var(--body); color:var(--ink); }
 .hfb .hf-qaF-hot .nm em{ font-style:normal; color:var(--hf-red); font-weight:800; }
 .hfb .hf-qaF-hot .br{ height:13px; background:var(--hf-grey); border-radius:3px; overflow:hidden; display:flex; }
@@ -269,45 +269,45 @@
     const seg = [['Q1', 20, ar ? '20 MCQ' : '20 MCQs', 'var(--hf-line)'], ['Q2', 10, '', 'var(--hf-k)'], ['Q3', 10, '', 'var(--hf-hand)'], ['Q4', 10, '', '#0E7490'], ['Q5', 10, '', '#B45309']];
     return html`<div className="hf-qaF-pbar hf-in" dir="ltr">${seg.map(([q, m, s, c], i) => html`<div key=${q} style=${{ flex: m + ' 1 0', background: c, animationDelay: calm() ? '0s' : (i * 0.12) + 's', animationDuration: calm() ? '0s' : null }}>${q} · ${m}${s && html`<small>${s}</small>`}</div>`)}</div>`;
   }
-  const LW = [0, 11, 23, 8, 1, 5, 6, 6, 6, 2];
+  const LW = [0, 11, 23, 9, 1, 6, 10, 12, 16, 8];
   function LecCols() {
     const mx = Math.max(...LW);
     return html`<div className="hf-in" dir="ltr"><div className="hf-qaF-cols">${LW.map((v, i) => html`<div key=${i}><b>${v}</b><i style=${{ height: (v / mx * 78) + 'px', animationDelay: calm() ? '0s' : (i * 0.06) + 's', animationDuration: calm() ? '0s' : null }}></i></div>`)}</div>
       <div className="hf-qaF-colx">${LW.map((_, i) => html`<span key=${i}>L${i + 1}</span>`)}</div></div>`;
   }
-  // [en, ar, questions in the final, questions in the midterm, written in the final?] counted by hand from COURSES.qa.exams
+  // [en, ar, questions in the two finals, questions in the midterm, written in a final?] counted by hand from COURSES.qa.exams
   const HOT = [
+    ['Maintenance (L9)', 'الـ maintenance (م9)', 10, 6, 1],
+    ['Six Sigma, DMAIC', 'الـ Six Sigma والـ DMAIC', 8, 4, 1],
+    ['Lean Six Sigma (L10)', 'الـ Lean Six Sigma (م10)', 6, 2, 1],
     ['Standards, guidelines', 'الـ standards والـ guidelines', 3, 3, 0],
-    ['Six Sigma, DMAIC', 'الـ Six Sigma والـ DMAIC', 2, 4, 1],
-    ['Maintenance (L9)', 'الـ maintenance (م9)', 0, 6, 0],
+    ['MM, function pairs', 'الـ MM والـ function pairs', 3, 3, 1],
     ['Statement coverage', 'الـ statement coverage', 3, 2, 0],
     ['Formal review', 'الـ formal review', 2, 3, 0],
-    ['MM, function pairs', 'الـ MM والـ function pairs', 2, 3, 1],
+    ['CMM levels', 'الـ CMM levels', 5, 0, 1],
+    ['ISO 9000', 'الـ ISO 9000', 5, 0, 1],
     ['Verification, validation', 'الـ verification والـ validation', 2, 2, 0],
     ['QA, tester\'s goal', 'الـ QA وهدف الـ tester', 2, 2, 0],
     ['Coverage, integration', 'الـ coverage والـ integration', 0, 4, 0],
     ['Static vs dynamic', 'الـ static والـ dynamic', 1, 2, 0],
     ['Boundary values', 'الـ boundary values', 1, 2, 0],
-    ['CMM levels', 'الـ CMM levels', 3, 0, 1],
-    ['ISO 9000', 'الـ ISO 9000', 3, 0, 1],
     ['Cyclomatic complexity', 'الـ cyclomatic complexity', 0, 2, 0],
     ['Checklist errors', 'أخطاء الـ checklist', 0, 2, 0],
-    ['Lean Six Sigma (L10)', 'الـ Lean Six Sigma (م10)', 0, 2, 0],
+    ['Quality metrics', 'الـ quality metrics', 2, 0, 1],
     ['Branch, condition', 'الـ branch والـ condition', 1, 0, 1],
     ['Triangle tests', 'اختبارات المثلث', 1, 0, 1],
     ['Web boxes', 'صناديق الـ web', 1, 0, 1],
-    ['Quality metrics', 'الـ quality metrics', 1, 0, 1],
     ['Test plan', 'الـ test plan', 0, 1, 0]
   ];
   function HotList() {
     const ar = useAr();
-    const mx = 8;
+    const mx = 16;
     return html`<div className="hf-in" style=${{ display: 'grid', gap: '5px' }}>
       <div className="hf-qaF-hot">${HOT.map(([en, a, f, m, w], i) => html`<${React.Fragment} key=${i}>
         <span className="nm">${ar ? a : en}${w ? html` <em>✎</em>` : ''}</span>
         <span className="br" dir="ltr"><i style=${{ width: (f / mx * 100) + '%', animationDelay: calm() ? '0s' : (i * 0.04) + 's', animationDuration: calm() ? '0s' : null }}></i><i className="m" style=${{ width: (m / mx * 100) + '%', animationDelay: calm() ? '0s' : (i * 0.04 + 0.1) + 's', animationDuration: calm() ? '0s' : null }}></i></span>
         <span className="pp" dir="ltr">${f + m} ${f && m ? 'F+M' : f ? 'F' : 'M'}</span></${React.Fragment}>`)}</div>
-      <div className="hf-qaF-key"><span><i></i>${ar ? 'الفاينل 2025/26' : 'Final 2025/26 (F)'}</span><span><i className="m"></i>${ar ? 'الميدترم 2026/27' : 'Midterm 2026/27 (M)'}</span><span><em style=${{ fontStyle: 'normal', color: 'var(--hf-red)', fontWeight: 800 }}>✎</em> ${ar ? 'فيه سؤال مقالي' : 'a written question'}</span></div>
+      <div className="hf-qaF-key"><span><i></i>${ar ? 'الفاينلين' : 'Both finals (F)'}</span><span><i className="m"></i>${ar ? 'الميدترم 2026/27' : 'Midterm 26/27 (M)'}</span><span><em style=${{ fontStyle: 'normal', color: 'var(--hf-red)', fontWeight: 800 }}>✎</em> ${ar ? 'فيه سؤال مقالي' : 'a written question'}</span></div>
     </div>`;
   }
 
@@ -777,15 +777,15 @@
             <dt>Q4</dt><dd>${X('(a) MM and function pairs of a queue · (b) web boxes', 'الـ MM والـ function pairs لـ queue، وصناديق الـ web')}</dd>
             <dt>Q5</dt><dd>${X('(a) branch and condition coverage · (c) the triangle', 'الـ branch والـ condition coverage، والمثلث')}</dd>
           </dl>
-          <${Box} kind="relax" title=${t('The midterm 2026/27', 'الميدترم 2026/27')}><p className="hf-p small">${X('Online, <b>40 MCQs</b>; 6 on maintenance (L9), 2 on Lean (L10). Keys confirmed but one.', 'أونلاين، <b>40 MCQ</b>، منهم 6 على الـ maintenance (م9) و 2 على الـ Lean (م10). الإجابات متأكدة ما عدا سؤال.')}</p></${Box}>
-          <p className="hf-qaF-ask hf-in" style=${{ fontSize: '13px' }}>${t('Questions per lecture, both papers (each written part counts once):', 'عدد الأسئلة لكل محاضرة في الورقتين (كل جزء مقالي بواحد):')}</p>
+          <${Box} kind="relax" title=${t('The final 2026/27', 'فاينل 2026/27')}><p className="hf-p small">${X('8 essays and <b>20 MCQs</b>: 7 essays came from L6–L10, 10 MCQs from the midterm.', 'فيه 8 مقالي، منهم 7 من م6 لـ م10. وفيه <b>20 MCQ</b>، منهم 10 من الميدترم.')}</p></${Box}>
+          <p className="hf-qaF-ask hf-in" style=${{ fontSize: '13px' }}>${t('Questions per lecture, all three papers (each written part counts once):', 'عدد الأسئلة لكل محاضرة في التلات ورقات (كل جزء مقالي بواحد):')}</p>
           <${LecCols} />
         `, { sec: t('Anatomy of the final', 'تشريح الفاينل') }),
 
         // ═════ the hot list
         page(html`
           <${H2}>${t('The hot list', 'الـ hot list')}</${H2}>
-          <${P} small=${true}>${X('Questions per topic in both papers, counted by us: <b>68</b> (28 final, 40 midterm).', 'عدد الأسئلة لكل موضوع في الورقتين، عدّيناها بنفسنا: <b>68</b> (28 فاينل و 40 ميدترم).')}</${P}>
+          <${P} small=${true}>${X('Questions per topic in the three papers, counted by us: <b>96</b> (28 in each final, 40 in the midterm).', 'عدد الأسئلة لكل موضوع في التلات ورقات، عدّيناها بنفسنا: <b>96</b> (28 في كل فاينل و 40 ميدترم).')}</${P}>
           <${HotList} />
         `),
 
