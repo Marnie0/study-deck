@@ -224,11 +224,11 @@
           <${UL} items=${A ? [
             'الـ <b>Static allocation</b>: الداتا بتترتبط بـ <b>location ثابت</b> مش بيتغير طول التنفيذ. الأحجام والأماكن معروفة من الأول، فـ<b>مش محتاجين runtime support package</b> للـ allocation والـ de-allocation.',
             'الـ <b>Stack allocation</b>: الـ procedure calls والـ activations بتتدار بـ stack، يعني <b>LIFO</b>. مفيد جدًا للـ <b>recursive</b> calls.',
-            'الـ <b>Heap allocation</b>: الميموري بتتحجز وتتفك <b>dynamically</b> وقت الـ runtime وبترجع لما مانحتاجهاش. لازمة للغات اللي بتسمح بـ <b>dynamic data structures</b>.'
+            'الـ <b>Heap allocation</b>: السلايد بتقول للمتغيرات الـ local بتاعة الـ procedure. الميموري بتتحجز وتتفك <b>dynamically</b> وقت الـ runtime وبترجع لما مانحتاجهاش. لازمة للغات اللي بتسمح بـ <b>dynamic data structures</b>.'
           ] : [
             '<b>Static allocation</b>: data is bound to a <b>fixed location</b> that does not change during execution. Sizes and locations are known in advance, so <b>no runtime support package</b> is needed for allocation and de-allocation.',
             '<b>Stack allocation</b>: procedure calls and activations are managed with a stack, <b>LIFO</b>. Very useful for <b>recursive</b> calls.',
-            '<b>Heap allocation</b>: memory is allocated and de-allocated <b>dynamically</b> at runtime and reclaimed when no longer needed. Needed by languages that allow <b>dynamic data structures</b>.'
+            '<b>Heap allocation</b>: for the variables local to a procedure, says the slide. Memory is allocated and de-allocated <b>dynamically</b> at runtime and reclaimed when no longer needed. Needed by languages that allow <b>dynamic data structures</b>.'
           ]} />
           <${P} small=${true}>${X('Except for the static area, <b>stack and heap grow and shrink dynamically</b>, so they cannot be given a fixed amount of memory. The compiler uses fixed-size (static) and dynamic-size (stack and heap) storage.',
             'ماعدا الـ static area، الـ <b>stack والـ heap بيكبروا ويصغروا dynamically</b>، فماينفعش ندّيهم كمية ميموري ثابتة. الـ compiler بيستخدم storage حجمه ثابت (static) وstorage حجمه متغير (الـ stack والـ heap).')}</${P}>
@@ -363,6 +363,7 @@
         // 15 · figure
         page(html`
           <${H2}>${t('A value or an address?', 'قيمة ولا عنوان؟')}</${H2}>
+          <${P} small=${true}>${X('<b>Parameter passing</b> is how procedures communicate: values move from the <b>calling</b> procedure to the <b>called</b> one.', 'الـ <b>parameter passing</b> هو طريقة التواصل بين الـ procedures: القيم بتتنقل من اللي <b>بتنادي</b> للي <b>اتنادت</b>.')}</${P}>
           <${Fig} name="cc-formal-actual" />
         `),
 

@@ -459,7 +459,7 @@
 
         // 28 · solution 2
         page(html`
-          <${H2}>${t('Solution 2: a list per name, newest in front', 'الحل التاني: list لكل اسم، والأحدث في الأول')}</${H2}>
+          <${H2}>${t('Solution 2: a list per name, newest in front', 'الحل التاني: list لكل اسم')}</${H2}>
           <${UL} items=${A ? [
             'الـ key هو الـ identifier بس، والـ value هي <b>linked list</b> من pointers لـ records، record لكل declaration.',
             'في الـ <b>single-pass compiler</b> كل insertion جديد بيتحط في <b>أول</b> الـ list.',
@@ -471,8 +471,9 @@
           ]} />
           <${P} small=${true}>${X('For <code>int x=1; int y=2; { int x=3; … }</code>, inside the block:', 'للبرنامج ده، وإحنا جوه الـ block:<span class="ltr"><code>int x=1; int y=2; { int x=3; … }</code></span>')}</${P}>
           <${Lists} />
+          <${P} small=${true}>${X('The slide draws <code>A → [12|•] → [11|•]</code>: each node holds its <b>scope_id</b> and a <b>data pointer</b> to the symbol data.', 'السلايد راسمة <bdi dir="ltr"><code>A → [12|•] → [11|•]</code></bdi>: <b>scope_id</b> و<b>data pointer</b> لبيانات الـ symbol.')}</${P}>
           <${Grow} />
-          <${Box} kind="brain"><p className="hf-p small">${X('All entries are in open scopes, so the <b>front item is always the right one</b> for the current scope. Is this structure time consuming?', 'كل الـ entries في scopes مفتوحة، فـ<b>أول item دايمًا هو الصح</b> للـ scope الحالي. يبقى الـ structure ده بياخد وقت؟')}</p></${Box}>
+          <${Box} kind="brain"><p className="hf-p small">${X('All entries are in open scopes, so the <b>front item is always the right one</b>: defined in this scope or in a parent scope. Is this structure time consuming?', 'كل الـ entries في scopes مفتوحة، فـ<b>أول item دايمًا هو الصح</b>: من الـ scope ده أو من parent. ده بياخد وقت؟')}</p></${Box}>
         `),
 
         // 29 · figure
@@ -557,6 +558,7 @@
         page(html`
           <div className="hf-end">
             <${H1}>${t('You made it through Chapter 8!', 'خلّصت الفصل التامن!')}</${H1}>
+          <${P} small=${true}>${X('One more topic on these slides, <b>definite assignment analysis</b> (definitely assigned, definitely unassigned, unknown), is in Chapter 7.', 'فيه موضوع كمان في السلايدز دي، الـ <b>definite assignment analysis</b>، وده خدناه في الفصل 7 بحالاته التلاتة.')}</${P}>
             <${Talk} who="table">${t('Next time: what happens when the program actually runs. The runtime environment!', 'المرة الجاية: إيه اللي بيحصل لما البرنامج يشتغل بجد. الـ runtime environment!')}</${Talk}>
             <${P}>${t("Lock it in while it's fresh:", 'ثبّت المعلومة وهي لسه طازة:')}</${P}>
             <div className="hf-row" style=${{ justifyContent: 'center' }}>

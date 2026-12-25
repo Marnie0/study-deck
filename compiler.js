@@ -1,4 +1,4 @@
-// Compiler Design (Dr. Lamiaa Hassaan). Lectures 1-3 were checked against the doctor's slides; points marked ‡ are notes beyond the slides.
+// Compiler Design (Dr. Lamiaa Hassaan). All lectures were checked against the doctor's slides; points marked ‡ are notes beyond the slides.
 window.COURSES = window.COURSES || {};
 COURSES.compiler = {
  "id": "compiler",
@@ -1900,7 +1900,7 @@ COURSES.compiler = {
      "pts": [
       "A grammar is <b>left-recursive</b> if a non-terminal A has a derivation containing A itself as the <b>left-most symbol</b>.",
       "It is a problem for <b>top-down parsers</b>: they start from the start symbol, keep expanding the same left non-terminal, can't judge when to stop and go into an <b>infinite loop</b>. So <b>LL(1) cannot be applied to a left-recursive grammar</b>.",
-      "(1) A → Aα | β is <b>immediate</b> left recursion. (2) S → Aα | β with A ⇒ Sd is <b>indirect</b> left recursion.",
+      "(1) A → Aα | β is <b>immediate</b> left recursion: A is any non-terminal and α is a string of symbols (the slide says of non-terminals). (2) S → Aα | β with A ⇒ Sd is <b>indirect</b> left recursion.",
       "A → Ab | c is left-recursive."
      ],
      "fig": [
@@ -1918,6 +1918,10 @@ COURSES.compiler = {
     },
     {
      "h": "Removing left recursion",
+     "pts": [
+      "For each rule with a left-recursive option A → Aα | β, introduce a <b>new non-terminal A'</b>. In E → E+T | T: <b>E plays A, +T plays α and T plays β</b> (slide 16 prints \"A'\" for the role of T by mistake).",
+      "<b>More than one left-recursive option</b> (slide 17): split the rule, fix each part, then merge. For A → ABα | Aa | a: from A → ABα | a we get A → aA', A' → BαA' | ε; from A → Aa | a we get A → aA', A' → aA' | ε. Merged: <b>A → aA', A' → BαA' | aA' | ε</b>."
+     ],
      "formula": [
       "A → Aα | β      becomes      A → βA'",
       "                             A' → αA' | ε",
@@ -2326,7 +2330,7 @@ COURSES.compiler = {
      "pts": [
       "1. If X is a terminal, FIRST(X) = {X}.",
       "2. If X → Y1Y2…Yk, put a in FIRST(X) if a ∈ FIRST(Yi) and ε is in all of FIRST(Y1)…FIRST(Yi-1). If ε is in every FIRST(Yj), add ε to FIRST(X).",
-      "3. If X → ε is a production, add ε to FIRST(X)."
+      "3. If X → ε is a production, add ε to FIRST(X). <b>Repeat the rules until no more terminals or ε can be added to any FIRST set.</b>"
      ],
      "fig": [
       "cc-first-sets"
@@ -2343,7 +2347,7 @@ COURSES.compiler = {
      "pts": [
       "1. Put $ in FOLLOW(S), where S is the start symbol.",
       "2. If A → αBβ, everything in FIRST(β) except ε is in FOLLOW(B).",
-      "3. If A → αB, or A → αBβ where FIRST(β) contains ε, then everything in FOLLOW(A) is in FOLLOW(B)."
+      "3. If A → αB, or A → αBβ where FIRST(β) contains ε, then everything in FOLLOW(A) is in FOLLOW(B). <b>Repeat the rules until nothing can be added to any FOLLOW set.</b>"
      ],
      "fig": [
       "cc-follow-sets"
@@ -2698,6 +2702,67 @@ COURSES.compiler = {
       "cc-exam-follow": "The exam grammar's FOLLOW sets, step by step",
       "cc-exam-table": "The exam grammar's table M: no cell with two entries",
       "cc-exam-parse": "Parsing (dc)ac with the exam grammar's table"
+     }
+    },
+    {
+     "h": "Example 3 (last slide): S → iEtSS' | a, S' → eS | ε, E → b is NOT LL(1)",
+     "pts": [
+      "FOLLOW(S): $ (start). In S → iEtSS', S' comes after S, so add FIRST(S') − ε = {e}; S' can vanish, so add FOLLOW(S) again. FOLLOW(S') = FOLLOW(S), because S' is last. FOLLOW(E) = {t}.",
+      "<b>The conflict is M[S', e]</b>. S' → eS goes there because e ∈ FIRST(eS). S' → ε goes there too, because e ∈ FOLLOW(S').",
+      "Two entries in one cell, so the grammar is <b>not LL(1)</b>. It breaks condition (3): one alternative derives ε, and the other begins with a terminal in FOLLOW(S').",
+      "Our note, not the slide's: read i, t, e as if, then, else. With two ifs and one else, the parser cannot tell which if the else belongs to. The grammar is ambiguous."
+     ],
+     "table": [
+      [
+       "NT",
+       "FIRST",
+       "FOLLOW",
+       "a",
+       "b",
+       "e",
+       "i",
+       "t",
+       "$"
+      ],
+      [
+       "S",
+       "{i, a}",
+       "{e, $}",
+       "S → a",
+       "",
+       "",
+       "S → iEtSS'",
+       "",
+       ""
+      ],
+      [
+       "S'",
+       "{e, ε}",
+       "{e, $}",
+       "",
+       "",
+       "<b>S' → eS<br>S' → ε</b>",
+       "",
+       "",
+       "S' → ε"
+      ],
+      [
+       "E",
+       "{b}",
+       "{t}",
+       "",
+       "E → b",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "fig": [
+      "cc-table-notll1"
+     ],
+     "figH": {
+      "cc-table-notll1": "The last slide's grammar: two productions land in M[S', e], so it is not LL(1)"
      }
     }
    ],
@@ -3107,7 +3172,8 @@ COURSES.compiler = {
      "pts": [
       "2, 3 and 4 are called <b>lexical values</b>.",
       "Evaluate with <b>one depth-first traversal</b>. The information flows <b>bottom-up</b>: all children's attributes are computed before the parent's.",
-      "Right-hand-side nodes are sometimes written with subscript 1 (E → E1 + T) to tell the child from the parent."
+      "Right-hand-side nodes are sometimes written with subscript 1 (E → E1 + T) to tell the child from the parent.",
+      "On its own the grammar E → E+T | T, T → T*F | F, F → INT only validates the <b>syntax</b>. The SDT rules are added to pass information up the parse tree and check for <b>semantic errors</b>. In each rule, the right side uses the attribute values of the production's <b>right-side nodes</b> and gives the left side its value."
      ],
      "fig": [
       "cc-sdt-eval"
@@ -3118,6 +3184,9 @@ COURSES.compiler = {
     },
     {
      "h": "Synthesized vs inherited attributes",
+     "pts": [
+      "Semantic attributes may be assigned values from their domain <b>at the time of parsing</b>, and evaluated <b>at the time of assignment or conditions</b>. Based on <b>how they get their values</b>, they fall into two categories:"
+     ],
      "table": [
       [
        "Synthesized",
@@ -3148,12 +3217,12 @@ COURSES.compiler = {
      }
     },
     {
-     "h": "Definite assignment analysis (lecture notes, revision sheet)",
+     "h": "Definite assignment analysis (Lecture 8 slides, revision sheet)",
      "pts": [
-      "A data-flow analysis that ensures a variable is always assigned before it is used. A variable is in one of three states:",
+      "A data-flow analysis used by compilers to ensure that a variable (or location) is always assigned before it is used. At any point in the program, a variable is in one of three states:",
       "<b>Definitely assigned</b>: known with certainty to be assigned.",
       "<b>Definitely unassigned</b>: known with certainty to be unassigned.",
-      "<b>Unknown</b>: may or may not be assigned."
+      "<b>Unknown</b>: may or may not be assigned; the analysis is not precise enough to determine which."
      ],
      "fig": [
       "cc-def-assign"
@@ -3646,7 +3715,8 @@ COURSES.compiler = {
       "<b>Solution</b>: a <b>single hash table for all scopes</b>: less memory overhead and only one search.",
       "<b>Solution 1</b>: give each scope a unique number (global scope_id = 0, increment for each new scope). Key = <code>\"identifier,scope_id\"</code>. To look up, append the current scope_id to the identifier. This <b>may still need multiple searches</b>.",
       "<b>Solution 2</b>: key = identifier; value = a <b>linked list</b> of pointers to records, one per usage (declaration) of the identifier. In a single-pass compiler each new insertion goes at the <b>front</b> of the list, and a separate structure tracks the identifiers defined in the current scope (used to delete them on scope exit).",
-      "With solution 2, all entries are in open scopes, and the <b>front item is always the right one</b> for the current scope. It is not time consuming."
+      "With solution 2, all entries are in open scopes, and the <b>front item is always the right one</b> for the current scope: it was defined in the current scope or in one of its parent scopes. It is not time consuming.",
+      "The slide's figure: <code>A → [12 | •] → [11 | •]</code>. Each node holds a <b>scope_id</b>, a <b>data pointer</b> to the symbol's data, and a link to the next node. Scope 12 is newer, so it is in front."
      ],
      "code": "Linked-list symbol table for:  int x=1; int y=2; { int x=3; ... }\nx  ->  [scope 1 | init YES | next] -> [scope 0 | init YES | NULL]\ny  ->  [scope 0 | init YES | NULL]",
      "fig": [
@@ -3664,6 +3734,13 @@ COURSES.compiler = {
       "cc-st-sol1": "Solution 1: keys \"identifier,scope_id\" and the searches a lookup needs",
       "cc-st-sol2": "Solution 2: each identifier's linked list, newest declaration in front"
      }
+    },
+    {
+     "h": "Definite assignment analysis (slide 5)",
+     "pts": [
+      "A data-flow analysis used by compilers to ensure that a variable or location is <b>always assigned before it is used</b>.",
+      "Three states: <b>definitely assigned</b> (known with certainty to be assigned), <b>definitely unassigned</b> (known with certainty to be unassigned), <b>unknown</b> (may be either; the analysis is not precise enough to tell). The visual is in Lecture 7."
+     ]
     }
    ],
    "cards": [
@@ -4034,7 +4111,7 @@ COURSES.compiler = {
      "pts": [
       "<b>Static allocation</b>: data is bound to a <b>fixed location</b> that does not change during execution. Since sizes and locations are known in advance, <b>no runtime support package</b> is needed for allocation/de-allocation.",
       "<b>Stack allocation</b>: procedure calls and activations are managed with a stack (<b>LIFO</b>). Very useful for <b>recursive</b> calls.",
-      "<b>Heap allocation</b>: memory is allocated and de-allocated dynamically at runtime and reclaimed when no longer needed. Needed by languages that allow <b>dynamic data structures</b>.",
+      "<b>Heap allocation</b>: the slide says variables local to a procedure are allocated and de-allocated <b>only at runtime</b>. Memory is allocated and de-allocated dynamically at runtime and reclaimed when no longer needed. Needed by languages that allow <b>dynamic data structures</b>.",
       "Except for the static area, <b>stack and heap grow and shrink dynamically</b>, so they cannot be given a fixed amount of memory. The compiler therefore uses fixed-size (static) and dynamic-size (stack/heap) storage."
      ],
      "fig": [
@@ -4068,7 +4145,7 @@ COURSES.compiler = {
      "h": "Formal vs actual parameters",
      "code": "fun_one() {\n   int actual_parameter = 10;\n   call fun_two(int actual_parameter);\n}\nfun_two(int formal_parameter) {\n   print formal_parameter;\n}",
      "pts": [
-      "<b>Formal parameters</b>: variables in the <b>definition</b> of the called function that receive the information passed by the caller.",
+      "<b>Parameter passing</b> is the communication medium among procedures: the values of the variables of a <b>calling</b> procedure are transferred to the <b>called</b> procedure by some mechanism. <b>Formal parameters</b>: variables in the <b>definition</b> of the called function that receive the information passed by the caller.",
       "<b>Actual parameters</b>: variables whose values or addresses are passed; they appear in the <b>function call</b> as arguments.",
       "Formal parameters hold the actual parameter's information: a value or an address, depending on the passing technique."
      ],

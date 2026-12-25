@@ -1366,7 +1366,7 @@ AR.compiler = {
      "pts": [
       "الـ grammar بيبقى <b>left-recursive</b> لو فيه non-terminal A ليه derivation فيه A نفسه كـ <b>left-most symbol</b>.",
       "دي مشكلة للـ <b>top-down parsers</b>: بيبدأوا من الـ start symbol، ويفضلوا يعملوا expand لنفس الـ non-terminal اللي على الشمال، ومايعرفوش يقفوا إمتى فيدخلوا في <b>infinite loop</b>. عشان كده <b>الـ <bdi dir=\"ltr\">LL(1)</bdi> مينفعش يتطبّق على left-recursive grammar</b>.",
-      "(1) الـ rule دي <b>immediate</b> left recursion:<span class=\"ltr\">A → Aα | β</span>(2) والـ rule دي مع <bdi dir=\"ltr\">A&nbsp;⇒&nbsp;Sd</bdi> تبقى <b>indirect</b> left recursion:<span class=\"ltr\">S → Aα | β</span>",
+      "(1) الـ rule دي <b>immediate</b> left recursion (الـ A أي non-terminal، والـ α عبارة عن string من الرموز، والسلايد بتقول من الـ non-terminals):<span class=\"ltr\">A → Aα | β</span>(2) والـ rule دي مع <bdi dir=\"ltr\">A&nbsp;⇒&nbsp;Sd</bdi> تبقى <b>indirect</b> left recursion:<span class=\"ltr\">S → Aα | β</span>",
       "الـ <bdi dir=\"ltr\" style=\"white-space:nowrap\">A&nbsp;→&nbsp;Ab&nbsp;|&nbsp;c</bdi> ده left-recursive."
      ],
      "figH": {
@@ -1376,6 +1376,10 @@ AR.compiler = {
     },
     {
      "h": "إزالة الـ left recursion",
+     "pts": [
+      "لكل rule فيها اختيار left-recursive زي <bdi dir=\"ltr\">A → Aα | β</bdi>، ضيف <b>non-terminal جديد <bdi dir=\"ltr\">A'</bdi></b>. وفي <bdi dir=\"ltr\">E → E+T | T</bdi>: <b>الـ E مكان الـ A، والـ <bdi dir=\"ltr\">+T</bdi> مكان الـ α، والـ T مكان الـ β</b> (سلايد 16 كاتبة دور الـ T غلط: <bdi dir=\"ltr\">A'</bdi>).",
+      "<b>لو فيه أكتر من اختيار left-recursive</b> (سلايد 17): قسّم الـ rule، وحل كل جزء لوحده، وبعدين اجمعهم.<span class=\"ltr\">A → ABα | Aa | a</span>أول جزء:<span class=\"ltr\">A → ABα | a</span><span class=\"ltr\">A → aA', A' → BαA' | ε</span>تاني جزء:<span class=\"ltr\">A → Aa | a</span><span class=\"ltr\">A → aA', A' → aA' | ε</span>وبعد الجمع:<span class=\"ltr\">A → aA', A' → BαA' | aA' | ε</span>"
+     ],
      "figH": {
       "cc-lr-remove": "شيل الـ left recursion خطوة خطوة: قسّم الاختيارات لـ α و β وبعدين ضيف non-terminal جديد"
      }
@@ -1779,7 +1783,7 @@ AR.compiler = {
      "pts": [
       "1. لو X عبارة عن terminal، يبقى <bdi dir=\"ltr\">FIRST(X)&nbsp;=&nbsp;{X}</bdi>.",
       "2. لو <bdi dir=\"ltr\">X&nbsp;→&nbsp;Y1Y2…Yk</bdi>، حط a في <bdi dir=\"ltr\">FIRST(X)</bdi> لو <bdi dir=\"ltr\">a&nbsp;∈&nbsp;FIRST(Yi)</bdi> وكانت ε موجودة في كل الـ FIRST من <bdi dir=\"ltr\">FIRST(Y1)</bdi> لحد <bdi dir=\"ltr\">FIRST(Yi-1)</bdi>. ولو ε موجودة في كل <bdi dir=\"ltr\">FIRST(Yj)</bdi>، ضيف ε لـ <bdi dir=\"ltr\">FIRST(X)</bdi>.",
-      "3. لو production <bdi dir=\"ltr\">X&nbsp;→&nbsp;ε</bdi> موجودة، ضيف ε لـ <bdi dir=\"ltr\">FIRST(X)</bdi>."
+      "3. لو production <bdi dir=\"ltr\">X&nbsp;→&nbsp;ε</bdi> موجودة، ضيف ε لـ <bdi dir=\"ltr\">FIRST(X)</bdi>. <b>وكرّر القواعد لحد ما مايبقاش فيه terminals أو ε تتضاف لأي FIRST.</b>"
      ],
      "figH": {
       "cc-first-sets": "حساب الـ FIRST production ورا production، وكل مرة باسم القاعدة"
@@ -1790,7 +1794,7 @@ AR.compiler = {
      "pts": [
       "1. حط $ في <bdi dir=\"ltr\">FOLLOW(S)</bdi>، وS هنا هو الـ start symbol.",
       "2. لو <bdi dir=\"ltr\">A&nbsp;→&nbsp;αBβ</bdi>، كل اللي في <bdi dir=\"ltr\">FIRST(β)</bdi> ما عدا ε بيدخل في <bdi dir=\"ltr\">FOLLOW(B)</bdi>.",
-      "3. لو <bdi dir=\"ltr\">A&nbsp;→&nbsp;αB</bdi>، أو <bdi dir=\"ltr\">A&nbsp;→&nbsp;αBβ</bdi> و<bdi dir=\"ltr\">FIRST(β)</bdi> فيها ε، يبقى كل اللي في <bdi dir=\"ltr\">FOLLOW(A)</bdi> بيدخل في <bdi dir=\"ltr\">FOLLOW(B)</bdi>."
+      "3. لو <bdi dir=\"ltr\">A&nbsp;→&nbsp;αB</bdi>، أو <bdi dir=\"ltr\">A&nbsp;→&nbsp;αBβ</bdi> و<bdi dir=\"ltr\">FIRST(β)</bdi> فيها ε، يبقى كل اللي في <bdi dir=\"ltr\">FOLLOW(A)</bdi> بيدخل في <bdi dir=\"ltr\">FOLLOW(B)</bdi>. <b>وكرّر القواعد لحد ما مايبقاش فيه حاجة تتضاف لأي FOLLOW.</b>"
      ],
      "figH": {
       "cc-follow-sets": "حساب الـ FOLLOW مكان ورا مكان بالقواعد التلاتة"
@@ -1859,6 +1863,18 @@ AR.compiler = {
       "cc-exam-follow": "الـ FOLLOW sets بتاعة جرامر الامتحان خطوة خطوة",
       "cc-exam-table": "الجدول M بتاع جرامر الامتحان: مفيش خانة فيها entry-ين",
       "cc-exam-parse": "عمل parse لـ <bdi>(dc)ac</bdi> بجدول جرامر الامتحان"
+     }
+    },
+    {
+     "h": "مثال 3 (آخر سلايد): grammar مش <bdi dir=\"ltr\">LL(1)</bdi><span class=\"ltr\">S → iEtSS' | a, S' → eS | ε, E → b</span>",
+     "pts": [
+      "الـ <bdi dir=\"ltr\">FOLLOW(S)</bdi> فيها $ (عشان هو الـ start). وفي <bdi dir=\"ltr\">S&nbsp;→&nbsp;iEtSS'</bdi> الـ <bdi dir=\"ltr\">S'</bdi> جاية بعد S، فبنضيف:<span class=\"ltr\">FIRST(S') − ε = {e}</span>و<bdi dir=\"ltr\">S'</bdi> ممكن تختفي، فبنضيف <bdi dir=\"ltr\">FOLLOW(S)</bdi> نفسها. ولأن <bdi dir=\"ltr\">S'</bdi> في الآخر:<span class=\"ltr\">FOLLOW(S') = FOLLOW(S)</span>والـ <bdi dir=\"ltr\">FOLLOW(E)&nbsp;=&nbsp;{t}</bdi>.",
+      "<b>المشكلة في الخانة <bdi dir=\"ltr\">M[S',&nbsp;e]</bdi></b>. الـ <bdi dir=\"ltr\">S'&nbsp;→&nbsp;eS</bdi> بتتحط فيها عشان e موجودة في <bdi dir=\"ltr\">FIRST(eS)</bdi>. والـ <bdi dir=\"ltr\">S'&nbsp;→&nbsp;ε</bdi> بتتحط فيها كمان، عشان e موجودة في <bdi dir=\"ltr\">FOLLOW(S')</bdi>.",
+      "خانة واحدة فيها entry-ين، يبقى الـ grammar <b>مش <bdi dir=\"ltr\">LL(1)</bdi></b>. ده بيكسر الشرط (3): اختيار منهم بيطلّع ε، والتاني بيبدأ بـ terminal موجود في <bdi dir=\"ltr\">FOLLOW(S')</bdi>.",
+      "ملحوظة مننا مش من السلايد: اقرا i و t و e على إنهم if و then و else. لو فيه اتنين if و else واحدة، الـ parser مش هيعرف الـ else بتاعة أنهي if. والـ grammar دي ambiguous."
+     ],
+     "figH": {
+      "cc-table-notll1": "الـ grammar بتاعة آخر سلايد: اتنين productions في الخانة <bdi>M[S', e]</bdi>، فهي مش <bdi>LL(1)</bdi>"
      }
     }
    ],
@@ -2077,7 +2093,8 @@ AR.compiler = {
      "pts": [
       "الـ 2 و3 و4 اسمهم <b>lexical values</b>.",
       "بنحسب بـ <b>depth-first traversal واحد</b>. المعلومات بتمشي <b>bottom-up</b>: كل attributes الـ children بتتحسب قبل الـ parent.",
-      "الـ nodes اللي على الـ right-hand side ساعات بنكتبها بـ subscript 1 عشان نفرّق الـ child عن الـ parent، زي <bdi dir=\"ltr\">E → E1 + T</bdi>."
+      "الـ nodes اللي على الـ right-hand side ساعات بنكتبها بـ subscript 1 عشان نفرّق الـ child عن الـ parent، زي <bdi dir=\"ltr\">E → E1 + T</bdi>.",
+      "الـ grammar دي لوحدها بتتشيك على الـ <b>syntax</b> بس:<span class=\"ltr\">E → E+T | T, T → T*F | F, F → INT</span>وقواعد الـ SDT بنضيفها عشان نطلّع معلومات لفوق في الـ parse tree ونكتشف الـ <b>semantic errors</b>. وفي كل rule، الـ right side بيستخدم قيم الـ attributes بتاعة الـ nodes اللي على <b>يمين الـ production</b>، والنتيجة بتروح للـ left side."
      ],
      "figH": {
       "cc-sdt-eval": "حساب قيمة المثال على الـ parse tree قاعدة بقاعدة (أو جرّب expression بتاعك)"
@@ -2085,17 +2102,20 @@ AR.compiler = {
     },
     {
      "h": "الـ Synthesized مقابل الـ inherited attributes",
+     "pts": [
+      "الـ semantic attributes ممكن تاخد قيمها من الـ domain بتاعها <b>وقت الـ parsing</b>، وتتحسب <b>وقت الـ assignment أو الـ conditions</b>. وعلى حسب <b>بتاخد قيمتها إزاي</b> بتتقسم لنوعين:"
+     ],
      "figH": {
       "cc-syn-inh": "الـ attribute بياخد قيمته منين في <bdi>S → ABC</bdi>"
      }
     },
     {
-     "h": "الـ Definite assignment analysis (نوتس المحاضرة، شيت المراجعة)",
+     "h": "الـ Definite assignment analysis (سلايدز المحاضرة 8، شيت المراجعة)",
      "pts": [
-      "ده data-flow analysis بيتأكد إن المتغير دايماً بياخد قيمة قبل ما يتستخدم. المتغير بيبقى في حالة من تلات حالات:",
+      "ده data-flow analysis الـ compilers بتستخدمه عشان تتأكد إن المتغير (أو الـ location) دايماً بياخد قيمة قبل ما يتستخدم. عند أي نقطة في البرنامج المتغير بيبقى في حالة من تلات حالات:",
       "الحالة <b>Definitely assigned</b>: متأكدين إنه أخد قيمة.",
       "الحالة <b>Definitely unassigned</b>: متأكدين إنه ماخدش قيمة.",
-      "الحالة <b>Unknown</b>: ممكن يكون أخد قيمة وممكن لأ."
+      "الحالة <b>Unknown</b>: ممكن يكون أخد قيمة وممكن لأ، والـ analysis مش دقيق كفاية عشان يحدد أنهي فيهم."
      ],
      "figH": {
       "cc-def-assign": "التلات حالات بتوع المتغير عند المكان اللي بيتستخدم فيه"
@@ -2344,13 +2364,21 @@ AR.compiler = {
       "<b>الحل</b>: <b>hash table واحدة لكل الـ scopes</b>: فيها memory overhead أقل وبحث واحد بس.",
       "الـ <b>Solution 1</b>: ندّي كل scope رقم unique (الـ global بياخد <bdi dir=\"ltr\">scope_id = 0</bdi>، ونزوّد واحد مع كل scope جديد). والـ Key هو:<span class=\"ltr\">\"identifier,scope_id\"</span>عشان ندوّر، بنلزّق الـ scope_id الحالي في الـ identifier. وده <b>ممكن لسه يحتاج كذا بحث</b>.",
       "الـ <b>Solution 2</b>: الـ key هو الـ identifier؛ والـ value هي <b>linked list</b> من pointers لـ records، بـ record لكل usage (declaration) للـ identifier. في الـ single-pass compiler كل insertion جديد بيتحط في <b>أول</b> الـ list، وفيه structure منفصلة بتتابع الـ identifiers المعرّفة في الـ scope الحالي (عشان نمسحهم لما نخرج من الـ scope).",
-      "مع solution 2، كل الـ entries بتبقى في scopes مفتوحة، و<b>أول item دايمًا هو الصح</b> للـ scope الحالي. ومش بياخد وقت."
+      "مع solution 2، كل الـ entries بتبقى في scopes مفتوحة، و<b>أول item دايمًا هو الصح</b> للـ scope الحالي: يا إما اتعرّف في الـ scope الحالي، يا إما في parent scope ليه. ومش بياخد وقت.",
+      "رسمة السلايد:<span class=\"ltr\">A → [12 | •] → [11 | •]</span>كل node فيها الـ <b>scope_id</b>، و<b>data pointer</b> بيشاور على بيانات الـ symbol، و link للـ node اللي بعدها. والـ scope رقم 12 أحدث، عشان كده هو اللي في الأول."
      ],
      "figH": {
       "cc-st-one-vs-all": "الـ table لكل scope بتكلّف memory وبحث زيادة، والـ table الواحدة لكل الـ scopes لأ",
       "cc-st-sol1": "الحل الأول: كل key بالشكل <bdi>\"identifier,scope_id\"</bdi>، وعدد مرات البحث",
       "cc-st-sol2": "الحل التاني: linked list لكل identifier وأحدث declaration في الأول"
      }
+    },
+    {
+     "h": "الـ Definite assignment analysis (سلايد 5)",
+     "pts": [
+      "ده data-flow analysis الـ compilers بتستخدمه عشان تتأكد إن المتغير أو الـ location <b>دايمًا بياخد قيمة قبل ما يتستخدم</b>.",
+      "فيه 3 حالات: الـ <b>definitely assigned</b> (متأكدين إنه أخد قيمة)، والـ <b>definitely unassigned</b> (متأكدين إنه ماخدش قيمة)، والـ <b>unknown</b> (ممكن ده وممكن ده، والـ analysis مش دقيق كفاية عشان يحدد). الرسمة موجودة في المحاضرة 7."
+     ]
     }
    ],
    "cards": [
@@ -2553,7 +2581,7 @@ AR.compiler = {
      "pts": [
       "الـ <b>Static allocation</b>: الداتا بتترتبط بـ <b>location ثابت</b> مش بيتغير طول التنفيذ. وبما إن الأحجام والأماكن معروفة من الأول، <b>مش محتاجين runtime support package</b> للـ allocation والـ de-allocation.",
       "الـ <b>Stack allocation</b>: الـ procedure calls والـ activations بتتدار بـ stack (<b>LIFO</b>). مفيد جدًا للـ <b>recursive</b> calls.",
-      "الـ <b>Heap allocation</b>: الميموري بتتحجز وتتفك dynamically وقت الـ runtime وبترجع لما مانحتاجهاش. ودي لازمة للغات اللي بتسمح بـ <b>dynamic data structures</b>.",
+      "الـ <b>Heap allocation</b>: السلايد بتقول إن المتغيرات الـ local بتاعة الـ procedure بتتحجز وتتفك <b>وقت الـ runtime بس</b>. الميموري بتتحجز وتتفك dynamically وقت الـ runtime وبترجع لما مانحتاجهاش. ودي لازمة للغات اللي بتسمح بـ <b>dynamic data structures</b>.",
       "ماعدا الـ static area، الـ <b>stack والـ heap بيكبروا ويصغروا dynamically</b>، فماينفعش ندّيهم كمية ميموري ثابتة. عشان كده الـ compiler بيستخدم storage حجمه ثابت (static) و storage حجمه متغير (الـ stack والـ heap)."
      ],
      "figH": {
@@ -2573,7 +2601,7 @@ AR.compiler = {
     {
      "h": "الـ Formal مقابل الـ actual parameters",
      "pts": [
-      "الـ <b>Formal parameters</b>: متغيرات في <b>تعريف (definition)</b> الـ function اللي اتنادت، وبتستقبل المعلومات اللي الـ caller بعتها.",
+      "الـ <b>parameter passing</b> هو وسيلة التواصل بين الـ procedures: قيم متغيرات الـ procedure <b>اللي بتنادي</b> بتتنقل للـ procedure <b>اللي اتنادت</b> بطريقة معيّنة. الـ <b>Formal parameters</b>: متغيرات في <b>تعريف (definition)</b> الـ function اللي اتنادت، وبتستقبل المعلومات اللي الـ caller بعتها.",
       "الـ <b>Actual parameters</b>: المتغيرات اللي قيمها أو عناوينها بتتبعت؛ وبتظهر في الـ <b>function call</b> كـ arguments.",
       "الـ formal parameters بتشيل معلومات الـ actual parameter: قيمة أو عنوان، حسب طريقة الـ passing."
      ],

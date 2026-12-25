@@ -315,7 +315,7 @@
         // 15 · 2 + 3 * 4: predict
         page(html`
           <${H1}>${t('Let\'s do the math: 2 + 3 * 4', 'يلا نحسب: ⁦2 + 3 * 4⁩')}</${H1}>
-          <${P} small=${true}>${t('The lecture\'s own example: a grammar for + and *, each production with its rule.', 'مثال المحاضرة نفسها: grammar للجمع والضرب، وكل production معاها قاعدتها.')}</${P}>
+          <${P} small=${true}>${t('Alone, this grammar only checks syntax. Its rules pass values up the tree: the right side of a rule uses the production\'s right-side nodes.', 'الـ grammar لوحدها بتتشيك على الـ syntax بس. القواعد بتطلّع القيم لفوق: يمين القاعدة بيستخدم الـ nodes اللي على يمين الـ production.')}</${P}>
           <${Rules} />
           <${Box} kind="brain"><p className="hf-p">${X('Before you turn the page: what will the root\'s <code>E.val</code> be, <b>20</b> or <b>14</b>? Look at <b>where</b> <code>*</code> sits in the grammar compared with <code>+</code>.',
             'قبل ما تقلب الصفحة: الـ <code>E.val</code> اللي عند الـ root هتطلع كام، <b>20</b> ولا <b>14</b>؟ بص الـ <code>*</code> قاعدة <b>فين</b> في الـ grammar مقارنة بالـ <code>+</code>.')}</p></${Box}>
@@ -371,7 +371,7 @@
         // 20 · synthesized vs inherited
         page(html`
           <${H1}>${t('Which way do values travel?', 'القيم ماشية في أنهي اتجاه؟')}</${H1}>
-          <${P} small=${true}>${X('Attributes come in two kinds. The question is always: <b>where does it get its value from?</b>', 'الـ attributes نوعين. والسؤال دايمًا: <b>بتاخد قيمتها منين؟</b>')}</${P}>
+          <${P} small=${true}>${X('Assigned while <b>parsing</b>, evaluated at an <b>assignment or condition</b>. Two kinds, by <b>where the value comes from</b>:', 'الـ attribute ممكن ياخد قيمته وقت الـ <b>parsing</b>، ويتحسب عند الـ <b>assignment أو الـ condition</b>. وهم نوعين: <b>بتاخد قيمتها منين؟</b>')}</${P}>
           <div className="hf-c7-vs hf-in">
             <div className="hd">${A ? 'الـ Synthesized ↑' : 'Synthesized ↑'}</div><div className="hd">${A ? 'الـ Inherited ↓' : 'Inherited ↓'}</div>
             ${(A ? [
@@ -460,11 +460,11 @@
           <${UL} items=${A ? [
             'الحالة <b>Definitely assigned</b>: متأكدين إنه أخد قيمة.',
             'الحالة <b>Definitely unassigned</b>: متأكدين إنه ماخدش قيمة.',
-            'الحالة <b>Unknown</b>: ممكن يكون أخد قيمة وممكن لأ.'
+            'الحالة <b>Unknown</b>: ممكن يكون أخد قيمة وممكن لأ، والـ analysis مش دقيق كفاية.'
           ] : [
             '<b>Definitely assigned</b>: known with certainty to be assigned.',
             '<b>Definitely unassigned</b>: known with certainty to be unassigned.',
-            '<b>Unknown</b>: may or may not be assigned.'
+            '<b>Unknown</b>: may or may not be assigned; the analysis is not precise enough to tell.'
           ]} />
           <${Grow} />
           <${Talk} who="table" flip=${true}>${X('"Definitely known" and "indefinitely assigned" are <b>not</b> states. Only these three.', 'الـ "definitely known" والـ "indefinitely assigned" <b>مش</b> حالات. التلاتة دول بس.')}</${Talk}>

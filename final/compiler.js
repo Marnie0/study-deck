@@ -447,6 +447,10 @@ FINAL.compiler = {
      "الـ G تبقى <bdi dir=\"ltr\">LL(1)</bdi> لو لكل <bdi dir=\"ltr\">A → α | β</bdi>: (1) α و β ميطلّعوش الاتنين strings بتبدأ بنفس الـ terminal؛ (2) واحدة بس منهم على الأكتر تطلّع ε؛ (3) لو <bdi dir=\"ltr\">α ⇒* ε</bdi> يبقى β متطلّعش string بيبدأ بـ terminal من <bdi dir=\"ltr\">FOLLOW(A)</bdi>. يعني: <b>مفيش left recursion، ومفيش ambiguity، ومفيش خانة في الـ table فيها اتنين entries</b>."
     ],
     [
+     "The slides' <b>not LL(1)</b> grammar: <b>S → iEtSS' | a, S' → eS | ε, E → b</b>. FIRST: S {i, a}, S' {e, ε}, E {b}. FOLLOW: S = S' = {e, $}, E {t}. Both S' → eS (e ∈ FIRST(eS)) and S' → ε (e ∈ FOLLOW(S')) go in <b>M[S', e]</b>: two entries, so not LL(1).",
+     "الـ grammar اللي في السلايدز و<b>مش <bdi dir=\"ltr\">LL(1)</bdi></b>:<span class=\"ltr\">S → iEtSS' | a, S' → eS | ε, E → b</span>الـ FIRST:<span class=\"ltr\">S {i, a}, S' {e, ε}, E {b}</span>والـ FOLLOW:<span class=\"ltr\">S = S' = {e, $}, E {t}</span>الـ <bdi dir=\"ltr\">S' → eS</bdi> والـ <bdi dir=\"ltr\">S' → ε</bdi> الاتنين بيقعوا في <b><bdi dir=\"ltr\">M[S', e]</bdi></b>، يعني entry-ين في خانة واحدة، فهي مش <bdi dir=\"ltr\">LL(1)</bdi>."
+    ],
+    [
      "Building M, for each production A → α: (1) put A → α in M[A, a] for every terminal a in FIRST(α); (2) if ε ∈ FIRST(α), put A → α in M[A, b] for every b in FOLLOW(A), including $. Empty cells are <b>errors</b>. Trap: ε-productions go under <b>FOLLOW</b>, never under FIRST.",
      "بناء الـ M، لكل production <bdi dir=\"ltr\">A → α</bdi>: (1) حطها في <bdi dir=\"ltr\">M[A, a]</bdi> لكل terminal a في <bdi dir=\"ltr\">FIRST(α)</bdi>؛ (2) لو ε في <bdi dir=\"ltr\">FIRST(α)</bdi> حطها في <bdi dir=\"ltr\">M[A, b]</bdi> لكل b في <bdi dir=\"ltr\">FOLLOW(A)</bdi>، ومعاهم الـ $. والخانات الفاضية معناها <b>error</b>. <b>فخ</b>: الـ ε-productions بتتحط تحت الـ <b>FOLLOW</b>، عمرها ما تتحط تحت الـ FIRST."
     ],

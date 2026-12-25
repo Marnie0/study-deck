@@ -222,11 +222,13 @@
           <${UL} items=${A ? [
             'القاعدة <b>1</b>: لو X عبارة عن terminal، يبقى <bdi dir="ltr">FIRST(X) = {X}</bdi>.',
             'القاعدة <b>2</b>: لو <bdi dir="ltr">X → Y1Y2…Yk</bdi>، حط a في <bdi dir="ltr">FIRST(X)</bdi> لو <bdi dir="ltr">a ∈ FIRST(Yi)</bdi> وε في الـ FIRST بتاع كل اللي قبل <bdi dir="ltr">Yi</bdi>. ولو ε في كلهم، ضيف ε.',
-            'القاعدة <b>3</b>: لو فيه production <bdi dir="ltr">X → ε</bdi>، ضيف ε لـ <bdi dir="ltr">FIRST(X)</bdi>.'
+            'القاعدة <b>3</b>: لو فيه production <bdi dir="ltr">X → ε</bdi>، ضيف ε لـ <bdi dir="ltr">FIRST(X)</bdi>.',
+            'كرّر لحد ما مايبقاش فيه حاجة تتضاف لأي FIRST. والـ FOLLOW نفس النظام.'
           ] : [
             '<b>Rule 1</b>: if X is a terminal, FIRST(X) = {X}.',
             '<b>Rule 2</b>: if X → Y1Y2…Yk, put a in FIRST(X) if a ∈ FIRST(Yi) and ε is in all of FIRST(Y1)…FIRST(Yi-1). If ε is in every FIRST(Yj), add ε to FIRST(X).',
-            '<b>Rule 3</b>: if X → ε is a production, add ε to FIRST(X).'
+            '<b>Rule 3</b>: if X → ε is a production, add ε to FIRST(X).',
+            'Repeat until nothing more can be added to any FIRST set. FOLLOW works the same way.'
           ]} />
           <${Hand} tilt=${true}>${t("Rule 2, our way: if the first symbol can vanish, look through it to the next.", 'القاعدة 2 بطريقتنا: لو أول symbol ممكن يختفي، بص من وراه على اللي بعده.')}</${Hand}>
         `, { sec: t('FIRST', 'الـ FIRST') }),
@@ -532,6 +534,30 @@
           <${H2}>${t('Parsing abd, with the tree growing', 'الـ parse بتاع abd، والشجرة بتكبر')}</${H2}>
           <${Fig} name="cc-parse-abd" />
         `),
+        // the slides' last example: a grammar that is not LL(1), then its table
+        page(html`
+          <${H1}>${t('Example 3: when the table fights back', 'مثال 3: لما الجدول يتخانق')}</${H1}>
+          <${P} small=${true}>${X("The slides' last grammar. No left recursion, so build the sets and the table as usual:", 'آخر grammar في السلايدز. مفيش left recursion، فاحسب الـ sets واعمل الجدول عادي:')}</${P}>
+          <${Code} lines=${["S  → iEtSS' | a", "S' → eS | ε", 'E  → b']} />
+          <${UL} items=${A ? [
+            '<bdi dir="ltr">FIRST: S {i, a}, S\' {e, ε}, E {b}</bdi>',
+            '<bdi dir="ltr">FOLLOW: S {e, $}, S\' {e, $}, E {t}</bdi>',
+            'الـ <bdi dir="ltr">S\' → eS</bdi> مكانها <bdi dir="ltr">M[S\', e]</bdi>، عشان بتبدأ بـ e.',
+            'والـ <bdi dir="ltr">S\' → ε</bdi> بتتحط تحت الـ FOLLOW، يعني e و $. <b>الـ e تاني!</b>'
+          ] : [
+            "FIRST: S {i, a}, S' {e, ε}, E {b}.",
+            "FOLLOW: S {e, $}, S' {e, $}, E {t}.",
+            "S' → eS goes in <b>M[S', e]</b>, because it begins with e.",
+            "S' → ε goes under FOLLOW(S'): e and $. <b>That is M[S', e] again!</b>"
+          ]} />
+          <${Def}>${X("Two entries in one cell, so the grammar is <b>not LL(1)</b>. Condition (3) breaks: S' can derive ε, and eS begins with a terminal in FOLLOW(S').", 'خانة واحدة فيها entry-ين، يبقى الـ grammar <b>مش <bdi dir="ltr">LL(1)</bdi></b>. الشرط (3) اتكسر: <bdi dir="ltr">S\'</bdi> ممكن تطلّع ε، والـ <bdi dir="ltr">eS</bdi> بتبدأ بـ terminal موجود في <bdi dir="ltr">FOLLOW(S\')</bdi>.')}</${Def}>
+          <${Grow} />
+          <${Hand}>${t('Ours: read i, t, e as if, then, else. Two ifs and one else: whose else is it?', 'مننا: اقرا i و t و e على إنهم if و then و else. اتنين if و else واحدة: بتاعة مين فيهم؟')}</${Hand}>
+        `),
+        page(html`
+          <${H2}>${t('Watch the two entries collide', 'خانة واحدة فيها اتنين')}</${H2}>
+          <${Fig} name="cc-table-notll1" />
+        `),
 
         // 30 · exam grammar exercise
         page(html`
@@ -607,7 +633,7 @@
             'الـ <b>FOLLOW(A)</b>: الـ terminals اللي بتيجي على يمين A على طول، و$ لو A ممكن تبقى آخر حاجة. <b>عمرها ما فيها ε</b>.',
             'قواعد الـ FOLLOW: $ للـ start، و<bdi dir="ltr">FIRST(β) − ε</bdi> للي قبل β، و<bdi dir="ltr">FOLLOW(A)</bdi> للي في الآخر أو اللي بعده nullable.',
             'الـ <bdi dir="ltr">LL(1)</bdi>: scan من الشمال لليمين، وleftmost derivation، وlookahead واحد. predictive يعني من غير backtracking.',
-            'الـ <bdi dir="ltr">LL(1)</bdi> يعني مفيش left recursion ولا ambiguity، ومفيش خانة فيها entry-ين.',
+            'الـ <bdi dir="ltr">LL(1)</bdi> يعني مفيش left recursion ولا ambiguity، ومفيش خانة فيها entry-ين. ومثال 3 مش LL(1) عشان <bdi dir="ltr">M[S\', e]</bdi> فيها اتنين.',
             'الجدول M: الـ FIRST بيحط <bdi dir="ltr">A → α</bdi> تحت كل a، ولو α ممكن تختفي الـ FOLLOW بيحطها تحت كل b. والفاضي error.',
             'الـ parsing: الـ stack <bdi dir="ltr">S$</bdi> والـ input <bdi dir="ltr">w$</bdi>، وmatch أو expand (أول symbol فوق)، وaccept لما الاتنين $.'
           ] : [
@@ -615,7 +641,7 @@
             '<b>FOLLOW(A)</b>: terminals that can appear right after A, plus $ if A can be rightmost. <b>Never ε.</b>',
             'FOLLOW rules: $ for the start symbol; FIRST(β) − ε for the B before β; FOLLOW(A) when B is last or β is nullable.',
             '<b>LL(1)</b>: Left-to-right scan, Leftmost derivation, 1 lookahead symbol. Predictive = no backtracking.',
-            'LL(1) means no left recursion, no ambiguity, no two entries in one cell.',
+            "LL(1) means no left recursion, no ambiguity, no two entries in one cell. S → iEtSS' | a fails: M[S', e] gets two.",
             'Table M: A → α under each a in FIRST(α); if ε ∈ FIRST(α), also under each b in FOLLOW(A). Empty = error.',
             'Parsing: stack S$, input w$; match, or expand with the first symbol on top; accept when both are $.'
           ]} />

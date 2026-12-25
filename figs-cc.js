@@ -2172,6 +2172,7 @@ button.cv4-chip.sel{ background:var(--fig-s); color:#fff; }
     ex1lr: { name: 'Example 1 (left-recursive)', text: 'S -> A\nA -> aB | Ad\nB -> b\nC -> g', ts: ['a', 'b', 'd', 'g'], w: 'abd' },
     ex2: { name: 'Example 2', text: "E -> TE'\nE' -> +TE' | ε\nT -> FT'\nT' -> *FT' | ε\nF -> (E) | id", ts: ['id', '+', '*', '(', ')'], nts: ['E', "E'", 'T', "T'", 'F'], w: 'id+id*id', sortW: true },
     exam: { name: 'Exam grammar', text: 'S -> UVW\nU -> (S) | aSb | d\nV -> aV | ε\nW -> cW | ε', ts: ['(', 'a', 'd', 'c', 'b', ')'], nts: ['S', 'U', 'V', 'W'], w: '(dc)ac' },
+    ex3: { name: 'Example 3 (not LL(1))', text: "S -> iEtSS' | a\nS' -> eS | ε\nE -> b", ts: ['a', 'b', 'e', 'i', 't'], nts: ['S', "S'", 'E'], w: 'ibtaea' },
     qa: { name: 'Q&A grammar', text: "S -> aABe\nA -> bA'\nA' -> bcA' | ε\nB -> d", ts: ['a', 'b', 'c', 'd', 'e'], nts: ['S', 'A', "A'", 'B'], w: 'abbcde' },
   };
 
@@ -2412,7 +2413,7 @@ button.cv4-chip.sel{ background:var(--fig-s); color:#fff; }
 
   /* ── [3.2-3.3] the LL(1) conditions checked pair by pair ── */
   function Check({ ar }) {
-    const g = useGrammar('ex1lr', ['ex1lr', 'ex1', 'ex2', 'exam']), an = g.an;
+    const g = useGrammar('ex1lr', ['ex1lr', 'ex1', 'ex2', 'ex3', 'exam']), an = g.an;
     if (an.err) return html`<figure className="fig cv6"><div className="fig-stage">${g.ui}<p className="cv6-err">${an.err}</p></div><${Cap} ...${errCap(an)} showAr=${ar} /></figure>`;
     const cards = [], bad = [];
     const lr = an.prods.filter(p => p.rhs[0] === p.A);
@@ -2499,7 +2500,7 @@ button.cv4-chip.sel{ background:var(--fig-s); color:#fff; }
     return { en, ar: a };
   }
   function Table({ ar, init }) {
-    const g = useGrammar(init, ['ex1', 'ex1lr', 'ex2', 'exam', 'qa']), an = g.an, n = an.err ? 1 : an.tst.length;
+    const g = useGrammar(init, ['ex1', 'ex1lr', 'ex2', 'ex3', 'exam', 'qa']), an = g.an, n = an.err ? 1 : an.tst.length;
     const [i, ctl] = useRun(n, 2600, g.key);
     if (an.err) return html`<figure className="fig cv6"><div className="fig-stage">${g.ui}<p className="cv6-err">${an.err}</p></div><${Cap} ...${errCap(an)} showAr=${ar} /></figure>`;
     const s = an.tst[i], c = tableCap(s, an), A = s.p && s.p.A;
@@ -2589,6 +2590,7 @@ button.cv4-chip.sel{ background:var(--fig-s); color:#fff; }
     'cc-table-ex1': ({ ar }) => html`<${Table} ar=${ar} init="ex1" />`,
     'cc-parse-abd': ({ ar }) => html`<${Parser} ar=${ar} init="ex1" />`,
     'cc-table-expr': ({ ar }) => html`<${Table} ar=${ar} init="ex2" />`,
+    'cc-table-notll1': ({ ar }) => html`<${Table} ar=${ar} init="ex3" />`,
     'cc-exam-follow': ({ ar }) => html`<${FollowSets} ar=${ar} init="exam" />`,
     'cc-exam-table': ({ ar }) => html`<${Table} ar=${ar} init="exam" />`,
     'cc-exam-parse': ({ ar }) => html`<${Parser} ar=${ar} init="exam" />`,
