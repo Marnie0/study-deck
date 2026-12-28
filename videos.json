@@ -2,7 +2,7 @@
   "base": "https://pub-e41a1a6691854a578e513f23d6f94a4c.r2.dev/",
   "courses": {
     "compiler": [
-      { "file": "Compiler-Problem-Ideas-v.mp4", "added": "2026-12-24", "kind": "exam", "title": "Every type of problem, explained: 21 ideas, one solved problem each", "ar": "كل أفكار المسائل: 21 فكرة، ومسألة محلولة على كل واحدة", "lecs": [1, 2, 3, 4, 6, 7, 8, 9], "min": 22,
+      { "file": "Compiler-Problem-Ideas-v.mp4", "added": "2026-12-24", "kind": "exam", "ann": {"en":"Every type of problem in the Compiler course: 21 ideas, one solved problem for each, step by step. Learn the idea once and you can solve any problem like it.","ar":"كل أفكار المسائل في الـ Compiler، يعني 21 فكرة، ومسألة محلولة خطوة بخطوة على كل واحدة. افهم الفكرة مرة وهتعرف تحل أي مسألة زيها.","jump":[[255,"NFA to DFA"],[629,"LL(1)"],[897.6,"Static vs dynamic"],[1020.3,"Parameter passing"]]}, "title": "Every type of problem, explained: 21 ideas, one solved problem each", "ar": "كل أفكار المسائل: 21 فكرة، ومسألة محلولة على كل واحدة", "lecs": [1, 2, 3, 4, 6, 7, 8, 9], "min": 22,
         "chapters": [
           [0, "One solved problem for every idea", "أفكار المسائل"],
           [23.2, "Problem 1 · Count the tokens", "مسألة 1 · الـ tokens", 1],
@@ -1253,7 +1253,7 @@
         ] }
     ],
     "hci": [
-      { "file": "HCI-Final-Review-v.mp4", "added": "2026-12-22", "kind": "review", "title": "Final review: the doctor's important slides, essays and the design question", "ar": "مراجعة الفاينال: الأسلايدز المهمة والمقالي وسؤال التصميم", "lecs": [1, 2, 3, 4, 5, 6, 7, 9, 10], "min": 18, "ann": {"en": "The slides the doctor marked as important, the expected essays, three solved design questions (Moodle, food delivery, Uber) and a drill from the midterms.", "ar": "الأسلايدز اللي الدكتورة قالت عليها مهمة، والمقالي المتوقع، وحل سؤال التصميم (Moodle وتوصيل أكل و Uber)، وتدريب من الميدترمين.", "jump": [[34.3, "Important slides"], [638.9, "Essays"], [723.8, "Design question"], [910.3, "True/False and MCQ"]]},
+      { "file": "HCI-Final-Review-v.mp4", "added": "2026-12-22", "kind": "review", "title": "Final review: the doctor's important slides, essays and the design question", "ar": "مراجعة الفاينال: الأسلايدز المهمة والمقالي وسؤال التصميم", "lecs": [1, 2, 3, 4, 5, 6, 7, 9, 10], "min": 18,
         "chapters": [
           [0, "The exam: what comes and how many marks", "شكل الامتحان والدرجات"],
           [34.3, "HCI: the three components", "الـ HCI: 3 مكونات", 1],

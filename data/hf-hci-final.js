@@ -75,18 +75,18 @@
 .hfb .hf-hciF-qs p small{ display:block; font-size:13px; color:var(--graphite); line-height:1.3; }
 /* hot list */
 .hfb .hf-hciF-hot{ display:grid; gap:3px; }
-.hfb .hf-hciF-hot > div{ display:grid; grid-template-columns:18px 1fr 118px; gap:6px; align-items:center; }
+.hfb .hf-hciF-hot > div{ display:grid; grid-template-columns:18px 1fr 124px; gap:6px; align-items:center; }
 .hfb .hf-hciF-hot .r{ font:800 13px/1 var(--body); color:var(--graphite); text-align:center; }
 .hfb .hf-hciF-hot .nm{ font:600 13.5px/1.15 var(--body); color:var(--ink); }
 .hfb .hf-hciF-hot .nm small{ font:600 13px/1 var(--body); color:var(--graphite); margin-left:4px; }
 .hfb .hf-hciF-hot .bx{ display:flex; align-items:center; gap:4px; }
-.hfb .hf-hciF-hot .tr{ flex:none; width:70px; height:13px; background:var(--hf-grey2); border-radius:3px; display:flex; overflow:hidden; }
+.hfb .hf-hciF-hot .tr{ flex:none; width:56px; height:13px; background:var(--hf-grey2); border-radius:3px; display:flex; overflow:hidden; }
 .hfb .hf-hciF-hot .tr i{ display:block; height:100%; transform-origin:0 50%; animation:hf-hciF-grow .8s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes hf-hciF-grow{ from{ transform:scaleX(0); } }
 .hfb .hf-hciF-hot .v{ font:800 13px/1 var(--body); color:var(--ink); min-width:18px; }
 .hfb .hf-hciF-hot .m{ font:600 13px/1 var(--body); color:var(--graphite); white-space:nowrap; }
 .hfb .hf-hciF-hot .sep{ grid-column:1 / -1; border-top:1.5px dashed var(--faint); margin:2px 0; height:0; }
-.hfb .hf-hciF-c24{ background:var(--hciF-1); } .hfb .hf-hciF-c25{ background:var(--hciF-4); }
+.hfb .hf-hciF-c24{ background:var(--hciF-1); } .hfb .hf-hciF-c25{ background:var(--hciF-4); } .hfb .hf-hciF-c27{ background:var(--hciF-3); }
 /* compact facts */
 .hfb .hf-hciF-kn{ display:grid; gap:4px; }
 .hfb .hf-hciF-kn p{ margin:0; font-size:14px; line-height:1.31; color:var(--ink); padding:3px 0 3px 9px; border-left:3px solid var(--hf-k); }
@@ -334,6 +334,10 @@
 
   // Anatomy of the final: the real papers' sections and marks
   const PAPERS = [
+    { n: ['Final 2026/27', 'فاينل 2026/27'], meta: ['2 hours · 60 marks', 'ساعتين · 60 درجة'],
+      s: [['Q1', 20, 'var(--hciF-1)', ['True or False (15) + Multiple choice (5)', 'صح وغلط (15) واختار (5)'], ['1 mark each', 'درجة لكل واحد']],
+        ['Q2', 20, 'var(--hciF-3)', ['Four written questions, 5 marks each', 'أربع أسئلة مقالي، كل واحد بـ 5'], ['A research by "Who" · B draw the double diamond · C cognitive processes, define two · D skills for UI and UX', 'الـ A الـ research حسب الـ Who · الـ B ارسم الـ double diamond · الـ C الـ cognitive processes وعرّف اتنين · الـ D مهارات الـ UI والـ UX']],
+        ['Q3', 20, 'var(--hciF-4)', ['Survey questions (5) + design (15)', 'أسئلة الـ survey (5) و design (15)'], ['A main points and two good examples · B an educational app like Moodle', 'الـ A النقط الأساسية ومثالين كويسين · الـ B educational app زي Moodle']]] },
     { n: ['Final 2025/26', 'فاينل 2025/26'], meta: ['2 hours · 60 marks', 'ساعتين · 60 درجة'],
       s: [['Q1', 20, 'var(--hciF-1)', ['True or False (10) + Multiple choice (10)', 'صح وغلط (10) واختار (10)'], ['1 mark each', 'درجة لكل واحد']],
         ['Q2', 20, 'var(--hciF-3)', ['Four written questions, 5 marks each', 'أربع أسئلة مقالي، كل واحد بـ 5'], ['A compare primary vs secondary · B good survey questions with examples · C research by "When" · D types of design–development process', 'الـ A قارن الـ primary بالـ secondary · الـ B نقط أسئلة الـ survey بأمثلة · الـ C الـ research حسب الـ When · الـ D أنواع الـ design–development process']],
@@ -343,7 +347,7 @@
         ['Q2', 20, 'var(--hciF-3)', ['Four written questions, 5 marks each', 'أربع أسئلة مقالي، كل واحد بـ 5'], ['A primary vs secondary · B evaluate five survey questions · C tips for a good interview · D power of lo-fi', 'الـ A الـ primary والـ secondary · الـ B قيّم 5 أسئلة survey · الـ C نصايح الـ interview · الـ D قوة الـ lo-fi']],
         ['Q3', 20, 'var(--hciF-4)', ['Define (5) + design (15)', 'تعريف (5) و design (15)'], ['A define wireframes · B a mobile app for online shopping', 'الـ A عرّف الـ wireframes · الـ B موبايل app للـ online shopping']]] },
     { n: ['Midterm 2026/27', 'ميدترم 2026/27'], meta: ['online quiz · 30 marks · L1 to L6', 'كويز أونلاين · 30 درجة · من L1 لـ L6'],
-      s: [['MCQ', 30, 'var(--hciF-2)', ['30 multiple-choice questions', '30 سؤال اختيار'], ['This year\'s doctors\' style: short, one idea per question', 'ستايل الدكاترة السنة دي: قصير، وفكرة واحدة في كل سؤال']]] }
+      s: [['MCQ', 30, 'var(--hciF-2)', ['30 multiple-choice questions', '30 سؤال اختيار'], ['The doctors\' style: short, one idea per question', 'ستايل الدكاترة: قصير، وفكرة واحدة في كل سؤال']]] }
   ];
   function Paper() {
     const ar = useAr();
@@ -357,34 +361,35 @@
     </div>`;
   }
 
-  // the hot list, counted from the three papers (marks in each final; midterm questions)
+  // the hot list, counted from the four papers (marks in finals 2024/25, 2025/26 and 2026/27; midterm questions)
   const HOT = [
-    ['The design question', 'سؤال الـ design', 'L9–10', 15, 20, 0],
-    ['Primary vs secondary research', 'الـ primary والـ secondary', 'L2, L5', 6, 8, 1],
-    ['Survey questions and tips', 'أسئلة الـ survey', 'L5–6', 6, 7, 1],
-    ['Interviews and scripts', 'الـ interviews والـ script', 'L5, L7', 10, 3, 0],
-    ['Fidelity and prototypes', 'الـ fidelity والـ prototypes', 'L8–9', 7, 2, 0],
-    ['Research by WHEN', 'الـ research حسب الـ WHEN', 'L2', 1, 6, 0],
-    ['Wireframes', 'الـ wireframes', 'L9', 5, 2, 0],
-    ['Qualitative vs quantitative', 'الـ qualitative والـ quantitative', 'L5', 2, 3, 0],
-    ['Privacy: PII and SPII', 'الـ PII والـ SPII', 'L5', 2, 2, 0],
-    ['UI vs UX', 'الـ UI قصاد الـ UX', 'L1, L5', 2, 1, 2],
+    ['The design question', 'سؤال الـ design', 'L9–10', 15, 20, 15, 0],
+    ['Primary vs secondary', 'الـ primary والـ secondary', 'L2, L5', 6, 8, 7, 1],
+    ['Survey questions', 'أسئلة الـ survey', 'L5–6', 6, 7, 6, 1],
+    ['Interviews and scripts', 'الـ interviews والـ script', 'L5, L7', 10, 3, 1, 0],
+    ['Fidelity and prototypes', 'الـ fidelity والـ prototypes', 'L8–9', 7, 2, 1, 0],
+    ['Wireframes', 'الـ wireframes', 'L9', 5, 2, 1, 0],
+    ['UI vs UX', 'الـ UI قصاد الـ UX', 'L1, L5', 2, 1, 5, 2],
     null,
-    ['Handoff vs handshake', 'الـ handoff والـ handshake', 'L9', 0, 5, 0],
-    ['What HCI is, its parts', 'يعني إيه HCI وأجزاؤه', 'L1', 4, 0, 9],
-    ['Process, user-centred design', 'الـ process والـ UCD', 'L2', 0, 1, 8],
+    ['Process and UCD', 'الـ process والـ UCD', 'L1–2', 0, 1, 8, 8],
+    ['Research by WHEN', 'الـ research حسب الـ WHEN', 'L2', 1, 6, 0, 0],
+    ['What HCI is, its parts', 'يعني إيه HCI وأجزاؤه', 'L1', 4, 0, 2, 9],
+    ['Quantitative, qualitative', 'الـ qualitative والـ quantitative', 'L5', 2, 3, 0, 0],
+    ['Privacy: PII and SPII', 'الـ PII والـ SPII', 'L5', 2, 2, 0, 0],
     null,
-    ['Cognition', 'الـ cognition', 'L3–4', 0, 0, 9]
+    ['Cognition', 'الـ cognition', 'L3–4', 0, 0, 11, 9],
+    ['Handoff vs handshake', 'الـ handoff والـ handshake', 'L9', 0, 5, 0, 0],
+    ['Form rules, alone', 'قواعد الـ forms لوحدها', 'L9–10', 0, 0, 3, 0]
   ];
   function Hot() {
     const ar = useAr();
     let r = 0;
     return html`<div className="hf-hciF-hot hf-in">${HOT.map((h, i) => {
       if (!h) return html`<span key=${i} className="sep"></span>`;
-      r++; const w = x => (x / 35 * 70) + 'px';
+      r++; const w = x => (x / 50 * 56) + 'px';
       return html`<div key=${i}><span className="r">${r}</span><span className="nm">${h[ar ? 1 : 0]}<small dir="ltr">${h[2]}</small></span>
-        <span className="bx" dir="ltr"><span className="tr">${h[3] ? html`<i className="hf-hciF-c24" style=${{ width: w(h[3]), animationDelay: calm() ? '0s' : i * 0.05 + 's' }}></i>` : null}${h[4] ? html`<i className="hf-hciF-c25" style=${{ width: w(h[4]), animationDelay: calm() ? '0s' : i * 0.05 + 's' }}></i>` : null}</span>
-          <span className="v">${h[3] + h[4]}</span>${h[5] ? html`<span className="m">${ar ? 'ميد ' : 'mid '}${h[5]}</span>` : null}</span></div>`;
+        <span className="bx" dir="ltr"><span className="tr">${h[3] ? html`<i className="hf-hciF-c24" style=${{ width: w(h[3]), animationDelay: calm() ? '0s' : i * 0.05 + 's' }}></i>` : null}${h[4] ? html`<i className="hf-hciF-c25" style=${{ width: w(h[4]), animationDelay: calm() ? '0s' : i * 0.05 + 's' }}></i>` : null}${h[5] ? html`<i className="hf-hciF-c27" style=${{ width: w(h[5]), animationDelay: calm() ? '0s' : i * 0.05 + 's' }}></i>` : null}</span>
+          <span className="v">${h[3] + h[4] + h[5]}</span>${h[6] ? html`<span className="m">${ar ? 'ميد ' : 'mid '}${h[6]}</span>` : null}</span></div>`;
     })}</div>`;
   }
 
@@ -671,9 +676,9 @@
           <div className="hf-open hf-in"><div className="hf-chap"><span className="n">★</span><span className="t">${A ? html`المراجعة النهائية<br/>Human Computer Interaction` : html`Final revision<br/>Human Computer Interaction`}</span></div>
             <${Gap} h=${8} /><${H1}>${t('Know Your Users. Know Your Exam.', 'اعرف الـ users بتوعك. واعرف امتحانك.')}</${H1}>
             <p className="hf-hand" style=${{ marginTop: '4px' }}>${t('ten lectures, built around what the final asks', 'عشر محاضرات، متبنية على اللي الفاينل بيسأله')}</p></div>
-          <${Talk} who="bug">${X("Two finals, 120 marks, and I hid in the same places both years: a swapped UI and UX, <i>tactical research after design</i>, and a design question nobody planned.", 'فاينلين، و<bdi>120</bdi> درجة، وأنا استخبيت في نفس الأماكن السنتين: الـ UI والـ UX متبدلين، والـ <i>tactical research بعد الـ design</i>، وسؤال design محدش حضّر له.')}</${Talk}>
+          <${Talk} who="bug">${X("Three finals, 180 marks, and I keep hiding in the same places: primary or secondary, a bad survey question, and a design question nobody planned.", '<bdi>3</bdi> فاينلات، و<bdi>180</bdi> درجة، وأنا بستخبى في نفس الأماكن: الـ primary ولا الـ secondary، وسؤال survey وحش، وسؤال design محدش حضّر له.')}</${Talk}>
           <${Talk} who="lens" flip=${true}>${X('Then we hunt you the HCI way: evidence first. Every page here comes from the notes and the real papers.', 'يبقى هنصطادك بطريقة الـ HCI: الدليل الأول. كل صفحة هنا من النوتس ومن الامتحانات الحقيقية.')}</${Talk}>
-          <${P} small=${true}>${X("Lectures 7 to 10 match this term's slides (the doctor's Lecture 6, 7 and 8 files), and both past finals ask them, so they are here in full.", 'المحاضرات من <bdi>7</bdi> لـ <bdi>10</bdi> ماشية على slides الترم ده (ملفات المحاضرة 6 و7 و8 بتاعة الدكتورة)، والفاينلين اللي فاتوا سألوا فيها، فهي هنا كاملة.')}</${P}>
+          <${P} small=${true}>${X("Lectures 7 to 10 match this term's slides (the doctor's Lecture 6, 7 and 8 files), and every past final asks them, so they are here in full.", 'المحاضرات من <bdi>7</bdi> لـ <bdi>10</bdi> ماشية على slides الترم ده (ملفات المحاضرة 6 و7 و8 بتاعة الدكتورة)، وكل الفاينلات سألت فيها، فهي هنا كاملة.')}</${P}>
         `, { sec: t('Opener', 'البداية') }),
 
         // 2 · the course map
@@ -696,36 +701,36 @@
         // 4 · anatomy of the final
         page(html`
           <${H2}>${t('Anatomy of the final', 'تشريح الفاينل')}</${H2}>
-          <${P} small=${true}>${X('Both past finals have the same shape: 2 hours, 60 marks, three questions of 20. Tap a paper.', 'الفاينلين اللي فاتوا ليهم نفس الشكل: ساعتين، و<bdi>60</bdi> درجة، و<bdi>3</bdi> أسئلة كل واحد <bdi>20</bdi>. دوس على امتحان.')}</${P}>
+          <${P} small=${true}>${X('All three finals have the same shape: 2 hours, 60 marks, three questions of 20. Tap a paper.', 'الـ <bdi>3</bdi> فاينلات ليهم نفس الشكل: ساعتين، و<bdi>60</bdi> درجة، و<bdi>3</bdi> أسئلة كل واحد <bdi>20</bdi>. دوس على امتحان.')}</${P}>
           <${Paper} />
         `, { sec: t('Anatomy of the final', 'تشريح الفاينل') }),
 
         // 4b · what repeats
         page(html`
-          <${H2}>${t('What came up both times', 'اللي جه المرتين')}</${H2}>
-          <${Box} kind="exam" title=${t('In both finals', 'جت في الفاينلين')}>
+          <${H2}>${t('What keeps coming back', 'اللي بيتكرر كل مرة')}</${H2}>
+          <${Box} kind="exam" title=${t('Finals 2024/25, 2025/26, 2026/27', 'الـ 3 فاينلات')}>
             <${UL} items=${A ? [
-              'صح وغلط: الـ tactical research بعد الـ design (غلط)، والـ hi-fi أسرع وأرخص (غلط)، والـ individual interviews أسهل في التنسيق (صح)، والـ UX هو الشكل (غلط)، والـ qualitative رقمي (غلط).',
-              'مقالي: الـ primary قصاد الـ secondary research، وسؤال عن الـ survey.',
-              'السؤال التالت: design لموبايل app، بـ <bdi>15</bdi> أو <bdi>20</bdi> درجة.'
+              '<b>في التلاتة، مقالي</b>: الـ primary والـ secondary research، وسؤال عن الـ survey، و design لموبايل app بـ <bdi>15</bdi> أو <bdi>20</bdi> درجة.',
+              '<b>في اتنين، صح وغلط</b>: الـ tactical research بعد الـ design (غلط)، والـ hi-fi أسرع وأرخص (غلط)، والـ individual interviews أسهل في التنسيق (صح)، والـ UX هو الشكل (غلط)، والـ qualitative رقمي (غلط).',
+              '<b>جديد في <bdi dir="ltr">2026/27</bdi></b>: الـ cognition بـ <bdi>11</bdi> درجة، ورسم الـ double diamond، ومهارات الـ UI والـ UX.'
             ] : [
-              'T/F: tactical research after design (False), hi-fi faster and cheaper (False), individual interviews easier to coordinate (True), UX = look and feel (False), qualitative = numeric (False).',
-              'Written: primary vs secondary research, and one survey question.',
-              'Q3: a mobile-app design question, 15 or 20 marks.'
+              '<b>In all three, written</b>: primary and secondary research, one survey question, and a mobile-app design for 15 or 20 marks.',
+              '<b>In two, T/F</b>: tactical research after design (False), hi-fi faster and cheaper (False), individual interviews easier to coordinate (True), UX = look and feel (False), qualitative = numeric (False).',
+              '<b>New in 2026/27</b>: cognition for 11 marks, drawing the double diamond, and the UI and UX skills.'
             ]} />
           </${Box}>
           <${Grow} />
-          <${Talk} who="lens">${X('Same shape twice, so plan for it: the problems section of this book follows these exact questions.', 'نفس الشكل مرتين، فخطط عليه: قسم المسائل في الكتاب ده ماشي على نفس الأسئلة دي بالظبط.')}</${Talk}>
+          <${Talk} who="lens">${X('Same shape every time, so plan for it: the problems section of this book practises these questions.', 'نفس الشكل كل مرة، فخطط عليه: قسم المسائل في الكتاب ده بيدرّبك على الأسئلة دي.')}</${Talk}>
         `),
 
         // 5 · hot list
         page(html`
           <${H2}>${t('The hot list', 'الـ hot list')}</${H2}>
-          <${P} small=${true}>${X('Counted by us from the three papers: the bar is marks in each final, "mid" is midterm questions. Ranked by how many finals asked it, then by marks.', 'إحنا عدّيناها من الـ <bdi>3</bdi> امتحانات: الـ bar هو الدرجات في كل فاينل، والـ "ميد" عدد أسئلة الميدترم. مترتبة حسب كام فاينل سأل فيها، وبعدين حسب الدرجات.')}</${P}>
-          <div className="hf-hciF-legend hf-in"><span><i className="hf-hciF-c24" style=${{ borderRadius: '2px' }}></i>${t('Final 2024/25', 'فاينل 2024/25')}</span><span><i className="hf-hciF-c25" style=${{ borderRadius: '2px' }}></i>${t('Final 2025/26', 'فاينل 2025/26')}</span></div>
+          <${P} small=${true}>${X('Our count: the bar is marks in each final, "mid" is midterm questions. Ranked by how many finals asked it, then by marks.', 'عدّيناها إحنا: الـ bar درجات كل فاينل، والـ "ميد" أسئلة الميدترم. الترتيب بعدد الفاينلات وبعدين الدرجات.')}</${P}>
+          <div className="hf-hciF-legend hf-in"><span><i className="hf-hciF-c24" style=${{ borderRadius: '2px' }}></i>${t('Final 2024/25', 'فاينل 2024/25')}</span><span><i className="hf-hciF-c25" style=${{ borderRadius: '2px' }}></i>${t('Final 2025/26', 'فاينل 2025/26')}</span><span><i className="hf-hciF-c27" style=${{ borderRadius: '2px' }}></i>${t('Final 2026/27', 'فاينل 2026/27')}</span></div>
           <${Hot} />
           <${Grow} />
-          <${Hand} red=${true}>${t('Q3 alone is a third of the paper. Never leave it for the last ten minutes.', 'السؤال التالت لوحده تلت الامتحان. أوعى تسيبه لآخر عشر دقايق.')}</${Hand}>
+          <${Hand} red=${true}>${t('Q3 is a third of the paper. Start it early.', 'السؤال التالت تلت الامتحان. ابدأه بدري.')}</${Hand}>
         `),
 
         /* ── Lecture 1 ── */
@@ -829,7 +834,7 @@
           ] : [
             'Users are not obvious: 382 types of smartphone app users (Sha Zhao et al., 2016); stakeholders are more than direct users; users rarely know what is possible.'
           ]} />
-          <${Box} kind="watch"><p className="hf-p small">${X('"Tactical research takes place after the design phase" (both finals): the lecture says <b>False</b>, it is <b>during</b> design. The 2024/25 key marks it True. Answer from the lecture.', 'جملة إن الـ tactical research بيحصل بعد الـ design (في الفاينلين): المحاضرة بتقول <b>غلط</b>، ده <b>أثناء</b> الـ design. ونموذج <bdi>2024/25</bdi> معلّمها صح. جاوب من المحاضرة.')}</p></${Box}>
+          <${Box} kind="watch"><p className="hf-p small">${X('"Tactical research takes place after the design phase" (finals 2024/25 and 2025/26): the lecture says <b>False</b>, it is <b>during</b> design. The 2024/25 key marks it True. Answer from the lecture.', 'جملة إن الـ tactical research بيحصل بعد الـ design (في فاينل <bdi dir="ltr">2024/25</bdi> و<bdi dir="ltr">2025/26</bdi>): المحاضرة بتقول <b>غلط</b>، ده <b>أثناء</b> الـ design. ونموذج <bdi>2024/25</bdi> معلّمها صح. جاوب من المحاضرة.')}</p></${Box}>
         `),
 
         // 12b · more models and alternatives
@@ -1150,7 +1155,7 @@
 
         // 36 · trap and a doctors' question
         page(html`
-          <${Box} kind="watch"><p className="hf-p small">${X('"High fidelity prototypes are faster, easier and cheaper to generate than low fidelity" → <b>False</b> in both finals: it is reversed. "Only one wireframe version before digital tools" → <b>False</b>: sketch at least 5 per screen.', 'جملة إن الـ hi-fi أسرع وأسهل وأرخص من الـ lo-fi <b>غلط</b> في الفاينلين، هي معكوسة. وإن نسخة wireframe واحدة كفاية قبل الـ tools <b>غلط</b>، ارسم <bdi>5</bdi> على الأقل لكل شاشة.')}</p></${Box}>
+          <${Box} kind="watch"><p className="hf-p small">${X('"High fidelity prototypes are faster, easier and cheaper to generate than low fidelity" → <b>False</b> in two finals: it is reversed. In 2026/27: "start with hi-fi, then lo-fi" → <b>False</b> too. "Only one wireframe version before digital tools" → <b>False</b>: sketch at least 5 per screen.', 'جملة إن الـ hi-fi أسرع وأسهل وأرخص من الـ lo-fi <b>غلط</b> في فاينلين، هي معكوسة. وفي <bdi dir="ltr">2026/27</bdi>: نبدأ hi-fi وبعدين lo-fi، برضه <b>غلط</b>. وإن نسخة wireframe واحدة كفاية قبل الـ tools <b>غلط</b>، ارسم <bdi>5</bdi> على الأقل لكل شاشة.')}</p></${Box}>
           ${mq('m9a', /primary purpose of a wireframe\?[\s\S]*outline the structure/)}
         `),
 
@@ -1192,7 +1197,7 @@
         // 40 · the list
         page(html`
           <${H2}>${t('The problems that always come up', 'المسائل اللي بتيجي على طول')}</${H2}>
-          <${P} small=${true}>${X('No numbers to crunch in HCI: the problems are the written questions, all of them from both finals. Our rule: 5 marks ≈ 5 correct points.', 'مفيش أرقام تتحسب في الـ HCI: المسائل هي الأسئلة المقالي، وكلها من الفاينلين. قاعدتنا: <bdi>5</bdi> درجات يعني حوالي <bdi>5</bdi> نقط صح.')}</${P}>
+          <${P} small=${true}>${X('No numbers to crunch in HCI: the problems are the written questions of the finals. The 2026/27 ones, with the Moodle wireframes, are in Past papers. Our rule: 5 marks ≈ 5 correct points.', 'مفيش أرقام تتحسب في الـ HCI: المسائل هي الأسئلة المقالي بتاعة الفاينلات. وأسئلة <bdi dir="ltr">2026/27</bdi> ومعاها wireframes الـ Moodle موجودة في الـ Past papers. قاعدتنا: <bdi>5</bdi> درجات يعني حوالي <bdi>5</bdi> نقط صح.')}</${P}>
           <div className="hf-hciF-plan hf-in">${(A ? [
             ['5', 'الـ primary قصاد الـ secondary research', '<bdi dir="ltr">F 24/25 Q2A · F 25/26 Q2A</bdi>'],
             ['5', 'أسئلة الـ survey: قيّمها، أو نقطها بأمثلة', '<bdi dir="ltr">F 24/25 Q2B · F 25/26 Q2B</bdi>'],
@@ -1216,7 +1221,7 @@
 
         // 41 · P1 primary vs secondary (paper)
         page(html`
-          <${Tag}>${t('Final 2024/25 Q2A · Final 2025/26 Q2A · 5 marks', 'فاينل 2024/25 و2025/26 · سؤال Q2A · 5 درجات')}</${Tag}>
+          <${Tag}>${t('Q2A in all three finals · 5 marks', 'سؤال Q2A في الـ 3 فاينلات · 5 درجات')}</${Tag}>
           <${H2}>${t('Primary vs secondary: draw the table', 'الـ Primary والـ secondary: ارسم الجدول')}</${H2}>
           <${TableFill} id="tf1" head=${['', 'Primary', 'Secondary']} rows=${[
             ['Collected by', 'بيجمعها مين', ['You (or someone you hire)', 'Someone else'], [0, 1]],
@@ -1278,7 +1283,7 @@
 
         // 45 · P3 principles with examples (paper)
         page(html`
-          <${Tag}>${t('Final 2025/26 Q2B · 5 marks', 'فاينل 2025/26 · سؤال Q2B · 5 درجات')}</${Tag}>
+          <${Tag}>${t('Final 2025/26 Q2B · 2026/27 Q3A · 5 marks', 'فاينل 2025/26 Q2B · فاينل 2026/27 Q3A · 5 درجات')}</${Tag}>
           <${H2}>${t('Good survey questions, with examples', 'أسئلة survey كويسة، بأمثلة')}</${H2}>
           <${P} small=${true}>${X('"Mention the points… to ask good survey questions and give examples." Match each principle to its example.', 'اذكر نقط أسئلة الـ survey الكويسة بأمثلة. وصّل كل مبدأ بمثاله.')}</${P}>
           <${Match} id="mp3" left=${['Be Clear', 'Be Concise', 'Be Specific', 'Be Expressive', 'Be Unbiased', 'Be Usable']}
@@ -1423,9 +1428,9 @@
 
         // 55 · P9 the design question: method
         page(html`
-          <${Tag}>${t('Final 2024/25 Q3B (15) · Final 2025/26 Q3A (20)', 'فاينل 2024/25 Q3B (15) · فاينل 2025/26 Q3A (20)')}</${Tag}>
+          <${Tag}>${t('Finals 2024/25 Q3B (15) · 2025/26 Q3A (20) · 2026/27 Q3B (15)', 'فاينل 2024/25 Q3B (15) · 2025/26 Q3A (20) · 2026/27 Q3B (15)')}</${Tag}>
           <${H2}>${t('The design question', 'سؤال الـ design')}</${H2}>
-          <${P} small=${true}>${X('"…a mobile application for online shopping" (2024/25) and "…for booking doctors" for patients of all ages, doctors and clinic admins (2025/26): "think about a layout of the interface that you consider usable and easy."', 'السؤال جه عن موبايل app للـ online shopping <bdi dir="ltr">(2024/25)</bdi>، وعن حجز الدكاترة لمرضى من كل الأعمار ودكاترة وإداريين <bdi dir="ltr">(2025/26)</bdi>، والمطلوب layout سهل وusable.')}</${P}>
+          <${P} small=${true}>${X('"…a mobile application for online shopping" (2024/25) and "…for booking doctors" for patients of all ages, doctors and clinic admins (2025/26), then an educational app like Moodle for students and doctors (2026/27): "think about a layout of the interface that you consider usable and easy."', 'السؤال جه عن موبايل app للـ online shopping <bdi dir="ltr">(2024/25)</bdi>، وعن حجز الدكاترة لمرضى من كل الأعمار ودكاترة وإداريين <bdi dir="ltr">(2025/26)</bdi>، وعن educational app زي Moodle للطلبة والدكاترة <bdi dir="ltr">(2026/27)</bdi>، والمطلوب layout سهل وusable.')}</${P}>
           <${Box} kind="watch"><p className="hf-p small">${X("The site's model answers draw a bottom tab bar, common on phones. The lecture's rule is <b>navigation tabs at the top of the page</b>. Our wireframes follow the lecture; if you put tabs at the bottom, say why.", 'إجابات الموقع النموذجية راسمة tab bar تحت، وده منتشر في الموبايلات. بس قاعدة المحاضرة إن <b>الـ navigation tabs فوق</b>. الـ wireframes بتاعتنا ماشية بالمحاضرة، ولو حطيت الـ tabs تحت قول ليه.')}</p></${Box}>
         `, { sec: t('The design question', 'سؤال الـ design') }),
 
@@ -1623,7 +1628,7 @@
         `),
         page(html`
           <${Box} kind="exam" title=${t('Practice questions', 'أسئلة تدريب')}>
-            <p className="hf-p small" style=${{ marginBottom: '6px' }}>${X("Lecture 10 has no question of its own in the papers (its rules are marked inside the design question). These are the site's practice questions, not the doctors'.", 'محاضرة <bdi>10</bdi> ملهاش سؤال لوحدها في الامتحانات (قواعدها بتتصحح جوه سؤال الـ design). دي أسئلة تدريب من الموقع، مش من الدكاترة.')}</p>
+            <p className="hf-p small" style=${{ marginBottom: '6px' }}>${X("The 2026/27 final asked two questions on Lecture 10: consistent alerts (to avoid confusing users) and the one-button label (Close). These are the site's practice questions, not the doctors'.", 'فاينل <bdi dir="ltr">2026/27</bdi> سأل سؤالين من محاضرة <bdi>10</bdi>: الـ alerts الثابتة (عشان منلخبطش الـ users)، واسم الزرار الوحيد (Close). دي أسئلة تدريب من الموقع، مش من الدكاترة.')}</p>
             ${pq('p1', /A good error message should FIRST/)}
           </${Box}>
         `),

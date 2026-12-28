@@ -3260,3 +3260,340 @@ PAPERS.hci = {
   ]
  }
 };
+
+// Final 2026/27 (the paper itself is the first exam in hci.js): its questions filed under their lectures
+for (const [n, qs] of Object.entries({
+ "1": [
+  {
+   "q": "\"HCI focuses only on computers and does not include other forms of information technology.\"",
+   "o": [
+    [
+     "True",
+     "The word \"only\" is the trap: HCI was initially concerned with computers, but it now covers almost all forms of information technology design (L1)."
+    ],
+    [
+     "False",
+     "Correct. HCI started with computers but has since expanded to cover almost all forms of information technology design (L1, What is HCI?)."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"Industrial design belongs to the Human field.\"",
+   "o": [
+    [
+     "True",
+     "Correct. In the lecture's pie chart, the Human part holds communication theory, industrial design, social science, cognitive psychology and human factors (L1, The three parts of HCI)."
+    ],
+    [
+     "False",
+     "The pie chart puts industrial design under Human. Computer holds computer graphics, operating systems and programming languages; Interaction holds interaction design (L1)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"Effective interaction design requires understanding who the target users are before optimizing the product.\"",
+   "o": [
+    [
+     "True",
+     "Correct. The design considerations start with who the users are, what they do and where; then the interactions are optimized to match their activities and needs (L1, Design considerations)."
+    ],
+    [
+     "False",
+     "You cannot match users' needs before knowing who they are: it is the first design consideration (L1)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  }
+ ],
+ "2": [
+  {
+   "q": "\"Designers should only come up with a single design idea rather than designing alternatives.\"",
+   "o": [
+    [
+     "True",
+     "The opposite: \"generating alternatives and choosing between them is key\" (L2). Settling on one idea early is a known design mistake (L8)."
+    ],
+    [
+     "False",
+     "Correct. Designing alternatives is one of the four basic activities, and \"generating alternatives and choosing between them is key\" (L2)."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"Prototyping is done before discovering any user requirements.\"",
+   "o": [
+    [
+     "True",
+     "Prototyping is the third activity. Discovering requirements is the first (L2, Four basic activities)."
+    ],
+    [
+     "False",
+     "Correct. The order of the four activities: discover requirements, design alternatives, prototype them, evaluate (L2, Four basic activities)."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "How can existing secondary research help a project?",
+   "o": [
+    [
+     "It increases project costs",
+     "It is usually cheap: the data already exists (L5, Primary vs secondary)."
+    ],
+    [
+     "It replaces the entire design process",
+     "It is one kind of research at the start. Design, prototyping and evaluation still follow (L2)."
+    ],
+    [
+     "It saves time and effort",
+     "Correct. Secondary research \"saves effort and time and backs up primary findings\", because someone else already did it (L2, Types of user research by WHO)."
+    ],
+    [
+     "It delays primary research",
+     "It comes early and helps you plan and support the primary research (L2)."
+    ]
+   ],
+   "a": 2,
+   "src": "Exam 2026/27"
+  }
+ ],
+ "3": [
+  {
+   "q": "\"Activities such as thinking, remembering, and learning are examples of cognition.\"",
+   "o": [
+    [
+     "True",
+     "Correct. Cognition covers thinking, remembering, learning, daydreaming, decision-making, seeing, reading, talking and writing (L3, What is cognition?)."
+    ],
+    [
+     "False",
+     "All three are in the lecture's own list of what cognition covers (L3, What is cognition?)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"Color is recommended as one way to structure information and capture users' attention on an interface.\"",
+   "o": [
+    [
+     "True",
+     "Correct. The design recommendation for attention: structure the information to capture users' attention, for example with perceptual boundaries (windows) and colors (L3, Attention)."
+    ],
+    [
+     "False",
+     "The lecture names colors, with perceptual boundaries (windows), as ways to capture users' attention (L3, Attention)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"Attention involves only the visual sense and does not apply to audio information.\"",
+   "o": [
+    [
+     "True",
+     "The slide says \"audio and/or visual senses\", so audio counts too (L3, Attention)."
+    ],
+    [
+     "False",
+     "Correct. Attention involves audio and/or visual senses (L3, Attention)."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"Icons should be designed so they are easy to distinguish and read.\"",
+   "o": [
+    [
+     "True",
+     "Correct. It is one of the implications of perception: text should be legible, and icons should be easy to distinguish and read (L3, Perception)."
+    ],
+    [
+     "False",
+     "This is the slide's sentence, word for word, under perception (L3)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  }
+ ],
+ "4": [
+  {
+   "q": "\"Problem-solving, planning, reasoning, and decision-making all involve reflective cognition.\"",
+   "o": [
+    [
+     "True",
+     "Correct. The slide says all these processes involve reflective cognition: thinking about what to do, what the options are, and the consequences (L4)."
+    ],
+    [
+     "False",
+     "This is the first line of the slide on these four processes (L4, Problem-solving, planning, reasoning, and decision-making)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"Toolbars must never display more than 7 icons according to best practices in interaction design.\"",
+   "o": [
+    [
+     "True",
+     "About 7 items is a helpful guide, not a strict law. The lecture itself questions the rule, and toolbar icons are seen, not remembered (L4)."
+    ],
+    [
+     "False",
+     "Correct. \"Must never\" is too strong. The slide \"The problem with the classic 7 ± 2\" only asks whether a tool bar should have 7 icons, and whether that is a good use of the theory. Miller's limit is about what people remember; the icons on a toolbar are in front of the eyes, so users recognize them and do not need to recall them (L4)."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  }
+ ],
+ "5": [
+  {
+   "q": "\"One key disadvantage of secondary research is that the data may be too old or not specific enough for your needs.\"",
+   "o": [
+    [
+     "True",
+     "Correct. This is the drawback row of the comparison table: secondary data can be too old or not specific enough (L5, Primary vs secondary research)."
+    ],
+    [
+     "False",
+     "It is the exact drawback in the lecture's table. The good side of secondary research is that it is usually cheap and quick (L5)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"Surveys are typically difficult to create and are rarely conducted online.\"",
+   "o": [
+    [
+     "True",
+     "Both halves are wrong: the slide says surveys are often done online and easily created (L5, Surveys)."
+    ],
+    [
+     "False",
+     "Correct. Surveys are often done online and are easily created. They are also one of the cheapest methods (L5, Surveys)."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  }
+ ],
+ "7": [
+  {
+   "q": "According to Joyner, interviews should focus on how many Ws?",
+   "o": [
+    [
+     "3 Ws",
+     "Three is too few. The list is who, what, where, when, why and how (L7)."
+    ],
+    [
+     "4 Ws",
+     "Four is too few. The list is who, what, where, when, why and how (L7)."
+    ],
+    [
+     "5 Ws",
+     "The common trap: five words start with W, but the lecture counts \"how\" too, which makes six (L7)."
+    ],
+    [
+     "6 Ws",
+     "Correct. Joyner: focus on the 6 Ws: who, what, where, when, why and how (L7, Interviews)."
+    ]
+   ],
+   "a": 3,
+   "src": "Exam 2026/27"
+  }
+ ],
+ "9": [
+  {
+   "q": "\"Progress bars show both where users currently are and what is left to do in a process.\"",
+   "o": [
+    [
+     "True",
+     "Correct. Progress bars show where users are and what is left, for a predefined path. Breadcrumbs show only where they are (L9, Form design guidelines)."
+    ],
+    [
+     "False",
+     "It is the lecture's sentence about progress bars. Breadcrumbs are the ones that show only where users are (L9)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"Designers generally start with high-fidelity prototypes at the beginning of the design process and move to low-fidelity prototypes later.\"",
+   "o": [
+    [
+     "True",
+     "The order is reversed. Hi-fi is not possible at the beginning because many details have not been decided yet (L9)."
+    ],
+    [
+     "False",
+     "Correct. Reversed: start with lo-fi, and move to hi-fi as the design proceeds (L9, Prototypes and fidelity)."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "What is a wireframe?",
+   "o": [
+    [
+     "A final design of a website",
+     "A wireframe comes early and has no colors or fonts. The final look belongs to hi-fi (L9)."
+    ],
+    [
+     "A schematic representation of the basic screen structure",
+     "Correct. A wireframe is a schematic for the basic outline of a screen: lines, basic shapes and some text, with no colors or font styles (L9, Wireframes)."
+    ],
+    [
+     "A programming language",
+     "It is a drawing, made on paper or in a tool like Figma. Nothing is programmed (L9)."
+    ],
+    [
+     "A database model",
+     "It shows a screen, not how data is stored (L9)."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  }
+ ],
+ "10": [
+  {
+   "q": "Why should alert messages have a consistent design?",
+   "o": [
+    [
+     "To make the website confusing",
+     "The opposite: changing the look of alerts is what confuses users (L10)."
+    ],
+    [
+     "To reduce website speed",
+     "Consistency is about recognition. It has nothing to do with speed (L10)."
+    ],
+    [
+     "To avoid confusing users",
+     "Correct. Alert messages are consistent across the whole site: do not change their color, style or placement, so users recognize them at once (L10, Forms)."
+    ],
+    [
+     "To change the website layout",
+     "A consistent alert keeps its style and place; it does not change the layout (L10)."
+    ]
+   ],
+   "a": 2,
+   "src": "Exam 2026/27"
+  }
+ ]
+})) PAPERS.hci.quiz[n] = (PAPERS.hci.quiz[n] || []).concat(qs);

@@ -803,6 +803,11 @@ code, pre, kbd, .formula{ font-variant-ligatures:none; font-feature-settings:"li
 .model .lab{ font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--graphite); margin-bottom:6px; }
 .model .keyn{ display:inline-block; font-size:.75rem; color:var(--warn); background:color-mix(in srgb, var(--warn) 12%, transparent); border-radius:99px; padding:1px 8px; margin-bottom:8px; }
 .model .ansbox{ overflow-x:auto; margin-bottom:8px; }
+/* drawings inside a model answer: phone wireframes (.wf) and one wide figure (.wfd), white paper in both themes */
+.wf{ display:grid; grid-template-columns:repeat(auto-fill, minmax(168px, 1fr)); gap:14px 10px; margin:10px 0 14px; }
+.wf figure{ margin:0; min-width:0; } .wf figcaption{ font-size:.82rem; line-height:1.3; margin:0 0 4px 8px; } .wf svg{ display:block; width:100%; height:auto; font-family:var(--body); }
+.wfd{ display:block; width:100%; max-width:600px; height:auto; margin:6px 0 10px; font-family:var(--body); }
+@media (max-width:600px){ .wf{ grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:236px; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:8px; } .wf figure{ scroll-snap-align:start; } }
 .model .ansbox table{ border-collapse:collapse; font-size:.86rem; background:var(--paper); }
 .model .ansbox th, .model .ansbox td{ border:1px solid var(--line); padding:5px 10px; text-align:left; vertical-align:top; }
 .model .ansbox pre{ font-family:var(--mono); font-size:.8rem; background:var(--paper); border:1px solid var(--rule); border-radius:6px; padding:10px 12px; overflow-x:auto; margin:6px 0; }

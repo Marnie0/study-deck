@@ -103,6 +103,10 @@ FINAL.hci = {
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
     [
+     "Final 2026/27, True or False: \"HCI focuses only on computers…\" → <b>False</b>; \"Industrial design belongs to the Human field\" → <b>True</b>; understand who the target users are before optimizing the product → <b>True</b>.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>، صح ولا غلط: إن الـ HCI عن الكمبيوتر بس، والإجابة <b>False</b>. وإن الـ industrial design تبع الـ Human، والإجابة <b>True</b>. وإن لازم تفهم الـ target users قبل ما تعمل optimize، والإجابة <b>True</b>."
+    ],
+    [
      "Choose (Final 2024/25): \"HCI terms used interchangeably are ……\" → <b>All the above</b> (Human Computer Interaction, Human Machine Interaction, Man Machine Interaction).",
      "اختار <bdi dir=\"ltr\">(Final 2024/25)</bdi>: المصطلحات اللي بتتقال بنفس معنى الـ HCI، والإجابة <b>All the above</b> (يعني الـ Human Computer Interaction والـ Human Machine Interaction والـ Man Machine Interaction)."
     ],
@@ -206,6 +210,10 @@ FINAL.hci = {
    "h": "What the doctors ask",
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
+    [
+     "Final 2026/27, written: <b>types of user research based on \"Who\"</b> (primary and secondary, Q2A) and <b>draw the Double Diamond</b> (Q2B), 5 marks each. True or False: a single idea instead of alternatives → <b>False</b>; prototyping before discovering requirements → <b>False</b>. MCQ: existing secondary research → <b>saves time and effort</b>.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>، مقالي: <b>أنواع الـ user research حسب الـ <bdi dir=\"ltr\">\"Who\"</bdi></b> (الـ primary والـ secondary، <bdi dir=\"ltr\">Q2A</bdi>)، و<b>ارسم الـ Double Diamond</b> <bdi dir=\"ltr\">(Q2B)</bdi>، كل واحد 5 درجات. صح ولا غلط: فكرة واحدة بدل الـ alternatives <b>False</b>، والـ prototyping قبل الـ requirements <b>False</b>. واختيار: الـ secondary research الموجود <b>بيوفر وقت ومجهود</b>."
+    ],
     [
      "True or False (Final 2024/25 and 2025/26): \"Tactical research takes place after the design phase\" → <b>False</b> from the lecture (it is <b>during</b> the design phase; research after launch is post-launch research). The 2024/25 key marks it True; answer from the lecture.",
      "صح ولا غلط <bdi dir=\"ltr\">(Final 2024/25, 2025/26)</bdi>: إن الـ Tactical research بيحصل بعد مرحلة الـ design، والإجابة <b>False</b> من المحاضرة (هو بيحصل <b>أثناء</b> الـ design، واللي بعد الإطلاق اسمه post-launch research). ونموذج <bdi dir=\"ltr\">2024/25</bdi> معلّمها True، بس جاوب من المحاضرة."
@@ -315,6 +323,10 @@ FINAL.hci = {
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
     [
+     "Final 2026/27, written Q2C: <b>list the cognitive processes and define any two</b>. True or False: thinking, remembering and learning are cognition → <b>True</b>; color to capture attention → <b>True</b>; attention is only visual → <b>False</b>; icons easy to distinguish and read → <b>True</b>.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>، مقالي <bdi dir=\"ltr\">Q2C</bdi>: <b>اذكر الـ cognitive processes وعرّف أي اتنين</b>. صح ولا غلط: التفكير والتذكر والتعلم cognition <b>True</b>، والـ color بيشد الانتباه <b>True</b>، والـ attention بصري بس <b>False</b>، والـ icons سهل تتميّز وتتقري <b>True</b>."
+    ],
+    [
      "Choose (Midterm 2026/27): a cognitive process → <b>Attention</b>; NOT a cognitive process → <b>Digestion</b>. The 6 processes are attention, perception, memory, learning, reading/speaking/listening, and problem-solving/planning/reasoning/decision-making.",
      "اختار <bdi dir=\"ltr\">(Midterm 2026/27)</bdi>: الـ cognitive process هو الـ <b>Attention</b>، واللي مش cognitive process هو الـ <b>Digestion</b> (الهضم). والـ <bdi dir=\"ltr\">6</bdi> processes هما الـ attention والـ perception والـ memory والـ learning والـ reading/speaking/listening والـ problem-solving/planning/reasoning/decision-making."
     ],
@@ -406,6 +418,10 @@ FINAL.hci = {
    "h": "What the doctors ask",
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
+    [
+     "Final 2026/27, True or False: problem-solving, planning, reasoning and decision-making involve reflective cognition → <b>True</b>; \"Toolbars must <b>never</b> display more than 7 icons\" → <b>False</b> by our reading (the slide questions the rule, and icons are seen, not remembered), but the midterms treated 7 as the recommendation.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>، صح ولا غلط: الـ problem-solving والـ planning والـ reasoning والـ decision-making فيهم reflective cognition <b>True</b>. وإن الـ toolbar <b>ممنوع</b> يزيد عن 7 icons <b>False</b> في قراءتنا (الـ slide بتشكك في القاعدة، والـ icons بتتشاف مش بتتحفظ)، بس الميدترم اعتبر الـ 7 هي التوصية."
+    ],
     [
      "Choose (Midterm 2026/27), reflective cognition: decision-making means → <b>choosing between different options</b>; reasoning involves → <b>thinking logically</b>; higher-level thinking skills → <b>problem-solving, planning and reasoning</b>.",
      "اختار <bdi dir=\"ltr\">(Midterm 2026/27)</bdi> عن الـ reflective cognition: الـ decision-making معناه <b>الاختيار بين options مختلفة</b>، والـ reasoning فيه <b>تفكير منطقي</b>، والـ higher-level thinking skills هما <b>الـ problem-solving والـ planning والـ reasoning</b>."
@@ -526,6 +542,10 @@ FINAL.hci = {
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
     [
+     "Final 2026/27, written Q2D: <b>five skills for UI design and UX design</b>: write the skills table. True or False: secondary data may be too old or not specific enough → <b>True</b>; surveys are difficult to create and rarely online → <b>False</b>.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>، مقالي <bdi dir=\"ltr\">Q2D</bdi>: <b>5 skills للـ UI design والـ UX design</b>، اكتب جدول الـ skills. صح ولا غلط: الـ secondary data ممكن تبقى قديمة أو مش specific <b>True</b>، والـ surveys صعبة ونادراً online <b>False</b>."
+    ],
+    [
      "True or False: \"UI Design covers a user's overall experience with the product or website.\" → <b>False</b> (Final 2024/25). \"UX Design refers to interactivity, look and feel of product screen or web page.\" → <b>False</b> (Final 2024/25 and 2025/26). They swapped the definitions.",
      "صح ولا غلط: إن الـ UI Design بيغطي التجربة الكاملة، والإجابة <b>False</b> <bdi dir=\"ltr\">(Final 2024/25)</bdi>. وإن الـ UX Design هو الـ interactivity والـ look and feel، والإجابة <b>False</b> <bdi dir=\"ltr\">(Final 2024/25, 2025/26)</bdi>. بدّلوا التعريفين."
     ],
@@ -613,6 +633,10 @@ FINAL.hci = {
    "h": "What the doctors ask",
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
+    [
+     "Final 2026/27, written Q3A, 5 marks: <b>the main points when designing survey questions, with two well-designed examples</b>: the six principles, then two good questions. It is almost the 2025/26 question.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>، مقالي <bdi dir=\"ltr\">Q3A</bdi> بـ 5 درجات: <b>النقط الأساسية في تصميم أسئلة الـ survey ومعاهم مثالين كويسين</b>، يعني الـ 6 مبادئ وبعدهم سؤالين كويسين. تقريباً نفس سؤال <bdi dir=\"ltr\">2025/26</bdi>."
+    ],
     [
      "Written, 5 marks (Final 2024/25, Q2B): \"Evaluate the following survey questions\": <b>Do you use social media?</b> (yes/no, use ranges); <b>Why do you like to exercise?</b> (leading); <b>…how much time have you wasted on social media?</b> (loaded, use \"spent\"); the <b>1 to 4</b> scale (ambiguous / reversed); the <b>1 to 6</b> scale (changing number of options, reversing scale). (These are the site's answers; the paper has no official key for this question.)",
      "مقالي <bdi dir=\"ltr\">5</bdi> درجات <bdi dir=\"ltr\">(Final 2024/25, Q2B)</bdi>: قيّم الأسئلة دي:<span class=\"ltr\">Do you use social media?</span>سؤال <bdi dir=\"ltr\">yes/no</bdi> فاستخدم ranges.<span class=\"ltr\">Why do you like to exercise?</span>سؤال leading.<span class=\"ltr\">…how much time have you wasted on social media?</span>سؤال loaded فاستخدم <bdi dir=\"ltr\">spent</bdi>. والـ scale بتاع <bdi dir=\"ltr\">1 to 4</bdi> مش واضح أو معكوس، والـ scale بتاع <bdi dir=\"ltr\">1 to 6</bdi> عدد الـ options بيتغير وبيعكس الـ scale. (دي إجابات الموقع، والامتحان ملوش model answer رسمي للسؤال ده.)"
@@ -759,6 +783,10 @@ FINAL.hci = {
    "h": "What the doctors ask",
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
+    [
+     "MCQ (Final 2026/27): according to Joyner, interviews focus on how many Ws? → <b>6 Ws</b> (who, what, where, when, why, how). Trap: 5.",
+     "اختيار <bdi dir=\"ltr\">(Final 2026/27)</bdi>: الـ Joyner بيقول الـ interviews تركز على كام W؟ الإجابة <b><bdi dir=\"ltr\">6 Ws</bdi></b>: <bdi dir=\"ltr\">who, what, where, when, why, how</bdi>. الفخ هو 5."
+    ],
     [
      "True or False (Final 2024/25): \"Interview is most common research technique.\" → <b>True</b>.",
      "صح ولا غلط <bdi dir=\"ltr\">(Final 2024/25)</bdi>: إن الـ Interview أشهر research technique، والإجابة <b>True</b>."
@@ -995,6 +1023,10 @@ FINAL.hci = {
    "ar_h": "الدكاترة بيسألوا في إيه",
    "pts": [
     [
+     "Final 2026/27, written Q3B, 15 marks: <b>design an educational app like Moodle for students and doctors</b> (solved with 8 wireframes in Past papers). True or False: progress bars show where users are and what is left → <b>True</b>; start hi-fi, then lo-fi → <b>False</b>. MCQ: a wireframe → <b>a schematic of the basic screen structure</b>.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi>، مقالي <bdi dir=\"ltr\">Q3B</bdi> بـ 15 درجة: <b>صمم educational app زي Moodle للطلبة والدكاترة</b> (محلول بـ 8 wireframes في الـ Past papers). صح ولا غلط: الـ progress bar بيبيّن الـ user فين وفاضله إيه <b>True</b>، ونبدأ hi-fi وبعدين lo-fi <b>False</b>. واختيار: الـ wireframe هو <b>schematic للهيكل الأساسي للشاشة</b>."
+    ],
+    [
      "True or False (Final 2024/25 and 2025/26): \"High fidelity prototypes are faster, easier and cheaper to generate than low fidelity.\" → <b>False</b> (reversed: lo-fi is).",
      "صح ولا غلط <bdi dir=\"ltr\">(Final 2024/25, 2025/26)</bdi>: إن الـ hi-fi prototypes أسرع وأسهل وأرخص من الـ lo-fi، والإجابة <b>False</b> (معكوسة، الـ lo-fi هو اللي كده)."
     ],
@@ -1118,8 +1150,8 @@ FINAL.hci = {
    "ar_h": "أسئلة متوقعة",
    "pts": [
     [
-     "Past papers have <b>no question</b> taken from this lecture's slides. The closest is the finals' design question (Q3, filed under L9 here): its model answers are marked on applying this lecture's guidelines too (above the fold, logo, 3-color palette, Cancel placement, consistent alerts, red routes).",
-     "الامتحانات القديمة <b>مفيهاش ولا سؤال</b> جاي من slides المحاضرة دي. أقرب حاجة سؤال الـ design في الـ finals (<bdi dir=\"ltr\">Q3</bdi>، متحطوط هنا تحت <bdi dir=\"ltr\">L9</bdi>)، والـ model answer بتاعه بياخد درجات على تطبيق قواعد المحاضرة دي كمان (الـ above the fold والـ logo والـ <bdi dir=\"ltr\">3</bdi>-color palette ومكان الـ Cancel والـ alerts الـ consistent والـ red routes)."
+     "Final 2026/27 took two MCQs from this lecture: alert messages have a consistent design → <b>to avoid confusing users</b>; a form with only one button → <b>Close</b>. The design question (15 to 20 marks in every final, under L9 here) also uses this lecture's rules: above the fold, logo, 3-color palette, Cancel placement, consistent alerts.",
+     "فاينل <bdi dir=\"ltr\">2026/27</bdi> جاب سؤالين اختيار من المحاضرة دي: الـ alert messages شكلها ثابت ليه؟ <b>عشان منلخبطش الـ users</b>. والـ form اللي فيها زرار واحد اسمه <b>Close</b>. وسؤال الـ design (من 15 لـ 20 درجة في كل فاينل، تحت <bdi dir=\"ltr\">L9</bdi> هنا) بيستخدم قواعد المحاضرة دي كمان: الـ above the fold والـ logo و 3 ألوان ومكان الـ Cancel والـ alerts الثابتة."
     ],
     [
      "True or False on the rules: one button says \"Close\"; more than 3 primary colors; alerts may change style; tabs at the top; Home links on every page; hover change; logo links home; a busy background.",

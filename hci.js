@@ -5835,6 +5835,314 @@ COURSES.hci = {
  ],
  "exams": [
   {
+   "title": "Final Exam 2026/2027",
+   "meta": "First term · 2 hours · 60 marks · 3 questions · Code CS314 · Dr. Mona Lackousha, Prof. Dr. Sherif Muhram",
+   "note": "Transcribed from photos of the two printed pages. There is no official key, so every answer comes from the lectures. One is a judgement call: True/False 11, on the 7 toolbar icons.",
+   "sections": [
+    {
+     "title": "Question 1-A · True or False",
+     "marks": "15 marks · 1 each",
+     "items": [
+      {
+       "type": "tf",
+       "q": "HCI focuses only on computers and does not include other forms of information technology.",
+       "a": 1,
+       "why": "HCI started with computers but has since expanded to cover almost all forms of information technology design (L1, What is HCI?).",
+       "ow": [
+        "The word \"only\" is the trap: HCI was initially concerned with computers, but it now covers almost all forms of information technology design (L1).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Industrial design belongs to the Human field.",
+       "a": 0,
+       "why": "In the lecture's pie chart, the Human part holds communication theory, industrial design, social science, cognitive psychology and human factors (L1, The three parts of HCI).",
+       "ow": [
+        null,
+        "The pie chart puts industrial design under Human. Computer holds computer graphics, operating systems and programming languages; Interaction holds interaction design (L1)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Designers should only come up with a single design idea rather than designing alternatives.",
+       "a": 1,
+       "why": "Designing alternatives is one of the four basic activities, and \"generating alternatives and choosing between them is key\" (L2).",
+       "ow": [
+        "The opposite: \"generating alternatives and choosing between them is key\" (L2). Settling on one idea early is a known design mistake (L8).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Activities such as thinking, remembering, and learning are examples of cognition.",
+       "a": 0,
+       "why": "Cognition covers thinking, remembering, learning, daydreaming, decision-making, seeing, reading, talking and writing (L3, What is cognition?).",
+       "ow": [
+        null,
+        "All three are in the lecture's own list of what cognition covers (L3, What is cognition?)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Color is recommended as one way to structure information and capture users' attention on an interface.",
+       "a": 0,
+       "why": "The design recommendation for attention: structure the information to capture users' attention, for example with perceptual boundaries (windows) and colors (L3, Attention).",
+       "ow": [
+        null,
+        "The lecture names colors, with perceptual boundaries (windows), as ways to capture users' attention (L3, Attention)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "One key disadvantage of secondary research is that the data may be too old or not specific enough for your needs.",
+       "a": 0,
+       "why": "This is the drawback row of the comparison table: secondary data can be too old or not specific enough (L5, Primary vs secondary research).",
+       "ow": [
+        null,
+        "It is the exact drawback in the lecture's table. The good side of secondary research is that it is usually cheap and quick (L5)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Progress bars show both where users currently are and what is left to do in a process.",
+       "a": 0,
+       "why": "Progress bars show where users are and what is left, for a predefined path. Breadcrumbs show only where they are (L9, Form design guidelines).",
+       "ow": [
+        null,
+        "It is the lecture's sentence about progress bars. Breadcrumbs are the ones that show only where users are (L9)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Designers generally start with high-fidelity prototypes at the beginning of the design process and move to low-fidelity prototypes later.",
+       "a": 1,
+       "why": "Reversed: start with lo-fi, and move to hi-fi as the design proceeds (L9, Prototypes and fidelity).",
+       "ow": [
+        "The order is reversed. Hi-fi is not possible at the beginning because many details have not been decided yet (L9).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Surveys are typically difficult to create and are rarely conducted online.",
+       "a": 1,
+       "why": "Surveys are often done online and are easily created. They are also one of the cheapest methods (L5, Surveys).",
+       "ow": [
+        "Both halves are wrong: the slide says surveys are often done online and easily created (L5, Surveys).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Problem-solving, planning, reasoning, and decision-making all involve reflective cognition.",
+       "a": 0,
+       "why": "The slide says all these processes involve reflective cognition: thinking about what to do, what the options are, and the consequences (L4).",
+       "ow": [
+        null,
+        "This is the first line of the slide on these four processes (L4, Problem-solving, planning, reasoning, and decision-making)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Toolbars must never display more than 7 icons according to best practices in interaction design.",
+       "a": 1,
+       "key": "Our reading; this one is not certain. The midterms treated \"7 icons on a tool bar\" as the slide's recommendation, so an official key could say True.",
+       "why": "\"Must never\" is too strong. The slide \"The problem with the classic 7 ± 2\" only asks whether a tool bar should have 7 icons, and whether that is a good use of the theory. Miller's limit is about what people remember; the icons on a toolbar are in front of the eyes, so users recognize them and do not need to recall them (L4).",
+       "ow": [
+        "About 7 items is a helpful guide, not a strict law. The lecture itself questions the rule, and toolbar icons are seen, not remembered (L4).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Attention involves only the visual sense and does not apply to audio information.",
+       "a": 1,
+       "why": "Attention involves audio and/or visual senses (L3, Attention).",
+       "ow": [
+        "The slide says \"audio and/or visual senses\", so audio counts too (L3, Attention).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Icons should be designed so they are easy to distinguish and read.",
+       "a": 0,
+       "why": "It is one of the implications of perception: text should be legible, and icons should be easy to distinguish and read (L3, Perception).",
+       "ow": [
+        null,
+        "This is the slide's sentence, word for word, under perception (L3)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Prototyping is done before discovering any user requirements.",
+       "a": 1,
+       "why": "The order of the four activities: discover requirements, design alternatives, prototype them, evaluate (L2, Four basic activities).",
+       "ow": [
+        "Prototyping is the third activity. Discovering requirements is the first (L2, Four basic activities).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Effective interaction design requires understanding who the target users are before optimizing the product.",
+       "a": 0,
+       "why": "The design considerations start with who the users are, what they do and where; then the interactions are optimized to match their activities and needs (L1, Design considerations).",
+       "ow": [
+        null,
+        "You cannot match users' needs before knowing who they are: it is the first design consideration (L1)."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Question 1-B · Multiple choice",
+     "marks": "5 marks · 1 each",
+     "items": [
+      {
+       "type": "mcq",
+       "q": "Why should alert messages have a consistent design?",
+       "o": [
+        "To make the website confusing",
+        "To reduce website speed",
+        "To avoid confusing users",
+        "To change the website layout"
+       ],
+       "a": 2,
+       "why": "Alert messages are consistent across the whole site: do not change their color, style or placement, so users recognize them at once (L10, Forms).",
+       "ow": [
+        "The opposite: changing the look of alerts is what confuses users (L10).",
+        "Consistency is about recognition. It has nothing to do with speed (L10).",
+        null,
+        "A consistent alert keeps its style and place; it does not change the layout (L10)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "If a form has only one button, what should its label be?",
+       "o": [
+        "Cancel",
+        "Close",
+        "Submit",
+        "Save"
+       ],
+       "a": 1,
+       "why": "If there is only one button, it should be \"Close\". \"Cancel\" is used when there are two buttons, an action and one to dismiss (L10, Close vs Cancel).",
+       "ow": [
+        "Cancel needs an action beside it to cancel. It is the second of two buttons (L10).",
+        null,
+        "Submit is an action button, and an action needs a way out beside it. The lecture's rule for a lone button is Close (L10).",
+        "Save is also an action button, so it would come with Cancel. A lone button is Close (L10)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "What is a wireframe?",
+       "o": [
+        "A final design of a website",
+        "A schematic representation of the basic screen structure",
+        "A programming language",
+        "A database model"
+       ],
+       "a": 1,
+       "why": "A wireframe is a schematic for the basic outline of a screen: lines, basic shapes and some text, with no colors or font styles (L9, Wireframes).",
+       "ow": [
+        "A wireframe comes early and has no colors or fonts. The final look belongs to hi-fi (L9).",
+        null,
+        "It is a drawing, made on paper or in a tool like Figma. Nothing is programmed (L9).",
+        "It shows a screen, not how data is stored (L9)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "How can existing secondary research help a project?",
+       "o": [
+        "It increases project costs",
+        "It replaces the entire design process",
+        "It saves time and effort",
+        "It delays primary research"
+       ],
+       "a": 2,
+       "why": "Secondary research \"saves effort and time and backs up primary findings\", because someone else already did it (L2, Types of user research by WHO).",
+       "ow": [
+        "It is usually cheap: the data already exists (L5, Primary vs secondary).",
+        "It is one kind of research at the start. Design, prototyping and evaluation still follow (L2).",
+        null,
+        "It comes early and helps you plan and support the primary research (L2)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "According to Joyner, interviews should focus on how many Ws?",
+       "o": [
+        "3 Ws",
+        "4 Ws",
+        "5 Ws",
+        "6 Ws"
+       ],
+       "a": 3,
+       "why": "Joyner: focus on the 6 Ws: who, what, where, when, why and how (L7, Interviews).",
+       "ow": [
+        "Three is too few. The list is who, what, where, when, why and how (L7).",
+        "Four is too few. The list is who, what, where, when, why and how (L7).",
+        "The common trap: five words start with W, but the lecture counts \"how\" too, which makes six (L7).",
+        null
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Question 2",
+     "marks": "20 marks",
+     "items": [
+      {
+       "type": "written",
+       "q": "A. Explain the types of user research based on \"Who\". (5 marks)",
+       "ans": "\"Who\" asks who does the research. There are two types:<br><b>1. Primary research</b>: research you <b>conduct yourself</b>. Methods: interviews, focus groups, surveys, usability studies and participant observations.<br><b>2. Secondary research</b>: research <b>done by someone else</b>. Sources: books, journals, reports and statistics. It is important early in the project, because it saves time and effort and backs up the primary findings.<table><tr><th></th><th>Primary</th><th>Secondary</th></tr><tr><td>Done by</td><td>You, or someone you hire</td><td>Someone else</td></tr><tr><td>Examples</td><td>Interviews, surveys, focus groups, observations</td><td>Books, journals, reports</td></tr><tr><td>Benefit</td><td>Specific to your needs; you control the quality</td><td>Usually cheap and quick</td></tr><tr><td>Drawback</td><td>Costs more and takes longer</td><td>Can be too old or not specific enough</td></tr></table>",
+       "why": "L2, Types of user research by WHO, with the table from L5. It is the \"primary vs secondary\" question of finals 2024/25 and 2025/26 with new words. Do not mix it with \"When\" (foundational, tactical, post-launch) or \"What\" (quantitative, qualitative)."
+      },
+      {
+       "type": "written",
+       "q": "B. Draw the Double Diamond of Design. (5 marks)",
+       "ans": "<svg class=\"wfd\" viewBox=\"0 0 640 262\" role=\"img\" aria-label=\"The double diamond: from Problem, Discover widens and Define narrows to the Problem Definition; Develop widens and Deliver narrows to the Solution\"><rect width=\"640\" height=\"262\" rx=\"10\" fill=\"#fff\"/><path d=\"M50 112L185 22L320 112L185 202Z\" fill=\"#EFF4FF\" stroke=\"#1E3A8A\" stroke-width=\"3\"/><path d=\"M320 112L455 22L590 112L455 202Z\" fill=\"#FEF6E7\" stroke=\"#1E3A8A\" stroke-width=\"3\"/><path d=\"M185 22V202M455 22V202\" stroke=\"#94A3B8\" stroke-width=\"1.5\" stroke-dasharray=\"5 5\"/><text x=\"136\" y=\"103\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1E3A8A\">Discover</text><text x=\"136\" y=\"122\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"500\" fill=\"#334155\">insight into</text><text x=\"136\" y=\"137\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"500\" fill=\"#334155\">the problem</text><text x=\"234\" y=\"103\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1E3A8A\">Define</text><text x=\"234\" y=\"122\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"500\" fill=\"#334155\">the area to</text><text x=\"234\" y=\"137\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"500\" fill=\"#334155\">focus upon</text><text x=\"406\" y=\"103\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1E3A8A\">Develop</text><text x=\"406\" y=\"122\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"500\" fill=\"#334155\">potential</text><text x=\"406\" y=\"137\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"500\" fill=\"#334155\">solutions</text><text x=\"504\" y=\"103\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1E3A8A\">Deliver</text><text x=\"504\" y=\"122\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"500\" fill=\"#334155\">solutions</text><text x=\"504\" y=\"137\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"500\" fill=\"#334155\">that work</text><circle cx=\"50\" cy=\"112\" r=\"6\" fill=\"#1E3A8A\"/><circle cx=\"320\" cy=\"112\" r=\"6\" fill=\"#1E3A8A\"/><circle cx=\"590\" cy=\"112\" r=\"6\" fill=\"#1E3A8A\"/><text x=\"50\" y=\"228\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#1E3A8A\">Problem</text><text x=\"320\" y=\"228\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#1E3A8A\">Problem Definition</text><text x=\"320\" y=\"246\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"500\" fill=\"#334155\">(Design Brief)</text><text x=\"590\" y=\"228\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"#1E3A8A\">Solution</text></svg>Two diamonds side by side, four phases:<br><b>1. Discover</b> (the first diamond opens): insight into the problem.<br><b>2. Define</b> (it closes): the area to focus upon. It ends at the <b>Problem Definition</b>, also called the design brief.<br><b>3. Develop</b> (the second diamond opens): potential solutions.<br><b>4. Deliver</b> (it closes): solutions that work. It ends at the <b>Solution</b>.",
+       "why": "L2, The double diamond of design. The question says \"draw\", so the marks are on the figure: two diamonds, the four names in order, and the three points Problem, Problem Definition and Solution. Opening means many ideas; closing means choosing."
+      },
+      {
+       "type": "written",
+       "q": "C. Mention the cognitive processes, then write the definitions of any TWO of them. (5 marks)",
+       "ans": "<b>The six cognitive processes:</b><br>1. Attention<br>2. Perception<br>3. Memory<br>4. Learning<br>5. Reading, speaking and listening<br>6. Problem-solving, planning, reasoning and decision-making<br><br><b>Two definitions:</b><br><b>Attention</b> allows us to focus on information that is relevant to what we are doing. It involves audio and/or visual senses, and it can be focused or divided.<br><b>Perception</b> is how information is acquired from the world and transformed into experiences.<br><br><b>Or choose from these:</b><br><b>Memory</b> involves recalling various kinds of knowledge that allow people to act appropriately, such as remembering someone's name. We first encode, then retrieve.<br><b>Learning</b> is the accumulation of skills and knowledge involving memory. It is incidental or intentional.",
+       "why": "L3 and L4. Write all six names first, then only two definitions. Attention and perception are the shortest to memorize."
+      },
+      {
+       "type": "written",
+       "q": "D. Discuss five important skills needed for UI design and UX design. (5 marks)",
+       "ans": "<table><tr><th></th><th>UI design</th><th>UX design</th></tr><tr><td>1</td><td><b>Visual design</b>: screens that look clear and attractive</td><td><b>User research</b>: learn what users need</td></tr><tr><td>2</td><td><b>Color theory</b>: colors that work together and can be read</td><td><b>Problem-solving</b>: turn a user's problem into a design</td></tr><tr><td>3</td><td><b>Typography</b>: fonts and sizes that are easy to read</td><td><b>Information architecture</b>: organize the content so it is easy to find</td></tr><tr><td>4</td><td><b>Layout and composition</b>: place and group things on the screen</td><td><b>User flows and journey maps</b>: draw the steps a user takes</td></tr><tr><td>5</td><td><b>Design systems</b>: the same buttons and styles on every screen</td><td><b>Wireframing and usability testing</b>: draw the screens early and test them with users</td></tr></table>Both also need tools like <b>Figma</b>. UI is the look, feel and interactivity of a screen; UX is the user's overall experience.",
+       "why": "L5, What skills do you need? The ten skill names are the slide's; the short explanations after them are ours, because the question says \"discuss\". Five for each side is the safe reading."
+      }
+     ]
+    },
+    {
+     "title": "Question 3",
+     "marks": "20 marks",
+     "items": [
+      {
+       "type": "written",
+       "q": "A. Mention the main points that should be considered when designing survey questions. Provide two examples of well-designed survey questions. (5 marks)",
+       "ans": "<b>The six principles:</b><br>1. <b>Be Clear</b>: label the numbers of a scale, avoid overlapping ranges, and give a time frame.<br>2. <b>Be Concise</b>: short questions in plain language.<br>3. <b>Be Specific</b>: one thing in each question, so no double-barrel questions.<br>4. <b>Be Expressive</b>: use ranges or levels of agreement instead of yes/no, and allow more than one choice.<br>5. <b>Be Unbiased</b>: no leading or loaded words, and add \"Other: ____\".<br>6. <b>Be Usable</b>: a progress bar, a logical order, and an alert for unanswered questions.<br><br><b>Example 1:</b> \"In the past seven days, how many times have you exercised?\"<br>0 / 1-2 / 3-4 / 5-6 / 7 or more<br>Good because it has a time frame and the ranges do not overlap.<br><br><b>Example 2:</b> \"How satisfied were you with the recommendations the interface generated?\"<br>1 Highly dissatisfied / 2 Dissatisfied / 3 Neutral / 4 Satisfied / 5 Highly satisfied<br>Good because it is not leading, asks about one thing, and every number has a label.",
+       "why": "L6, the six principles and the lecture's own examples. The final 2025/26 asked almost the same question. Here the two examples must be good questions, so do not write the bad versions."
+      },
+      {
+       "type": "written",
+       "q": "B. If you are involved in the design of an educational mobile application (such as Moodle) for online learning. Think about a layout of the interface that you may consider usable and easy for students and doctors. (15 marks)",
+       "ans": "<b>1. The users and their main tasks</b><table><tr><th>Student</th><th>Doctor</th></tr><tr><td>Watch lectures, send tasks before the deadline, take quizzes, see grades</td><td>Add lectures and tasks, grade files, answer questions</td></tr></table>I would ask both groups first (short interviews, then a survey), because their needs are different.<br><br><b>2. The layout: 8 wireframes</b><br>The orange numbers are the rules in part 3. A wireframe has no colors on purpose; the red border only shows the error rule.<div class=\"wf\" role=\"group\" aria-label=\"Eight wireframe screens of the learning app\"><figure><figcaption><b>A</b> Student · Home</figcaption><svg viewBox=\"-9 -2 192 322\" role=\"img\" aria-label=\"Wireframe A: Student · Home\"><rect x=\"0\" y=\"0\" width=\"180\" height=\"318\" rx=\"12\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\" /><rect x=\"10\" y=\"12\" width=\"36\" height=\"17\" rx=\"3\" fill=\"#F1F5F9\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"28\" y=\"24\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#334155\">LOGO</text><text x=\"54\" y=\"24.5\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">My Campus</text><line x1=\"0\" y1=\"36\" x2=\"180\" y2=\"36\" stroke=\"#94A3B8\"/><rect x=\"10\" y=\"45\" width=\"160\" height=\"24\" rx=\"12\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"22\" y=\"60.5\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#64748B\">Search courses, lectures…</text><circle cx=\"10\" cy=\"10\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"10\" y=\"13.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">1</text><circle cx=\"170\" cy=\"46\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"170\" y=\"49.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">2</text><rect x=\"8\" y=\"78\" width=\"164\" height=\"66\" rx=\"5\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.8\" /><text x=\"16\" y=\"93\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">Due soon</text><text x=\"16\" y=\"108\" text-anchor=\"start\" font-size=\"9.6\" font-weight=\"600\" fill=\"#334155\">HCI · Wireframe task</text><text x=\"16\" y=\"120\" text-anchor=\"start\" font-size=\"9\" fill=\"#334155\">Sunday, 23:59</text><rect x=\"96\" y=\"118\" width=\"70\" height=\"21\" rx=\"5\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"131.0\" y=\"131.95\" text-anchor=\"middle\" font-size=\"9.6\" font-weight=\"700\" fill=\"#fff\">Open task</text><circle cx=\"170\" cy=\"117\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"170\" y=\"120.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">4</text><text x=\"10\" y=\"161\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">My courses</text><rect x=\"8\" y=\"167\" width=\"164\" height=\"35\" rx=\"4\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.2\" /><rect x=\"13\" y=\"172\" width=\"26\" height=\"25\" rx=\"3\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><path d=\"M13 172L39 197M39 172L13 197\" stroke=\"#94A3B8\" stroke-width=\".9\"/><text x=\"46\" y=\"180\" text-anchor=\"start\" font-size=\"9.8\" font-weight=\"700\" fill=\"#334155\">HCI</text><rect x=\"46\" y=\"187\" width=\"86\" height=\"6\" rx=\"3\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1\" /><rect x=\"46\" y=\"187\" width=\"68.8\" height=\"6\" rx=\"3\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1\" /><text x=\"166\" y=\"194\" text-anchor=\"end\" font-size=\"9\" fill=\"#334155\">80%</text><rect x=\"8\" y=\"207\" width=\"164\" height=\"35\" rx=\"4\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.2\" /><rect x=\"13\" y=\"212\" width=\"26\" height=\"25\" rx=\"3\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><path d=\"M13 212L39 237M39 212L13 237\" stroke=\"#94A3B8\" stroke-width=\".9\"/><text x=\"46\" y=\"220\" text-anchor=\"start\" font-size=\"9.8\" font-weight=\"700\" fill=\"#334155\">Compiler</text><rect x=\"46\" y=\"227\" width=\"86\" height=\"6\" rx=\"3\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1\" /><rect x=\"46\" y=\"227\" width=\"51.6\" height=\"6\" rx=\"3\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1\" /><text x=\"166\" y=\"234\" text-anchor=\"end\" font-size=\"9\" fill=\"#334155\">60%</text><rect x=\"8\" y=\"247\" width=\"164\" height=\"35\" rx=\"4\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.2\" /><rect x=\"13\" y=\"252\" width=\"26\" height=\"25\" rx=\"3\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><path d=\"M13 252L39 277M39 252L13 277\" stroke=\"#94A3B8\" stroke-width=\".9\"/><text x=\"46\" y=\"260\" text-anchor=\"start\" font-size=\"9.8\" font-weight=\"700\" fill=\"#334155\">Quality</text><rect x=\"46\" y=\"267\" width=\"86\" height=\"6\" rx=\"3\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1\" /><rect x=\"46\" y=\"267\" width=\"77.4\" height=\"6\" rx=\"3\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1\" /><text x=\"166\" y=\"274\" text-anchor=\"end\" font-size=\"9\" fill=\"#334155\">90%</text><circle cx=\"171\" cy=\"167\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"171\" y=\"170.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">3</text><line x1=\"0\" y1=\"290\" x2=\"180\" y2=\"290\" stroke=\"#334155\"/><rect x=\"3.0\" y=\"292.5\" width=\"39.0\" height=\"21\" rx=\"4\" fill=\"#E2E8F0\"/><text x=\"22.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" font-weight=\"700\" fill=\"#334155\">Home</text><text x=\"67.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Courses</text><text x=\"112.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Tasks</text><text x=\"157.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Me</text><circle cx=\"8\" cy=\"290\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"8\" y=\"293.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">5</text></svg></figure><figure><figcaption><b>B</b> Student · Course page</figcaption><svg viewBox=\"-9 -2 192 322\" role=\"img\" aria-label=\"Wireframe B: Student · Course page\"><rect x=\"0\" y=\"0\" width=\"180\" height=\"318\" rx=\"12\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\" /><rect x=\"10\" y=\"12\" width=\"36\" height=\"17\" rx=\"3\" fill=\"#F1F5F9\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"28\" y=\"24\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#334155\">LOGO</text><text x=\"54\" y=\"24.5\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">HCI</text><line x1=\"0\" y1=\"36\" x2=\"180\" y2=\"36\" stroke=\"#94A3B8\"/><text x=\"10\" y=\"49\" text-anchor=\"start\" font-size=\"9\" font-weight=\"600\" fill=\"#334155\">Home › Courses › HCI</text><circle cx=\"120\" cy=\"46\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"120\" y=\"49.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">6</text><rect x=\"8\" y=\"56\" width=\"52\" height=\"18\" rx=\"9\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"34.0\" y=\"68.4\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#fff\">Lectures</text><rect x=\"64\" y=\"56\" width=\"52\" height=\"18\" rx=\"9\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"90.0\" y=\"68.4\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">Quizzes</text><rect x=\"120\" y=\"56\" width=\"52\" height=\"18\" rx=\"9\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"146.0\" y=\"68.4\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">Tasks</text><rect x=\"8\" y=\"82\" width=\"164\" height=\"47\" rx=\"4\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><rect x=\"13\" y=\"88\" width=\"34\" height=\"34\" rx=\"3\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><path d=\"M13 88L47 122M47 88L13 122\" stroke=\"#94A3B8\" stroke-width=\".9\"/><text x=\"54\" y=\"97\" text-anchor=\"start\" font-size=\"9.8\" font-weight=\"700\" fill=\"#334155\">1 · What is HCI?</text><text x=\"54\" y=\"109\" text-anchor=\"start\" font-size=\"8.8\" fill=\"#334155\">Video 14 min · PDF</text><text x=\"54\" y=\"122\" text-anchor=\"start\" font-size=\"8.8\" font-weight=\"600\" fill=\"#334155\">✓ Done</text><rect x=\"8\" y=\"134\" width=\"164\" height=\"47\" rx=\"4\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><rect x=\"13\" y=\"140\" width=\"34\" height=\"34\" rx=\"3\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><path d=\"M13 140L47 174M47 140L13 174\" stroke=\"#94A3B8\" stroke-width=\".9\"/><text x=\"54\" y=\"149\" text-anchor=\"start\" font-size=\"9.8\" font-weight=\"700\" fill=\"#334155\">2 · Design process</text><text x=\"54\" y=\"161\" text-anchor=\"start\" font-size=\"8.8\" fill=\"#334155\">Video 12 min · PDF</text><text x=\"54\" y=\"174\" text-anchor=\"start\" font-size=\"8.8\" font-weight=\"600\" fill=\"#334155\">✓ Done</text><rect x=\"8\" y=\"186\" width=\"164\" height=\"47\" rx=\"4\" fill=\"#E2E8F0\" stroke=\"#334155\" stroke-width=\"1.2\" /><rect x=\"13\" y=\"192\" width=\"34\" height=\"34\" rx=\"3\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><path d=\"M13 192L47 226M47 192L13 226\" stroke=\"#94A3B8\" stroke-width=\".9\"/><text x=\"54\" y=\"201\" text-anchor=\"start\" font-size=\"9.8\" font-weight=\"700\" fill=\"#334155\">3 · Attention</text><text x=\"54\" y=\"213\" text-anchor=\"start\" font-size=\"8.8\" fill=\"#334155\">Video 10 min · PDF</text><text x=\"54\" y=\"226\" text-anchor=\"start\" font-size=\"8.8\" font-weight=\"600\" fill=\"#334155\">Stopped at 04:10</text><circle cx=\"171\" cy=\"82\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"171\" y=\"85.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">3</text><rect x=\"10\" y=\"246\" width=\"160\" height=\"29\" rx=\"5\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"90.0\" y=\"264.28\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#fff\">Continue lecture 3</text><circle cx=\"170\" cy=\"246\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"170\" y=\"249.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">4</text><circle cx=\"150\" cy=\"186\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"150\" y=\"189.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">11</text><line x1=\"0\" y1=\"290\" x2=\"180\" y2=\"290\" stroke=\"#334155\"/><text x=\"22.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Home</text><rect x=\"48.0\" y=\"292.5\" width=\"39.0\" height=\"21\" rx=\"4\" fill=\"#E2E8F0\"/><text x=\"67.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" font-weight=\"700\" fill=\"#334155\">Courses</text><text x=\"112.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Tasks</text><text x=\"157.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Me</text></svg></figure><figure><figcaption><b>C</b> Student · Send a task</figcaption><svg viewBox=\"-9 -2 192 322\" role=\"img\" aria-label=\"Wireframe C: Student · Send a task\"><rect x=\"0\" y=\"0\" width=\"180\" height=\"318\" rx=\"12\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\" /><rect x=\"10\" y=\"12\" width=\"36\" height=\"17\" rx=\"3\" fill=\"#F1F5F9\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"28\" y=\"24\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#334155\">LOGO</text><text x=\"54\" y=\"24.5\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">Wireframe task</text><line x1=\"0\" y1=\"36\" x2=\"180\" y2=\"36\" stroke=\"#94A3B8\"/><text x=\"10\" y=\"49\" text-anchor=\"start\" font-size=\"9\" font-weight=\"600\" fill=\"#334155\">HCI › Tasks › Wireframe</text><circle cx=\"132\" cy=\"46\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"132\" y=\"49.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">6</text><text x=\"10\" y=\"66\" text-anchor=\"start\" font-size=\"9.4\" fill=\"#334155\">Due Sunday, 23:59 · 10 marks</text><text x=\"10\" y=\"83\" text-anchor=\"start\" font-size=\"9\" font-weight=\"600\" fill=\"#334155\">Title</text><rect x=\"10\" y=\"86\" width=\"160\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.1\" /><text x=\"16\" y=\"99.3\" text-anchor=\"start\" font-size=\"9\" fill=\"#94A3B8\">Example: Booking app, home</text><circle cx=\"170\" cy=\"87\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"170\" y=\"90.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">8</text><text x=\"10\" y=\"123\" text-anchor=\"start\" font-size=\"9\" font-weight=\"600\" fill=\"#334155\">Your file</text><rect x=\"10\" y=\"127\" width=\"160\" height=\"44\" rx=\"3\" fill=\"#fff\" stroke=\"#DC2626\" stroke-width=\"1.8\" /><text x=\"90\" y=\"146\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">homework.exe</text><text x=\"90\" y=\"161\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#334155\">Choose another file</text><text x=\"10\" y=\"183\" text-anchor=\"start\" font-size=\"9\" font-weight=\"600\" fill=\"#DC2626\">Send a PDF or PNG, up to 10 MB</text><circle cx=\"170\" cy=\"127\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"170\" y=\"130.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">9</text><text x=\"10\" y=\"203\" text-anchor=\"start\" font-size=\"9\" font-weight=\"600\" fill=\"#334155\">Note for the doctor (optional)</text><rect x=\"10\" y=\"206\" width=\"160\" height=\"30\" rx=\"3\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.1\" /><text x=\"16\" y=\"224.3\" text-anchor=\"start\" font-size=\"9\" fill=\"#94A3B8\">Write here…</text><rect x=\"10\" y=\"250\" width=\"100\" height=\"29\" rx=\"5\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"60.0\" y=\"268.28\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#fff\">Send task</text><circle cx=\"14\" cy=\"250\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"14\" y=\"253.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">4</text><rect x=\"116\" y=\"250\" width=\"54\" height=\"29\" rx=\"5\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><text x=\"143.0\" y=\"267.92\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Cancel</text><circle cx=\"170\" cy=\"250\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"170\" y=\"253.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">12</text><line x1=\"0\" y1=\"290\" x2=\"180\" y2=\"290\" stroke=\"#334155\"/><text x=\"22.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Home</text><text x=\"67.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Courses</text><rect x=\"93.0\" y=\"292.5\" width=\"39.0\" height=\"21\" rx=\"4\" fill=\"#E2E8F0\"/><text x=\"112.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" font-weight=\"700\" fill=\"#334155\">Tasks</text><text x=\"157.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Me</text></svg></figure><figure><figcaption><b>D</b> Student · Task sent</figcaption><svg viewBox=\"-9 -2 192 322\" role=\"img\" aria-label=\"Wireframe D: Student · Task sent\"><rect x=\"0\" y=\"0\" width=\"180\" height=\"318\" rx=\"12\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\" /><rect x=\"10\" y=\"12\" width=\"36\" height=\"17\" rx=\"3\" fill=\"#F1F5F9\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"28\" y=\"24\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#334155\">LOGO</text><text x=\"54\" y=\"24.5\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">Task sent</text><line x1=\"0\" y1=\"36\" x2=\"180\" y2=\"36\" stroke=\"#94A3B8\"/><circle cx=\"90\" cy=\"78\" r=\"23\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2.4\"/><path d=\"M79 78L87 87L102 69\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3.4\"/><circle cx=\"120\" cy=\"58\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"120\" y=\"61.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">10</text><text x=\"90\" y=\"121\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\">Your task was sent</text><rect x=\"14\" y=\"132\" width=\"152\" height=\"72\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"24\" y=\"149\" text-anchor=\"start\" font-size=\"10\" font-weight=\"700\" fill=\"#334155\">HCI · Wireframe task</text><text x=\"24\" y=\"164\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#334155\">File: booking-app.pdf</text><text x=\"24\" y=\"178\" text-anchor=\"start\" font-size=\"9.5\" fill=\"#334155\">Sent: Saturday, 18:20</text><text x=\"24\" y=\"193\" text-anchor=\"start\" font-size=\"8.8\" fill=\"#334155\">You can change it until Sunday</text><circle cx=\"166\" cy=\"133\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"166\" y=\"136.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">3</text><rect x=\"14\" y=\"214\" width=\"152\" height=\"27\" rx=\"5\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"90.0\" y=\"231.1\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\">Back to HCI</text><circle cx=\"166\" cy=\"214\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"166\" y=\"217.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">4</text><rect x=\"14\" y=\"249\" width=\"152\" height=\"24\" rx=\"5\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><text x=\"90.0\" y=\"264.6\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">See my file</text><line x1=\"0\" y1=\"290\" x2=\"180\" y2=\"290\" stroke=\"#334155\"/><text x=\"22.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Home</text><text x=\"67.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Courses</text><rect x=\"93.0\" y=\"292.5\" width=\"39.0\" height=\"21\" rx=\"4\" fill=\"#E2E8F0\"/><text x=\"112.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" font-weight=\"700\" fill=\"#334155\">Tasks</text><text x=\"157.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Me</text></svg></figure><figure><figcaption><b>E</b> Student · Quiz</figcaption><svg viewBox=\"-9 -2 192 322\" role=\"img\" aria-label=\"Wireframe E: Student · Quiz\"><rect x=\"0\" y=\"0\" width=\"180\" height=\"318\" rx=\"12\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\" /><rect x=\"10\" y=\"12\" width=\"36\" height=\"17\" rx=\"3\" fill=\"#F1F5F9\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"28\" y=\"24\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#334155\">LOGO</text><text x=\"54\" y=\"24.5\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">HCI · Quiz 2</text><line x1=\"0\" y1=\"36\" x2=\"180\" y2=\"36\" stroke=\"#94A3B8\"/><text x=\"10\" y=\"50\" text-anchor=\"start\" font-size=\"9.6\" font-weight=\"700\" fill=\"#334155\">Question 3 of 10</text><text x=\"170\" y=\"50\" text-anchor=\"end\" font-size=\"9.2\" fill=\"#334155\">Time left 12:40</text><rect x=\"10\" y=\"57\" width=\"160\" height=\"6\" rx=\"3\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1\" /><rect x=\"10\" y=\"57\" width=\"48.0\" height=\"6\" rx=\"3\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1\" /><circle cx=\"171\" cy=\"60\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"171\" y=\"63.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">7</text><rect x=\"6\" y=\"72\" width=\"168\" height=\"156\" rx=\"6\" fill=\"none\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><circle cx=\"171\" cy=\"76\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"171\" y=\"79.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">3</text><text x=\"14\" y=\"90\" text-anchor=\"start\" font-size=\"10.8\" font-weight=\"700\" fill=\"#334155\">What is a wireframe?</text><rect x=\"10\" y=\"100\" width=\"160\" height=\"25\" rx=\"4\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.1\" /><circle cx=\"23\" cy=\"112.5\" r=\"5.5\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.3\"/><text x=\"35\" y=\"116\" text-anchor=\"start\" font-size=\"9.8\" fill=\"#334155\">The final design</text><rect x=\"10\" y=\"131\" width=\"160\" height=\"25\" rx=\"4\" fill=\"#E2E8F0\" stroke=\"#334155\" stroke-width=\"1.8\" /><circle cx=\"23\" cy=\"143.5\" r=\"5.5\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.3\"/><circle cx=\"23\" cy=\"143.5\" r=\"3\" fill=\"#334155\"/><text x=\"35\" y=\"147\" text-anchor=\"start\" font-size=\"9.8\" font-weight=\"700\" fill=\"#334155\">An outline of a screen</text><rect x=\"10\" y=\"162\" width=\"160\" height=\"25\" rx=\"4\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.1\" /><circle cx=\"23\" cy=\"174.5\" r=\"5.5\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.3\"/><text x=\"35\" y=\"178\" text-anchor=\"start\" font-size=\"9.8\" fill=\"#334155\">A programming language</text><rect x=\"10\" y=\"193\" width=\"160\" height=\"25\" rx=\"4\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.1\" /><circle cx=\"23\" cy=\"205.5\" r=\"5.5\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.3\"/><text x=\"35\" y=\"209\" text-anchor=\"start\" font-size=\"9.8\" fill=\"#334155\">A database model</text><text x=\"10\" y=\"241\" text-anchor=\"start\" font-size=\"8.6\" fill=\"#334155\">Saved. You can go back and change it.</text><rect x=\"10\" y=\"250\" width=\"100\" height=\"29\" rx=\"5\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"60.0\" y=\"268.28\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#fff\">Next</text><circle cx=\"14\" cy=\"250\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"14\" y=\"253.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">4</text><rect x=\"116\" y=\"250\" width=\"54\" height=\"29\" rx=\"5\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><text x=\"143.0\" y=\"267.92\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Back</text><line x1=\"0\" y1=\"290\" x2=\"180\" y2=\"290\" stroke=\"#334155\"/><text x=\"22.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Home</text><rect x=\"48.0\" y=\"292.5\" width=\"39.0\" height=\"21\" rx=\"4\" fill=\"#E2E8F0\"/><text x=\"67.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" font-weight=\"700\" fill=\"#334155\">Courses</text><text x=\"112.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Tasks</text><text x=\"157.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Me</text></svg></figure><figure><figcaption><b>F</b> Student · My grades</figcaption><svg viewBox=\"-9 -2 192 322\" role=\"img\" aria-label=\"Wireframe F: Student · My grades\"><rect x=\"0\" y=\"0\" width=\"180\" height=\"318\" rx=\"12\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\" /><rect x=\"10\" y=\"12\" width=\"36\" height=\"17\" rx=\"3\" fill=\"#F1F5F9\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"28\" y=\"24\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#334155\">LOGO</text><text x=\"54\" y=\"24.5\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">My grades</text><line x1=\"0\" y1=\"36\" x2=\"180\" y2=\"36\" stroke=\"#94A3B8\"/><text x=\"10\" y=\"49\" text-anchor=\"start\" font-size=\"9\" font-weight=\"600\" fill=\"#334155\">Home › Me › Grades</text><circle cx=\"112\" cy=\"46\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"112\" y=\"49.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">6</text><rect x=\"8\" y=\"57\" width=\"164\" height=\"42\" rx=\"5\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.8\" /><text x=\"16\" y=\"74\" text-anchor=\"start\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">HCI</text><text x=\"16\" y=\"89\" text-anchor=\"start\" font-size=\"9.4\" fill=\"#334155\">35 of 40 so far</text><rect x=\"96\" y=\"80\" width=\"68\" height=\"6\" rx=\"3\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1\" /><rect x=\"96\" y=\"80\" width=\"59.5\" height=\"6\" rx=\"3\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1\" /><circle cx=\"171\" cy=\"57\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"171\" y=\"60.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">2</text><rect x=\"8\" y=\"106\" width=\"164\" height=\"40\" rx=\"4\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"16\" y=\"122\" text-anchor=\"start\" font-size=\"9.8\" font-weight=\"700\" fill=\"#334155\">Midterm</text><text x=\"166\" y=\"122\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">26 / 30</text><text x=\"16\" y=\"137\" text-anchor=\"start\" font-size=\"8.8\" fill=\"#334155\">Class average: 22</text><rect x=\"8\" y=\"151\" width=\"164\" height=\"40\" rx=\"4\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"16\" y=\"167\" text-anchor=\"start\" font-size=\"9.8\" font-weight=\"700\" fill=\"#334155\">Wireframe task</text><text x=\"166\" y=\"167\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">9 / 10</text><text x=\"16\" y=\"182\" text-anchor=\"start\" font-size=\"8.8\" fill=\"#334155\">“Good. Add breadcrumbs.”</text><rect x=\"8\" y=\"196\" width=\"164\" height=\"40\" rx=\"4\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"16\" y=\"212\" text-anchor=\"start\" font-size=\"9.8\" font-weight=\"700\" fill=\"#334155\">Quiz 2</text><text x=\"166\" y=\"212\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">Not marked yet</text><text x=\"16\" y=\"227\" text-anchor=\"start\" font-size=\"8.8\" fill=\"#334155\">Result on Tuesday</text><circle cx=\"171\" cy=\"107\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"171\" y=\"110.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">3</text><rect x=\"10\" y=\"249\" width=\"160\" height=\"28\" rx=\"5\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"90.0\" y=\"266.78\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#fff\">Ask the doctor</text><circle cx=\"170\" cy=\"249\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"170\" y=\"252.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">4</text><line x1=\"0\" y1=\"290\" x2=\"180\" y2=\"290\" stroke=\"#334155\"/><text x=\"22.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Home</text><text x=\"67.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Courses</text><text x=\"112.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Tasks</text><rect x=\"138.0\" y=\"292.5\" width=\"39.0\" height=\"21\" rx=\"4\" fill=\"#E2E8F0\"/><text x=\"157.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" font-weight=\"700\" fill=\"#334155\">Me</text></svg></figure><figure><figcaption><b>G</b> Doctor · Today</figcaption><svg viewBox=\"-9 -2 192 322\" role=\"img\" aria-label=\"Wireframe G: Doctor · Today\"><rect x=\"0\" y=\"0\" width=\"180\" height=\"318\" rx=\"12\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\" /><rect x=\"10\" y=\"12\" width=\"36\" height=\"17\" rx=\"3\" fill=\"#F1F5F9\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"28\" y=\"24\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#334155\">LOGO</text><text x=\"54\" y=\"24.5\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">My Campus</text><line x1=\"0\" y1=\"36\" x2=\"180\" y2=\"36\" stroke=\"#94A3B8\"/><circle cx=\"10\" cy=\"10\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"10\" y=\"13.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">1</text><rect x=\"8\" y=\"45\" width=\"80\" height=\"50\" rx=\"5\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.8\" /><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#334155\">14</text><text x=\"48\" y=\"85\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">files to grade</text><rect x=\"92\" y=\"45\" width=\"80\" height=\"50\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"132\" y=\"68\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#334155\">3</text><text x=\"132\" y=\"85\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">new questions</text><circle cx=\"171\" cy=\"46\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"171\" y=\"49.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">2</text><text x=\"10\" y=\"112\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">My courses</text><rect x=\"8\" y=\"118\" width=\"164\" height=\"38\" rx=\"4\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.2\" /><rect x=\"13\" y=\"124\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><path d=\"M13 124L39 150M39 124L13 150\" stroke=\"#94A3B8\" stroke-width=\".9\"/><text x=\"46\" y=\"134\" text-anchor=\"start\" font-size=\"9.8\" font-weight=\"700\" fill=\"#334155\">HCI · Level 3</text><text x=\"46\" y=\"147\" text-anchor=\"start\" font-size=\"8.8\" fill=\"#334155\">120 students · 14 to grade</text><rect x=\"8\" y=\"161\" width=\"164\" height=\"38\" rx=\"4\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"1.2\" /><rect x=\"13\" y=\"167\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><path d=\"M13 167L39 193M39 167L13 193\" stroke=\"#94A3B8\" stroke-width=\".9\"/><text x=\"46\" y=\"177\" text-anchor=\"start\" font-size=\"9.8\" font-weight=\"700\" fill=\"#334155\">HCI · Level 4</text><text x=\"46\" y=\"190\" text-anchor=\"start\" font-size=\"8.8\" fill=\"#334155\">60 students · all graded</text><circle cx=\"171\" cy=\"118\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"171\" y=\"121.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">3</text><rect x=\"10\" y=\"212\" width=\"160\" height=\"30\" rx=\"5\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"90.0\" y=\"230.88\" text-anchor=\"middle\" font-size=\"10.8\" font-weight=\"700\" fill=\"#fff\">Grade 14 files</text><circle cx=\"170\" cy=\"212\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"170\" y=\"215.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">4</text><rect x=\"10\" y=\"250\" width=\"77\" height=\"26\" rx=\"5\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><text x=\"48.5\" y=\"266.38\" text-anchor=\"middle\" font-size=\"9.4\" fill=\"#475569\">Add lecture</text><rect x=\"93\" y=\"250\" width=\"77\" height=\"26\" rx=\"5\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><text x=\"131.5\" y=\"266.38\" text-anchor=\"middle\" font-size=\"9.4\" fill=\"#475569\">Add task</text><line x1=\"0\" y1=\"290\" x2=\"180\" y2=\"290\" stroke=\"#334155\"/><rect x=\"3.0\" y=\"292.5\" width=\"39.0\" height=\"21\" rx=\"4\" fill=\"#E2E8F0\"/><text x=\"22.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" font-weight=\"700\" fill=\"#334155\">Today</text><text x=\"67.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Courses</text><text x=\"112.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Grading</text><text x=\"157.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Me</text><circle cx=\"8\" cy=\"290\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"8\" y=\"293.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">5</text></svg></figure><figure><figcaption><b>H</b> Doctor · Grade a file</figcaption><svg viewBox=\"-9 -2 192 322\" role=\"img\" aria-label=\"Wireframe H: Doctor · Grade a file\"><rect x=\"0\" y=\"0\" width=\"180\" height=\"318\" rx=\"12\" fill=\"#fff\" stroke=\"#334155\" stroke-width=\"2\" /><rect x=\"10\" y=\"12\" width=\"36\" height=\"17\" rx=\"3\" fill=\"#F1F5F9\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"28\" y=\"24\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#334155\">LOGO</text><text x=\"54\" y=\"24.5\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"700\" fill=\"#334155\">Grade</text><line x1=\"0\" y1=\"36\" x2=\"180\" y2=\"36\" stroke=\"#94A3B8\"/><text x=\"10\" y=\"49\" text-anchor=\"start\" font-size=\"9\" font-weight=\"600\" fill=\"#334155\">HCI › Wireframe › Student 6</text><circle cx=\"146\" cy=\"46\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"146\" y=\"49.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">6</text><text x=\"10\" y=\"65\" text-anchor=\"start\" font-size=\"9.4\" font-weight=\"700\" fill=\"#334155\">File 6 of 14</text><rect x=\"70\" y=\"59\" width=\"100\" height=\"6\" rx=\"3\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1\" /><rect x=\"70\" y=\"59\" width=\"43.0\" height=\"6\" rx=\"3\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1\" /><circle cx=\"172\" cy=\"72\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"172\" y=\"75.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">7</text><rect x=\"10\" y=\"82\" width=\"160\" height=\"66\" rx=\"3\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><path d=\"M10 82L170 148M170 82L10 148\" stroke=\"#94A3B8\" stroke-width=\".9\"/><rect x=\"52\" y=\"105\" width=\"76\" height=\"19\" rx=\"4\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><text x=\"90\" y=\"118\" text-anchor=\"middle\" font-size=\"9\" fill=\"#334155\">student’s file</text><text x=\"10\" y=\"165\" text-anchor=\"start\" font-size=\"9\" font-weight=\"600\" fill=\"#334155\">Mark</text><rect x=\"10\" y=\"168\" width=\"72\" height=\"20\" rx=\"3\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.1\" /><text x=\"16\" y=\"181.3\" text-anchor=\"start\" font-size=\"9\" fill=\"#94A3B8\">0 to 10</text><circle cx=\"82\" cy=\"169\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"82\" y=\"172.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">8</text><text x=\"92\" y=\"182\" text-anchor=\"start\" font-size=\"9.4\" fill=\"#334155\">out of 10</text><text x=\"10\" y=\"203\" text-anchor=\"start\" font-size=\"9\" font-weight=\"600\" fill=\"#334155\">Comment</text><rect x=\"10\" y=\"206\" width=\"160\" height=\"30\" rx=\"3\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.1\" /><text x=\"16\" y=\"224.3\" text-anchor=\"start\" font-size=\"9\" fill=\"#94A3B8\">Example: add breadcrumbs</text><circle cx=\"170\" cy=\"207\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"170\" y=\"210.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">8</text><rect x=\"10\" y=\"250\" width=\"100\" height=\"29\" rx=\"5\" fill=\"#334155\" stroke=\"#334155\" stroke-width=\"1.2\" /><text x=\"60.0\" y=\"268.17\" text-anchor=\"middle\" font-size=\"10.2\" font-weight=\"700\" fill=\"#fff\">Save and next</text><circle cx=\"14\" cy=\"250\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"14\" y=\"253.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">4</text><rect x=\"116\" y=\"250\" width=\"54\" height=\"29\" rx=\"5\" fill=\"#fff\" stroke=\"#94A3B8\" stroke-width=\"1.2\" /><text x=\"143.0\" y=\"267.92\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Cancel</text><circle cx=\"170\" cy=\"250\" r=\"7.6\" fill=\"#D97706\" stroke=\"#fff\" stroke-width=\"1.2\"/><text x=\"170\" y=\"253.4\" text-anchor=\"middle\" font-size=\"9.4\" font-weight=\"700\" fill=\"#fff\">12</text><line x1=\"0\" y1=\"290\" x2=\"180\" y2=\"290\" stroke=\"#334155\"/><text x=\"22.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Today</text><text x=\"67.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Courses</text><rect x=\"93.0\" y=\"292.5\" width=\"39.0\" height=\"21\" rx=\"4\" fill=\"#E2E8F0\"/><text x=\"112.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" font-weight=\"700\" fill=\"#334155\">Grading</text><text x=\"157.5\" y=\"306\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#334155\">Me</text></svg></figure></div><b>3. The rules used in the drawings</b><table><tr><th>No.</th><th>Rule</th><th>Lecture</th></tr><tr><td><b>1</b></td><td>Logo in the same place on every screen; it opens Home</td><td>L10</td></tr><tr><td><b>2</b></td><td>The most important things first, seen without scrolling (above the fold)</td><td>L10</td></tr><tr><td><b>3</b></td><td>Related things grouped in a frame</td><td>L10</td></tr><tr><td><b>4</b></td><td>One clear main button (call to action) on each screen</td><td>L9, L10</td></tr><tr><td><b>5</b></td><td>Tabs with Home on every screen</td><td>L10</td></tr><tr><td><b>6</b></td><td>The user knows where they are: breadcrumbs and a marked tab</td><td>L9, L10</td></tr><tr><td><b>7</b></td><td>A progress bar when the steps are fixed</td><td>L9</td></tr><tr><td><b>8</b></td><td>A hint or the format inside the field</td><td>L9</td></tr><tr><td><b>9</b></td><td>The error next to its field, with a red border and how to fix it</td><td>L9</td></tr><tr><td><b>10</b></td><td>A confirmation page after success</td><td>L9</td></tr><tr><td><b>11</b></td><td>Do not ask twice: remember what the user did</td><td>L9</td></tr><tr><td><b>12</b></td><td>Cancel on the right, not eye-catching</td><td>L10</td></tr></table><b>4. Why it is easy for students</b><br>• The next deadline is the first thing on Home, with one button to open it.<br>• The app remembers where the last video stopped.<br>• Quiz answers are saved, and the screen shows the question number and the time left.<br><br><b>5. Why it is easy for doctors</b><br>• Their first screen shows the work waiting: files to grade and new questions.<br>• \"Save and next\" opens the next student's file without going back.<br>• They have the same tabs and buttons as students, so there is one design to learn.<br><br><b>6. The final look</b><br>Three main colors at most, a simple background, large readable text, and alerts that look the same everywhere.<br><br><b>7. The process</b><br>Paper wireframes (at least 5 versions of each screen) → feedback from students and doctors → hi-fi in Figma → usability test → improve and repeat.",
+       "why": "The rules are from L9 and L10; the screens are our own design. In the exam, 4 or 5 clear screens with the rule written beside each part are enough: Home, course page, send a task, confirmation, and one doctor screen. The question names students and doctors, so draw at least one screen for each. The lecture puts tabs at the top of a web page; phone apps usually put them at the bottom."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Final Exam 2025/2026",
    "meta": "First term · 2 hours · 60 marks · Dr. Mona Lackousha, Prof. Dr. Sherif Mohram",
    "note": "This paper was scanned without an answer key. The answers below are worked out from the lectures.",

@@ -4000,6 +4000,200 @@ AR.hci = {
     {
      "items": [
       {
+       "why": "الـ HCI بدأ بالكمبيوتر، بس دلوقتي بيغطي تقريباً كل أشكال الـ information technology design <bdi dir=\"ltr\">(L1)</bdi>.",
+       "ow": [
+        "الفخ في كلمة \"only\": الـ HCI كان في الأول عن الكمبيوتر بس، ودلوقتي بيغطي تقريباً كل أشكال الـ information technology <bdi dir=\"ltr\">(L1)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "في الـ pie chart بتاعة المحاضرة، الـ Human فيه communication theory و industrial design و social science و cognitive psychology و human factors <bdi dir=\"ltr\">(L1)</bdi>.",
+       "ow": [
+        null,
+        "الـ pie chart حاطة الـ industrial design تحت Human. الـ Computer فيه computer graphics و operating system و programming language، والـ Interaction فيه interaction design <bdi dir=\"ltr\">(L1)</bdi>."
+       ]
+      },
+      {
+       "why": "الـ designing alternatives واحد من الـ 4 basic activities، والمحاضرة بتقول إن توليد alternatives والاختيار بينهم هو الأساس <bdi dir=\"ltr\">(L2)</bdi>.",
+       "ow": [
+        "العكس: المحاضرة بتقول إن توليد alternatives والاختيار بينهم هو الأساس <bdi dir=\"ltr\">(L2)</bdi>. وإنك تثبت على فكرة واحدة بدري دي غلطة معروفة <bdi dir=\"ltr\">(L8)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "الـ cognition بيغطي التفكير والتذكر والتعلم والـ decision-making والقراية والكلام والكتابة <bdi dir=\"ltr\">(L3)</bdi>.",
+       "ow": [
+        null,
+        "التلاتة موجودين في لستة المحاضرة عن الـ cognition <bdi dir=\"ltr\">(L3)</bdi>."
+       ]
+      },
+      {
+       "why": "توصية الـ attention: نظّم المعلومات عشان تشد انتباه الـ user، مثلاً بالـ perceptual boundaries (windows) والـ colors <bdi dir=\"ltr\">(L3, Attention)</bdi>.",
+       "ow": [
+        null,
+        "المحاضرة ذاكرة الـ colors مع الـ perceptual boundaries (windows) كطرق تشد الانتباه <bdi dir=\"ltr\">(L3)</bdi>."
+       ]
+      },
+      {
+       "why": "دي خانة الـ drawback في جدول المقارنة: الـ secondary data ممكن تبقى قديمة أوي أو مش specific كفاية <bdi dir=\"ltr\">(L5)</bdi>.",
+       "ow": [
+        null,
+        "ده العيب المكتوب في جدول المحاضرة بالظبط. الميزة بتاعة الـ secondary إنه رخيص وسريع <bdi dir=\"ltr\">(L5)</bdi>."
+       ]
+      },
+      {
+       "why": "الـ progress bar بيبيّن الـ user فين وفاضله إيه في طريق خطواته ثابتة. الـ breadcrumbs بتبيّن هو فين بس <bdi dir=\"ltr\">(L9)</bdi>.",
+       "ow": [
+        null,
+        "دي جملة المحاضرة عن الـ progress bar. الـ breadcrumbs هي اللي بتبيّن هو فين بس <bdi dir=\"ltr\">(L9)</bdi>."
+       ]
+      },
+      {
+       "why": "معكوسة: بنبدأ بالـ lo-fi وننقل للـ hi-fi مع تقدم الـ design <bdi dir=\"ltr\">(L9)</bdi>.",
+       "ow": [
+        "الترتيب معكوس. الـ hi-fi مش ممكن في الأول لأن تفاصيل كتير لسه متحددتش <bdi dir=\"ltr\">(L9)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "الـ surveys غالباً بتتعمل online وسهل تتعمل، وكمان من أرخص الطرق <bdi dir=\"ltr\">(L5)</bdi>.",
+       "ow": [
+        "النصين غلط: الـ slide بتقول إنها غالباً online وسهل تتعمل <bdi dir=\"ltr\">(L5)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "الـ slide بتقول إن كل دول فيهم reflective cognition: بتفكر هتعمل إيه، وإيه الـ options، وإيه النتايج <bdi dir=\"ltr\">(L4)</bdi>.",
+       "ow": [
+        null,
+        "دي أول جملة في الـ slide بتاعة الأربعة دول <bdi dir=\"ltr\">(L4)</bdi>."
+       ]
+      },
+      {
+       "why": "كلمة \"must never\" قوية زيادة. الـ slide اللي عنوانها <bdi dir=\"ltr\">\"The problem with the classic 7 ± 2\"</bdi> بتسأل بس هل نحط 7 icons على الـ tool bar، وهل ده استخدام كويس للنظرية. حد الـ Miller عن اللي الناس بتفتكره، والـ icons قدام عين الـ user فبيتعرف عليها ومش محتاج يفتكرها <bdi dir=\"ltr\">(L4)</bdi>.",
+       "ow": [
+        "حوالي 7 دي نصيحة مفيدة مش قانون. المحاضرة نفسها بتشكك في القاعدة، والـ icons بتتشاف مش بتتحفظ <bdi dir=\"ltr\">(L4)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "الـ attention بيشمل السمع و/أو البصر <bdi dir=\"ltr\">(L3)</bdi>.",
+       "ow": [
+        "الـ slide بتقول <bdi dir=\"ltr\">\"audio and/or visual senses\"</bdi>، يعني السمع كمان محسوب <bdi dir=\"ltr\">(L3)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "دي من الـ implications بتاعة الـ perception: الـ text يتقري بسهولة، والـ icons سهل تتميّز وتتقري <bdi dir=\"ltr\">(L3)</bdi>.",
+       "ow": [
+        null,
+        "دي جملة الـ slide بالحرف تحت الـ perception <bdi dir=\"ltr\">(L3)</bdi>."
+       ]
+      },
+      {
+       "why": "ترتيب الـ 4 activities: الـ discovering requirements، وبعدين الـ designing alternatives، وبعدين الـ prototyping، وبعدين الـ evaluating <bdi dir=\"ltr\">(L2)</bdi>.",
+       "ow": [
+        "الـ prototyping هو التالت، والـ discovering requirements هو الأول <bdi dir=\"ltr\">(L2)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "الـ design considerations بتبدأ بمين الـ users وبيعملوا إيه وفين، وبعدها بنعمل optimize للـ interactions على حسب احتياجاتهم <bdi dir=\"ltr\">(L1)</bdi>.",
+       "ow": [
+        null,
+        "مينفعش تطابق احتياجات الـ users قبل ما تعرف هما مين، ودي أول حاجة في الـ design considerations <bdi dir=\"ltr\">(L1)</bdi>."
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "الـ alert messages لازم تبقى شبه بعض في الموقع كله: متغيرش اللون ولا الـ style ولا المكان، عشان الـ user يعرفها على طول <bdi dir=\"ltr\">(L10)</bdi>.",
+       "ow": [
+        "العكس: إن شكل الـ alerts يتغير هو اللي بيلخبط الـ users <bdi dir=\"ltr\">(L10)</bdi>.",
+        "الـ consistency عشان الـ user يتعرف عليها، ملهاش علاقة بالسرعة <bdi dir=\"ltr\">(L10)</bdi>.",
+        null,
+        "الـ alert الثابت بيحافظ على شكله ومكانه، مش بيغير الـ layout <bdi dir=\"ltr\">(L10)</bdi>."
+       ]
+      },
+      {
+       "why": "لو فيه زرار واحد بس يبقى اسمه <bdi dir=\"ltr\">\"Close\"</bdi>. الـ <bdi dir=\"ltr\">\"Cancel\"</bdi> بنستخدمه لما يبقى فيه زرارين: action وواحد للخروج <bdi dir=\"ltr\">(L10)</bdi>.",
+       "ow": [
+        "الـ Cancel محتاج action جنبه يلغيه، فهو التاني من زرارين <bdi dir=\"ltr\">(L10)</bdi>.",
+        null,
+        "الـ Submit ده action، والـ action لازم جنبه زرار خروج. قاعدة المحاضرة للزرار الوحيد هي Close <bdi dir=\"ltr\">(L10)</bdi>.",
+        "الـ Save برضه action فبييجي معاه Cancel. الزرار الوحيد هو Close <bdi dir=\"ltr\">(L10)</bdi>."
+       ]
+      },
+      {
+       "why": "الـ wireframe رسم تخطيطي للـ outline الأساسي بتاع الشاشة: خطوط وأشكال بسيطة وشوية text، من غير ألوان ولا font styles <bdi dir=\"ltr\">(L9)</bdi>.",
+       "ow": [
+        "الـ wireframe بييجي بدري ومفيهوش ألوان ولا fonts. الشكل النهائي ده الـ hi-fi <bdi dir=\"ltr\">(L9)</bdi>.",
+        null,
+        "ده رسم على ورق أو في tool زي Figma، مفيش برمجة <bdi dir=\"ltr\">(L9)</bdi>.",
+        "بيوضح شاشة، مش الـ data متخزنة إزاي <bdi dir=\"ltr\">(L9)</bdi>."
+       ]
+      },
+      {
+       "why": "الـ secondary research بيوفر وقت ومجهود وبيدعم نتايج الـ primary، لأن حد تاني عمله خلاص <bdi dir=\"ltr\">(L2)</bdi>.",
+       "ow": [
+        "هو في العادي رخيص لأن الـ data موجودة أصلاً <bdi dir=\"ltr\">(L5)</bdi>.",
+        "ده نوع research في الأول. لسه فيه design و prototyping و evaluation بعده <bdi dir=\"ltr\">(L2)</bdi>.",
+        null,
+        "بييجي بدري وبيساعدك تخطط للـ primary وتدعمه <bdi dir=\"ltr\">(L2)</bdi>."
+       ]
+      },
+      {
+       "why": "الـ Joyner بيقول ركّز على الـ <bdi dir=\"ltr\">6 Ws</bdi>: <bdi dir=\"ltr\">who, what, where, when, why, how</bdi> <bdi dir=\"ltr\">(L7)</bdi>.",
+       "ow": [
+        "3 قليل. اللستة: <bdi dir=\"ltr\">who, what, where, when, why, how</bdi> <bdi dir=\"ltr\">(L7)</bdi>.",
+        "4 قليل. اللستة: <bdi dir=\"ltr\">who, what, where, when, why, how</bdi> <bdi dir=\"ltr\">(L7)</bdi>.",
+        "ده الفخ: 5 كلمات بس بتبدأ بحرف W، والمحاضرة بتعدّ <bdi dir=\"ltr\">\"how\"</bdi> معاهم فيبقوا 6 <bdi dir=\"ltr\">(L7)</bdi>.",
+        null
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "من <bdi dir=\"ltr\">L2 (by WHO)</bdi> ومعاه جدول <bdi dir=\"ltr\">L5</bdi>. ده نفس سؤال الـ <bdi dir=\"ltr\">primary vs secondary</bdi> بتاع فاينل <bdi dir=\"ltr\">2024/25</bdi> و<bdi dir=\"ltr\">2025/26</bdi> بكلام جديد. متلخبطوش بالـ <bdi dir=\"ltr\">\"When\"</bdi> (foundational و tactical و post-launch) ولا بالـ <bdi dir=\"ltr\">\"What\"</bdi> (quantitative و qualitative).",
+       "ans": "الـ <bdi dir=\"ltr\">\"Who\"</bdi> يعني مين اللي بيعمل الـ research. نوعين:<br>1. الـ <b>Primary research</b>: <b>إنت بتعمله بنفسك</b>. الطرق: interviews و focus groups و surveys و usability studies و participant observations.<br>2. الـ <b>Secondary research</b>: <b>حد تاني عمله</b>، زي الكتب والـ journals والتقارير والإحصائيات. مهم في أول المشروع لأنه بيوفر وقت ومجهود وبيدعم نتايج الـ primary.<br>المقارنة: الـ primary على مقاس احتياجك وإنت متحكم في الـ quality، بس أغلى وأطول. الـ secondary رخيص وسريع، بس ممكن يبقى قديم أو مش specific كفاية."
+      },
+      {
+       "why": "من <bdi dir=\"ltr\">L2</bdi>. السؤال بيقول ارسم، فالدرجات على الرسمة: اتنين diamond، والأربع أسامي بالترتيب، والتلات نقط Problem و Problem Definition و Solution. بيوسع يعني أفكار كتير، وبيضيق يعني بنختار.",
+       "ans": "ارسم اتنين diamond جنب بعض زي الرسمة، وعليهم 4 phases:<br>1. الـ <b>Discover</b> (الأول بيوسع): فهم للمشكلة.<br>2. الـ <b>Define</b> (بيضيق): المنطقة اللي هنركز عليها، وبينتهي عند الـ <b>Problem Definition</b> أو الـ design brief.<br>3. الـ <b>Develop</b> (التاني بيوسع): حلول محتملة.<br>4. الـ <b>Deliver</b> (بيضيق): حلول شغالة، وبينتهي عند الـ <b>Solution</b>."
+      },
+      {
+       "why": "من <bdi dir=\"ltr\">L3</bdi> و <bdi dir=\"ltr\">L4</bdi>. اكتب الستة الأول وبعدين تعريفين بس. الـ attention والـ perception أقصر اتنين في الحفظ.",
+       "ans": "الـ 6 cognitive processes:<br>1. Attention<br>2. Perception<br>3. Memory<br>4. Learning<br>5. Reading, speaking and listening<br>6. Problem-solving, planning, reasoning and decision-making<br>وتعريف اتنين منهم:<br>الـ <b>Attention</b> بيخلينا نركز على المعلومات المهمة للي بنعمله، بالسمع و/أو البصر، وممكن يبقى focused أو divided.<br>الـ <b>Perception</b> هو إزاي المعلومة بتتجاب من العالم وتتحول لتجربة.<br>وممكن تختار بدالهم: الـ <b>Memory</b> إننا نسترجع أنواع معرفة مختلفة تخلينا نتصرف صح (الأول encode وبعدين retrieve)، والـ <b>Learning</b> تراكم مهارات ومعرفة معتمد على الـ memory."
+      },
+      {
+       "why": "من <bdi dir=\"ltr\">L5</bdi>. أسامي الـ 10 skills من الـ slide، والشرح القصير من عندنا عشان السؤال بيقول <bdi dir=\"ltr\">\"discuss\"</bdi>. الأضمن تكتب 5 لكل ناحية.",
+       "ans": "الـ UI design محتاج: الـ <b>visual design</b> (شاشات شكلها واضح وحلو)، والـ <b>color theory</b> (ألوان ماشية مع بعض وتتقري)، والـ <b>typography</b> (خطوط وأحجام سهلة)، والـ <b>layout and composition</b> (ترتيب الحاجات وتجميعها)، والـ <b>design systems</b> (نفس الزراير والـ styles في كل شاشة).<br>والـ UX design محتاج: الـ <b>user research</b> (تعرف الـ users محتاجين إيه)، والـ <b>problem-solving</b> (تحوّل المشكلة لـ design)، والـ <b>information architecture</b> (تنظم المحتوى)، والـ <b>user flows and journey maps</b> (خطوات الـ user)، والـ <b>wireframing and usability testing</b> (ترسم بدري وتجرب مع الـ users).<br>والاتنين محتاجين tools زي Figma."
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "من <bdi dir=\"ltr\">L6</bdi> بأمثلة المحاضرة نفسها. فاينل <bdi dir=\"ltr\">2025/26</bdi> سأل نفس السؤال تقريباً. المطلوب هنا مثالين <b>كويسين</b>، فمتكتبش النسخ الغلط.",
+       "ans": "الـ 6 مبادئ:<br>1. الـ <b>Be Clear</b>: اكتب label لكل رقم في الـ scale، ومفيش ranges متداخلة، وحدد فترة زمنية.<br>2. الـ <b>Be Concise</b>: سؤال قصير بلغة بسيطة.<br>3. الـ <b>Be Specific</b>: حاجة واحدة في السؤال، يعني من غير double-barrel.<br>4. الـ <b>Be Expressive</b>: ranges أو درجات موافقة بدل <bdi dir=\"ltr\">yes/no</bdi>، واسمح بأكتر من اختيار.<br>5. الـ <b>Be Unbiased</b>: من غير كلام leading أو loaded، وزوّد <bdi dir=\"ltr\">\"Other: ____\"</bdi>.<br>6. الـ <b>Be Usable</b>: progress bar وترتيب منطقي وتنبيه للأسئلة اللي متجاوبتش.<br>المثال الأول كويس لأن ليه فترة زمنية والـ ranges مش متداخلة. والتاني كويس لأنه مش leading وبيسأل عن حاجة واحدة وكل رقم عليه label."
+      },
+      {
+       "why": "القواعد من <bdi dir=\"ltr\">L9</bdi> و <bdi dir=\"ltr\">L10</bdi>، والشاشات تصميمنا إحنا. في الامتحان 4 أو 5 شاشات واضحة وجنب كل جزء القاعدة بتاعته كفاية: Home وصفحة الكورس وتسليم task والتأكيد وشاشة للدكتور. السؤال قال students و doctors فارسم شاشة لكل واحد على الأقل. المحاضرة بتقول الـ tabs فوق في صفحة الويب، والموبايل غالباً بيحطها تحت.",
+       "ans": "<b>1. الـ users:</b> الطالب عايز يتفرج على المحاضرة ويسلّم الـ task ويحل الـ quiz ويشوف درجاته. والدكتور عايز ينزّل محاضرات و tasks ويصحح ويرد على الأسئلة. اسأل الاتنين الأول بـ interviews وبعدين survey.<br><b>2. الرسمة:</b> 8 شاشات فوق، 6 للطالب و2 للدكتور. الأرقام البرتقالي هي القواعد:<br>1. الـ logo في نفس المكان في كل شاشة وبيفتح الـ Home.<br>2. أهم حاجة فوق، تبان من غير scroll (الـ above the fold).<br>3. الحاجات المرتبطة ببعض متجمعة في frame.<br>4. زرار أساسي واحد واضح (call to action) في كل شاشة.<br>5. الـ tabs وفيها Home في كل شاشة.<br>6. الـ user عارف هو فين: breadcrumbs و tab متعلّم.<br>7. الـ progress bar لما الخطوات تبقى ثابتة.<br>8. مثال أو format مكتوب جوه الـ field.<br>9. الـ error جنب الـ field بتاعه، border أحمر، وإزاي يتصلح.<br>10. صفحة تأكيد بعد النجاح.<br>11. متسألش مرتين: افتكر الـ user عمل إيه.<br>12. الـ Cancel على اليمين ومش لافت للنظر.<br><b>3. سهل للطالب ليه:</b> أقرب deadline أول حاجة في الـ Home، والـ app فاكر الفيديو وقف فين، وإجابات الـ quiz بتتحفظ.<br><b>4. سهل للدكتور ليه:</b> أول شاشة بتقوله فاضل كام ملف يتصحح، وزرار <bdi dir=\"ltr\">\"Save and next\"</bdi> بيفتح اللي بعده على طول، ونفس الـ tabs بتاعة الطالب.<br><b>5. الشكل النهائي:</b> 3 ألوان بالكتير، وخلفية بسيطة، وخط كبير، والـ alerts شكلها ثابت.<br><b>6. الـ process:</b> wireframes على ورق (5 نسخ على الأقل لكل شاشة)، وبعدين feedback، وبعدين hi-fi في Figma، وبعدين usability test، وتعيد."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
        "why": "الـ Papers والـ studies دي حد تاني عملها، يبقى ده secondary research (L2).",
        "ow": [
         null,
@@ -6221,5 +6415,107 @@ AR.hci.lectures[6].quiz.splice(10, 0, ...[
  [
   "إجابات yes/no هي اللي المحاضرة بتقول بدّلها بـ ranges، عشان مفيهاش تفاصيل <bdi dir=\"ltr\">(L6)</bdi>.",
   "صح. Be Expressive: استخدم ranges بدل أسئلة yes/no، وادّي مستويات تكرار أو موافقة. إجابة yes/no مفيهاش تفاصيل <bdi dir=\"ltr\">(L6)</bdi>."
+ ]
+]);
+
+// Final 2026/27: its questions in the lecture quizzes, after each lecture's earlier paper questions (papers/hci.js, end)
+AR.hci.lectures[1].quiz.splice(59, 0, ...[
+ [
+  "الفخ في كلمة \"only\": الـ HCI كان في الأول عن الكمبيوتر بس، ودلوقتي بيغطي تقريباً كل أشكال الـ information technology <bdi dir=\"ltr\">(L1)</bdi>.",
+  "إجابة صح. الـ HCI بدأ بالكمبيوتر، بس دلوقتي بيغطي تقريباً كل أشكال الـ information technology design <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "إجابة صح. في الـ pie chart بتاعة المحاضرة، الـ Human فيه communication theory و industrial design و social science و cognitive psychology و human factors <bdi dir=\"ltr\">(L1)</bdi>.",
+  "الـ pie chart حاطة الـ industrial design تحت Human. الـ Computer فيه computer graphics و operating system و programming language، والـ Interaction فيه interaction design <bdi dir=\"ltr\">(L1)</bdi>."
+ ],
+ [
+  "إجابة صح. الـ design considerations بتبدأ بمين الـ users وبيعملوا إيه وفين، وبعدها بنعمل optimize للـ interactions على حسب احتياجاتهم <bdi dir=\"ltr\">(L1)</bdi>.",
+  "مينفعش تطابق احتياجات الـ users قبل ما تعرف هما مين، ودي أول حاجة في الـ design considerations <bdi dir=\"ltr\">(L1)</bdi>."
+ ]
+]);
+AR.hci.lectures[2].quiz.splice(44, 0, ...[
+ [
+  "العكس: المحاضرة بتقول إن توليد alternatives والاختيار بينهم هو الأساس <bdi dir=\"ltr\">(L2)</bdi>. وإنك تثبت على فكرة واحدة بدري دي غلطة معروفة <bdi dir=\"ltr\">(L8)</bdi>.",
+  "إجابة صح. الـ designing alternatives واحد من الـ 4 basic activities، والمحاضرة بتقول إن توليد alternatives والاختيار بينهم هو الأساس <bdi dir=\"ltr\">(L2)</bdi>."
+ ],
+ [
+  "الـ prototyping هو التالت، والـ discovering requirements هو الأول <bdi dir=\"ltr\">(L2)</bdi>.",
+  "إجابة صح. ترتيب الـ 4 activities: الـ discovering requirements، وبعدين الـ designing alternatives، وبعدين الـ prototyping، وبعدين الـ evaluating <bdi dir=\"ltr\">(L2)</bdi>."
+ ],
+ [
+  "هو في العادي رخيص لأن الـ data موجودة أصلاً <bdi dir=\"ltr\">(L5)</bdi>.",
+  "ده نوع research في الأول. لسه فيه design و prototyping و evaluation بعده <bdi dir=\"ltr\">(L2)</bdi>.",
+  "إجابة صح. الـ secondary research بيوفر وقت ومجهود وبيدعم نتايج الـ primary، لأن حد تاني عمله خلاص <bdi dir=\"ltr\">(L2)</bdi>.",
+  "بييجي بدري وبيساعدك تخطط للـ primary وتدعمه <bdi dir=\"ltr\">(L2)</bdi>."
+ ]
+]);
+AR.hci.lectures[3].quiz.splice(24, 0, ...[
+ [
+  "إجابة صح. الـ cognition بيغطي التفكير والتذكر والتعلم والـ decision-making والقراية والكلام والكتابة <bdi dir=\"ltr\">(L3)</bdi>.",
+  "التلاتة موجودين في لستة المحاضرة عن الـ cognition <bdi dir=\"ltr\">(L3)</bdi>."
+ ],
+ [
+  "إجابة صح. توصية الـ attention: نظّم المعلومات عشان تشد انتباه الـ user، مثلاً بالـ perceptual boundaries (windows) والـ colors <bdi dir=\"ltr\">(L3, Attention)</bdi>.",
+  "المحاضرة ذاكرة الـ colors مع الـ perceptual boundaries (windows) كطرق تشد الانتباه <bdi dir=\"ltr\">(L3)</bdi>."
+ ],
+ [
+  "الـ slide بتقول <bdi dir=\"ltr\">\"audio and/or visual senses\"</bdi>، يعني السمع كمان محسوب <bdi dir=\"ltr\">(L3)</bdi>.",
+  "إجابة صح. الـ attention بيشمل السمع و/أو البصر <bdi dir=\"ltr\">(L3)</bdi>."
+ ],
+ [
+  "إجابة صح. دي من الـ implications بتاعة الـ perception: الـ text يتقري بسهولة، والـ icons سهل تتميّز وتتقري <bdi dir=\"ltr\">(L3)</bdi>.",
+  "دي جملة الـ slide بالحرف تحت الـ perception <bdi dir=\"ltr\">(L3)</bdi>."
+ ]
+]);
+AR.hci.lectures[4].quiz.splice(35, 0, ...[
+ [
+  "إجابة صح. الـ slide بتقول إن كل دول فيهم reflective cognition: بتفكر هتعمل إيه، وإيه الـ options، وإيه النتايج <bdi dir=\"ltr\">(L4)</bdi>.",
+  "دي أول جملة في الـ slide بتاعة الأربعة دول <bdi dir=\"ltr\">(L4)</bdi>."
+ ],
+ [
+  "حوالي 7 دي نصيحة مفيدة مش قانون. المحاضرة نفسها بتشكك في القاعدة، والـ icons بتتشاف مش بتتحفظ <bdi dir=\"ltr\">(L4)</bdi>.",
+  "إجابة صح. كلمة \"must never\" قوية زيادة. الـ slide اللي عنوانها <bdi dir=\"ltr\">\"The problem with the classic 7 ± 2\"</bdi> بتسأل بس هل نحط 7 icons على الـ tool bar، وهل ده استخدام كويس للنظرية. حد الـ Miller عن اللي الناس بتفتكره، والـ icons قدام عين الـ user فبيتعرف عليها ومش محتاج يفتكرها <bdi dir=\"ltr\">(L4)</bdi>."
+ ]
+]);
+AR.hci.lectures[5].quiz.splice(18, 0, ...[
+ [
+  "إجابة صح. دي خانة الـ drawback في جدول المقارنة: الـ secondary data ممكن تبقى قديمة أوي أو مش specific كفاية <bdi dir=\"ltr\">(L5)</bdi>.",
+  "ده العيب المكتوب في جدول المحاضرة بالظبط. الميزة بتاعة الـ secondary إنه رخيص وسريع <bdi dir=\"ltr\">(L5)</bdi>."
+ ],
+ [
+  "النصين غلط: الـ slide بتقول إنها غالباً online وسهل تتعمل <bdi dir=\"ltr\">(L5)</bdi>.",
+  "إجابة صح. الـ surveys غالباً بتتعمل online وسهل تتعمل، وكمان من أرخص الطرق <bdi dir=\"ltr\">(L5)</bdi>."
+ ]
+]);
+AR.hci.lectures[7].quiz.splice(7, 0, ...[
+ [
+  "3 قليل. اللستة: <bdi dir=\"ltr\">who, what, where, when, why, how</bdi> <bdi dir=\"ltr\">(L7)</bdi>.",
+  "4 قليل. اللستة: <bdi dir=\"ltr\">who, what, where, when, why, how</bdi> <bdi dir=\"ltr\">(L7)</bdi>.",
+  "ده الفخ: 5 كلمات بس بتبدأ بحرف W، والمحاضرة بتعدّ <bdi dir=\"ltr\">\"how\"</bdi> معاهم فيبقوا 6 <bdi dir=\"ltr\">(L7)</bdi>.",
+  "إجابة صح. الـ Joyner بيقول ركّز على الـ <bdi dir=\"ltr\">6 Ws</bdi>: <bdi dir=\"ltr\">who, what, where, when, why, how</bdi> <bdi dir=\"ltr\">(L7)</bdi>."
+ ]
+]);
+AR.hci.lectures[9].quiz.splice(10, 0, ...[
+ [
+  "إجابة صح. الـ progress bar بيبيّن الـ user فين وفاضله إيه في طريق خطواته ثابتة. الـ breadcrumbs بتبيّن هو فين بس <bdi dir=\"ltr\">(L9)</bdi>.",
+  "دي جملة المحاضرة عن الـ progress bar. الـ breadcrumbs هي اللي بتبيّن هو فين بس <bdi dir=\"ltr\">(L9)</bdi>."
+ ],
+ [
+  "الترتيب معكوس. الـ hi-fi مش ممكن في الأول لأن تفاصيل كتير لسه متحددتش <bdi dir=\"ltr\">(L9)</bdi>.",
+  "إجابة صح. معكوسة: بنبدأ بالـ lo-fi وننقل للـ hi-fi مع تقدم الـ design <bdi dir=\"ltr\">(L9)</bdi>."
+ ],
+ [
+  "الـ wireframe بييجي بدري ومفيهوش ألوان ولا fonts. الشكل النهائي ده الـ hi-fi <bdi dir=\"ltr\">(L9)</bdi>.",
+  "إجابة صح. الـ wireframe رسم تخطيطي للـ outline الأساسي بتاع الشاشة: خطوط وأشكال بسيطة وشوية text، من غير ألوان ولا font styles <bdi dir=\"ltr\">(L9)</bdi>.",
+  "ده رسم على ورق أو في tool زي Figma، مفيش برمجة <bdi dir=\"ltr\">(L9)</bdi>.",
+  "بيوضح شاشة، مش الـ data متخزنة إزاي <bdi dir=\"ltr\">(L9)</bdi>."
+ ]
+]);
+AR.hci.lectures[10].quiz.splice(7, 0, ...[
+ [
+  "العكس: إن شكل الـ alerts يتغير هو اللي بيلخبط الـ users <bdi dir=\"ltr\">(L10)</bdi>.",
+  "الـ consistency عشان الـ user يتعرف عليها، ملهاش علاقة بالسرعة <bdi dir=\"ltr\">(L10)</bdi>.",
+  "إجابة صح. الـ alert messages لازم تبقى شبه بعض في الموقع كله: متغيرش اللون ولا الـ style ولا المكان، عشان الـ user يعرفها على طول <bdi dir=\"ltr\">(L10)</bdi>.",
+  "الـ alert الثابت بيحافظ على شكله ومكانه، مش بيغير الـ layout <bdi dir=\"ltr\">(L10)</bdi>."
  ]
 ]);

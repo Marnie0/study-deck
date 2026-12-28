@@ -72,6 +72,7 @@ function start() {
   // the 2026/27 final was added on top of the OS past papers: keep the paper a returning student had open, once
   if (!store.get('ospapers27', 0)) { const p = store.get('paper:os', 0); if (p > 0) store.set('paper:os', p + 1); store.set('ospapers27', 1); }
   if (!store.get('qapapers27', 0)) { const p = store.get('paper:qa', 0); if (p > 0) store.set('paper:qa', p + 1); store.set('qapapers27', 1); } // the same for Quality
+  if (!store.get('hcipapers27', 0)) { const p = store.get('paper:hci', 0); if (p > 0) store.set('paper:hci', p + 1); store.set('hcipapers27', 1); } // and HCI
   // HCI was renumbered (this term's lectures 1–4 came first, last year's 1–9 became 5–13): move saved HCI progress with it, once
   (function moveHciProgress() {
     try {
@@ -571,7 +572,7 @@ function start() {
         <h2>${v.title}</h2>
         <p>${v.ann.en}</p>
         <p className="vt-ar" dir="rtl" lang="ar">${v.ann.ar}</p>
-        <div className="ann-go"><button className="ann-main" onClick=${() => play(0)}>▶ Watch the review</button>${(v.ann.jump || []).map(([t, n]) => html`<button key=${t} onClick=${() => play(t)}><i>${mmss(t)}</i>${n}</button>`)}</div>
+        <div className="ann-go"><button className="ann-main" onClick=${() => play(0)}>▶ ${v.kind === 'exam' ? 'Watch the solutions' : 'Watch the review'}</button>${(v.ann.jump || []).map(([t, n]) => html`<button key=${t} onClick=${() => play(t)}><i>${mmss(t)}</i>${n}</button>`)}</div>
       </div>
     </section>`;
   }
