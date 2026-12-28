@@ -2319,6 +2319,348 @@
           ]
         ]
       }
+    ],
+    "mm": [
+      {
+        "file": "MM-L1-Introduction.mp4",
+        "added": "2026-12-28",
+        "title": "Lecture 1 · Introduction to Multimedia",
+        "ar": "المحاضرة 1 · Introduction to Multimedia",
+        "lecs": [
+          1
+        ],
+        "hf": [
+          1
+        ],
+        "min": 12,
+        "chapters": [
+          [
+            0,
+            "Lecture 1: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            21.3,
+            "What is multimedia?",
+            "التعريف الأول"
+          ],
+          [
+            49.1,
+            "General definition",
+            "التعريف العام"
+          ],
+          [
+            68.5,
+            "Multimedia applications",
+            "الـ multimedia application"
+          ],
+          [
+            97.3,
+            "Hypertext",
+            "الـ hypertext"
+          ],
+          [
+            120,
+            "Hypermedia",
+            "الـ hypermedia"
+          ],
+          [
+            139.9,
+            "Multimedia system",
+            "الـ multimedia system"
+          ],
+          [
+            161.2,
+            "4 characteristics of a multimedia system",
+            "الخصائص الأربعة"
+          ],
+          [
+            190.8,
+            "The main challenges",
+            "التحديات"
+          ],
+          [
+            219.1,
+            "Sequencing and synchronisation",
+            "الـ sequencing والـ synchronisation"
+          ],
+          [
+            250.1,
+            "Key issues",
+            "الـ key issues"
+          ],
+          [
+            277.5,
+            "8 desirable features",
+            "المواصفات المطلوبة"
+          ],
+          [
+            316.4,
+            "5 components of a multimedia system",
+            "مكونات النظام"
+          ],
+          [
+            346.6,
+            "Text and graphics",
+            "الـ text والـ graphics"
+          ],
+          [
+            375.8,
+            "Images: a grid of pixels",
+            "الـ images"
+          ],
+          [
+            397.5,
+            "Image size",
+            "حجم الصورة"
+          ],
+          [
+            424.4,
+            "Quick problem · Try it",
+            "مسألة سريعة"
+          ],
+          [
+            445.9,
+            "Quick problem · The answer",
+            "الحل"
+          ],
+          [
+            464,
+            "Audio and its size",
+            "الـ audio"
+          ],
+          [
+            496,
+            "Video and its size",
+            "الـ video"
+          ],
+          [
+            526.5,
+            "Lossless and lossy",
+            "Lossless و lossy"
+          ],
+          [
+            556.7,
+            "Compression via synthesis",
+            "Compression via synthesis"
+          ],
+          [
+            579.8,
+            "True or False from the exams",
+            "صح وغلط"
+          ],
+          [
+            596.7,
+            "True or False: the answers",
+            "صح وغلط · الحل"
+          ],
+          [
+            619.4,
+            "MCQ from the exams",
+            "اختياري"
+          ],
+          [
+            637.8,
+            "MCQ: the answers",
+            "اختياري · الحل"
+          ],
+          [
+            654,
+            "Essay: characteristics and challenges",
+            "السؤال المقالي"
+          ],
+          [
+            677.6,
+            "Essay: the answer",
+            "المقالي · الإجابة"
+          ],
+          [
+            696.5,
+            "Summary of Lecture 1",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      },
+      {
+        "file": "MM-L2-Signals-Filters-Fourier.mp4",
+        "added": "2026-12-28",
+        "title": "Lecture 2 · Signals, Filters and the Fourier Transform",
+        "ar": "المحاضرة 2 · Signals, Filters and the Fourier Transform",
+        "lecs": [
+          2
+        ],
+        "hf": [
+          2
+        ],
+        "min": 13,
+        "chapters": [
+          [
+            0,
+            "Lecture 2: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            23.2,
+            "Frequency and period",
+            "الـ frequency والـ period"
+          ],
+          [
+            49.1,
+            "Three quantities describe a sine wave",
+            "تلات حاجات بتوصف الموجة"
+          ],
+          [
+            69,
+            "Phase",
+            "الـ phase"
+          ],
+          [
+            91.7,
+            "The sampled sine wave",
+            "الـ sampled sine wave"
+          ],
+          [
+            124.2,
+            "Exam problem: frequency and phase · Try it",
+            "مسألة فاينال"
+          ],
+          [
+            145.2,
+            "Exam problem: frequency and phase · The answer",
+            "الحل"
+          ],
+          [
+            180,
+            "Why decibels?",
+            "ليه الـ decibel"
+          ],
+          [
+            208.3,
+            "Power or amplitude?",
+            "حساب الـ decibel"
+          ],
+          [
+            231.5,
+            "Signal-to-noise ratio and bits",
+            "الـ SNR والـ bits"
+          ],
+          [
+            258.4,
+            "Three building blocks",
+            "التلات blocks"
+          ],
+          [
+            283.4,
+            "A complete example, sample by sample",
+            "مثال كامل"
+          ],
+          [
+            320,
+            "What is a filter?",
+            "يعني إيه filter"
+          ],
+          [
+            345.9,
+            "FIR filters",
+            "الـ FIR"
+          ],
+          [
+            367.7,
+            "IIR filters",
+            "الـ IIR"
+          ],
+          [
+            388.1,
+            "Impulse response",
+            "ليه finite و infinite"
+          ],
+          [
+            409.4,
+            "Time domain and frequency domain",
+            "الـ time والـ frequency domain"
+          ],
+          [
+            433.9,
+            "Any signal is a sum of sine waves",
+            "جمع الموجات"
+          ],
+          [
+            452.4,
+            "Fourier transform formulas",
+            "معادلات الـ Fourier"
+          ],
+          [
+            481.6,
+            "Magnitude and phase",
+            "الـ magnitude والـ phase"
+          ],
+          [
+            513.2,
+            "Spectrogram",
+            "الـ spectrogram"
+          ],
+          [
+            534.5,
+            "Removing noise with a low-pass filter",
+            "الـ low-pass filter"
+          ],
+          [
+            559.5,
+            "Ideal and Butterworth low-pass",
+            "الـ ideal والـ Butterworth"
+          ],
+          [
+            583.1,
+            "Other filters",
+            "باقي الـ filters"
+          ],
+          [
+            604.9,
+            "Convolution: slide and measure the overlap",
+            "الـ convolution"
+          ],
+          [
+            625.3,
+            "The convolution theorem",
+            "الـ convolution theorem"
+          ],
+          [
+            647.5,
+            "True or False from the finals",
+            "صح وغلط"
+          ],
+          [
+            664.4,
+            "True or False: the answers",
+            "صح وغلط · الحل"
+          ],
+          [
+            685.2,
+            "MCQ from the finals",
+            "اختياري"
+          ],
+          [
+            701.6,
+            "MCQ: the answers",
+            "اختياري · الحل"
+          ],
+          [
+            717.8,
+            "Likely essay: compare FIR and IIR",
+            "سؤال مقالي متوقع"
+          ],
+          [
+            736.1,
+            "Likely essay: the answer",
+            "المقالي · الإجابة"
+          ],
+          [
+            757.9,
+            "Summary of Lecture 2",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      }
     ]
   }
 }
