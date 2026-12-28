@@ -7,7 +7,7 @@
 // Every number in the "Be the disk calculator" drill was worked by hand twice and checked with node (bytes throughout, as the notes;
 // 1 MB = 1024 × 1024 B only for the notes' ≈ 195.3 MB): 7 platters, 30,720 B, 430,080 B, 5000 cylinders, 2,150,400,000 B;
 // 23,040,000 B, 120 and 1680 records, 750 tracks, 53.57 (‡ 54) cylinders; 1300 B, ⌊15.38⌋ = 15 → 150, 6300 B, ⌊3.17⌋ = 3 → 180;
-// 6 ms, 3 ms, 6/170 ≈ 0.035 ms, 11.035 ms; 16.67 ms, 8.33 ms, 12,800 B, 204,800,000 B; and Quiz (2)(c) 28 + 5593 + 400,000 = 405,621 ms.
+// 6 ms, 3 ms, 6/170 ≈ 0.035 ms, 11.035 ms; 16.67 ms, 8.33 ms, 12,800 B, 204,800,000 B; and Quiz (2)(c) from the model answer: 50 + 8.3 + 333.4 × 800 = 266,778 ms.
 (function () {
   const H = window.HF; H.chapters.fp = H.chapters.fp || {};
   const { html } = H.K; const { useState, useEffect } = React; const calm = H.K.calm;
@@ -598,21 +598,17 @@
             ['الـ arm بيروح للـ cylinder الصح', 0],
             ['بنستنى الـ sector ييجي تحت الـ head', 1],
             ['الـ head بيعدي على الـ block', 2],
-            ['أكبر تكلفة في التلاتة', 0],
-            ['أقله صفر وأكبره لفة كاملة', 1],
+            ['أكبر تكلفة: حوالي <bdi dir="ltr">30 ms</bdi> في المتوسط', 0],
+            ['من صفر للفة كاملة، والمتوسط نص لفة', 1],
             ['وقت اللفة ÷ عدد الـ sectors في الـ track', 2],
-            ['عادةً <bdi dir="ltr">30 ms</bdi> في المتوسط', 0],
-            ['المتوسط نص لفة', 1],
             ['بيتلغي لو الداتا كلها على cylinder واحد', 0]
           ] : [
             ['The arm moves to the right cylinder', 0],
             ['Waiting for the sector to arrive', 1],
             ['The head passes over the block', 2],
-            ['The largest of the three costs', 0],
-            ['Min 0, max one revolution', 1],
+            ['The largest cost: typically 30 ms', 0],
+            ['Min 0, max one revolution, average half', 1],
             ['Revolution time / sectors per track', 2],
-            ['Typically 30 ms on average', 0],
-            ['Its average is half a revolution', 1],
             ['Avoided if the data is on one cylinder', 0]
           ]} />
         `, { sec: t('Exercise: which wait?', 'تمرين: أنهي انتظار؟') }),
@@ -640,13 +636,13 @@
 
         // 34 · quiz (2) part (c)
         page(html`
-          <${H2}>${t('Quiz (2), part (c): read the whole disk ‡', 'الـ Quiz (2)، الجزء (c): اقرا الـ disk كله ‡')}</${H2}>
-          <${P} small=${true}>${X('Same disk (20 surfaces, 800 tracks/surface, 3600 rpm; seek 7 ms track-to-track, 28 ms average, 50 ms max). Read it all, <b>one cylinder at a time</b>: 800 cylinders × 20 tracks. The slide gives no answer, so the notes assume:',
-            'نفس الـ disk (فيه 20 surface و800 track في كل surface، والسرعة <bdi dir="ltr">3600 rpm</bdi>، والـ seek بـ <bdi dir="ltr">7 ms</bdi> للـ track اللي جنبه و<bdi dir="ltr">28 ms</bdi> في المتوسط). هنقراه كله <b>cylinder ورا التاني</b>، يعني 800 cylinder في 20 track. والسلايد مفيهاش إجابة، فالنوتس بتفترض:')}</${P}>
-          ${li(A ? ['كل track بياخد average latency + لفة كاملة:<span class="ltr">8.33 + 16.67 = 25 ms</span>', 'فالـ cylinder بياخد:<span class="ltr">20 × 25 = 500 ms</span>', 'وفيه average seek واحد (<bdi dir="ltr">28 ms</bdi>) لأول cylinder، وبعده 799 seek بـ <bdi dir="ltr">7 ms</bdi>.']
-            : ['each track costs average latency + one full revolution = 8.33 + 16.67 = 25 ms, so one cylinder = 20 × 25 = 500 ms;', 'one average seek (28 ms) to reach the first cylinder, then 799 track-to-track seeks (7 ms).'])}
-          <${Code} lines=${['28 + 799×7 + 800×500', '= 28 + 5,593 + 400,000', '= 405,621 ms ≈ 405.6 s']} />
-          <${Hand} red=${true}>${t('In the exam, write your assumptions down: the slide gives no answer.', 'في الامتحان اكتب افتراضاتك: السلايد مفيهاش إجابة.')}</${Hand}>
+          <${H2}>${t('Quiz (2), part (c): read the whole disk', 'الـ Quiz (2)، الجزء (c): اقرا الـ disk كله')}</${H2}>
+          <${P} small=${true}>${X('Same disk (20 surfaces, 800 tracks/surface, 3600 rpm; seek 28 ms average, 50 ms max), <b>one cylinder at a time</b>. The model answer reads <b>continuously</b>, so the latency is added <b>only once</b>:',
+            'نفس الـ disk (فيه 20 surface و 800 track في كل surface، والـ seek بـ <bdi dir="ltr">28 ms</bdi> في المتوسط و <bdi dir="ltr">50 ms</bdi> بحد أقصى)، <b>cylinder ورا التاني</b>. الـ model answer بيقرا <b>من غير ما يقف</b>، فالـ latency بتتحسب <b>مرة واحدة</b>:')}</${P}>
+          <${Code} lines=${['one cylinder:', '16.67 x 20 tracks   = 333.4 ms', '28 + 8.3 + 333.4    = 369.7 ms', 'the entire disk:', '333.4 x 800         = 266,720 ms', '50 + 8.3 + 266,720  = 266.8 s', '                    = 4.4 minutes']} />
+          <${P} small=${true}>${X('One cylinder: the <b>average</b> seek. The entire disk: the <b>maximum</b>.', 'الـ cylinder الواحد: الـ <b>average</b> seek. والـ disk كله: الـ <b>maximum</b>.')}</${P}>
+          <${Box} kind="watch"><p className="hf-p small">${X('‡ In part (b) the model answer writes "1.6 GB". 204,800,000 <b>bytes</b> is ≈ 195.3 MB; 1.6 is the number of giga<b>bits</b>.', '‡ في الجزء (b) الـ model answer كاتب "1.6 GB". الرقم ده بالـ <b>bytes</b> حوالي <bdi dir="ltr">195.3 MB</bdi>، والـ 1.6 هي giga<b>bits</b>.')}</p></${Box}>
+          <${Hand} red=${true}>${t('write: "continuous read, latency once"', 'اكتب الافتراض: القراية متواصلة والـ latency مرة واحدة')}</${Hand}>
         `),
 
         // 35 · disk as a bottleneck

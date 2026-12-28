@@ -1,5 +1,5 @@
 // Head First final revision for File Processing (built on hf.js), English + Egyptian Arabic, same pages in both.
-// The whole course (Lectures 1–5) in one sitting, built around what the papers ask. This course has no past finals on the site:
+// The whole course (Lectures 1–7) in one sitting, built around what the papers ask. There is one full-course exam on the site (May 2023, Question 1):
 // the anatomy and the hot list come from the three Midterm 2022/23 models and the Midterm 2026/27 (counted with a node script
 // from COURSES.fp.exams), and from the lectures. The worked problems use the papers' own numbers (labelled with the paper) and a
 // fresh variant of ours for each. Every number was worked by hand and checked with node:
@@ -16,7 +16,7 @@
 // RRN (ours, 64-byte records): 448, 15, 32 records, last RRN 31, −64, 640. Bytes (ours): fixed 19, length indicators 18, delimiters 15,
 //   keyword 27, method 3 indicator 14.
 // Arabic follows the site's rules (see hf-compiler.js). Analogies, time plans, practice numbers and advice marked as ours.
-// lectures: [1, 2, 3, 4, 5]
+// lectures: [1, 2, 3, 4, 5, 6, 7]
 (function () {
   const H = window.HF; H.chapters.fp = H.chapters.fp || {};
   const { html } = H.K; const { useState, useEffect } = React; const calm = H.K.calm;
@@ -40,17 +40,17 @@
 .hfb .hf-fpF-rnote b{ color:var(--hf-red); }
 .hfb .hf-fpF-map{ position:relative; }
 .hfb .hf-fpF-stops{ position:relative; display:grid; gap:6px; }
-.hfb .hf-fpF-rail{ position:absolute; inset-inline-start:14px; top:33px; height:288px; width:3px; background:var(--hf-grey2); border-radius:2px; }
-.hfb .hf-fpF-ring{ position:absolute; inset-inline-start:-5px; top:12px; width:42px; height:42px; box-sizing:border-box; border-radius:50%; border:3px solid var(--hf-k); transition:transform .6s cubic-bezier(.3,.7,.2,1); pointer-events:none; z-index:2; }
+.hfb .hf-fpF-rail{ position:absolute; inset-inline-start:14px; top:23px; height:312px; width:3px; background:var(--hf-grey2); border-radius:2px; }
+.hfb .hf-fpF-ring{ position:absolute; inset-inline-start:-5px; top:2px; width:42px; height:42px; box-sizing:border-box; border-radius:50%; border:3px solid var(--hf-k); transition:transform .6s cubic-bezier(.3,.7,.2,1); pointer-events:none; z-index:2; }
 .hfb .hf-fpF-ring.calm{ transition:none; }
-.hfb .hf-fpF-stop{ position:relative; z-index:1; height:66px; display:grid; grid-template-columns:32px minmax(0,1fr); gap:7px; align-items:center; text-align:start; padding:0; margin:0; padding-inline-end:40px; border:0; background:none; cursor:pointer; color:var(--ink); font:inherit; }
+.hfb .hf-fpF-stop{ position:relative; z-index:1; height:46px; display:grid; grid-template-columns:32px minmax(0,1fr); gap:7px; align-items:center; text-align:start; padding:0; margin:0; padding-inline-end:40px; border:0; background:none; cursor:pointer; color:var(--ink); font:inherit; }
 .hfb .hf-fpF-stop > b{ width:32px; height:32px; box-sizing:border-box; border-radius:50%; display:grid; place-items:center; font:800 14px/1 var(--mono); background:var(--paper); border:2px solid var(--hf-line); color:var(--ink); transition:background .4s, color .4s; }
 .hfb .hf-fpF-stop.hf-fpF-on > b{ background:var(--hf-k); border-color:var(--hf-k); color:#fff; }
-.hfb .hf-fpF-stop > span{ display:block; height:62px; box-sizing:border-box; overflow:hidden; border:1.5px solid var(--faint); border-radius:8px; padding:4px 8px; background:var(--paper); transition:border-color .4s, box-shadow .4s; }
+.hfb .hf-fpF-stop > span{ display:block; height:44px; box-sizing:border-box; overflow:hidden; border:1.5px solid var(--faint); border-radius:8px; padding:4px 8px; background:var(--paper); transition:border-color .4s, box-shadow .4s; }
 .hfb .hf-fpF-stop.hf-fpF-on > span{ border-color:var(--hf-k); box-shadow:3px 3px 0 var(--hf-grey2); }
 .hfb .hf-fpF-stop > span strong{ display:block; font:800 14px/1.2 var(--body); color:var(--ink); }
 .hfb .hf-fpF-stop > span em{ display:block; font:500 13px/1.25 var(--body); font-style:normal; color:var(--graphite); margin-top:1px; }
-.hfb .hf-fpF-links{ position:absolute; inset-inline-end:0; top:0; width:40px; height:354px; overflow:visible; }
+.hfb .hf-fpF-links{ position:absolute; inset-inline-end:0; top:0; width:40px; height:358px; overflow:visible; }
 .hfb.hf-ar .hf-fpF-links{ transform:scaleX(-1); }
 .hfb .hf-fpF-links path{ fill:none; stroke:var(--faint); stroke-width:2; transition:stroke .4s; }
 .hfb .hf-fpF-links path.hf-fpF-hot{ stroke:var(--hf-k); stroke-width:2.6; }
@@ -197,7 +197,9 @@
     [2, 'The hard disk', 'الـ hard disk'],
     [3, 'Fields and records', 'الـ fields والـ records'],
     [4, 'Heap and sorted files', 'الـ heap والـ sorted files'],
-    [5, 'Hashing', 'الـ hashing']
+    [5, 'Hashing', 'الـ hashing'],
+    [6, 'Indexing', 'الـ indexing'],
+    [7, 'ISAM, B-tree, B+ tree', 'الـ ISAM والـ B-tree والـ B+ tree']
   ];
   function Rate({ at }) {
     const ar = useAr();
@@ -218,19 +220,23 @@
 
   /* ── the course map: every lecture a stop, a ring that travels along them, arcs for the ideas that connect ── */
   const STOPS = [
-    { t: ['Files & C/C++ I/O', 'الـ Files والـ I/O في C/C++‎'], d: ['Tell physical from logical files; open, read, write, close; pick the mode.', 'تفرّق بين الـ physical والـ logical file، وتفتح وتقرا وتكتب وتقفل، وتختار الـ mode.'],
+    { t: ['Files & C/C++ I/O', 'الـ Files والـ I/O في C/C++‎'], d: ['Physical or logical; pick the mode.', 'الـ physical والـ logical، والـ mode.'],
       u: ['Comes back in L3 (fseek, seekg, the copy and update code) and in L2 (the OS works with sectors, the DBMS with blocks).', 'بيرجع في L3 (الـ fseek والـ seekg وكود الـ copy والـ update)، وفي L2 (الـ OS بيشتغل بالـ sectors، والـ DBMS بالـ blocks).'] },
-    { t: ['The hard disk', 'الـ hard disk'], d: ['Name the parts; compute capacity, records per track and access time.', 'تعرف الأجزاء، وتحسب الـ capacity والـ records في الـ track والـ access time.'],
+    { t: ['The hard disk', 'الـ hard disk'], d: ['Capacity, records, access time.', 'الـ capacity والـ access time.'],
       u: ['One disk access = seek + rotational delay + transfer. L4 prices every operation in page reads and writes (D).', 'الـ disk access الواحد فيه seek وrotational delay وtransfer. وL4 بيحسب كل operation بقرايات وكتابات الـ pages (D).'] },
-    { t: ['Fields & records', 'الـ fields والـ records'], d: ['Count a record\'s bytes in each structure; jump with RRN × size and fseek.', 'تعد bytes الـ record في كل structure، وتنط بـ <bdi dir="ltr">RRN × size</bdi> والـ fseek.'],
+    { t: ['Fields & records', 'الـ fields والـ records'], d: ['Count bytes; jump with RRN × size.', 'تعد الـ bytes وتنط بالـ RRN.'],
       u: ['Sequential search O(n) against direct access O(1): L4 and L5 turn these into costs.', 'الـ sequential search بـ <bdi dir="ltr">O(n)</bdi> قصاد الـ direct access بـ <bdi dir="ltr">O(1)</bdi>، وL4 وL5 بيحوّلوهم لتكاليف.'] },
-    { t: ['Heap & sorted files', 'الـ heap والـ sorted files'], d: ['Write every cost in the table and say where it comes from.', 'تكتب كل تكلفة في الجدول، وتقول جاية منين.'],
+    { t: ['Heap & sorted files', 'الـ heap والـ sorted files'], d: ['Every cost in the table, and why.', 'كل تكلفة في الجدول وليه.'],
       u: ['Uses L2\'s page reads and L3\'s searches; L5 adds the hashed column.', 'بيستخدم قرايات الـ pages من L2 والـ searches من L3، وL5 بيزوّد عمود الـ hashed.'] },
-    { t: ['Hashing', 'الـ hashing'], d: ['Run the hash function by hand; spot synonyms; price a hashed file.', 'تشغّل الـ hash function بإيدك، وتطلّع الـ synonyms، وتحسب تكلفة الـ hashed file.'],
-      u: ['Finishes L4\'s table: one address computation, one page read, O(1).', 'بيكمّل جدول L4: حسبة address واحدة وقراية page واحدة، يعني <bdi dir="ltr">O(1)</bdi>.'] }
+    { t: ['Hashing', 'الـ hashing'], d: ['Hash by hand; resolve collisions.', 'تحسب h(k) وتحل الـ collisions.'],
+      u: ['Finishes L4\'s table: one address computation, one page read, O(1).', 'بيكمّل جدول L4: حسبة address واحدة وقراية page واحدة، يعني <bdi dir="ltr">O(1)</bdi>.'] },
+    { t: ['Indexing', 'الـ indexing'], d: ['Block accesses with an index.', 'الـ block accesses بالـ index.'],
+      u: ['L4\'s binary search moves into a small sorted table: ⌈log₂ b(i)⌉ + 1.', 'الـ binary search بتاع L4 بقى في جدول صغير مترتب، وبعده access واحد للداتا.'] },
+    { t: ['ISAM, B-tree, B+ tree', 'الـ ISAM والـ B-tree والـ B+ tree'], d: ['Draw inserts and deletes.', 'ترسم الإضافة والمسح.'],
+      u: ['An index on L6\'s index, again and again, until it is a tree with few levels.', 'index على الـ index بتاع L6 كذا مرة، لحد ما يبقى tree بـ levels قليلة.'] }
   ];
-  const LINKS = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]];
-  const RH = 66, RG = 6, cy = i => i * (RH + RG) + RH / 2;
+  const LINKS = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [5, 6]];
+  const RH = 46, RG = 6, cy = i => i * (RH + RG) + RH / 2;
   function CourseMap() {
     const ar = useAr();
     const [a, setA] = useState(0);
@@ -243,7 +249,7 @@
         <i className=${'hf-fpF-ring' + (calm() ? ' calm' : '')} style=${{ transform: 'translateY(' + a * (RH + RG) + 'px)' }}></i>
         ${STOPS.map((s, i) => html`<button key=${i} className=${'hf-fpF-stop' + (i === a ? ' hf-fpF-on' : '')} aria-pressed=${String(i === a)} onClick=${() => { setA(i); setPin(true); }}>
           <b>${i + 1}</b><span><strong>${ar ? s.t[1] : s.t[0]}</strong><em>${T(ar ? s.d[1] : s.d[0])}</em></span></button>`)}
-        <svg className="hf-fpF-links" viewBox="0 0 40 354" aria-hidden="true">${LINKS.map(([p, q], k) => { const r = 9 + 8 * (q - p); return html`<path key=${k} className=${p === a || q === a ? 'hf-fpF-hot' : ''} d=${'M2 ' + cy(p) + ' C' + (2 + r * 1.6) + ' ' + cy(p) + ' ' + (2 + r * 1.6) + ' ' + cy(q) + ' 2 ' + cy(q)} />`; })}</svg>
+        <svg className="hf-fpF-links" viewBox="0 0 40 358" aria-hidden="true">${LINKS.map(([p, q], k) => { const r = 9 + 8 * (q - p); return html`<path key=${k} className=${p === a || q === a ? 'hf-fpF-hot' : ''} d=${'M2 ' + cy(p) + ' C' + (2 + r * 1.6) + ' ' + cy(p) + ' ' + (2 + r * 1.6) + ' ' + cy(q) + ' 2 ' + cy(q)} />`; })}</svg>
       </div>
       <p className="hf-fpF-uses" key=${a}>${T((ar ? '<b>اللي بيربطه:</b> ' : '<b>How it connects:</b> ') + (ar ? st.u[1] : st.u[0]))}</p>
     </div>`;
@@ -623,9 +629,8 @@
           <${H2}>${t('How to use this book', 'إزاي تستخدم الكتاب ده')}</${H2}>
           <div className="hf-howto hf-in">
             <div className="row"><span className="mk">1</span><span>${X('<b>Rate yourself</b> below, honestly. Shaky lectures first.', '<b>قيّم نفسك</b> تحت بصراحة. المحاضرات المهزوزة الأول.')}</span></div>
-            <div className="row"><span className="mk">2</span><span>${X('<b>The big picture</b> and <b>what the exam asks</b>: four pages.', '<b>الصورة الكبيرة</b> و<b>الامتحان بيسأل في إيه</b>: أربع صفحات.')}</span></div>
-            <div className="row"><span className="mk">3</span><span>${X('<b>Each lecture</b> in 3 or 4 pages: must-know, its figure, its trap, a quick check.', '<b>كل محاضرة</b> في 3 أو 4 صفحات: اللي لازم تعرفه، والرسمة، والفخ، وتمرين سريع.')}</span></div>
-            <div className="row"><span className="mk">4</span><span>${X('<b>The problems that always come up</b>, pen in hand. Then the exam corner, exam day, and the bullet points the night before.', '<b>المسائل اللي بتيجي كل مرة</b>، والقلم في إيدك. وبعدين ركن الامتحان، ويوم الامتحان، والخلاصة بليل قبلها.')}</span></div>
+            <div className="row"><span className="mk">2</span><span>${X('<b>Each lecture</b>: must-know, figure, trap, quick check.', '<b>كل محاضرة</b>: المهم، والرسمة، والفخ، وتمرين.')}</span></div>
+            <div className="row"><span className="mk">3</span><span>${X('<b>The problems</b> with a pen, then the exam corner.', '<b>المسائل</b> بالقلم، وبعدين ركن الامتحان.')}</span></div>
           </div>
           <${H2}>${t('How ready am I?', 'أنا جاهز قد إيه؟')}</${H2}>
           <${Rate} at=${at} />
@@ -636,7 +641,7 @@
           <div className="hf-open hf-in"><div className="hf-chap"><span className="n">★</span><span className="t">${A ? html`المراجعة النهائية<br/>File Processing` : html`Final revision<br/>File Processing`}</span></div>
             <${Gap} h=${8} /><${H1}>${t('Fewer Trips to the Disk', 'مشاوير أقل للـ Disk')}</${H1}>
             <p className="hf-hand" style=${{ marginTop: '4px' }}>${t('the whole course, the way the exam asks it', 'الكورس كله، بالطريقة اللي الامتحان بيسأل بيها')}</p></div>
-          <${Talk} who="dev">${t('Five lectures, one final, a few days left. Where do I even start?', 'خمس محاضرات وامتحان واحد وكام يوم. أبدأ منين أصلًا؟')}</${Talk}>
+          <${Talk} who="dev">${t('Seven lectures, one final, a few days left. Where do I even start?', 'سبع محاضرات وامتحان واحد وكام يوم. أبدأ منين أصلًا؟')}</${Talk}>
           <${Talk} who="disk" flip=${true}>${X('With me. The course\'s goal is to get your data with <b>as few disk accesses as possible</b>. Every lecture is a way to make me move less.', 'معايا أنا. هدف الكورس إنك تجيب الداتا بـ <b>أقل عدد disk accesses ممكن</b>. وكل محاضرة طريقة تخليني أتحرك أقل.')}</${Talk}>
           <${Talk} who="table">${t('And every question on the paper is about where I sit and what it costs to reach me.', 'وكل سؤال في الورقة عن أنا قاعد فين، والوصول ليّا بيكلّف قد إيه.')}</${Talk}>
         `),
@@ -650,28 +655,30 @@
 
         // 3 · one question, five answers
         page(html`
-          <${H2}>${t('One question, five answers', 'سؤال واحد وخمس إجابات')}</${H2}>
-          <${P} small=${true}>${X('<b>How do I reach my record?</b> Each lecture answers it a little better. Read the ladder from top to bottom:', '<b>أوصل للـ record بتاعي إزاي؟</b> كل محاضرة بتجاوب أحسن من اللي قبلها. اقرا السلم من فوق لتحت:')}</${P}>
+          <${H2}>${t('One question, better and better answers', 'سؤال واحد وكذا إجابة')}</${H2}>
+          <${P} small=${true}>${X('<b>How do I reach my record?</b> Each lecture answers it better:', '<b>أوصل للـ record بتاعي إزاي؟</b> كل محاضرة بتجاوب أحسن من اللي قبلها. اقرا السلم من فوق لتحت:')}</${P}>
           <div className="hf-fpF-ladder hf-in">
-            <div><b>L1</b><span>${X('Open the file: the <b>logical</b> name meets the <b>physical</b> file. Read, write, close.', 'تفتح الـ file: الـ <b>logical</b> name بيتربط بالـ <b>physical</b> file. وتقرا وتكتب وتقفل.')}</span></div>
             <div><b>L2</b><span>${X('One access = <b>seek + rotational delay + transfer</b>. Seek (moving the arm) costs the most.', 'الـ access الواحد = <b>seek + rotational delay + transfer</b>. والـ seek (تحريك الـ arm) هو الأغلى.')}</span></div>
             <div><b>O(n)</b><span>${X('L3: <b>sequential search</b>, read in order until a match.', 'في L3: الـ <b>sequential search</b>، تقرا بالترتيب لحد ما تلاقيه.')}</span></div>
             <div><b>log₂</b><span>${X('L4: a <b>sorted file</b>, binary search: D·log₂B + C·log₂R.', 'في L4: الـ <b>sorted file</b> بـ binary search:' + LT('D·log₂B + C·log₂R'))}</span></div>
             <div className="hf-fpF-best"><b>O(1)</b><span>${X('L3 <b>direct access</b> by RRN, and L5 <b>hashing</b>: compute the address, read one page.', 'الـ <b>direct access</b> بالـ RRN في L3، والـ <b>hashing</b> في L5: تحسب الـ address وتقرا page واحدة.')}</span></div>
+            <div><b>L6</b><span>${X('An <b>index</b>: a small sorted table, then one read.', 'الـ <b>index</b>: binary search في جدول صغير وبعده قراية واحدة.')}</span></div>
+            <div><b>L7</b><span>${X('A <b>B+ tree</b>: O(log<sub>m</sub> N), and it keeps key order.', 'الـ <b>B+ tree</b>: بـ <bdi dir="ltr">O(log<sub>m</sub> N)</bdi>، وبتحافظ على الترتيب.')}</span></div>
           </div>
           <${Grow} />
-          <${Box} kind="brain"><p className="hf-p small">${X('A heap file of B pages: how many pages does an equality search read on average? And a hashed file? Keep your answers; page 20 tells you.', 'heap file فيه B pages: الـ equality search بيقرا كام page في المتوسط؟ والـ hashed file؟ خلّي إجابتك معاك، وصفحة 20 هتقولك.')}</p></${Box}>
+          <${Box} kind="brain"><p className="hf-p small">${X('Heap file, B pages: how many does an equality search read on average? And a hashed file? Page 20 tells you.', 'الـ heap file فيه B pages: الـ equality search بيقرا كام في المتوسط؟ والـ hashed؟ صفحة 20 هتقولك.')}</p></${Box}>
         `),
 
         // 4 · anatomy of the final
         page(html`
           <${H2}>${t('Anatomy of the final', 'تشريح الامتحان النهائي')}</${H2}>
-          <${Box} kind="watch" title=${t('No past finals here', 'مفيش finals قديمة هنا')}><p className="hf-p small">${X('The site has <b>no past final papers</b> for this course. These two pages are built from the <b>four midterms</b> it has and from the lectures. The final covers <b>all 5 lectures</b>; the 2026/27 midterm stopped at Lecture 4, so expect <b>hashing</b> too.', 'الموقع <b>مفيهوش امتحانات final قديمة</b> للكورس ده. الصفحتين دول مبنيين على <b>الأربع midterms</b> اللي عندنا وعلى المحاضرات. والـ final بييجي على <b>الخمس محاضرات</b>، والـ midterm بتاع <bdi dir="ltr">2026/27</bdi> وقف عند محاضرة 4، فاستنى <b>الـ hashing</b> كمان.')}</p></${Box}>
+          <${Box} kind="watch" title=${t('What we have', 'اللي عندنا')}><p className="hf-p small">${X('Four midterms (Lectures 1 to 4 and a little hashing), and <b>Question 1 of an exam from May 2023</b>: 20 MCQs on the whole course, <b>half of them on Lectures 5 to 7</b>. The final covers <b>all 7 lectures</b>.', 'عندنا 4 midterms (على المحاضرات من 1 لـ 4 وشوية hashing)، و <b>السؤال الأول من امتحان <bdi dir="ltr">May 2023</bdi></b>: فيه 20 MCQ على المنهج كله، و <b>نصهم على محاضرات 5 و 6 و 7</b>. والـ final على <b>السبع محاضرات</b>.')}</p></${Box}>
           ${tb(A ? ['الورقة', 'الشكل'] : ['Paper', 'What it looked like'], [
             ['<bdi dir="ltr">Midterm 2022/23 A</bdi>', A ? 'ساعة، 20 درجة: 7 MCQ، وكود hash (2)، وfield structures (2)، ومسألة disk' : '1 h, 20 marks: 7 MCQ · hash function code (2) · field structures (2) · disk problem'],
             ['<bdi dir="ltr">Midterm 2022/23 B</bdi>', A ? 'ساعة، 20 درجة: 6 MCQ، وcopy من غير loops (3)، وbottleneck (2)، ومسألة disk' : '1 h, 20 marks: 6 MCQ · copy program, no loops (3) · bottleneck techniques (2) · disk problem'],
             ['<bdi dir="ltr">Midterm 2022/23 C</bdi>', A ? 'ساعة، 20 درجة: 7 MCQ، وUpdateRecord (3)، وفروق (4)، ومسألة disk' : '1 h, 20 marks: 7 MCQ · UpdateRecord by RRN (3) · differences (4) · disk problem'],
-            ['<bdi dir="ltr">Midterm 2026/27</bdi>', A ? 'أونلاين، 30 دقيقة، 20 درجة: 30 MCQ على محاضرات 1 لـ 4' : 'online, 30 min, 20 marks: 30 MCQs on Lectures 1–4']
+            ['<bdi dir="ltr">Midterm 2026/27</bdi>', A ? 'أونلاين، 30 دقيقة، 20 درجة: 30 MCQ على محاضرات 1 لـ 4' : 'online, 30 min, 20 marks: 30 MCQs on Lectures 1–4'],
+            ['<bdi dir="ltr">May 2023, Q1</bdi>', A ? 'فيه 20 MCQ بـ 20 درجة: 4 hashing، و3 index، و3 trees، والباقي L1 لـ L4' : '20 MCQs, 20 marks: 4 hashing · 3 index · 3 trees · 10 on L1–L4']
           ], ['30%', '70%'])}
           <${Hand} red=${true}>${t('every 2022/23 model: cost MCQs, code or theory, the disk problem', 'كل نماذج 2022/23: MCQ تكلفة، وكود أو نظري، ومسألة disk')}</${Hand}>
         `, { sec: t('Anatomy of the final', 'تشريح الامتحان') }),
@@ -679,7 +686,7 @@
         // 5 · the hot list
         page(html`
           <${H2}>${t('The hot list', 'الأكتر تكرارًا')}</${H2}>
-          <${P} small=${true}>${X('Counted from the four papers: how many of them asked each topic, and the bar shows how many questions (15 at most).', 'متعدّين من الأربع ورقات: كام ورقة سألت في كل موضوع، والشريط بيوضح عدد الأسئلة (أكبرها 15).')}</${P}>
+          <${P} small=${true}>${X('From the four <b>midterms</b>; the bar is the number of questions. Lectures 6 and 7 came later: expect an index problem and a tree.', 'متعدّين من الأربع <b>midterms</b>: كام ورقة سألت في كل موضوع، والشريط عدد الأسئلة. محاضرات 6 و 7 جم بعدهم: استنى مسألة index و tree ترسمها.')}</${P}>
           <${Hot} />
           <${Hand} red=${true}>${t('cost table: every paper. disk problem: every 2022/23 model', 'جدول التكلفة في كل ورقة، ومسألة الـ disk في كل نماذج 2022/23')}</${Hand}>
         `),
@@ -752,7 +759,7 @@
             <p><b>disk</b>     = cylinder × tracks/surface</p>
             <p><b>block</b>    = BF × record + overhead</p>
             <p><b>blocks</b>   = ⌊track / block⌋   <i>${t('floor', 'لتحت')}</i></p>
-            <p><b>file</b>     = records × size → ÷ track ⌈ ⌉ <i>${t('round up', 'لفوق')}</i></p>
+            <p><b>file</b>     = ⌈records × size / track⌉ <i>${t('round up', 'لفوق')}</i></p>
             <p><b>rev</b>      = 60,000 / rpm  ms</p>
             <p><b>latency</b>  = ½ rev  <i>${t('unless given', 'إلا لو مدّيهولك')}</i></p>
             <p><b>transfer</b> = n × rev / sectors per track</p>
@@ -867,12 +874,86 @@
 
         // 22 · L5 trap + quick check
         page(html`
-          <${Box} kind="watch"><p className="hf-p small">${X('Collision is the <b>event</b>, synonyms are the <b>keys</b>. And the notes don\'t teach ways to resolve collisions: a bucket simply holds one or more records. Don\'t write overflow methods that aren\'t in the course.', 'الـ collision هو <b>الحدث</b>، والـ synonyms هما <b>الـ keys</b>. والنوتس مش بتشرح طرق حل الـ collisions: الـ bucket ببساطة بيشيل record واحد أو أكتر. متكتبش طرق overflow مش في الكورس.')}</p></${Box}>
+          <${Box} kind="watch"><p className="hf-p small">${X('Collision is the <b>event</b>, synonyms are the <b>keys</b>. And read the question: "write the function" <b>multiplies</b> each pair; the hand example (fold and add) <b>joins</b> the two codes.', 'الـ collision هو <b>الحدث</b>، والـ synonyms هما <b>الـ keys</b>. واقرا السؤال كويس: لو "اكتب الـ function" <b>اضرب</b> كل pair، ولو بالإيد (fold and add) <b>الزق</b> الكودين جنب بعض.')}</p></${Box}>
           <${P} small=${true}>${X('The summary\'s check, with <code>h(k) = k mod 10</code>:', 'تمرين الـ summary، والـ function هنا:' + LT('h(k) = k mod 10'))}</${P}>
           <${Pick} id="l5syn" items=${[
             { q: '<code>h(25)</code>', o: ['2', '5', '25'], a: 1 }, { q: '<code>h(45)</code>', o: ['4', '5', '45'], a: 1 }, { q: '<code>h(26)</code>', o: ['6', '2', '5'], a: 0 },
             { q: ['25 and 45 are…', 'الـ 25 والـ 45 اسمهم…'], o: [['a collision', 'collision'], ['synonyms', 'synonyms'], ['buckets', 'buckets']], a: 1, n: ['The keys are synonyms; their meeting is the collision.', 'الـ keys هما الـ synonyms، ووقوعهم في نفس المكان هو الـ collision.'] }
           ]} />
+        `),
+
+        // L5 again: by hand, and resolving collisions
+        page(html`
+          <${H2}>${t('Lecture 5: hash and place by hand', 'محاضرة 5: احسب وحط بإيدك')}</${H2}>
+          <${Code} lines=${['2 letters: 68 x 69 = 4692 -> 692', 'fold+add:  23143 mod 19937 = 3206', '           3206 mod 101 = 75', 'middle:    453^2 = 205209 -> 52', 'radix 11:  382 mod 99 = 85', 'density:   r / (b x N)']} />
+          <${UL} items=${A ? [
+            'الـ <b>progressive overflow</b>: أول مكان فاضي بعده، وبنلف. البحث بيقف عند <b>مكان فاضي</b>.',
+            'الـ <b>chained</b>: نفس الأماكن والـ synonyms مربوطين، فالـ search length أقصر.',
+            'الـ <b>separate overflow area</b>: الـ synonyms بيسيبوا الـ primary area. ولازم لو الـ density عدّت 1.'
+          ] : [
+            '<b>Progressive overflow</b>: the next empty place, wrap around. A search stops at an <b>empty</b> place.',
+            '<b>Chained</b>: the same places, synonyms linked, so a shorter search length.',
+            '<b>Separate overflow area</b>: synonyms leave the primary area. Required when the density is above 1.'
+          ]} />
+          <${Grow} />
+          <${Hand} red=${true}>${t('average search length = sum of the accesses / number of records', 'الـ average search length = مجموع الـ accesses على عدد الـ records')}</${Hand}>
+        `),
+        page(html`
+          <${H2}>${t('Place them yourself', 'حطهم بنفسك')}</${H2}>
+          <${Fig} name="fp-probe" />
+        `),
+
+        // L6
+        page(html`
+          <${H2}>${t('Lecture 6: you must know', 'محاضرة 6: لازم تعرف')}</${H2}>
+          <${UL} items=${A ? [
+            'الـ <b>index</b> أزواج key و reference <b>مترتبة بالـ key</b>، من غير ما نحرّك الـ file.',
+            'الـ <b>primary</b>: entry لكل <b>block</b>. الـ <b>clustering</b>: لكل <b>قيمة مختلفة</b>. الـ <b>secondary</b>: لكل <b>record</b>.',
+            'الـ <b>sparse</b> بعض القيم، وبيشاور على <b>blocks</b>، ولازم clustered، وواحد بس. الـ <b>dense</b> كل القيم.',
+            'المسح: الـ entry بيروح الـ <b>AVAIL LIST</b>. وتغيير الـ key مسح وبعده إضافة.',
+            'الـ <b>inverted</b> على كل record (طول متغير وأسرع)، والـ <b>multi-list</b> على أول واحد (طول ثابت).'
+          ] : [
+            'An <b>index</b> is a list of (key, reference) pairs <b>sorted by key</b>; the file never moves.',
+            '<b>Primary</b>: an entry per <b>block</b>. <b>Clustering</b>: per <b>distinct value</b>. <b>Secondary</b>: per <b>record</b>.',
+            '<b>Sparse</b>: some values, points to <b>blocks</b>, must be clustered, at most one. <b>Dense</b>: every value.',
+            'Delete: the entry goes to the <b>AVAIL LIST</b>. Changing a key = delete + insert.',
+            '<b>Inverted</b>: points to every record (variable length, faster). <b>Multi-list</b>: to the first (fixed length).'
+          ]} />
+          <${Grow} />
+          <${Hand}>${t('multilevel: index on an index. composite: several attributes. bulk loading: many entries at once.', 'الـ multilevel: index على index. الـ composite: كذا attribute. الـ bulk loading: entries كتير مرة واحدة.')}</${Hand}>
+        `, { sec: lecSec(6) }),
+        page(html`
+          ${mq('l6a', /Sparse index items/)}
+          <${Grow} />
+          <${Hand} red=${true}>${t('primary index: also one entry per block', 'والـ primary index برضه entry لكل block')}</${Hand}>
+        `),
+
+        // L7
+        page(html`
+          <${H2}>${t('Lecture 7: you must know', 'محاضرة 7: لازم تعرف')}</${H2}>
+          <${UL} items=${A ? [
+            'الـ <b>ISAM</b> ثابتة: الـ leaves بس بتتغير، و <b>overflow pages</b>، وحوالي 20% فاضي، والـ index من غير lock.',
+            'الـ <b>B-tree</b> من order m: بحد أقصى m children، وعلى الأقل <bdi dir="ltr">⌈m/2⌉</bdi>، والـ root على الأقل 2، وكل الـ leaves على نفس الـ level.',
+            'الـ overflow: اقسم وطلّع الـ middle key. الـ B+ leaf <b>copy up</b>، والـ index <b>push up</b>.',
+            'الـ underflow: <b>استلف</b> من sibling ليها نفس الـ parent، ولو منفعش <b>ادمج</b>.',
+            'الـ B+ tree: الداتا في الـ leaves بس، ومربوطة <b>linked list</b>. الـ B-tree: في كل الـ levels.'
+          ] : [
+            '<b>ISAM</b> is static: only leaves change, <b>overflow pages</b>, about 20% free space, no locks on index pages.',
+            '<b>B-tree of order m</b>: at most m children, at least ⌈m/2⌉, root at least 2, leaves on one level.',
+            'Overflow: split, middle key up. B+ leaf: <b>copy up</b>. Index node: <b>push up</b>.',
+            'Underflow: <b>borrow</b> from a sibling with the same parent; else <b>merge</b>.',
+            '<b>B+ tree</b>: data only in the leaves, a <b>linked list</b>. B-tree: data at all levels.'
+          ]} />
+          <${Grow} />
+          <${Hand} red=${true}>${t('depth: d ≤ 1 + log base (m/2) of (N/2)', 'العمق: 1 + لوغاريتم نص N للأساس نص m')}</${Hand}>
+        `, { sec: lecSec(7) }),
+        page(html`
+          <${H2}>${t('Copy up, then push up', 'الـ copy up وبعده الـ push up')}</${H2}>
+          <${Fig} name="fp-bplus-ins" />
+        `),
+        page(html`
+          <${H2}>${t('Borrow, then merge', 'استلف، وبعدين ادمج')}</${H2}>
+          <${Fig} name="fp-bplus-del" />
         `),
 
         // 23 · the problems that always come up
@@ -887,7 +968,9 @@
               ['الـ UpdateRecord بالـ RRN، والـ offsets', 'Model C Q1-b · Quiz 3'],
               ['الـ field structures وعدد الـ bytes', 'Model A Q2-a · 2026/27'],
               ['الـ file modes ودوال الـ I/O', '2026/27 MCQ'],
-              ['أسئلة الكتابة: الفروق والحلول', 'Model C Q2-a · Model B Q2-a']
+              ['أسئلة الكتابة: الفروق والحلول', 'Model C Q2-a · Model B Q2-a'],
+              ['الـ index: كام block access وفّرنا', 'Lecture 6, two examples'],
+              ['ترسم B-tree و B+ tree', 'Quiz 3 · Quiz 5']
             ] : [
               ['The disk problem: capacity, records, tracks, time', 'Q2-b · Models A, B, C'],
               ['The cost formulas of heap, sorted and hashed files', 'MCQ · all four papers'],
@@ -896,11 +979,13 @@
               ['UpdateRecord by RRN, and offsets', 'Model C Q1-b · Quiz 3'],
               ['Field structures and byte counts', 'Model A Q2-a · 2026/27'],
               ['File modes and I/O functions', '2026/27 MCQ'],
-              ['Written answers: differences and techniques', 'Model C Q2-a · Model B Q2-a']
+              ['Written answers: differences and techniques', 'Model C Q2-a · Model B Q2-a'],
+              ['The index: block accesses saved', 'Lecture 6, two examples'],
+              ['Draw a B-tree and a B+ tree', 'Quiz 3 · Quiz 5']
             ]).map(([x, s], i) => html`<div key=${i}><b>${i + 1}</b><span>${x}<small dir="ltr">${s}</small></span></div>`)}
           </div>
           <${Grow} />
-          <${Hand} red=${true}>${t('the papers\' numbers first, then a fresh variant of ours: do both with a pen', 'أرقام الورق الأول، وبعدين نسخة جديدة من عندنا: حل الاتنين بالقلم')}</${Hand}>
+          <${Hand} red=${true}>${t('the papers\' numbers first, then a variant of ours', 'أرقام الورق الأول، وبعدين نسخة من عندنا')}</${Hand}>
         `, { sec: t('Problems: the disk', 'المسائل: الـ disk') }),
 
         // 24 · P1 Model A: method
@@ -1079,6 +1164,41 @@
           <${Hand} red=${true}>${t('w and w+ wipe the file; a and a+ never do; r and r+ need it to exist', 'الـ w والـ w+ بيمسحوا الـ file، والـ a والـ a+ عمرهم ما بيمسحوا، والـ r والـ r+ محتاجين الـ file يكون موجود')}</${Hand}>
         `),
 
+        // indexes and trees
+        page(html`
+          <${H2}>${t('The index problem', 'مسألة الـ index')}</${H2}>
+          <${P} small=${true}>${X('The slides\' file, both ways: 30,000 records of 100 B, block 1024 B, V = 9 B, P = 6 B.', 'الـ file بتاع السلايدز بالطريقتين: 30,000 record كل واحد 100 B، والـ block 1024 B، والـ key 9 B، والـ pointer 6 B.')}</${P}>
+          <${Desk} id="ixd" rows=${[
+            { l: ['Data blocks', 'الـ data blocks'], f: '⌈records / Bfr⌉, Bfr = ⌊1024 / 100⌋', a: 3000, w: '30,000 / 10 = <b>3000</b>' },
+            { l: ['Bfr of the index', 'الـ Bfr بتاع الـ index'], f: '⌊1024 / (V + P)⌋', a: 68, w: '⌊1024 / 15⌋ = <b>68</b>' },
+            { l: ['Primary: with the index', 'الـ primary بالـ index'], f: '⌈log₂ b(i)⌉ + 1', a: 7, w: 'b(i) = ⌈3000 / 68⌉ = 45, 6 + 1 = <b>7</b>', h: ['Entries = blocks = 3000. Don\'t forget the + 1.', 'الـ entries = الـ blocks. ومتنساش الـ 1 الزيادة.'] },
+            { l: ['Primary: saved', 'الـ primary وفّر'], a: 5, w: '⌈log₂ 3000⌉ − 7 = 12 − 7 = <b>5</b>' },
+            { l: ['Secondary: with the index', 'الـ secondary بالـ index'], a: 10, w: 'b(i) = ⌈30,000 / 68⌉ = 442, 9 + 1 = <b>10</b>', h: ['Entries = records = 30,000.', 'الـ entries هنا = عدد الـ records.'] },
+            { l: ['Secondary: saved', 'الـ secondary وفّر'], a: 1490, w: '3000 / 2 − 10 = 1500 − 10 = <b>1490</b>', h: ['Without it: a linear search, b / 2.', 'من غيره linear search، يعني نص الـ blocks.'] }
+          ]} />
+        `, { sec: t('Problems: indexes and trees', 'المسائل: الـ indexes والـ trees') }),
+        page(html`
+          <${H2}>${t('Quiz 3 / 5: the names', 'الـ Quiz 3 والـ 5: الأسامي')}</${H2}>
+          <${Fig} name="fp-quiz-names" />
+        `),
+        page(html`
+          <${H2}>${t('Quiz 3 / 5: insert and delete', 'الـ Quiz 3 والـ 5: إضافة ومسح')}</${H2}>
+          <${Fig} name="fp-quiz-bplus" />
+        `),
+        page(html`
+          <${H2}>${t('Depth of a B-tree', 'عمق الـ B-tree')}</${H2}>
+          <${P} small=${true}>${X('Every node at its minimum: the root has 2 children, every other node ⌈m/2⌉. So', 'كل node على الحد الأدنى: الـ root ليها 2 والباقي نص m:')}</${P}>
+          <${Code} lines=${['N >= 2 x (m/2)^(d-1)', 'd <= 1 + log_(m/2) (N/2)']} />
+          <${Desk} id="dep" rows=${[
+            { l: ['Slide: N = 10⁶, m = 512. log₂₅₆(500,000) (2 decimals)', 'السلايد: مليون key والـ m = 512. قيمة الـ log (رقمين بعد العلامة)'], a: 2.37, tol: 0.011, w: '13.122 / 5.545 = <b>2.37</b>' },
+            { l: ['Slide: most levels', 'السلايد: أكبر عدد levels'], a: 3, w: 'd ≤ 3.37 → <b>3</b>' },
+            { l: ['Quiz: N = 10,000, m = 128. log₆₄(5000)', 'الـ Quiz: عشرتلاف key والـ m = 128. قيمة الـ log'], a: 2.05, tol: 0.011, w: '8.517 / 4.159 = <b>2.05</b>' },
+            { l: ['Quiz: most levels', 'الـ Quiz: أكبر عدد levels'], a: 3, w: 'd ≤ 3.05 → <b>3</b>' }
+          ]} />
+          <${Grow} />
+          <${Hand}>${t('calculator: ln(N/2) ÷ ln(m/2)', 'بالآلة: ln نص N على ln نص m')}</${Hand}>
+        `),
+
         // 44 · written answers 1
         page(html`
           <${Box} kind="exam" title=${t('Model C Q2-a, 4 marks', 'سؤال Q2-a من Model C (4 درجات)')}><p className="hf-fpF-quote">"Mention the main differences between: (i) physical file and logical file; (ii) seek time, rotational delay and transfer time."</p></${Box}>
@@ -1234,12 +1354,22 @@
         page(html`
           ${mq('e16', /one or more records in a hash file/)}
           <${Grow} />
-          <${Talk} who="table" flip=${true}>${t('Sixteen of the doctors\' questions. The quiz button at the end has all of them.', 'ستاشر سؤال من أسئلة الدكاترة. وزرار الـ quiz في الآخر فيه كلهم.')}</${Talk}>
+          <${Talk} who="table" flip=${true}>${t('Next: the May 2023 exam and the revision sheet, on Lectures 5 to 7.', 'اللي جاي: امتحان May 2023 وورقة الـ revision، على محاضرات 5 و 6 و 7.')}</${Talk}>
         `),
 
-        // 59 · practice questions (hashing has only two of the doctors')
+        page(html`${mq('m1', /consists of a search-key value/)}`),
+        page(html`${mq('m2', /search has the complexity/)}`),
+        page(html`${mq('m3', /hash table of size seven/)}`),
+        page(html`${mq('m4', /index entry appears for only some/)}`),
         page(html`
-          <${Box} kind="exam" title=${t('Practice questions', 'أسئلة تدريب')}><p className="hf-p small">${t("Hashing has only two of the doctors' questions, so here are two of the site's own. Not from the papers.", 'الـ hashing ليه سؤالين بس من الدكاترة، فدول سؤالين تدريب من الموقع، مش من الامتحانات.')}</p></${Box}>
+          ${mq('m5', /link the leaf nodes/)}
+          <${Grow} />
+          <${Talk} who="table" flip=${true}>${t('The quiz button at the end has all the doctors\' questions, and Past papers has the full exam.', 'زرار الـ quiz في الآخر فيه كل أسئلة الدكاترة، والـ Past papers فيها الامتحان كامل.')}</${Talk}>
+        `),
+
+        // practice questions
+        page(html`
+          <${Box} kind="exam" title=${t('Practice questions', 'أسئلة تدريب')}><p className="hf-p small">${t("Two of the site's own questions, not from the papers.", 'دول سؤالين تدريب من الموقع، مش من الامتحانات.')}</p></${Box}>
           ${pq('p1', /two different keys produce the same address/)}
         `, { sec: t('Practice questions', 'أسئلة تدريب') }),
         page(html`
@@ -1251,8 +1381,8 @@
         // 60 · exam day
         page(html`
           <${H2}>${t('Exam day', 'يوم الامتحان')}</${H2}>
-          <${Box} kind="relax" title=${t('A time plan (ours)', 'خطة وقت (من عندنا)')}><p className="hf-p small">${X('No past final, so this follows the 2022/23 midterms (about a third MCQ, a sixth code, half the disk problem and theory): <b>read everything</b> first, MCQs fast, then the disk problem, then the code, and keep the <b>last 10%</b> for checking.',
-            'مفيش final قديم، فدي ماشية على midterms 2022/23 (حوالي تلت MCQ، وسدس كود، ونص مسألة الـ disk والنظري): <b>اقرا الورقة كلها</b> الأول، والـ MCQ بسرعة، وبعدين الـ disk، وبعدين الكود، وسيب <b>آخر 10%</b> للمراجعة.')}</p></${Box}>
+          <${Box} kind="relax" title=${t('A time plan (ours)', 'خطة وقت (من عندنا)')}><p className="hf-p small">${X('We only have the MCQ part of a full-course exam, so this follows the 2022/23 midterms: <b>read everything</b> first, MCQs fast, then the calculations (disk, index), then the trees and the code, and keep the <b>last 10%</b> for checking.',
+            'عندنا الـ MCQ بس من امتحان على المنهج كله، فدي ماشية على midterms 2022/23: <b>اقرا الورقة كلها</b> الأول، والـ MCQ بسرعة، وبعدين الحسابات (disk و index)، وبعدين الـ trees والكود، وسيب <b>آخر 10%</b> للمراجعة.')}</p></${Box}>
           <p className="hf-fpF-lab hf-in">${t('Where the marks go', 'الدرجات بتضيع فين')}</p>
           <div className="hf-fpF-check hf-in">${(A ? [
             'الـ revolution هي <bdi dir="ltr">60,000 / rpm</bdi> بالـ ms، والـ latency نصها، <b>إلا لو مدّيهالك</b>.',
@@ -1260,6 +1390,8 @@
             'الـ blocks في الـ track: <b>لتحت</b>. والـ tracks والـ cylinders للـ file: <b>لفوق</b>.',
             'الـ RRN بيبدأ من 0. والـ seekp للكتابة، والـ seekg للقراية.',
             'الـ hash: الباقي على 19937 الأول، وبعدين على الـ maxAddress.',
+            'الـ index: الـ primary بعدد الـ blocks، والـ secondary بعدد الـ records، ومتنساش الـ 1.',
+            'الـ tree: احسب كام key في الـ node الأول. الـ leaf split في الـ B+ بينسخ.',
             'الـ EOF بـ −1، والـ fopen بترجع NULL، والـ fread بترجع 0.'
           ] : [
             'Revolution = 60,000 / rpm ms; latency is half of it <b>unless given</b>.',
@@ -1267,6 +1399,8 @@
             'Blocks per track: <b>floor</b>. Tracks or cylinders for a file: <b>round up</b>.',
             'RRN starts at 0. seekp to write, seekg to read.',
             'Hash: % 19937 first, then % maxAddress.',
+            'Index: primary counts blocks, secondary counts records; then + 1.',
+            'Tree: first find how many keys fit. A B+ leaf split copies.',
             'EOF = −1; fopen fails with NULL; fread returns 0 at the end.'
           ]).map((x, i) => html`<div key=${i}><span>${T(x)}</span></div>`)}</div>
         `, { sec: t('Exam day', 'يوم الامتحان') }),
@@ -1307,15 +1441,33 @@
           ]} />
         `),
 
+        page(html`
+          <${Bullets} items=${A ? [
+            'الـ <b>L5</b> بالإيد: الـ fold and add، والـ mid-square، والـ radix. والـ packing density:<span class="ltr">r / (b × N)</span>',
+            'الـ collisions: progressive overflow (اللي بعده وبنلف)، أو chained، أو overflow area لوحدها.',
+            'الـ <b>L6</b>: الـ primary entry لكل block، والـ clustering لكل قيمة، والـ secondary لكل record.',
+            'بالـ index:<span class="ltr">⌈log₂ b(i)⌉ + 1</span>من غيره: binary للـ primary، ونص الـ blocks للـ secondary.',
+            'الـ <b>L7</b>: الـ ISAM ثابتة ومعاها overflow pages. والـ B-tree والـ B+ tree متوازنين دايمًا.',
+            'الإضافة: اقسم، والـ leaf copy up والـ index push up. المسح: استلف، ولو منفعش ادمج.'
+          ] : [
+            '<b>L5</b> by hand: fold and add, mid-square, radix. Packing density r / (b × N).',
+            'Collisions: progressive overflow (next place, wrap around), chained, or a separate overflow area.',
+            '<b>L6</b>: primary has an entry per block, clustering per value, secondary per record.',
+            'With an index ⌈log₂ b(i)⌉ + 1; without: binary (primary) or b / 2 (secondary).',
+            '<b>L7</b>: ISAM is static with overflow pages; B-trees and B+ trees stay balanced.',
+            'Insert: split; leaf copies up, index pushes up. Delete: borrow, else merge.'
+          ]} />
+        `),
+
         // 63 · the end
         page(html`
           <div className="hf-end">
             <${H1}>${t('You made it through the whole course!', 'خلّصت الكورس كله!')}</${H1}>
-            <${Talk} who="disk">${t('Five lectures, one idea: fewer trips to me. Go and show them.', 'خمس محاضرات وفكرة واحدة: مشاوير أقل ليّا. يلا ورّيهم.')}</${Talk}>
+            <${Talk} who="disk">${t('Seven lectures, one idea: fewer trips to me. Go and show them.', 'سبع محاضرات وفكرة واحدة: مشاوير أقل ليّا. يلا ورّيهم.')}</${Talk}>
             <${P}>${t('Now test it for real:', 'دلوقتي اختبر نفسك بجد:')}</${P}>
-            <${K.Go} solid=${true} to=${{ mode: 'quiz', quizPreset: { lecs: [1, 2, 3, 4, 5], mock: 40, t: Date.now() } }}>${t('Timed mock final (40 questions)', 'امتحان تجريبي بالوقت (40 سؤال)')}</${K.Go}>
+            <${K.Go} solid=${true} to=${{ mode: 'quiz', quizPreset: { lecs: [1, 2, 3, 4, 5, 6, 7], mock: 40, t: Date.now() } }}>${t('Timed mock final (40 questions)', 'امتحان تجريبي بالوقت (40 سؤال)')}</${K.Go}>
             <div className="hf-row" style=${{ justifyContent: 'center' }}>
-              <${K.Go} to=${{ mode: 'quiz', quizPreset: { lecs: [1, 2, 3, 4, 5], only: 'prof', t: Date.now() } }}>${t("All the doctors' questions", 'كل أسئلة الدكاترة')}</${K.Go}>
+              <${K.Go} to=${{ mode: 'quiz', quizPreset: { lecs: [1, 2, 3, 4, 5, 6, 7], only: 'prof', t: Date.now() } }}>${t("All the doctors' questions", 'كل أسئلة الدكاترة')}</${K.Go}>
               <${K.Go} to=${{ mode: 'papers' }}>${t('Past papers', 'الامتحانات القديمة')}</${K.Go}>
             </div>
             <${K.Go} to=${{ mode: 'read', lec: 'fin', anchor: null }}>${t('The final summary', 'الـ final summary')}</${K.Go}>

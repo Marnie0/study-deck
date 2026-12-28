@@ -1,9 +1,9 @@
 // Head First chapter for File Processing Lecture 5 (built on hf.js), English + Egyptian Arabic, same pages in both.
 // Hashing: why (search time), what a hash function is, hashed organization and buckets, collisions and synonyms, the notes'
 // Hash() function (Midterm Model A) traced by hand, and the hashed-file costs next to the heap and sorted files of Lecture 4.
-// This lecture has no slides: the site's notes come from the course summary and the exam papers, and it has only two of the
-// doctors' questions, so the site's practice questions get their own box, titled as such. Every address and cost on these
-// pages was worked by hand and checked with the notes' own function; the practice keys and numbers are ours.
+// Follows Lecture 5's slides: first-two-letters hash, reducing collisions, packing density, fold and add, mid-square, radix,
+// progressive overflow, search length, chaining and a separate overflow area. Every address and cost on these pages was
+// worked by hand and checked with the notes' own function; the practice keys and numbers are ours.
 // Arabic follows the site's rules (see hf-compiler.js).
 // lectures: [5]
 (function () {
@@ -151,6 +151,29 @@
     </div>`;
   }
 
+  // a small answer desk for the slide methods: rows of [english, arabic, right number, the working]
+  function NumDesk({ id, given, rows }) {
+    const ar = useAr();
+    const [v, setV] = H.K.useSlot(id, {});
+    const [chk, setChk] = H.K.useSlot(id + ':c', false);
+    const ok = i => v[i] != null && String(v[i]).trim() !== '' && +String(v[i]).replace(/[, %]/g, '') === rows[i][2];
+    return html`<div className="hf-in" style=${{ display: 'grid', gap: '4px' }}>
+      ${given && html`<div className="hf-fp5-giv" dir="ltr">${T(given)}</div>`}
+      ${rows.map((r, i) => html`<div key=${i} className=${'hf-fp5-cr' + (chk ? (ok(i) ? ' hf-fp5-ok' : ' hf-fp5-no') : '')}>
+          <span className="hf-fp5-cl">${T(ar ? r[1] : r[0])}</span>
+          <input className="hf-fp5-in" value=${v[i] == null ? '' : v[i]} inputMode="decimal" maxLength="7" aria-label=${r[0].replace(/<[^>]+>/g, '')}
+            onInput=${e => { setV(Object.assign({}, v, { [i]: e.target.value })); setChk(false); }} />
+          <span className="hf-fp5-mark">${chk ? (ok(i) ? '✓' : '✗') : ''}</span>
+          ${chk && html`<span className="hf-fp5-work" dir="ltr">${r[3]} = <b>${r[2]}</b></span>`}
+        </div>`)}
+      <div className="hf-row" style=${{ marginTop: '2px' }}>
+        <button className="hf-btn solid" disabled=${!Object.keys(v).length} onClick=${() => setChk(true)}>${ar ? 'صحّح' : 'Check'}</button>
+        <button className="hf-btn" onClick=${() => { const m = {}; rows.forEach((r, i) => { m[i] = String(r[2]); }); setV(m); setChk(true); }}>${ar ? 'ورّيني الحل' : 'Show me'}</button>
+        ${chk && html`<span className="hf-score"><bdi dir="ltr">${rows.filter((_, i) => ok(i)).length} / ${rows.length}</bdi></span>`}
+      </div>
+    </div>`;
+  }
+
   H.chapters.fp[5] = {
     title: 'Hashing',
     kicker: 'Chapter 5',
@@ -173,12 +196,16 @@
       const px = (id, re) => { const r = find(lec.extra, arExtra, re, false); return html`<${MCQ} id=${id} q=${r.q} why=${r.why} />`; };
       const page = (el, o) => Object.assign({ el }, o || {});
       const fig = (name, en, ar, after) => page(html`<${H2}>${t(en, ar)}</${H2}><${Fig} name=${name} />${after || null}`);
+      const L = s => '<span class="ltr">' + s + '</span>';
+      const small = (en, ar) => html`<p className="hf-p small">${X(en, ar)}</p>`;
+      const tab = (hd, rows, cols) => html`<table className="hf-fp5-tab hf-in">${cols ? html`<colgroup>${cols.map((w, i) => html`<col key=${i} style=${{ width: w }} />`)}</colgroup>` : null}
+        <thead><tr>${hd.map((h, i) => html`<th key=${i}>${T(h)}</th>`)}</tr></thead><tbody>${rows.map((r, i) => html`<tr key=${i}>${r.map((c, j) => j ? html`<td key=${j}>${T(c)}</td>` : html`<th key=${j}>${T(c)}</th>`)}</tr>`)}</tbody></table>`;
       return [
         // 0 · how this chapter works, and a look back at Lecture 4
         page(html`
           <${H2}>${t('Before we start', 'قبل ما نبدأ')}</${H2}>
-          <${Box} kind="relax" title=${t('A short one', 'فصل قصير')}><p className="hf-p small">${X("This lecture has <b>no slides of its own</b>. The site's notes for it come from the <b>course summary and the exam papers</b>, so this chapter is short, and every fact in it comes from those notes.",
-            'المحاضرة دي <b>ملهاش سلايدز</b>. النوتس بتاعتها على الموقع متجمّعة من <b>الـ summary بتاع الكورس ومن الامتحانات</b>، فالفصل قصير، وكل معلومة فيه من النوتس دي.')}</p></${Box}>
+          <${Box} kind="relax" title=${t('What is coming', 'هناخد إيه')}><p className="hf-p small">${X("Hash functions you can compute <b>by hand</b>, three ways to <b>reduce</b> collisions, three ways to <b>resolve</b> them, and the cost of a hashed file. The doctors' questions are on the pages of their topic.",
+            'هناخد hash functions بتتحسب <b>بالإيد</b>، و3 طرق <b>نقلل</b> بيها الـ collisions، و3 طرق <b>نحلها</b>، وتكلفة الـ hashed file. وأسئلة الدكاترة في صفحات الموضوع بتاعها.')}</p></${Box}>
           <${P} small=${true}>${X('Last chapter left you with a cost table for two files:',
             'الفصل اللي فات سابك مع cost table لنوعين files:')}</${P}>
           <${UL} items=${A ? [
@@ -225,6 +252,9 @@
         fig('fp-search-time', 'Count the steps', 'عدّ الخطوات',
           html`<${Hand} arrow="up">${t('try N = 1,000,000: about 20 steps, 3 for a B-tree of order 100, and 1', 'جرّب مليون key: حوالي 20 خطوة، و3 للـ B-tree من order 100، وخطوة واحدة')}</${Hand}>`),
 
+        page(html`${mq('dir', /technique for direct search/i)}<${Grow} /><${Hand}>${t('asked in May 2023 and again in the revision sheet', 'اتسأل في May 2023 وتاني في ورقة الـ revision')}</${Hand}>`),
+        page(html`${mq('o1', /O ?\(1\) time to find/i)}<${Gap} h=${6} />${mq('goal', /goal of hashing/i)}`),
+
         // 4 · what is hashing
         page(html`
           <${H1}>${t('So what is hashing?', 'يعني إيه hashing؟')}</${H1}>
@@ -250,6 +280,18 @@
           <${Talk} who="mem">${X('A bucket is roomy: <b>one or more</b> records. Remember that, you will need it in two pages.', 'الـ bucket واسع: بيشيل <b>record واحد أو أكتر</b>. افتكر دي، هتحتاجها بعد صفحتين.')}</${Talk}>
         `),
 
+        // the slides' first function
+        page(html`
+          <${H2}>${t('A first function: two letters', 'أول function: حرفين')}</${H2}>
+          <${P} small=${true}>${X('With 1000 addresses: take the ASCII codes of the <b>first 2 characters</b>, multiply them, keep the <b>last 3 digits</b> (mod 1000).', 'عندنا 1000 address: خد الـ ASCII بتاع <b>أول حرفين</b>، واضربهم، وخد <b>آخر 3 أرقام</b> (mod 1000).')}</${P}>
+          ${tab(A ? ['الـ key', 'الضرب', 'الـ address'] : ['Key', 'Product', 'Address'], [['BALL', '66 × 65 = 4290', '290'], ['LOWELL', '76 × 79 = 6004', '004']], ['28%', '46%', '26%'])}
+          <${NumDesk} id="two" given="A = 65, B = 66, C = 67 … O = 79, V = 86" rows=${[['DEAN', 'الـ DEAN', 692, '68 × 69 = 4692'], ['EVANS', 'الـ EVANS', 934, '69 × 86 = 5934'], ['COLE', 'الـ COLE', 293, '67 × 79 = 5293']]} />
+          <${Grow} />
+          <${Hand} red=${true}>${t('not a good function: many names start with "JO", few with "XZ"', 'مش function كويسة: أسامي كتير بتبدأ بـ JO، وقليل بـ XZ')}</${Hand}>
+        `),
+        page(html`${mq('rand', /Hash files are stored in memory/i)}<${Grow} /><${Hand}>${t('"randomizing": the key gives no hint of the place', 'اسمها randomizing: الـ key مش بيدّي أي إشارة للمكان')}</${Hand}>`),
+        page(html`${mq('kv', /Key value pairs/i)}`),
+
         // 6 · collisions
         page(html`
           <${H1}>${t('When two keys want the same seat', 'لما 2 keys عايزين نفس الكرسي')}</${H1}>
@@ -265,18 +307,49 @@
         fig('fp-collisions', 'Make some collisions', 'اعمل شوية collisions',
           html`<${Hand} arrow="up">${t('press "Add sample keys": Ali and Smith land on 0', 'دوس "Add sample keys": الـ Ali والـ Smith بيقعوا على 0')}</${Hand}>`),
 
+        page(html`${mq('def', /best definition of a collision/i)}<${Grow} /><${Hand} red=${true}>${t('the sheet prints "a" here by mistake; the lecture says c', 'الورقة كاتبة a هنا بالغلط، والمحاضرة بتقول c')}</${Hand}>`),
         // 8 · dumb questions on collisions
         page(html`
           <${Dumb} qa=${A ? [
-            ['لو 2 keys عملوا collision، واحد فيهم بيضيع؟', 'النوتس بتعرّف الـ bucket إنه بيشيل <b>record واحد أو أكتر</b>. فهنا، زي رسمة الموقع، الـ synonyms بيقعدوا <b>مع بعض في نفس الـ bucket</b>. النوتس مش بتشرح طرق تانية للتعامل مع الـ collisions.'],
+            ['لو 2 keys عملوا collision، واحد فيهم بيضيع؟', 'لأ. لو الـ bucket فيه مكان بيقعدوا <b>مع بعض</b>. ولو مفيش، التاني بيروح مكان تاني بطريقة متفق عليها: دي الـ <b>collision resolution</b> وجاية كمان كام صفحة.'],
             ['ليه بيقولوا "مفيش علاقة واضحة بين الـ key والمكان"؟', 'لأن الـ address طالع من حسبة، مش من ترتيب الـ keys. مثال من عندنا هتحسبه بعد شوية: الـ Hoda بتروح 2 والـ Hany بتروح 7، مع إن الاتنين بيبدأوا بـ H.'],
             ['الـ hashed file بيبقى مترتب حسب الـ key؟', 'لأ. الـ hashing <b>مبيحافظش على الترتيب</b>، وده اللي هيخلّي الـ range search غالي آخر الفصل.']
           ] : [
-            ['If two keys collide, does one of them get lost?', 'The notes define a bucket as holding <b>one or more records</b>. So here, as in the site\'s figure, synonyms sit <b>together in the same bucket</b>. The notes don\'t go into other ways of handling collisions.'],
+            ['If two keys collide, does one of them get lost?', 'No. If the bucket has room, they sit <b>together</b>. If not, the second one goes somewhere else by a fixed rule: that is <b>collision resolution</b>, a few pages ahead.'],
             ['Why "no obvious connection between key and location"?', 'Because the address comes out of a calculation, not out of key order. An example of ours you\'ll work out soon: Hoda goes to 2 and Hany to 7, though both start with H.'],
             ['Is a hashed file kept in key order?', 'No. Hashing <b>does not keep order</b>, and that is what makes range search expensive at the end of this chapter.']
           ]} />
         `),
+
+        // reducing collisions
+        page(html`
+          <${H1}>${t('Three ways to have fewer collisions', '3 طرق نقلل بيهم الـ collisions')}</${H1}>
+          <${P} small=${true}>${X('With two letters, LOWELL, LOCK and OLIVER all go to address 4. Avoiding collisions completely is <b>extremely difficult</b>, but you can have fewer:', 'بالحرفين، الـ LOWELL والـ LOCK والـ OLIVER كلهم بيروحوا 4. منع الـ collisions خالص <b>صعب جدًا</b>، بس ممكن نقللهم:')}</${P}>
+          <${UL} items=${A ? [
+            '<b>نفرّق الـ records</b> بـ hash function كويسة. الأحسن كل record في address لوحده، والأسوأ كله في address واحد، والمقبول شوية collisions.',
+            '<b>ذاكرة زيادة</b>: 5000 address بدل 1000. العيب مساحة ضايعة: 75 record في 1000 مكان يعني 92.5% فاضي.',
+            '<b>أكتر من record في الـ address</b>، يعني <b>buckets</b>: records حجمها 80 byte في block حجمه 512 يعني 6 في كل address.'
+          ] : [
+            '<b>Spread out the records</b> with a good hash function. Best: every record alone. Worst: all in one address. Acceptable: a few collide.',
+            '<b>Use extra memory</b>: 5000 addresses instead of 1000. The price is waste: 75 records in 1000 places leave 92.5% empty.',
+            '<b>Put more than one record at an address</b>: <b>buckets</b>. 80-byte records in 512-byte blocks: 6 per address.'
+          ]} />
+          <${Grow} />
+          <${Talk} who="table">${X('Six seats at my address, so it tolerates <b>five synonyms</b> of the first record.', 'عندي 6 كراسي في الـ address، يعني بيستحمل <b>5 synonyms</b> لأول record.')}</${Talk}>
+        `, { sec: t('Fewer collisions', 'نقلل الـ collisions') }),
+        page(html`
+          <${H2}>${t('Packing density', 'الـ packing density')}</${H2}>
+          <${Def}>${X('How densely the file is packed: <b>r / (b × N)</b><br/>r records, b records per address, N addresses.', 'الـ file مليان قد إيه:' + L('<b>r / (b × N)</b>') + 'يعني عدد الـ records على (حجم الـ bucket في عدد الـ addresses).')}</${Def}>
+          <${NumDesk} id="pack" given="in percent" rows=${[
+            ['750 records, 1000 addresses, 1 per address', '750 record في 1000 address، واحد في كل address', 75, '750 / (1 × 1000) × 100'],
+            ['750 records, 500 addresses, buckets of 2', '750 record في 500 address، والـ bucket بيشيل 2', 75, '750 / (2 × 500) × 100'],
+            ['1200 records, 500 addresses, buckets of 2 (ours)', '1200 record في 500 address، والـ bucket بيشيل 2 (من عندنا)', 120, '1200 / (2 × 500) × 100']
+          ]} />
+          <${Grow} />
+          <${Hand} red=${true}>${t('higher than 1 (100%)? then an overflow area is REQUIRED', 'أكبر من 1 (يعني 100%)؟ يبقى لازم overflow area')}</${Hand}>
+        `),
+        fig('fp-packing', 'Fill the addresses', 'املا الـ addresses'),
+        page(html`${mq('exp', /If h is any hashing function/i)}`),
 
         // 9 · the notes' hash function
         page(html`
@@ -347,6 +420,47 @@
           ]} />
         `),
 
+        // fold and add by hand, the slides' way
+        page(html`
+          <${H1}>${t('By hand: fold and add', 'بالإيد: الـ fold and add')}</${H1}>
+          <${P} small=${true}>${X('The slides\' hand example <b>writes the two codes side by side</b> instead of multiplying them:', 'المثال اليدوي في السلايدز <b>بيكتب الكودين جنب بعض</b> بدل ما يضربهم:')}</${P}>
+          <${UL} items=${A ? [
+            '<b>حوّل الـ key لأرقام</b> (ASCII). عدد الحروف لازم <b>زوجي</b>، وكمّل بـ spaces (كود 32).',
+            '<b>اقسم واجمع</b>: كل كودين رقم واحد. وخد الباقي على <b>19937</b>.',
+            '<b>خد الباقي على حجم الـ address space</b>، والأحسن يبقى prime، زي 101.'
+          ] : [
+            '<b>Turn the key into ASCII codes</b>, an <b>even</b> number of characters: pad with spaces (32).',
+            '<b>Fold and add</b>: each two codes make one number. Add them, then mod <b>19937</b>.',
+            '<b>Mod the size of the address space</b>, preferably a prime, 101 on the slides.'
+          ]} />
+          <${Code} lines=${['LOWELL + 6 spaces', '7679+8769+7676+3232+3232+3232', '= 33820', '33820 mod 19937 = 13883', '13883 mod 101   = 46']} />
+          <${Grow} />
+          <${Box} kind="watch">${small('‡ The C++ function <b>multiplies</b> each pair, the hand example <b>joins</b> them. "Write the function" → multiply. "Compute H(DEAN)" with a table like this → join.', '‡ الـ function بتاعة C++ <b>بتضرب</b> الـ pair، والمثال اليدوي <b>بيلزقهم</b>. لو طلب تكتب الـ function اضرب، ولو طلب تحسب بالإيد الزق.')}</${Box}>
+        `, { sec: t('Hashing methods', 'طرق الـ hashing') }),
+        fig('fp-fold', 'Fold any key', 'جرّب أي key'),
+        page(html`
+          <${Box} kind="pencil" title=${t('The slide\'s table', 'جدول السلايد')}>${small('Keys of <b>10</b> characters, 101 addresses. The sums are given; find each address.', 'الـ keys <b>10</b> حروف، والـ addresses عددها 101. المجموع جاهز، هات الـ address.')}</${Box}>
+          <${NumDesk} id="fold" given="mod 19937, then mod 101" rows=${[['DEAN: 23143', 'الـ DEAN: 23143', 75, '23143 → 3206 → 3206 mod 101'], ['EVANS: 28360', 'الـ EVANS: 28360', 40, '28360 → 8423 → 8423 mod 101'], ['COLE: 24144', 'الـ COLE: 24144', 66, '24144 → 4207 → 4207 mod 101']]} />
+          <${Grow} />
+          <${Hand}>${t('calculator trick: 28360 − 19937 = 8423; 8423 / 101 = 83.39…; 8423 − 83 × 101 = 40', 'بالآلة الحاسبة: اقسم، خد الرقم الصحيح، اضربه في 101 واطرحه')}</${Hand}>
+        `),
+        page(html`
+          <${H2}>${t('Two more methods', 'طريقتين كمان')}</${H2}>
+          <${P} small=${true}>${X('When there is no natural separation between keys, try <b>randomization</b>. The slides use key = 453:', 'لو مفيش فرق طبيعي بين الـ keys نجرب <b>randomization</b>. السلايدز بتستخدم key = 453:')}</${P}>
+          <${Def}>${X('<b>Mid-square</b>: square the key and take the middle.', '<b>الـ mid-square</b>: ربّع الـ key وخد اللي في النص.')}</${Def}>
+          <${Code} lines=${['453 x 453 = 205209', '20 [52] 09  ->  address 52']} />
+          <${Def}>${X('<b>Radix transformation</b>: change the base, then divide by the maximum address and keep the remainder.', '<b>الـ radix transformation</b>: غيّر الـ base، وبعدين اقسم على أكبر address وخد الباقي.')}</${Def}>
+          <${Code} lines=${['453 = 3x121 + 8x11 + 2', '    = 382 in base 11', '382 mod 99 = 85  -> address 85']} />
+          <${Grow} />
+          <${Hand}>${t('453² has six digits: 20 | 52 | 09, so the middle is clear', 'الناتج 6 أرقام، فالنص واضح: 52')}</${Hand}>
+        `),
+        page(html`
+          <${Box} kind="pencil" title=${t('Your turn', 'دورك')}>${small('One key, both methods. The key is ours.', 'نفس الـ key بالطريقتين. الـ key من عندنا.')}</${Box}>
+          <${NumDesk} id="mid" given="your turn, key = 317 (ours)" rows=${[['Mid-square', 'بالـ mid-square', 4, '317² = 100489 → 10 [04] 89'], ['Radix 11, mod 99', 'بالـ radix 11 وبعدين mod 99', 71, '317 = 2×121 + 6×11 + 9 → 269 mod 99']]} />
+          <${Grow} />
+          <${Box} kind="watch">${small('‡ "Implementation (2)" on slide 22 prints <code>sum * 100 * …</code>. As printed it always gives 0; it should <b>add</b>: <code>sum + 100*key[j] + key[j+1]</code>.', '‡ الـ Implementation (2) في سلايد 22 مكتوب فيها ضرب:' + L('sum * 100 * …') + 'كده دايمًا بتطلّع 0. الصح <b>جمع</b>:' + L('sum + 100*key[j] + key[j+1]'))}</${Box}>
+        `),
+
         // 15 · write it from memory (the exam's written question)
         page(html`
           <${Box} kind="exam" title=${t("From the doctors' papers", 'من الامتحانات')}><p className="hf-p small">${X('<b>Midterm Model A</b> asked you to write it, not just use it:', 'امتحان <b><bdi dir="ltr">Midterm Model A</bdi></b> طلب منك تكتبها:')}</p>
@@ -356,6 +470,51 @@
           <${Reveal} id="write" label=${t('Show the model answer', 'ورّيني الإجابة النموذجية')}><div className="hf-fp5-code"><${Code} lines=${['int Hash(char key[12], int maxAddress)', '{', '  int sum = 0;', '  for (int j = 0; j < 12; j = j + 2)', '    sum = sum + key[j] * key[j+1];', '  sum = sum % 19937;', '  return sum % maxAddress;', '}']} /></div></${Reveal}>
           <${Grow} />
           <${Hand} red=${true}>${t('three lines to remember: fold pairs, % 19937, % maxAddress', 'افتكر تلاتة: اضرب الـ pairs، والباقي على 19937، والباقي على الـ maxAddress')}</${Hand}>
+        `),
+
+        // collision resolution
+        page(html`
+          <${H1}>${t('The seat is taken. Now what?', 'الكرسي مشغول. هنعمل إيه؟')}</${H1}>
+          <${Def}>${X('<b>Progressive overflow (linear probing)</b>: go to the home address. Occupied? Try the <b>next</b> position until an empty one is found. After the last position comes position 0: <b>wrap around</b>.', '<b>الـ progressive overflow (linear probing)</b>: روح للـ home address. مشغول؟ جرّب <b>اللي بعده</b> لحد ما تلاقي مكان فاضي. وبعد آخر مكان بييجي 0: <b>wrap around</b>.')}</${Def}>
+          <${P} small=${true}>${X('The slide\'s table has size <b>23</b> (positions 0 to 22):', 'الـ table بتاعة السلايد حجمها <b>23</b> (من 0 لـ 22):')}</${P}>
+          <${Code} lines=${['COLE  20 -> 20', 'BATES 21 -> 21', 'ADAMS 21 -> 22', 'DEAN  22 -> 0   (wrap around)', 'EVANS 20 -> 21 -> 22 -> 0 -> 1']} />
+          <${Grow} />
+          <${Talk} who="table">${X('I am EVANS. My home is 20, and I live at 1. It was a long walk.', 'أنا EVANS. بيتي 20 وساكن في 1. كان مشوار طويل.')}</${Talk}>
+        `, { sec: t('Resolving collisions', 'حل الـ collisions') }),
+        fig('fp-probe', 'Insert and search, probe by probe', 'إضافة وبحث خطوة خطوة'),
+        page(html`
+          <${H2}>${t('Searching, and when to give up', 'البحث، وتقف إمتى')}</${H2}>
+          <${P} small=${true}>${X('Go to h(k). Not there? Try the next positions until you find the key or an <b>empty space</b>. Empty means: it is not in the table.', 'روح للـ h(k). مش هناك؟ كمّل لحد ما تلاقي الـ key أو <b>مكان فاضي</b>. الفاضي معناه إنه مش في الـ table.')}</${P}>
+          <${UL} items=${A ? ['الـ <b>MOURA</b> بيتها 22: بنعدّي على 22 و 0 و 1 و 2، والـ 2 فاضي، يبقى <b>مش موجودة</b>.', 'الـ <b>SMITH</b> بيته 19: فاضي من أول مرة، يبقى <b>مش موجود</b>.'] : ['<b>MOURA</b>, home 22: 22, 0, 1, 2 is empty → <b>not found</b>.', '<b>SMITH</b>, home 19: empty at once → <b>not found</b>.']} />
+          <${Grow} />
+          <${Hand} red=${true}>${t('an empty place ends the search. A full table never tells you.', 'المكان الفاضي هو اللي بيوقّف البحث')}</${Hand}>
+          <${Box} kind="brain">${small('EVANS is at position 1, but its home is 20. How many positions did the search look at?', 'الـ EVANS في مكان 1 وبيته 20. البحث بص على كام مكان؟')}</${Box}>
+        `),
+        page(html`
+          <${H2}>${t('Search length', 'الـ search length')}</${H2}>
+          <${Def}>${X('<b>Search length</b>: the number of accesses required to retrieve a record. Average = sum of the lengths / number of records.', '<b>الـ search length</b>: عدد الـ accesses عشان توصل للـ record. والمتوسط = المجموع على عدد الـ records.')}</${Def}>
+          <${NumDesk} id="sl" given="COLE 20, BATES 21, ADAMS 22, DEAN 0, EVANS 1" rows=${[['ADAMS (home 21)', 'الـ ADAMS (بيته 21)', 2, '21, 22'], ['EVANS (home 20)', 'الـ EVANS (بيته 20)', 5, '20, 21, 22, 0, 1'], ['The average', 'المتوسط', 2.2, '(1 + 1 + 2 + 2 + 5) / 5']]} />
+          <${Grow} />
+          <${Hand} red=${true}>${t('simple, but clusters of records can form', 'سهلة، بس ممكن يتكوّن clusters')}</${Hand}>
+        `),
+        page(html`${mq('sev', /hash table of size seven/i)}<${Grow} /><${Hand}>${t('"closed hashing" here = put it in the next empty place', 'الـ closed hashing هنا يعني حطه في أول مكان فاضي بعده')}</${Hand}>`),
+        page(html`${mq('p06', /maximum of 10 records/i)}<${Grow} /><${Hand}>${t('count the homes that END at 2: 2, 1, and 7, 8, 9, 10 by wrapping around', 'عدّ البيوت اللي آخرها 2: الـ 2 والـ 1، والـ 7 و 8 و 9 و 10 بعد اللفة')}</${Hand}>`),
+        page(html`${mq('lin', /linear running time/i)}`),
+        page(html`
+          <${H2}>${t('Chained progressive overflow', 'الـ chained progressive overflow')}</${H2}>
+          <${P} small=${true}>${X('Same places as before, but the <b>synonyms are linked with pointers</b>. The goal: a <b>shorter search</b> inside clusters.', 'نفس الأماكن، بس الـ <b>synonyms مربوطين بـ pointers</b>. الهدف: <b>بحث أقصر</b> جوه الـ clusters.')}</${P}>
+          ${tab(A ? ['الـ key (بيته)', 'العادي', 'الـ chained'] : ['Key (home)', 'Progressive', 'Chained'], [['ADAMS (20)', '1', '1'], ['BATES (21)', '1', '1'], ['COLES (20)', '3', '2'], ['DEAN (21)', '3', '2'], ['EVANS (24)', '1', '1'], ['FLINT (20)', '6', '3'], [A ? 'المتوسط' : 'Average', '<b>2.5</b>', '<b>1.7</b>']], ['44%', '28%', '28%'])}
+          <${Grow} />
+          <${Hand}>${t('FLINT: 20 → 22 → 25. Three stops instead of six.', 'الـ FLINT بيعدّي على 20 وبعدين 22 وبعدين 25: تلات محطات بدل ستة.')}</${Hand}>
+        `),
+        fig('fp-chain', 'Follow the pointers', 'امشي ورا الـ pointers'),
+        page(html`
+          <${H2}>${t('A separate overflow area', 'overflow area لوحدها')}</${H2}>
+          <${P} small=${true}>${X('Third way: the synonyms <b>move out</b>. A linked list starts at the home address in the <b>primary data area</b> and continues in the <b>overflow area</b>.', 'الطريقة التالتة: الـ synonyms <b>بيتنقلوا بره</b>. الـ linked list بتبدأ من الـ home address في الـ <b>primary data area</b> وبتكمّل في الـ <b>overflow area</b>.')}</${P}>
+          <${Code} lines=${['primary area       overflow area', '20 ADAMS -> 0      0 COLES -> 2', '21 BATES -> 1      1 DEAN  -> -1', '24 EVANS -> -1     2 FLINT -> -1']} />
+          <${P} small=${true}>${X('<b>−1</b> ends a list. With buckets it looks the same: a full bucket\'s record pointer leads to an <b>overflow bucket</b>, and NULL ends the list.', 'الـ <b>−1</b> آخر الـ list. ومع الـ buckets نفس الشكل: الـ bucket المليان فيه record pointer على <b>overflow bucket</b>، والـ NULL آخر الـ list.')}</${P}>
+          <${Grow} />
+          <${Box} kind="brain">${small('Why is EVANS happier with this method? Its home, 24, can never be taken by a synonym of somebody else.', 'ليه الـ EVANS مرتاح أكتر هنا؟ لأن بيته 24 عمر ما synonym بتاع حد تاني هياخده.')}</${Box}>
         `),
 
         // 16 · hashed file costs
@@ -427,7 +586,7 @@
 
         // 21 · sort the formulas
         page(html`
-          <${Box} kind="pencil" title=${t('Whose cost is it?', 'التكلفة دي بتاعة مين؟')}><p className="hf-p small">${X('Tap <b>Hp</b> for heap, <b>So</b> for sorted or <b>Ha</b> for hashed (the cost table of Lectures 4 and 5).', 'دوس <b>Hp</b> للـ heap، أو <b>So</b> للـ sorted، أو <b>Ha</b> للـ hashed (من cost table محاضرة 4 و5).')}</p></${Box}>
+          <${Box} kind="pencil" title=${t('Whose cost is it?', 'التكلفة دي بتاعة مين؟')}><p className="hf-p small">${X('Tap <b>Hp</b> for heap, <b>So</b> for sorted or <b>Ha</b> for hashed (the cost table of Lectures 4 and 5).', 'دوس <b>Hp</b> للـ heap، أو <b>So</b> للـ sorted، أو <b>Ha</b> للـ hashed.')}</p></${Box}>
           <${Sort} id="whose" bins=${[['Hp', 'Heap'], ['So', 'Sorted'], ['Ha', 'Hashed']]} items=${A ? [
             ['الـ scan بـ <bdi dir="ltr">1.25B(D + RC)</bdi>', 2],
             ['الـ equality search بـ <bdi dir="ltr">0.5B(D + RC)</bdi>', 0],
@@ -467,7 +626,7 @@
 
         // 24 · exam corner: the doctors' two questions
         page(html`
-          <${Box} kind="exam" title=${t('Exam corner', 'ركن الامتحان')}><p className="hf-p small">${t("The doctors' two questions on this lecture. Tap an answer to see why it's right or wrong.", 'السؤالين اللي جم من الدكاترة على المحاضرة دي. دوس على إجابة عشان تعرف ليه صح أو غلط.')}</p></${Box}>
+          <${Box} kind="exam" title=${t('Exam corner', 'ركن الامتحان')}><p className="hf-p small">${t("The doctors' two midterm questions on this lecture. Tap an answer to see why it's right or wrong.", 'السؤالين اللي جم في الـ midterm على المحاضرة دي. دوس على إجابة عشان تعرف ليه صح أو غلط.')}</p></${Box}>
           ${mq('m1', /determined by a mathematical algorithm/i)}
           <${Grow} />
           <${Talk} who="table" flip=${true}>${X('My address comes from a formula, not from my place in a list.', 'الـ address بتاعي جاي من formula، مش من مكاني في list.')}</${Talk}>
@@ -516,11 +675,29 @@
           ]} />
         `, { sec: t('Bullet points', 'الخلاصة') }),
 
+        page(html`
+          <${Bullets} items=${A ? [
+            'الـ <b>fold and add</b>: نلزق كل كودين، نجمع، mod 19937، وبعدين mod حجم الـ address space. والـ <b>mid-square</b> والـ <b>radix</b> طريقتين كمان.',
+            'نقلل الـ collisions: <b>function كويسة</b>، أو <b>ذاكرة زيادة</b>، أو <b>buckets</b>.',
+            'الـ <b>packing density</b>:' + L('r / (b × N)') + 'لو عدّت 1 لازم overflow area.',
+            'الـ <b>progressive overflow</b>: أول مكان فاضي بعده، وبنلف. والبحث بيقف عند مكان فاضي.',
+            'الـ <b>chained</b> بيربط الـ synonyms فالـ search length أقصر. والـ <b>overflow area</b> بتطلّعهم بره.'
+          ] : [
+            '<b>Fold and add</b>: join each two codes, add, mod 19937, then mod the address space. <b>Mid-square</b> and <b>radix</b> are two more methods.',
+            'Fewer collisions: a <b>good function</b>, <b>extra memory</b>, or <b>buckets</b>.',
+            '<b>Packing density</b> = r / (b × N); above 1 an overflow area is required.',
+            '<b>Progressive overflow</b>: the next empty place, wrap around. A search stops at an empty place.',
+            '<b>Chained</b>: synonyms are linked, so the search is shorter. <b>Separate overflow area</b>: they move out.'
+          ]} />
+          <${Grow} />
+          <${Hand}>${t('average search length: 2.2 in the slide of 5 names; 2.5 against 1.7 with chaining', 'متوسط الـ search length في السلايدز: 2.2، وبعدين 2.5 قصاد 1.7 مع الـ chaining')}</${Hand}>
+        `),
+
         // 29 · the end
         page(html`
           <div className="hf-end">
             <${H1}>${t('You made it through Chapter 5!', 'خلّصت الفصل الخامس!')}</${H1}>
-            <${Talk} who="disk">${t('One key, one address, one page. My favourite kind of search.', 'key واحد، address واحد، page واحدة. أحسن نوع search عندي.')}</${Talk}>
+            <${Talk} who="disk">${t('One key, one address, one page. My favourite kind of search.', 'الـ key واحد، والـ address واحد، والـ page واحدة. أحسن نوع search عندي.')}</${Talk}>
             <${P}>${t("Lock it in while it's fresh:", 'ثبّت المعلومة وهي لسه طازة:')}</${P}>
             <div className="hf-row" style=${{ justifyContent: 'center' }}>
               <${K.Go} solid=${true} to=${{ mode: 'quiz', quizPreset: { lecs: [5], t: Date.now() } }}>${t('Quiz me on Lecture 5', 'امتحنّي في محاضرة 5')}</${K.Go}>

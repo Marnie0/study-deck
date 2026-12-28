@@ -6,10 +6,12 @@ FINAL.fp = {
   2,
   3,
   4,
-  5
+  5,
+  6,
+  7
  ],
- "scope": "All 5 lectures",
- "scope_ar": "كل الـ 5 محاضرات",
+ "scope": "All 7 lectures",
+ "scope_ar": "كل الـ 7 محاضرات",
  "sections": [
   {
    "lec": 1,
@@ -479,6 +481,48 @@ FINAL.fp = {
   },
   {
    "lec": 5,
+   "h": "Hash functions you must compute by hand",
+   "ar_h": "الـ hash functions اللي لازم تحسبها بإيدك",
+   "pts": [
+    [
+     "<b>First two letters</b>: multiply their ASCII codes, keep mod 1000. DEAN: 68 × 69 = 4692 → 692; EVANS 934; COLE 293; LOWELL 004.",
+     "<b>أول حرفين</b>: نضرب الـ ASCII codes وناخد mod 1000:<span class=\"ltr\">DEAN: 68 × 69 = 4692 → 692<br>EVANS → 934 ; COLE → 293 ; LOWELL → 004</span>"
+    ],
+    [
+     "<b>Fold and add</b>: pad with spaces (32) to an even length, write each two codes side by side, add, mod <b>19937</b>, mod the address space (a prime, 101). DEAN 23143 → 3206 → <b>75</b>; EVANS 28360 → 8423 → <b>40</b>; COLE 24144 → 4207 → <b>66</b>; LOWELL (12 characters) 33820 → 13883 → <b>46</b>.",
+     "<b>الـ fold and add</b>: نكمّل بـ spaces (32)، ونكتب كل كودين جنب بعض ونجمع، وبعدين mod 19937 وبعدين mod 101:<span class=\"ltr\">DEAN: 23143 → 3206 → 75<br>EVANS: 28360 → 8423 → 40<br>COLE: 24144 → 4207 → 66<br>LOWELL (12): 33820 → 13883 → 46</span>"
+    ],
+    [
+     "<b>Mid-square</b>: 453² = 205209 → <b>52</b>. <b>Radix</b>: 453 = (382)₁₁, 382 mod 99 = <b>85</b>.",
+     "الـ mid-square والـ radix:<span class=\"ltr\">453² = 205209 → 52<br>453 = (382)₁₁ ; 382 mod 99 = 85</span>"
+    ]
+   ]
+  },
+  {
+   "lec": 5,
+   "h": "Reducing and resolving collisions",
+   "ar_h": "تقليل وحل الـ collisions",
+   "pts": [
+    [
+     "Reduce them in 3 ways: <b>spread out the records</b> (good hash function), <b>use extra memory</b> (wastes space), <b>buckets</b> (more than one record per address).",
+     "3 طرق نقللهم: <b>نفرّق الـ records</b> (hash function كويسة)، و <b>ذاكرة زيادة</b> (بتضيّع مساحة)، و <b>buckets</b> (أكتر من record في الـ address)."
+    ],
+    [
+     "<b>Packing density = r / (b × N)</b>. 750 records: 1000 × 1 → 75%; 500 × 2 → 75%. Above 1 → an overflow area is required.",
+     "الـ packing density:<span class=\"ltr\">r / (b × N)<br>750 / (1 × 1000) = 75%<br>750 / (2 × 500) = 75%</span>لو عدّت 1 لازم overflow area."
+    ],
+    [
+     "<b>Progressive overflow (linear probing)</b>: next empty position, wrap around. Search stops at the key or at an <b>empty</b> position. COLE 20, BATES 21, ADAMS 21, DEAN 22, EVANS 20 (size 23) → 20, 21, 22, 0, 1; average search length (1+1+2+2+5)/5 = <b>2.2</b>.",
+     "<b>الـ progressive overflow (linear probing)</b>: أول مكان فاضي بعده، وبنلف. البحث بيقف عند الـ key أو عند مكان <b>فاضي</b>. مثال الـ table اللي حجمه 23:<span class=\"ltr\">COLE 20, BATES 21, ADAMS 22, DEAN 0, EVANS 1<br>(1 + 1 + 2 + 2 + 5) / 5 = 2.2</span>"
+    ],
+    [
+     "<b>Chained progressive overflow</b>: same positions, synonyms linked (average 1.7 instead of 2.5 in the example). <b>Separate overflow area</b>: synonyms leave the primary area for a linked list in the overflow area.",
+     "الـ <b>chained</b>: نفس الأماكن بس الـ synonyms مربوطين (المتوسط 1.7 بدل 2.5 في المثال). والـ <b>separate overflow area</b>: الـ synonyms بيسيبوا الـ primary area لـ linked list في منطقة لوحدها."
+    ]
+   ]
+  },
+  {
+   "lec": 5,
    "h": "Hashed file costs",
    "ar_h": "تكلفة الـ hashed file",
    "pts": [
@@ -518,8 +562,141 @@ FINAL.fp = {
      "سؤال كود بدرجتين <bdi dir=\"ltr\">(Midterm 2022/23 Model A Q1-b)</bdi>: اكتب C++ function لـ simple hashing algorithm، يعني تكتب الـ 3 خطوات ككود: الـ pairs، وبعدين <bdi dir=\"ltr\">% 19937</bdi>، وبعدين <bdi dir=\"ltr\">% maxAddress</bdi>."
     ],
     [
-     "The hashed-file costs were asked as MCQs among the Lecture 4 cost-table questions: scan <b>1.25B(D + RC)</b> (Models A and B) and delete <b>1.25B(D + RC) + C + D</b> (Model C); in Midterm 2026/27 \"Hash files\" was a distractor for \"files of unordered records\". That midterm covered Lectures 1 to 4 only, and this course has no past finals on the site.",
-     "تكلفة الـ hashed file اتسألت كـ MCQ وسط أسئلة جدول التكلفة بتاع Lecture 4: الـ scan <bdi dir=\"ltr\"><b>1.25B(D + RC)</b></bdi> في Models A و B، والـ delete <bdi dir=\"ltr\"><b>1.25B(D + RC) + C + D</b></bdi> في Model C. وفي <bdi dir=\"ltr\">Midterm 2026/27</bdi> الـ «Hash files» كان distractor لسؤال الـ unordered records. الميدترم ده كان على المحاضرات من 1 لـ 4 بس، ومفيش امتحانات final قديمة للمادة دي على الموقع."
+     "The hashed-file costs were asked as MCQs among the Lecture 4 cost-table questions: scan <b>1.25B(D + RC)</b> (Models A and B) and delete <b>1.25B(D + RC) + C + D</b> (Model C); in Midterm 2026/27 \"Hash files\" was a distractor for \"files of unordered records\". That midterm covered Lectures 1 to 4 only.",
+     "تكلفة الـ hashed file اتسألت كـ MCQ وسط أسئلة جدول التكلفة بتاع Lecture 4: الـ scan <bdi dir=\"ltr\"><b>1.25B(D + RC)</b></bdi> في Models A و B، والـ delete <bdi dir=\"ltr\"><b>1.25B(D + RC) + C + D</b></bdi> في Model C. وفي <bdi dir=\"ltr\">Midterm 2026/27</bdi> الـ «Hash files» كان distractor لسؤال الـ unordered records. الميدترم ده كان على المحاضرات من 1 لـ 4 بس."
+    ],
+    [
+     "<b>Exam May 2023</b>, Question 1: a technique for direct search → <b>Hashing</b>; O(1) search → <b>Hashing</b>; hash files are stored in a <b>random</b> order; scan of the hashed file → <b>1.25B(D + RC)</b>.",
+     "<b><bdi dir=\"ltr\">Exam May 2023</bdi></b> السؤال الأول: الـ direct search هو <b>Hashing</b>، والبحث بـ <bdi dir=\"ltr\">O(1)</bdi> هو <b>Hashing</b>، والـ hash files متخزنة بترتيب <b>random</b>، والـ scan:<span class=\"ltr\">1.25B(D + RC)</span>"
+    ],
+    [
+     "<b>Revision sheet</b>: size 7, h = (3x + 4) mod 7, insert 1, 3, 8, 10 → <b>1, 8, 10, _, _, _, 3</b>; locations 1, 3, 4, 7, 8, 9, 10 full, linear probing, chance of landing in 2 → <b>0.6</b>.",
+     "<b>ورقة الـ revision</b>:<span class=\"ltr\">h = (3x + 4) mod 7 ; 1, 3, 8, 10 → 1, 8, 10, _, _, _, 3</span>ولو الأماكن دي مليانة فاحتمال إن الـ record يروح مكان 2 هو <b>0.6</b>:<span class=\"ltr\">1, 3, 4, 7, 8, 9, 10</span>"
+    ]
+   ]
+  },
+  {
+   "lec": 6,
+   "h": "Index: definition and types",
+   "ar_h": "الـ index: التعريف والأنواع",
+   "pts": [
+    [
+     "<b>Index</b> = a table of pairs <b>(key, reference) sorted by key</b>. It imposes order without rearranging the file, gives direct access for variable-length records, and removes the need to sort the file.",
+     "<b>الـ index</b> جدول أزواج <bdi dir=\"ltr\"><b>(key, reference)</b></bdi> مترتب بالـ key. بيعمل ترتيب من غير ما نحرّك الـ file، وبيدّي direct access للـ variable-length records، ومش محتاجين نرتّب الـ file."
+    ],
+    [
+     "<b>Primary</b>: on the ordering key field, one entry per <b>block</b>. <b>Clustering</b>: file ordered on a <b>non-key</b> field, one entry per <b>distinct value</b>. <b>Secondary</b>: on any other field, one entry per <b>record</b>.",
+     "<b>الـ primary</b>: على الـ key اللي مرتب الـ file، و entry لكل <b>block</b>. <b>الـ clustering</b>: الـ file مترتب بـ <b>non-key</b> field، و entry لكل <b>قيمة مختلفة</b>. <b>الـ secondary</b>: على أي field تاني، و entry لكل <b>record</b>."
+    ],
+    [
+     "<b>Dense</b>: an entry for every search-key value. <b>Sparse</b>: only some; it points to <b>blocks</b>, must be <b>clustered</b>, so at most one per file. <b>Clustered</b> = records in (nearly) the same order as the index entries.",
+     "<b>الـ dense</b>: entry لكل قيمة. <b>الـ sparse</b>: بعض القيم بس، وبيشاور على <b>blocks</b>، ولازم يبقى <b>clustered</b>، فواحد بس لكل file. و <b>الـ clustered</b> يعني ترتيب الـ records زي ترتيب الـ entries أو قريب منه."
+    ]
+   ]
+  },
+  {
+   "lec": 6,
+   "h": "The index problem (learn the steps)",
+   "ar_h": "مسألة الـ index (احفظ الخطوات)",
+   "pts": [
+    [
+     "Entry = V + P. Bfr = ⌊block / record⌋, Bfr(i) = ⌊block / entry⌋. b = ⌈records / Bfr⌉. Entries = <b>blocks</b> (primary) or <b>records</b> (secondary). b(i) = ⌈entries / Bfr(i)⌉. With the index: <b>⌈log₂ b(i)⌉ + 1</b>. Without: ⌈log₂ b⌉ (primary) or <b>b / 2</b> (secondary).",
+     "الخطوات:<span class=\"ltr\">entry = V + P<br>Bfr = ⌊block / record⌋ ; Bfr(i) = ⌊block / entry⌋<br>b = ⌈records / Bfr⌉<br>entries = #blocks (primary) or #records (secondary)<br>b(i) = ⌈entries / Bfr(i)⌉<br>with = ⌈log₂ b(i)⌉ + 1<br>without = ⌈log₂ b⌉ (primary) or b / 2 (secondary)</span>"
+    ],
+    [
+     "Slide numbers (30,000 records of 100 B, block 1024 B, V = 9, P = 6): <b>primary</b> 45 index blocks, 12 → 7, saved <b>5</b>; <b>secondary</b> 442 index blocks, 1500 → 10, saved <b>1490</b>.",
+     "أرقام السلايد:<span class=\"ltr\">30000 records × 100 B, block 1024 B, V = 9, P = 6<br>primary: 45 blocks ; 12 − 7 = 5<br>secondary: 442 blocks ; 1500 − 10 = 1490</span>"
+    ]
+   ]
+  },
+  {
+   "lec": 6,
+   "h": "Operations and multikey files",
+   "ar_h": "العمليات والـ multikey files",
+   "pts": [
+    [
+     "Six operations: create, <b>load into memory</b>, <b>rewrite</b> after use, add, delete, update. Add: the record goes anywhere (save its byte offset), the index entry goes to its sorted place. Delete: the entry moves to the <b>AVAIL LIST</b> (logical deletion). Changing the key = <b>delete then insert</b>.",
+     "6 عمليات: إنشاء، و <b>تحميل في الـ memory</b>، و <b>كتابة تاني</b> بعد الاستخدام، وإضافة، ومسح، وتعديل. الإضافة: الـ record في أي مكان (نحفظ الـ byte offset) والـ entry في مكانه المترتب. المسح: الـ entry بيروح الـ <b>AVAIL LIST</b> (logical deletion). وتغيير الـ key معناه <b>مسح وبعده إضافة</b>."
+    ],
+    [
+     "<b>Inverted file</b>: each entry points to <b>every</b> record with the value; variable length; faster queries; large storage. <b>Multi-list</b>: each entry has the value, the length and a pointer to the <b>first</b> record, the rest are chained; fixed length.",
+     "<b>الـ inverted file</b>: كل entry بيشاور على <b>كل</b> الـ records؛ طوله متغير، والـ query أسرع، بس مساحة كبيرة. <b>الـ multi-list</b>: كل entry فيه القيمة والطول و pointer على <b>أول</b> record والباقي chain؛ طوله ثابت."
+    ]
+   ]
+  },
+  {
+   "lec": 6,
+   "h": "What the doctors ask",
+   "ar_h": "الدكاترة بيسألوا في إيه",
+   "pts": [
+    [
+     "<b>Exam May 2023</b>: a search-key value with pointers → <b>Index entry</b>; indexing methods → <b>primary, clustering, secondary (all)</b>; sparse index items point to → <b>Blocks</b>.",
+     "<b><bdi dir=\"ltr\">Exam May 2023</bdi></b>: الـ search-key value ومعاها pointers اسمها <b>Index entry</b>، والـ indexing methods هي <b>التلاتة</b>، والـ sparse index بيشاور على <b>Blocks</b>."
+    ],
+    [
+     "<b>Revision sheet</b>: nonclustered = secondary; index on an index = <b>multilevel</b>; more than one attribute = <b>composite</b>; many entries at a time = <b>bulk loading</b>; \"only some of the search-key values\" = <b>Sparse</b> (the sheet's printed \"a) Dense\" is a mistake).",
+     "<b>ورقة الـ revision</b>: الـ nonclustered هو الـ secondary، والـ index على index اسمه <b>multilevel</b>، وأكتر من attribute اسمه <b>composite</b>، وعدد كبير مرة واحدة اسمه <b>bulk loading</b>، و \"only some of the search-key values\" هو <b>Sparse</b> (الورقة كاتبة Dense بالغلط)."
+    ]
+   ]
+  },
+  {
+   "lec": 7,
+   "h": "ISAM",
+   "ar_h": "الـ ISAM",
+   "pts": [
+    [
+     "A <b>static</b> tree: each node is a disk page, all the data is in the leaf pages, only the leaves change. A full leaf gets a chained <b>overflow page</b>. About <b>20%</b> free space is left in the leaves.",
+     "tree <b>ثابتة</b>: كل node هي disk page، والداتا كلها في الـ leaf pages، والـ leaves بس اللي بتتغير. لو الـ leaf اتملت بنربط <b>overflow page</b>. وبنسيب حوالي <b>20%</b> فاضي."
+    ],
+    [
+     "Good: small or low-update files, equality and range searches, <b>index pages need no locks</b> (concurrency). Bad: overflow pages are scanned sequentially. After a delete, a value can stay in the index although it left the leaves.",
+     "المميزات: files صغيرة أو قليلة التعديل، و equality و range، و <b>الـ index pages من غير lock</b>. العيب: الـ overflow pages بتتقرا sequentially. وبعد المسح ممكن قيمة تفضل في الـ index."
+    ]
+   ]
+  },
+  {
+   "lec": 7,
+   "h": "B-tree and B+ tree",
+   "ar_h": "الـ B-tree والـ B+ tree",
+   "pts": [
+    [
+     "B-tree of order m: at most <b>m</b> children, at least <b>⌈m/2⌉</b> (except root and leaves), root at least 2, <b>all the leaves on the same level</b>.",
+     "الـ B-tree من order m: بحد أقصى <b>m</b> children، وبحد أدنى <b><bdi dir=\"ltr\">⌈m/2⌉</bdi></b> (غير الـ root والـ leaves)، والـ root على الأقل 2، و <b>كل الـ leaves على نفس الـ level</b>."
+    ],
+    [
+     "Depth: <b>d ≤ 1 + log<sub>m/2</sub>(N/2)</b>. N = 10⁶, m = 512 → 3.37 → 3 levels. N = 10,000, m = 128 → 3.05 → 3 levels.",
+     "العمق:<span class=\"ltr\">d ≤ 1 + log<sub>m/2</sub>(N/2)<br>N = 10⁶, m = 512 → 3.37 → 3<br>N = 10000, m = 128 → 3.05 → 3</span>"
+    ],
+    [
+     "<b>Insert, overflow</b>: split at the middle key. B-tree, and index nodes of a B+ tree: the key moves up (<b>push up</b>). B+ leaf: the key goes up <b>and stays</b> in the right leaf (<b>copy up</b>). Root split → one level taller.",
+     "<b>الإضافة لو overflow</b>: نقسم عند الـ middle key. في الـ B-tree وفي الـ index nodes بتاعة الـ B+: الـ key بيطلع (<b>push up</b>). في الـ B+ leaf: بيطلع <b>وبيفضل</b> في الـ leaf اليمين (<b>copy up</b>). ولما الـ root يتقسم الـ tree بتزيد level."
+    ],
+    [
+     "<b>Delete, underflow</b>: (A) borrow from a sibling with the same parent, and update the parent key; (B) if it is at the minimum, <b>merge</b> and remove the parent key; between index pages <b>pull down</b> the parent key.",
+     "<b>المسح لو underflow</b>: (أ) نستلف من sibling ليها نفس الـ parent ونعدّل الـ key فوق، (ب) لو هي على الحد الأدنى نعمل <b>merge</b> ونشيل الـ key من الـ parent، وبين الـ index pages بنعمل <b>pull down</b>."
+    ],
+    [
+     "B-tree: data pointers at all levels, no repeated keys, additional pointers. B+ tree: data pointers only in the leaves, repeated keys, leaves in a <b>linked list</b>, faster sequential access.",
+     "الـ B-tree: الـ data pointers في كل الـ levels، ومفيش تكرار، و pointers زيادة. الـ B+ tree: الـ data pointers في الـ leaves بس، والـ keys متكررة، والـ leaves في <b>linked list</b>، والـ sequential access أسرع."
+    ]
+   ]
+  },
+  {
+   "lec": 7,
+   "h": "What the doctors ask",
+   "ar_h": "الدكاترة بيسألوا في إيه",
+   "pts": [
+    [
+     "<b>Exam May 2023</b>: node that points to another node → <b>Internal node</b>; the leaves are linked by a <b>linked list</b>; B+ tree search → <b>O(log<sub>m</sub> N)</b>.",
+     "<b><bdi dir=\"ltr\">Exam May 2023</bdi></b>: الـ node اللي بتشاور على node تانية هي <b>Internal node</b>، والـ leaves مربوطة بـ <b>linked list</b>، والـ search بـ <bdi dir=\"ltr\"><b>O(log<sub>m</sub> N)</b></bdi>."
+    ],
+    [
+     "<b>Quiz 3 = Quiz 5</b>: draw the B-tree and the B+ tree of {Sundin, Fleury, Bure, Lindros, Federov} with 3 pointers per node, insert Yashin, delete Fleury, deduce the depth formula, and compare the two trees. Then insertions and deletions on a given B+ tree (d = 2). Practise it with a pen: it is solved step by step in Lecture 7 and in Past papers.",
+     "<b><bdi dir=\"ltr\">Quiz 3 = Quiz 5</bdi></b>: ارسم الـ B-tree والـ B+ tree للأسامي (3 pointers في الـ node)، وضيف Yashin، وامسح Fleury، واستنتج قانون العمق، وقارن بين الاتنين. وبعدين إضافة ومسح على B+ tree معينة (d = 2). حلّه بإيدك: محلول خطوة بخطوة في محاضرة 7 وفي الـ Past papers."
+    ],
+    [
+     "Inserting 3 in the quiz tree costs <b>5 page writes, 4 page reads and 2 new pages</b> (model answer).",
+     "إضافة 3 في tree الـ quiz بتاخد <b>5 page writes و 4 page reads و 2 new pages</b> (من الـ model answer)."
     ]
    ]
   }

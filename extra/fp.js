@@ -3524,3 +3524,626 @@ EXTRA.fp["5"] = (EXTRA.fp["5"] || []).concat([
   "a": 1
  }
 ]);
+// Lectures 5 to 7 from the doctors' slides
+EXTRA.fp[5] = (EXTRA.fp[5] || []).concat([
+ {
+  "q": "Fold and add with 10 characters and 101 addresses: the pairs of a key add up to 23,143. What is the home address?",
+  "o": [
+   [
+    "14",
+    "14 is 23,143 mod 101: the mod by 19937 was skipped."
+   ],
+   [
+    "75",
+    "Correct. 23,143 mod 19937 = 3206, and 3206 mod 101 = 75 (this is DEAN on the slides)."
+   ],
+   [
+    "3206",
+    "3206 is after the mod by 19937; the last step, mod 101, is missing."
+   ],
+   [
+    "229",
+    "229 is the quotient of 23,143 / 101, not a remainder."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "A file has 600 records in 400 addresses, each a bucket of 2. What is the packing density, and is an overflow area required?",
+  "o": [
+   [
+    "75%, not required by the density",
+    "Correct. r / (bN) = 600 / (2 × 400) = 75%. An overflow area is required when the density is higher than 1."
+   ],
+   [
+    "150%, required",
+    "600 / 400 forgets the bucket size b = 2."
+   ],
+   [
+    "75%, required",
+    "The density is right, but it is below 1."
+   ],
+   [
+    "66.7%, not required",
+    "400 / 600 is upside down."
+   ]
+  ],
+  "a": 0
+ },
+ {
+  "q": "Mid-square method: key = 317, addresses 00 to 99. 317² = 100489. Which address?",
+  "o": [
+   [
+    "10",
+    "Those are the first two digits."
+   ],
+   [
+    "89",
+    "Those are the last two digits."
+   ],
+   [
+    "04",
+    "Correct. Take the middle two digits of 100489: 10|04|89 → 04."
+   ],
+   [
+    "48",
+    "These are not the middle two of six digits (positions 3 and 4 are 0 and 4)."
+   ]
+  ],
+  "a": 2
+ },
+ {
+  "q": "Radix transformation: key = 200, base 11, addresses 0 to 99 (divide by 99). Which address?",
+  "o": [
+   [
+    "2",
+    "2 is 200 mod 99: the base change was skipped."
+   ],
+   [
+    "73",
+    "Correct. 200 = 1×121 + 7×11 + 2 = 172 in base 11, and 172 mod 99 = 73."
+   ],
+   [
+    "63",
+    "63 does not come from 172 mod 99 = 73."
+   ],
+   [
+    "172",
+    "172 is the number in base 11; the division by 99 is missing."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "Table of size 10, linear probing. Positions 7, 8, 9 are occupied and the rest are empty. A key with home address 8 is inserted. Where does it go, and what is its search length?",
+  "o": [
+   [
+    "Position 10, length 3",
+    "A table of size 10 has positions 0 to 9; after 9 comes 0."
+   ],
+   [
+    "Position 0, length 3",
+    "Correct. 8 is taken, 9 is taken, then wrap around to 0, which is empty. Three accesses: 8, 9, 0."
+   ],
+   [
+    "Position 0, length 2",
+    "Count the home address too: 8, 9, 0 is three accesses."
+   ],
+   [
+    "Position 6, length 2",
+    "Probing goes forward, not backward."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "Six records have search lengths 1, 1, 3, 3, 1, 6. The average search length is …",
+  "o": [
+   [
+    "2.5",
+    "Correct. (1 + 1 + 3 + 3 + 1 + 6) / 6 = 15 / 6 = 2.5: the slide's progressive overflow example."
+   ],
+   [
+    "3",
+    "The sum is 15, not 18."
+   ],
+   [
+    "6",
+    "That is the longest search, not the average."
+   ],
+   [
+    "1.7",
+    "1.7 is the same file with chained progressive overflow (10 / 6)."
+   ]
+  ],
+  "a": 0
+ },
+ {
+  "q": "What is the objective of linking synonyms with pointers (chained progressive overflow)?",
+  "o": [
+   [
+    "To prevent collisions",
+    "The collisions are still there; only the search gets shorter."
+   ],
+   [
+    "To reduce the search length for records within clusters",
+    "Correct. The slide says exactly this. The records stay in the same places, but a search visits only its own synonyms."
+   ],
+   [
+    "To keep the file sorted by key",
+    "Hashing never keeps key order."
+   ],
+   [
+    "To remove the need for a hash function",
+    "h(k) is still needed to find the home address."
+   ]
+  ],
+  "a": 1
+ }
+]);
+EXTRA.fp[6] = (EXTRA.fp[6] || []).concat([
+ {
+  "q": "A file has 2000 data blocks and 20,000 records. How many entries are in its primary index and in a secondary index?",
+  "o": [
+   [
+    "20,000 and 2000",
+    "The two are swapped."
+   ],
+   [
+    "2000 and 2000",
+    "A secondary index needs an entry for every record."
+   ],
+   [
+    "2000 and 20,000",
+    "Correct. Primary: one entry per block. Secondary: one entry per record."
+   ],
+   [
+    "20,000 and 20,000",
+    "A primary index needs only one entry per block."
+   ]
+  ],
+  "a": 2
+ },
+ {
+  "q": "Block size 1024 bytes, key 12 bytes, block pointer 4 bytes. What is the blocking factor of the index?",
+  "o": [
+   [
+    "85",
+    "1024 / 12 = 85.3 forgets the pointer."
+   ],
+   [
+    "64",
+    "Correct. Entry = 12 + 4 = 16 bytes; ⌊1024 / 16⌋ = 64 entries per block."
+   ],
+   [
+    "256",
+    "1024 / 4 uses only the pointer."
+   ],
+   [
+    "16",
+    "16 is the entry size in bytes."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "An index occupies 100 blocks. How many block accesses does it take to fetch a record with it?",
+  "o": [
+   [
+    "7",
+    "7 forgets the access to the data file."
+   ],
+   [
+    "8",
+    "Correct. ⌈log₂ 100⌉ = 7 accesses in the index, plus 1 for the data block = 8."
+   ],
+   [
+    "51",
+    "That is about a linear search of the index (100 / 2 + 1)."
+   ],
+   [
+    "101",
+    "That would be reading the whole index."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "Without a secondary index, searching a 4000-block file for a non-ordering field costs on average …",
+  "o": [
+   [
+    "12 block accesses",
+    "⌈log₂ 4000⌉ = 12 is binary search, which needs the file sorted on this field."
+   ],
+   [
+    "4000 block accesses",
+    "4000 is the worst case (the record is not found), not the average."
+   ],
+   [
+    "2000 block accesses",
+    "Correct. The file is not sorted on this field, so it is a linear search: b / 2 = 2000."
+   ],
+   [
+    "1 block access",
+    "One access is direct access or hashing."
+   ]
+  ],
+  "a": 2
+ },
+ {
+  "q": "Why can a file have at most one sparse index?",
+  "o": [
+   [
+    "Because a sparse index is too large",
+    "It is typically much smaller than a dense index."
+   ],
+   [
+    "Because a sparse index must be clustered, and the file has only one physical order",
+    "Correct. A sparse index skips values, so the file must be sorted on its key; a file can be sorted in only one way."
+   ],
+   [
+    "Because sparse indexes have no pointers",
+    "Its entries point to blocks."
+   ],
+   [
+    "Because every record needs an entry",
+    "That describes a dense index."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "A file is ordered by department number, which repeats. Which index is built on this field?",
+  "o": [
+   [
+    "Primary index",
+    "A primary index requires a distinct value for each record."
+   ],
+   [
+    "Clustering index",
+    "Correct. Ordered file + non-key field = clustering index: one entry per distinct value, pointing to the first block with it."
+   ],
+   [
+    "Secondary index",
+    "A secondary index is on a field that does not order the file."
+   ],
+   [
+    "Dense index on every record",
+    "A clustering index is nondense: one entry per distinct value."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "You change the value of a record's key field. How is the index updated?",
+  "o": [
+   [
+    "Only the data record is modified",
+    "That is enough only when the key is not affected and the record size is unchanged."
+   ],
+   [
+    "Treat it as a deletion followed by an insertion",
+    "Correct. The entry must move to its new sorted place, so the old one is deleted and a new one inserted."
+   ],
+   [
+    "The index is deleted",
+    "Only one entry is wrong, not the whole index."
+   ],
+   [
+    "Nothing changes until the file is sorted",
+    "The index must always reflect the data file."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "When a record is added, where can it be placed in the data file and in the index?",
+  "o": [
+   [
+    "Data file: sorted place; index: anywhere",
+    "The two are swapped."
+   ],
+   [
+    "Data file: anywhere; index: its sorted place",
+    "Correct. The index imposes the order, so the data file does not have to be sorted: save the new record's byte offset, and shift the index entries to make room."
+   ],
+   [
+    "Both in their sorted place",
+    "Then the index would be pointless: it removes the need to sort the file."
+   ],
+   [
+    "Both at the end",
+    "The index would no longer be sorted, and binary search would fail."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "In a multi-list file, the entry for \"Programmer\" holds …",
+  "o": [
+   [
+    "pointers to every programmer's record",
+    "That is an inverted file."
+   ],
+   [
+    "a pointer to the first programmer's record (and the length of the list)",
+    "Correct. The other records are reached by following the links inside the records, so the entries have a fixed length."
+   ],
+   [
+    "the salaries of the programmers",
+    "An index entry holds a key value and references, not other fields."
+   ],
+   [
+    "only the number of programmers",
+    "The length is there, but without a pointer the records could not be found."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "Which statement compares inverted files and multi-lists correctly?",
+  "o": [
+   [
+    "Multi-list answers queries faster",
+    "The slides: the query response of the inverted file is better."
+   ],
+   [
+    "Inverted entries have variable length; multi-list entries have fixed length",
+    "Correct. An inverted entry grows with the number of matching records; a multi-list entry is always value, length and one pointer."
+   ],
+   [
+    "Both point to the first record only",
+    "Only the multi-list does; an inverted entry points to each record."
+   ],
+   [
+    "Inverted files cannot be binary searched",
+    "The inversion index is sorted, so binary search can be applied."
+   ]
+  ],
+  "a": 1
+ }
+]);
+EXTRA.fp[7] = (EXTRA.fp[7] || []).concat([
+ {
+  "q": "In an ISAM tree a full leaf receives one more entry. What happens?",
+  "o": [
+   [
+    "The leaf splits and the middle key is copied up",
+    "That is a B+ tree."
+   ],
+   [
+    "An overflow page is chained to the leaf",
+    "Correct. ISAM is static: only the leaf level changes, so the entry goes to an overflow page."
+   ],
+   [
+    "The root is rebuilt",
+    "The non-leaf index never changes in ISAM."
+   ],
+   [
+    "The insertion is refused",
+    "Overflow pages exist exactly for this case."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "After deleting 51* from the slides' ISAM tree, the value 51 …",
+  "o": [
+   [
+    "disappears from every page",
+    "The index pages are not changed by a deletion."
+   ],
+   [
+    "still appears in the index levels but not in a leaf",
+    "Correct. Non-leaf values may no longer exist in the leaf pages after deletions, and this does not matter."
+   ],
+   [
+    "moves to an overflow page",
+    "Overflow pages receive insertions, not deletions."
+   ],
+   [
+    "causes two leaves to merge",
+    "ISAM never merges pages."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "In a B-tree of order 7, what are the maximum and minimum numbers of children of a page that is neither the root nor a leaf?",
+  "o": [
+   [
+    "7 and 3",
+    "The minimum is rounded up: ⌈3.5⌉ = 4."
+   ],
+   [
+    "7 and 4",
+    "Correct. Maximum m = 7; minimum ⌈m/2⌉ = ⌈3.5⌉ = 4."
+   ],
+   [
+    "6 and 3",
+    "Those are the numbers of keys (children − 1), not of children."
+   ],
+   [
+    "14 and 7",
+    "That uses the \"order d\" rule (d to 2d)."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "The full leaf [10 20 30 40] of a B+ tree (at most 4 entries) receives 25. What are the new leaves and the key sent to the parent?",
+  "o": [
+   [
+    "[10 20] and [30 40], 25 goes up",
+    "25 disappeared from the leaves: that is a B-tree split. In a B+ tree all entries stay in the leaves."
+   ],
+   [
+    "[10 20] and [25 30 40], 25 is copied up",
+    "Correct. In order: 10 20 25 30 40. The middle key 25 goes to the right leaf and is copied up to the parent."
+   ],
+   [
+    "[10 20 25] and [30 40], 25 is copied up",
+    "The middle key is put in L2, the right leaf."
+   ],
+   [
+    "[10 20 25 30] and [40], 40 is copied up",
+    "The entries must be redistributed evenly; [40] would be below the minimum."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "The same insertion of 25 into the full node [10 20 30 40], but in a B-tree. What is the result?",
+  "o": [
+   [
+    "[25] above [10 20] and [30 40]",
+    "Correct. In a B-tree the middle key moves up and is not repeated."
+   ],
+   [
+    "[25] above [10 20] and [25 30 40]",
+    "That is the B+ tree: 25 is repeated in the leaf."
+   ],
+   [
+    "[30] above [10 20 25] and [40]",
+    "The middle of the five keys is 25, not 30."
+   ],
+   [
+    "[20] above [10] and [25 30 40]",
+    "The middle of the five keys is 25, not 20."
+   ]
+  ],
+  "a": 0
+ },
+ {
+  "q": "An index node of a B+ tree overflows and splits. The middle key …",
+  "o": [
+   [
+    "is copied up and stays in the node",
+    "That is the leaf split."
+   ],
+   [
+    "is pushed up and appears only once in the index",
+    "Correct. Copy up is for leaves (the data entries must stay there); push up is for index nodes."
+   ],
+   [
+    "is deleted from the tree",
+    "It is still needed as a separator, in the parent."
+   ],
+   [
+    "moves down to a leaf",
+    "Keys move up on a split."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "B+ tree, d = 2. After a deletion a leaf has 1 entry, and its only sibling with the same parent has 2 entries. What happens?",
+  "o": [
+   [
+    "Borrow one entry from the sibling",
+    "Then the sibling would underflow."
+   ],
+   [
+    "Merge the two leaves and remove a key from the parent",
+    "Correct. The sibling is at the minimum (d = 2), so it cannot lend: merge into one leaf of 3 entries."
+   ],
+   [
+    "Nothing, one entry is enough",
+    "The minimum is d = 2 entries."
+   ],
+   [
+    "Add an overflow page",
+    "Overflow pages belong to ISAM."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "In which case does the height of a B+ tree decrease?",
+  "o": [
+   [
+    "When a leaf borrows from its sibling",
+    "Redistribution keeps the number of pages."
+   ],
+   [
+    "When merging reaches the root and the root becomes empty",
+    "Correct. A merge can propagate to the root, decreasing the height by one level."
+   ],
+   [
+    "When the root splits",
+    "Splitting the root increases the height."
+   ],
+   [
+    "When an overflow page is removed",
+    "That is ISAM, and its height never changes."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "What is the maximum number of levels of a B-tree with N = 20,000 keys and order m = 200? (log₁₀₀ 10,000 = 2)",
+  "o": [
+   [
+    "2",
+    "The \"1 +\" is missing."
+   ],
+   [
+    "3",
+    "Correct. d ≤ 1 + log₁₀₀(20,000 / 2) = 1 + log₁₀₀ 10,000 = 1 + 2 = 3."
+   ],
+   [
+    "4",
+    "d must be at most 3."
+   ],
+   [
+    "100",
+    "100 is the base m / 2, not the depth."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "Which one is true for a B-tree and false for a B+ tree?",
+  "o": [
+   [
+    "All the leaves are on the same level",
+    "True for both."
+   ],
+   [
+    "Pointers to data records exist at all levels of the tree",
+    "Correct. In a B+ tree all the pointers to data records are at the leaf level."
+   ],
+   [
+    "The tree stays balanced",
+    "True for both."
+   ],
+   [
+    "A node can have many children",
+    "True for both."
+   ]
+  ],
+  "a": 1
+ },
+ {
+  "q": "Three pointers fit in one node of a B+ tree. How many key values can a leaf hold at most?",
+  "o": [
+   [
+    "3",
+    "n pointers separate n − 1 values."
+   ],
+   [
+    "2",
+    "Correct. With n pointers a node holds at most n − 1 = 2 values (Quiz 3 / Quiz 5, exercise 1)."
+   ],
+   [
+    "4",
+    "That would need five pointers."
+   ],
+   [
+    "1",
+    "One is the minimum here: ⌈(3 − 1)/2⌉ = 1."
+   ]
+  ],
+  "a": 1
+ }
+]);

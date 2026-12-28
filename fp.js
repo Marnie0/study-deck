@@ -913,9 +913,10 @@ COURSES.fp = {
      "h": "Quiz (2), solved",
      "pts": [
       "Given:<br>• 20 surfaces<br>• 800 tracks/surface<br>• 25 sectors/track<br>• 512 B/sector<br>• 3600 rpm<br>• seek: 7 ms track-to-track, 28 ms average, 50 ms max.",
-      "‡ (a) Revolution = 60,000/3600 = 16.67 ms, so <b>average latency = 8.33 ms</b>.",
-      "‡ (b) <b>Disk capacity</b> = 20 × 800 × 25 × 512 = <b>204,800,000 B ≈ 195.3 MB</b>.",
-      "‡ (c) <b>Read the whole disk, one cylinder at a time</b> (800 cylinders × 20 tracks). Assume each track costs average latency + one full revolution = 8.33 + 16.67 = 25 ms, so one cylinder = 20 × 25 = 500 ms. Moves: one average seek (28 ms) to reach the first cylinder, then 799 track-to-track seeks (7 ms).<br>Total ≈ 28 + 799×7 + 800×500 = 28 + 5,593 + 400,000 = <b>405,621 ms ≈ 405.6 s</b>. The slide gives no answer, so state your assumptions in the exam."
+      "<b>(a) Average latency</b>: one revolution = 60,000 / 3600 = 16.67 ms, so the average latency = 0.5 × 16.67 = <b>8.3 ms</b>.",
+      "<b>(b) Disk capacity</b> = surfaces × tracks/surface × sectors/track × bytes/sector = 20 × 800 × 25 × 512 = <b>204,800,000 bytes ≈ 195.3 MB</b>.<br>‡ The model answer writes \"1.6 GB\". The product is right, but 204,800,000 bytes is 1.6 giga<b>bits</b>, not gigabytes. Write the product and the bytes.",
+      "<b>(c) Read the entire disk, one cylinder at a time</b> (model answer):<br>• transfer for one cylinder = one revolution × tracks per cylinder = 16.67 × 20 = 333.4 ms<br>• total for one cylinder = average seek 28 + latency 8.3 + transfer 333.4 = <b>369.7 ms</b><br>• transfer for the disk = 333.4 × 800 = 266,720 ms<br>• total for the entire disk = <b>max</b> seek 50 + latency 8.3 + 266,720 = 266,778 ms ≈ <b>266.8 s ≈ 4.4 min</b>.",
+      "The simplification printed in the model answer: the read is <b>continuous</b>, so the average latency is added <b>only once</b>; use the <b>average</b> seek for one cylinder and the <b>maximum</b> seek for the entire disk. Without it (a seek of 7 ms before each new cylinder and a latency on every track) the total would be about 405.6 s, so state the assumption."
      ]
     }
    ],
@@ -1015,8 +1016,8 @@ COURSES.fp = {
      "(a) Size of data sub-block = 10 × 100 = 1000 B, so block = 1000 + 300 = 1300 B; blocks per track = ⌊20,000/1300⌋ = ⌊15.38⌋ = 15, so records per track = 15 × 10 = <b>150</b>.<br>(b) Data sub-block = 6000 B, block = 6300 B; blocks per track = ⌊20,000/6300⌋ = ⌊3.17⌋ = 3, so records per track = 3 × 60 = <b>180</b>."
     ],
     [
-     "Quiz (2): a disk has 20 surfaces, 800 tracks/surface, 25 sectors/track, 512 bytes/sector, 3600 rpm, 7 ms track-to-track seek, 28 ms average seek and 50 ms maximum seek. Find (a) the average latency and (b) the disk capacity.",
-     "‡ (a) Revolution = 60 × 1000 / 3600 = 16.67 ms, so average latency = ½ × 16.67 = <b>8.33 ms</b>.<br>(b) Capacity = surfaces × tracks/surface × sectors/track × bytes/sector = 20 × 800 × 25 × 512 = <b>204,800,000 bytes</b> (≈ 195.3 MB)."
+     "Quiz (2): a disk has 20 surfaces, 800 tracks/surface, 25 sectors/track, 512 bytes/sector, 3600 rpm, 7 ms track-to-track seek, 28 ms average seek and 50 ms maximum seek. Find (a) the average latency, (b) the disk capacity, (c) the time to read the entire disk, one cylinder at a time.",
+     "(a) Revolution = 60 × 1000 / 3600 = 16.67 ms, so average latency = ½ × 16.67 = 8.3 ms.<br>(b) 20 × 800 × 25 × 512 = 204,800,000 bytes (≈ 195.3 MB).<br>(c) Transfer of one cylinder = 16.67 × 20 = 333.4 ms (with seek and latency: 28 + 8.3 + 333.4 = 369.7 ms). Transfer of the disk = 333.4 × 800 = 266,720 ms. Total = 50 (max seek) + 8.3 + 266,720 ≈ 266.8 s ≈ 4.4 minutes (model answer, continuous read)."
     ]
    ],
    "quiz": [
@@ -2266,13 +2267,13 @@ COURSES.fp = {
   },
   {
    "n": 5,
-   "title": "Hashing (from summary and exams)",
+   "title": "Hashing",
    "notes": [
     {
      "h": "Why hashing?",
      "pts": [
       "Hashing is a useful searching technique for implementing indexes. Its main motivation is to <b>improve search time</b>.",
-      "Search time:<br>• simple indexes with binary search <b>O(log N)</b><br>• B-trees <b>O(log<sub>k</sub> N)</b><br>• hashing <b>O(1)</b>."
+      "Search time:<br>• simple indexes with binary search <b>O(log<sub>2</sub> N)</b><br>• B-trees <b>O(log<sub>k</sub> N)</b><br>• hashing <b>O(1)</b>."
      ],
      "fig": [
       "fp-search-time"
@@ -2289,16 +2290,69 @@ COURSES.fp = {
      "pts": [
       "Discover the location of a key by simply examining the key. For that we design a <b>hash function</b>.",
       "A hash function <b>h(k)</b> transforms a <b>key</b> into an <b>address</b>. The address space is chosen beforehand, e.g. 1000 available addresses, so h maps all possible keys U to {0, 1, …, 999}.",
-      "With hashing there is <b>no obvious connection between the key and the location</b>.",
+      "Hashing is <b>like indexing</b> in that it associates a key with a <b>relative record address</b>. Two important differences: with hashing there is <b>no obvious connection between the key and the location</b> (randomizing), and two different keys <b>may be transformed to the same address</b> (collision).",
       "The address of each record is determined by a mathematical algorithm. This is <b>hashed</b> file organization.",
       "A <b>bucket</b> is a unit of storage that can hold one or more records in a hash file."
+     ]
+    },
+    {
+     "h": "A first hash function: multiply the first two letters (slides 8, 9, 23, 24)",
+     "table": [
+      [
+       "Key",
+       "ASCII of the first 2 letters",
+       "Product",
+       "h(key) = product mod 1000"
+      ],
+      [
+       "BALL",
+       "66, 65",
+       "66 × 65 = 4290",
+       "290"
+      ],
+      [
+       "LOWELL",
+       "76, 79",
+       "76 × 79 = 6004",
+       "004"
+      ],
+      [
+       "TREE",
+       "84, 82",
+       "84 × 82 = 6888",
+       "888"
+      ],
+      [
+       "DEAN",
+       "68, 69",
+       "68 × 69 = 4692",
+       "692"
+      ],
+      [
+       "EVANS",
+       "69, 86",
+       "69 × 86 = 5934",
+       "934"
+      ],
+      [
+       "COLE",
+       "67, 79",
+       "67 × 79 = 5293",
+       "293"
+      ]
+     ],
+     "pts": [
+      "With 1000 addresses: take the ASCII codes of the <b>first 2 characters</b>, multiply them, and keep the <b>last 3 digits</b>: h(key) = product mod 1000.",
+      "The answer is drawn as the \"RAM addresses\" table: write 000 … 999 on the left and put each key beside its address, e.g. 293 COLE, 692 DEAN, 934 EVANS.",
+      "This function is not a good one: it uses only two letters, and some pairs of letters are very common (many names start with \"JO\", few with \"XZ\"), so records cluster around certain addresses."
      ]
     },
     {
      "h": "Collisions",
      "pts": [
       "Two different keys may be transformed into the <b>same address</b>. That is a <b>collision</b>.",
-      "Keys that collide are called <b>synonyms</b>."
+      "Keys that collide are called <b>synonyms</b>. With the two-letter function, LOWELL, LOCK, OLIVER and any word whose first two letters are L and O collide: h(LOWELL) = h(LOCK) = h(OLIVER) = 4.",
+      "Avoiding collisions completely is <b>extremely difficult</b>, so we need techniques for dealing with them."
      ],
      "fig": [
       "fp-collisions"
@@ -2308,18 +2362,185 @@ COURSES.fp = {
      }
     },
     {
-     "h": "A simple hash function (Midterm Model A)",
+     "h": "Three ways to reduce collisions",
+     "pts": [
+      "<b>1. Spread out the records</b> by choosing a good hash function, one that distributes them fairly randomly. Best: every record gets its own address. Worst: all records go to one address. Acceptable: a few collide.",
+      "<b>2. Use extra memory</b>: increase the size of the address space, e.g. reserve 5000 addresses rather than 1000. Disadvantage: wasted storage. With 75 records in 1000 addresses only 7.5% is used and 92.5% is wasted.",
+      "<b>3. Put more than one record at a single address</b>: use <b>buckets</b>. With 80-byte records and 512-byte physical records, ⌊512 / 80⌋ = 6 records fit at each address, so each address tolerates five synonyms."
+     ]
+    },
+    {
+     "h": "Packing density",
+     "pts": [
+      "It tells how densely the file is packed. N = number of addresses, b = records per address (bucket size), r = records in the file:<br><b>Packing density = r / (b × N)</b>.",
+      "Slide example, 750 records:<br>• 1000 locations of 1 record: 750 / 1000 = <b>75%</b><br>• 500 locations with buckets of 2: 750 / (2 × 500) = <b>75%</b>, the same density.",
+      "When the packing density is <b>higher than 1</b>, an <b>overflow area is required</b>."
+     ],
+     "fig": [
+      "fp-packing"
+     ],
+     "figH": {
+      "fp-packing": "Packing density: same records, different shapes"
+     }
+    },
+    {
+     "h": "Hashing methods: 1. the simple hashing algorithm (fold and add)",
+     "table": [
+      [
+       "Key (10 characters)",
+       "Fold and add",
+       "mod 19937",
+       "mod 101"
+      ],
+      [
+       "DEAN",
+       "6869 + 6578 + 3232 + 3232 + 3232 = 23143",
+       "3206",
+       "75"
+      ],
+      [
+       "EVANS",
+       "6986 + 6578 + 8332 + 3232 + 3232 = 28360",
+       "8423",
+       "40"
+      ],
+      [
+       "COLE",
+       "6779 + 7669 + 3232 + 3232 + 3232 = 24144",
+       "4207",
+       "66"
+      ]
+     ],
+     "pts": [
+      "<b>Step 1</b>: represent the key in numerical form (ASCII codes). The number of characters must be <b>even</b> (6, 8, 10, 12 or more); complete it with <b>spaces</b> (code 32).",
+      "<b>Step 2, fold and add</b>: chop the number into pieces (each two codes side by side), add them, and take the mod by a prime number, <b>19937</b>.",
+      "<b>Step 3</b>: divide by the size of the address space (<b>preferably a prime number</b>, 101 on the slides) and use the remainder as the home address.",
+      "Full example, LOWELL with 12 characters:<br>76 79 | 87 69 | 76 76 | 32 32 | 32 32 | 32 32<br>7679 + 8769 + 7676 + 3232 + 3232 + 3232 = 33,820<br>33,820 mod 19937 = 13,883<br>13,883 mod 101 = <b>46</b>."
+     ],
+     "fig": [
+      "fp-fold"
+     ],
+     "figAt": {
+      "fp-fold": 2
+     },
+     "figH": {
+      "fp-fold": "Fold and add, step by step, with the slides' four keys"
+     }
+    },
+    {
+     "h": "The simple hash function in C++ (Midterm Model A)",
      "code": "int Hash(char key[12], int maxAddress) {\n    int sum = 0;\n    for (int j = 0; j < 12; j = j + 2)\n        sum = sum + key[j] * key[j + 1];  // fold pairs of characters\n    sum = sum % 19937;                   // keep the sum bounded (prime)\n    return sum % maxAddress;             // map into 0 .. maxAddress-1\n}",
      "pts": [
-      "Step 1: represent the key numerically, combining pairs of characters (ASCII codes).",
-      "Step 2: fold and add, dividing by a prime (19937) to prevent overflow.",
-      "Step 3: divide by the address-space size and use the remainder as the home address."
+      "This is \"Implementation (1)\" on the slides. The loop takes the characters two by two, % 19937 keeps the sum bounded, and % maxAddress gives the home address.",
+      "‡ Be careful: this code <b>multiplies</b> each pair (68 × 69), while the hand example <b>writes them side by side</b> (6869). To match the hand example the line would be <code>sum = sum + 100*key[j] + key[j+1];</code>. Follow the question: \"write the function\" → this code; \"compute H(DEAN)\" → the fold and add steps.",
+      "‡ \"Implementation (2)\" on slide 22 prints <code>sum = (sum * 100 * key[j] * key[j+1]) % 19937;</code>. As printed it always returns 0, because sum starts at 0 and is only multiplied. It should read <code>(sum + 100*key[j] + key[j+1]) % 19937</code>, which takes the mod inside the loop."
      ],
      "fig": [
       "fp-hash-fn"
      ],
      "figH": {
       "fp-hash-fn": "The hash function step by step: from a key to its home address"
+     }
+    },
+    {
+     "h": "Other hashing methods: mid-square and radix transformation",
+     "pts": [
+      "When there is no natural separation between keys, try <b>randomization</b>.",
+      "<b>2. Mid-square method</b>: square the key and take the middle. Key = 453: 453² = 205209, the middle two digits are <b>52</b>. This address is between 00 and 99.",
+      "<b>3. Radix transformation</b>: transform the number into another base and then divide by the maximum address. Addresses 0 to 99, key = 453: in base 11 it is <b>382</b> (3×121 + 8×11 + 2), and 382 mod 99 = <b>85</b>."
+     ]
+    },
+    {
+     "h": "Collision resolution 1: progressive overflow (linear probing)",
+     "pts": [
+      "<b>Insert key k</b>: go to its home address h(k). If it is free, place the key there. If it is occupied, try the next position until an empty one is found. The \"next\" position of the last position is position 0 (<b>wrap around</b>).",
+      "Slide example, table size 23: COLE 20, BATES 21, ADAMS 21, DEAN 22, EVANS 20. Result: 20 COLE, 21 BATES, 22 ADAMS, <b>0 DEAN, 1 EVANS</b>.",
+      "<b>Search for key k</b>: go to h(k). If k is there, done. Otherwise try the next positions until the key is found or an <b>empty space</b> is found (then the key is not in the table). EVANS: 20, 21, 22, 0, 1, found. MOURA with h = 22: 22, 0, 1, 2, empty, not found. SMITH with h = 19: empty at once, not found.",
+      "Advantage: <b>simplicity</b>. Disadvantage: with lots of collisions, <b>clusters</b> of records can form, as in this example."
+     ],
+     "fig": [
+      "fp-probe"
+     ],
+     "figAt": {
+      "fp-probe": 2
+     },
+     "figH": {
+      "fp-probe": "Progressive overflow: insert, then search"
+     }
+    },
+    {
+     "h": "Search length",
+     "pts": [
+      "<b>Search length</b> = number of accesses required to retrieve a record. <b>Average search length = (sum of search lengths) / (number of records)</b>.",
+      "In the example: COLE 1, BATES 1, ADAMS 2, DEAN 2, EVANS 5, so the average = (1 + 1 + 2 + 2 + 5) / 5 = <b>2.2</b>."
+     ]
+    },
+    {
+     "h": "Collision resolution 2 and 3: chaining and a separate overflow area",
+     "table": [
+      [
+       "Key",
+       "Home",
+       "Progressive overflow",
+       "Chained progressive overflow"
+      ],
+      [
+       "ADAMS",
+       "20",
+       "1",
+       "1"
+      ],
+      [
+       "BATES",
+       "21",
+       "1",
+       "1"
+      ],
+      [
+       "COLES",
+       "20",
+       "3",
+       "2"
+      ],
+      [
+       "DEAN",
+       "21",
+       "3",
+       "2"
+      ],
+      [
+       "EVANS",
+       "24",
+       "1",
+       "1"
+      ],
+      [
+       "FLINT",
+       "20",
+       "6",
+       "3"
+      ],
+      [
+       "Average search length",
+       "",
+       "2.5",
+       "1.7"
+      ]
+     ],
+     "pts": [
+      "<b>2. Chained progressive overflow</b>: like progressive overflow, except that synonyms are <b>linked together with pointers</b>. The objective is to reduce the search length for records within clusters.",
+      "Example: ADAMS 20, BATES 21, COLES 20, DEAN 21, EVANS 24, FLINT 20. The records sit at 20 … 25 in both methods. The next fields are 22, 23, 25, −1, −1, −1 (−1 = end of the chain). Average search length: progressive 15 / 6 = <b>2.5</b>, chained 10 / 6 ≈ <b>1.7</b>.",
+      "<b>3. Chained with a separate overflow area</b>: overflow records move to a separate area. A linked list of synonyms starts at their home address in the <b>primary data area</b> and continues in the <b>overflow area</b>. Same keys: primary 20 ADAMS → 0, 21 BATES → 1, 24 EVANS −1; overflow 0 COLES → 2, 1 DEAN −1, 2 FLINT −1.",
+      "With buckets it looks the same (slide 16): each main bucket holds several records and a record pointer; when it is full, the pointer leads to an overflow bucket; NULL ends the list."
+     ],
+     "fig": [
+      "fp-chain"
+     ],
+     "figAt": {
+      "fp-chain": 1
+     },
+     "figH": {
+      "fp-chain": "The three collision-resolution methods on the same six keys"
      }
     },
     {
@@ -2350,11 +2571,16 @@ COURSES.fp = {
        "search + C + D"
       ]
      ],
+     "pts": [
+      "<b>Scan</b>: pages are kept at about <b>80% occupancy</b>, to leave space for future insertions and minimize overflow pages, so there are 1.25 times as many pages as in an unordered file.",
+      "<b>Equality search</b>: identifying the page costs H; assuming the bucket is <b>just one page</b> (no overflow pages), retrieving it costs D, and half its records are checked on average.",
+      "<b>Insert</b> and <b>delete</b>: the page must be located, modified and written back: the cost of search plus C + D."
+     ],
      "fig": [
       "fp-hash-costs"
      ],
      "figH": {
-      "fp-hash-costs": "Hashed-file costs: scan at 80% full buckets and equality search"
+      "fp-hash-costs": "Hashed file costs: the scan with 80% full buckets, and the equality search"
      }
     }
    ],
@@ -2390,6 +2616,38 @@ COURSES.fp = {
     [
      "Hashed organization",
      "The address of each record is determined by a mathematical algorithm."
+    ],
+    [
+     "Three ways to reduce collisions",
+     "Spread out the records (good hash function), use extra memory, put more than one record at an address (buckets)."
+    ],
+    [
+     "Packing density",
+     "r / (b × N): records / (bucket size × addresses)."
+    ],
+    [
+     "Fold and add, the 3 steps",
+     "ASCII codes (even length, pad with spaces) → add the pairs, mod 19937 → mod the address space (a prime, e.g. 101)."
+    ],
+    [
+     "Mid-square of 453",
+     "453² = 205209, take the middle: 52."
+    ],
+    [
+     "Progressive overflow (linear probing)",
+     "If the home address is occupied, try the next position (wrap around) until an empty one."
+    ],
+    [
+     "When does a progressive-overflow search stop?",
+     "When the key is found, or at the first empty position (not in the table)."
+    ],
+    [
+     "Average search length",
+     "Sum of search lengths / number of records."
+    ],
+    [
+     "When is an overflow area required?",
+     "When the packing density is higher than 1."
     ]
    ],
    "qa": [
@@ -2404,6 +2662,22 @@ COURSES.fp = {
     [
      "Why is hashing faster than indexing?",
      "A hash function computes the address directly from the key, so O(1). A simple index needs binary search O(log N) and a B-tree needs O(log_k N)."
+    ],
+    [
+     "Slide example: compute the simple hash function for DEAN, EVANS and COLE (10 characters, 101 addresses).",
+     "DEAN: 6869 + 6578 + 3232 + 3232 + 3232 = 23143; mod 19937 = 3206; mod 101 = 75.<br>EVANS: 6986 + 6578 + 8332 + 3232 + 3232 = 28360; mod 19937 = 8423; mod 101 = 40.<br>COLE: 6779 + 7669 + 3232 + 3232 + 3232 = 24144; mod 19937 = 4207; mod 101 = 66."
+    ],
+    [
+     "Mention three ways of reducing collisions.",
+     "(1) Spread out the records by choosing a good hash function. (2) Use extra memory: increase the size of the address space (e.g. 5000 instead of 1000), which wastes space. (3) Put more than one record at a single address: use buckets."
+    ],
+    [
+     "Insert COLE (20), BATES (21), ADAMS (21), DEAN (22), EVANS (20) in a table of size 23 with progressive overflow, and find the average search length.",
+     "20 COLE, 21 BATES, 22 ADAMS, 0 DEAN (wrap around), 1 EVANS. Search lengths 1, 1, 2, 2, 5, so the average = 11 / 5 = 2.2."
+    ],
+    [
+     "Compare progressive overflow, chained progressive overflow and a separate overflow area.",
+     "Progressive overflow: put the synonym in the next empty position; simple, but clusters form and searches get long. Chained progressive overflow: the same positions, but synonyms are linked with pointers, so a search visits only its synonyms (shorter search length). Separate overflow area: only the first record stays in the primary data area; its synonyms go to an overflow area in a linked list; required when the packing density is higher than 1."
     ]
    ],
    "quiz": [
@@ -2542,6 +2816,701 @@ COURSES.fp = {
      "a": 0
     }
    ]
+  },
+  {
+   "n": 6,
+   "title": "Indexing: Sequential Indexed Files",
+   "notes": [
+    {
+     "h": "What is an index?",
+     "pts": [
+      "An <b>index</b> is a table containing a list of <b>keys</b>, each associated with a <b>reference field</b> pointing to the record where the information referenced by the key can be found. In short: a list of pairs <b>(key, reference), sorted by key</b>.",
+      "<b>Key</b>: primary or secondary. <b>Reference</b>: a relative record address or a block address.",
+      "Why use one?<br>• it lets you <b>impose order on a file without rearranging the file</b><br>• it provides <b>direct access for files with variable-length records</b><br>• it <b>eliminates the need to re-organize or sort the file</b>."
+     ]
+    },
+    {
+     "h": "Types of index",
+     "table": [
+      [
+       "Index",
+       "Built on",
+       "File order",
+       "Entries",
+       "How many per file"
+      ],
+      [
+       "Primary",
+       "the ordering <b>key</b> field (distinct values)",
+       "file sorted on this field",
+       "one per <b>block</b> (sparse)",
+       "one"
+      ],
+      [
+       "Clustering",
+       "an ordering <b>non-key</b> field (values repeat)",
+       "file sorted on this field",
+       "one per <b>distinct value</b>, pointing to the first block that has it",
+       "one"
+      ],
+      [
+       "Secondary",
+       "any other field",
+       "file <b>not</b> sorted on this field",
+       "one per <b>record</b> (dense)",
+       "many"
+      ]
+     ],
+     "pts": [
+      "Three types: <b>simple / primary</b> index, <b>multiple / secondary</b> indexes, and <b>clustering</b> index.",
+      "And two sizes: a <b>sparse</b> index has only <b>some</b> of the search-key values in the file; a <b>dense</b> index has an entry for <b>every</b> search-key value.",
+      "An <b>index entry</b> (index record) consists of a search-key value and pointers to one or more records with that value."
+     ]
+    },
+    {
+     "h": "Clustered versus unclustered indexes",
+     "pts": [
+      "<b>Clustered</b>: the ordering of the data records is the <b>same as, or close to</b>, the ordering of the data entries in the index. On the figure, the arrows from the data entries to the data records don't cross.",
+      "<b>Unclustered</b>: the order of the data records is random, defined purely by their physical order, and there is no reasonable way to arrange the index entries in the same order. On the figure, the arrows cross each other.",
+      "A file can be sorted in only one order, so there is at most <b>one clustering index per file</b>."
+     ]
+    },
+    {
+     "h": "Dense versus sparse indexes",
+     "pts": [
+      "An index is <b>dense</b> if it contains at least one data entry for every search-key value that appears in a record of the indexed file. A sparse index is typically <b>much smaller</b> than a dense one.",
+      "We <b>cannot build a sparse index that is not clustered</b>. Thus there can be at most <b>one sparse index</b> per file.",
+      "On the other hand, some very useful optimization techniques rely on an index being dense.",
+      "Slide 9 example: the file is sorted by name in 3 blocks. The <b>sparse</b> index on name has only Ashby, Cass and Smith (the first name in each block). The <b>dense</b> index on age has 22, 25, 30, 33, 40, 44, 44, 50, one entry per record."
+     ],
+     "fig": [
+      "fp-dense"
+     ],
+     "figH": {
+      "fp-dense": "Sparse on name, dense on age: press an entry"
+     }
+    },
+    {
+     "h": "Primary index",
+     "pts": [
+      "Contains a primary key and a pointer to a record in the file. Each entry <b>identifies uniquely a single record</b>.",
+      "Binary search on an ordered data file needs <b>log₂ b</b> block accesses. If the primary index has only b<sub>i</sub> blocks, we binary-search the index and then read the data block: <b>log₂ b<sub>i</sub> + 1</b> accesses."
+     ]
+    },
+    {
+     "h": "Clustering index",
+     "pts": [
+      "Defined on an ordered data file, but the file is ordered on a <b>non-key field</b>, unlike the primary index, which requires the ordering field to have a <b>distinct value for each record</b>.",
+      "It has <b>one entry for each distinct value</b> of the field; the entry points to the <b>first data block</b> that contains records with that value.",
+      "It is another example of a <b>nondense</b> index, and insertion and deletion are relatively straightforward with it.",
+      "Slide 14 example: a file ordered by DEPTNUMBER (1, 1, 1, 2 | 2, 3, 3, 3 | 3, 3, 4, 4 | 5, 5, 5, 5 | 6, 6, 6, 6 | 6, 8, 8, 8). The index has 1, 2, 3, 4, 5, 6, 8. The entry 2 points to block 1, where the first 2 is."
+     ]
+    },
+    {
+     "h": "Secondary index",
+     "pts": [
+      "A secondary key can identify <b>multiple records</b>. Example (slide 15): on GPA the index is 3.1 → 15, 3.0 → 25, 3.0 → 75, 2.5 → 0, 2.2 → 45; on St-name it is Adam 15, Ahmed 0, Ali 45, Mona 25, Omer 75.",
+      "It usually needs <b>more storage space and longer search time</b> than a primary index, because of its <b>larger number of entries</b>.",
+      "But the <b>improvement</b> is much greater for a secondary index: without it we would need a <b>linear search</b> on the data file, while without a primary index we could still use binary search on the main file."
+     ]
+    },
+    {
+     "h": "How to solve an index problem",
+     "formula": [
+      "Entry size = V (key) + P (pointer)",
+      "Bfr = ⌊Block size / Record size⌋        Bfr(i) = ⌊Block size / Entry size⌋",
+      "Data blocks b = ⌈#records / Bfr⌉",
+      "#entries:  primary = #data blocks,  secondary = #records",
+      "Index blocks b(i) = ⌈#entries / Bfr(i)⌉",
+      "Without index:  primary → ⌈log₂ b⌉,  secondary → b / 2 (linear)",
+      "With index = ⌈log₂ b(i)⌉ + 1",
+      "Saved = without − with"
+     ],
+     "pts": [
+      "The one difference between the two problems is the <b>number of entries</b> (blocks or records) and what you compare with (binary or linear search). Everything else is identical.",
+      "Round <b>down</b> for a blocking factor (a record is not split over two blocks), round <b>up</b> for a number of blocks or accesses."
+     ],
+     "fig": [
+      "fp-index-acc"
+     ],
+     "figAt": {
+      "fp-index-acc": 1
+     },
+     "figH": {
+      "fp-index-acc": "The two slide examples, with other file sizes to try"
+     }
+    },
+    {
+     "h": "Example 1: primary index",
+     "pts": [
+      "Given: 30,000 records, block size 1024 bytes, record length 100 bytes, key V = 9 bytes, block pointer P = 6 bytes. How many block accesses are saved?",
+      "Without the index: Bfr = ⌊1024/100⌋ = 10, b = 30,000/10 = 3000 blocks, binary search ⌈log₂ 3000⌉ = <b>12</b> block accesses.",
+      "With the index: entry = 9 + 6 = 15 bytes, Bfr(i) = ⌊1024/15⌋ = 68, entries = blocks = 3000, b(i) = ⌈3000/68⌉ = 45 blocks, ⌈log₂ 45⌉ = 6, plus 1 access to the data file = <b>7</b>.",
+      "Block accesses saved = 12 − 7 = <b>5</b>."
+     ]
+    },
+    {
+     "h": "Example 2: secondary index",
+     "pts": [
+      "Same file. Without the index: linear search, b/2 = 3000/2 = <b>1500</b> block accesses.",
+      "With the index: Bfr(i) = 68, entries = <b>records</b> = 30,000, b(i) = ⌈30,000/68⌉ = 442 blocks, ⌈log₂ 442⌉ = 9, plus 1 = <b>10</b>.",
+      "Block accesses saved = 1500 − 10 = <b>1490</b>. The index is bigger than the primary one (442 blocks against 45), but the gain is far greater."
+     ]
+    },
+    {
+     "h": "Basic operations on a simple index",
+     "pts": [
+      "<b>1. Create the original empty index and data files</b>: first create the data file with its data, then an empty index file with a primary key. The primary key can be the record ID only, or a combination of two or more fields of the data file.",
+      "<b>2. Load the index file into memory before using it</b>: it is represented as an <b>array of records</b>, and can be loaded sequentially, reading a large number of (short) index records at once.",
+      "<b>3. Rewrite the index file from memory after using it</b>: if the index changed, the new data must be written again.",
+      "<b>4. Add records</b>: update both files. In the data file the record can go <b>anywhere</b>, but save its <b>byte offset</b>. The index is sorted, so its place there matters: shift all the entries that belong after the new one.",
+      "<b>5. Delete records</b>: delete the entry from the index and insert it into the <b>AVAIL LIST</b> (an index of available records). The data itself stays: <b>logical deletion</b>.",
+      "<b>6. Update the index to reflect changes in the data file</b>:<br>• the change touches the <b>key field</b>: treat it as a <b>deletion followed by an insertion</b><br>• it does not affect the key: if the record size is unchanged, just modify the data record; if the size changes, treat it as a delete/insert sequence."
+     ],
+     "fig": [
+      "fp-index-ops"
+     ],
+     "figAt": {
+      "fp-index-ops": 5
+     },
+     "figH": {
+      "fp-index-ops": "Delete and add with an index and an AVAIL LIST"
+     }
+    },
+    {
+     "h": "Multikey file organization: the inverted file",
+     "table": [
+      [
+       "Record",
+       "E#",
+       "Name",
+       "Occupation",
+       "Degree",
+       "Gender",
+       "Location",
+       "MS",
+       "Salary"
+      ],
+      [
+       "A",
+       "800",
+       "Aly",
+       "Programmer",
+       "B.S",
+       "M",
+       "Cairo",
+       "S",
+       "10000"
+      ],
+      [
+       "B",
+       "510",
+       "Hoda",
+       "Analyst",
+       "B.S",
+       "F",
+       "Cairo",
+       "M",
+       "15000"
+      ],
+      [
+       "C",
+       "950",
+       "Sally",
+       "Analyst",
+       "M.S",
+       "F",
+       "Alex",
+       "S",
+       "12000"
+      ],
+      [
+       "D",
+       "750",
+       "Dina",
+       "Programmer",
+       "B.S",
+       "F",
+       "Cairo",
+       "S",
+       "12000"
+      ],
+      [
+       "E",
+       "620",
+       "Mohamed",
+       "Programmer",
+       "B.S",
+       "M",
+       "Alex",
+       "M",
+       "9000"
+      ]
+     ],
+     "pts": [
+      "<b>Multikey file organization</b>: the records are accessed based on <b>more than one key</b>. E.g. in a bank, the account holder searches by account number, while the loan officer needs accounts with a given value of the overdue limit. The file is stored sequentially on the primary key, with more than one index table on different keys. Two approaches: <b>inverted file</b> and <b>multi-list</b>.",
+      "<b>1. Inverted file organization</b>: a key's inversion index contains <b>all</b> the values the key presently has in the data file, and each entry points to <b>all the records</b> with that value. The file is said to be <b>inverted on that key</b>.",
+      "It is sorted on the inversion index, so <b>binary search</b> can be used. Whenever a record is added to the data file, its entry must be made in the inverted file.",
+      "Main features of the inverted list: the attributes of the recorded data are indexed; a single index for each key type (for a database, each field gets an index). <b>Advantage</b>: fast search. <b>Disadvantage</b>: needs large storage space.",
+      "Slide 32 example (records A to E): E# index 510 B, 620 E, 750 D, 800 A, 950 C. Occupation: Analyst → B, C; Programmer → A, D, E. Gender: female → B, C, D; male → A, E. Salary: 9000 E, 10000 A, 12000 C, D, 15000 B."
+     ]
+    },
+    {
+     "h": "Multi-list file organization",
+     "pts": [
+      "<b>2. Multi-list</b>: the index contains all the values of the secondary key, like the inverted file, but the entry points only to the <b>first</b> data record with that value. That record contains a pointer to the second one, and so on: a <b>linked list of data records</b> for each value.",
+      "The chains are usually <b>bidirectional</b> and occasionally <b>circular</b>, to improve the update operation.",
+      "Slide 35 example: each entry has value, length and pointer. Occupation: analyst, 2, B; programmer, 3, E. Sex: female, 3, B; male, 2, E. Salary: ≤9000, 1, E; ≤12000, 3, D; ≤15000, 1, B. E# uses ranges, \"maximum E# in list\": 700, 2, B; 900, 2, D; 1100, 1, C.",
+      "Following the chains: programmer E → D → A; female B → D → C; salary ≤12000 D → A → C; E# up to 700: B → E. A link of 0 ends the chain."
+     ],
+     "fig": [
+      "fp-multikey"
+     ],
+     "figH": {
+      "fp-multikey": "The same question answered by an inverted file and by a multi-list"
+     }
+    },
+    {
+     "h": "Multi-list versus inverted list",
+     "table": [
+      [
+       "",
+       "Multi-list",
+       "Inverted list"
+      ],
+      [
+       "An entry points to",
+       "the <b>first</b> data record with that value",
+       "<b>each</b> data record with that value"
+      ],
+      [
+       "Index records",
+       "<b>fixed</b> length",
+       "<b>variable</b> length"
+      ],
+      [
+       "Query response",
+       "slower (follow the chain)",
+       "<b>better</b>"
+      ]
+     ],
+     "pts": [
+      "<b>Similarities</b>: the index may be tabular or tree-structured; the entries may or may not be sorted.",
+      "<b>Differences</b>: see the table. The query response of the inverted file approach is <b>better</b> than multi-list."
+     ]
+    },
+    {
+     "h": "Terms from the doctors' revision sheet",
+     "pts": [
+      "<b>Clustered index</b>: its search key also defines the sequential order of the file (also called primary indices). <b>Nonclustered = secondary</b> indices: their search key specifies an order different from the file's.",
+      "<b>Multilevel index</b>: an index with two or more levels (an index on the index), used when the index itself is large.",
+      "<b>Composite search key</b>: a search key containing more than one attribute.",
+      "<b>Bulk loading</b>: inserting a large number of entries at a time into an index.",
+      "Inserting a record whose search-key value is not in the index: the system inserts an <b>index entry with the value at the appropriate position</b>."
+     ]
+    }
+   ],
+   "cards": [
+    [
+     "Index",
+     "A table of (key, reference) pairs, sorted by key."
+    ],
+    [
+     "Three benefits of an index",
+     "Order without rearranging the file; direct access for variable-length records; no need to re-organize or sort the file."
+    ],
+    [
+     "Dense index",
+     "Has an entry for every search-key value in the file."
+    ],
+    [
+     "Sparse index",
+     "Has only some of the search-key values; must be clustered; at most one per file; its items point to blocks."
+    ],
+    [
+     "Clustered index",
+     "The data records are in the same (or close to the same) order as the index entries."
+    ],
+    [
+     "Clustering index",
+     "On a file ordered by a non-key field; one entry per distinct value, pointing to the first block with it."
+    ],
+    [
+     "Entries in a primary index",
+     "One per data block (#entries = #blocks)."
+    ],
+    [
+     "Entries in a secondary index",
+     "One per record (#entries = #records)."
+    ],
+    [
+     "Accesses with an index",
+     "⌈log₂ b(i)⌉ + 1 (the +1 reads the data block)."
+    ],
+    [
+     "Accesses without: primary / secondary",
+     "Binary search ⌈log₂ b⌉ / linear search b/2."
+    ],
+    [
+     "AVAIL LIST",
+     "The index of deleted (available) records; used in logical deletion."
+    ],
+    [
+     "Changing the key field of a record",
+     "Treat it as a deletion followed by an insertion."
+    ],
+    [
+     "Inverted file",
+     "Each index entry points to ALL records with that value (variable-length entries)."
+    ],
+    [
+     "Multi-list file",
+     "Each index entry points to the FIRST record; records are chained (fixed-length entries)."
+    ],
+    [
+     "Multilevel index",
+     "An index with two or more levels."
+    ],
+    [
+     "Composite search key",
+     "A search key with more than one attribute."
+    ],
+    [
+     "Bulk loading",
+     "Inserting a large number of entries into an index at a time."
+    ]
+   ],
+   "qa": [
+    [
+     "What is an index, and what are its advantages?",
+     "An index is a table containing a list of keys, each with a reference field pointing to the record where the information can be found. It lets you impose order on a file without rearranging it, provides direct access for files with variable-length records, and eliminates the need to re-organize or sort the file."
+    ],
+    [
+     "Compare dense and sparse indexes.",
+     "Dense: at least one entry for every search-key value in the file; larger; some optimization techniques need it; can be clustered or not. Sparse: entries for only some of the values; much smaller; must be clustered, so at most one per file."
+    ],
+    [
+     "A file has 30,000 records of 100 bytes; block size 1024 bytes; key 9 bytes; block pointer 6 bytes. How many block accesses does a primary index save on average?",
+     "Bfr = ⌊1024/100⌋ = 10; b = 3000 blocks; binary search ⌈log₂3000⌉ = 12.<br>Entry = 15 bytes; Bfr(i) = ⌊1024/15⌋ = 68; entries = 3000; b(i) = ⌈3000/68⌉ = 45; ⌈log₂45⌉ + 1 = 7.<br>Saved = 12 − 7 = 5 block accesses."
+    ],
+    [
+     "The same file with a secondary index: how many block accesses are saved?",
+     "Without: linear search 3000/2 = 1500. Entries = records = 30,000; b(i) = ⌈30,000/68⌉ = 442; ⌈log₂442⌉ + 1 = 10. Saved = 1500 − 10 = 1490 block accesses."
+    ],
+    [
+     "Why does a secondary index need more space, yet give a greater improvement, than a primary index?",
+     "It has more entries (one per record instead of one per block), so it is larger and its search takes longer. But without it the data file must be searched linearly, whereas without a primary index binary search on the main file is still possible, so the gain is much greater (1490 against 5 block accesses in the example)."
+    ],
+    [
+     "List the six basic operations on a simple index.",
+     "(1) Create the original empty index and data files. (2) Load the index file into memory before using it. (3) Rewrite the index file from memory after using it. (4) Add data records to the data file. (5) Delete records from the data file. (6) Update the index to reflect changes in the data file."
+    ],
+    [
+     "Compare inverted files and multi-list files.",
+     "Similarities: the index may be tabular or tree-structured, and its entries may or may not be sorted. Differences: a multi-list entry points to the first record with the value (the rest are chained), an inversion entry points to each record; a multi-list index has fixed-length records, an inverted index has variable-length records; the inverted file answers queries faster."
+    ]
+   ],
+   "quiz": []
+  },
+  {
+   "n": 7,
+   "title": "Tree-Structured Indexing: ISAM, B-Tree and B+ Tree",
+   "notes": [
+    {
+     "h": "Why trees? Binary trees are too high",
+     "pts": [
+      "Tree-structured indexing covers (1) the <b>Indexed Sequential Access Method (ISAM)</b> and (2) the <b>B-tree / B+ tree</b>. The upper nodes are the <b>non-leaf pages</b>, the bottom level is the <b>leaf pages</b>.",
+      "A <b>binary tree</b> has at most 2 children. For large files it becomes <b>too high</b>, because of the limit of children and not enough keys per record."
+     ]
+    },
+    {
+     "h": "ISAM: a static tree",
+     "pts": [
+      "Each tree node is a <b>disk page</b>. All the data resides in the <b>leaf pages</b>. We can create an index by storing the data records in a separate file and storing <b>&lt;key, rid&gt;</b> pairs in the leaf pages.",
+      "An index entry is <b>&lt;search key value, page id&gt;</b>: it directs the search to the data entries in the leaves.",
+      "It is a <b>static structure</b>: only leaf nodes are changed, the non-leaf index is not. It improves on binary searches of sequential files and is efficient for small or non-dynamic files (low update).",
+      "It suffers from <b>overflow</b> problems when the memory allocated for storage is exceeded. The tree is usually created with about <b>20% free space</b> in the leaf pages to alleviate this. Overflow pages reduce efficiency: they have to be sequentially scanned, or re-sorted whenever an insert is made.",
+      "<b>Concurrency</b>: normally a page (index or data) is locked whenever a transaction accesses it. In ISAM the <b>index pages do not have to be locked</b>, an advantage over dynamic structures."
+     ]
+    },
+    {
+     "h": "ISAM operations",
+     "pts": [
+      "<b>Search</b>: start at the root node and search the sub-trees as indicated by the search-key value. The time to retrieve a range of values differs with the underlying file organization.",
+      "<b>Insert</b>: find the page as in a search and insert the record. If it is full, add an <b>overflow page</b>, chained with pointers to the primary page.",
+      "<b>Delete</b>: find the record and remove it. Empty <b>overflow</b> pages are removed; an entirely empty <b>leaf</b> page is retained for future insertions. A value may stay in the non-leaf pages although it no longer exists in the leaves; this does not matter.",
+      "Slide example (2 entries per node): insert 23, 48, 41, 42 → 23 goes to an overflow page under [20 27]; 48 and 41 to one under [40 46]; 42 to a second one chained after it. Then delete 42, 51, 97: 51 still appears in the index levels, but <b>not in a leaf</b>."
+     ],
+     "fig": [
+      "fp-isam"
+     ],
+     "figAt": {
+      "fp-isam": 3
+     },
+     "figH": {
+      "fp-isam": "The slides' ISAM tree: inserts and deletes"
+     }
+    },
+    {
+     "h": "ISAM: advantages and disadvantages",
+     "pts": [
+      "Advantages:<br>(1) improves on binary searches of sequential files<br>(2) efficient for small or non-dynamic files (low update)<br>(3) suitable for a static structure<br>(4) only leaf nodes are changed, the non-leaf index is not<br>(5) index pages do not have to be locked, which allows concurrency<br>(6) good for equality and range searches (leaf pages are stored sequentially).",
+      "Disadvantages:<br>(1) overflow pages reduce efficiency, as they have to be sequentially scanned<br>(2) the tree is usually created with about 20% of free space in the leaf pages."
+     ]
+    },
+    {
+     "h": "B-tree: definition and properties",
+     "pts": [
+      "A B-tree is a <b>balanced</b> tree structure with all branches of <b>equal length</b>. A node can have <b>many children</b>, depending on the disk block, so it is more realistic for indexing files: it easily maintains balance and stores many keys in only a few records.",
+      "Best for <b>large or dynamic files</b> (large update rate); overflow is not a problem, due to tree balancing. The cost is a certain <b>overhead</b> in maintaining the tree.",
+      "<b>Formal definition, B-tree of order m</b>:<br>• every page has a <b>maximum of m</b> children<br>• every page, except the root and the leaves, has <b>at least ⌈m/2⌉</b> children<br>• the root has at least <b>two</b> children (unless it is a leaf)<br>• all the leaves appear on the <b>same level</b><br>• the leaf level forms a complete, ordered index of the associated data file.",
+      "‡ On slide 17 (\"B-tree of order 5\") the node [10 20 30 64] sits above leaves [1 3 4 7 10], [12 13 15 20], [21 22 23 24 30], [32 33 35 47 64]: here each parent key is the <b>largest key of its child</b> and is repeated in the leaf, and a leaf holds up to 5 keys. The insertion slides and the board use the usual form: at most <b>m − 1 = 4 keys</b>, and a promoted key is not repeated. Use the board's form in the exam."
+     ]
+    },
+    {
+     "h": "Worst-case search depth",
+     "pts": [
+      "The worst-case depth occurs when every node has the <b>minimum</b> number of children. Level 1 (root): 2; level 2: 2·⌈m/2⌉; level 3: 2·⌈m/2⌉²; … level d: <b>2·⌈m/2⌉<sup>d−1</sup></b>.",
+      "With N keys in the leaves, N ≥ 2·(m/2)<sup>d−1</sup>, so <b>d ≤ 1 + log<sub>m/2</sub>(N/2)</b>. This is the relation between the levels d, the keys N and the order m asked in Quiz 3 / Quiz 5.",
+      "Slide example: N = 1,000,000 and m = 512: d ≤ 1 + log<sub>256</sub>(500,000) = 3.37, so at most <b>3 levels</b>.",
+      "Quiz example: N = 10,000 and m = 128: d ≤ 1 + log<sub>64</sub>(5000) = 3.05, so at most <b>3 levels</b>."
+     ],
+     "fig": [
+      "fp-depth"
+     ],
+     "figH": {
+      "fp-depth": "Minimum keys per level, and the deepest possible tree"
+     }
+    },
+    {
+     "h": "Inserting into a B-tree",
+     "pts": [
+      "<b>Case 1</b>: there is an empty place. Insert the key in its sorted position; if no node is over its capacity, the process is finished.",
+      "<b>Case 2</b>: no empty place (<b>overflow</b>). Split the node into two, each with the minimum number of children, and <b>promote the middle key</b> to the parent. If the parent is full too, it splits as well: this continues recursively, possibly up to the root.",
+      "Board example: insert 80 into [40 50 60 70] → the middle key 60 goes up, L1 = [40 50], L2 = [70 80]. Slide example: insert X into [U W Y Z] under T → U W | X | Y Z, and the parent becomes [T X]."
+     ],
+     "fig": [
+      "fp-btree-ins"
+     ],
+     "figAt": {
+      "fp-btree-ins": 2
+     },
+     "figH": {
+      "fp-btree-ins": "B-tree insertion: the board example, then 8 and 23 from the slides"
+     }
+    },
+    {
+     "h": "B+ tree",
+     "pts": [
+      "A <b>B+ tree</b> is a B-tree in which the <b>data records are in the leaf nodes</b>, and faster sequential access is possible: the leaves are linked as a <b>linked list</b>.",
+      "The node that points to another node is an <b>internal node</b>. A search has the complexity <b>O(log<sub>m</sub> N)</b>.",
+      "With <b>n pointers per node</b>: a leaf holds up to n − 1 values and at least ⌈(n − 1)/2⌉; a non-leaf node holds up to n pointers and at least ⌈n/2⌉.",
+      "With <b>order d</b> (the slides' examples and Quiz 5): each node holds between <b>d and 2d</b> entries. Order 1: 1 to 2 entries. d = 2: 2 to 4 entries.",
+      "‡ Read the question's definition of order. \"Order m\" counts <b>children</b> (m = 5 → 4 keys); \"order d\" counts the <b>minimum entries</b> (d = 2 → 4 keys). Quiz 3 prints \"d = 4\" on the tree that the Quiz 5 model answer calls \"d = 2\"; both mean at most 4 entries in a page."
+     ]
+    },
+    {
+     "h": "Inserting into a B+ tree: copy up and push up",
+     "pts": [
+      "Find the correct leaf L and put the entry there. If L has enough space, done.",
+      "Else <b>split the leaf</b> into L and L2: redistribute the entries evenly, put the middle key in L2 and <b>copy up</b> the middle key to the parent, with a pointer to L2. The key <b>stays in the leaf</b>.",
+      "To <b>split an index node</b>, redistribute evenly but <b>push up</b> the middle key: it appears <b>only once</b> in the index. This can happen recursively.",
+      "Splits grow the tree: it gets wider, or <b>one level taller</b> when the root splits.",
+      "Slide example: insert 16 and 8 into root [13 17 24 30]. 16 fits next to 14 and 15. 8 splits the first leaf (copy up 5), then the root (push up 17): root [17], index [5 13] and [24 30]."
+     ],
+     "fig": [
+      "fp-bplus-ins"
+     ],
+     "figAt": {
+      "fp-bplus-ins": 4
+     },
+     "figH": {
+      "fp-bplus-ins": "B+ tree insertion: 16 and 8 from the slides, and the board example"
+     }
+    },
+    {
+     "h": "Deleting from a B+ tree",
+     "pts": [
+      "Start at the root, find the leaf L where the entry belongs, and remove it. If L is <b>at least half-full</b>, done.",
+      "If L has only d − 1 entries (<b>underflow</b>): first try to <b>redistribute</b>, borrowing from a sibling (an adjacent node with the <b>same parent</b>); the new middle key is copied up to the parent.",
+      "If redistribution fails, <b>merge</b> L and the sibling, and delete the entry pointing to one of them from the parent. The merge can propagate to the root, <b>decreasing the height</b>; between index pages the parent's key is <b>pulled down</b>.",
+      "Slide example: delete 19 (simple), 20 (borrow 24, copy up 27), 24 (merge [22] with [27 29], discard 27, then merge the index pages and pull down 17): the root becomes [5 13 17 30].",
+      "The board's summary, for both trees: case 1, the size is still at least the minimum (m/2) → done; case 2, underflow → (A) borrow from the sibling, or (B) merge.",
+      "‡ Two typing slips on these slides: the leaf \"14 15\" becomes \"14 16\" between the insertion and the deletion slides, and after inserting 16 it is drawn as \"14 15\" without the 16. They do not change the method."
+     ],
+     "fig": [
+      "fp-bplus-del"
+     ],
+     "figAt": {
+      "fp-bplus-del": 3
+     },
+     "figH": {
+      "fp-bplus-del": "B+ tree deletion: 19, 20 and 24, and the board example"
+     }
+    },
+    {
+     "h": "B-tree versus B+ tree",
+     "table": [
+      [
+       "",
+       "B-tree",
+       "B+ tree"
+      ],
+      [
+       "Pointers to data records",
+       "at <b>all levels</b> of the tree",
+       "only at the <b>leaf-level</b> nodes"
+      ],
+      [
+       "Redundant keys",
+       "no: each key appears once",
+       "yes: keys are repeated in the leaves"
+      ],
+      [
+       "On a leaf split",
+       "the middle key <b>moves</b> up",
+       "the middle key is <b>copied</b> up"
+      ],
+      [
+       "Leaves",
+       "not all the keys",
+       "<b>all</b> the keys, as a linked list"
+      ],
+      [
+       "Sequential / range access",
+       "slower",
+       "<b>faster</b> (follow the leaves)"
+      ],
+      [
+       "Search",
+       "may stop at an upper level",
+       "always goes down to a leaf"
+      ]
+     ],
+     "pts": [
+      "A B-tree <b>eliminates redundancy</b> but requires <b>additional pointers</b> to do so; a B+ tree <b>stores redundant search-key values</b>."
+     ]
+    },
+    {
+     "h": "Quiz 3 / Quiz 5, exercise 1: names, three pointers per node",
+     "pts": [
+      "Insert {Sundin, Fleury, Bure, Lindros, Federov}, then Yashin, then delete Fleury. Three pointers fit in one node, so a node holds <b>at most 2 keys</b>.",
+      "The model answer draws the B+ tree; the B-tree beside it is our solution."
+     ],
+     "fig": [
+      "fp-quiz-names"
+     ],
+     "figH": {
+      "fp-quiz-names": "The B+ tree of the model answer, and the B-tree"
+     }
+    },
+    {
+     "h": "Quiz 3 / Quiz 5, exercise 2: a B+ tree with d = 2",
+     "pts": [
+      "Each part starts again from the <b>original tree</b>. Parts 1 to 4 follow the model answer. The model answer cancels parts 6 to 8 and gives nothing for part 5; all of them are solved in Past papers, marked as our solution.",
+      "Part 2 also asks for the cost: inserting 3 takes <b>5 page writes, 4 page reads and the allocation of 2 new pages</b> (model answer)."
+     ],
+     "fig": [
+      "fp-quiz-bplus"
+     ],
+     "figH": {
+      "fp-quiz-bplus": "Parts 1 to 5, step by step"
+     }
+    }
+   ],
+   "cards": [
+    [
+     "Why not a binary tree for large files?",
+     "At most 2 children, so the tree becomes too high."
+    ],
+    [
+     "ISAM",
+     "Indexed Sequential Access Method: a static tree; only the leaf pages change, with overflow pages."
+    ],
+    [
+     "ISAM and locking",
+     "Index pages do not have to be locked, which allows concurrency."
+    ],
+    [
+     "Free space left in ISAM leaves",
+     "About 20%."
+    ],
+    [
+     "B-tree of order m: children",
+     "Maximum m; minimum ⌈m/2⌉ (except root and leaves); root at least 2."
+    ],
+    [
+     "Where are the leaves of a B-tree?",
+     "All on the same level."
+    ],
+    [
+     "Worst-case depth of a B-tree",
+     "d ≤ 1 + log_{m/2}(N/2)"
+    ],
+    [
+     "Copy up",
+     "Leaf split in a B+ tree: the middle key goes to the parent and stays in the leaf."
+    ],
+    [
+     "Push up",
+     "Index split: the middle key moves up and appears only once."
+    ],
+    [
+     "When does a tree get taller?",
+     "When the root splits."
+    ],
+    [
+     "Underflow in a B+ tree: what first?",
+     "Borrow from a sibling (redistribute); if that fails, merge."
+    ],
+    [
+     "Sibling",
+     "An adjacent node with the same parent."
+    ],
+    [
+     "Pointers to data: B-tree / B+ tree",
+     "At all levels / only at the leaf level."
+    ],
+    [
+     "What links the leaves of a B+ tree?",
+     "A linked list."
+    ],
+    [
+     "B+ tree of order d: entries per node",
+     "From d to 2d (root: from 1)."
+    ],
+    [
+     "B+ tree search complexity",
+     "O(log_m N)"
+    ]
+   ],
+   "qa": [
+    [
+     "Mention the advantages and disadvantages of ISAM.",
+     "Advantages: improves on binary searches of sequential files; efficient for small or non-dynamic files; suitable for a static structure; only leaf nodes are changed; index pages do not have to be locked (concurrency); good for equality and range searches. Disadvantages: overflow pages reduce efficiency because they are scanned sequentially; the tree is usually created with about 20% free space in the leaf pages."
+    ],
+    [
+     "State the formal properties of a B-tree of order m.",
+     "Every page has at most m children; every page except the root and the leaves has at least ⌈m/2⌉ children; the root has at least two children unless it is a leaf; all the leaves appear on the same level; the leaf level forms a complete, ordered index of the associated data file."
+    ],
+    [
+     "Deduce the relation between the maximum level d of a B-tree, the number of keys N and the order m. If N = 10,000 and m = 128, what is the maximum number of levels?",
+     "Worst case, every node has the minimum number of children: the root has 2, and each lower level multiplies by ⌈m/2⌉, so level d has at least 2·(m/2)^(d−1) keys. N ≥ 2·(m/2)^(d−1), so d ≤ 1 + log_{m/2}(N/2). For N = 10,000 and m = 128: d ≤ 1 + log₆₄(5000) = 3.05, so at most 3 levels."
+    ],
+    [
+     "What are the main differences between a B-tree and a B+ tree?",
+     "B-tree: pointers to data records exist at all levels; no redundant keys, but it needs additional pointers. B+ tree: all pointers to data records are at the leaf level; search-key values are repeated (redundant); the leaves are linked, so sequential access is faster. On a leaf split the middle key moves up in a B-tree and is copied up in a B+ tree."
+    ],
+    [
+     "Explain the difference between copy up and push up.",
+     "Copy up happens when a leaf of a B+ tree splits: the middle key is inserted in the parent and continues to appear in the leaf, because all the data entries must stay in the leaves. Push up happens when an index node splits: the middle key moves to the parent and appears only once in the index."
+    ],
+    [
+     "Write the steps of deleting a data entry from a B+ tree.",
+     "Start at the root and find leaf L. Remove the entry. If L is at least half-full, done. If L has only d − 1 entries, try to redistribute, borrowing from a sibling with the same parent; if that fails, merge L and the sibling. If a merge occurred, delete the entry pointing to L or the sibling from the parent. The merge could propagate to the root, decreasing the height."
+    ]
+   ],
+   "quiz": []
   }
  ],
  "exams": [

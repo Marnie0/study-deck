@@ -611,10 +611,11 @@ AR.fp = {
     {
      "h": "حل الـ Quiz (2)",
      "pts": [
-      "المعطيات:<br>• فيه 20 surface.<br>• كل surface فيه 800 tracks.<br>• كل track فيه 25 sectors.<br>• الـ sector فيه 512 B.<br>• السرعة 3600 rpm.<br>• الـ seek بياخد 7 ms من track للي جنبه، و 28 ms في المتوسط، و 50 ms أقصى حاجة.",
-      "‡ الجزء (a): اللفة بتاخد:<span class=\"ltr\">60,000/3600 = 16.67 ms</span>يبقى <b>الـ average latency بـ 8.33 ms</b>.",
-      "‡ الجزء (b): الـ <b>disk capacity</b> بتساوي:<span class=\"ltr\">20 × 800 × 25 × 512 = <b>204,800,000 B ≈ 195.3 MB</b></span>",
-      "‡ الجزء (c): <b>قراية الـ disk كله، cylinder ورا التاني</b> (800 cylinder × 20 track). نفترض إن كل track بياخد average latency + لفة كاملة، يعني:<span class=\"ltr\">8.33 + 16.67 = 25 ms</span>فالـ cylinder الواحد بياخد:<span class=\"ltr\">20 × 25 = 500 ms</span>والحركات هي average seek واحد (28 ms) عشان نوصل لأول cylinder، وبعدين 799 seek من track للي جنبه (7 ms).<br>والـ total تقريبًا:<span class=\"ltr\">28 + 799×7 + 800×500 = 28 + 5,593 + 400,000 = <b>405,621 ms ≈ 405.6 s</b></span>والـ slide مفيهاش إجابة، فاكتب الافتراضات بتاعتك في الامتحان."
+      "المعطيات:<br>• عدد الـ surfaces هو 20<br>• وفي كل surface عندنا 800 tracks<br>• وفي كل track عندنا 25 sectors<br>• والـ sector حجمه 512 B<br>• والسرعة 3600 rpm<br>• والـ seek: 7 ms من track للي جنبه، و 28 ms متوسط، و 50 ms بحد أقصى.",
+      "<b>(أ) الـ average latency</b>:<span class=\"ltr\">60000 / 3600 = 16.67 ms<br>0.5 × 16.67 = 8.3 ms</span>",
+      "<b>(ب) الـ capacity</b>:<span class=\"ltr\">20 × 800 × 25 × 512 = 204,800,000 bytes ≈ 195.3 MB</span>‡ الـ model answer كاتب \"1.6 GB\". الضرب صح، بس الرقم ده 1.6 giga<b>bit</b> مش gigabyte. اكتب الضرب والناتج بالـ bytes.",
+      "<b>(ج) قراية الـ disk كله، cylinder ورا cylinder</b> (من الـ model answer):<span class=\"ltr\">one cylinder transfer = 16.67 × 20 = 333.4 ms<br>one cylinder total = 28 + 8.3 + 333.4 = 369.7 ms<br>disk transfer = 333.4 × 800 = 266,720 ms<br>disk total = 50 + 8.3 + 266,720 ≈ 266.8 s ≈ 4.4 min</span>",
+      "التبسيط المكتوب في الـ model answer: القراية <b>متواصلة</b>، فالـ average latency بتتحسب <b>مرة واحدة</b>، وبنستخدم الـ <b>average</b> seek للـ cylinder الواحد والـ <b>max</b> seek للـ disk كله. من غير التبسيط ده (7 ms قبل كل cylinder و latency مع كل track) الإجمالي حوالي 405.6 ثانية، فاكتب الافتراض بتاعك."
      ]
     }
    ],
@@ -644,7 +645,7 @@ AR.fp = {
     "الحساب:<span class=\"ltr\">3 × 512 = 1536 bytes</span>",
     "الحساب:<span class=\"ltr\">33 × 512 = 16,896 bytes</span>وعدد الـ tracks مالوش دعوة بالـ track capacity.",
     "الجزء (a): حجم الـ data sub-block بيبقى:<span class=\"ltr\">10 × 100 = 1000 B</span>فالـ block بيبقى:<span class=\"ltr\">1000 + 300 = 1300 B</span>وعدد الـ blocks في الـ track:<span class=\"ltr\">⌊20,000/1300⌋ = ⌊15.38⌋ = 15</span>يبقى الـ records في الـ track هي:<span class=\"ltr\">15 × 10 = <b>150</b></span>الجزء (b): الـ data sub-block بـ 6000 B والـ block بـ 6300 B، وعدد الـ blocks:<span class=\"ltr\">⌊20,000/6300⌋ = ⌊3.17⌋ = 3</span>يبقى الـ records في الـ track هي:<span class=\"ltr\">3 × 60 = <b>180</b></span>",
-    "‡ الجزء (a): اللفة بتاخد:<span class=\"ltr\">60 × 1000 / 3600 = 16.67 ms</span>يبقى الـ average latency هي:<span class=\"ltr\">½ × 16.67 = <b>8.33 ms</b></span>الجزء (b): الـ capacity بتساوي عدد الـ surfaces في الـ tracks في الـ sectors في الـ bytes:<span class=\"ltr\">20 × 800 × 25 × 512 = <b>204,800,000 bytes</b> (≈ 195.3 MB)</span>"
+    "الحل:<span class=\"ltr\">(a) 60000 / 3600 = 16.67 ; ½ × 16.67 = 8.3 ms<br>(b) 20 × 800 × 25 × 512 = 204,800,000 B<br>(c) 333.4 × 800 = 266,720 ms<br>50 + 8.3 + 266,720 ≈ 266.8 s ≈ 4.4 min</span>"
    ],
    "quiz": [
     [
@@ -1649,7 +1650,7 @@ AR.fp = {
      "h": "ليه الـ hashing؟",
      "pts": [
       "الـ Hashing تقنية بحث مفيدة في عمل الـ indexes. والدافع الأساسي ليها إنها <b>تحسّن وقت البحث</b>.",
-      "وقت البحث:<br>• الـ simple indexes مع binary search بـ <b><bdi dir=\"ltr\">O(log&nbsp;N)</bdi></b><br>• الـ B-trees بـ <b><bdi dir=\"ltr\">O(log<sub>k</sub>&nbsp;N)</bdi></b><br>• الـ hashing بـ <b><bdi dir=\"ltr\">O(1)</bdi></b>."
+      "وقت البحث:<br>• الـ simple indexes مع binary search بـ <b><bdi dir=\"ltr\">O(log<sub>2</sub>&nbsp;N)</bdi></b><br>• الـ B-trees بـ <b><bdi dir=\"ltr\">O(log<sub>k</sub>&nbsp;N)</bdi></b><br>• الـ hashing بـ <b><bdi dir=\"ltr\">O(1)</bdi></b>."
      ],
      "figH": {
       "fp-search-time": "وقت البحث: الـ binary search قصاد الـ B-tree قصاد الـ hashing"
@@ -1660,34 +1661,118 @@ AR.fp = {
      "pts": [
       "إنك تعرف مكان الـ key بمجرد ما تبص على الـ key نفسه. وعشان كده بنصمم <b>hash function</b>.",
       "الـ hash function <b><bdi dir=\"ltr\">h(k)</bdi></b> بتحوّل الـ <b>key</b> لـ <b>address</b>. والـ address space بيتحدد من الأول، مثلًا 1000 address متاحين، فالـ h بتحوّل كل الـ keys الممكنة U لـ <bdi dir=\"ltr\">{0, 1, …, 999}</bdi>.",
-      "في الـ hashing <b>مفيش علاقة واضحة بين الـ key والمكان</b>.",
+      "الـ Hashing <b>شبه الـ indexing</b> في إنه بيربط الـ key بـ <b>relative record address</b>. بس فيه فرقين مهمين: في الـ hashing <b>مفيش علاقة واضحة بين الـ key والمكان</b> (randomizing)، وممكن 2 keys مختلفين <b>يتحوّلوا لنفس الـ address</b> (collision).",
       "الـ address بتاع كل record بيتحدد بـ algorithm رياضي. وده اسمه <b>hashed</b> file organization.",
       "الـ <b>bucket</b> هو وحدة تخزين تقدر تشيل record واحد أو أكتر في الـ hash file."
+     ]
+    },
+    {
+     "h": "أول hash function: اضرب أول حرفين (slides 8 و 9 و 23 و 24)",
+     "pts": [
+      "عندنا 1000 address: بناخد الـ ASCII codes بتاعة <b>أول حرفين</b>، ونضربهم، وناخد <b>آخر 3 أرقام</b>:<span class=\"ltr\">h(key) = product mod 1000</span>",
+      "الإجابة بتترسم كجدول \"RAM addresses\": بتكتب العناوين من 000 لـ 999 على الشمال وقصاد كل عنوان الـ key بتاعه:<span class=\"ltr\">293 COLE, 692 DEAN, 934 EVANS</span>",
+      "الـ function دي مش كويسة: بتستخدم حرفين بس، وفيه حروف بتتكرر كتير في بداية الأسامي (أسامي كتير بتبدأ بـ \"JO\" وقليل بـ \"XZ\")، فالـ records بتتجمع حوالين عناوين معينة."
      ]
     },
     {
      "h": "الـ Collisions",
      "pts": [
       "ممكن 2 keys مختلفين يتحوّلوا لـ <b>نفس الـ address</b>. وده اسمه <b>collision</b>.",
-      "الـ keys اللي بيحصل بينهم collision اسمهم <b>synonyms</b>."
+      "الـ keys اللي بيحصل بينهم collision اسمهم <b>synonyms</b>. مع الـ function بتاعة الحرفين، أي كلمة أول حرفين فيها L و O هيتخبطوا:<span class=\"ltr\">h(LOWELL) = h(LOCK) = h(OLIVER) = 4</span>",
+      "إنك تمنع الـ collisions خالص <b>صعب جدًا</b>، فلازم يبقى عندنا طرق نتعامل بيها معاهم."
      ],
      "figH": {
       "fp-collisions": "الـ collisions والـ synonyms: بنعمل hash للـ keys في 10 addresses"
      }
     },
     {
-     "h": "الـ hash function البسيطة (Midterm Model A)",
+     "h": "3 طرق نقلل بيهم الـ collisions",
      "pts": [
-      "الخطوة 1: نمثّل الـ key كرقم، بإننا نجمّع كل 2 characters مع بعض (الـ ASCII codes).",
-      "الخطوة 2: نعمل fold ونجمع، ونقسم على عدد prime (19937) عشان نمنع الـ overflow.",
-      "الخطوة 3: نقسم على حجم الـ address space وناخد الباقي (remainder) كـ home address."
+      "<b>1. نفرّق الـ records</b> بإننا نختار hash function كويسة توزّعهم بشكل شبه عشوائي. الأحسن (Best): كل record ليه address لوحده. الأسوأ (Worst): كلهم على address واحد. المقبول (Acceptable): شوية بس بيتخبطوا.",
+      "<b>2. نستخدم ذاكرة زيادة</b>: نكبّر الـ address space، مثلًا نحجز 5000 address بدل 1000. العيب: مساحة ضايعة. لو 75 record في 1000 address يبقى 7.5% بس مستخدم و 92.5% ضايع.",
+      "<b>3. نحط أكتر من record عند نفس الـ address</b>: يعني <b>buckets</b>. لو الـ record حجمه 80 byte والـ physical record حجمه 512:<span class=\"ltr\">⌊512 / 80⌋ = 6 records</span>فكل address يستحمل خمس synonyms."
+     ]
+    },
+    {
+     "h": "الـ packing density",
+     "pts": [
+      "بتقيس الـ file مليان قد إيه. الـ N عدد الـ addresses، والـ b عدد الـ records في كل address (حجم الـ bucket)، والـ r عدد الـ records في الـ file:<span class=\"ltr\">Packing density = r / (b × N)</span>",
+      "مثال السلايد فيه 750 record:<br>• في 1000 مكان كل واحد بيشيل record:<span class=\"ltr\">750 / 1000 = 75%</span>• في 500 مكان والـ bucket بيشيل 2:<span class=\"ltr\">750 / (2 × 500) = 75%</span>يعني نفس الـ density.",
+      "لما الـ packing density تبقى <b>أكبر من 1</b> لازم يبقى فيه <b>overflow area</b>."
+     ],
+     "figH": {
+      "fp-packing": "الـ packing density: نفس الـ records بأشكال مختلفة"
+     }
+    },
+    {
+     "h": "طرق الـ hashing: 1. الـ simple hashing algorithm (fold and add)",
+     "pts": [
+      "<b>الخطوة 1</b>: نحوّل الـ key لأرقام (ASCII codes). عدد الـ characters لازم يبقى <b>زوجي</b> (6 أو 8 أو 10 أو 12 أو أكتر)، ونكمّله بـ <b>spaces</b> (الكود 32).",
+      "<b>الخطوة 2، الـ fold and add</b>: نقطّع الرقم لحتت (كل كودين جنب بعض)، ونجمعهم، وناخد الباقي على عدد prime وهو <b>19937</b>.",
+      "<b>الخطوة 3</b>: نقسم على حجم الـ address space (<b>يفضّل يبقى prime</b>، والسلايدز بتستخدم 101) والباقي هو الـ home address.",
+      "مثال كامل على LOWELL بـ 12 character:<span class=\"ltr\">7679 + 8769 + 7676 + 3232 + 3232 + 3232 = 33820<br>33820 mod 19937 = 13883<br>13883 mod 101 = <b>46</b></span>"
+     ],
+     "figH": {
+      "fp-fold": "الـ fold and add خطوة بخطوة على الـ 4 keys بتوع السلايدز"
+     }
+    },
+    {
+     "h": "الـ simple hash function بالـ C++ (Midterm Model A)",
+     "pts": [
+      "دي الـ \"Implementation (1)\" في السلايدز. الـ loop بتاخد الحروف اتنين اتنين، والـ % 19937 بتخلي المجموع محدود، والـ % maxAddress بتديك الـ home address.",
+      "‡ خلي بالك: الكود ده <b>بيضرب</b> كل حرفين في بعض (68 في 69)، لكن المثال اليدوي <b>بيحطهم جنب بعض</b> (6869). عشان الكود يطابق المثال السطر يبقى:<pre>sum = sum + 100*key[j]\n          + key[j+1];</pre>امشي على السؤال: لو قال اكتب الـ function اكتب الكود ده، ولو قال احسب H(DEAN) امشي بخطوات الـ fold and add.",
+      "‡ الـ \"Implementation (2)\" في slide 22 مكتوب فيها:<pre>sum = (sum * 100 * key[j]\n       * key[j+1]) % 19937;</pre>بالشكل ده النتيجة دايمًا 0، لأن الـ sum بيبدأ بـ 0 وبيتضرب بس. الصح إنه جمع:<pre>sum = (sum + 100*key[j]\n       + key[j+1]) % 19937;</pre>وفيها الـ mod جوه الـ loop."
      ],
      "figH": {
       "fp-hash-fn": "الـ hash function خطوة بخطوة: من الـ key لحد الـ home address بتاعه"
      }
     },
     {
+     "h": "طرق hashing تانية: الـ mid-square والـ radix transformation",
+     "pts": [
+      "لما ميبقاش فيه فرق طبيعي بين الـ keys، بنجرب <b>randomization</b>.",
+      "<b>2. الـ mid-square method</b>: نربّع الـ key وناخد النص. مثال على 453:<span class=\"ltr\">453² = 205209 → 52</span>والـ address ده بين 00 و 99.",
+      "<b>3. الـ radix transformation</b>: نحوّل الرقم لـ base تاني وبعدين نقسم على أكبر address. الـ addresses من 0 لـ 99 والـ key هو 453:<span class=\"ltr\">453 = 3×121 + 8×11 + 2 = (382)₁₁<br>382 mod 99 = 85</span>"
+     ]
+    },
+    {
+     "h": "حل الـ collision 1: الـ progressive overflow (linear probing)",
+     "pts": [
+      "<b>نضيف key</b>: نروح للـ home address بتاعه <bdi dir=\"ltr\">h(k)</bdi>. لو فاضي نحطه فيه. لو مشغول نجرب اللي بعده لحد ما نلاقي مكان فاضي. واللي بعد آخر مكان هو 0 (<b>wrap around</b>).",
+      "مثال السلايد، الـ table حجمه 23:<span class=\"ltr\">COLE 20, BATES 21, ADAMS 21, DEAN 22, EVANS 20</span>النتيجة:<span class=\"ltr\">20 COLE, 21 BATES, 22 ADAMS, 0 DEAN, 1 EVANS</span>",
+      "<b>ندوّر على key</b>: نروح <bdi dir=\"ltr\">h(k)</bdi>، لو موجود خلاص. لو لأ نكمل على اللي بعده لحد ما نلاقيه أو نقابل <b>مكان فاضي</b> (يبقى مش موجود):<span class=\"ltr\">EVANS: 20, 21, 22, 0, 1 → found<br>MOURA (h = 22): 22, 0, 1, 2 → not found<br>SMITH (h = 19): 19 → not found</span>",
+      "الميزة: <b>البساطة</b>. العيب: لو فيه collisions كتير بتتكوّن <b>clusters</b> من الـ records، زي المثال ده."
+     ],
+     "figH": {
+      "fp-probe": "الـ progressive overflow: نضيف، وبعدين ندوّر"
+     }
+    },
+    {
+     "h": "الـ search length",
+     "pts": [
+      "الـ <b>search length</b> = عدد الـ accesses اللي محتاجينها عشان نجيب record.<span class=\"ltr\">average = (sum of search lengths) / (number of records)</span>",
+      "في المثال:<span class=\"ltr\">COLE 1, BATES 1, ADAMS 2, DEAN 2, EVANS 5<br>(1 + 1 + 2 + 2 + 5) / 5 = 2.2</span>"
+     ]
+    },
+    {
+     "h": "حل الـ collision 2 و 3: الـ chaining والـ separate overflow area",
+     "pts": [
+      "<b>2. الـ chained progressive overflow</b>: زي الـ progressive overflow، بس الـ synonyms <b>مربوطين ببعض بـ pointers</b>. الهدف نقلل الـ search length للـ records اللي جوه الـ clusters.",
+      "مثال:<span class=\"ltr\">ADAMS 20, BATES 21, COLES 20, DEAN 21, EVANS 24, FLINT 20</span>في الطريقتين الـ records قاعدة من 20 لـ 25. والـ next بالترتيب:<span class=\"ltr\">22, 23, 25, −1, −1, −1</span>والـ −1 يعني آخر الـ chain. الـ average search length:<span class=\"ltr\">progressive: 15 / 6 = 2.5<br>chained: 10 / 6 ≈ 1.7</span>",
+      "<b>3. الـ chained with a separate overflow area</b>: الـ records الزيادة بتروح منطقة لوحدها. الـ linked list بتبدأ من الـ home address في الـ <b>primary data area</b> وبتكمل في الـ <b>overflow area</b>. نفس الـ keys:<span class=\"ltr\">primary: 20 ADAMS → 0, 21 BATES → 1, 24 EVANS −1<br>overflow: 0 COLES → 2, 1 DEAN −1, 2 FLINT −1</span>",
+      "مع الـ buckets نفس الفكرة (slide 16): كل main bucket بيشيل كذا record ومعاه record pointer. لما يتملي، الـ pointer بيوديك لـ overflow bucket، والـ NULL هو آخر الـ list."
+     ],
+     "figH": {
+      "fp-chain": "الـ 3 طرق على نفس الـ 6 keys"
+     }
+    },
+    {
      "h": "تكاليف الـ Hashed file",
+     "pts": [
+      "الـ <b>Scan</b>: الـ pages بتتساب مليانة حوالي <b>80%</b> عشان نسيب مكان للإضافات الجاية ونقلل الـ overflow pages، فعدد الـ pages 1.25 مرة قد الـ unordered file.",
+      "الـ <b>Equality search</b>: تحديد الـ page بيكلّف H، ولو الـ bucket عبارة عن <b>page واحدة</b> (من غير overflow pages) قرايتها بـ D، وبنشيّك على نص الـ records في المتوسط.",
+      "الـ <b>Insert</b> والـ <b>delete</b>: لازم نلاقي الـ page ونعدّلها ونكتبها تاني: تكلفة الـ search زائد C + D."
+     ],
      "figH": {
       "fp-hash-costs": "تكاليف الـ hashed file: الـ scan والـ buckets مليانة 80%، والـ equality search"
      }
@@ -1701,12 +1786,24 @@ AR.fp = {
     "بالترتيب:<span class=\"ltr\">O(log N) / O(log_k N) / O(1)</span>",
     "<span class=\"ltr\">H + D + 0.5RC</span>",
     "الـ Hashing بيبوّظ ترتيب الـ keys، فلازم تعمل scan للـ file كله (1.25B pages).",
-    "الـ address بتاع كل record بيتحدد بـ algorithm رياضي."
+    "الـ address بتاع كل record بيتحدد بـ algorithm رياضي.",
+    "نفرّق الـ records بـ hash function كويسة، ونستخدم ذاكرة زيادة، ونحط أكتر من record في الـ address (buckets).",
+    "القانون:<span class=\"ltr\">r / (b × N)</span>",
+    "نحوّل لـ ASCII (عدد زوجي ونكمّل بـ spaces)، نجمع الـ pairs وناخد mod 19937، وبعدين mod حجم الـ address space.",
+    "نربّع وناخد النص:<span class=\"ltr\">453² = 205209 → 52</span>",
+    "لو الـ home address مشغول نجرب اللي بعده (وبنلف من الآخر للأول) لحد ما نلاقي مكان فاضي.",
+    "لما نلاقي الـ key، أو عند أول مكان فاضي (يبقى مش موجود).",
+    "مجموع الـ search lengths على عدد الـ records.",
+    "لما الـ packing density تبقى أكبر من 1."
    ],
    "qa": [
     "الحل:<pre>int Hash(char key[12],\n         int maxAddress){\n  int sum=0;\n  for(int j=0;j&lt;12;j+=2)\n    sum += key[j]*key[j+1];\n  sum %= 19937;\n  return sum % maxAddress;\n}</pre>",
     "الـ collision بيحصل لما 2 keys مختلفين يطلعوا نفس الـ address. والـ keys دول اسمهم synonyms.",
-    "الـ hash function بتحسب الـ address على طول من الـ key، فبيبقى <bdi dir=\"ltr\">O(1)</bdi>. أما الـ simple index فمحتاج binary search بـ <bdi dir=\"ltr\">O(log&nbsp;N)</bdi>، والـ B-tree محتاج <bdi dir=\"ltr\">O(log_k&nbsp;N)</bdi>."
+    "الـ hash function بتحسب الـ address على طول من الـ key، فبيبقى <bdi dir=\"ltr\">O(1)</bdi>. أما الـ simple index فمحتاج binary search بـ <bdi dir=\"ltr\">O(log&nbsp;N)</bdi>، والـ B-tree محتاج <bdi dir=\"ltr\">O(log_k&nbsp;N)</bdi>.",
+    "الحل:<span class=\"ltr\">DEAN: 23143 mod 19937 = 3206; mod 101 = 75<br>EVANS: 28360 mod 19937 = 8423; mod 101 = 40<br>COLE: 24144 mod 19937 = 4207; mod 101 = 66</span>",
+    "أولًا نفرّق الـ records بـ hash function كويسة. ثانيًا نستخدم ذاكرة زيادة (نكبّر الـ address space) وعيبها المساحة الضايعة. ثالثًا نحط أكتر من record عند نفس الـ address، يعني buckets.",
+    "الجدول:<span class=\"ltr\">20 COLE, 21 BATES, 22 ADAMS, 0 DEAN, 1 EVANS</span>الـ search lengths والمتوسط:<span class=\"ltr\">(1 + 1 + 2 + 2 + 5) / 5 = 2.2</span>",
+    "الـ progressive overflow: الـ synonym بيروح أول مكان فاضي؛ بسيطة بس بتعمل clusters والبحث بيطول. الـ chained: نفس الأماكن بس الـ synonyms مربوطين بـ pointers، فالبحث بيزور الـ synonyms بس. الـ separate overflow area: أول record بس في الـ primary area والباقي في منطقة لوحدها في linked list، ولازمة لما الـ packing density تعدّي 1."
    ],
    "quiz": [
     [
@@ -1804,6 +1901,343 @@ AR.fp = {
      "صح. لأن <bdi dir=\"ltr\">1 / 0.8 = 1.25</bdi>، فبيبقى فيه 1.25B pages لازم تتقري."
     ]
    ]
+  },
+  "6": {
+   "notes": [
+    {
+     "h": "يعني إيه index؟",
+     "pts": [
+      "الـ <b>index</b> جدول فيه list من الـ <b>keys</b>، وكل key معاه <b>reference field</b> بيشاور على الـ record اللي فيه المعلومة. يعني باختصار أزواج <b>مترتبة بالـ key</b>:<span class=\"ltr\">(key, reference)</span>",
+      "الـ <b>key</b> ممكن يبقى primary أو secondary. والـ <b>reference</b> يا إما relative record address يا إما block address.",
+      "بنستخدمه ليه؟<br>• بيخليك <b>ترتب الـ file من غير ما تحرّك الـ records بتاعته</b><br>• بيديك <b>direct access للـ files اللي فيها variable-length records</b><br>• <b>مش محتاج تعيد تنظيم الـ file أو ترتّبه</b>."
+     ]
+    },
+    {
+     "h": "أنواع الـ index",
+     "pts": [
+      "فيه 3 أنواع: الـ <b>simple / primary</b> index، والـ <b>multiple / secondary</b> indexes، والـ <b>clustering</b> index.",
+      "ومن ناحية الحجم فيه نوعين: الـ <b>sparse</b> فيه <b>بعض</b> الـ search-key values بس، والـ <b>dense</b> فيه entry لـ <b>كل</b> search-key value.",
+      "الـ <b>index entry</b> عبارة عن search-key value ومعاها pointers على record واحد أو أكتر ليهم نفس القيمة."
+     ]
+    },
+    {
+     "h": "الـ clustered والـ unclustered",
+     "pts": [
+      "<b>الـ clustered</b>: ترتيب الـ data records <b>هو نفسه أو قريب من</b> ترتيب الـ data entries في الـ index. في الرسمة الأسهم مش بتقاطع بعض.",
+      "<b>الـ unclustered</b>: ترتيب الـ records عشوائي وبيتحدد بمكانها الفعلي بس، ومفيش طريقة معقولة نرتب بيها الـ entries زيه. في الرسمة الأسهم داخلة في بعض.",
+      "الـ file بيترتب بترتيب واحد بس، فمفيش غير <b>clustering index واحد لكل file</b> بحد أقصى."
+     ]
+    },
+    {
+     "h": "الـ dense والـ sparse",
+     "pts": [
+      "الـ index يبقى <b>dense</b> لو فيه entry واحد على الأقل لكل search-key value موجودة في الـ file. والـ sparse عادةً <b>أصغر بكتير</b> من الـ dense.",
+      "<b>مينفعش تعمل sparse index إلا لو clustered</b>. وعشان كده فيه <b>sparse index واحد بس</b> بحد أقصى لكل file.",
+      "ومن ناحية تانية فيه optimization techniques مفيدة جدًا بتعتمد على إن الـ index يبقى dense.",
+      "مثال slide 9: الـ file مترتب بالاسم في 3 blocks. الـ <b>sparse</b> على الاسم فيه أول اسم في كل block بس:<span class=\"ltr\">Ashby, Cass, Smith</span>والـ <b>dense</b> على السن فيه entry لكل record:<span class=\"ltr\">22, 25, 30, 33, 40, 44, 44, 50</span>"
+     ],
+     "figH": {
+      "fp-dense": "الـ sparse على الاسم والـ dense على السن: دوس على أي entry"
+     }
+    },
+    {
+     "h": "الـ primary index",
+     "pts": [
+      "فيه الـ primary key ومعاه pointer على الـ record في الـ file. وكل entry <b>بيحدد record واحد بس</b>.",
+      "الـ binary search على الـ data file المترتب بياخد <bdi dir=\"ltr\"><b>log₂ b</b></bdi> block accesses. لكن لو الـ index حجمه b<sub>i</sub> blocks بس، بندوّر فيه وبعدين نقرا الـ data block:<span class=\"ltr\">log₂ b<sub>i</sub> + 1</span>"
+     ]
+    },
+    {
+     "h": "الـ clustering index",
+     "pts": [
+      "بيتعمل على data file مترتب، بس مترتب على <b>non-key field</b>، عكس الـ primary index اللي لازم الـ ordering field بتاعه يبقى ليه <b>قيمة مختلفة لكل record</b>.",
+      "فيه <b>entry لكل قيمة مختلفة</b>، والـ entry بيشاور على <b>أول data block</b> فيه records بالقيمة دي.",
+      "ده مثال تاني على الـ <b>nondense</b> index، والـ insertion والـ deletion معاه سهلين نسبيًا.",
+      "مثال slide 14: الـ file مترتب بالـ DEPTNUMBER:<span class=\"ltr\">1 1 1 2 | 2 3 3 3 | 3 3 4 4 | 5 5 5 5 | 6 6 6 6 | 6 8 8 8</span>والـ index فيه:<span class=\"ltr\">1, 2, 3, 4, 5, 6, 8</span>الـ entry بتاع 2 بيشاور على أول block لأن أول 2 موجودة فيه."
+     ]
+    },
+    {
+     "h": "الـ secondary index",
+     "pts": [
+      "الـ secondary key ممكن يحدد <b>أكتر من record</b>. مثال slide 15 على الـ GPA:<span class=\"ltr\">3.1 → 15, 3.0 → 25, 3.0 → 75, 2.5 → 0, 2.2 → 45</span>وعلى الـ St-name:<span class=\"ltr\">Adam 15, Ahmed 0, Ali 45, Mona 25, Omer 75</span>",
+      "عادةً محتاج <b>مساحة أكبر ووقت بحث أطول</b> من الـ primary index، لأن <b>عدد الـ entries أكبر</b>.",
+      "بس <b>التحسين</b> مع الـ secondary أكبر بكتير: من غيره هنعمل <b>linear search</b> على الـ data file، أما من غير الـ primary index لسه نقدر نعمل binary search على الـ file الأساسي."
+     ]
+    },
+    {
+     "h": "إزاي تحل مسألة index",
+     "pts": [
+      "الفرق الوحيد بين المسألتين هو <b>عدد الـ entries</b> (blocks ولا records) وهتقارن بإيه (binary ولا linear search). والباقي كله زي بعضه.",
+      "الـ blocking factor بنقرّبه <b>لتحت</b> (الـ record مش بيتقسم على 2 blocks)، وعدد الـ blocks أو الـ accesses بنقرّبه <b>لفوق</b>."
+     ],
+     "figH": {
+      "fp-index-acc": "المثالين بتوع السلايدز، ومعاهم أحجام تانية تجربها"
+     }
+    },
+    {
+     "h": "مثال 1: primary index",
+     "pts": [
+      "المعطيات:<span class=\"ltr\">N = 30,000 records, block = 1024 B, R = 100 B<br>V = 9 B, P = 6 B</span>والمطلوب: وفّرنا كام block access؟",
+      "من غير index:<span class=\"ltr\">Bfr = ⌊1024 / 100⌋ = 10<br>b = 30000 / 10 = 3000 blocks<br>⌈log₂ 3000⌉ = 12 block accesses</span>",
+      "بالـ index:<span class=\"ltr\">entry = 9 + 6 = 15 B<br>Bfr(i) = ⌊1024 / 15⌋ = 68<br>entries = #blocks = 3000<br>b(i) = ⌈3000 / 68⌉ = 45 blocks<br>⌈log₂ 45⌉ + 1 = 6 + 1 = 7</span>",
+      "اللي وفّرناه:<span class=\"ltr\">12 − 7 = 5 block accesses</span>"
+     ]
+    },
+    {
+     "h": "مثال 2: secondary index",
+     "pts": [
+      "نفس الـ file. من غير index بنعمل linear search:<span class=\"ltr\">b / 2 = 3000 / 2 = 1500 block accesses</span>",
+      "بالـ index:<span class=\"ltr\">entries = #records = 30000<br>b(i) = ⌈30000 / 68⌉ = 442 blocks<br>⌈log₂ 442⌉ + 1 = 9 + 1 = 10</span>",
+      "اللي وفّرناه:<span class=\"ltr\">1500 − 10 = 1490 block accesses</span>الـ index هنا أكبر (442 block قصاد 45) بس المكسب أكبر بكتير."
+     ]
+    },
+    {
+     "h": "العمليات الأساسية على الـ simple index",
+     "pts": [
+      "<b>1. نعمل الـ files</b>: الأول نعمل الـ data file بالداتا بتاعته، وبعدين index file فاضي بـ primary key. الـ primary key ممكن يبقى الـ record ID لوحده أو تركيبة من أكتر من field.",
+      "<b>2. نحمّل الـ index في الـ memory قبل ما نستخدمه</b>: بيبقى <b>array of records</b>، وبنحمّله sequentially وبنقرا عدد كبير من الـ index records القصيرة مرة واحدة.",
+      "<b>3. نكتب الـ index تاني من الـ memory بعد ما نخلص</b>: لو الـ index اتغير لازم الداتا الجديدة تتكتب.",
+      "<b>4. نضيف records</b>: بنعدّل الـ files الاتنين. في الـ data file الـ record يروح <b>أي مكان</b>، بس لازم نحفظ الـ <b>byte offset</b> بتاعه. الـ index مترتب، فمكانه هناك مهم: بنزق كل الـ entries اللي بعده.",
+      "<b>5. نمسح records</b>: بنمسح الـ entry من الـ index ونحطه في الـ <b>AVAIL LIST</b> (index للـ records المتاحة). والداتا نفسها بتفضل: <b>logical deletion</b>.",
+      "<b>6. نعدّل الـ index حسب تغييرات الـ data file</b>:<br>• لو التغيير في الـ <b>key field</b>: نعتبره <b>مسح وبعده إضافة</b><br>• لو مش في الـ key: لو حجم الـ record زي ما هو نعدّل الـ record بس، ولو الحجم اتغير نعمل delete وبعدها insert."
+     ],
+     "figH": {
+      "fp-index-ops": "مسح وإضافة مع الـ index والـ AVAIL LIST"
+     }
+    },
+    {
+     "h": "الـ multikey file organization: الـ inverted file",
+     "pts": [
+      "الـ <b>multikey file organization</b> معناها إن الـ records بنوصلها بـ <b>أكتر من key</b>. مثلًا في البنك صاحب الحساب بيدوّر برقم الحساب، وموظف القروض عايز الحسابات اللي ليها overdue limit معين. الـ file متخزن sequentially بالـ primary key، وفيه أكتر من index على keys مختلفة. وفيه طريقتين: <b>inverted file</b> و <b>multi-list</b>.",
+      "<b>1. الـ inverted file</b>: الـ inversion index فيه <b>كل</b> القيم اللي الـ key واخدها في الـ file دلوقتي، وكل entry بيشاور على <b>كل الـ records</b> اللي ليها القيمة دي. وبنقول إن الـ file <b>inverted على الـ key ده</b>.",
+      "مترتب بالـ inversion index، فينفع <b>binary search</b>. وكل ما نضيف record في الـ data file لازم نضيف الـ entry بتاعه في الـ inverted file.",
+      "أهم خصائص الـ inverted list: الـ attributes بيتعملها index، و index واحد لكل نوع key (في الـ database كل field ليه index). <b>الميزة</b>: بحث سريع. <b>العيب</b>: محتاج مساحة كبيرة.",
+      "مثال slide 32 (الـ records من A لـ E):<span class=\"ltr\">E#: 510 B, 620 E, 750 D, 800 A, 950 C<br>Occupation: Analyst → B, C ; Programmer → A, D, E<br>Gender: female → B, C, D ; male → A, E<br>Salary: 9000 E, 10000 A, 12000 C, D, 15000 B</span>"
+     ]
+    },
+    {
+     "h": "الـ multi-list file organization",
+     "pts": [
+      "<b>2. الـ multi-list</b>: الـ index فيه كل قيم الـ secondary key زي الـ inverted، بس الـ entry بيشاور على <b>أول</b> record بس. والـ record ده فيه pointer على اللي بعده، وهكذا: يعني <b>linked list من الـ records</b> لكل قيمة.",
+      "الـ chains عادةً <b>bidirectional</b> وأحيانًا <b>circular</b> عشان نحسّن الـ update.",
+      "مثال slide 35، كل entry فيه value و length و pointer:<span class=\"ltr\">Occupation: analyst 2 B ; programmer 3 E<br>Sex: female 3 B ; male 2 E<br>Salary: ≤9000 1 E ; ≤12000 3 D ; ≤15000 1 B<br>E# (max in list): 700 2 B ; 900 2 D ; 1100 1 C</span>",
+      "ولو مشينا ورا الـ chains:<span class=\"ltr\">programmer: E → D → A<br>female: B → D → C<br>salary ≤12000: D → A → C<br>E# ≤700: B → E</span>والـ link اللي قيمته 0 هو آخر الـ chain."
+     ],
+     "figH": {
+      "fp-multikey": "نفس السؤال بالـ inverted file وبالـ multi-list"
+     }
+    },
+    {
+     "h": "الـ multi-list قصاد الـ inverted list",
+     "pts": [
+      "<b>أوجه الشبه</b>: الـ index ممكن يبقى جدول أو tree، والـ entries ممكن تبقى مترتبة أو لأ.",
+      "<b>الاختلافات</b> في الجدول. والـ query response بتاع الـ inverted file <b>أحسن</b> من الـ multi-list."
+     ]
+    },
+    {
+     "h": "مصطلحات من الـ revision بتاعة الدكاترة",
+     "pts": [
+      "الـ <b>clustered index</b>: الـ search key بتاعه هو اللي مرتب الـ file (وبيتسمى كمان primary). والـ <b>nonclustered هو نفسه الـ secondary</b>: ترتيبه مختلف عن ترتيب الـ file.",
+      "الـ <b>multilevel index</b>: index فيه مستويين أو أكتر (index على الـ index)، وبنستخدمه لما الـ index نفسه يبقى كبير.",
+      "الـ <b>composite search key</b>: الـ search key اللي فيه أكتر من attribute.",
+      "الـ <b>bulk loading</b>: إضافة عدد كبير من الـ entries في الـ index مرة واحدة.",
+      "لو ضفنا record والـ search-key value بتاعته مش موجودة في الـ index: الـ system بيضيف <b>index entry بالقيمة دي في مكانها المناسب</b>."
+     ]
+    }
+   ],
+   "cards": [
+    "جدول من الأزواج، مترتب بالـ key:<span class=\"ltr\">(key, reference)</span>",
+    "ترتيب من غير ما نحرّك الـ file، و direct access للـ variable-length records، ومش محتاجين نعيد ترتيب الـ file.",
+    "فيه entry لكل search-key value في الـ file.",
+    "فيه بعض القيم بس، ولازم يبقى clustered، وواحد بس لكل file، والـ entries بتشاور على blocks.",
+    "ترتيب الـ records زي ترتيب الـ index entries أو قريب منه.",
+    "على file مترتب بـ non-key field، و entry لكل قيمة مختلفة بيشاور على أول block فيه القيمة.",
+    "واحد لكل data block، يعني عددهم = عدد الـ blocks.",
+    "واحد لكل record، يعني عددهم = عدد الـ records.",
+    "القانون:<span class=\"ltr\">⌈log₂ b(i)⌉ + 1</span>والـ 1 لقراية الـ data block.",
+    "بالترتيب:<span class=\"ltr\">⌈log₂ b⌉ / b/2</span>",
+    "الـ index بتاع الـ records الممسوحة (المتاحة)، وبنستخدمه في الـ logical deletion.",
+    "نعتبره مسح وبعده إضافة.",
+    "كل entry بيشاور على كل الـ records اللي ليها القيمة (طوله متغير).",
+    "كل entry بيشاور على أول record بس، والباقي chain (طوله ثابت).",
+    "index فيه مستويين أو أكتر.",
+    "search key فيه أكتر من attribute.",
+    "إضافة عدد كبير من الـ entries مرة واحدة."
+   ],
+   "qa": [
+    "الـ index جدول فيه keys وكل key معاه reference على مكان الـ record. مميزاته: ترتيب من غير ما نحرّك الـ file، و direct access للـ variable-length records، ومش محتاجين نعيد تنظيم أو ترتيب الـ file.",
+    "الـ dense: فيه entry لكل قيمة، أكبر، وفيه optimization techniques بتحتاجه، وينفع clustered أو لأ. الـ sparse: entries لبعض القيم بس، أصغر بكتير، ولازم clustered، فواحد بس لكل file.",
+    "الحل:<span class=\"ltr\">Bfr = 10 ; b = 3000 ; ⌈log₂ 3000⌉ = 12<br>entry = 15 ; Bfr(i) = 68 ; b(i) = ⌈3000 / 68⌉ = 45<br>⌈log₂ 45⌉ + 1 = 7<br>saved = 12 − 7 = 5</span>",
+    "الحل:<span class=\"ltr\">without = 3000 / 2 = 1500<br>b(i) = ⌈30000 / 68⌉ = 442<br>⌈log₂ 442⌉ + 1 = 10<br>saved = 1500 − 10 = 1490</span>",
+    "لأن الـ entries أكتر (واحد لكل record بدل واحد لكل block)، فبيبقى أكبر والبحث فيه أطول. بس من غيره هنعمل linear search، أما من غير الـ primary لسه فيه binary search، فالمكسب أكبر بكتير (1490 قصاد 5 في المثال).",
+    "الستة بالترتيب: نعمل الـ files، نحمّل الـ index في الـ memory، نكتبه تاني بعد الاستخدام، نضيف records، نمسح records، نعدّل الـ index حسب التغييرات.",
+    "الشبه: الـ index جدول أو tree، والـ entries مترتبة أو لأ. الفرق: الـ multi-list بيشاور على أول record بس والباقي chain، والـ inverted بيشاور على كل record. الـ multi-list طول الـ entry ثابت والـ inverted متغير. والـ inverted أسرع في الـ query."
+   ],
+   "quiz": [],
+   "extra": []
+  },
+  "7": {
+   "notes": [
+    {
+     "h": "ليه trees؟ الـ binary tree بتبقى عالية زيادة",
+     "pts": [
+      "الـ tree-structured indexing فيه الـ <b>ISAM</b> (Indexed Sequential Access Method) والـ <b>B-tree / B+ tree</b>. الـ nodes اللي فوق اسمها <b>non-leaf pages</b>، والمستوى اللي تحت خالص هو الـ <b>leaf pages</b>.",
+      "الـ <b>binary tree</b> ليها 2 children بحد أقصى. مع الـ files الكبيرة بتبقى <b>عالية زيادة</b>، لأن الـ children محدودة والـ keys في كل record قليلة."
+     ]
+    },
+    {
+     "h": "الـ ISAM: tree ثابتة",
+     "pts": [
+      "كل node في الـ tree هي <b>disk page</b>. وكل الداتا قاعدة في الـ <b>leaf pages</b>. وممكن نحط الـ data records في file لوحدها ونخزّن في الـ leaf pages أزواج:<span class=\"ltr\">&lt;key, rid&gt;</span>",
+      "الـ index entry شكله:<span class=\"ltr\">&lt;search key value, page id&gt;</span>وشغلته يوجّه البحث للـ data entries اللي في الـ leaves.",
+      "هي <b>static structure</b>: الـ leaf nodes بس اللي بتتغير، والـ index اللي فوق لأ. أحسن من الـ binary search على الـ sequential files، ومناسبة للـ files الصغيرة أو اللي تعديلها قليل.",
+      "مشكلتها الـ <b>overflow</b> لما المساحة المحجوزة تخلص. وعشان كده بنعملها ونسيب حوالي <b>20% فاضي</b> في الـ leaf pages. الـ overflow pages بتقلل الكفاءة لأننا بنعمل لها sequential scan أو نرتبها تاني مع كل insert.",
+      "<b>الـ concurrency</b>: في العادي أي page بيتعملها lock لما transaction تستخدمها. في الـ ISAM <b>الـ index pages مش محتاجة lock</b>، ودي ميزة على الـ dynamic structures."
+     ]
+    },
+    {
+     "h": "عمليات الـ ISAM",
+     "pts": [
+      "<b>الـ search</b>: نبدأ من الـ root وننزل في الـ sub-trees حسب الـ search key. ووقت الـ range بيختلف حسب تنظيم الـ file اللي تحت.",
+      "<b>الـ insert</b>: نلاقي الـ page زي الـ search ونضيف الـ record. لو مليانة نضيف <b>overflow page</b> مربوطة بـ pointer بالـ primary page.",
+      "<b>الـ delete</b>: نلاقي الـ record ونمسحه. الـ <b>overflow page</b> لو فضيت بتتشال، لكن الـ <b>leaf page</b> لو فضيت بتفضل للإضافات الجاية. وممكن قيمة تفضل في الـ index وهي مش في الـ leaves، ودي مش مشكلة.",
+      "مثال السلايد (كل node فيها 2 entries). نضيف 23 و 48 و 41 و 42:<span class=\"ltr\">[20 27] → {23}<br>[40 46] → {48 41} → {42}</span>وبعدين نمسح 42 و 51 و 97: الـ 51 لسه ظاهرة في الـ index بس <b>مش موجودة في الـ leaf</b>."
+     ],
+     "figH": {
+      "fp-isam": "الـ ISAM tree بتاعة السلايدز: إضافة ومسح"
+     }
+    },
+    {
+     "h": "الـ ISAM: المميزات والعيوب",
+     "pts": [
+      "المميزات:<br>• أحسن من الـ binary search على الـ sequential files<br>• كويسة للـ files الصغيرة أو اللي تعديلها قليل<br>• مناسبة للـ static structure<br>• الـ leaf nodes بس اللي بتتغير<br>• الـ index pages مش محتاجة lock، فبتسمح بالـ concurrency<br>• كويسة في الـ equality والـ range searches لأن الـ leaf pages متخزنة sequentially.",
+      "العيوب:<br>• الـ overflow pages بتقلل الكفاءة لأنها محتاجة sequential scan<br>• الـ tree بتتعمل وفيها حوالي 20% مساحة فاضية في الـ leaf pages."
+     ]
+    },
+    {
+     "h": "الـ B-tree: التعريف والخصائص",
+     "pts": [
+      "الـ B-tree هي tree <b>متوازنة</b> وكل الفروع <b>طولها واحد</b>. الـ node ممكن يبقى ليها <b>children كتير</b> حسب الـ disk block، فهي عملية أكتر للـ indexing: بتحافظ على التوازن بسهولة وبتشيل keys كتير في records قليلة.",
+      "أحسن حاجة للـ <b>files الكبيرة أو اللي بتتعدل كتير</b>، والـ overflow مش مشكلة بسبب التوازن. والتمن شوية <b>overhead</b> في صيانة الـ tree.",
+      "<b>التعريف الرسمي للـ B-tree من order m</b>:<br>• كل page ليها <b>m children بحد أقصى</b><br>• كل page غير الـ root والـ leaves ليها على الأقل <b><bdi dir=\"ltr\">⌈m/2⌉</bdi></b> children<br>• الـ root ليها <b>2</b> children على الأقل (إلا لو هي leaf)<br>• كل الـ leaves على <b>نفس الـ level</b><br>• مستوى الـ leaves بيعمل index كامل ومترتب للـ data file.",
+      "‡ في slide 17 (\"B-tree of order 5\"):<span class=\"ltr\">[10 20 30 64]<br>[1 3 4 7 10] [12 13 15 20]<br>[21 22 23 24 30]<br>[32 33 35 47 64]</span>هنا كل key في الـ parent هو <b>أكبر key في الـ child</b> ومتكرر في الـ leaf، والـ leaf بتشيل لحد 5. لكن سلايدز الـ insertion والسبورة بيستخدموا الشكل المعتاد: <b>4 keys بحد أقصى</b> والـ key اللي بيطلع مش بيتكرر. في الامتحان امشي على شكل السبورة."
+     ]
+    },
+    {
+     "h": "أسوأ عمق للبحث",
+     "pts": [
+      "أسوأ حالة إن كل node فيها <b>الحد الأدنى</b> من الـ children:<span class=\"ltr\">level 1 (root): 2<br>level 2: 2·⌈m/2⌉<br>level 3: 2·⌈m/2⌉²<br>level d: 2·⌈m/2⌉<sup>d−1</sup></span>",
+      "لو عندنا N من الـ keys في الـ leaves:<span class=\"ltr\">N ≥ 2·(m/2)<sup>d−1</sup><br>d ≤ 1 + log<sub>m/2</sub>(N/2)</span>ودي العلاقة المطلوبة في Quiz 3 و Quiz 5.",
+      "مثال السلايد:<span class=\"ltr\">N = 1,000,000 ; m = 512<br>d ≤ 1 + log<sub>256</sub>(500000) = 3.37 → 3 levels</span>",
+      "مثال الـ Quiz:<span class=\"ltr\">N = 10,000 ; m = 128<br>d ≤ 1 + log<sub>64</sub>(5000) = 3.05 → 3 levels</span>"
+     ],
+     "figH": {
+      "fp-depth": "أقل عدد keys في كل level، وأعمق tree ممكنة"
+     }
+    },
+    {
+     "h": "الإضافة في الـ B-tree",
+     "pts": [
+      "<b>الحالة 1</b>: فيه مكان فاضي. نحط الـ key في ترتيبه، ولو مفيش node عدّت سعتها يبقى خلصنا.",
+      "<b>الحالة 2</b>: مفيش مكان (<b>overflow</b>). نقسم الـ node اتنين، و <b>نطلّع الـ middle key</b> للـ parent. ولو الـ parent مليان بيتقسم هو كمان، وممكن نفضل طالعين لحد الـ root.",
+      "مثال السبورة، نضيف 80:<span class=\"ltr\">[40 50 60 70] + 80 → [60] / [40 50] [70 80]</span>مثال السلايد، نضيف X:<span class=\"ltr\">[U W Y Z] + X → [T X] / [U W] [Y Z]</span>"
+     ],
+     "figH": {
+      "fp-btree-ins": "الإضافة في الـ B-tree: مثال السبورة، وبعده 8 و 23 من السلايدز"
+     }
+    },
+    {
+     "h": "الـ B+ tree",
+     "pts": [
+      "الـ <b>B+ tree</b> هي B-tree بس الـ <b>data records كلها في الـ leaf nodes</b>، والـ sequential access فيها أسرع لأن الـ leaves مربوطة في <b>linked list</b>.",
+      "الـ node اللي بتشاور على node تانية اسمها <b>internal node</b>. والـ search بـ <bdi dir=\"ltr\"><b>O(log<sub>m</sub>&nbsp;N)</b></bdi>.",
+      "لو الـ node فيها <b>n pointers</b>:<span class=\"ltr\">leaf: at most n − 1 values, at least ⌈(n − 1)/2⌉<br>non-leaf: at most n pointers, at least ⌈n/2⌉</span>",
+      "لو الـ <b>order هو d</b> (زي أمثلة السلايدز و Quiz 5): كل node فيها من <b>d لـ 2d</b> entries:<span class=\"ltr\">d = 1: 1 to 2 entries<br>d = 2: 2 to 4 entries</span>",
+      "‡ خلي بالك من تعريف الـ order في السؤال. الـ \"order m\" بيعدّ الـ <b>children</b> (يعني 5 معناها 4 keys)، والـ \"order d\" بيعدّ <b>أقل عدد entries</b> (يعني 2 معناها 4 keys). و Quiz 3 كاتب \"d = 4\" على نفس الـ tree اللي الـ model answer بتاع Quiz 5 بيقول عليها \"d = 2\"، والاتنين معناهم 4 entries بحد أقصى."
+     ]
+    },
+    {
+     "h": "الإضافة في الـ B+ tree: copy up و push up",
+     "pts": [
+      "نلاقي الـ leaf المناسبة ونحط الـ entry فيها. لو فيها مكان خلاص.",
+      "لو لأ <b>نقسم الـ leaf</b> لـ L و L2: نوزّع الـ entries بالتساوي، ونحط الـ middle key في L2، ونعمل له <b>copy up</b> للـ parent مع pointer على L2. الـ key <b>بيفضل في الـ leaf</b>.",
+      "لو هنقسم <b>index node</b> بنوزّع بالتساوي بس بنعمل <b>push up</b> للـ middle key: بيظهر <b>مرة واحدة بس</b> في الـ index. وممكن يتكرر لفوق.",
+      "الـ splits بتكبّر الـ tree: يا بتوسع، يا بتزيد <b>level</b> لما الـ root يتقسم.",
+      "مثال السلايد، نضيف 16 و 8 والـ root هو:<span class=\"ltr\">[13 17 24 30]</span>الـ 16 فيه مكان ليها. الـ 8 بتقسم أول leaf (copy up للـ 5) وبعدين الـ root (push up للـ 17):<span class=\"ltr\">[17]<br>[5 13] [24 30]<br>[2 3] [5 7 8] [14 15 16] [19 20 22] [24 27 29] [33 34 38 39]</span>"
+     ],
+     "figH": {
+      "fp-bplus-ins": "الإضافة في الـ B+ tree: 16 و 8 من السلايدز، ومثال السبورة"
+     }
+    },
+    {
+     "h": "المسح من الـ B+ tree",
+     "pts": [
+      "نبدأ من الـ root ونلاقي الـ leaf ونمسح منها. لو لسه <b>نصها مليان على الأقل</b> خلاص.",
+      "لو بقى فيها d − 1 بس (<b>underflow</b>): الأول نجرب <b>redistribution</b>، يعني نستلف من sibling (node جنبها ليها <b>نفس الـ parent</b>)، والـ middle key الجديد بيتعمله copy up.",
+      "لو منفعش، نعمل <b>merge</b> للـ L والـ sibling ونمسح الـ entry بتاعها من الـ parent. وممكن الـ merge يطلع لحد الـ root و <b>الارتفاع يقل</b>. ولما ندمج index pages بنعمل <b>pull down</b> للـ key بتاع الـ parent.",
+      "مثال السلايد: 19 سهلة، والـ 20 بنستلف 24 ونعمل copy up للـ 27، والـ 24 بنعمل merge ونشيل الـ 27 وبعدين merge للـ index و pull down للـ 17:<span class=\"ltr\">[5 13 17 30]<br>[2 3] [5 7 8] [14 16] [22 27 29] [33 34 38 39]</span>",
+      "ملخص السبورة للاتنين: الحالة 1 الحجم لسه <bdi dir=\"ltr\">m/2</bdi> أو أكتر، خلاص. الحالة 2 underflow: (أ) نستلف من الـ sibling، أو (ب) نعمل merge.",
+      "‡ فيه غلطتين كتابة في السلايدز دي: الـ leaf اللي فيها <bdi dir=\"ltr\">14 15</bdi> بقت <bdi dir=\"ltr\">14 16</bdi> بين سلايدز الـ insertion والـ deletion، وبعد إضافة 16 مرسومة من غير الـ 16. مش بيغيّروا في الطريقة."
+     ],
+     "figH": {
+      "fp-bplus-del": "المسح من الـ B+ tree: 19 و 20 و 24، ومثال السبورة"
+     }
+    },
+    {
+     "h": "الـ B-tree قصاد الـ B+ tree",
+     "pts": [
+      "الـ B-tree <b>بتلغي التكرار</b> بس محتاجة <b>pointers زيادة</b> عشان تعمل كده، والـ B+ tree <b>بتخزن search-key values متكررة</b>."
+     ]
+    },
+    {
+     "h": "Quiz 3 و Quiz 5، التمرين 1: الأسامي و3 pointers في الـ node",
+     "pts": [
+      "نضيف Sundin و Fleury و Bure و Lindros و Federov، وبعدين Yashin، وبعدين نمسح Fleury. الـ 3 pointers معناهم إن الـ node بتشيل <b>2 keys بحد أقصى</b>.",
+      "الـ model answer راسم الـ B+ tree، والـ B-tree اللي جنبها حلنا إحنا."
+     ],
+     "figH": {
+      "fp-quiz-names": "الـ B+ tree بتاعة الـ model answer، ومعاها الـ B-tree"
+     }
+    },
+    {
+     "h": "Quiz 3 و Quiz 5، التمرين 2: B+ tree بـ d = 2",
+     "pts": [
+      "كل جزء بيبدأ من الـ <b>tree الأصلية</b> من أول وجديد. الأجزاء من 1 لـ 4 زي الـ model answer. الـ model answer لاغي الأجزاء من 6 لـ 8 ومفيهوش حل الجزء 5، وكلهم محلولين في الـ Past papers ومكتوب إنهم حلنا.",
+      "الجزء 2 بيسأل كمان على التكلفة: إضافة 3 بتاخد <b>5 page writes و 4 page reads و 2 new pages</b> (من الـ model answer)."
+     ],
+     "figH": {
+      "fp-quiz-bplus": "الأجزاء من 1 لـ 5 خطوة بخطوة"
+     }
+    }
+   ],
+   "cards": [
+    "ليها 2 children بحد أقصى فبتبقى عالية زيادة.",
+    "tree ثابتة: الـ leaf pages بس اللي بتتغير، ومعاها overflow pages.",
+    "الـ index pages مش محتاجة lock، فبتسمح بالـ concurrency.",
+    "حوالي 20%.",
+    "بحد أقصى m، وبحد أدنى نصها (غير الـ root والـ leaves)، والـ root على الأقل 2.",
+    "كلهم على نفس الـ level.",
+    "القانون:<span class=\"ltr\">d ≤ 1 + log<sub>m/2</sub>(N/2)</span>",
+    "في الـ leaf split بتاع الـ B+ tree: الـ middle key بيطلع للـ parent وبيفضل في الـ leaf.",
+    "في الـ index split: الـ middle key بيطلع وبيظهر مرة واحدة بس.",
+    "لما الـ root يتقسم.",
+    "نستلف من الـ sibling الأول (redistribution)، ولو منفعش نعمل merge.",
+    "node جنبها ليها نفس الـ parent.",
+    "في كل الـ levels في الـ B-tree، وفي الـ leaves بس في الـ B+ tree.",
+    "الـ linked list.",
+    "من d لـ 2d، والـ root من 1.",
+    "<span class=\"ltr\">O(log<sub>m</sub> N)</span>"
+   ],
+   "qa": [
+    "المميزات: أحسن من الـ binary search على الـ sequential files، وكويسة للـ files الصغيرة أو قليلة التعديل، ومناسبة للـ static structure، والـ leaf nodes بس بتتغير، والـ index pages من غير lock، وكويسة في الـ equality والـ range. العيوب: الـ overflow pages بتتقرا sequentially فبتبطّأ، وحوالي 20% مساحة فاضية.",
+    "كل page ليها m children بحد أقصى، وكل page غير الـ root والـ leaves ليها نص m على الأقل، والـ root ليها 2 على الأقل إلا لو leaf، وكل الـ leaves على نفس الـ level، ومستوى الـ leaves index كامل ومترتب للـ data file.",
+    "في أسوأ حالة كل node فيها الحد الأدنى من الـ children:<span class=\"ltr\">N ≥ 2·(m/2)<sup>d−1</sup><br>d ≤ 1 + log<sub>m/2</sub>(N/2)<br>d ≤ 1 + log<sub>64</sub>(5000) = 3.05 → 3 levels</span>",
+    "الـ B-tree: الـ pointers للداتا في كل الـ levels، ومفيش keys متكررة بس محتاجة pointers زيادة. الـ B+ tree: الـ pointers للداتا في الـ leaves بس، والـ keys متكررة، والـ leaves مربوطة فالـ sequential access أسرع. وفي الـ leaf split الـ key بيتنقل لفوق في الـ B-tree وبيتنسخ في الـ B+.",
+    "الـ copy up بيحصل لما leaf في الـ B+ tree تتقسم: الـ middle key بيتحط في الـ parent وبيفضل في الـ leaf، لأن كل الـ data entries لازم تفضل في الـ leaves. الـ push up بيحصل لما index node تتقسم: الـ key بيطلع وبيظهر مرة واحدة بس.",
+    "نبدأ من الـ root ونلاقي الـ leaf ونمسح الـ entry. لو نصها مليان على الأقل خلاص. لو بقت d − 1 نجرب نستلف من sibling ليها نفس الـ parent، ولو منفعش نعمل merge ونمسح الـ entry من الـ parent. وممكن الـ merge يوصل للـ root والارتفاع يقل."
+   ],
+   "quiz": [],
+   "extra": []
   }
  },
  "exams": [
@@ -2711,5 +3145,792 @@ AR.fp.lectures["5"].extra = (AR.fp.lectures["5"].extra || []).concat([
   "صح. في الـ heap مفيش ترتيب، فبنضيف في آخر page <bdi dir=\"ltr\">(2D + C)</bdi>. لكن في الـ hashed لازم نحسب <bdi dir=\"ltr\">h(k)</bdi> ونقرا الـ bucket ده (الـ search)، وبعدين <bdi dir=\"ltr\">C + D</bdi>.",
   "ولا formula من الاتنين بتعمل scan للملف وقت الـ insert، والـ heap أصلًا بيسمح بالتكرار <bdi dir=\"ltr\">(L4)</bdi>.",
   "الجدول بيدي تكلفتين مختلفتين: الـ heap <bdi dir=\"ltr\">2D + C</bdi> والـ hashed <bdi dir=\"ltr\">search + C + D (L4–L5)</bdi>."
+ ]
+]);
+// The doctors' index sheet, revision sheet and Quizzes 2, 3 and 5, and their questions filed under Lectures 5 to 7.
+AR.fp.exams.push(...[
+ {
+  "sections": [
+   {
+    "items": [
+     {
+      "why": "الـ hashing بيحسب الـ address من الـ key على طول، فبيروح للـ record مباشرة: <bdi dir=\"ltr\">O(1) (L5)</bdi>.",
+      "ow": [
+       "الـ binary search بيقسم المدى نصين كل مرة: <bdi dir=\"ltr\">O(log₂ N)</bdi>، مش direct.",
+       "الـ linear search بيقرا الـ records واحد ورا التاني: <bdi dir=\"ltr\">O(n) (L4)</bdi>.",
+       "الـ tree search بينزل في الـ levels: <bdi dir=\"ltr\">O(log_k N) (L7)</bdi>.",
+       null
+      ]
+     },
+     {
+      "why": "الـ internal (non-leaf) nodes فيها keys و pointers على nodes تانية، وشغلتها توجّه البحث بس (L7).",
+      "ow": [
+       "الـ leaf nodes فيها الـ data entries و pointers على الـ records، مش على child nodes (L7).",
+       "الـ external node اسم تاني للـ leaf، ومالهاش children.",
+       "الـ final node مش مصطلح موجود في المحاضرات.",
+       null
+      ]
+     },
+     {
+      "why": "ده تعريف الـ index entry، يعني الزوج <bdi dir=\"ltr\">(key, reference)</bdi> بتاع المحاضرة (L6).",
+      "ow": [
+       null,
+       "مش مصطلح: الـ hashing بيستخدم <bdi dir=\"ltr\">h(k)</bdi> مش key متخزن ومعاه pointer.",
+       "الـ cluster بيوصف ترتيب أو تجميع الـ records، مش صف في الـ index.",
+       "مش مصطلح مستخدم في المحاضرات."
+      ]
+     },
+     {
+      "why": "وقت البحث بالـ hashing هو <bdi dir=\"ltr\">O(1)</bdi>: حسبة واحدة بتدّيك الـ address مهما كان N (L5).",
+      "ow": [
+       "الـ linear search بـ <bdi dir=\"ltr\">O(n) (L4)</bdi>.",
+       "الـ binary search بـ <bdi dir=\"ltr\">O(log₂ N) (L5)</bdi>.",
+       null,
+       "الـ B-tree بـ <bdi dir=\"ltr\">O(log_k N) (L5, L7)</bdi>."
+      ]
+     },
+     {
+      "why": "الـ hash function بتبعتر الـ records: مفيش علاقة واضحة بين الـ key والمكان (\"randomizing\"، L5).",
+      "ow": [
+       "الـ consecutive ده الـ sequential file (L4).",
+       null,
+       "الـ simultaneous كلمة عن الوقت، مش ترتيب الـ records.",
+       "الـ line by line طريقة قراية text file، مش طريقة تخزين hash file."
+      ]
+     },
+     {
+      "why": "الـ leaves في الـ B+ tree مربوطة في linked list، وده بيخلي الـ sequential access أسرع (L7، ملخص السبورة).",
+      "ow": [
+       "الـ stack يعني last-in first-out، والـ leaves بتتقرا بترتيب الـ keys.",
+       "الـ queue يعني first-in first-out، مش طريقة ربط الـ leaves.",
+       null,
+       "السبورة كاتباها بالنص:<span class=\"ltr\">\"linked list and all keys reside in the leaf nodes\"</span>"
+      ]
+     },
+     {
+      "why": "المحاضرة ذاكرة التلات أنواع دول بالظبط: الـ primary والـ secondary والـ clustering (L6).",
+      "ow": [
+       "صح بس ده نوع واحد من التلاتة.",
+       "صح بس ده نوع واحد من التلاتة.",
+       "صح بس ده نوع واحد من التلاتة.",
+       null
+      ]
+     },
+     {
+      "why": "الـ sparse index فيه entry لكل block (أول record فيه)، فكل item بيشاور على block (L6).",
+      "ow": [
+       "الـ index كله تبع file واحد، والـ items بتشاور جوه الـ file.",
+       "لو بيشاور على كل record يبقى dense index.",
+       null,
+       "السلايد رقم 9 راسم الأسهم: الـ Ashby والـ Cass والـ Smith كل واحد بيشاور على block."
+      ]
+     },
+     {
+      "why": "الـ EOF ده integer constant في stdio.h وقيمته −1، والـ fgetc والـ fscanf بيرجّعوه في آخر الملف (L1).",
+      "ow": [
+       "الـ 1 عدد طبيعي، زي fread قرت record واحد (L1).",
+       "الـ 0 اللي fread بترجّعه لو مقرتش حاجة؛ ده عدد مش EOF (L1).",
+       null,
+       "الـ NULL هو الـ pointer اللي fopen بترجّعه لو الملف مفتحش (L1)."
+      ]
+     },
+     {
+      "why": "الـ fopen بتاخد اسم الملف والـ mode وبترجّع pointer من نوع <bdi dir=\"ltr\">FILE *</bdi>، أو NULL لو فشلت (L1).",
+      "ow": [
+       null,
+       "ناقص الـ mode (L1).",
+       "الـ function في C اسمها fopen مش open (L1).",
+       "الاسم غلط، ومفيش mode، وبترجّع FILE مش <bdi dir=\"ltr\">FILE * (L1)</bdi>."
+      ]
+     },
+     {
+      "why": "الـ fputs بتكتب string (سطر) في الملف: \"put string\" (L1).",
+      "ow": [
+       "دي الـ fgets (L1).",
+       "دي الـ fgetc (L1).",
+       "دي الـ fputc (L1).",
+       null
+      ]
+     },
+     {
+      "why": "دي الإجابة اللي الدكاترة أكدوها لنفس السؤال في Midterm 2026/27. الأربعة موجودين في محاضرة 1، فاختارها لأنها الـ key.",
+      "ow": [
+       null,
+       "الـ <bdi dir=\"ltr\">ios::binary</bdi> بتفتح الملف binary (L1).",
+       "الـ <bdi dir=\"ltr\">ios::in</bdi> بتفتح الملف للقراية (L1).",
+       "الـ <bdi dir=\"ltr\">ios::ate</bdi> بتفتح الملف وتروح لآخره (L1)."
+      ]
+     },
+     {
+      "why": "الـ <bdi dir=\"ltr\">seekg()</bdi> بتحرّك الـ read pointer، والـ <bdi dir=\"ltr\">seekp()</bdi> بتحرّك الـ write pointer (L1, L3).",
+      "ow": [
+       "مفيش function بالاسم ده في C++.",
+       null,
+       "مفيش function بالاسم ده في C++.",
+       "مفيش function بالاسم ده في C++."
+      ]
+     },
+     {
+      "why": "الـ heap file (أو pile) مجموعة records مش مترتبة، متخزنة بترتيب دخولها (L4).",
+      "ow": [
+       "مش نوع organization في المحاضرات.",
+       "في الـ hash file فيه function بتحدد address كل record (L5).",
+       null,
+       "الاسم الصح هو heap files."
+      ]
+     },
+     {
+      "why": "نقرا آخر page (D)، نضيف الـ record (C)، ونكتب الـ page تاني (D) (L4).",
+      "ow": [
+       "دي الـ insert أو الـ delete في الـ sorted file (L4).",
+       "مفيش operation في الجدول بالـ formula دي.",
+       "دي الـ scan في الـ hashed file (L4, L5).",
+       null
+      ]
+     },
+     {
+      "why": "الـ buckets مليانة حوالي 80%، فعدد الـ pages 1.25 مرة أكتر (L5).",
+      "ow": [
+       "دي الـ insert أو الـ delete في الـ sorted file (L4).",
+       "مفيش operation في الجدول بالـ formula دي.",
+       null,
+       "دي الـ scan في الـ heap أو الـ sorted file (L4)."
+      ]
+     },
+     {
+      "why": "الحساب:<span class=\"ltr\">4 × 512 = 2048 bytes</span>والـ 64 مجرد تشتيت (L2).",
+      "ow": [
+       "دي سعة الـ track:<span class=\"ltr\">64 × 512 = 32768</span>",
+       null,
+       "هنا قسمت 512 على 4 بدل ما تضرب.",
+       "مفيش formula بتطلّع 8 bytes."
+      ]
+     },
+     {
+      "why": "الـ tracks بتاعة الـ cylinder فوق بعض بالظبط، فكل الـ heads بتوصلها من غير ما الـ arm يتحرك (L2).",
+      "ow": [
+       "الـ spindle بيلف طول الوقت، والـ sectors لازم تعدّي تحت الـ heads (L2).",
+       null,
+       "اللف لسه محتاجينه عشان الـ sectors تيجي تحت الـ heads (L2).",
+       "الـ seeking هو حركة الـ arm، يعني نفس الفكرة؛ بس كلام السلايد \"without moving the arm\"، والـ key في الـ midterm هو (b)."
+      ]
+     },
+     {
+      "why": "دول الهدفين بتوع الـ file organization (L1).",
+      "ow": [
+       null,
+       "دي من شغل الـ file management (L1).",
+       "دي من شغل الـ file management (L1).",
+       "دي من شغل الـ file management (L1)."
+      ]
+     },
+     {
+      "why": "كل خطوة بننزل level، وكل node ليها لحد m children، فعدد الـ levels بيزيد زي <bdi dir=\"ltr\">log_m N (L5, L7)</bdi>.",
+      "ow": [
+       "الـ <bdi dir=\"ltr\">O(1)</bdi> ده الـ hashing (L5).",
+       null,
+       "الـ <bdi dir=\"ltr\">log₂ N</bdi> ده الـ binary search أو الـ binary tree اللي ليها 2 children (L5, L7).",
+       "الـ <bdi dir=\"ltr\">O(N)</bdi> ده الـ sequential search (L3)."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "sections": [
+   {
+    "items": [
+     {
+      "why": "الـ clustered معناه إن ترتيب الـ records زي ترتيب الـ index entries (أو قريب منه)، وبيتسمى كمان primary (L6).",
+      "ow": [
+       null,
+       "مش نوع index في المحاضرة.",
+       "مش نوع index في المحاضرة.",
+       "الـ nonclustered ترتيبه مختلف عن ترتيب الـ file (L6)."
+      ]
+     },
+     {
+      "why": "الـ nonclustered والـ secondary اسمين لنفس الحاجة (L6).",
+      "ow": [
+       "صح، بس الـ secondary صح كمان، فاختار الاتنين.",
+       "صح، بس الـ nonclustered صح كمان، فاختار الاتنين.",
+       null,
+       "الاسمين صح."
+      ]
+     },
+     {
+      "why": "ده تعريف الـ index entry، والـ pointer عبارة عن رقم الـ disk block ومكان جواه (L6).",
+      "ow": [
+       null,
+       "مش مصطلح في الـ indexes.",
+       "الـ cluster عن ترتيب الـ data records.",
+       "مش مصطلح في الـ indexes."
+      ]
+     },
+     {
+      "why": "الـ dense clustering index فيه record لكل search-key value بيشاور على أول data record ليها، والباقي بييجي وراه في الـ file. (السلايد رقم 13 في L6 بيسمي الـ clustering index \"nondense\" لأن فيه entry لكل قيمة مختلفة مش لكل record. لكن في السؤال ده الـ key هو Dense.)",
+      "ow": [
+       null,
+       "الـ sparse فيه entries لبعض القيم بس (L6).",
+       "مش نوع index.",
+       "مش نوع index."
+      ]
+     },
+     {
+      "why": "ده تعريف الـ sparse في المحاضرة: فيه بعض الـ search-key values بس (L6).",
+      "ow": [
+       "الـ dense فيه entry لكل search-key value (L6).",
+       null,
+       "مش نوع index.",
+       "مش نوع index."
+      ]
+     },
+     {
+      "why": "يعني index على الـ index: مستويين أو أكتر اسمهم multilevel index (L6).",
+      "ow": [
+       "مش نوع index.",
+       "ده مستوى واحد مترتب، مش index على index.",
+       null,
+       "الـ multiple indexes يعني كذا secondary index على keys مختلفة (L6)."
+      ]
+     },
+     {
+      "why": "الـ composite يعني الـ search key عبارة عن list من الـ attributes، وتركيب الـ index زي ما هو (L6).",
+      "ow": [
+       "الـ simple ليه attribute واحد.",
+       null,
+       "شبهها في المعنى، بس المصطلح الصح composite.",
+       "الـ secondary عن الترتيب بالنسبة للـ file، مش عدد الـ attributes."
+      ]
+     },
+     {
+      "why": "الـ internal nodes هي اللي بتشاور على nodes تانية (L7).",
+      "ow": [
+       "الـ leaf nodes بتشاور على الـ data records (L7).",
+       "الـ external node هي الـ leaf.",
+       "مش مصطلح في الـ trees.",
+       null
+      ]
+     },
+     {
+      "why": "المصطلح هو bulk loading، وبيحسّن الكفاءة (L6).",
+      "ow": [
+       "كلمة loading لوحدها مش معناها عدد كبير مرة واحدة.",
+       "الفكرة صح بس المصطلح هو bulk loading.",
+       null,
+       "مش مصطلح."
+      ]
+     },
+     {
+      "why": "القيمة جديدة، فبيتعمل entry جديد في مكانه المترتب (L6).",
+      "ow": [
+       "ده بيحصل لو القيمة موجودة أصلًا والـ entry فيه pointers على كل الـ records.",
+       "مفيش records تانية بالقيمة دي أصلًا.",
+       null,
+       "الاختيار التالت صح."
+      ]
+     }
+    ]
+   },
+   {
+    "items": [
+     {
+      "why": "كل key من الباقيين ممكن يقع على نفس الـ address باحتمال <bdi dir=\"ltr\">1/m</bdi>، فالمتوقع:<span class=\"ltr\">(n − 1) / m &lt; 1</span>لأن n أصغر من أو يساوي m.",
+      "ow": [
+       null,
+       "صح بس مش دقيق: القيمة دايمًا أقل من 1.",
+       "صح بس مش دقيق: القيمة دايمًا أقل من 1.",
+       "الحسبة <bdi dir=\"ltr\">(n − 1)/m</bdi> مش بتوصل لده."
+      ]
+     },
+     {
+      "why": "الـ hashing بيروح على طول للـ address المحسوب (L5).",
+      "ow": [
+       "خطوة خطوة:<span class=\"ltr\">O(log₂ N)</span>",
+       "واحد ورا التاني:<span class=\"ltr\">O(n)</span>",
+       "مستوى ورا مستوى:<span class=\"ltr\">O(log_k N)</span>",
+       null
+      ]
+     },
+     {
+      "why": "الـ hashing بـ <bdi dir=\"ltr\">O(1) (L5)</bdi>.",
+      "ow": [
+       "الـ linear بـ <bdi dir=\"ltr\">O(n)</bdi>.",
+       "الـ binary بـ <bdi dir=\"ltr\">O(log₂ N)</bdi>.",
+       null,
+       "الـ tree بـ <bdi dir=\"ltr\">O(log_k N)</bdi>."
+      ]
+     },
+     {
+      "why": "الهدف من الـ hashing إن وقت البحث يبقى <bdi dir=\"ltr\">O(1) (L5)</bdi>.",
+      "ow": [
+       null,
+       "أسوأ من إنك تقرا الـ file كله.",
+       "ده الـ binary search على index (L5).",
+       "دي تكلفة الـ sorting الكويس، مش search."
+      ]
+     },
+     {
+      "why": "الحل بالـ linear probing (L5):<span class=\"ltr\">h(1) = 7 mod 7 = 0<br>h(3) = 13 mod 7 = 6<br>h(8) = 28 mod 7 = 0 → 1<br>h(10) = 34 mod 7 = 6 → 0 → 1 → 2</span>",
+      "ow": [
+       "هنا ضاع 1 و 3: الـ collision عمره ما بيشيل key موجود.",
+       null,
+       "هنا ضاع 8 و 10: لازم يروحوا أول مكان فاضي.",
+       "الترتيب غلط: الـ 8 دخلت الأول فأخدت مكان 1، والـ 10 أخدت مكان 2."
+      ]
+     },
+     {
+      "why": "الـ record هيقف عند 2 لو بيته واحد من دول (الباقيين مشغولين فبيلف لحد ما يوصل 2):<span class=\"ltr\">2, 1, 7, 8, 9, 10 → 6 / 10 = 0.6</span>",
+      "ow": [
+       "ده بيعد البيت رقم 2 بس.",
+       null,
+       "ده بيعد 1 و 2 بس وناسي الـ wrap around من 7 و 8 و 9 و 10.",
+       "ناقص واحد من الستة:<span class=\"ltr\">1, 2, 7, 8, 9, 10</span>"
+      ]
+     },
+     {
+      "why": "الـ hash table بيخزن كل value في الـ address المحسوب من الـ key، فهو مبني على أزواج key و value.",
+      "ow": [
+       null,
+       "الـ heap file مجرد records بترتيب الدخول، من غير key يحدد المكان (L4).",
+       "الـ heaps مش متنظمة بـ key و value.",
+       "الـ skip list عبارة عن linked list مترتبة، ومش في المحاضرات."
+      ]
+     },
+     {
+      "why": "المحاضرة بتقول لما 2 keys مختلفين يطلعوا نفس الـ address يبقى فيه collision (L5).",
+      "ow": [
+       "باقي الداتا ملهاش علاقة؛ الـ collision عن الـ hash value بتاعة الـ keys.",
+       "نفس الـ key مرتين ده duplicate مش collision.",
+       null,
+       "مستحيل: نفس الـ key دايمًا بيدّي نفس الـ address."
+      ]
+     },
+     {
+      "why": "لو كلهم ليهم نفس الـ home address، الـ key رقم i محتاج i probes، فالمتوسط حوالي نص n: يعني linear (L5).",
+      "ow": [
+       null,
+       "كل key في بيته: access واحد، <bdi dir=\"ltr\">O(1)</bdi>.",
+       "الأرقام الزوجية ممكن تبقى مختلفة، فده لوحده مش معناه بحث طويل.",
+       "كل البيوت مختلفة، فكل بحث access واحد."
+      ]
+     },
+     {
+      "why": "الـ BFS بيمشي على الـ graph مستوى مستوى. السؤال ده من الـ data structures مش من الـ 7 محاضرات، بس مكتوب في ورقة الـ revision.",
+      "ow": [
+       "ممكن تمشي على tree بالطريقة دي، بس هي معمولة للـ graphs والـ key هو Graphs.",
+       "الـ BFS بيستخدم queue، مش stacks.",
+       null,
+       "وجود الـ stacks بيخلّيها غلط."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "sections": [
+   {
+    "items": [
+     {
+      "ans": "الحل:<span class=\"ltr\">60000 / 3600 = 16.67 ms<br>0.5 × 16.67 = 8.3 ms</span>"
+     },
+     {
+      "ans": "الحل:<span class=\"ltr\">20 × 800 × 25 × 512 = 204,800,000 B ≈ 195.3 MB</span>",
+      "why": "الـ model answer كاتب \"1.6 GB\". الضرب صح بس الوحدة لأ: الرقم ده 1.6 gigabit مش gigabyte."
+     },
+     {
+      "ans": "الحل:<span class=\"ltr\">one cylinder: 16.67 × 20 = 333.4 ms<br>28 + 8.3 + 333.4 = 369.7 ms<br>disk: 333.4 × 800 = 266,720 ms<br>50 + 8.3 + 266,720 = 266.8 s = 4.4 min</span>",
+      "why": "الملاحظة اللي في الـ model answer: القراية متواصلة فالـ average latency بتتحسب مرة واحدة، وبنستخدم الـ average seek للـ cylinder الواحد والـ max seek للـ disk كله."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "sections": [
+   {
+    "items": [
+     {
+      "ans": "الـ 3 pointers معناهم 2 keys بحد أقصى. نبدأ بـ Fleury و Sundin في node واحدة، وبعدين Bure بيعمل overflow و Fleury بيطلع لفوق، وبعدين Lindros، وبعدين Federov جنب Bure. في الـ B+ tree الـ key اللي بيطلع بيفضل في الـ leaf، وفي الـ B-tree لأ.",
+      "why": "الـ model answer راسم الـ B+ tree بس. في الـ B+ tree إضافة Lindros بتقسم الـ leaf. في الـ B-tree الـ Fleury مش في الـ leaf أصلًا، فـ Lindros ليه مكان جنب Sundin."
+     },
+     {
+      "ans": "في الـ B+ tree: الـ leaf بتتقسم و Sundin بيتعمله copy up، والـ root بيعمل overflow فـ Lindros بيتعمله push up والـ tree بتزيد level. في الـ B-tree: الـ node بتتقسم و Sundin بيطلع بس.",
+      "why": "الـ B+ tree زادت level لأن الـ root اتقسم، والـ B-tree لسه فيها مكان في الـ root."
+     },
+     {
+      "ans": "في الـ B+ tree: الـ leaf بتاعة Fleury فضيت، فبتستلف Federov من الـ sibling الشمال والـ key في الـ parent بيتغير. في الـ B-tree: الـ Fleury في الـ root، فبنبدله بأكبر key على شماله. وبعد كده الـ model answer بيمسح Federov كمان: merge للـ leaves و merge للـ index و pull down لـ Lindros.",
+      "why": "بنجرب الـ redistribution قبل الـ merge."
+     },
+     {
+      "ans": "أسوأ حالة إن كل node فيها الحد الأدنى من الـ children:<span class=\"ltr\">N ≥ 2·(m/2)<sup>d−1</sup><br>d ≤ 1 + log<sub>m/2</sub>(N/2)<br>d ≤ 1 + log<sub>64</sub>(5000) = 3.05 → 3 levels</span>",
+      "why": "الـ model answer بيقول ارجع لـ slides 18 و 19 في محاضرة 7. على الآلة الحاسبة:<span class=\"ltr\">ln 5000 / ln 64 = 8.517 / 4.159 = 2.05</span>"
+     },
+     {
+      "ans": "الـ B-tree: الـ data pointers في كل الـ levels، ومفيش keys متكررة بس محتاجة pointers زيادة. الـ B+ tree: الـ data pointers في الـ leaves بس، والـ keys متكررة، والـ leaves في linked list فالـ sequential access أسرع.",
+      "why": "من سلايد المقارنة في محاضرة 7 وملخص السبورة."
+     }
+    ]
+   },
+   {
+    "items": [
+     {
+      "ans": "الـ 9 بتروح الـ leaf التانية وفيها مكان، فخلاص."
+     },
+     {
+      "ans": "أول leaf مليانة فبتتقسم والـ 3 بيتعملها copy up، وبعدين الـ index page بتعمل overflow والـ 18 بيتعملها push up. التكلفة: 5 page writes و 4 page reads و 2 new pages.",
+      "why": "الـ 5 writes هم الـ leaves الاتنين والـ index pages الاتنين والـ root. الـ key مش مفصّل الـ reads: الطريق من الـ root للـ leaf بـ 3، وتفسيرنا للرابعة إنها الـ leaf اللي جنبها عشان الـ link بتاعها."
+     },
+     {
+      "ans": "الـ leaf فضل فيها 10 بس. الـ sibling الشمال عنده زيادة، فبنستلف 6 منه والـ key في الـ parent بيبقى 6."
+     },
+     {
+      "ans": "الـ sibling اليمين على الحد الأدنى، فبنعمل merge ونمسح الـ 18 من الـ parent."
+     },
+     {
+      "ans": "الـ 46 ليها مكان. مسح الـ 52 بيسيب 58 بس، فبنعمل merge مع الـ sibling ونشيل الـ 73. الـ index page بتعمل underflow فبتستلف عن طريق الـ root: الـ 50 بتنزل والـ 40 بتطلع.",
+      "why": "ده حلنا: الـ model answer مفيهوش حل الجزء 5. واتأكدنا منه ببرنامج بيطلّع نفس حل الأجزاء من 1 لـ 4."
+     },
+     {
+      "ans": "الـ leaf فضل فيها 99 بس، فبنعمل merge مع اللي على شمالها ونشيل الـ 85، وبعدين الـ index page بتستلف عن طريق الـ root.",
+      "why": "ده حلنا: الـ model answer لاغي الجزء ده. واتأكدنا منه ببرنامج بيطلّع نفس حل الأجزاء من 1 لـ 4."
+     },
+     {
+      "ans": "الـ 59 ليها مكان، وبعدين نفس خطوات الجزء 6.",
+      "why": "ده حلنا: الـ model answer لاغي الجزء ده. واتأكدنا منه ببرنامج بيطلّع نفس حل الأجزاء من 1 لـ 4."
+     },
+     {
+      "ans": "نمسح 32: merge ونشيل 32. الـ 39 سهلة. الـ 41: merge ونشيل 40. الـ 45 سهلة. الـ 73: merge للـ leaf، والـ index page بقى فيها key واحد والـ sibling على الحد الأدنى، فبنعمل merge للـ index و pull down للـ 50 والـ tree بتقصر level. ممكن تعمل الـ merge مع اليمين أو الشمال والاتنين صح.",
+      "why": "ده حلنا: الـ model answer لاغي الجزء ده. واتأكدنا منه ببرنامج بيطلّع نفس حل الأجزاء من 1 لـ 4."
+     }
+    ]
+   }
+  ]
+ }
+]);
+AR.fp.lectures[5].quiz.push(...[
+ [
+  "الـ binary search بيقسم المدى نصين كل مرة: <bdi dir=\"ltr\">O(log₂ N)</bdi>، مش direct.",
+  "الـ linear search بيقرا الـ records واحد ورا التاني: <bdi dir=\"ltr\">O(n) (L4)</bdi>.",
+  "الـ tree search بينزل في الـ levels: <bdi dir=\"ltr\">O(log_k N) (L7)</bdi>.",
+  "صح. الـ hashing بيحسب الـ address من الـ key على طول، فبيروح للـ record مباشرة: <bdi dir=\"ltr\">O(1) (L5)</bdi>."
+ ],
+ [
+  "الـ linear search بـ <bdi dir=\"ltr\">O(n) (L4)</bdi>.",
+  "الـ binary search بـ <bdi dir=\"ltr\">O(log₂ N) (L5)</bdi>.",
+  "صح. وقت البحث بالـ hashing هو <bdi dir=\"ltr\">O(1)</bdi>: حسبة واحدة بتدّيك الـ address مهما كان N (L5).",
+  "الـ B-tree بـ <bdi dir=\"ltr\">O(log_k N) (L5, L7)</bdi>."
+ ],
+ [
+  "الـ consecutive ده الـ sequential file (L4).",
+  "صح. الـ hash function بتبعتر الـ records: مفيش علاقة واضحة بين الـ key والمكان (\"randomizing\"، L5).",
+  "الـ simultaneous كلمة عن الوقت، مش ترتيب الـ records.",
+  "الـ line by line طريقة قراية text file، مش طريقة تخزين hash file."
+ ],
+ [
+  "صح. كل key من الباقيين ممكن يقع على نفس الـ address باحتمال <bdi dir=\"ltr\">1/m</bdi>، فالمتوقع:<span class=\"ltr\">(n − 1) / m &lt; 1</span>لأن n أصغر من أو يساوي m.",
+  "صح بس مش دقيق: القيمة دايمًا أقل من 1.",
+  "صح بس مش دقيق: القيمة دايمًا أقل من 1.",
+  "الحسبة <bdi dir=\"ltr\">(n − 1)/m</bdi> مش بتوصل لده."
+ ],
+ [
+  "صح. الهدف من الـ hashing إن وقت البحث يبقى <bdi dir=\"ltr\">O(1) (L5)</bdi>.",
+  "أسوأ من إنك تقرا الـ file كله.",
+  "ده الـ binary search على index (L5).",
+  "دي تكلفة الـ sorting الكويس، مش search."
+ ],
+ [
+  "هنا ضاع 1 و 3: الـ collision عمره ما بيشيل key موجود.",
+  "صح. الحل بالـ linear probing (L5):<span class=\"ltr\">h(1) = 7 mod 7 = 0<br>h(3) = 13 mod 7 = 6<br>h(8) = 28 mod 7 = 0 → 1<br>h(10) = 34 mod 7 = 6 → 0 → 1 → 2</span>",
+  "هنا ضاع 8 و 10: لازم يروحوا أول مكان فاضي.",
+  "الترتيب غلط: الـ 8 دخلت الأول فأخدت مكان 1، والـ 10 أخدت مكان 2."
+ ],
+ [
+  "ده بيعد البيت رقم 2 بس.",
+  "صح. الـ record هيقف عند 2 لو بيته واحد من دول (الباقيين مشغولين فبيلف لحد ما يوصل 2):<span class=\"ltr\">2, 1, 7, 8, 9, 10 → 6 / 10 = 0.6</span>",
+  "ده بيعد 1 و 2 بس وناسي الـ wrap around من 7 و 8 و 9 و 10.",
+  "ناقص واحد من الستة:<span class=\"ltr\">1, 2, 7, 8, 9, 10</span>"
+ ],
+ [
+  "صح. الـ hash table بيخزن كل value في الـ address المحسوب من الـ key، فهو مبني على أزواج key و value.",
+  "الـ heap file مجرد records بترتيب الدخول، من غير key يحدد المكان (L4).",
+  "الـ heaps مش متنظمة بـ key و value.",
+  "الـ skip list عبارة عن linked list مترتبة، ومش في المحاضرات."
+ ],
+ [
+  "باقي الداتا ملهاش علاقة؛ الـ collision عن الـ hash value بتاعة الـ keys.",
+  "نفس الـ key مرتين ده duplicate مش collision.",
+  "صح. المحاضرة بتقول لما 2 keys مختلفين يطلعوا نفس الـ address يبقى فيه collision (L5).",
+  "مستحيل: نفس الـ key دايمًا بيدّي نفس الـ address."
+ ],
+ [
+  "صح. لو كلهم ليهم نفس الـ home address، الـ key رقم i محتاج i probes، فالمتوسط حوالي نص n: يعني linear (L5).",
+  "كل key في بيته: access واحد، <bdi dir=\"ltr\">O(1)</bdi>.",
+  "الأرقام الزوجية ممكن تبقى مختلفة، فده لوحده مش معناه بحث طويل.",
+  "كل البيوت مختلفة، فكل بحث access واحد."
+ ]
+]);
+AR.fp.lectures[6].quiz.push(...[
+ [
+  "صح. ده تعريف الـ index entry، يعني الزوج <bdi dir=\"ltr\">(key, reference)</bdi> بتاع المحاضرة (L6).",
+  "مش مصطلح: الـ hashing بيستخدم <bdi dir=\"ltr\">h(k)</bdi> مش key متخزن ومعاه pointer.",
+  "الـ cluster بيوصف ترتيب أو تجميع الـ records، مش صف في الـ index.",
+  "مش مصطلح مستخدم في المحاضرات."
+ ],
+ [
+  "صح بس ده نوع واحد من التلاتة.",
+  "صح بس ده نوع واحد من التلاتة.",
+  "صح بس ده نوع واحد من التلاتة.",
+  "صح. المحاضرة ذاكرة التلات أنواع دول بالظبط: الـ primary والـ secondary والـ clustering (L6)."
+ ],
+ [
+  "الـ index كله تبع file واحد، والـ items بتشاور جوه الـ file.",
+  "لو بيشاور على كل record يبقى dense index.",
+  "صح. الـ sparse index فيه entry لكل block (أول record فيه)، فكل item بيشاور على block (L6).",
+  "السلايد رقم 9 راسم الأسهم: الـ Ashby والـ Cass والـ Smith كل واحد بيشاور على block."
+ ],
+ [
+  "صح. الـ clustered معناه إن ترتيب الـ records زي ترتيب الـ index entries (أو قريب منه)، وبيتسمى كمان primary (L6).",
+  "مش نوع index في المحاضرة.",
+  "مش نوع index في المحاضرة.",
+  "الـ nonclustered ترتيبه مختلف عن ترتيب الـ file (L6)."
+ ],
+ [
+  "صح، بس الـ secondary صح كمان، فاختار الاتنين.",
+  "صح، بس الـ nonclustered صح كمان، فاختار الاتنين.",
+  "صح. الـ nonclustered والـ secondary اسمين لنفس الحاجة (L6).",
+  "الاسمين صح."
+ ],
+ [
+  "صح. الـ dense clustering index فيه record لكل search-key value بيشاور على أول data record ليها، والباقي بييجي وراه في الـ file. (السلايد رقم 13 في L6 بيسمي الـ clustering index \"nondense\" لأن فيه entry لكل قيمة مختلفة مش لكل record. لكن في السؤال ده الـ key هو Dense.)",
+  "الـ sparse فيه entries لبعض القيم بس (L6).",
+  "مش نوع index.",
+  "مش نوع index."
+ ],
+ [
+  "الـ dense فيه entry لكل search-key value (L6).",
+  "صح. ده تعريف الـ sparse في المحاضرة: فيه بعض الـ search-key values بس (L6).",
+  "مش نوع index.",
+  "مش نوع index."
+ ],
+ [
+  "مش نوع index.",
+  "ده مستوى واحد مترتب، مش index على index.",
+  "صح. يعني index على الـ index: مستويين أو أكتر اسمهم multilevel index (L6).",
+  "الـ multiple indexes يعني كذا secondary index على keys مختلفة (L6)."
+ ],
+ [
+  "الـ simple ليه attribute واحد.",
+  "صح. الـ composite يعني الـ search key عبارة عن list من الـ attributes، وتركيب الـ index زي ما هو (L6).",
+  "شبهها في المعنى، بس المصطلح الصح composite.",
+  "الـ secondary عن الترتيب بالنسبة للـ file، مش عدد الـ attributes."
+ ],
+ [
+  "كلمة loading لوحدها مش معناها عدد كبير مرة واحدة.",
+  "الفكرة صح بس المصطلح هو bulk loading.",
+  "صح. المصطلح هو bulk loading، وبيحسّن الكفاءة (L6).",
+  "مش مصطلح."
+ ],
+ [
+  "ده بيحصل لو القيمة موجودة أصلًا والـ entry فيه pointers على كل الـ records.",
+  "مفيش records تانية بالقيمة دي أصلًا.",
+  "صح. القيمة جديدة، فبيتعمل entry جديد في مكانه المترتب (L6).",
+  "الاختيار التالت صح."
+ ]
+]);
+AR.fp.lectures[7].quiz.push(...[
+ [
+  "الـ leaf nodes فيها الـ data entries و pointers على الـ records، مش على child nodes (L7).",
+  "الـ external node اسم تاني للـ leaf، ومالهاش children.",
+  "الـ final node مش مصطلح موجود في المحاضرات.",
+  "صح. الـ internal (non-leaf) nodes فيها keys و pointers على nodes تانية، وشغلتها توجّه البحث بس (L7)."
+ ],
+ [
+  "الـ stack يعني last-in first-out، والـ leaves بتتقرا بترتيب الـ keys.",
+  "الـ queue يعني first-in first-out، مش طريقة ربط الـ leaves.",
+  "صح. الـ leaves في الـ B+ tree مربوطة في linked list، وده بيخلي الـ sequential access أسرع (L7، ملخص السبورة).",
+  "السبورة كاتباها بالنص:<span class=\"ltr\">\"linked list and all keys reside in the leaf nodes\"</span>"
+ ],
+ [
+  "الـ <bdi dir=\"ltr\">O(1)</bdi> ده الـ hashing (L5).",
+  "صح. كل خطوة بننزل level، وكل node ليها لحد m children، فعدد الـ levels بيزيد زي <bdi dir=\"ltr\">log_m N (L5, L7)</bdi>.",
+  "الـ <bdi dir=\"ltr\">log₂ N</bdi> ده الـ binary search أو الـ binary tree اللي ليها 2 children (L5, L7).",
+  "الـ <bdi dir=\"ltr\">O(N)</bdi> ده الـ sequential search (L3)."
+ ]
+]);
+AR.fp.lectures[5].extra.push(...[
+ [
+  "هنا نسيت الـ mod على 19937.",
+  "صح. الحساب (ده DEAN في السلايدز):<span class=\"ltr\">23143 mod 19937 = 3206<br>3206 mod 101 = 75</span>",
+  "هنا وقفت بعد أول mod، وناقص الـ mod على 101.",
+  "ده خارج القسمة على 101، مش الباقي."
+ ],
+ [
+  "صح. الحساب:<span class=\"ltr\">600 / (2 × 400) = 75%</span>والـ overflow area لازمة لما الـ density تعدّي 1.",
+  "هنا نسيت حجم الـ bucket:<span class=\"ltr\">600 / 400</span>",
+  "الـ density صح بس هي أقل من 1.",
+  "هنا قلبت القسمة."
+ ],
+ [
+  "دول أول رقمين.",
+  "دول آخر رقمين.",
+  "صح. بناخد الرقمين اللي في النص:<span class=\"ltr\">10 | 04 | 89 → 04</span>",
+  "دول مش النص: الرقم التالت والرابع هم 0 و 4."
+ ],
+ [
+  "هنا نسيت تحويل الـ base.",
+  "صح. الحساب:<span class=\"ltr\">200 = 1×121 + 7×11 + 2 = (172)₁₁<br>172 mod 99 = 73</span>",
+  "الباقي الصح:<span class=\"ltr\">172 − 99 = 73</span>",
+  "ده الرقم بـ base 11، وناقص القسمة على 99."
+ ],
+ [
+  "الـ table من 0 لـ 9، وبعد الـ 9 بييجي 0.",
+  "صح. الـ 8 مشغول والـ 9 مشغول، وبعدين بنلف للـ 0 وهو فاضي:<span class=\"ltr\">8 → 9 → 0 : 3 accesses</span>",
+  "لازم تعد الـ home address كمان.",
+  "الـ probing بيمشي لقدام مش لورا."
+ ],
+ [
+  "صح. الحساب:<span class=\"ltr\">15 / 6 = 2.5</span>ده مثال الـ progressive overflow في السلايدز.",
+  "المجموع 15 مش 18.",
+  "ده أطول بحث مش المتوسط.",
+  "ده نفس الـ file بالـ chained:<span class=\"ltr\">10 / 6 ≈ 1.7</span>"
+ ],
+ [
+  "الـ collisions لسه موجودة، البحث بس اللي قصر.",
+  "صح. السلايد بيقولها بالنص: الـ records في نفس الأماكن، بس البحث بيزور الـ synonyms بتوعه بس.",
+  "الـ hashing عمره ما بيحافظ على الترتيب.",
+  "لسه محتاجين <bdi dir=\"ltr\">h(k)</bdi> عشان الـ home address."
+ ]
+]);
+AR.fp.lectures[6].extra.push(...[
+ [
+  "الاتنين معكوسين.",
+  "الـ secondary محتاج entry لكل record.",
+  "صح. الـ primary: entry لكل block. والـ secondary: entry لكل record.",
+  "الـ primary محتاج entry لكل block بس."
+ ],
+ [
+  "هنا نسيت الـ pointer.",
+  "صح. الحساب:<span class=\"ltr\">12 + 4 = 16 B<br>⌊1024 / 16⌋ = 64</span>",
+  "هنا استخدمت الـ pointer بس.",
+  "دي حجم الـ entry بالـ bytes."
+ ],
+ [
+  "هنا نسيت الـ access بتاع الـ data file.",
+  "صح. الحساب:<span class=\"ltr\">⌈log₂ 100⌉ + 1 = 7 + 1 = 8</span>",
+  "ده linear search في الـ index.",
+  "ده كأنك بتقرا الـ index كله."
+ ],
+ [
+  "ده binary search، ومحتاج الـ file يبقى مترتب على الـ field ده.",
+  "دي أسوأ حالة، مش المتوسط.",
+  "صح. الـ file مش مترتب على الـ field ده، فبيبقى linear search:<span class=\"ltr\">b / 2 = 2000</span>",
+  "ده direct access أو hashing."
+ ],
+ [
+  "بالعكس، عادةً أصغر بكتير من الـ dense.",
+  "صح. الـ sparse بينط قيم، فلازم الـ file يبقى مترتب بالـ key بتاعه، والـ file ليه ترتيب واحد بس.",
+  "الـ entries بتاعته بتشاور على blocks.",
+  "ده وصف الـ dense."
+ ],
+ [
+  "الـ primary لازم قيمة مختلفة لكل record.",
+  "صح. الـ file مترتب والـ field مش key يبقى clustering index: entry لكل قيمة مختلفة بيشاور على أول block فيه القيمة.",
+  "الـ secondary على field مش هو اللي مرتب الـ file.",
+  "الـ clustering index من النوع nondense."
+ ],
+ [
+  "ده يكفي بس لو الـ key متغيرش والحجم زي ما هو.",
+  "صح. الـ entry لازم يروح مكانه المترتب الجديد، فبنمسح القديم ونضيف الجديد.",
+  "فيه entry واحد بس غلط، مش الـ index كله.",
+  "الـ index لازم دايمًا يعكس الـ data file."
+ ],
+ [
+  "الاتنين معكوسين.",
+  "صح. الـ index هو اللي بيعمل الترتيب، فالـ data file مش لازم يترتب: بنحفظ الـ byte offset وبنزق الـ entries في الـ index.",
+  "كده الـ index ملوش لازمة.",
+  "كده الـ index مش هيبقى مترتب والـ binary search هيفشل."
+ ],
+ [
+  "ده الـ inverted file.",
+  "صح. باقي الـ records بنوصلها من الـ links اللي جواها، فطول الـ entry ثابت.",
+  "الـ entry فيه قيمة الـ key و references، مش fields تانية.",
+  "الطول موجود، بس من غير pointer مش هنلاقي الـ records."
+ ],
+ [
+  "السلايدز بتقول إن الـ inverted أحسن في الـ query response.",
+  "صح. الـ entry في الـ inverted بيكبر مع عدد الـ records، وفي الـ multi-list دايمًا قيمة وطول و pointer واحد.",
+  "الـ multi-list بس اللي كده.",
+  "الـ inversion index مترتب، فينفع binary search."
+ ]
+]);
+AR.fp.lectures[7].extra.push(...[
+ [
+  "ده الـ B+ tree.",
+  "صح. الـ ISAM ثابتة: مستوى الـ leaves بس اللي بيتغير، فالـ entry بيروح overflow page.",
+  "الـ index اللي فوق مبيتغيرش في الـ ISAM.",
+  "الـ overflow pages معمولة للحالة دي بالظبط."
+ ],
+ [
+  "الـ index pages مبتتغيرش مع المسح.",
+  "صح. بعد المسح ممكن قيم تفضل في الـ index وهي مش في الـ leaves، ودي مش مشكلة.",
+  "الـ overflow pages للإضافة مش للمسح.",
+  "الـ ISAM عمرها ما بتعمل merge."
+ ],
+ [
+  "التقريب بيبقى لفوق.",
+  "صح. الحد الأقصى m والحد الأدنى:<span class=\"ltr\">⌈7 / 2⌉ = ⌈3.5⌉ = 4</span>",
+  "دي أعداد الـ keys، مش الـ children.",
+  "دي قاعدة الـ order d."
+ ],
+ [
+  "هنا الـ 25 اختفت من الـ leaves، وده تقسيم الـ B-tree.",
+  "صح. بالترتيب:<span class=\"ltr\">10 20 25 30 40</span>الـ middle key هو 25، بيروح الـ leaf اليمين وبيتعمله copy up.",
+  "الـ middle key بيتحط في L2 اللي هي اليمين.",
+  "التوزيع لازم يبقى بالتساوي."
+ ],
+ [
+  "صح. في الـ B-tree الـ middle key بيتنقل لفوق ومبيتكررش.",
+  "ده الـ B+ tree: الـ 25 متكررة في الـ leaf.",
+  "الـ middle key هو 25 مش 30.",
+  "الـ middle key هو 25 مش 20."
+ ],
+ [
+  "ده الـ leaf split.",
+  "صح. الـ copy up للـ leaves (لأن الـ data entries لازم تفضل هناك)، والـ push up للـ index nodes.",
+  "لسه محتاجينه كفاصل في الـ parent.",
+  "في الـ split الـ keys بتطلع لفوق."
+ ],
+ [
+  "كده الـ sibling هو اللي هيعمل underflow.",
+  "صح. الـ sibling على الحد الأدنى فمينفعش يسلّف: نعمل merge وتبقى leaf واحدة فيها 3 entries.",
+  "الحد الأدنى هنا 2 entries.",
+  "الـ overflow pages بتاعة الـ ISAM."
+ ],
+ [
+  "الـ redistribution عدد الـ pages فيه ثابت.",
+  "صح. الـ merge ممكن يطلع لحد الـ root، ولما يفضى الارتفاع بيقل level.",
+  "لما الـ root يتقسم الارتفاع بيزيد.",
+  "دي الـ ISAM، وارتفاعها مبيتغيرش."
+ ],
+ [
+  "ناقص الـ 1 اللي في أول القانون.",
+  "صح. الحساب:<span class=\"ltr\">d ≤ 1 + log<sub>100</sub>(20000 / 2) = 1 + 2 = 3</span>",
+  "الحد الأقصى 3.",
+  "دي الـ base، مش العمق."
+ ],
+ [
+  "صح في الاتنين.",
+  "صح. في الـ B+ tree كل الـ pointers للداتا في الـ leaves بس.",
+  "صح في الاتنين.",
+  "صح في الاتنين."
+ ],
+ [
+  "الـ n pointers بيفصلوا بين n − 1 values.",
+  "صح. مع n pointers الـ node بتشيل بحد أقصى:<span class=\"ltr\">n − 1 = 3 − 1 = 2</span>",
+  "دي محتاجة 5 pointers.",
+  "ده الحد الأدنى هنا."
  ]
 ]);
