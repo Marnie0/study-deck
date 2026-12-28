@@ -2660,6 +2660,941 @@
             "خلاصة المحاضرة"
           ]
         ]
+      },
+      {
+        "file": "MM-L3-Data-Basics.mp4",
+        "added": "2026-12-28",
+        "title": "Lecture 3 · Multimedia Data Basics",
+        "ar": "المحاضرة 3 · Multimedia Data Basics",
+        "lecs": [
+          3
+        ],
+        "hf": [
+          3
+        ],
+        "min": 10,
+        "chapters": [
+          [
+            0,
+            "Lecture 3: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            24.1,
+            "What data do we deal with?",
+            "بنتعامل مع إيه؟"
+          ],
+          [
+            44.5,
+            "Static and continuous media",
+            "Static و continuous"
+          ],
+          [
+            67.6,
+            "Classify them · Try it",
+            "صنّفهم"
+          ],
+          [
+            83.5,
+            "Classify them · The answer",
+            "الحل"
+          ],
+          [
+            92.2,
+            "From analog to digital: sensors",
+            "الـ sensors"
+          ],
+          [
+            106.1,
+            "ADC and DAC",
+            "الـ ADC والـ DAC"
+          ],
+          [
+            130.6,
+            "Sampling and quantisation",
+            "Sampling و quantisation"
+          ],
+          [
+            154.7,
+            "The complete pipeline",
+            "الـ pipeline كامل"
+          ],
+          [
+            171.8,
+            "Where are the filters?",
+            "فين الـ filters؟"
+          ],
+          [
+            197.8,
+            "Which input needs digitising?",
+            "مين محتاج digitising؟"
+          ],
+          [
+            221.4,
+            "Graphics and bitmap",
+            "Graphics و bitmap"
+          ],
+          [
+            237.2,
+            "Tweening",
+            "الـ tweening"
+          ],
+          [
+            259.4,
+            "One minute of HD video",
+            "دقيقة HD"
+          ],
+          [
+            282.1,
+            "Size formulas",
+            "القوانين"
+          ],
+          [
+            306.1,
+            "Words that become numbers",
+            "كلمات بتبقى أرقام"
+          ],
+          [
+            327.9,
+            "Midterm problem · Try it",
+            "مسألة الميدترم"
+          ],
+          [
+            354.2,
+            "Midterm problem · The answer",
+            "الحل"
+          ],
+          [
+            389.5,
+            "Final problem · Try it",
+            "مسألة الفاينال"
+          ],
+          [
+            413.5,
+            "Final problem · The answer",
+            "الحل"
+          ],
+          [
+            434.3,
+            "Compression ratio",
+            "الـ compression ratio"
+          ],
+          [
+            454.7,
+            "True or False",
+            "صح وغلط"
+          ],
+          [
+            471.6,
+            "True or False: the answers",
+            "صح وغلط · الحل"
+          ],
+          [
+            492.4,
+            "MCQ",
+            "اختياري"
+          ],
+          [
+            512.2,
+            "MCQ: the answers",
+            "اختياري · الحل"
+          ],
+          [
+            529.3,
+            "Likely essay question",
+            "سؤال مقالي متوقع"
+          ],
+          [
+            550.5,
+            "Essay: the answer",
+            "المقالي · الإجابة"
+          ],
+          [
+            570.4,
+            "Summary of Lecture 3",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      },
+      {
+        "file": "MM-L4-Digital-Audio.mp4",
+        "added": "2026-12-28",
+        "title": "Lecture 4 · Digital Audio: Sampling, Nyquist and File Size",
+        "ar": "المحاضرة 4 · Digital Audio: Sampling, Nyquist and File Size",
+        "lecs": [
+          4
+        ],
+        "hf": [
+          4
+        ],
+        "min": 12,
+        "chapters": [
+          [
+            0,
+            "Lecture 4: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            18.5,
+            "How does sound get in?",
+            "الصوت بيدخل إزاي؟"
+          ],
+          [
+            32.9,
+            "What is sampling?",
+            "يعني إيه sampling؟"
+          ],
+          [
+            51.4,
+            "Sampling frequency",
+            "الـ sampling frequency"
+          ],
+          [
+            72.2,
+            "Sample size",
+            "الـ sample size"
+          ],
+          [
+            94.9,
+            "The well-known numbers",
+            "الأرقام المشهورة"
+          ],
+          [
+            112.5,
+            "Nyquist's theorem",
+            "قاعدة Nyquist"
+          ],
+          [
+            136.1,
+            "Why twice?",
+            "ليه الضعف؟"
+          ],
+          [
+            164.3,
+            "Nyquist rate and Nyquist frequency",
+            "كلمتين بيلخبطوا"
+          ],
+          [
+            186.6,
+            "Aliasing",
+            "الـ aliasing"
+          ],
+          [
+            211.1,
+            "The fix: a low-pass filter",
+            "الحل: low-pass filter"
+          ],
+          [
+            230.6,
+            "Why 44.1 kHz?",
+            "ليه 44.1 kHz؟"
+          ],
+          [
+            257.4,
+            "Midterm problem · Try it",
+            "مسألة الميدترم"
+          ],
+          [
+            282.4,
+            "Midterm problem · The answer",
+            "الحل"
+          ],
+          [
+            307.9,
+            "Final problem · Try it",
+            "مسألة الفاينال"
+          ],
+          [
+            331,
+            "Final problem · The answer",
+            "الحل"
+          ],
+          [
+            354.6,
+            "Quality and size",
+            "الجودة والحجم"
+          ],
+          [
+            380.5,
+            "File size formula",
+            "قانون الحجم"
+          ],
+          [
+            403.2,
+            "File size problem · Try it",
+            "مسألة حجم الملف"
+          ],
+          [
+            431.4,
+            "File size problem · The answer",
+            "الحل"
+          ],
+          [
+            450.9,
+            "Speech problem · Try it",
+            "مسألة الـ speech"
+          ],
+          [
+            477.7,
+            "Speech problem · The answer",
+            "الحل"
+          ],
+          [
+            495.3,
+            "Audio formats",
+            "الـ audio formats"
+          ],
+          [
+            518,
+            "Synthetic sound",
+            "الـ synthetic sound"
+          ],
+          [
+            545.3,
+            "True or False",
+            "صح وغلط"
+          ],
+          [
+            562.2,
+            "True or False: the answers",
+            "صح وغلط · الحل"
+          ],
+          [
+            589.1,
+            "MCQ",
+            "اختياري"
+          ],
+          [
+            607.5,
+            "MCQ: the answers",
+            "اختياري · الحل"
+          ],
+          [
+            630.2,
+            "Essay question",
+            "سؤال مقالي"
+          ],
+          [
+            654.6,
+            "Essay: the answer",
+            "المقالي · الإجابة"
+          ],
+          [
+            677.3,
+            "Summary of Lecture 4",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      },
+      {
+        "file": "MM-L5-Audio-Synthesis.mp4",
+        "added": "2026-12-28",
+        "title": "Lecture 5 · Digital Audio Synthesis",
+        "ar": "المحاضرة 5 · Digital Audio Synthesis",
+        "lecs": [
+          5
+        ],
+        "hf": [
+          5
+        ],
+        "min": 10,
+        "chapters": [
+          [
+            0,
+            "Lecture 5: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            15.7,
+            "Seven methods",
+            "سبع طرق"
+          ],
+          [
+            37,
+            "Subtractive synthesis",
+            "Subtractive synthesis"
+          ],
+          [
+            57.4,
+            "Its three elements",
+            "تلات عناصر"
+          ],
+          [
+            77.3,
+            "The ADSR envelope",
+            "الـ ADSR envelope"
+          ],
+          [
+            102.8,
+            "Additive synthesis",
+            "Additive synthesis"
+          ],
+          [
+            125.4,
+            "FM synthesis",
+            "FM synthesis"
+          ],
+          [
+            156,
+            "Sidebands",
+            "الـ sidebands"
+          ],
+          [
+            176.4,
+            "Likely problem 1 · Try it",
+            "مسألة متوقعة"
+          ],
+          [
+            197.9,
+            "Likely problem 1 · The answer",
+            "الحل"
+          ],
+          [
+            216.9,
+            "Sample-based synthesis",
+            "Sample-based synthesis"
+          ],
+          [
+            243.8,
+            "Multisampling",
+            "Multisampling"
+          ],
+          [
+            266.9,
+            "Beat slicing",
+            "Beat slicing"
+          ],
+          [
+            290.5,
+            "Wavetable synthesis",
+            "Wavetable synthesis"
+          ],
+          [
+            310.9,
+            "Granular synthesis",
+            "Granular synthesis"
+          ],
+          [
+            332.2,
+            "PSOLA",
+            "الـ PSOLA"
+          ],
+          [
+            345.6,
+            "Karplus-Strong",
+            "Karplus-Strong"
+          ],
+          [
+            368.3,
+            "Likely problem 2 · Try it",
+            "مسألة متوقعة"
+          ],
+          [
+            393.1,
+            "Likely problem 2 · The answer",
+            "الحل"
+          ],
+          [
+            412,
+            "The methods compared",
+            "المقارنة"
+          ],
+          [
+            435.2,
+            "True or False",
+            "صح وغلط"
+          ],
+          [
+            453,
+            "True or False: the answers",
+            "صح وغلط · الحل"
+          ],
+          [
+            477.1,
+            "MCQ",
+            "اختياري"
+          ],
+          [
+            494.1,
+            "MCQ: the answers",
+            "اختياري · الحل"
+          ],
+          [
+            514.9,
+            "Likely essay question",
+            "سؤال مقالي متوقع"
+          ],
+          [
+            535.2,
+            "Essay: the answer",
+            "المقالي · الإجابة"
+          ],
+          [
+            558.8,
+            "Summary of Lecture 5",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      },
+      {
+        "file": "MM-L6-MIDI-MPEG4.mp4",
+        "added": "2026-12-28",
+        "title": "Lecture 6 · MIDI and MPEG-4 Structured Audio",
+        "ar": "المحاضرة 6 · MIDI and MPEG-4 Structured Audio",
+        "lecs": [
+          6
+        ],
+        "hf": [
+          6
+        ],
+        "min": 10,
+        "chapters": [
+          [
+            0,
+            "Lecture 6: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            19.9,
+            "What is MIDI?",
+            "يعني إيه MIDI؟"
+          ],
+          [
+            38.4,
+            "Why do we call it compression?",
+            "ليه بنسميه compression؟"
+          ],
+          [
+            59.7,
+            "Parts of a MIDI system",
+            "مكونات النظام"
+          ],
+          [
+            88.4,
+            "Basic terms",
+            "كلمات أساسية"
+          ],
+          [
+            115.8,
+            "MIDI ports",
+            "الـ ports"
+          ],
+          [
+            134.7,
+            "Shape of a message",
+            "شكل الـ message"
+          ],
+          [
+            160.2,
+            "Reading a message",
+            "نقرا message"
+          ],
+          [
+            182.4,
+            "Types of voice messages",
+            "أنواع الـ voice messages"
+          ],
+          [
+            210.7,
+            "Likely problem 1 · Try it",
+            "مسألة متوقعة"
+          ],
+          [
+            230.4,
+            "Likely problem 1 · The answer",
+            "الحل"
+          ],
+          [
+            247.5,
+            "Likely problem 2, the other way · Try it",
+            "العكس"
+          ],
+          [
+            269.7,
+            "Likely problem 2 · The answer",
+            "الحل"
+          ],
+          [
+            293.3,
+            "Classes of messages",
+            "تصنيف الـ messages"
+          ],
+          [
+            316,
+            "System messages",
+            "الـ system messages"
+          ],
+          [
+            335.9,
+            "General MIDI",
+            "الـ General MIDI"
+          ],
+          [
+            361.4,
+            "Limits of MIDI",
+            "عيوب الـ MIDI"
+          ],
+          [
+            379.9,
+            "MPEG-4 audio",
+            "الـ MPEG-4 audio"
+          ],
+          [
+            397.5,
+            "Structured Audio tools",
+            "أدوات الـ Structured Audio"
+          ],
+          [
+            427.1,
+            "True or False",
+            "صح وغلط"
+          ],
+          [
+            443.1,
+            "True or False: the answers",
+            "صح وغلط · الحل"
+          ],
+          [
+            466.7,
+            "MCQ",
+            "اختياري"
+          ],
+          [
+            483.7,
+            "MCQ: the answers",
+            "اختياري · الحل"
+          ],
+          [
+            503.6,
+            "Likely essay question",
+            "سؤال مقالي متوقع"
+          ],
+          [
+            523.4,
+            "Essay: the answer",
+            "المقالي · الإجابة"
+          ],
+          [
+            549.4,
+            "Summary of Lecture 6",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      },
+      {
+        "file": "MM-L7-Audio-Effects.mp4",
+        "added": "2026-12-28",
+        "title": "Lecture 7 · Digital Audio Effects",
+        "ar": "المحاضرة 7 · Digital Audio Effects",
+        "lecs": [
+          7
+        ],
+        "hf": [
+          7
+        ],
+        "min": 9,
+        "chapters": [
+          [
+            0,
+            "Lecture 7: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            19,
+            "Six families of effects",
+            "ست عائلات"
+          ],
+          [
+            43.5,
+            "The order matters",
+            "الترتيب مهم"
+          ],
+          [
+            61.1,
+            "The equaliser",
+            "الـ equaliser"
+          ],
+          [
+            81.5,
+            "Wah-wah and phaser",
+            "Wah-wah و phaser"
+          ],
+          [
+            106,
+            "Types of delay",
+            "أنواع الـ delay"
+          ],
+          [
+            128.7,
+            "Vibrato",
+            "الـ vibrato"
+          ],
+          [
+            148.1,
+            "Comb filters",
+            "الـ comb filters"
+          ],
+          [
+            174.6,
+            "Likely problem 1 · Try it",
+            "مسألة متوقعة"
+          ],
+          [
+            203.7,
+            "Likely problem 1 · The answer",
+            "الحل"
+          ],
+          [
+            223.1,
+            "Ring modulation and AM",
+            "Ring modulation و AM"
+          ],
+          [
+            253.7,
+            "Likely problem 2 · Try it",
+            "مسألة متوقعة"
+          ],
+          [
+            276.2,
+            "Likely problem 2 · The answer",
+            "الحل"
+          ],
+          [
+            289.1,
+            "Dynamics",
+            "الـ dynamics"
+          ],
+          [
+            310.9,
+            "Distortion",
+            "الـ distortion"
+          ],
+          [
+            329.4,
+            "Panning",
+            "الـ panning"
+          ],
+          [
+            349.3,
+            "Reverb",
+            "الـ reverb"
+          ],
+          [
+            369.6,
+            "How do we make reverb?",
+            "نعمل reverb إزاي؟"
+          ],
+          [
+            392.8,
+            "True or False",
+            "صح وغلط"
+          ],
+          [
+            408.8,
+            "True or False: the answers",
+            "صح وغلط · الحل"
+          ],
+          [
+            429.6,
+            "MCQ",
+            "اختياري"
+          ],
+          [
+            446.6,
+            "MCQ: the answers",
+            "اختياري · الحل"
+          ],
+          [
+            466.5,
+            "Likely essay question",
+            "سؤال مقالي متوقع"
+          ],
+          [
+            487.7,
+            "Essay: the answer",
+            "المقالي · الإجابة"
+          ],
+          [
+            507.6,
+            "Summary of Lecture 7",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      },
+      {
+        "file": "MM-L8-Graphics-Images-Video.mp4",
+        "added": "2026-12-28",
+        "title": "Lecture 8 · Graphics, Images and Video",
+        "ar": "المحاضرة 8 · Graphics, Images and Video",
+        "lecs": [
+          8
+        ],
+        "hf": [
+          8
+        ],
+        "min": 13,
+        "chapters": [
+          [
+            0,
+            "Lecture 8: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            19,
+            "Types of images",
+            "أنواع الصور"
+          ],
+          [
+            50.5,
+            "The colour table",
+            "الـ colour table"
+          ],
+          [
+            72.3,
+            "Dithering",
+            "الـ dithering"
+          ],
+          [
+            94.5,
+            "Image formats",
+            "صيغ الصور"
+          ],
+          [
+            117.2,
+            "The eye and RGB",
+            "العين والـ RGB"
+          ],
+          [
+            137.1,
+            "Luminance and chrominance",
+            "Luminance و chrominance"
+          ],
+          [
+            170,
+            "The colour models compared",
+            "مقارنة الـ models"
+          ],
+          [
+            194.1,
+            "CMY and CMYK",
+            "الـ CMY والـ CMYK"
+          ],
+          [
+            222.8,
+            "CMYK problem · Try it",
+            "مسألة الـ CMYK"
+          ],
+          [
+            251.9,
+            "CMYK problem · The answer",
+            "الحل"
+          ],
+          [
+            284.4,
+            "YUV problem · Try it",
+            "مسألة الـ YUV"
+          ],
+          [
+            309.3,
+            "YUV problem · The answer",
+            "الحل"
+          ],
+          [
+            330.6,
+            "Size and compression ratio",
+            "الحجم والـ ratio"
+          ],
+          [
+            355.6,
+            "Ratio problem · Try it",
+            "مسألة الـ ratio"
+          ],
+          [
+            381.5,
+            "Ratio problem · The answer",
+            "الحل"
+          ],
+          [
+            407.9,
+            "MSE and MAE",
+            "الـ MSE والـ MAE"
+          ],
+          [
+            431.1,
+            "MSE, SNR and PSNR problem · Try it",
+            "مسألة الـ MSE"
+          ],
+          [
+            454.2,
+            "MSE, SNR and PSNR problem · The answer",
+            "الحل"
+          ],
+          [
+            489.9,
+            "Video size problem · Try it",
+            "مسألة حجم الـ video"
+          ],
+          [
+            515.3,
+            "Video size problem · The answer",
+            "الحل"
+          ],
+          [
+            539.9,
+            "Video signals",
+            "إشارات الـ video"
+          ],
+          [
+            561.1,
+            "NTSC and PAL",
+            "NTSC و PAL"
+          ],
+          [
+            581,
+            "Chroma subsampling",
+            "الـ chroma subsampling"
+          ],
+          [
+            606,
+            "Aliasing",
+            "الـ aliasing"
+          ],
+          [
+            621.8,
+            "True or False",
+            "صح وغلط"
+          ],
+          [
+            641,
+            "True or False: the answers",
+            "صح وغلط · الحل"
+          ],
+          [
+            661.8,
+            "MCQ",
+            "اختياري"
+          ],
+          [
+            680.2,
+            "MCQ: the answers",
+            "اختياري · الحل"
+          ],
+          [
+            702.9,
+            "Essay question",
+            "سؤال مقالي"
+          ],
+          [
+            724.1,
+            "Essay: the answer",
+            "المقالي · الإجابة"
+          ],
+          [
+            746.3,
+            "Summary of Lecture 8",
+            "خلاصة المحاضرة"
+          ]
+        ]
       }
     ]
   }
