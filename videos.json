@@ -3595,6 +3595,383 @@
             "خلاصة المحاضرة"
           ]
         ]
+      },
+      {
+        "file": "MM-Theory-Review.mp4",
+        "added": "2026-12-28",
+        "kind": "review",
+        "title": "Final theory review: 6 written questions, 48 MCQ and True/False, and what students mix up",
+        "ar": "مراجعة النظري: 6 أسئلة مقالي و48 سؤال اختياري وصح وغلط، والحاجات اللي بتتلخبط",
+        "lecs": [
+          1,
+          2,
+          4,
+          6,
+          8
+        ],
+        "min": 14,
+        "chapters": [
+          [
+            0,
+            "Theory review: what this video covers",
+            "مراجعة النظري"
+          ],
+          [
+            24.1,
+            "Essay 1 · Why 44.1 kHz?",
+            "مقالي 1 · ليه 44.1 kHz؟",
+            4
+          ],
+          [
+            66.7,
+            "Essay 2 · Why CMYK for printing?",
+            "مقالي 2 · ليه CMYK؟",
+            8
+          ],
+          [
+            108.8,
+            "Essay 3 · Characteristics of a multimedia system",
+            "مقالي 3 · خصائص الـ multimedia system",
+            1
+          ],
+          [
+            136,
+            "Essay 4 · Challenges of multimedia",
+            "مقالي 4 · تحديات الـ multimedia",
+            1
+          ],
+          [
+            170.6,
+            "Essay 5 · JPEG",
+            "مقالي 5 · الـ JPEG",
+            8
+          ],
+          [
+            197.3,
+            "Essay 6 · Lab, YIQ and YUV compared",
+            "مقالي 6 · قارن: Lab و YIQ و YUV",
+            8
+          ],
+          [
+            247.8,
+            "MCQ and True/False · Sampling",
+            "MCQ و صح وغلط · الـ sampling",
+            4
+          ],
+          [
+            285.1,
+            "Questions · Nyquist",
+            "أسئلة · الـ Nyquist",
+            4
+          ],
+          [
+            320,
+            "Questions · Nyquist with numbers",
+            "أسئلة · الـ Nyquist بالأرقام",
+            4
+          ],
+          [
+            357.7,
+            "Questions · Aliasing and oversampling",
+            "أسئلة · الـ aliasing والـ oversampling",
+            4
+          ],
+          [
+            395,
+            "Questions · Trap words: guarantees, always",
+            "أسئلة · كلمات الفخ",
+            4
+          ],
+          [
+            435.1,
+            "Questions · Quantization",
+            "أسئلة · الـ quantization",
+            4
+          ],
+          [
+            466.7,
+            "Questions · Decibel and phase",
+            "أسئلة · الـ decibel والـ phase",
+            2
+          ],
+          [
+            500.7,
+            "Questions · Phase and filters",
+            "أسئلة · الـ filters",
+            2
+          ],
+          [
+            530.9,
+            "Questions · Multimedia basics",
+            "أسئلة · أساسيات الـ multimedia",
+            1
+          ],
+          [
+            562.2,
+            "Questions · Multimedia, True or False",
+            "أسئلة · الـ multimedia: صح ولا غلط",
+            1
+          ],
+          [
+            592.4,
+            "Questions · Compression",
+            "أسئلة · الضغط",
+            1
+          ],
+          [
+            619.3,
+            "Questions · Colours",
+            "أسئلة · الألوان",
+            8
+          ],
+          [
+            657.5,
+            "Nyquist rate vs Nyquist frequency",
+            "Nyquist rate و Nyquist frequency",
+            4
+          ],
+          [
+            686.7,
+            "Sampling vs quantization",
+            "Sampling و quantization",
+            4
+          ],
+          [
+            703.4,
+            "Lossless vs lossy",
+            "Lossless و lossy",
+            1
+          ],
+          [
+            722.8,
+            "FIR vs IIR",
+            "FIR و IIR",
+            2
+          ],
+          [
+            740.9,
+            "NTSC vs PAL",
+            "NTSC و PAL",
+            8
+          ],
+          [
+            757.1,
+            "MIDI vs recorded audio",
+            "MIDI و recorded audio",
+            6
+          ],
+          [
+            781.6,
+            "The night before: numbers to remember",
+            "ليلة الامتحان: أرقام تتحفظ"
+          ],
+          [
+            812.7,
+            "The night before: words that should stop you",
+            "ليلة الامتحان: كلمات توقّفك"
+          ]
+        ]
+      },
+      {
+        "file": "MM-Problem-Ideas.mp4",
+        "added": "2026-12-28",
+        "kind": "exam",
+        "title": "Every type of problem, explained: 28 ideas, one solved problem each",
+        "ar": "كل أفكار المسائل: 28 فكرة، ومسألة محلولة على كل واحدة",
+        "lecs": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "min": 19,
+        "chapters": [
+          [
+            0,
+            "28 problem ideas, each solved once",
+            "كل أفكار المسائل"
+          ],
+          [
+            23.6,
+            "Problem 1 · Sampling interval and phase",
+            "المسألة 1 · sampling interval",
+            4
+          ],
+          [
+            69.3,
+            "Problem 2 · Size of speech and music",
+            "المسألة 2 · speech و music",
+            4
+          ],
+          [
+            109.3,
+            "Problem 3 · Audio file size",
+            "المسألة 3 · حجم الـ audio",
+            4
+          ],
+          [
+            151.2,
+            "Problem 4 · Video file size",
+            "المسألة 4 · حجم الـ video",
+            1
+          ],
+          [
+            205.2,
+            "Problem 5 · RGB to CMYK (five finals)",
+            "المسألة 5 · RGB لـ CMYK",
+            8
+          ],
+          [
+            251.8,
+            "Problem 6 · Image size after the change",
+            "المسألة 6 · حجم الصورة",
+            8
+          ],
+          [
+            283.8,
+            "Problem 7 · CMYK from values 0 to 1",
+            "المسألة 7 · CMYK بأرقام صغيرة",
+            8
+          ],
+          [
+            322.3,
+            "Problem 8 · RGB to YIQ",
+            "المسألة 8 · RGB لـ YIQ",
+            8
+          ],
+          [
+            360.1,
+            "Problem 9 · RGB to YUV",
+            "المسألة 9 · RGB لـ YUV",
+            8
+          ],
+          [
+            389.3,
+            "Problem 10 · Compression ratio",
+            "المسألة 10 · compression ratio",
+            8
+          ],
+          [
+            438.6,
+            "Problem 11 · Grey image, then RLE",
+            "المسألة 11 · الـ RLE",
+            8
+          ],
+          [
+            490.3,
+            "Problem 12 · MSE and MAE",
+            "المسألة 12 · MSE و MAE",
+            8
+          ],
+          [
+            526.2,
+            "Problem 13 · MSE, SNR and PSNR",
+            "المسألة 13 · SNR و PSNR",
+            8
+          ],
+          [
+            567.2,
+            "Problem 14 · MSE of a colour image, in CMY",
+            "المسألة 14 · MSE لصورة ملونة",
+            8
+          ],
+          [
+            618.9,
+            "Problem 15 · Information (entropy)",
+            "المسألة 15 · الـ entropy"
+          ],
+          [
+            659.8,
+            "Problem 16 · A sine wave in samples",
+            "المسألة 16 · الـ sine بالـ samples",
+            2
+          ],
+          [
+            694.5,
+            "Problem 17 · Decibel",
+            "المسألة 17 · الـ decibel",
+            2
+          ],
+          [
+            724.5,
+            "Problem 18 · FIR filter",
+            "المسألة 18 · الـ FIR filter",
+            2
+          ],
+          [
+            762.5,
+            "Problem 19 · IIR filter",
+            "المسألة 19 · الـ IIR filter",
+            2
+          ],
+          [
+            792.1,
+            "Problem 20 · Fourier",
+            "المسألة 20 · الـ Fourier",
+            2
+          ],
+          [
+            830.5,
+            "Problem 21 · Ideal low-pass filter",
+            "المسألة 21 · الـ ideal low-pass",
+            2
+          ],
+          [
+            857.7,
+            "Problem 22 · FM synthesis",
+            "المسألة 22 · الـ FM",
+            5
+          ],
+          [
+            881.2,
+            "Problem 23 · Delay line",
+            "المسألة 23 · الـ delay line",
+            7
+          ],
+          [
+            915.4,
+            "Problem 24 · MIDI",
+            "المسألة 24 · الـ MIDI",
+            6
+          ],
+          [
+            945.9,
+            "Problem 25 · Ring modulation and AM",
+            "المسألة 25 · ring modulation و AM",
+            7
+          ],
+          [
+            971.3,
+            "Problem 26 · YCbCr",
+            "المسألة 26 · الـ YCbCr",
+            8
+          ],
+          [
+            1004.2,
+            "Problem 27 · Dithering",
+            "المسألة 27 · الـ dithering",
+            8
+          ],
+          [
+            1036.1,
+            "Problem 28 · Chroma subsampling",
+            "المسألة 28 · الـ chroma subsampling",
+            8
+          ],
+          [
+            1066.1,
+            "Formula sheet: sound and sizes",
+            "قوانين الصوت والحجم"
+          ],
+          [
+            1089.2,
+            "Formula sheet: colours and errors",
+            "قوانين الألوان والخطأ"
+          ]
+        ]
       }
     ]
   }
