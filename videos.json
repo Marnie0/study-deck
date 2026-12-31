@@ -2,7 +2,7 @@
   "base": "https://pub-e41a1a6691854a578e513f23d6f94a4c.r2.dev/",
   "courses": {
     "compiler": [
-      { "file": "Compiler-Problem-Ideas-v.mp4", "added": "2026-12-24", "kind": "exam", "ann": {"en":"Every type of problem in the Compiler course: 21 ideas, one solved problem for each, step by step. Learn the idea once and you can solve any problem like it.","ar":"كل أفكار المسائل في الـ Compiler، يعني 21 فكرة، ومسألة محلولة خطوة بخطوة على كل واحدة. افهم الفكرة مرة وهتعرف تحل أي مسألة زيها.","jump":[[255,"NFA to DFA"],[629,"LL(1)"],[897.6,"Static vs dynamic"],[1020.3,"Parameter passing"]]}, "title": "Every type of problem, explained: 21 ideas, one solved problem each", "ar": "كل أفكار المسائل: 21 فكرة، ومسألة محلولة على كل واحدة", "lecs": [1, 2, 3, 4, 6, 7, 8, 9], "min": 22,
+      { "file": "Compiler-Problem-Ideas-v.mp4", "added": "2026-12-24", "kind": "exam", "title": "Every type of problem, explained: 21 ideas, one solved problem each", "ar": "كل أفكار المسائل: 21 فكرة، ومسألة محلولة على كل واحدة", "lecs": [1, 2, 3, 4, 6, 7, 8, 9], "min": 22,
         "chapters": [
           [0, "One solved problem for every idea", "أفكار المسائل"],
           [23.2, "Problem 1 · Count the tokens", "مسألة 1 · الـ tokens", 1],
@@ -34,7 +34,7 @@
           [1318.2, "Summary", "الخلاصة"]
         ]
       },
-      { "file": "Compiler-Revision-Sheet-v.mp4", "added": "2026-12-23", "kind": "review", "ann": {"en": "The whole Compiler revision sheet, solved: 51 MCQ with why each trap is wrong, 15 True/False with the reason, and 17 problems step by step.", "ar": "حل الـ revision sheet بتاع الـ Compiler كله: 51 سؤال اختياري وليه كل فخ غلط، و15 صح وغلط بالسبب، و17 مسألة خطوة بخطوة.", "jump": [[43.6, "MCQ"], [655, "True/False"], [808.1, "17 problems"], [2031.8, "Traps to remember"]]}, "title": "Revision sheet 2026/2027, solved: every answer and the tricky questions explained", "ar": "حل الـ revision sheet: شرح كل إجابة والأسئلة اللي فيها فخ", "lecs": [1, 2, 3, 4, 6, 7, 8, 9], "min": 34,
+      { "file": "Compiler-Revision-Sheet-v.mp4", "added": "2026-12-23", "kind": "review", "title": "Revision sheet 2026/2027, solved: every answer and the tricky questions explained", "ar": "حل الـ revision sheet: شرح كل إجابة والأسئلة اللي فيها فخ", "lecs": [1, 2, 3, 4, 6, 7, 8, 9], "min": 34,
         "chapters": [
           [0, "The revision sheet: 51 MCQ, 15 True/False and 17 problems", "الـ revision sheet"],
           [43.6, "MCQ · Who does what (Q1, 2, 7, 9, 11, 19, 30)", "اختيار · مين بيعمل إيه", 1],
@@ -3598,6 +3598,7 @@
       },
       {
         "file": "MM-Theory-Review.mp4",
+        "ann": {"en": "All the Multimedia theory for the final: 6 written questions with their answers, 48 MCQ and True/False from past exams, the pairs students mix up, and a page for the night before.", "ar": "مراجعة نظري الـ Multimedia للفاينل: 6 أسئلة مقالي بإجاباتهم، و48 سؤال اختياري وصح وغلط من امتحانات قديمة، والحاجات اللي بتتلخبط، وصفحة لليلة الامتحان.", "jump": [[24.1, "Written questions"], [247.8, "MCQ and True/False"], [657.5, "Mixed-up pairs"], [781.6, "The night before"]]},
         "added": "2026-12-28",
         "kind": "review",
         "title": "Final theory review: 6 written questions, 48 MCQ and True/False, and what students mix up",
@@ -3774,6 +3775,7 @@
       },
       {
         "file": "MM-Problem-Ideas.mp4",
+        "ann": {"en": "Every type of problem in Multimedia: 28 ideas, one solved problem for each, 15 of them from past exams, and a formula sheet at the end. Learn the idea once and you can solve any problem like it.", "ar": "كل أفكار المسائل في الـ Multimedia، يعني 28 فكرة، ومسألة محلولة على كل واحدة، منهم 15 من امتحانات قديمة، وفي الآخر ورقة قوانين. افهم الفكرة مرة وهتعرف تحل أي مسألة زيها.", "jump": [[151.2, "Video file size"], [205.2, "RGB to CMYK"], [567.2, "MSE"], [1066.1, "Formula sheet"]]},
         "added": "2026-12-28",
         "kind": "exam",
         "title": "Every type of problem, explained: 28 ideas, one solved problem each",
