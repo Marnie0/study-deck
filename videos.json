@@ -3975,6 +3975,1387 @@
           ]
         ]
       }
+    ],
+    "fp": [
+      {
+        "file": "FP-L1-Introduction.mp4",
+        "added": "2027-01-01",
+        "title": "Lecture 1 · Introduction to File Organization",
+        "ar": "المحاضرة 1 · Introduction to File Organization",
+        "lecs": [
+          1
+        ],
+        "hf": [
+          1
+        ],
+        "min": 16,
+        "chapters": [
+          [
+            0,
+            "Lecture 1: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            22.7,
+            "Data structure vs file structure",
+            "Data structure و file structure"
+          ],
+          [
+            52.8,
+            "Data processing",
+            "الـ data processing"
+          ],
+          [
+            72.7,
+            "Computer storage",
+            "الـ computer storage"
+          ],
+          [
+            100.5,
+            "Why do we need files?",
+            "ليه بنحتاج files؟"
+          ],
+          [
+            122.3,
+            "A file has two structures",
+            "الـ file structures"
+          ],
+          [
+            141.2,
+            "File organization",
+            "الـ file organization"
+          ],
+          [
+            170.9,
+            "File management",
+            "الـ file management"
+          ],
+          [
+            197.3,
+            "Physical file vs logical file",
+            "Physical file و logical file"
+          ],
+          [
+            229.3,
+            "The logical file is a channel",
+            "الـ channel"
+          ],
+          [
+            250.6,
+            "Opening a file in C",
+            "الـ fopen"
+          ],
+          [
+            278.9,
+            "Modes: r, w, a",
+            "الـ modes: r و w و a"
+          ],
+          [
+            304.8,
+            "+ means read and write, b means binary",
+            "الـ plus والـ b"
+          ],
+          [
+            326.1,
+            "Opening a file in C++",
+            "الفتح في C++"
+          ],
+          [
+            356.7,
+            "Which mode? · Try it",
+            "أنهي mode؟"
+          ],
+          [
+            373.5,
+            "Which mode? · The answer",
+            "أنهي mode · الحل"
+          ],
+          [
+            393.9,
+            "Closing a file",
+            "الـ closing"
+          ],
+          [
+            428.2,
+            "Read and write",
+            "Read و Write"
+          ],
+          [
+            451.8,
+            "The C functions",
+            "الـ functions بتاعة C"
+          ],
+          [
+            479.1,
+            "fread: four arguments, in order",
+            "الـ fread"
+          ],
+          [
+            513,
+            "Reading and writing in C++",
+            "القراية والكتابة في C++"
+          ],
+          [
+            535.7,
+            "End of file",
+            "نهاية الـ file"
+          ],
+          [
+            562.1,
+            "Files that are always open",
+            "الـ standard streams"
+          ],
+          [
+            582.9,
+            "One skeleton for every program",
+            "هيكل أي برنامج"
+          ],
+          [
+            605.1,
+            "Program: show the employees",
+            "برنامج الموظفين"
+          ],
+          [
+            626.4,
+            "The feof trap",
+            "فخ الـ feof"
+          ],
+          [
+            657.5,
+            "Programs: writeC and readC",
+            "writeC و readC"
+          ],
+          [
+            676.4,
+            "Programs: writeS and readS",
+            "writeS و readS"
+          ],
+          [
+            707.5,
+            "Programs: writeASCII and readASCII",
+            "writeASCII و readASCII"
+          ],
+          [
+            740,
+            "Exam question: copy a file · Try it",
+            "سؤال البرنامج"
+          ],
+          [
+            764.4,
+            "Copy a file · The answer",
+            "سؤال البرنامج · الحل"
+          ],
+          [
+            793.6,
+            "MCQ",
+            "اختياري"
+          ],
+          [
+            812,
+            "MCQ: the answers",
+            "اختياري · الحل"
+          ],
+          [
+            835.6,
+            "Correct syntax of fopen · Try it",
+            "الـ syntax الصح"
+          ],
+          [
+            852.9,
+            "Correct syntax of fopen · The answer",
+            "الـ syntax الصح · الحل"
+          ],
+          [
+            868.1,
+            "Essay question: physical vs logical file",
+            "السؤال المقالي"
+          ],
+          [
+            889.7,
+            "Essay: the answer",
+            "المقالي · الإجابة"
+          ],
+          [
+            907.8,
+            "Summary of Lecture 1",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      },
+      {
+        "file": "FP-L2-Hard-Disk.mp4",
+        "added": "2027-01-01",
+        "title": "Lecture 2 · Physical File Organization: the Hard Disk",
+        "ar": "المحاضرة 2 · Physical File Organization: the Hard Disk",
+        "lecs": [
+          2
+        ],
+        "hf": [
+          2
+        ],
+        "min": 16,
+        "chapters": [
+          [
+            0,
+            "Lecture 2: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            20.4,
+            "Secondary storage: two types",
+            "أنواع الـ storage"
+          ],
+          [
+            44,
+            "The five parts of a hard disk",
+            "الأجزاء الخمسة"
+          ],
+          [
+            82.5,
+            "A platter from above",
+            "الـ platter من فوق"
+          ],
+          [
+            118.2,
+            "Name the letters on the figure",
+            "رسمة السلايد"
+          ],
+          [
+            146.9,
+            "The cylinder",
+            "الـ cylinder"
+          ],
+          [
+            183,
+            "Reading one byte",
+            "قراية byte واحد"
+          ],
+          [
+            208.1,
+            "Capacity formulas",
+            "قوانين الـ capacity"
+          ],
+          [
+            239.5,
+            "Slide problem: the disk",
+            "مسألة السلايد · الـ disk"
+          ],
+          [
+            279.9,
+            "Slide problem: the file",
+            "مسألة السلايد · الـ file"
+          ],
+          [
+            321.6,
+            "Sectors or blocks?",
+            "sectors ولا blocks؟"
+          ],
+          [
+            355,
+            "Inside a block: sub-blocks",
+            "الـ sub-blocks"
+          ],
+          [
+            391.6,
+            "Blocking factor problem · Try it",
+            "مسألة الـ blocking factor"
+          ],
+          [
+            421.2,
+            "Blocking factor problem · The answer",
+            "مسألة الـ blocking factor · الحل"
+          ],
+          [
+            460.6,
+            "The time to read a sector",
+            "مكونات الزمن"
+          ],
+          [
+            490.7,
+            "Seek time",
+            "الـ seek time"
+          ],
+          [
+            506.9,
+            "Rotational delay (latency)",
+            "الـ rotational delay"
+          ],
+          [
+            540.7,
+            "Transfer time",
+            "الـ transfer time"
+          ],
+          [
+            566.7,
+            "Two examples: average time to read a sector",
+            "مثالين من السلايدز"
+          ],
+          [
+            613.6,
+            "The disk is a bottleneck: five techniques",
+            "الـ disk bottleneck"
+          ],
+          [
+            653.9,
+            "Midterm problem · Try it",
+            "مسألة الميدترم"
+          ],
+          [
+            697.4,
+            "Midterm problem · The answer",
+            "مسألة الميدترم · الحل"
+          ],
+          [
+            741.5,
+            "Quiz 2 problem · Try it",
+            "الـ quiz"
+          ],
+          [
+            775.6,
+            "Quiz 2 problem · The answer",
+            "الـ quiz · الحل"
+          ],
+          [
+            828.5,
+            "MCQ",
+            "اختياري"
+          ],
+          [
+            847,
+            "MCQ: the answers",
+            "اختياري · الحل"
+          ],
+          [
+            878.5,
+            "Essay question: seek, rotational delay, transfer",
+            "السؤال المقالي"
+          ],
+          [
+            901.4,
+            "Essay: the answer",
+            "المقالي · الإجابة"
+          ],
+          [
+            923.6,
+            "Summary of Lecture 2",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      },
+      {
+        "file": "FP-L3-Fields-Records.mp4",
+        "added": "2027-01-01",
+        "title": "Lecture 3 · Logical File Organization: Fields and Records",
+        "ar": "المحاضرة 3 · Logical File Organization: Fields and Records",
+        "lecs": [
+          3
+        ],
+        "hf": [
+          3
+        ],
+        "min": 11,
+        "chapters": [
+          [
+            0,
+            "Lecture 3: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            24.1,
+            "Types of files",
+            "أنواع الـ files"
+          ],
+          [
+            45.9,
+            "Records and fields",
+            "الـ record والـ field"
+          ],
+          [
+            67.2,
+            "The stream file",
+            "الـ stream file"
+          ],
+          [
+            96.8,
+            "Way 1 · Fixed length",
+            "الطريقة 1 · fixed length"
+          ],
+          [
+            124.6,
+            "Way 2 · Length indicator",
+            "الطريقة 2 · length indicator"
+          ],
+          [
+            148.7,
+            "Way 3 · Keyword = value",
+            "الطريقة 3 · keyword"
+          ],
+          [
+            168.1,
+            "Way 4 · Delimiter",
+            "الطريقة 4 · delimiter"
+          ],
+          [
+            191.3,
+            "Which way takes less space?",
+            "مين بياخد مساحة أقل؟"
+          ],
+          [
+            214.9,
+            "Essay question: structure for fields",
+            "المقالي · الـ fields"
+          ],
+          [
+            237.4,
+            "Essay: the answer",
+            "المقالي · الإجابة"
+          ],
+          [
+            268.4,
+            "Record structures: fixed-length records",
+            "الـ record structures"
+          ],
+          [
+            293.4,
+            "Record structures: length at the start",
+            "length indicator للـ record"
+          ],
+          [
+            320.3,
+            "Fixed or variable length?",
+            "ثابت ولا متغير؟"
+          ],
+          [
+            342.5,
+            "Primary and secondary keys",
+            "الـ primary والـ secondary key"
+          ],
+          [
+            361.1,
+            "Sequential and direct access",
+            "sequential و direct"
+          ],
+          [
+            390.7,
+            "RRN: Relative Record Number",
+            "الـ RRN"
+          ],
+          [
+            423.1,
+            "Seeking in C: fseek",
+            "الـ fseek في C"
+          ],
+          [
+            460.2,
+            "Seeking in C++: seekg and seekp",
+            "seekg و seekp في C++"
+          ],
+          [
+            484.3,
+            "The size of a file",
+            "حجم الـ file"
+          ],
+          [
+            507.5,
+            "Code question: UpdateRecord · Try it",
+            "سؤال الكود"
+          ],
+          [
+            537.1,
+            "UpdateRecord · The answer",
+            "سؤال الكود · الحل"
+          ],
+          [
+            577.4,
+            "MCQ 1",
+            "اختياري 1"
+          ],
+          [
+            595.4,
+            "MCQ 1: the answers",
+            "اختياري 1 · الحل"
+          ],
+          [
+            615.8,
+            "MCQ 2",
+            "اختياري 2"
+          ],
+          [
+            628.3,
+            "MCQ 2: the answers",
+            "اختياري 2 · الحل"
+          ],
+          [
+            645.5,
+            "Summary of Lecture 3",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      },
+      {
+        "file": "FP-L4-Heap-Sorted-Files.mp4",
+        "added": "2027-01-01",
+        "title": "Lecture 4 · Heap Files and Sorted Files",
+        "ar": "المحاضرة 4 · Heap Files and Sorted Files",
+        "lecs": [
+          4
+        ],
+        "hf": [
+          4
+        ],
+        "min": 10,
+        "chapters": [
+          [
+            0,
+            "Lecture 4: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            20.8,
+            "File organization",
+            "الـ file organization"
+          ],
+          [
+            44.5,
+            "The basic methods",
+            "الأربع طرق"
+          ],
+          [
+            54.1,
+            "The heap file",
+            "الـ heap file"
+          ],
+          [
+            88.5,
+            "Insert into a heap file",
+            "الإضافة في الـ heap"
+          ],
+          [
+            113.5,
+            "Delete from a heap file",
+            "المسح في الـ heap"
+          ],
+          [
+            132,
+            "The cost model: four letters",
+            "الرموز الأربعة"
+          ],
+          [
+            161.2,
+            "Five operations",
+            "العمليات الخمسة"
+          ],
+          [
+            180.6,
+            "Heap: scan",
+            "الـ heap: scan"
+          ],
+          [
+            205.2,
+            "Heap: equality search",
+            "الـ heap: equality search"
+          ],
+          [
+            226.5,
+            "Heap: range search",
+            "الـ heap: range search"
+          ],
+          [
+            239.4,
+            "Heap: insert and delete",
+            "الـ heap: insert و delete"
+          ],
+          [
+            264,
+            "The sorted file",
+            "الـ sorted file"
+          ],
+          [
+            292.2,
+            "Sorted: scan and range search",
+            "الـ sorted: scan و range"
+          ],
+          [
+            311.2,
+            "Sorted: equality search (binary)",
+            "الـ sorted: equality search"
+          ],
+          [
+            346.4,
+            "Sorted: insert and delete",
+            "الـ sorted: insert و delete"
+          ],
+          [
+            380.3,
+            "The whole cost table",
+            "الجدول كله"
+          ],
+          [
+            424.4,
+            "An example with numbers",
+            "مثال بالأرقام"
+          ],
+          [
+            467,
+            "Know the formula from its shape",
+            "اعرف القانون من شكله"
+          ],
+          [
+            489.2,
+            "MCQ 1",
+            "اختياري 1"
+          ],
+          [
+            506.7,
+            "MCQ 1: the answers",
+            "اختياري 1 · الحل"
+          ],
+          [
+            526.6,
+            "MCQ 2",
+            "اختياري 2"
+          ],
+          [
+            544.6,
+            "MCQ 2: the answers",
+            "اختياري 2 · الحل"
+          ],
+          [
+            568.2,
+            "Summary of Lecture 4",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      },
+      {
+        "file": "FP-L5-Hashing.mp4",
+        "added": "2027-01-01",
+        "title": "Lecture 5 · Hashing",
+        "ar": "المحاضرة 5 · Hashing",
+        "lecs": [
+          5
+        ],
+        "hf": [
+          5
+        ],
+        "min": 12,
+        "chapters": [
+          [
+            0,
+            "Lecture 5: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            17.6,
+            "Why hashing?",
+            "ليه hashing؟"
+          ],
+          [
+            35.2,
+            "The hash function",
+            "الـ hash function"
+          ],
+          [
+            68.1,
+            "A first hash function",
+            "أول hash function"
+          ],
+          [
+            99.1,
+            "Product mod 1000 · Try it",
+            "جرّب بنفسك"
+          ],
+          [
+            119.3,
+            "Product mod 1000 · The answer",
+            "جرّب بنفسك · الحل"
+          ],
+          [
+            142.9,
+            "Collision and synonyms",
+            "الـ collision والـ synonyms"
+          ],
+          [
+            166.5,
+            "Three ways to reduce collisions",
+            "نقلل الـ collisions"
+          ],
+          [
+            200.8,
+            "Packing density",
+            "الـ packing density"
+          ],
+          [
+            227.7,
+            "Simple hashing: fold and add",
+            "fold and add"
+          ],
+          [
+            265.7,
+            "Compute H(EVANS) · Try it",
+            "احسب H of EVANS"
+          ],
+          [
+            287.4,
+            "Compute H(EVANS) · The answer",
+            "H of EVANS · الحل"
+          ],
+          [
+            312,
+            "Code question: simple hashing · Try it",
+            "سؤال الكود"
+          ],
+          [
+            334.6,
+            "Code question · The answer",
+            "سؤال الكود · الحل"
+          ],
+          [
+            364.2,
+            "Mid-square and radix",
+            "mid-square و radix"
+          ],
+          [
+            386.5,
+            "Progressive overflow: insert",
+            "progressive overflow: الإضافة"
+          ],
+          [
+            418.4,
+            "Progressive overflow: search",
+            "progressive overflow: البحث"
+          ],
+          [
+            442.5,
+            "Search length",
+            "الـ search length"
+          ],
+          [
+            460.6,
+            "Chained progressive overflow",
+            "chained progressive overflow"
+          ],
+          [
+            490.2,
+            "Separate overflow area",
+            "separate overflow area"
+          ],
+          [
+            514.8,
+            "The cost of a hashed file",
+            "تكلفة الـ hashed file"
+          ],
+          [
+            544,
+            "A hash table of size 7 · Try it",
+            "مسألة من الـ revision"
+          ],
+          [
+            571.7,
+            "A hash table of size 7 · The answer",
+            "مسألة الـ revision · الحل"
+          ],
+          [
+            599.5,
+            "Probability question · Try it",
+            "سؤال الاحتمال"
+          ],
+          [
+            624.3,
+            "Probability question · The answer",
+            "سؤال الاحتمال · الحل"
+          ],
+          [
+            649.8,
+            "MCQ",
+            "اختياري"
+          ],
+          [
+            667.8,
+            "MCQ: the answers",
+            "اختياري · الحل"
+          ],
+          [
+            692.3,
+            "Summary of Lecture 5",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      },
+      {
+        "file": "FP-L6-Indexing.mp4",
+        "added": "2027-01-01",
+        "title": "Lecture 6 · Indexing",
+        "ar": "المحاضرة 6 · Indexing",
+        "lecs": [
+          6
+        ],
+        "hf": [
+          6
+        ],
+        "min": 11,
+        "chapters": [
+          [
+            0,
+            "Lecture 6: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            17.1,
+            "What is an index?",
+            "يعني إيه index؟"
+          ],
+          [
+            46.8,
+            "Why use an index?",
+            "فوايد الـ index"
+          ],
+          [
+            63.9,
+            "Three types of index",
+            "تلات أنواع"
+          ],
+          [
+            93.1,
+            "Dense and sparse",
+            "dense و sparse"
+          ],
+          [
+            121.8,
+            "Searching a sparse index",
+            "ندوّر إزاي في الـ sparse"
+          ],
+          [
+            148.7,
+            "Clustered and unclustered",
+            "clustered و unclustered"
+          ],
+          [
+            167.2,
+            "The clustering index",
+            "الـ clustering index"
+          ],
+          [
+            190.3,
+            "The secondary index",
+            "الـ secondary index"
+          ],
+          [
+            215.3,
+            "How to solve the block access problem",
+            "طريقة حل المسألة"
+          ],
+          [
+            255.2,
+            "Primary index example · Try it",
+            "مثال الـ primary"
+          ],
+          [
+            285.4,
+            "Primary index example · The answer",
+            "مثال الـ primary · الحل"
+          ],
+          [
+            324.8,
+            "Secondary index example · Try it",
+            "مثال الـ secondary"
+          ],
+          [
+            345.6,
+            "Secondary index example · The answer",
+            "مثال الـ secondary · الحل"
+          ],
+          [
+            372,
+            "Operations: create and load",
+            "العمليات: إنشاء وتحميل"
+          ],
+          [
+            394.6,
+            "Adding a record",
+            "الإضافة"
+          ],
+          [
+            415.9,
+            "Delete and update",
+            "المسح والـ update"
+          ],
+          [
+            440,
+            "Multikey file",
+            "multikey file"
+          ],
+          [
+            459,
+            "The inverted file",
+            "الـ inverted file"
+          ],
+          [
+            483.5,
+            "The multi-list",
+            "الـ multi-list"
+          ],
+          [
+            504.4,
+            "Inverted or multi-list?",
+            "inverted ولا multi-list؟"
+          ],
+          [
+            530.8,
+            "MCQ 1",
+            "اختياري 1"
+          ],
+          [
+            548.3,
+            "MCQ 1: the answers",
+            "اختياري 1 · الحل"
+          ],
+          [
+            571,
+            "MCQ 2",
+            "اختياري 2"
+          ],
+          [
+            589.4,
+            "MCQ 2: the answers",
+            "اختياري 2 · الحل"
+          ],
+          [
+            610.2,
+            "Summary of Lecture 6",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      },
+      {
+        "file": "FP-L7-Trees.mp4",
+        "added": "2027-01-01",
+        "title": "Lecture 7 · Trees: ISAM, B-tree and B+ Tree",
+        "ar": "المحاضرة 7 · Trees: ISAM, B-tree and B+ Tree",
+        "lecs": [
+          7
+        ],
+        "hf": [
+          7
+        ],
+        "min": 10,
+        "chapters": [
+          [
+            0,
+            "Lecture 7: what this lecture is about",
+            "مقدمة المحاضرة"
+          ],
+          [
+            14.8,
+            "Why not a binary tree?",
+            "ليه مش binary tree؟"
+          ],
+          [
+            35.2,
+            "ISAM",
+            "الـ ISAM"
+          ],
+          [
+            60.6,
+            "ISAM: insert",
+            "ISAM: الإضافة"
+          ],
+          [
+            86.1,
+            "ISAM: delete",
+            "ISAM: المسح"
+          ],
+          [
+            102.3,
+            "ISAM: advantages and disadvantages",
+            "مميزات وعيوب الـ ISAM"
+          ],
+          [
+            128.7,
+            "The B-tree",
+            "الـ B-tree"
+          ],
+          [
+            155.1,
+            "Keys or children?",
+            "keys ولا children؟"
+          ],
+          [
+            179.2,
+            "B-tree: insertion",
+            "B-tree: الإضافة"
+          ],
+          [
+            205.2,
+            "B-tree: insert 23 and 8",
+            "نضيف 8 و 23"
+          ],
+          [
+            231.6,
+            "Maximum number of levels · Try it",
+            "مسألة الـ levels"
+          ],
+          [
+            254.2,
+            "Maximum number of levels · The answer",
+            "مسألة الـ levels · الحل"
+          ],
+          [
+            289.9,
+            "The B+ tree",
+            "الـ B+ tree"
+          ],
+          [
+            312.6,
+            "B+ tree: insertion",
+            "B+ tree: الإضافة"
+          ],
+          [
+            343.6,
+            "Copy up and push up",
+            "copy up و push up"
+          ],
+          [
+            365.4,
+            "B+ tree: the deletion rule",
+            "B+ tree: قاعدة المسح"
+          ],
+          [
+            394.1,
+            "B+ tree: delete 19 and 20",
+            "نمسح 19 و 20"
+          ],
+          [
+            414.5,
+            "B+ tree: delete 24",
+            "نمسح 24"
+          ],
+          [
+            447.4,
+            "B-tree vs B+ tree",
+            "B-tree و B+ tree"
+          ],
+          [
+            476.1,
+            "Quiz problem: names · Try it",
+            "مسألة الكويز: الأسماء"
+          ],
+          [
+            503.1,
+            "The B+ tree of the names",
+            "الـ B+ tree"
+          ],
+          [
+            525.8,
+            "The B-tree of the names",
+            "الـ B-tree"
+          ],
+          [
+            540.1,
+            "Insert Yashin, then delete Fleury",
+            "نضيف Yashin، ونمسح Fleury"
+          ],
+          [
+            564.2,
+            "MCQ",
+            "اختياري"
+          ],
+          [
+            580.1,
+            "MCQ: the answers",
+            "اختياري · الحل"
+          ],
+          [
+            597.7,
+            "Summary of Lecture 7",
+            "خلاصة المحاضرة"
+          ]
+        ]
+      },
+      {
+        "file": "FP-Theory-Review.mp4",
+        "added": "2027-01-01",
+        "kind": "review",
+        "title": "Final theory review: 5 written questions, the cost table and 14 MCQ from past exams",
+        "ar": "مراجعة النظري: 5 أسئلة مقالي، وجدول التكلفة، و14 سؤال اختياري من الامتحانات",
+        "lecs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "min": 11,
+        "chapters": [
+          [
+            0,
+            "Theory review: what this video covers",
+            "مراجعة النظري"
+          ],
+          [
+            16.2,
+            "Essay 1 · Physical file vs logical file",
+            "مقالي 1 · physical file و logical file",
+            1
+          ],
+          [
+            57,
+            "File basics",
+            "أساسيات الـ file",
+            1
+          ],
+          [
+            79.7,
+            "Modes and functions",
+            "الـ modes والـ functions",
+            1
+          ],
+          [
+            101.9,
+            "The five parts of a hard disk",
+            "أجزاء الـ hard disk",
+            2
+          ],
+          [
+            129.7,
+            "Essay 2 · Seek, rotational delay, transfer time",
+            "مقالي 2 · الـ seek والـ rotational delay والـ transfer",
+            2
+          ],
+          [
+            156.6,
+            "Essay 3 · The disk bottleneck: four solutions",
+            "مقالي 3 · الـ disk بطيء: أربع حلول",
+            2
+          ],
+          [
+            198.3,
+            "Essay 4 · Four ways to separate the fields",
+            "مقالي 4 · أربع طرق نفصل بيهم الـ fields",
+            3
+          ],
+          [
+            242.6,
+            "Records and keys",
+            "الـ records والـ keys",
+            3
+          ],
+          [
+            265.7,
+            "Heap, sorted and hashed files",
+            "heap و sorted و hashed",
+            4
+          ],
+          [
+            287.5,
+            "The cost table",
+            "جدول التكلفة",
+            4
+          ],
+          [
+            333.4,
+            "Hashing",
+            "الـ hashing",
+            5
+          ],
+          [
+            355.6,
+            "Three ways to solve a collision",
+            "حل الـ collision",
+            5
+          ],
+          [
+            376.4,
+            "Three types of index",
+            "أنواع الـ index",
+            6
+          ],
+          [
+            397.3,
+            "Dense, sparse, clustered",
+            "dense و sparse",
+            6
+          ],
+          [
+            422.8,
+            "Inverted file or multi-list?",
+            "inverted و multi-list",
+            6
+          ],
+          [
+            437.1,
+            "ISAM",
+            "الـ ISAM",
+            7
+          ],
+          [
+            459.3,
+            "B-tree of order m",
+            "خصائص الـ B-tree",
+            7
+          ],
+          [
+            477.4,
+            "Essay 5 (our question) · B-tree vs B+ tree",
+            "مقالي 5 (من عندنا) · B-tree و B+ tree",
+            7
+          ],
+          [
+            521.9,
+            "MCQ 1 · Files and the disk",
+            "اختياري 1 · الـ files والـ disk"
+          ],
+          [
+            559.3,
+            "MCQ 2 · Costs and complexity",
+            "اختياري 2 · التكلفة",
+            4
+          ],
+          [
+            598.6,
+            "MCQ 3 · Hashing and indexing",
+            "اختياري 3 · الـ hashing والـ indexing"
+          ],
+          [
+            635,
+            "The night before the exam",
+            "ليلة الامتحان"
+          ]
+        ]
+      },
+      {
+        "file": "FP-Problems.mp4",
+        "added": "2027-01-01",
+        "kind": "exam",
+        "title": "Every type of problem, explained: 13 problems, one for each idea",
+        "ar": "كل أفكار المسائل: 13 مسألة، واحدة على كل فكرة",
+        "lecs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "min": 15,
+        "chapters": [
+          [
+            0,
+            "13 problems, one for every idea",
+            "مسائل File Processing"
+          ],
+          [
+            19.9,
+            "The disk formulas",
+            "قوانين الـ disk",
+            2
+          ],
+          [
+            50.5,
+            "Problem 1 · Latency, records per track, capacity (midterm)",
+            "المسألة 1 · الـ latency والـ capacity",
+            2
+          ],
+          [
+            135.8,
+            "Problem 2 · Storing a file on the disk",
+            "المسألة 2 · نخزّن file على الـ disk",
+            2
+          ],
+          [
+            200.6,
+            "Problem 3 · Reading the whole disk (quiz)",
+            "المسألة 3 · قراية الـ disk كله",
+            2
+          ],
+          [
+            265.7,
+            "Problem 4 · Code: UpdateRecord (midterm)",
+            "المسألة 4 · كود UpdateRecord",
+            3
+          ],
+          [
+            303.5,
+            "Problem 5 · Code: copy a file without a loop",
+            "المسألة 5 · كود نسخ file من غير loop",
+            1
+          ],
+          [
+            341.2,
+            "Problem 6 · Code: simple hash function",
+            "المسألة 6 · كود الـ hash function",
+            5
+          ],
+          [
+            366.2,
+            "Problem 7 · Costs of heap, sorted and hashed files",
+            "المسألة 7 · تكلفة التلات files",
+            4
+          ],
+          [
+            439.9,
+            "Problem 8 · Fold and add: H(DEAN)",
+            "المسألة 8 · fold and add",
+            5
+          ],
+          [
+            485.1,
+            "Problem 9 · Collisions: progressive overflow",
+            "المسألة 9 · الـ collisions",
+            5
+          ],
+          [
+            555.5,
+            "Problem 10 · Primary and secondary index",
+            "المسألة 10 · الـ index",
+            6
+          ],
+          [
+            629.3,
+            "Problem 11 · Maximum number of levels",
+            "المسألة 11 · الـ levels",
+            7
+          ],
+          [
+            671.1,
+            "Problem 12 · Build a B-tree (quiz)",
+            "المسألة 12 · الـ B-tree",
+            7
+          ],
+          [
+            722.6,
+            "Problem 13 · B+ tree: insert 3 (quiz)",
+            "المسألة 13 · الـ B+ tree: نضيف 3",
+            7
+          ],
+          [
+            778.5,
+            "Problem 13 · Delete 8, two ways",
+            "المسألة 13 · نمسح 8 بطريقتين",
+            7
+          ],
+          [
+            802.1,
+            "Problem 13 · Insert 46, then delete 52",
+            "المسألة 13 · نضيف 46 ونمسح 52",
+            7
+          ],
+          [
+            832.7,
+            "Problem 13 · Five deletions in a row",
+            "المسألة 13 · نمسح خمسة ورا بعض",
+            7
+          ],
+          [
+            869.8,
+            "Summary of the problems",
+            "خلاصة المسائل"
+          ]
+        ]
+      }
     ]
   }
 }
