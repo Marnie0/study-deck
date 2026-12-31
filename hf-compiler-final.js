@@ -119,7 +119,7 @@
 .hfb .hf-compilerF-shake{ animation:hf-compilerF-shake .35s; }
 @keyframes hf-compilerF-shake{ 20%{ transform:translateX(-4px); } 50%{ transform:translateX(4px); } 80%{ transform:translateX(-2px); } }
 /* leftmost-derivation game */
-.hfb .hf-compilerF-lmd{ display:grid; grid-template-columns:1fr 1fr; gap:6px; direction:ltr; }
+.hfb .hf-compilerF-lmd{ display:grid; grid-template-columns:1fr 1fr; gap:6px; direction:ltr; } .hf-compilerF-lmd.tall{ grid-template-columns:1fr; flex-direction:column; gap:4px; } .hfb .hf-compilerF-lmd.tall > div{ min-height:0; padding:2px 6px; } .hfb .hf-compilerF-lmd.tall > div p{ font-size:12px; line-height:1.07; }
 .hfb .hf-compilerF-lmd > div{ border:1.5px solid var(--faint); border-radius:7px; padding:4px 5px; min-height:60px; }
 .hfb .hf-compilerF-lmd > div.on{ border-color:var(--hf-hand); box-shadow:0 0 0 1.5px var(--hf-hand); }
 .hfb .hf-compilerF-lmd > div.done{ border-color:var(--ok); }
@@ -423,7 +423,7 @@
   }
 
   // Find two leftmost derivations: always expand the leftmost non-terminal; a choice that can no longer reach the string is refused
-  function LmdGame({ id, G, w }) {
+  function LmdGame({ id, G, w, tall }) {
     const ar = useAr();
     const all = useMemo(() => lmds(G, w, 30).map(d => d.map(s => s[1])), [G]);
     const [st, setSt] = useSlot(id, { d: [[], []], k: 0 });
@@ -443,7 +443,7 @@
     const col = (i) => { const f = forms(st.d[i]); return html`<div key=${i} className=${k === i ? 'on' : k > i ? 'done' : ''}><h5>LMD ${i + 1}${k > i ? ' ✓' : ''}</h5>
       ${f.map((x, j) => { const n = x.findIndex(isN); return html`<p key=${j}>${j ? '⇒ ' : ''}${x.map((s, q) => q === n && (j < f.length - 1 || k === i) ? html`<u key=${q}>${s}</u>` : s)}</p>`; })}</div>`; };
     return html`<div className="hf-in">
-      <div className="hf-compilerF-lmd">${col(0)}${col(1)}</div>
+      <div className=${'hf-compilerF-lmd' + (tall ? ' tall' : '')}>${col(0)}${tall && k < 1 ? null : col(1)}</div>
       ${k < 2 && lnt >= 0 ? html`<div key=${msg ? msg.k : 'o'} className=${'hf-compilerF-opts' + (msg && !calm() ? ' hf-compilerF-shake' : '')} dir="ltr">${G.P[last[lnt]].map((r, j) => html`<button key=${j} className="hf-btn" onClick=${() => pick(j)}>${last[lnt]} → ${r.length ? r.join('') : 'ε'}</button>`)}</div>` : null}
       ${msg && k < 2 ? html`<p className="hf-hand red" style=${{ marginTop: '4px' }}>${msg.t}</p>` : null}
       ${k >= 2 ? html`<p className="hf-hand" style=${{ marginTop: '4px' }}>${ar ? 'اتنين leftmost derivations مختلفين لنفس الـ string، يبقى الـ grammar ambiguous.' : 'Two different leftmost derivations of the same string: the grammar is ambiguous.'}</p>` : null}
@@ -507,11 +507,13 @@
     srm: { states: ['S', 'R', 'M'], syms: ['0', '1'], start: 'S', fin: ['R'], edges: [['S', '0', 'S'], ['S', '0', 'R'], ['R', '0', 'S'], ['R', '1', 'R'], ['R', '1', 'M'], ['M', '0', 'R']] },
     s2324: { states: ['0', '1', '2'], syms: ['a', 'b'], start: '0', fin: ['2'], edges: [['0', 'b', '1'], ['0', 'a', '2'], ['1', 'a', '1'], ['1', 'a', '2'], ['2', 'a', '1']] },
     p2122: { states: ['1', '2', '3'], syms: ['0', '1'], start: '1', fin: ['3'], edges: [['1', '0', '3'], ['3', '0', '1'], ['3', '0', '3'], ['3', '1', '2'], ['2', '0', '3']] },
+    p2627: { states: ['0', '1', '2', '3'], syms: ['a', 'b'], start: '0', fin: ['3'], edges: [['0', 'a', '1'], ['0', 'a', '2'], ['1', 'b', '1'], ['1', 'b', '3'], ['2', 'a', '3']] },
     ours: { states: ['A', 'B', 'C'], syms: ['a', 'b'], start: 'A', fin: ['C'], edges: [['A', 'a', 'A'], ['A', 'a', 'B'], ['B', 'b', 'B'], ['B', 'b', 'C'], ['C', 'ε', 'A']] }
   };
   const GR = {
     uvw: { order: ['S', 'U', 'V', 'W'], start: 'S', P: { S: [['U', 'V', 'W']], U: [['(', 'S', ')'], ['a', 'S', 'b'], ['d']], V: [['a', 'V'], []], W: [['c', 'W'], []] } },
     abe: { order: ['S', 'A', "A'", 'B'], start: 'S', P: { S: [['a', 'A', 'B', 'e']], A: [['b', "A'"]], "A'": [['b', 'c', "A'"], []], B: [['d']] } },
+    las: { order: ['S', 'L'], start: 'S', P: { S: [['(', 'L', ')'], ['a']], L: [['L', 'a', 'S'], ['S']] } },
     ours: { order: ['S', 'L', "L'"], start: 'S', P: { S: [['(', 'L', ')'], ['x']], L: [['S', "L'"]], "L'": [[',', 'S', "L'"], []] } }
   };
   const AMB = {
@@ -519,6 +521,7 @@
     s001: [{ order: ['S', 'A', 'B'], start: 'S', P: { S: [['0', 'A'], ['1', 'B']], A: [['0', 'A', 'A'], ['1', 'S'], ['1']], B: [['1', 'B', 'B'], ['0', 'S'], ['0']] } }, [...'001101']],
     aaac: [{ order: ['S', 'A', 'B', 'T'], start: 'S', P: { S: [['A', 'B']], A: [['A', 'A'], ['a']], B: [['T', 'c']], T: [['a', 'T'], ['a']] } }, [...'aaac']],
     num: [{ order: ['E', 'op'], start: 'E', P: { E: [['E', 'op', 'E'], ['(', 'E', ')'], ['+', 'E'], ['num']], op: [['+'], ['-'], ['*'], ['/'], []] } }, ['(', 'num', '/', 'num', ')', '+', 'num']],
+    ifel: [{ order: ['S', 'C'], start: 'S', P: { S: [['if ', 'C', ' then ', 'S'], ['if ', 'C', ' then ', 'S', ' else ', 'S'], ['C']], C: [['0'], ['1']] } }, ['if ', '0', ' then ', 'if ', '0', ' then ', '0', ' else ', '1']],
     ours: [{ order: ['S'], start: 'S', P: { S: [['a', 'S'], ['S', 'b'], ['c']] } }, [...'acb']]
   };
   const PP = {
@@ -564,7 +567,7 @@
         page(html`
           <div className="hf-open hf-in"><div className="hf-chap"><span className="hf-compilerF-star">★</span><span className="t">${A ? html`المراجعة النهائية<br/>Compiler Design` : html`Final revision<br/>Compiler Design`}</span></div>
             <${Gap} h=${8} /><${H1}>${t('The Whole Compiler in One Night', 'الـ compiler كله في ليلة واحدة')}</${H1}>
-            <p className="hf-hand" style=${{ marginTop: '4px' }}>${t('eight lectures, seven past finals, one book', 'تمن محاضرات، سبع امتحانات فاتت، كتاب واحد')}</p></div>
+            <p className="hf-hand" style=${{ marginTop: '4px' }}>${t('eight lectures, eight past finals, one book', 'تمن محاضرات، تمن امتحانات فاتت، كتاب واحد')}</p></div>
           <${Talk} who="dev">${X('The final is in a few days and I have <b>eight lectures</b> to revise. Where do I even start?', 'الفاينال كمان كام يوم وعندي <b>تمن محاضرات</b>. أبدأ منين أصلًا؟')}</${Talk}>
           <${Talk} who="compiler" flip=${true}>${X('With what they <b>actually ask</b>. Every final since 2021 had an <b>NFA → DFA</b> and an <b>ambiguity proof</b>. Most had an LL(1) table or a binding output.', 'من اللي <b>بيتسأل فعلًا</b>. كل فاينال من 2021 كان فيه <b>NFA → DFA</b> و<b>إثبات ambiguity</b>، ومعظمهم فيهم جدول LL(1) أو output بتاع binding.')}</${Talk}>
           <${P} small=${true}>${X('This book is the whole course, built around the past papers: a map, the anatomy of the final, every lecture in a few pages, and every written problem as an exercise you solve right here.', 'الكتاب ده هو الكورس كله، مبني على الامتحانات اللي فاتت: خريطة، وتشريح للفاينال، وكل محاضرة في كام صفحة، وكل مسألة written كتمرين بتحله هنا على الصفحة.')}</${P}>
@@ -632,7 +635,7 @@
         // 4 · anatomy of the final
         page(html`
           <${H2}>${t('Anatomy of the final', 'تشريح الفاينال')}</${H2}>
-          <${P} small=${true}>${X('Seven past finals, all <b>2 hours</b>. Two formats:', 'سبع امتحانات فاتت، كلهم <b>ساعتين</b>. وفيه شكلين:')}</${P}>
+          <${P} small=${true}>${X('Eight past finals, all <b>2 hours</b>. Two formats:', 'تمن امتحانات فاتت، كلهم <b>ساعتين</b>. وفيه شكلين:')}</${P}>
           <div className="hf-compilerF-card hf-in"><h4>${t('60 marks (CS321)', 'الـ 60 درجة (CS321)')}</h4>
             <p>${X('<b>Q1</b>: 10 MCQ + 10 True/False = 20 marks. <b>Q2</b>: 5 written problems × 8 = 40 marks.', '<b>السؤال الأول</b>: 10 MCQ و10 صح وغلط، يعني 20 درجة. <b>السؤال التاني</b>: 5 مسائل written، كل واحدة 8، يعني 40 درجة.')}</p>
             <p>${X('Variants: 2023/24 (60) has a <b>12-mark</b> LL(1) problem; 2024/25 (60) puts the written part first, then 15 MCQ + 5 T/F.', 'فيه نسخ تانية: امتحان <bdi dir="ltr">2023/24 (60)</bdi> فيه مسألة LL(1) عليها <b>12 درجة</b>، وامتحان <bdi dir="ltr">2024/25 (60)</bdi> بيبدأ بالـ written وبعده 15 MCQ و5 صح وغلط.')}</p></div>
@@ -647,9 +650,9 @@
         // 5 · hot list: written problems
         page(html`
           <${H2}>${t('The hot list: written problems', 'الأكتر تكرارًا: المسائل الـ written')}</${H2}>
-          <${P} small=${true}>${t('How many of the 7 past finals asked each problem type (we counted them paper by paper):', 'كل نوع مسألة جه في كام امتحان من السبعة (عدّيناهم امتحان امتحان):')}</${P}>
-          <${Bars} rows=${A ? [['التحويل من NFA لـ DFA', 7, 7], ['إثبات الـ ambiguity', 7, 7], ['اقترح optimization', 5, 7], ['جدول LL(1) والـ trace', 4, 7], ['الـ static والـ dynamic', 4, 7], ['الـ parameter passing', 3, 7], ['ارسم الـ phases', 2, 7], ['قارن الـ compiler بالـ interpreter', 2, 7], ['الغرض من الـ SDT', 2, 7], ['الـ memory layout', 1, 7], ['ارسم FA لـ regex', 1, 7], ['الـ symbol table بالـ linked list', 1, 7]]
-            : [['NFA → DFA', 7, 7], ['Prove ambiguity', 7, 7], ['Propose optimizations', 5, 7], ['LL(1) table + trace', 4, 7], ['Static vs dynamic output', 4, 7], ['Parameter passing output', 3, 7], ['Phases figure', 2, 7], ['Compiler vs interpreter', 2, 7], ['Purpose of SDT', 2, 7], ['Memory layout figure', 1, 7], ['FA for a regex', 1, 7], ['Linked-list symbol table', 1, 7]]} />
+          <${P} small=${true}>${t('How many of the 8 past finals asked each problem type (we counted them paper by paper):', 'كل نوع مسألة جه في كام امتحان من التمانية (عدّيناهم امتحان امتحان):')}</${P}>
+          <${Bars} rows=${A ? [['التحويل من NFA لـ DFA', 8, 8],['إثبات الـ ambiguity', 8, 8],['اقترح optimization', 6, 8],['جدول LL(1) والـ trace', 4, 8],['الـ static والـ dynamic', 4, 8],['الـ parameter passing', 4, 8],['قارن الـ compiler بالـ interpreter', 3, 8],['ارسم الـ phases', 2, 8],['الغرض من الـ SDT', 2, 8],['الـ memory layout', 1, 8],['ارسم FA لـ regex', 1, 8],['الـ symbol table بالـ linked list', 1, 8],['الـ FIRST والـ FOLLOW لوحدهم', 1, 8]]
+            : [['NFA → DFA', 8, 8],['Prove ambiguity', 8, 8],['Propose optimizations', 6, 8],['LL(1) table + trace', 4, 8],['Static vs dynamic output', 4, 8],['Parameter passing output', 4, 8],['Compiler vs interpreter', 3, 8],['Phases figure', 2, 8],['Purpose of SDT', 2, 8],['Memory layout figure', 1, 8],['FA for a regex', 1, 8],['Linked-list symbol table', 1, 8],['FIRST and FOLLOW only', 1, 8]]} />
           <${Box} kind="exam" title=${t('Asked again, word for word', 'اتسألوا تاني بالحرف')}><p className="hf-p small">${X('The <b>id-id+id</b> ambiguity was set in 3 papers. In 2 papers each: the NFA 1 –0→ 3, the <b>(dc)ac</b> LL(1), <b>abbcde</b>, <b>001101</b> and the <b>length-1 loop</b>. All of them are in the problems section, with their papers.',
             'سؤال الـ ambiguity بتاع <b><bdi dir="ltr">id-id+id</bdi></b> جه في 3 امتحانات. ودول جم في امتحانين كل واحد: الـ NFA بتاعة <bdi dir="ltr">1 –0→ 3</bdi>، والـ LL(1) بتاع <b><bdi dir="ltr">(dc)ac</bdi></b>، و<b>abbcde</b>، و<b>001101</b>، ولوب الـ <b><bdi dir="ltr">length-1</bdi></b>. كلهم موجودين في قسم المسائل بامتحاناتهم.')}</p></${Box}>
         `),
@@ -657,11 +660,11 @@
         // 6 · hot list: short questions
         page(html`
           <${H2}>${t('The hot list: MCQ and True/False', 'الأكتر تكرارًا: الـ MCQ والصح والغلط')}</${H2}>
-          <${P} small=${true}>${t('Papers (of 7 finals + the midterm) with at least one question on it:', 'عدد الامتحانات (من 7 فاينال والميدترم) اللي فيها سؤال واحد على الأقل عنه:')}</${P}>
-          <${Bars} rows=${A ? [['الـ lexical analyzer وإيه هي الـ tokens', 8, 8], ['جبر الـ regex والـ concatenation', 8, 8], ['الـ loops والـ ε والـ NFA', 8, 8], ['أجزاء الـ CFG والـ leaves', 8, 8], ['الـ parsing والـ derivation', 8, 8], ['إيه اللي مش phase', 8, 8], ['الـ intermediate code والـ annotated tree', 7, 8], ['الشجرة بتكبر من اليمين', 6, 8], ['الـ compiler بيبيّن الـ syntax error', 6, 8], ['الـ synthesized والـ inherited', 6, 8], ['الـ optimization والـ peephole', 6, 8], ['الـ SDT والـ attribute grammar', 5, 8], ['الـ binding والـ symbol table', 5, 8], ['الـ storage', 5, 8]]
-            : [['Lexical analyzer and tokens', 8, 8], ['Regex algebra and concatenation', 8, 8], ['Loops, ε and NFAs', 8, 8], ['CFG parts and leaves', 8, 8], ['Parsing and derivations', 8, 8], ['What is not a phase', 8, 8], ['Intermediate code, annotated tree', 7, 8], ['A leftmost tree grows from the right', 6, 8], ['A compiler indicates syntax errors', 6, 8], ['Synthesized vs inherited', 6, 8], ['Optimization and peephole', 6, 8], ['SDT and attribute grammar', 5, 8], ['Binding and symbol tables', 5, 8], ['Storage types', 5, 8]]} />
+          <${P} small=${true}>${t('Papers (of 8 finals + the midterm) with at least one question on it:', 'عدد الامتحانات (من 8 فاينال والميدترم) اللي فيها سؤال واحد على الأقل عنه:')}</${P}>
+          <${Bars} rows=${A ? [['الـ lexical analyzer وإيه هي الـ tokens', 9, 9],['جبر الـ regex والـ concatenation', 9, 9],['الـ loops والـ ε والـ NFA', 9, 9],['أجزاء الـ CFG والـ leaves', 9, 9],['الـ parsing والـ derivation', 9, 9],['إيه اللي مش phase', 9, 9],['الـ intermediate code والـ annotated tree', 8, 9],['الـ synthesized والـ inherited', 7, 9],['الشجرة بتكبر من اليمين', 6, 9],['الـ compiler بيبيّن الـ syntax error', 6, 9],['الـ optimization والـ peephole', 6, 9],['الـ SDT والـ attribute grammar', 6, 9],['الـ binding والـ symbol table', 6, 9],['الـ storage', 6, 9]]
+            : [['Lexical analyzer and tokens', 9, 9],['Regex algebra and concatenation', 9, 9],['Loops, ε and NFAs', 9, 9],['CFG parts and leaves', 9, 9],['Parsing and derivations', 9, 9],['What is not a phase', 9, 9],['Intermediate code, annotated tree', 8, 9],['Synthesized vs inherited', 7, 9],['A leftmost tree grows from the right', 6, 9],['A compiler indicates syntax errors', 6, 9],['Optimization and peephole', 6, 9],['SDT and attribute grammar', 6, 9],['Binding and symbol tables', 6, 9],['Storage types', 6, 9]]} />
           <${Grow} />
-          <${Hand} red=${true}>${t('The midterm covered L1–L4 only, so L7–L9 topics can reach 7 at most.', 'الميدترم كان على المحاضرات من 1 لـ 4 بس، فمواضيع 7 و8 و9 آخرها 7.')}</${Hand}>
+          <${Hand} red=${true}>${t('The midterm covered L1–L4 only, so L7–L9 topics can reach 8 at most.', 'الميدترم كان على المحاضرات من 1 لـ 4 بس، فمواضيع 7 و8 و9 آخرها 8.')}</${Hand}>
         `),
 
         // ── Lecture 1 ──
@@ -916,10 +919,10 @@
           <${H1}>${t('The problems that always come up', 'المسائل اللي بتيجي كل سنة')}</${H1}>
           <${P} small=${true}>${t('Every written problem type of the past finals, each with a real paper\'s numbers and then a fresh one of ours. You solve them on the page.', 'كل نوع مسألة written في الامتحانات اللي فاتت، بأرقام امتحان حقيقي، وبعدين واحدة جديدة من عندنا. وإنت اللي بتحلها على الصفحة.')}</${P}>
           <${Tb} head=${A ? ['المسألة', 'الدرجة', 'جت في'] : ['Problem', 'Marks', 'Asked in']} rows=${A ? [
-            ['من NFA لـ DFA', '6–8', 'كل الفاينالات'], ['إثبات الـ ambiguity', '6–8', 'كل الفاينالات'], ['الـ LL(1) parser', '6–12', '4 فاينالات'], ['الـ static والـ dynamic', '6–8', '4 فاينالات'],
-            ['الـ parameter passing', '6–8', '3 فاينالات'], ['الـ optimization', '6–8', '5 فاينالات'], ['رسمة الـ phases والـ memory', '6–8', '3 فاينالات'], ['الـ compare والـ SDT والـ FA', '4–8', '5 فاينالات']]
-            : [['NFA → DFA', '6–8', 'every final'], ['Prove ambiguity', '6–8', 'every final'], ['LL(1) parser', '6–12', '4 finals'], ['Static vs dynamic', '6–8', '4 finals'],
-              ['Parameter passing', '6–8', '3 finals'], ['Optimize the code', '6–8', '5 finals'], ['Phases / memory figure', '6–8', '3 finals'], ['Compare, SDT, regex → FA', '4–8', '5 finals']]} />
+            ['من NFA لـ DFA', '6–8', 'كل الفاينالات'], ['إثبات الـ ambiguity', '6–8', 'كل الفاينالات'], ['الـ LL(1) parser', '6–12', '4 فاينالات، والـ sets بس في 2026/27'], ['الـ static والـ dynamic', '6–8', '4 فاينالات'],
+            ['الـ parameter passing', '6–8', '4 فاينالات'], ['الـ optimization', '6–8', '6 فاينالات'], ['رسمة الـ phases والـ memory', '6–8', '3 فاينالات'], ['الـ compare والـ SDT والـ FA', '4–8', '6 فاينالات']]
+            : [['NFA → DFA', '6–8', 'every final'], ['Prove ambiguity', '6–8', 'every final'], ['LL(1) parser', '6–12', '4 finals; sets only in 2026/27'], ['Static vs dynamic', '6–8', '4 finals'],
+              ['Parameter passing', '6–8', '4 finals'], ['Optimize the code', '6–8', '6 finals'], ['Phases / memory figure', '6–8', '3 finals'], ['Compare, SDT, regex → FA', '4–8', '6 finals']]} />
           <${Hand} red=${true}>${t('The first two are on every paper since 2021/22: up to 16 marks you can lock in tonight.', 'أول اتنين في كل امتحان من 2021/22: لحد 16 درجة تقدر تضمنهم النهارده.')}</${Hand}>
         `, { sec: t('The problems that always come up', 'المسائل اللي بتيجي كل سنة') }),
 
@@ -947,10 +950,11 @@
           <${Builder} id="b-ex2" M=${NFA.ex2} />
         `),
         page(html`
-          <${H2}>${t('Four more paper NFAs', 'أربع NFAs كمان من الامتحانات')}</${H2}>
-          <${Switch} id="nfa-p" tabs=${['2023/24 (60) Q2-d', '2023/24 (50) Q2-c', t('Summer 23/24 Q2-d', 'Summer 23/24 Q2-d'), '2021/22 Q2-c']} body=${k => {
-            const key = ['p2324', 'srm', 's2324', 'p2122'][k];
-            const note = [t('Reason: state 2 loops on a and also goes to 3 on a.', 'السبب: الـ state 2 عليها loop على a وبتروح لـ 3 على a.'),
+          <${H2}>${t('Five more paper NFAs', 'خمس NFAs كمان من الامتحانات')}</${H2}>
+          <${Switch} id="nfa-p5" tabs=${['2026/27', '23/24 (60)', '23/24 (50)', 'Summer 24', '2021/22']} body=${k => {
+            const key = ['p2627', 'p2324', 'srm', 's2324', 'p2122'][k];
+            const note = [t('Reason: 0 goes to both 1 and 2 on a; state 1 loops on b and also goes to 3 on b.', 'السبب: الـ 0 بتروح لـ 1 ولـ 2 على a، والـ state 1 عليها loop على b وبتروح لـ 3 على b.'),
+              t('Reason: state 2 loops on a and also goes to 3 on a.', 'السبب: الـ state 2 عليها loop على a وبتروح لـ 3 على a.'),
               t('Reason: S loops on 0 and also goes to R on 0.', 'السبب: الـ S عليها loop على 0 وبتروح لـ R على 0.'),
               t('Reason: state 1 loops on a and also goes to 2 on a.', 'السبب: الـ state 1 عليها loop على a وبتروح لـ 2 على a.'),
               t('‡ Here the loop on 3 is labelled 0; the sheet draws it on 1.', '‡ هنا الـ loop على 3 مكتوب عليه 0، والـ sheet راسماه على 1.')][k];
@@ -978,6 +982,12 @@
           <${Code} lines=${['E → E + E | E-E | id', ['string: id-id+id', t('3 papers, same question', '3 امتحانات، نفس السؤال')]]} />
           <${P} small=${true}>${t('Be the parser\'s author: build LMD 1, then a different LMD 2. The leftmost non-terminal is coloured; a choice that can\'t reach the string is refused.', 'ابني LMD 1 وبعدين LMD 2 مختلفة. أول non-terminal على الشمال ملوّن، والاختيار اللي مش هيوصل للـ string بيترفض.')}</${P}>
           <${LmdGame} id="lmd-id" G=${AMB.idid[0]} w=${AMB.idid[1]} />
+        `),
+        page(html`
+          <div className="hf-row"><${Paper}>${t('Final 2026/27 Q2-c (8 marks)', 'فاينال 2026/27 Q2-c (8 درجات)')}</${Paper}></div>
+          <${Pre} lines=${['S → if C then S | C', '  | if C then S else S', 'C → 0 | 1']} />
+          <${LmdGame} id="lmd-ifel" G=${AMB.ifel[0]} w=${AMB.ifel[1]} tall=${true} />
+          <${Hand} red=${true}>${t('which if owns the else? the first step decides', 'الـ else تبع أنهي if؟ أول خطوة هي اللي بتقرر')}</${Hand}>
         `),
         page(html`
           <${H2}>${t('Three more paper grammars', 'تلات grammars كمان من الامتحانات')}</${H2}>
@@ -1053,6 +1063,14 @@
           <${BeParser} id="bp-ours" G=${GR.ours} w=${[...'(x,x)']} view=${5} />
         `),
 
+        page(html`
+          <div className="hf-row"><${Paper}>${t('Final 2026/27 Q2-e (8 marks)', 'فاينال 2026/27 Q2-e (8 درجات)')}</${Paper}></div>
+          <${Code} lines=${['S → (L) | a', 'L → LaS | S']} />
+          <${P} small=${true}>${t('Only the sets were asked, no parser. So use the grammar as printed, left recursion and all.', 'المطلوب الـ sets بس، من غير parser. فاشتغل على الـ grammar زي ما هو مطبوع، حتى لو فيه left recursion.')}</${P}>
+          <${SetPick} id="sp-las" G=${GR.las} syms=${['(', ')', 'a', '$', 'ε']} rows=${[['FIRST(S)', 'FI', 'S'], ['FIRST(L)', 'FI', 'L'], ['FOLLOW(S)', 'FO', 'S'], ['FOLLOW(L)', 'FO', 'L']]} />
+          <${Box} kind="watch"><p className="hf-p small">${X('S is last in L → LaS and in L → S, so <b>FOLLOW(S) takes FOLLOW(L)</b>. There is no ε anywhere. For an LL(1) table you would first write <code>L → SL\'</code>, <code>L\' → aSL\' | ε</code>.', 'الـ S آخر حاجة في <bdi dir="ltr">L → LaS</bdi> وفي <bdi dir="ltr">L → S</bdi>، يبقى <b><bdi dir="ltr">FOLLOW(S)</bdi> بتاخد <bdi dir="ltr">FOLLOW(L)</bdi></b>. ومفيش ε خالص. ولو كان مطلوب جدول LL(1) كنت هتحوّل الأول: <code>L → SL\'</code> و<code>L\' → aSL\' | ε</code>.')}</p></${Box}>
+        `),
+
         // binding
         page(html`
           <${H2}>${t('Problem 4: static vs dynamic output', 'المسألة 4: الـ output في الـ static والـ dynamic')}</${H2}>
@@ -1112,6 +1130,14 @@
           <${P} small=${true}>${X('Value-result: call 2 is swap(1, list[1]) and copies back value = 3, list[1] = 1, so main prints list[3] = 7. ‡ Re-evaluating list[value] at return gives "3 1"; we follow the lecture (address fixed at the call).', 'في الـ value-result الـ call التانية هي <bdi dir="ltr">swap(1, list[1])</bdi>، فالـ main بيطبع <bdi dir="ltr">3 7</bdi>. ‡ لو حسبت <bdi dir="ltr">list[value]</bdi> تاني وقت الـ return هتطلع <bdi dir="ltr">"3 1"</bdi>، وإحنا ماشيين على المحاضرة.')}</${P}>
         `),
         page(html`
+          <div className="hf-row"><${Paper}>${t('Final 2026/27 Q2-d (8 marks)', 'فاينال 2026/27 Q2-d (8 درجات)')}</${Paper}></div>
+          <${Pre} lines=${['void sum(int a, int b)', '{ a = a + b;  cout<<"Sum = "<<a; }', 'int x = 3 * sqrt(16);', 'double y = 2.5 * 3;', 'int value = 2, list[4] = {1,3,5,7};', 'sum(value, list[0]);', 'cout<<value<<list[0]; cout<<value + x;']} />
+          <${Switch} id="sum-m" tabs=${['by result', 'by value-result']} body=${m => html`<${Fill} key=${m} id=${'sum-' + m} rows=${[
+            [t('inside', 'جوّه'), [['Sum', m ? 3 : 0, [0, 1, 2, 3]]]], [t('main', 'الـ main'), [['value', m ? 3 : 0, [0, 2, 3]], ['list[0]', m ? 1 : 0, [0, 1, 3]], ['value + x', m ? 15 : 12, [12, 14, 15]]]]]} />`} />
+          <${Reveal} id="r-sum-opt" label=${t('Show the optimizations', 'اعرض الـ optimizations')}><p className="hf-p small">${X('<b>Constant folding</b>: x = 12, y = 7.5, computed once at compile time. <b>Remove unused variables</b> ‡: y is never used.', 'الـ <b>constant folding</b>: <bdi dir="ltr">x = 12</bdi> و<bdi dir="ltr">y = 7.5</bdi>، بتتحسب مرة واحدة وقت الـ compile. و<b>شيل اللي مش مستخدم</b> ‡: الـ y عمرها ما اتستخدمت.')}</p></${Reveal}>
+          <${Hand} red=${true}>${t('by result: a and b start at 0, and that 0 is copied back over list[0] too', 'في الـ by result: الـ a والـ b بيبدأوا بـ 0، والـ 0 ده بيتنسخ على list[0] كمان')}</${Hand}>
+        `),
+        page(html`
           <div className="hf-row"><${Paper} ours=${true}>${t('Practice: all four modes', 'تدريب: الأربع طرق')}</${Paper}></div>
           <${Pre} lines=${['int a[] = {5,7,9};  int i = 1;', 'f(int j, int x) {', '  j:=j+4; x:=x+1; a[1]:=0;', '  print j x a }', 'main: print i a;', '  f(i, a[i]); print i a']} />
           <${Switch} id="pp-om" tabs=${['value', 'result', 'value-result', 'reference']} body=${m => { const md = ['value', 'result', 'vr', 'ref'][m]; return html`<${Fill} key=${m} id=${'pp-ours-' + md} rows=${passRows(PP.ours, md, A, true)} />`; }} />
@@ -1153,7 +1179,7 @@
         page(html`
           <${H2}>${t('The short written questions', 'الأسئلة الـ written القصيرة')}</${H2}>
           <${Switch} id="sw-short" tabs=${[t('Compiler vs interpreter', 'compiler وinterpreter'), t('Purpose of SDT', 'الغرض من الـ SDT'), t('Synthesized vs inherited', 'synthesized وinherited')]} body=${k => [
-            html`<${React.Fragment} key="0"><div className="hf-row"><${Paper}>2023/24 (50) Q2-a · 2021/22 Q2-a</${Paper}></div><${Tb} head=${A ? ['الـ interpreter', 'الـ compiler'] : ['Interpreter', 'Compiler']} rows=${A ? [['statement واحدة في المرة', 'البرنامج كله مرة واحدة'], ['analysis أقل، execution أبطأ', 'analysis أكتر، execution أسرع'], ['مفيش intermediate object code، فموفّر memory', 'بيطلّع object code محتاج linking، memory أكتر'], ['JavaScript وPython وRuby', 'C و<bdi dir="ltr">C++</bdi> وJava']]
+            html`<${React.Fragment} key="0"><div className="hf-row"><${Paper}>2026/27 Q2-a · 2023/24 (50) Q2-a · 2021/22 Q2-a</${Paper}></div><${Tb} head=${A ? ['الـ interpreter', 'الـ compiler'] : ['Interpreter', 'Compiler']} rows=${A ? [['statement واحدة في المرة', 'البرنامج كله مرة واحدة'], ['analysis أقل، execution أبطأ', 'analysis أكتر، execution أسرع'], ['مفيش intermediate object code، فموفّر memory', 'بيطلّع object code محتاج linking، memory أكتر'], ['JavaScript وPython وRuby', 'C و<bdi dir="ltr">C++</bdi> وJava']]
               : [['one statement at a time', 'the entire program as a whole'], ['less analysis time, slower execution', 'more analysis time, faster execution'], ['no intermediate object code, memory efficient', 'object code that needs linking, more memory'], ['JavaScript, Python, Ruby', 'C, C++, Java']]} /></${React.Fragment}>`,
             html`<${React.Fragment} key="1"><div className="hf-row"><${Paper}>2023/24 (60) Q2-a · Summer 2023/24 Q2-b</${Paper}></div><${P} small=${true}>${X('SDT adds <b>augmented (translation) rules</b> to the grammar to facilitate semantic analysis. It passes information <b>bottom-up and/or top-down</b> the parse tree as <b>attributes</b> attached to the nodes, using lexical values, constants and attributes. Build the parse/syntax tree, compute the attributes by visiting the nodes in some order, and you get the <b>annotated syntax tree</b>. Example: E → E1 + T { E.val = E1.val + T.val } gives E.val = 14 for 2+3*4.',
               'الـ SDT بتضيف <b>augmented rules</b> للـ grammar عشان تسهّل الـ semantic analysis. بتعدّي المعلومات <b>من تحت لفوق و/أو من فوق لتحت</b> في الـ parse tree على شكل <b>attributes</b> متعلّقة على الـ nodes، وبتستخدم الـ lexical values والـ constants والـ attributes. نبني الشجرة، ونحسب الـ attributes بزيارة الـ nodes بترتيب معيّن، فيطلع الـ <b>annotated syntax tree</b>. مثال:<span class="ltr">E → E1 + T { E.val = E1.val + T.val }  ⇒  E.val = 14 for 2+3*4</span>')}</${P}></${React.Fragment}>`,

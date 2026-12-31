@@ -2153,3 +2153,332 @@ Tree 2:
     ]
   }
 };
+
+// Final 2026/27 (the paper itself is the first exam in compiler.js): its new questions filed under their lectures
+for (const [n, qs] of Object.entries({
+ "1": [
+  {
+   "q": "The following is a phase of a compiler",
+   "o": [
+    [
+     "testing",
+     "Testing is not a phase of a compiler. The exams use it as a trap every year (L1)."
+    ],
+    [
+     "start symbol",
+     "The start symbol is one of the four parts of a context free grammar (L4), not a phase."
+    ],
+    [
+     "intermediate code generation",
+     "Correct. Compilers generate intermediate code between the annotated tree and the target code (L1 phase chain). The other three are never phases."
+    ],
+    [
+     "symbol table",
+     "The symbol table is a data structure that all the phases use, not a phase (L1, L8)."
+    ]
+   ],
+   "a": 2,
+   "src": "Exam 2026/27"
+  }
+ ],
+ "2": [
+  {
+   "q": "The following is one of the strings denoted by (ab)*",
+   "o": [
+    [
+     "abbb",
+     "Repeating only the b gives ab*, not (ab)*. In (ab)* every b is followed by a or by the end."
+    ],
+    [
+     "aaaab",
+     "Repeating only the a gives a*b. In (ab)* two a letters never come together."
+    ],
+    [
+     "aaabbb",
+     "This looks like a*b*. The brackets keep a and b together as one pair."
+    ],
+    [
+     "ababab",
+     "Correct. The star repeats the whole pair <b>ab</b>: ε, ab, abab, ababab… (L2). ababab is three copies."
+    ]
+   ],
+   "a": 3,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "The expression (a | b | c)* is equivalent to the following:",
+   "o": [
+    [
+     "a*b*c*",
+     "Here the order is fixed: a letters, then b, then c. It cannot make ba."
+    ],
+    [
+     "a*| b* | c*",
+     "Here the string has one letter only, repeated. It cannot make ab."
+    ],
+    [
+     "a* | b*c*",
+     "It gives a letters only, or b letters then c. It cannot make ab."
+    ],
+    [
+     "none of the mentioned",
+     "Correct. (a | b | c)* gives every string of a, b and c in any order, for example <b>ba</b> or <b>cab</b> (L2). None of the three options can make them."
+    ]
+   ],
+   "a": 3,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "Order is significant in the following operation:",
+   "o": [
+    [
+     "OR",
+     "OR is another name for union: a | b = b | a, so order does not matter."
+    ],
+    [
+     "union",
+     "Union is a set of choices: a | b = b | a (L2)."
+    ],
+    [
+     "concatenation",
+     "Correct. In concatenation ab is not ba, so order matters (L2). In union a | b is the same as b | a."
+    ],
+    [
+     "none of the mentioned",
+     "Concatenation is the operation where order matters."
+    ]
+   ],
+   "a": 2,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"The process of generating tokens is typically described using regular expressions and finite automata.\"",
+   "o": [
+    [
+     "True",
+     "Correct. Tokens are specified by regular expressions and recognized by finite automata (L2)."
+    ],
+    [
+     "False",
+     "This is exactly the model of lexical analysis (L2)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  }
+ ],
+ "3": [
+  {
+   "q": "\"Any automaton containing ε is nondeterminstic.\"",
+   "o": [
+    [
+     "True",
+     "Correct. An ε move happens without reading a symbol, so one ε is enough to make the automaton an NFA (L3)."
+    ],
+    [
+     "False",
+     "A DFA never has an ε transition (L3)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  }
+ ],
+ "4": [
+  {
+   "q": "The following is not a part of a context free grammar:",
+   "o": [
+    [
+     "accept symbol",
+     "Correct. A CFG has four parts: terminals, nonterminals, production rules and a start symbol (L4). Accepting belongs to automata, which have accept states."
+    ],
+    [
+     "terminal symbols",
+     "Terminals are one of the four parts: the tokens at the leaves of the tree (L4)."
+    ],
+    [
+     "nonterminal symbol",
+     "Nonterminals are one of the four parts: the inner nodes of the tree (L4)."
+    ],
+    [
+     "production rules",
+     "Production rules are one of the four parts (L4)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "Rightmost derivation starts from:",
+   "o": [
+    [
+     "any nonterminal symbol",
+     "Only the start symbol can begin a derivation, not any nonterminal. This is the trap (L4)."
+    ],
+    [
+     "start symbol",
+     "Correct. Every derivation, leftmost or rightmost, starts from the start symbol (L4). \"Rightmost\" only says which nonterminal we replace at each step."
+    ],
+    [
+     "any terminal symbol",
+     "A terminal cannot be replaced, so nothing can be derived from it (L4)."
+    ],
+    [
+     "ε transition",
+     "ε transitions belong to NFAs (L3), not to grammars."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"When there is only one leftmost or rightmost parsing tree for a string then the grammar is ambiguous.\"",
+   "o": [
+    [
+     "True",
+     "Ambiguity needs at least two different trees for one string (L4)."
+    ],
+    [
+     "False",
+     "Correct. Only one tree means <b>unambiguous</b>. Ambiguous means more than one tree for the same string (L4)."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"Leaf nodes of a parsing tree represent nonterminal symbols of a context free grammar.\"",
+   "o": [
+    [
+     "True",
+     "The leaves read from left to right give the string itself, so they are terminals (L4)."
+    ],
+    [
+     "False",
+     "Correct. Leaf nodes are <b>terminals</b> (the tokens). The interior nodes are the nonterminals (L4)."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  }
+ ],
+ "6": [
+  {
+   "q": "\"Before performing LL(1) parsing, right recursion should be removed.\"",
+   "o": [
+    [
+     "True",
+     "One word is wrong: left, not right. After the fix, the new rule A' → αA' is itself right recursive (L6)."
+    ],
+    [
+     "False",
+     "Correct. It is <b>left</b> recursion that must be removed, because the parser would loop forever (L4, L6)."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  }
+ ],
+ "7": [
+  {
+   "q": "Which phase of the compiler checks the attribute grammar?",
+   "o": [
+    [
+     "lexical analysis",
+     "Lexical analysis is modeled on regular expressions and finite automata (L2)."
+    ],
+    [
+     "semantic analysis",
+     "Correct. Semantic analysis is modeled on attribute grammar: it uses it on the syntax tree to get the annotated syntax tree (L7)."
+    ],
+    [
+     "syntax analysis",
+     "Syntax analysis is modeled on context free grammar (L4). The attributes come one phase later."
+    ],
+    [
+     "Ambiguity",
+     "Ambiguity is a property of a grammar, not a phase (L4)."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"Attributes that get their values from their parent nodes of the syntax tree are called inherited attributes.\"",
+   "o": [
+    [
+     "True",
+     "Correct. Inherited attributes get their values from the parent (and siblings). Synthesized attributes get them from the children (L7)."
+    ],
+    [
+     "False",
+     "The definition is right. The one about child nodes is the synthesized attribute (L7)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"Annotated syntax tree is the input to semantic analysis phase.\"",
+   "o": [
+    [
+     "True",
+     "Input and output are swapped: syntax tree → semantic analysis → annotated syntax tree (L1)."
+    ],
+    [
+     "False",
+     "Correct. It is the <b>output</b> of semantic analysis. Its input is the plain syntax tree (L1, L7)."
+    ]
+   ],
+   "a": 1,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"SDT is a process to generate annotated syntax tree.\"",
+   "o": [
+    [
+     "True",
+     "Correct. Syntax Directed Translation uses the grammar along the syntax tree to get the annotated syntax tree (L7)."
+    ],
+    [
+     "False",
+     "The annotated syntax tree is the result of SDT (L7)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  }
+ ],
+ "8": [
+  {
+   "q": "\"Memory overhead is a main disadvantage of creating a symbol table per scope.\"",
+   "o": [
+    [
+     "True",
+     "Correct. One table per scope means many tables, so more memory: this is its main problem (L8)."
+    ],
+    [
+     "False",
+     "Many tables need more memory. A single hash table is the way that avoids it (L8)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  },
+  {
+   "q": "\"Static object binding is done based on the structure of the parsing tree such as braces.\"",
+   "o": [
+    [
+     "True",
+     "Correct. Static binding follows the structure of the program text, such as the braces. Dynamic binding follows the execution (L8)."
+    ],
+    [
+     "False",
+     "It is the dynamic one that depends on the execution, not on the braces (L8)."
+    ]
+   ],
+   "a": 0,
+   "src": "Exam 2026/27"
+  }
+ ]
+})) (PAPERS.compiler.quiz[n] = PAPERS.compiler.quiz[n] || []).push(...qs);

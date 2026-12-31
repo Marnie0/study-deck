@@ -2844,6 +2844,202 @@ AR.compiler = {
     {
      "items": [
       {
+       "why": "الـ parser بياخد الـ tokens اللي طلّعها الـ scanner ويبني منها الـ parsing tree <bdi dir=\"ltr\">(L1, L4)</bdi>.",
+       "ow": [
+        "الـ machine code بيطلع في آخر الـ compiler خالص، والـ tokens داخلة للـ parser مش طالعة منه <bdi dir=\"ltr\">(L1)</bdi>.",
+        "الاتنين معكوسين: الـ tokens داخلة والـ tree طالعة <bdi dir=\"ltr\">(L4)</bdi>.",
+        "الـ input صح، بس الـ machine code بيطلع من الـ code generation في آخر السلسلة <bdi dir=\"ltr\">(L1)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "الـ compiler بيطلّع intermediate code بين الـ annotated tree والـ target code <bdi dir=\"ltr\">(L1)</bdi>. والتلاتة التانيين عمرهم ما كانوا phases.",
+       "ow": [
+        "الـ testing مش phase من phases الـ compiler، وده فخ متكرر <bdi dir=\"ltr\">(L1)</bdi>.",
+        "الـ start symbol جزء من الـ context free grammar <bdi dir=\"ltr\">(L4)</bdi>، مش phase.",
+        null,
+        "الـ symbol table دي data structure كل الـ phases بتستخدمها، مش phase <bdi dir=\"ltr\">(L1, L8)</bdi>."
+       ]
+      },
+      {
+       "why": "الـ semantic analysis معمولة على الـ attribute grammar: بتستخدمه على الـ syntax tree عشان تطلّع الـ annotated syntax tree <bdi dir=\"ltr\">(L7)</bdi>.",
+       "ow": [
+        "الـ lexical analysis معمولة على الـ regular expressions والـ finite automata <bdi dir=\"ltr\">(L2)</bdi>.",
+        null,
+        "الـ syntax analysis معمولة على الـ context free grammar <bdi dir=\"ltr\">(L4)</bdi>. الـ attributes بتيجي في الـ phase اللي بعدها.",
+        "الـ ambiguity صفة في الـ grammar، مش phase <bdi dir=\"ltr\">(L4)</bdi>."
+       ]
+      },
+      {
+       "why": "الـ CFG ليه أربع أجزاء: الـ terminals والـ nonterminals والـ production rules والـ start symbol <bdi dir=\"ltr\">(L4)</bdi>. الـ accept دي بتاعة الـ automata، اللي فيها accept states.",
+       "ow": [
+        null,
+        "الـ terminals واحد من الأربع أجزاء: الـ tokens اللي في الـ leaves <bdi dir=\"ltr\">(L4)</bdi>.",
+        "الـ nonterminals واحد من الأربع أجزاء: الـ nodes اللي جوّه الـ tree <bdi dir=\"ltr\">(L4)</bdi>.",
+        "الـ production rules واحد من الأربع أجزاء <bdi dir=\"ltr\">(L4)</bdi>."
+       ]
+      },
+      {
+       "why": "الـ star بتكرر الزوج <b>ab</b> كله على بعضه:<span class=\"ltr\">ε, ab, abab, ababab, …</span>والـ ababab هي تلات نسخ منه <bdi dir=\"ltr\">(L2)</bdi>.",
+       "ow": [
+        "تكرار الـ b لوحدها ده <bdi dir=\"ltr\">ab*</bdi> مش <bdi dir=\"ltr\">(ab)*</bdi>. هنا مينفعش b تيجي ورا b.",
+        "تكرار الـ a لوحدها ده <bdi dir=\"ltr\">a*b</bdi>. في <bdi dir=\"ltr\">(ab)*</bdi> مينفعش a تيجي ورا a.",
+        "ده شكل <bdi dir=\"ltr\">a*b*</bdi>. الأقواس معناها إن الـ a والـ b زوج واحد.",
+        null
+       ]
+      },
+      {
+       "why": "أنواع الـ storage allocation التلاتة: static و stack و heap <bdi dir=\"ltr\">(L9)</bdi>.",
+       "ow": [
+        "مفيش storage نوعه queue. الـ procedure calls بتستخدم stack <bdi dir=\"ltr\">(LIFO)</bdi> <bdi dir=\"ltr\">(L9)</bdi>.",
+        "كلمة dynamic بتوصف الـ stack والـ heap نفسهم، فالـ static ناقصة <bdi dir=\"ltr\">(L9)</bdi>.",
+        null,
+        "الاختيار c فيه أنواع المحاضرة التلاتة بالظبط <bdi dir=\"ltr\">(L9)</bdi>."
+       ]
+      },
+      {
+       "why": "أي derivation، leftmost أو rightmost، بتبدأ من الـ start symbol <bdi dir=\"ltr\">(L4)</bdi>. كلمة rightmost بتقول بس أنهي nonterminal بنبدّله في كل خطوة.",
+       "ow": [
+        "ده الفخ: الـ derivation بتبدأ من الـ start symbol بس، مش من أي nonterminal <bdi dir=\"ltr\">(L4)</bdi>.",
+        null,
+        "الـ terminal مبيتبدّلش بحاجة، فمينفعش نبدأ منه <bdi dir=\"ltr\">(L4)</bdi>.",
+        "الـ <bdi dir=\"ltr\">ε transition</bdi> بتاعة الـ NFA <bdi dir=\"ltr\">(L3)</bdi>، مش الـ grammar."
+       ]
+      },
+      {
+       "why": "الـ <bdi dir=\"ltr\">(a | b | c)*</bdi> بتدّي أي string من a و b و c بأي ترتيب، زي <b>ba</b> أو <b>cab</b> <bdi dir=\"ltr\">(L2)</bdi>. ومفيش واحد من التلاتة بيقدر يعملهم.",
+       "ow": [
+        "هنا الترتيب ثابت: a وبعدين b وبعدين c. مينفعش تطلّع ba.",
+        "هنا حرف واحد بس بيتكرر. مينفعش تطلّع ab.",
+        "يا إما a بس، يا إما b وبعدها c. مينفعش تطلّع ab.",
+        null
+       ]
+      },
+      {
+       "why": "في الـ concatenation الـ ab غير الـ ba، يبقى الترتيب مهم <bdi dir=\"ltr\">(L2)</bdi>. وفي الـ union الـ <bdi dir=\"ltr\">a | b</bdi> هي هي <bdi dir=\"ltr\">b | a</bdi>.",
+       "ow": [
+        "الـ OR هي نفسها الـ union: <bdi dir=\"ltr\">a | b = b | a</bdi>، فالترتيب مش فارق.",
+        "الـ union مجموعة اختيارات: <bdi dir=\"ltr\">a | b = b | a</bdi> <bdi dir=\"ltr\">(L2)</bdi>.",
+        null,
+        "لأ، الـ concatenation الترتيب فيها مهم."
+       ]
+      },
+      {
+       "why": "الـ keywords زي if و for دي tokens، والـ scanner بيتعرف عليها وهو بيجمّع الحروف <bdi dir=\"ltr\">(L2)</bdi>.",
+       "ow": [
+        "وقت الـ code generation بتكون الـ keywords بقت tokens من زمان <bdi dir=\"ltr\">(L1)</bdi>.",
+        null,
+        "الـ data flow analysis بتاعة الـ optimization، مش قراية الحروف.",
+        "الـ parser بيستلم الـ keywords وهي tokens جاهزة <bdi dir=\"ltr\">(L4)</bdi>."
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "الـ inherited بياخد قيمته من الـ parent (والـ siblings). والـ synthesized بياخدها من الـ children <bdi dir=\"ltr\">(L7)</bdi>.",
+       "ow": [
+        null,
+        "التعريف صح. اللي بياخد من الـ child nodes هو الـ synthesized <bdi dir=\"ltr\">(L7)</bdi>."
+       ]
+      },
+      {
+       "why": "جدول لكل scope معناه جداول كتير، يعني memory أكتر، وده عيبها الأساسي <bdi dir=\"ltr\">(L8)</bdi>.",
+       "ow": [
+        null,
+        "الجداول الكتير بتاخد memory أكتر. الـ single hash table هي اللي بتتجنب المشكلة دي <bdi dir=\"ltr\">(L8)</bdi>."
+       ]
+      },
+      {
+       "why": "دي الـ <b>output</b> بتاع الـ semantic analysis. الـ input بتاعها الـ syntax tree العادية <bdi dir=\"ltr\">(L1, L7)</bdi>.",
+       "ow": [
+        "الـ input والـ output معكوسين:<span class=\"ltr\">syntax tree → semantic analysis → annotated syntax tree</span>",
+        null
+       ]
+      },
+      {
+       "why": "الـ tokens بتتوصف بالـ regular expressions وبيتعرف عليها الـ finite automata <bdi dir=\"ltr\">(L2)</bdi>.",
+       "ow": [
+        null,
+        "ده بالظبط الـ model بتاع الـ lexical analysis <bdi dir=\"ltr\">(L2)</bdi>."
+       ]
+      },
+      {
+       "why": "الـ static binding ماشي على شكل البرنامج المكتوب، زي الأقواس. والـ dynamic ماشي على التنفيذ <bdi dir=\"ltr\">(L8)</bdi>.",
+       "ow": [
+        null,
+        "اللي مش ماشي على الأقواس هو الـ dynamic، بيعتمد على التنفيذ <bdi dir=\"ltr\">(L8)</bdi>."
+       ]
+      },
+      {
+       "why": "اللي لازم يتشال هو الـ <b>left</b> recursion، لأن الـ parser هيفضل يلف من غير نهاية <bdi dir=\"ltr\">(L4, L6)</bdi>.",
+       "ow": [
+        "كلمة واحدة غلط: left مش right. وبعد التصليح القاعدة الجديدة نفسها right recursive <bdi dir=\"ltr\">(L6)</bdi>:<span class=\"ltr\">A' → αA'</span>",
+        null
+       ]
+      },
+      {
+       "why": "الـ Syntax Directed Translation بيستخدم الـ grammar مع الـ syntax tree عشان يطلّع الـ annotated syntax tree <bdi dir=\"ltr\">(L7)</bdi>.",
+       "ow": [
+        null,
+        "الـ annotated syntax tree هي نتيجة الـ SDT <bdi dir=\"ltr\">(L7)</bdi>."
+       ]
+      },
+      {
+       "why": "الـ ε بتنقلك من غير ما تقرا حرف، فواحدة بس كفاية تخلّيه NFA <bdi dir=\"ltr\">(L3)</bdi>.",
+       "ow": [
+        null,
+        "الـ DFA عمره ما يبقى فيه ε transition <bdi dir=\"ltr\">(L3)</bdi>."
+       ]
+      },
+      {
+       "why": "شجرة واحدة بس معناها <b>unambiguous</b>. والـ ambiguous معناها أكتر من شجرة لنفس الـ string <bdi dir=\"ltr\">(L4)</bdi>.",
+       "ow": [
+        "الـ ambiguity محتاجة شجرتين مختلفتين على الأقل لنفس الـ string <bdi dir=\"ltr\">(L4)</bdi>.",
+        null
+       ]
+      },
+      {
+       "why": "الـ leaf nodes دي <b>terminals</b> (الـ tokens). والـ interior nodes هي الـ nonterminals <bdi dir=\"ltr\">(L4)</bdi>.",
+       "ow": [
+        "لو قريت الـ leaves من الشمال لليمين هتلاقي الـ string نفسه، يبقى هي terminals <bdi dir=\"ltr\">(L4)</bdi>.",
+        null
+       ]
+      }
+     ]
+    },
+    {
+     "items": [
+      {
+       "why": "ده جدول L1 صف بصف: 4 فروق على 8 درجات. نفس السؤال جه في فاينل <bdi dir=\"ltr\">2021/2022</bdi> وفاينل <bdi dir=\"ltr\">2023/2024 (50)</bdi>.",
+       "ans": "<table><tr><th dir=\"ltr\">Interpreter</th><th dir=\"ltr\">Compiler</th></tr><tr><td dir=\"ltr\">Translates one statement at a time</td><td dir=\"ltr\">Scans the entire program and translates it as a whole</td></tr><tr><td dir=\"ltr\">Less time to analyze, slower execution</td><td dir=\"ltr\">More time to analyze, faster execution</td></tr><tr><td dir=\"ltr\">No intermediate object code, so memory efficient</td><td dir=\"ltr\">Generates intermediate object code that needs linking, so more memory</td></tr><tr><td dir=\"ltr\">JavaScript, Python, Ruby</td><td dir=\"ltr\">C, C++, Java</td></tr></table>"
+      },
+      {
+       "why": "دي NFA لأن الـ 0 بيروح لمكانين على الـ a، والـ 1 بيروح لمكانين على الـ b. ومفيش ε، يبقى البداية <bdi dir=\"ltr\">{0}</bdi>.<span class=\"ltr\">{0} on a = {1,2}</span><span class=\"ltr\">{1,2} on a = {3}</span><span class=\"ltr\">{1,2} on b = {1,3}</span><span class=\"ltr\">{1,3} on b = {1,3}</span>للتأكد: الاتنين بيقبلوا <b>aa</b> و <b>ab</b> و <b>abb</b> وهكذا بس.",
+       "ans": "<table><tr><th dir=\"ltr\">DFA state</th><th dir=\"ltr\">a</th><th dir=\"ltr\">b</th></tr><tr><td dir=\"ltr\">→ {0}</td><td dir=\"ltr\">{1,2}</td><td dir=\"ltr\">∅</td></tr><tr><td dir=\"ltr\">{1,2}</td><td dir=\"ltr\">{3}</td><td dir=\"ltr\">{1,3}</td></tr><tr><td dir=\"ltr\">* {3}</td><td dir=\"ltr\">∅</td><td dir=\"ltr\">∅</td></tr><tr><td dir=\"ltr\">* {1,3}</td><td dir=\"ltr\">∅</td><td dir=\"ltr\">{1,3}</td></tr></table>البداية <bdi dir=\"ltr\">{0}</bdi>. والـ final states هي <bdi dir=\"ltr\">{3}</bdi> و <bdi dir=\"ltr\">{1,3}</bdi> لأن فيهم 3. والـ ∅ هي الـ dead state: اكتبها، أو سيب الخانة فاضية."
+      },
+      {
+       "why": "دي مشكلة الـ dangling else: الـ grammar مش بيقول الـ <b>else</b> دي تبع أنهي <b>if</b>. أول خطوة هي الفرق:<span class=\"ltr\">1: S → if C then S</span><span class=\"ltr\">2: S → if C then S else S</span>الدرجات على: اتنين leftmost derivations، وشجرتين، والجملة الأخيرة.",
+       "ans": "<b>أول leftmost derivation</b> (الـ else مع الـ if اللي جوّه):<pre>S\n  ⇒ if C then S\n  ⇒ if 0 then S\n  ⇒ if 0 then if C then S else S\n  ⇒ if 0 then if 0 then S else S\n  ⇒ if 0 then if 0 then C else S\n  ⇒ if 0 then if 0 then 0 else S\n  ⇒ if 0 then if 0 then 0 else C\n  ⇒ if 0 then if 0 then 0 else 1</pre><b>تاني leftmost derivation</b> (الـ else مع الـ if اللي برّه):<pre>S\n  ⇒ if C then S else S\n  ⇒ if 0 then S else S\n  ⇒ if 0 then if C then S else S\n  ⇒ if 0 then if 0 then S else S\n  ⇒ if 0 then if 0 then C else S\n  ⇒ if 0 then if 0 then 0 else S\n  ⇒ if 0 then if 0 then 0 else C\n  ⇒ if 0 then if 0 then 0 else 1</pre>والشجرتين مرسومين فوق. اتنين leftmost derivations مختلفين، يعني شجرتين مختلفتين، لنفس الـ string. <b>يبقى الـ grammar ده ambiguous.</b>"
+      },
+      {
+       "why": "هنا الـ a مع value، والـ b مع <bdi dir=\"ltr\">list[0]</bdi>. في الـ by result مفيش قيمة بتدخل، فالـ formals بتبدأ من 0 زي مثال المحاضرة <bdi dir=\"ltr\">(L9)</bdi>. في compiler حقيقي هيبقى فيها garbage، فاكتب في إجابتك إن الـ a والـ b بدأوا من 0. وفي الـ value-result القيم بتدخل، والـ formals بتتنسخ راجعة في الآخر. الـ b متغيرتش، فـ <bdi dir=\"ltr\">list[0]</bdi> فضلت 1. والكود مش بيطبع مسافة قبل <bdi dir=\"ltr\">\"list[0]=\"</bdi>. ومتشيلش السطر ده، لأن الـ a لازم تشيل النتيجة اللي هتتنسخ راجعة:<span class=\"ltr\">a = a + b</span>",
+       "ans": "<b>الـ by result:</b><pre>value = 2list[0]=1\nSum = 0\nvalue = 0list[0]=0\nvalue + x = 12</pre><b>الـ by value-result:</b><pre>value = 2list[0]=1\nSum = 3\nvalue = 3list[0]=1\nvalue + x = 15</pre><table><tr><th dir=\"ltr\"></th><th dir=\"ltr\">By result</th><th dir=\"ltr\">By value-result</th></tr><tr><td dir=\"ltr\">Copy in</td><td dir=\"ltr\">nothing: a = 0, b = 0</td><td dir=\"ltr\">a = 2, b = 1</td></tr><tr><td dir=\"ltr\">a = a + b</td><td dir=\"ltr\">0</td><td dir=\"ltr\">3</td></tr><tr><td dir=\"ltr\">Copy back</td><td dir=\"ltr\">value = 0, list[0] = 0</td><td dir=\"ltr\">value = 3, list[0] = 1</td></tr><tr><td dir=\"ltr\">value + x</td><td dir=\"ltr\">0 + 12 = 12</td><td dir=\"ltr\">3 + 12 = 15</td></tr></table><b>الـ optimizations:</b><br>أولاً الـ <b>constant folding</b>:<span class=\"ltr\">int x = 3 * sqrt(16) → int x = 12</span><span class=\"ltr\">double y = 2.5 * 3 → double y = 7.5</span>القيم بتتحسب مرة واحدة وقت الـ compile، فالبرنامج أسرع.<br>ثانياً <b>شيل الـ variables اللي مش مستخدمة</b>: الـ y عمرها ما اتستخدمت بعد تعريفها، فامسحها. ومن الـ list مستخدمين <bdi dir=\"ltr\">list[0]</bdi> بس، فالتلات عناصر التانيين ملهمش لازمة. ده بيوفّر memory."
+      },
+      {
+       "why": "دي الـ sets بتاعة الـ grammar زي ما هو مطبوع، والسؤال مش طالب parser. ولو شلت الـ left recursion الأول (لازم لو هتعمل LL(1))، القواعد هتبقى:<span class=\"ltr\">L → SL'</span><span class=\"ltr\">L' → aSL' | ε</span>والـ sets:<table><tr><th dir=\"ltr\"></th><th dir=\"ltr\">FIRST</th><th dir=\"ltr\">FOLLOW</th></tr><tr><td dir=\"ltr\">S</td><td dir=\"ltr\">{ (, a }</td><td dir=\"ltr\">{ $, a, ) }</td></tr><tr><td dir=\"ltr\">L</td><td dir=\"ltr\">{ (, a }</td><td dir=\"ltr\">{ ) }</td></tr><tr><td dir=\"ltr\">L'</td><td dir=\"ltr\">{ a, ε }</td><td dir=\"ltr\">{ ) }</td></tr></table>الـ a خرجت من <bdi dir=\"ltr\">FOLLOW(L)</bdi> لأن الـ L مبقتش بتيجي قبل a.",
+       "ans": "<table><tr><th dir=\"ltr\"></th><th dir=\"ltr\">FIRST</th><th dir=\"ltr\">FOLLOW</th></tr><tr><td dir=\"ltr\">S</td><td dir=\"ltr\">{ (, a }</td><td dir=\"ltr\">{ $, a, ) }</td></tr><tr><td dir=\"ltr\">L</td><td dir=\"ltr\">{ (, a }</td><td dir=\"ltr\">{ a, ) }</td></tr></table><b>الـ FIRST</b>: الـ S بتبدأ بـ <bdi dir=\"ltr\">(</bdi> أو a. والـ L بتبدأ بـ L أو S، يبقى:<span class=\"ltr\">FIRST(L) = FIRST(S)</span><b>الـ <bdi dir=\"ltr\">FOLLOW(S)</bdi></b>: فيها $ لأن الـ S هي الـ start symbol. والـ S آخر حاجة في <bdi dir=\"ltr\">L → LaS</bdi> وفي <bdi dir=\"ltr\">L → S</bdi>، فنزوّد عليها <bdi dir=\"ltr\">FOLLOW(L)</bdi>.<br><b>الـ <bdi dir=\"ltr\">FOLLOW(L)</bdi></b>: فيها <bdi dir=\"ltr\">)</bdi> من <bdi dir=\"ltr\">S → (L)</bdi>، وفيها a من <bdi dir=\"ltr\">L → LaS</bdi>."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sections": [
+    {
+     "items": [
+      {
        "why": "ده الشكل بتاع Lecture 9 مع الـ three storage types. والـ revision sheet في essay Q3 بتدي نفس الإجابة دي.",
        "ans": "<pre>┌──────────────────────┐\n│  Text (code) memory  │  fixed\n├──────────────────────┤\n│  Static data         │  fixed\n├──────────────────────┤\n│  Stack memory   ↓    │  dynamic\n│      free space      │\n│  Heap memory    ↑    │  dynamic\n└──────────────────────┘</pre>الـ <b>Static allocation</b>: الداتا بتتربط بمكان ثابت في الميموري ومبيتغيرش طول التنفيذ. الأحجام والأماكن معروفة من الأول، فمش محتاجين runtime support package.<br>الـ <b>Stack allocation</b>: الـ procedure calls والـ activations بتاعتها بيتداروا بـ stack (LIFO)؛ مفيدة جدًا في الـ recursive calls.<br>الـ <b>Heap allocation</b>: الميموري بتاعة المتغيرات بتتحجز وتتفك بشكل dynamic وقت الـ run time، وبترجع لما متبقاش محتاجينها.<br>الجزء بتاع الـ text بياخد حجم ميموري ثابت. الـ stack والـ heap في الطرفين وبيكبروا ويصغروا في اتجاه بعض، عشان كده مينفعش نديهم حجم ثابت."
       }
@@ -6691,3 +6887,103 @@ AR.compiler.exams.push({
   }
  ]
 });
+
+// Final 2026/27: Arabic for the copies in the lecture quizzes, in the same order as papers/compiler.js
+for (const [n, qs] of Object.entries({
+ "1": [
+  [
+   "الـ testing مش phase من phases الـ compiler، وده فخ متكرر <bdi dir=\"ltr\">(L1)</bdi>.",
+   "الـ start symbol جزء من الـ context free grammar <bdi dir=\"ltr\">(L4)</bdi>، مش phase.",
+   "صح. الـ compiler بيطلّع intermediate code بين الـ annotated tree والـ target code <bdi dir=\"ltr\">(L1)</bdi>. والتلاتة التانيين عمرهم ما كانوا phases.",
+   "الـ symbol table دي data structure كل الـ phases بتستخدمها، مش phase <bdi dir=\"ltr\">(L1, L8)</bdi>."
+  ]
+ ],
+ "2": [
+  [
+   "تكرار الـ b لوحدها ده <bdi dir=\"ltr\">ab*</bdi> مش <bdi dir=\"ltr\">(ab)*</bdi>. هنا مينفعش b تيجي ورا b.",
+   "تكرار الـ a لوحدها ده <bdi dir=\"ltr\">a*b</bdi>. في <bdi dir=\"ltr\">(ab)*</bdi> مينفعش a تيجي ورا a.",
+   "ده شكل <bdi dir=\"ltr\">a*b*</bdi>. الأقواس معناها إن الـ a والـ b زوج واحد.",
+   "صح. الـ star بتكرر الزوج <b>ab</b> كله على بعضه:<span class=\"ltr\">ε, ab, abab, ababab, …</span>والـ ababab هي تلات نسخ منه <bdi dir=\"ltr\">(L2)</bdi>."
+  ],
+  [
+   "هنا الترتيب ثابت: a وبعدين b وبعدين c. مينفعش تطلّع ba.",
+   "هنا حرف واحد بس بيتكرر. مينفعش تطلّع ab.",
+   "يا إما a بس، يا إما b وبعدها c. مينفعش تطلّع ab.",
+   "صح. الـ <bdi dir=\"ltr\">(a | b | c)*</bdi> بتدّي أي string من a و b و c بأي ترتيب، زي <b>ba</b> أو <b>cab</b> <bdi dir=\"ltr\">(L2)</bdi>. ومفيش واحد من التلاتة بيقدر يعملهم."
+  ],
+  [
+   "الـ OR هي نفسها الـ union: <bdi dir=\"ltr\">a | b = b | a</bdi>، فالترتيب مش فارق.",
+   "الـ union مجموعة اختيارات: <bdi dir=\"ltr\">a | b = b | a</bdi> <bdi dir=\"ltr\">(L2)</bdi>.",
+   "صح. في الـ concatenation الـ ab غير الـ ba، يبقى الترتيب مهم <bdi dir=\"ltr\">(L2)</bdi>. وفي الـ union الـ <bdi dir=\"ltr\">a | b</bdi> هي هي <bdi dir=\"ltr\">b | a</bdi>.",
+   "لأ، الـ concatenation الترتيب فيها مهم."
+  ],
+  [
+   "صح. الـ tokens بتتوصف بالـ regular expressions وبيتعرف عليها الـ finite automata <bdi dir=\"ltr\">(L2)</bdi>.",
+   "ده بالظبط الـ model بتاع الـ lexical analysis <bdi dir=\"ltr\">(L2)</bdi>."
+  ]
+ ],
+ "3": [
+  [
+   "صح. الـ ε بتنقلك من غير ما تقرا حرف، فواحدة بس كفاية تخلّيه NFA <bdi dir=\"ltr\">(L3)</bdi>.",
+   "الـ DFA عمره ما يبقى فيه ε transition <bdi dir=\"ltr\">(L3)</bdi>."
+  ]
+ ],
+ "4": [
+  [
+   "صح. الـ CFG ليه أربع أجزاء: الـ terminals والـ nonterminals والـ production rules والـ start symbol <bdi dir=\"ltr\">(L4)</bdi>. الـ accept دي بتاعة الـ automata، اللي فيها accept states.",
+   "الـ terminals واحد من الأربع أجزاء: الـ tokens اللي في الـ leaves <bdi dir=\"ltr\">(L4)</bdi>.",
+   "الـ nonterminals واحد من الأربع أجزاء: الـ nodes اللي جوّه الـ tree <bdi dir=\"ltr\">(L4)</bdi>.",
+   "الـ production rules واحد من الأربع أجزاء <bdi dir=\"ltr\">(L4)</bdi>."
+  ],
+  [
+   "ده الفخ: الـ derivation بتبدأ من الـ start symbol بس، مش من أي nonterminal <bdi dir=\"ltr\">(L4)</bdi>.",
+   "صح. أي derivation، leftmost أو rightmost، بتبدأ من الـ start symbol <bdi dir=\"ltr\">(L4)</bdi>. كلمة rightmost بتقول بس أنهي nonterminal بنبدّله في كل خطوة.",
+   "الـ terminal مبيتبدّلش بحاجة، فمينفعش نبدأ منه <bdi dir=\"ltr\">(L4)</bdi>.",
+   "الـ <bdi dir=\"ltr\">ε transition</bdi> بتاعة الـ NFA <bdi dir=\"ltr\">(L3)</bdi>، مش الـ grammar."
+  ],
+  [
+   "الـ ambiguity محتاجة شجرتين مختلفتين على الأقل لنفس الـ string <bdi dir=\"ltr\">(L4)</bdi>.",
+   "صح. شجرة واحدة بس معناها <b>unambiguous</b>. والـ ambiguous معناها أكتر من شجرة لنفس الـ string <bdi dir=\"ltr\">(L4)</bdi>."
+  ],
+  [
+   "لو قريت الـ leaves من الشمال لليمين هتلاقي الـ string نفسه، يبقى هي terminals <bdi dir=\"ltr\">(L4)</bdi>.",
+   "صح. الـ leaf nodes دي <b>terminals</b> (الـ tokens). والـ interior nodes هي الـ nonterminals <bdi dir=\"ltr\">(L4)</bdi>."
+  ]
+ ],
+ "6": [
+  [
+   "كلمة واحدة غلط: left مش right. وبعد التصليح القاعدة الجديدة نفسها right recursive <bdi dir=\"ltr\">(L6)</bdi>:<span class=\"ltr\">A' → αA'</span>",
+   "صح. اللي لازم يتشال هو الـ <b>left</b> recursion، لأن الـ parser هيفضل يلف من غير نهاية <bdi dir=\"ltr\">(L4, L6)</bdi>."
+  ]
+ ],
+ "7": [
+  [
+   "الـ lexical analysis معمولة على الـ regular expressions والـ finite automata <bdi dir=\"ltr\">(L2)</bdi>.",
+   "صح. الـ semantic analysis معمولة على الـ attribute grammar: بتستخدمه على الـ syntax tree عشان تطلّع الـ annotated syntax tree <bdi dir=\"ltr\">(L7)</bdi>.",
+   "الـ syntax analysis معمولة على الـ context free grammar <bdi dir=\"ltr\">(L4)</bdi>. الـ attributes بتيجي في الـ phase اللي بعدها.",
+   "الـ ambiguity صفة في الـ grammar، مش phase <bdi dir=\"ltr\">(L4)</bdi>."
+  ],
+  [
+   "صح. الـ inherited بياخد قيمته من الـ parent (والـ siblings). والـ synthesized بياخدها من الـ children <bdi dir=\"ltr\">(L7)</bdi>.",
+   "التعريف صح. اللي بياخد من الـ child nodes هو الـ synthesized <bdi dir=\"ltr\">(L7)</bdi>."
+  ],
+  [
+   "الـ input والـ output معكوسين:<span class=\"ltr\">syntax tree → semantic analysis → annotated syntax tree</span>",
+   "صح. دي الـ <b>output</b> بتاع الـ semantic analysis. الـ input بتاعها الـ syntax tree العادية <bdi dir=\"ltr\">(L1, L7)</bdi>."
+  ],
+  [
+   "صح. الـ Syntax Directed Translation بيستخدم الـ grammar مع الـ syntax tree عشان يطلّع الـ annotated syntax tree <bdi dir=\"ltr\">(L7)</bdi>.",
+   "الـ annotated syntax tree هي نتيجة الـ SDT <bdi dir=\"ltr\">(L7)</bdi>."
+  ]
+ ],
+ "8": [
+  [
+   "صح. جدول لكل scope معناه جداول كتير، يعني memory أكتر، وده عيبها الأساسي <bdi dir=\"ltr\">(L8)</bdi>.",
+   "الجداول الكتير بتاخد memory أكتر. الـ single hash table هي اللي بتتجنب المشكلة دي <bdi dir=\"ltr\">(L8)</bdi>."
+  ],
+  [
+   "صح. الـ static binding ماشي على شكل البرنامج المكتوب، زي الأقواس. والـ dynamic ماشي على التنفيذ <bdi dir=\"ltr\">(L8)</bdi>.",
+   "اللي مش ماشي على الأقواس هو الـ dynamic، بيعتمد على التنفيذ <bdi dir=\"ltr\">(L8)</bdi>."
+  ]
+ ]
+})) AR.compiler.lectures[n].quiz.push(...qs);

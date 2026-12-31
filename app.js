@@ -73,6 +73,7 @@ function start() {
   if (!store.get('ospapers27', 0)) { const p = store.get('paper:os', 0); if (p > 0) store.set('paper:os', p + 1); store.set('ospapers27', 1); }
   if (!store.get('qapapers27', 0)) { const p = store.get('paper:qa', 0); if (p > 0) store.set('paper:qa', p + 1); store.set('qapapers27', 1); } // the same for Quality
   if (!store.get('hcipapers27', 0)) { const p = store.get('paper:hci', 0); if (p > 0) store.set('paper:hci', p + 1); store.set('hcipapers27', 1); } // and HCI
+  if (!store.get('ccpapers27', 0)) { const p = store.get('paper:compiler', 0); if (p > 0) store.set('paper:compiler', p + 1); store.set('ccpapers27', 1); } // and Compiler
   // HCI was renumbered (this term's lectures 1–4 came first, last year's 1–9 became 5–13): move saved HCI progress with it, once
   (function moveHciProgress() {
     try {

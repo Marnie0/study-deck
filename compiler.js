@@ -4608,6 +4608,341 @@ COURSES.compiler = {
  ],
  "exams": [
   {
+   "title": "Final Exam 2026/2027",
+   "meta": "CS321 Compiler Design and Theory · 1st term · 2 hours · 60 marks · 2 questions, 2 pages · Dr. Lamia Hassaan, Dr. Ahmed Ibrahim",
+   "note": "Transcribed from photos of the two printed pages; all the text is readable. No official answer key was published, so the answers are worked out from the lectures and from the doctors' rules in earlier papers. In Q2-d, \"by result\" follows the lecture: the formals start at 0.",
+   "sections": [
+    {
+     "title": "Q1-I · Choose the correct answer",
+     "marks": "10 marks",
+     "items": [
+      {
+       "type": "mcq",
+       "q": "The syntax analyzer takes ….. as input and produces ……. as output",
+       "o": [
+        "machine code, tokens",
+        "parsing tree, tokens",
+        "tokens, machine code",
+        "tokens, parsing tree"
+       ],
+       "a": 3,
+       "why": "The parser reads the stream of tokens that the scanner produced and builds the parsing (syntax) tree (L1 phase chain, L4).",
+       "ow": [
+        "Machine code comes out at the very end of the compiler, and tokens are what the parser reads, not what it produces (L1).",
+        "The two are swapped: tokens go in and the tree comes out (L4).",
+        "The input is right, but machine code is the output of code generation, the end of the chain (L1).",
+        null
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "The following is a phase of a compiler",
+       "o": [
+        "testing",
+        "start symbol",
+        "intermediate code generation",
+        "symbol table"
+       ],
+       "a": 2,
+       "why": "Compilers generate intermediate code between the annotated tree and the target code (L1 phase chain). The other three are never phases.",
+       "ow": [
+        "Testing is not a phase of a compiler. The exams use it as a trap every year (L1).",
+        "The start symbol is one of the four parts of a context free grammar (L4), not a phase.",
+        null,
+        "The symbol table is a data structure that all the phases use, not a phase (L1, L8)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "Which phase of the compiler checks the attribute grammar?",
+       "o": [
+        "lexical analysis",
+        "semantic analysis",
+        "syntax analysis",
+        "Ambiguity"
+       ],
+       "a": 1,
+       "why": "Semantic analysis is modeled on attribute grammar: it uses it on the syntax tree to get the annotated syntax tree (L7).",
+       "ow": [
+        "Lexical analysis is modeled on regular expressions and finite automata (L2).",
+        null,
+        "Syntax analysis is modeled on context free grammar (L4). The attributes come one phase later.",
+        "Ambiguity is a property of a grammar, not a phase (L4)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "The following is not a part of a context free grammar:",
+       "o": [
+        "accept symbol",
+        "terminal symbols",
+        "nonterminal symbol",
+        "production rules"
+       ],
+       "a": 0,
+       "why": "A CFG has four parts: terminals, nonterminals, production rules and a start symbol (L4). Accepting belongs to automata, which have accept states.",
+       "ow": [
+        null,
+        "Terminals are one of the four parts: the tokens at the leaves of the tree (L4).",
+        "Nonterminals are one of the four parts: the inner nodes of the tree (L4).",
+        "Production rules are one of the four parts (L4)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "The following is one of the strings denoted by (ab)*",
+       "o": [
+        "abbb",
+        "aaaab",
+        "aaabbb",
+        "ababab"
+       ],
+       "a": 3,
+       "why": "The star repeats the whole pair <b>ab</b>: ε, ab, abab, ababab… (L2). ababab is three copies.",
+       "ow": [
+        "Repeating only the b gives ab*, not (ab)*. In (ab)* every b is followed by a or by the end.",
+        "Repeating only the a gives a*b. In (ab)* two a letters never come together.",
+        "This looks like a*b*. The brackets keep a and b together as one pair.",
+        null
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "Storage used by a compiler can be classified into the following:",
+       "o": [
+        "static, queue and heap",
+        "dynamic, stack and heap",
+        "static, stack and heap",
+        "none"
+       ],
+       "a": 2,
+       "why": "The three types of storage allocation are static, stack and heap (L9).",
+       "ow": [
+        "There is no queue storage. Procedure calls use a stack (LIFO) (L9).",
+        "Dynamic describes the stack and the heap themselves, so the static type is missing (L9).",
+        null,
+        "Option c lists exactly the three types of the lecture (L9)."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "Rightmost derivation starts from:",
+       "o": [
+        "any nonterminal symbol",
+        "start symbol",
+        "any terminal symbol",
+        "ε transition"
+       ],
+       "a": 1,
+       "why": "Every derivation, leftmost or rightmost, starts from the start symbol (L4). \"Rightmost\" only says which nonterminal we replace at each step.",
+       "ow": [
+        "Only the start symbol can begin a derivation, not any nonterminal. This is the trap (L4).",
+        null,
+        "A terminal cannot be replaced, so nothing can be derived from it (L4).",
+        "ε transitions belong to NFAs (L3), not to grammars."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "The expression (a | b | c)* is equivalent to the following:",
+       "o": [
+        "a*b*c*",
+        "a*| b* | c*",
+        "a* | b*c*",
+        "none of the mentioned"
+       ],
+       "a": 3,
+       "why": "(a | b | c)* gives every string of a, b and c in any order, for example <b>ba</b> or <b>cab</b> (L2). None of the three options can make them.",
+       "ow": [
+        "Here the order is fixed: a letters, then b, then c. It cannot make ba.",
+        "Here the string has one letter only, repeated. It cannot make ab.",
+        "It gives a letters only, or b letters then c. It cannot make ab.",
+        null
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "Order is significant in the following operation:",
+       "o": [
+        "OR",
+        "union",
+        "concatenation",
+        "none of the mentioned"
+       ],
+       "a": 2,
+       "why": "In concatenation ab is not ba, so order matters (L2). In union a | b is the same as b | a.",
+       "ow": [
+        "OR is another name for union: a | b = b | a, so order does not matter.",
+        "Union is a set of choices: a | b = b | a (L2).",
+        null,
+        "Concatenation is the operation where order matters."
+       ]
+      },
+      {
+       "type": "mcq",
+       "q": "Keywords are recognized in a compiler during:",
+       "o": [
+        "code generation",
+        "lexical analysis",
+        "data flow analysis",
+        "program parsing"
+       ],
+       "a": 1,
+       "why": "Keywords such as if and for are tokens, and the scanner recognizes them while it groups the characters (L2).",
+       "ow": [
+        "By code generation, the keywords have been tokens for a long time (L1).",
+        null,
+        "Data flow analysis is about optimization, not about reading characters.",
+        "The parser receives the keywords already recognized as tokens (L4)."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Q1-II · True or False",
+     "marks": "10 marks",
+     "items": [
+      {
+       "type": "tf",
+       "q": "Attributes that get their values from their parent nodes of the syntax tree are called inherited attributes",
+       "a": 0,
+       "why": "Inherited attributes get their values from the parent (and siblings). Synthesized attributes get them from the children (L7).",
+       "ow": [
+        null,
+        "The definition is right. The one about child nodes is the synthesized attribute (L7)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Memory overhead is a main disadvantage of creating a symbol table per scope",
+       "a": 0,
+       "why": "One table per scope means many tables, so more memory: this is its main problem (L8).",
+       "ow": [
+        null,
+        "Many tables need more memory. A single hash table is the way that avoids it (L8)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Annotated syntax tree is the input to semantic analysis phase",
+       "a": 1,
+       "why": "It is the <b>output</b> of semantic analysis. Its input is the plain syntax tree (L1, L7).",
+       "ow": [
+        "Input and output are swapped: syntax tree → semantic analysis → annotated syntax tree (L1).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "The process of generating tokens is typically described using regular expressions and finite automata",
+       "a": 0,
+       "why": "Tokens are specified by regular expressions and recognized by finite automata (L2).",
+       "ow": [
+        null,
+        "This is exactly the model of lexical analysis (L2)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Static object binding is done based on the structure of the parsing tree such as braces",
+       "a": 0,
+       "why": "Static binding follows the structure of the program text, such as the braces. Dynamic binding follows the execution (L8).",
+       "ow": [
+        null,
+        "It is the dynamic one that depends on the execution, not on the braces (L8)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Before performing LL(1) parsing, right recursion should be removed",
+       "a": 1,
+       "why": "It is <b>left</b> recursion that must be removed, because the parser would loop forever (L4, L6).",
+       "ow": [
+        "One word is wrong: left, not right. After the fix, the new rule A' → αA' is itself right recursive (L6).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "SDT is a process to generate annotated syntax tree",
+       "a": 0,
+       "why": "Syntax Directed Translation uses the grammar along the syntax tree to get the annotated syntax tree (L7).",
+       "ow": [
+        null,
+        "The annotated syntax tree is the result of SDT (L7)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Any automaton containing ε is nondeterminstic",
+       "a": 0,
+       "why": "An ε move happens without reading a symbol, so one ε is enough to make the automaton an NFA (L3).",
+       "ow": [
+        null,
+        "A DFA never has an ε transition (L3)."
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "When there is only one leftmost or rightmost parsing tree for a string then the grammar is ambiguous",
+       "a": 1,
+       "why": "Only one tree means <b>unambiguous</b>. Ambiguous means more than one tree for the same string (L4).",
+       "ow": [
+        "Ambiguity needs at least two different trees for one string (L4).",
+        null
+       ]
+      },
+      {
+       "type": "tf",
+       "q": "Leaf nodes of a parsing tree represent nonterminal symbols of a context free grammar",
+       "a": 1,
+       "why": "Leaf nodes are <b>terminals</b> (the tokens). The interior nodes are the nonterminals (L4).",
+       "ow": [
+        "The leaves read from left to right give the string itself, so they are terminals (L4).",
+        null
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Q2 · Written questions",
+     "marks": "40 marks · 8 each",
+     "items": [
+      {
+       "type": "written",
+       "q": "a) Compare between compilers and interpreters?",
+       "ans": "<table><tr><th dir=\"ltr\">Interpreter</th><th dir=\"ltr\">Compiler</th></tr><tr><td dir=\"ltr\">Translates one statement at a time</td><td dir=\"ltr\">Scans the entire program and translates it as a whole</td></tr><tr><td dir=\"ltr\">Less time to analyze, slower execution</td><td dir=\"ltr\">More time to analyze, faster execution</td></tr><tr><td dir=\"ltr\">No intermediate object code, so memory efficient</td><td dir=\"ltr\">Generates intermediate object code that needs linking, so more memory</td></tr><tr><td dir=\"ltr\">JavaScript, Python, Ruby</td><td dir=\"ltr\">C, C++, Java</td></tr></table>",
+       "why": "The L1 table, row by row: four differences for 8 marks. The same question came in the finals of 2021/2022 and 2023/2024 (50 marks)."
+      },
+      {
+       "type": "written",
+       "q": "b) Convert the following NFA into its equivalent DFA. NFA: start 0, final 3; 0 –a→ 1; 0 –a→ 2; 1 –b→ 1 (loop); 1 –b→ 3; 2 –a→ 3.",
+       "ans": "<table><tr><th dir=\"ltr\">DFA state</th><th dir=\"ltr\">a</th><th dir=\"ltr\">b</th></tr><tr><td dir=\"ltr\">→ {0}</td><td dir=\"ltr\">{1,2}</td><td dir=\"ltr\">∅</td></tr><tr><td dir=\"ltr\">{1,2}</td><td dir=\"ltr\">{3}</td><td dir=\"ltr\">{1,3}</td></tr><tr><td dir=\"ltr\">* {3}</td><td dir=\"ltr\">∅</td><td dir=\"ltr\">∅</td></tr><tr><td dir=\"ltr\">* {1,3}</td><td dir=\"ltr\">∅</td><td dir=\"ltr\">{1,3}</td></tr></table><svg class=\"wfd\" style=\"max-width:480px\" viewBox=\"0 0 424 196\" role=\"img\" aria-label=\"The DFA: {0} goes to {1,2} on a; {1,2} goes to {3} on a and to {1,3} on b; {1,3} loops on b; {3} and {1,3} are final\"><defs><marker id=\"cf27\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#334155\"/></marker></defs><rect width=\"424\" height=\"196\" rx=\"10\" fill=\"#fff\"/><g text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1E3A8A\"><path d=\"M6 98L28 98\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#cf27)\"/><text x=\"10\" y=\"80\" fill=\"#B45309\"></text><ellipse cx=\"74\" cy=\"98\" rx=\"44\" ry=\"27\" fill=\"#EFF4FF\" stroke=\"#1E3A8A\" stroke-width=\"2.5\"/><text x=\"74\" y=\"104\">{0}</text><path d=\"M118 98L158 98\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#cf27)\"/><text x=\"137\" y=\"88\" fill=\"#B45309\">a</text><ellipse cx=\"204\" cy=\"98\" rx=\"44\" ry=\"27\" fill=\"#EFF4FF\" stroke=\"#1E3A8A\" stroke-width=\"2.5\"/><text x=\"204\" y=\"104\">{1,2}</text><path d=\"M238 80L286 58\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#cf27)\"/><text x=\"258\" y=\"58\" fill=\"#B45309\">b</text><ellipse cx=\"326\" cy=\"46\" rx=\"44\" ry=\"27\" fill=\"#ECFDF5\" stroke=\"#1E3A8A\" stroke-width=\"2.5\"/><ellipse cx=\"326\" cy=\"46\" rx=\"38\" ry=\"21.5\" fill=\"none\" stroke=\"#1E3A8A\" stroke-width=\"2\"/><text x=\"326\" y=\"52\">{1,3}</text><path d=\"M238 116L286 138\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#cf27)\"/><text x=\"258\" y=\"146\" fill=\"#B45309\">a</text><ellipse cx=\"326\" cy=\"150\" rx=\"44\" ry=\"27\" fill=\"#ECFDF5\" stroke=\"#1E3A8A\" stroke-width=\"2.5\"/><ellipse cx=\"326\" cy=\"150\" rx=\"38\" ry=\"21.5\" fill=\"none\" stroke=\"#1E3A8A\" stroke-width=\"2\"/><text x=\"326\" y=\"156\">{3}</text><path d=\"M366 34C410 14 410 78 367 57\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#cf27)\"/><text x=\"411\" y=\"52\" fill=\"#B45309\">b</text></g></svg>Start {0}. The final states are {3} and {1,3}, because they contain 3. ∅ is the dead state: write it, or leave the cell empty.",
+       "why": "It is an NFA because 0 goes to two states on a, and 1 goes to two states on b. There is no ε, so the start is {0}. {0} on a gives {1,2}. {1,2} on a: only 2 moves, to 3; on b: 1 gives 1 and 3. {1,3} on b: again 1 and 3. Check: both accept only <b>aa</b> and <b>ab, abb, abbb…</b>"
+      },
+      {
+       "type": "written",
+       "q": "c) Prove the ambiguity of the following context free grammar using leftmost derivations and parsing trees on the string <b>if 0 then if 0 then 0 else 1</b><pre>S → if C then S | if C then S else S | C\nC → 0 | 1</pre>",
+       "ans": "<b>Leftmost derivation 1</b> (else with the inner if):<pre>S\n  ⇒ if C then S\n  ⇒ if 0 then S\n  ⇒ if 0 then if C then S else S\n  ⇒ if 0 then if 0 then S else S\n  ⇒ if 0 then if 0 then C else S\n  ⇒ if 0 then if 0 then 0 else S\n  ⇒ if 0 then if 0 then 0 else C\n  ⇒ if 0 then if 0 then 0 else 1</pre><svg class=\"wfd\" style=\"max-width:480px\" viewBox=\"0 0 412 204\" role=\"img\" aria-label=\"Parse tree 1: the else belongs to the inner if\"><rect width=\"412\" height=\"204\" rx=\"10\" fill=\"#fff\"/><g stroke=\"#94A3B8\" stroke-width=\"1.6\"><path d=\"M149.75 32L26 49\"/><path d=\"M149.75 32L71 49\"/><path d=\"M71 72L71 89\"/><path d=\"M149.75 32L116 49\"/><path d=\"M149.75 32L273.5 49\"/><path d=\"M273.5 72L161 89\"/><path d=\"M273.5 72L206 89\"/><path d=\"M206 112L206 129\"/><path d=\"M273.5 72L251 89\"/><path d=\"M273.5 72L296 89\"/><path d=\"M296 112L296 129\"/><path d=\"M296 152L296 169\"/><path d=\"M273.5 72L341 89\"/><path d=\"M273.5 72L386 89\"/><path d=\"M386 112L386 129\"/><path d=\"M386 152L386 169\"/></g><g text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\"><text x=\"26\" y=\"69\" fill=\"#B45309\">if</text><text x=\"71\" y=\"109\" fill=\"#B45309\">0</text><text x=\"71\" y=\"69\" fill=\"#1E3A8A\">C</text><text x=\"116\" y=\"69\" fill=\"#B45309\">then</text><text x=\"161\" y=\"109\" fill=\"#B45309\">if</text><text x=\"206\" y=\"149\" fill=\"#B45309\">0</text><text x=\"206\" y=\"109\" fill=\"#1E3A8A\">C</text><text x=\"251\" y=\"109\" fill=\"#B45309\">then</text><text x=\"296\" y=\"189\" fill=\"#B45309\">0</text><text x=\"296\" y=\"149\" fill=\"#1E3A8A\">C</text><text x=\"296\" y=\"109\" fill=\"#1E3A8A\">S</text><text x=\"341\" y=\"109\" fill=\"#B45309\">else</text><text x=\"386\" y=\"189\" fill=\"#B45309\">1</text><text x=\"386\" y=\"149\" fill=\"#1E3A8A\">C</text><text x=\"386\" y=\"109\" fill=\"#1E3A8A\">S</text><text x=\"273.5\" y=\"69\" fill=\"#1E3A8A\">S</text><text x=\"149.75\" y=\"29\" fill=\"#1E3A8A\">S</text></g></svg><b>Leftmost derivation 2</b> (else with the outer if):<pre>S\n  ⇒ if C then S else S\n  ⇒ if 0 then S else S\n  ⇒ if 0 then if C then S else S\n  ⇒ if 0 then if 0 then S else S\n  ⇒ if 0 then if 0 then C else S\n  ⇒ if 0 then if 0 then 0 else S\n  ⇒ if 0 then if 0 then 0 else C\n  ⇒ if 0 then if 0 then 0 else 1</pre><svg class=\"wfd\" style=\"max-width:480px\" viewBox=\"0 0 412 204\" role=\"img\" aria-label=\"Parse tree 2: the else belongs to the outer if\"><rect width=\"412\" height=\"204\" rx=\"10\" fill=\"#fff\"/><g stroke=\"#94A3B8\" stroke-width=\"1.6\"><path d=\"M206 32L26 49\"/><path d=\"M206 32L71 49\"/><path d=\"M71 72L71 89\"/><path d=\"M206 32L116 49\"/><path d=\"M206 32L228.5 49\"/><path d=\"M228.5 72L161 89\"/><path d=\"M228.5 72L206 89\"/><path d=\"M206 112L206 129\"/><path d=\"M228.5 72L251 89\"/><path d=\"M228.5 72L296 89\"/><path d=\"M296 112L296 129\"/><path d=\"M296 152L296 169\"/><path d=\"M206 32L341 49\"/><path d=\"M206 32L386 49\"/><path d=\"M386 72L386 89\"/><path d=\"M386 112L386 129\"/></g><g text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\"><text x=\"26\" y=\"69\" fill=\"#B45309\">if</text><text x=\"71\" y=\"109\" fill=\"#B45309\">0</text><text x=\"71\" y=\"69\" fill=\"#1E3A8A\">C</text><text x=\"116\" y=\"69\" fill=\"#B45309\">then</text><text x=\"161\" y=\"109\" fill=\"#B45309\">if</text><text x=\"206\" y=\"149\" fill=\"#B45309\">0</text><text x=\"206\" y=\"109\" fill=\"#1E3A8A\">C</text><text x=\"251\" y=\"109\" fill=\"#B45309\">then</text><text x=\"296\" y=\"189\" fill=\"#B45309\">0</text><text x=\"296\" y=\"149\" fill=\"#1E3A8A\">C</text><text x=\"296\" y=\"109\" fill=\"#1E3A8A\">S</text><text x=\"228.5\" y=\"69\" fill=\"#1E3A8A\">S</text><text x=\"341\" y=\"69\" fill=\"#B45309\">else</text><text x=\"386\" y=\"149\" fill=\"#B45309\">1</text><text x=\"386\" y=\"109\" fill=\"#1E3A8A\">C</text><text x=\"386\" y=\"69\" fill=\"#1E3A8A\">S</text><text x=\"206\" y=\"29\" fill=\"#1E3A8A\">S</text></g></svg>Two different leftmost derivations, so two different parsing trees, for the same string. <b>The grammar is ambiguous.</b>",
+       "why": "This is the \"dangling else\": the grammar does not say which <b>if</b> owns the <b>else</b>. Derivation 1 starts with S → if C then S, and derivation 2 starts with S → if C then S else S. Marks: two leftmost derivations, two trees, and the last sentence."
+      },
+      {
+       "type": "written",
+       "q": "d) Consider the following C++ code segment: Show the printed output in cases passing parameters <u>by result</u> and by <u>value-result</u>. Also, propose with reasons code optimization to the given code.<pre>#include &lt;iostream&gt;\nvoid sum(int a, int b)\n{\n   a = a + b;\n   cout&lt;&lt; \"Sum = \" &lt;&lt; a &lt;&lt; endl;\n}\nvoid main()\n{\n   int x = 3 * sqrt(16);\n   double y = 2.5 * 3;\n   int value = 2;\n   int list[4] = {1, 3, 5, 7};\n   cout &lt;&lt; \"value = \" &lt;&lt; value &lt;&lt; \"list[0]=\" &lt;&lt; list[0]&lt;&lt; endl;\n   sum(value, list[0]);\n   cout &lt;&lt; \"value = \" &lt;&lt; value &lt;&lt; \"list[0]=\" &lt;&lt; list[0]&lt;&lt; endl;\n   cout &lt;&lt; \"value + x = \"&lt;&lt; value + x;\n}</pre>",
+       "ans": "<b>By result:</b><pre>value = 2list[0]=1\nSum = 0\nvalue = 0list[0]=0\nvalue + x = 12</pre><b>By value-result:</b><pre>value = 2list[0]=1\nSum = 3\nvalue = 3list[0]=1\nvalue + x = 15</pre><table><tr><th dir=\"ltr\"></th><th dir=\"ltr\">By result</th><th dir=\"ltr\">By value-result</th></tr><tr><td dir=\"ltr\">Copy in</td><td dir=\"ltr\">nothing: a = 0, b = 0</td><td dir=\"ltr\">a = 2, b = 1</td></tr><tr><td dir=\"ltr\">a = a + b</td><td dir=\"ltr\">0</td><td dir=\"ltr\">3</td></tr><tr><td dir=\"ltr\">Copy back</td><td dir=\"ltr\">value = 0, list[0] = 0</td><td dir=\"ltr\">value = 3, list[0] = 1</td></tr><tr><td dir=\"ltr\">value + x</td><td dir=\"ltr\">0 + 12 = 12</td><td dir=\"ltr\">3 + 12 = 15</td></tr></table><b>Optimizations:</b><br>1) <b>Constant folding</b>: <code>int x = 3 * sqrt(16)</code> → <code>int x = 12</code>, and <code>double y = 2.5 * 3</code> → <code>double y = 7.5</code>. The values are computed once at compile time, so the program runs faster.<br>2) <b>Remove unused variables</b>: y is never used after its declaration, so delete it. Only list[0] is used, so the other three elements are not needed. This saves memory.",
+       "why": "Here a ↔ value and b ↔ list[0]. By result, no value goes in, so the formals start at 0, as in the lecture's example (L9). In a real compiler they would hold garbage, so write \"a and b start at 0\" in your answer. By value-result, the values go in and the formals are copied back at return. b does not change, so list[0] stays 1. The code prints no space before \"list[0]=\". Do not \"simplify\" <code>a = a + b</code>: a must keep the result, because it is copied back."
+      },
+      {
+       "type": "written",
+       "q": "e) Consider the following grammar, compute first and follow sets:<pre>S → (L) | a\nL → LaS | S</pre>",
+       "ans": "<table><tr><th dir=\"ltr\"></th><th dir=\"ltr\">FIRST</th><th dir=\"ltr\">FOLLOW</th></tr><tr><td dir=\"ltr\">S</td><td dir=\"ltr\">{ (, a }</td><td dir=\"ltr\">{ $, a, ) }</td></tr><tr><td dir=\"ltr\">L</td><td dir=\"ltr\">{ (, a }</td><td dir=\"ltr\">{ a, ) }</td></tr></table><b>FIRST</b>: S starts with ( or a. L starts with L or S, so FIRST(L) = FIRST(S).<br><b>FOLLOW(S)</b>: $ because S is the start symbol. S is last in L → LaS and in L → S, so add FOLLOW(L).<br><b>FOLLOW(L)</b>: ) from S → (L), and a from L → LaS.",
+       "why": "These are the sets of the grammar as printed. The question does not ask for a parser. If you remove the left recursion first (needed for LL(1)), the rules are L → SL' and L' → aSL' | ε, and the sets are:<table><tr><th dir=\"ltr\"></th><th dir=\"ltr\">FIRST</th><th dir=\"ltr\">FOLLOW</th></tr><tr><td dir=\"ltr\">S</td><td dir=\"ltr\">{ (, a }</td><td dir=\"ltr\">{ $, a, ) }</td></tr><tr><td dir=\"ltr\">L</td><td dir=\"ltr\">{ (, a }</td><td dir=\"ltr\">{ ) }</td></tr><tr><td dir=\"ltr\">L'</td><td dir=\"ltr\">{ a, ε }</td><td dir=\"ltr\">{ ) }</td></tr></table>FOLLOW(L) loses the a, because L no longer comes before a."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Final Exam 2024/2025 (60 marks)",
    "meta": "CS321 Compiler Design and Theory · 1st term · 2 hours · 60 marks · Dr. Lamia Hassaan, Dr. Ahmed Ibrahim",
    "note": "No official answer key was published. The answers below are worked out from the lectures and the doctor's final revision sheet. The scan has a student's pencil marks; some of them are wrong (e.g. Q2-I-4, Q2-I-11, T/F 4), so don't rely on them.",
